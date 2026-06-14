@@ -192,7 +192,7 @@ export default async function PostPage({ params }: Props) {
           </article>
 
           <aside className="hidden xl:block">
-            <div className="sticky top-20 max-h-[calc(100vh-7rem)] overflow-y-auto py-10 pr-1">
+            <div className="scrollbar-slim sticky top-20 max-h-[calc(100vh-7rem)] overflow-y-auto py-10 pr-2">
               <TableOfContents headings={headings} />
             </div>
           </aside>

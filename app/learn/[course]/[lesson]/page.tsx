@@ -64,15 +64,15 @@ export default async function LessonPage({ params }: Props) {
     <>
       <ReadingProgress />
 
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <div className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
-          <aside className="hidden lg:block">
-            <div className="sticky top-20 max-h-[calc(100vh-7rem)] overflow-y-auto py-10 pr-2">
-              {sidebar}
-            </div>
-          </aside>
+      <div className="mx-auto flex max-w-[105rem] flex-col lg:flex-row">
+        <aside className="hidden shrink-0 lg:block lg:w-[18rem] lg:border-r lg:border-line">
+          <div className="scrollbar-slim sticky top-16 max-h-[calc(100vh-4rem)] overflow-y-auto px-6 py-10">
+            {sidebar}
+          </div>
+        </aside>
 
-          <article className="min-w-0 max-w-2xl py-10 lg:py-14">
+        <div className="min-w-0 flex-1 px-5 sm:px-8 lg:px-12 xl:px-16">
+          <article className="mx-auto max-w-3xl py-10 lg:py-16">
             <details className="group mb-8 rounded-xl border border-line lg:hidden">
               <summary className="label flex cursor-pointer items-center justify-between px-4 py-3">
                 Course contents

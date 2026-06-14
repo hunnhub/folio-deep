@@ -32,9 +32,9 @@ export function TableOfContents({ headings }: { headings: Heading[] }) {
   if (headings.length < 2) return null;
 
   return (
-    <nav aria-label="Table of contents" className="text-sm">
-      <p className="label mb-4">On this page</p>
-      <ul className="space-y-0.5 border-l border-line">
+    <nav aria-label="Table of contents" className="text-[0.8rem]">
+      <p className="label mb-3 text-[0.62rem]">On this page</p>
+      <ul className="space-y-px border-l border-line">
         {headings.map((heading) => {
           const active = activeId === heading.id;
           return (
@@ -43,10 +43,10 @@ export function TableOfContents({ headings }: { headings: Heading[] }) {
                 href={`#${heading.id}`}
                 aria-current={active ? "location" : undefined}
                 className={`-ml-px block border-l-2 py-1.5 leading-snug transition-colors ${
-                  heading.depth === 3 ? "pl-8" : "pl-5"
+                  heading.depth === 3 ? "pl-7" : "pl-4"
                 } ${
                   active
-                    ? "border-accent text-ink"
+                    ? "border-accent font-medium text-ink"
                     : "border-transparent text-muted hover:border-line-strong hover:text-ink"
                 }`}
               >
