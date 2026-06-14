@@ -1,59 +1,80 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { profile } from "@/lib/profile";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `About ${site.author.name} — a ${site.author.jobTitle.toLowerCase()} who writes about building software with care.`,
+  description: `About ${site.author.name}, a software engineer in ${profile.location} working across full-stack web and AI systems.`,
   alternates: { canonical: "/about" },
   openGraph: {
     type: "profile",
-    title: `About — ${site.name}`,
-    description: `About ${site.author.name}, ${site.author.jobTitle.toLowerCase()} and writer.`,
+    title: `About · ${site.name}`,
+    description: `About ${site.author.name}, software engineer and writer.`,
     url: "/about",
   },
 };
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-3xl px-6">
-      <header className="border-b border-line py-16 sm:py-20">
+    <div className="mx-auto max-w-3xl px-5 sm:px-6">
+      <header className="border-b border-line py-14 sm:py-20">
         <p className="label mb-5">About</p>
         <h1 className="max-w-2xl text-balance font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
-          I&rsquo;m {site.author.name} — an engineer who would rather explain a
-          thing properly than quickly.
+          I&rsquo;m {site.author.name}, a software engineer who builds across
+          the whole stack and the AI on top of it.
         </h1>
       </header>
 
-      <div className="max-w-2xl space-y-6 py-14 font-serif text-lg leading-relaxed text-ink">
+      <div className="max-w-2xl space-y-6 py-12 font-serif text-lg leading-relaxed text-ink sm:py-14">
         <p>
-          I build software for a living and write about it for everyone else.
-          Most of what I publish here started as a note to myself — the
-          explanation I wish I&rsquo;d had when a concept finally clicked, or the
-          postmortem of a mistake I&rsquo;d rather not repeat. Putting those
-          notes in order, in public, is how I make sure I actually understood
-          them.
+          For the last {profile.yearsExperience} I&rsquo;ve been shipping web
+          products and AI-powered SaaS, working from {profile.location}. I like
+          owning things end to end: sketching the architecture, designing the
+          API, building the interface, and then living with it in production and
+          making it faster. The work I&rsquo;m proudest of tends to be the kind
+          real people use every day, from trading terminals to enterprise
+          systems serving tens of thousands of users.
         </p>
         <p>
-          My interests sit where the unglamorous parts of engineering live:
-          the shape of a good abstraction, what happens when systems are put
-          under load, the difference between code that passes review and code
-          that survives five years of other people changing it. I&rsquo;m
-          suspicious of advice that fits on a slide, and fond of the kind of
-          understanding you can only get by reading the manual and then reading
-          the source.
+          I genuinely enjoy both halves of the stack. On the frontend I care
+          about interfaces that feel fast and considered; on the backend I care
+          about systems that stay calm under load. Lately a lot of my time goes
+          into the layer between them, wiring large language models into real
+          products with RAG pipelines, fine-tuning, and agents that do
+          something useful rather than something flashy.
+        </p>
+        <p>
+          The thread through all of it is that I love learning. New tooling, the
+          internals of systems I depend on, and a steady stream of AI research
+          papers that I try to actually understand rather than just bookmark.
+          This site is where I write that learning down, partly to teach, mostly
+          to make sure I really got it.
+        </p>
+
+        <h2 className="!mt-12 font-display text-2xl font-medium tracking-tight">
+          What I&rsquo;m doing now
+        </h2>
+        <p>
+          I&rsquo;m a {profile.experience[0].role} at{" "}
+          {profile.experience[0].company}, building AI-powered SaaS that serves
+          around 40,000 daily users. Before that I led an AI engineering team for
+          US clients, designing retrieval pipelines and fine-tuned models. You
+          can see the details on my{" "}
+          <a href={profile.resumeUrl} className="link text-ink">
+            resume
+          </a>
+          .
         </p>
 
         <h2 className="!mt-12 font-display text-2xl font-medium tracking-tight">
           What you&rsquo;ll find here
         </h2>
         <p>
-          Essays, mostly long. Some are walkthroughs of ideas that are easy to
-          use and hard to explain — the event loop, memory, type systems. Others
-          are about the craft itself: how to read documentation, how to debug
-          without flailing, how to write so the next person can follow. No
-          newsletters-about-newsletters, no ten-tips listicles. Just the things
-          I&rsquo;ve found worth the time.
+          Long-form notes on the things I keep relearning: systems and
+          networking, the internals of the languages I use, the craft of writing
+          code that lasts, and what I take away from the AI papers worth reading.
+          No listicles, no hot takes. Just the explanations I wish I&rsquo;d had.
         </p>
 
         <h2 className="!mt-12 font-display text-2xl font-medium tracking-tight">
@@ -64,23 +85,15 @@ export default function AboutPage() {
           <a href={`mailto:${site.author.email}`} className="link text-ink">
             email
           </a>
-          . I&rsquo;m also on{" "}
+          . My code lives on{" "}
           <a
             href={`https://github.com/${site.author.github}`}
             className="link text-ink"
             rel="me noopener noreferrer"
           >
             GitHub
-          </a>{" "}
-          and post occasionally on{" "}
-          <a
-            href={`https://twitter.com/${site.author.twitter.replace("@", "")}`}
-            className="link text-ink"
-            rel="me noopener noreferrer"
-          >
-            Twitter
           </a>
-          . New essays go out over{" "}
+          , and new essays go out over{" "}
           <Link href="/feed.xml" className="link text-ink">
             RSS
           </Link>
@@ -91,12 +104,12 @@ export default function AboutPage() {
           Colophon
         </h2>
         <p className="text-muted">
-          This site is built with Next.js and React, styled by hand with
-          Tailwind, and written in plain Markdown rendered at build time. It is
-          set in <span className="text-ink">Fraunces</span> for display,{" "}
+          Built with Next.js and React, styled by hand with Tailwind, and
+          written in plain Markdown rendered at build time. Set in{" "}
+          <span className="text-ink">Fraunces</span> for display,{" "}
           <span className="text-ink">Newsreader</span> for reading, and{" "}
-          <span className="text-ink">JetBrains Mono</span> for the technical
-          details. No analytics follow you here.
+          <span className="text-ink">JetBrains Mono</span> for code. No analytics
+          follow you here.
         </p>
 
         <p className="!mt-12">

@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/site";
+import { profile } from "@/lib/profile";
 
-export const alt = `${site.name} — ${site.tagline}`;
+export const alt = `${site.name}, ${site.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -77,14 +78,14 @@ export default function Image() {
         <div
           style={{
             display: "flex",
-            fontSize: 64,
+            fontSize: 60,
             lineHeight: 1.08,
             letterSpacing: -1.5,
             fontWeight: 600,
-            maxWidth: 900,
+            maxWidth: 940,
           }}
         >
-          Notes on software & the craft of building it well.
+          {site.tagline}
         </div>
 
         <div
@@ -97,7 +98,7 @@ export default function Image() {
             maxWidth: 820,
           }}
         >
-          {site.tagline}
+          {profile.role} · {profile.focus} · {profile.location}
         </div>
 
         <div
@@ -114,7 +115,9 @@ export default function Image() {
             color: FAINT,
           }}
         >
-          <div style={{ display: "flex" }}>Essays · Engineering · Systems</div>
+          <div style={{ display: "flex" }}>
+            React · Next.js · Node · LangChain · AWS
+          </div>
           <div style={{ display: "flex" }}>
             {site.url.replace(/^https?:\/\//, "")}
           </div>

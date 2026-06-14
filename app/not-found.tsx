@@ -9,7 +9,7 @@ export default function NotFound() {
       </h1>
       <p className="mt-5 max-w-md font-serif text-lg leading-relaxed text-muted">
         The link may be broken, or the page may have been moved. Nothing here is
-        lost for long — try the writing, or head back to the start.
+        lost for long. Try the writing, or head back to the start.
       </p>
       <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
         <Link

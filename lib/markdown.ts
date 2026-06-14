@@ -11,6 +11,7 @@ import { visit } from "unist-util-visit";
 import { toString as mdastToString } from "mdast-util-to-string";
 import GithubSlugger from "github-slugger";
 import type { Root } from "mdast";
+import type { Root as HastRoot, Element } from "hast";
 
 export type Heading = {
   depth: 2 | 3;
@@ -18,9 +19,67 @@ export type Heading = {
   id: string;
 };
 
+/**
+ * Wrap every table in a horizontally scrollable container so wide tables never
+ * blow out the page width on small screens; they scroll within the column.
+ */
+function rehypeWrapTables() {
+  return (tree: HastRoot) => {
+    visit(tree, "element", (node: Element, index, parent) => {
+      if (node.tagName !== "table" || !parent || typeof index !== "number")
+        return;
+      if (
+        parent.type === "element" &&
+        Array.isArray(parent.properties?.className) &&
+        parent.properties.className.includes("table-wrap")
+      ) {
+        return;
+      }
+      parent.children[index] = {
+        type: "element",
+        tagName: "div",
+        properties: { className: ["table-wrap"] },
+        children: [node],
+      };
+    });
+  };
+}
+
+/**
+ * Turn ```mermaid fences into `<div class="mermaid">` carrying the raw source,
+ * so the syntax highlighter leaves them alone and the client can render them as
+ * real diagrams after hydration. Runs before rehype-pretty-code.
+ */
+function rehypeMermaid() {
+  return (tree: HastRoot) => {
+    visit(tree, "element", (node: Element, index, parent) => {
+      if (node.tagName !== "pre" || !parent || typeof index !== "number") return;
+      const code = node.children.find(
+        (child): child is Element =>
+          child.type === "element" && child.tagName === "code"
+      );
+      if (!code) return;
+      const className = code.properties?.className;
+      const classes = Array.isArray(className) ? className.map(String) : [];
+      if (!classes.includes("language-mermaid")) return;
+
+      const source = code.children
+        .map((child) => (child.type === "text" ? child.value : ""))
+        .join("");
+
+      parent.children[index] = {
+        type: "element",
+        tagName: "div",
+        properties: { className: ["mermaid"] },
+        children: [{ type: "text", value: source }],
+      };
+    });
+  };
+}
+
 const prettyCodeOptions: PrettyCodeOptions = {
   // Two real Shiki themes, emitted as CSS variables so the code block
-  // follows the site theme. Calm, editorial palettes — not neon.
+  // follows the site theme. Calm, editorial palettes, not neon.
   theme: { light: "github-light", dark: "github-dark-dimmed" },
   // We paint the code surface ourselves in CSS for a cohesive look.
   keepBackground: false,
@@ -30,7 +89,9 @@ const prettyCodeOptions: PrettyCodeOptions = {
 const processor = unified()
   .use(remarkParse)
   .use(remarkGfm)
-  .use(remarkSmartypants, { dashes: "oldschool" })
+  // Curly quotes and ellipses only. Dash conversion is off on purpose so the
+  // writing never produces em-dashes.
+  .use(remarkSmartypants, { dashes: false })
   .use(remarkRehype)
   .use(rehypeSlug)
   .use(rehypeAutolinkHeadings, {
@@ -44,6 +105,8 @@ const processor = unified()
     // and screen-reader friendly via aria-label.
     content: [],
   })
+  .use(rehypeMermaid)
+  .use(rehypeWrapTables)
   .use(rehypePrettyCode, prettyCodeOptions)
   .use(rehypeStringify);
 

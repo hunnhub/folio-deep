@@ -6,11 +6,11 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Writing",
-  description: `Every essay by ${site.author.name} — on software engineering, systems, and the craft of building things that last.`,
+  description: `Every essay by ${site.author.name} on software engineering, systems, AI, and the craft of building things that last.`,
   alternates: { canonical: "/writing" },
   openGraph: {
     type: "website",
-    title: `Writing — ${site.name}`,
+    title: `Writing · ${site.name}`,
     description: `Every essay by ${site.author.name}, newest first.`,
     url: "/writing",
   },
@@ -39,8 +39,8 @@ export default function WritingPage() {
         </h1>
         <p className="mt-4 max-w-2xl font-serif text-lg leading-relaxed text-muted">
           {posts.length} {posts.length === 1 ? "essay" : "essays"}, newest
-          first. Long-form notes on building software with care — meant to be
-          read, not skimmed.
+          first. Long-form notes on systems, the web stack, AI, and the craft
+          of building software that lasts. Meant to be read, not skimmed.
         </p>
       </header>
 

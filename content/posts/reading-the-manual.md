@@ -5,7 +5,7 @@ date: "2026-05-20"
 tags: ["Craft", "Learning"]
 ---
 
-There is a particular kind of bug that I have come to think of as a *guessing bug*. It is not caused by a typo or a race condition or an off-by-one error. It is caused by the moment, weeks earlier, when I assumed I knew how a function behaved and never checked. The code worked in the demo. It worked in review. It failed, eventually, in the one case I never imagined — the case the documentation described in a sentence I never read.
+There is a particular kind of bug that I have come to think of as a *guessing bug*. It is not caused by a typo or a race condition or an off-by-one error. It is caused by the moment, weeks earlier, when I assumed I knew how a function behaved and never checked. The code worked in the demo. It worked in review. It failed, eventually, in the one case I never imagined, the case the documentation described in a sentence I never read.
 
 I have written more guessing bugs than I would like to admit. So this is a piece in praise of a deeply unfashionable habit: reading the manual, slowly, *before* writing the code.
 
@@ -28,7 +28,7 @@ None of that shows up in the satisfying feeling of typing quickly. That feeling 
 
 I do not mean reading the entire manual cover to cover. That is its own kind of procrastination. I mean something more specific and more disciplined.
 
-Before I use an unfamiliar API, I try to answer four questions from the source of truth — the official docs, or failing that, the code:
+Before I use an unfamiliar API, I try to answer four questions from the source of truth, the official docs, or failing that, the code:
 
 1. **What does it return on the happy path?** Including the exact type and shape.
 2. **What does it do when something goes wrong?** Throw, return `null`, return an error value, reject a promise?
@@ -76,8 +76,8 @@ The skill is not "believe the manual". The skill is *knowing which manual to bel
 
 ---
 
-I am not arguing for slowness as a virtue in itself. Slow code review, slow deploys, slow feedback loops — those are problems to fix. I am arguing for slowness in exactly one place: the moment before you assume. That moment is cheap, and it is the only one where reading is dramatically cheaper than the alternative.
+I am not arguing for slowness as a virtue in itself. Slow code review, slow deploys, slow feedback loops, those are problems to fix. I am arguing for slowness in exactly one place: the moment before you assume. That moment is cheap, and it is the only one where reading is dramatically cheaper than the alternative.
 
 Read the manual. Not all of it. Just the part you were about to guess.
 
-[^1]: The corollary is that *writing* good deprecation notices is one of the kindest things a maintainer can do — a small message in a bottle to every future reader who would otherwise be blindsided.
+[^1]: The corollary is that *writing* good deprecation notices is one of the kindest things a maintainer can do, a small message in a bottle to every future reader who would otherwise be blindsided.

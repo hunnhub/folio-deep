@@ -23,12 +23,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!resolved) return {};
 
   return {
-    title: `${resolved} — Writing`,
+    title: `${resolved} · Writing`,
     description: `Essays by ${site.author.name} tagged “${resolved}”.`,
     alternates: { canonical: `/tags/${tag}` },
     openGraph: {
       type: "website",
-      title: `Writing tagged “${resolved}” — ${site.name}`,
+      title: `Writing tagged “${resolved}” · ${site.name}`,
       description: `Essays tagged “${resolved}”.`,
       url: `/tags/${tag}`,
     },

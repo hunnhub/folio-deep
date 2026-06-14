@@ -13,6 +13,7 @@ import { TagList } from "@/components/tag-list";
 import { TableOfContents } from "@/components/table-of-contents";
 import { ReadingProgress } from "@/components/reading-progress";
 import { CodeCopyEnhancer } from "@/components/code-copy";
+import { MermaidDiagrams } from "@/components/mermaid-diagrams";
 import { JsonLd } from "@/components/json-ld";
 import {
   blogPostingSchema,
@@ -134,6 +135,7 @@ export default async function PostPage({ params }: Props) {
               dangerouslySetInnerHTML={{ __html: html }}
             />
             <CodeCopyEnhancer />
+            <MermaidDiagrams />
 
             {/* Sign-off */}
             <div className="mt-16 border-t border-line pt-8">

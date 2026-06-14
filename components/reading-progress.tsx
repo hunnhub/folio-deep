@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 /**
  * A hairline progress indicator pinned to the top of the viewport while
- * reading an article. Subtle by design — a sense of place, not a gauge.
+ * reading an article. Subtle by design: a sense of place, not a gauge.
  */
 export function ReadingProgress() {
   const [progress, setProgress] = useState(0);

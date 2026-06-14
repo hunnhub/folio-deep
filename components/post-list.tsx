@@ -3,7 +3,7 @@ import type { PostMeta } from "@/lib/posts";
 import { formatDateShort, toISODate } from "@/lib/format";
 
 /**
- * The archive list. Deliberately a list, not a grid of cards — it reads like
+ * The archive list. Deliberately a list, not a grid of cards. It reads like
  * a table of contents in a book, which is the point. Each row gives the date
  * its own quiet column so titles line up and scan well.
  */

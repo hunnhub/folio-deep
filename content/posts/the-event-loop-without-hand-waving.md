@@ -19,7 +19,7 @@ The **call stack** is the part everyone knows: the synchronous frames currently 
 
 The other two are queues, and the entire mystery of async JavaScript lives in the difference between them:
 
-- The **microtask queue** holds the continuations of promises — every `.then` callback, every line after an `await`, plus `queueMicrotask`.
+- The **microtask queue** holds the continuations of promises, every `.then` callback, every line after an `await`, plus `queueMicrotask`.
 - The **macrotask queue** holds everything else the host hands you: `setTimeout`, I/O completions, UI events.
 
 ## The one rule that explains everything
@@ -51,11 +51,11 @@ People guess `1, 2, 3, 4` because the timeout was registered first. The actual o
 2: timeout
 ```
 
-Walk it through the rule. Lines 1 and 4 are synchronous, so they run first, in order. The timeout's callback goes to the *macrotask* queue; the promise's callback goes to the *microtask* queue. When the stack empties, the loop drains microtasks **before** touching macrotasks — so `3` beats `2`, even though the timer was scheduled earlier and asked for `0` milliseconds.
+Walk it through the rule. Lines 1 and 4 are synchronous, so they run first, in order. The timeout's callback goes to the *macrotask* queue; the promise's callback goes to the *microtask* queue. When the stack empties, the loop drains microtasks **before** touching macrotasks, so `3` beats `2`, even though the timer was scheduled earlier and asked for `0` milliseconds.
 
 ### Why `await` is just `.then` in disguise
 
-The trick to reading `async`/`await` is to remember that everything after an `await` is a microtask — it is the `.then` callback the syntax is hiding.
+The trick to reading `async`/`await` is to remember that everything after an `await` is a microtask, it is the `.then` callback the syntax is hiding.
 
 ```js
 async function run() {
@@ -80,7 +80,7 @@ console.log("c");      // still synchronous
 | Can starve the loop | yes, if one schedules another forever | no |
 | Runs before render | yes | the next one runs after |
 
-That "can starve the loop" row is not academic. A microtask that schedules another microtask, which schedules another, will never let a macrotask — or a paint — run:
+That "can starve the loop" row is not academic. A microtask that schedules another microtask, which schedules another, will never let a macrotask, or a paint, run:
 
 ```js
 function starve() {
@@ -94,10 +94,10 @@ The loop dutifully drains the microtask queue *completely* before doing anything
 
 This is not trivia. The model pays off the moment you need to reason about real behaviour:
 
-- **Batching state updates** until the current synchronous work finishes — frameworks lean on microtask timing to do exactly this.
+- **Batching state updates** until the current synchronous work finishes: frameworks lean on microtask timing to do exactly this.
 - **Yielding to the browser** so a long task does not block paint, by deliberately scheduling a *macrotask* instead of a microtask.
 - **Debugging "why did this log out of order"**, which stops being a mystery and becomes a two-line trace through the rule above.
 
 The event loop is not a black box labelled "async stuff happens here". It is a short, deterministic algorithm. Learn the algorithm, and asynchronous JavaScript becomes something you can read off the page.
 
-[^1]: This is the asynchronous cousin of the infinite `while (true)` loop — except it can sneak past code review, because each individual callback looks harmless and returns immediately.
+[^1]: This is the asynchronous cousin of the infinite `while (true)` loop, except it can sneak past code review, because each individual callback looks harmless and returns immediately.

@@ -4,7 +4,7 @@ import { toISODate } from "./format";
 
 /**
  * Schema.org JSON-LD builders. These give search engines an explicit,
- * machine-readable model of the site, its author, and each article —
+ * machine-readable model of the site, its author, and each article,
  * which is what actually moves the needle on rich results, far more than
  * meta-tag stuffing.
  */
