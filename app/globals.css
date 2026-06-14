@@ -1,26 +1,507 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+  ── Design language ────────────────────────────────────────────────────────
+  "The Quiet Study": a print-inspired reading environment. Warm paper in the
+  light theme, warm ink in the dark. Type does the work; colour is rationed.
+  Three voices: Fraunces (display), Newsreader (reading), JetBrains Mono
+  (the technical register — labels, dates, code).
+  Tokens are raw CSS variables that swap per theme; Tailwind utilities are
+  mapped to them inline so `bg-paper`, `text-ink`, etc. follow the theme.
+*/
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-newsreader), Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --tracking-label: 0.14em;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --paper: #fbf8f1;
+  --surface: #f3ecde;
+  --ink: #211e1a;
+  --muted: #6e675b;
+  --faint: #9a9081;
+  --line: #e7dfce;
+  --line-strong: #d6cab2;
+  --accent: #9c3b27;
+  --accent-strong: #7f2e1d;
+
+  --code-bg: #f4eede;
+  --code-line: #e3d9c5;
+  --selection: rgba(156, 59, 39, 0.16);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #15130d;
+  --surface: #1d1a13;
+  --ink: #ece5d6;
+  --muted: #a39a87;
+  --faint: #7b7363;
+  --line: #2a261d;
+  --line-strong: #3a3427;
+  --accent: #e0875c;
+  --accent-strong: #ec9a72;
+
+  --code-bg: #1a1812;
+  --code-line: #2c271d;
+  --selection: rgba(224, 135, 92, 0.22);
+
+  color-scheme: dark;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* A barely-there paper grain so flat colour never feels like a screen. */
+    background-image: radial-gradient(
+      var(--grain, rgba(120, 100, 70, 0.02)) 0.5px,
+      transparent 0.5px
+    );
+    background-size: 3px 3px;
+  }
+
+  [data-theme="dark"] body {
+    --grain: rgba(255, 240, 210, 0.012);
+  }
+
+  ::selection {
+    background-color: var(--selection);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 560;
+    letter-spacing: -0.012em;
+    line-height: 1.12;
+  }
+
+  /* Honour readers who ask for less motion. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* The small-caps technical label used for kickers, dates, and nav. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* A hairline that reads as a deliberate rule, not a border. */
+  .rule {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Links inside flowing text: ink-coloured, with a considered underline. */
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-color 0.18s ease, color 0.18s ease;
+  }
+  .link:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+}
+
+/* ── Reading column: bespoke typography for rendered Markdown ─────────────── */
+
+.prose {
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.72;
+  color: var(--ink);
+  font-optical-sizing: auto;
+  hanging-punctuation: first last;
+}
+
+.prose > * + * {
+  margin-top: 1.5em;
+}
+
+.prose p {
+  text-wrap: pretty;
+}
+
+.prose a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-thickness 0.15s ease, color 0.15s ease;
+}
+.prose a:hover {
+  color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+.prose strong {
+  font-weight: 640;
+}
+
+.prose em {
+  font-style: italic;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  position: relative;
+  scroll-margin-top: 5rem;
+}
+
+.prose h2 {
+  font-size: 1.62rem;
+  margin-top: 2.4em;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.prose h3 {
+  font-size: 1.3rem;
+  margin-top: 2em;
+}
+
+.prose h4 {
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin-top: 1.8em;
+  color: var(--muted);
+}
+
+/* Heading anchors injected by rehype-autolink-headings. */
+.prose :where(h2, h3, h4) .heading-anchor {
+  position: absolute;
+  left: -1.1em;
+  top: 0;
+  bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  padding-top: inherit;
+  color: var(--faint);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+.prose h2 .heading-anchor {
+  align-items: flex-start;
+  padding-top: 1.55rem;
+}
+.prose :where(h2, h3, h4):hover .heading-anchor,
+.prose .heading-anchor:focus-visible {
+  opacity: 1;
+  color: var(--accent);
+}
+.prose .heading-anchor::before {
+  content: "#";
+}
+
+.prose blockquote {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 1.4rem;
+  border-left: 2px solid var(--accent);
+  color: var(--muted);
+  font-style: italic;
+  font-size: 1.08em;
+}
+.prose blockquote p {
+  margin-top: 0.6em;
+}
+.prose blockquote > :first-child {
+  margin-top: 0;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+.prose li + li {
+  margin-top: 0.5em;
+}
+.prose li::marker {
+  color: var(--faint);
+}
+.prose ul > li::marker {
+  content: "–  ";
+}
+.prose li > ul,
+.prose li > ol {
+  margin-top: 0.5em;
+}
+
+/* Inline code: a quiet chip, distinct from prose but not loud. */
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.12em 0.36em;
+  word-break: break-word;
+}
+
+.prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+.prose figure {
+  margin: 2em 0;
+}
+.prose figcaption {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  font-family: var(--font-serif);
+}
+.prose th {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--muted);
+  padding: 0 0.9rem 0.6rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+.prose td {
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+/* Section break as an asterism rather than a hard line. */
+.prose hr {
+  border: 0;
+  margin: 3em 0;
+  text-align: center;
+}
+.prose hr::before {
+  content: "✳";
+  color: var(--faint);
+  font-size: 1rem;
+  letter-spacing: 0.5em;
+}
+
+/* Footnotes from remark-gfm. */
+.prose .footnotes {
+  margin-top: 3.5em;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.prose .footnotes h2 {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+  font-size: 0.72rem;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  color: var(--faint);
+}
+.prose .data-footnote-backref {
+  text-decoration: none;
+  margin-left: 0.25em;
+}
+
+/* ── Code blocks (rehype-pretty-code + Shiki dual theme) ──────────────────── */
+
+.prose figure[data-rehype-pretty-code-figure] {
+  position: relative;
+  margin: 1.8em 0;
+}
+
+/* Copy button injected on the client by CodeCopyEnhancer. */
+.code-copy {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background-color: var(--paper);
+  border: 1px solid var(--code-line);
+  border-radius: 5px;
+  padding: 0.3rem 0.55rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+figure[data-rehype-pretty-code-figure]:hover .code-copy,
+.code-copy:focus-visible {
+  opacity: 1;
+}
+.code-copy:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.code-copy[data-copied="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  opacity: 1;
+}
+@media (max-width: 640px) {
+  .code-copy {
+    opacity: 1;
+  }
+}
+
+.prose [data-rehype-pretty-code-title] {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background-color: var(--code-bg);
+  border: 1px solid var(--code-line);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  padding: 0.55rem 1rem;
+}
+.prose [data-rehype-pretty-code-title] + pre {
+  border-radius: 0 0 8px 8px;
+}
+
+.prose pre {
+  background-color: var(--code-bg);
+  border: 1px solid var(--code-line);
+  border-radius: 8px;
+  padding: 1rem 0;
+  overflow-x: auto;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  tab-size: 2;
+}
+.prose pre code {
+  font-family: var(--font-mono);
+  display: grid;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  counter-reset: line;
+}
+.prose pre code [data-line] {
+  padding: 0 1.15rem;
+  border-left: 2px solid transparent;
+}
+
+/* Shiki writes both theme colours as variables; pick per active theme. */
+.prose code[data-theme],
+.prose code[data-theme] span {
+  color: var(--shiki-light);
+}
+[data-theme="dark"] .prose code[data-theme],
+[data-theme="dark"] .prose code[data-theme] span {
+  color: var(--shiki-dark);
+}
+
+/* Line numbers for blocks marked with `showLineNumbers`. */
+.prose pre code[data-line-numbers] {
+  counter-reset: line;
+}
+.prose pre code[data-line-numbers] > [data-line]::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 1.4rem;
+  margin-right: 1.1rem;
+  text-align: right;
+  color: var(--faint);
+}
+
+/* Highlighted lines and words. */
+.prose pre code [data-highlighted-line] {
+  background-color: color-mix(in srgb, var(--accent) 9%, transparent);
+  border-left-color: var(--accent);
+}
+.prose pre code [data-highlighted-chars] {
+  background-color: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-radius: 3px;
+  padding: 0.1em 0.2em;
 }

@@ -1,0 +1,35 @@
+import type { MetadataRoute } from "next";
+import { getAllPosts, getAllTags, tagSlug } from "@/lib/posts";
+import { absoluteUrl } from "@/lib/site";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const posts = getAllPosts();
+  const now = new Date();
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { url: absoluteUrl("/"), lastModified: now, changeFrequency: "weekly", priority: 1 },
+    {
+      url: absoluteUrl("/writing"),
+      lastModified: posts[0] ? new Date(posts[0].date) : now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    { url: absoluteUrl("/about"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+  ];
+
+  const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: absoluteUrl(`/writing/${post.slug}`),
+    lastModified: new Date(post.updated ?? post.date),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  const tagRoutes: MetadataRoute.Sitemap = getAllTags().map(({ tag }) => ({
+    url: absoluteUrl(`/tags/${tagSlug(tag)}`),
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.4,
+  }));
+
+  return [...staticRoutes, ...postRoutes, ...tagRoutes];
+}
