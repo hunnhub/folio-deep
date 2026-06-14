@@ -1,9 +1,11 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts, getAllTags, tagSlug } from "@/lib/posts";
+import { getAllCourses } from "@/lib/courses";
 import { absoluteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
+  const courses = getAllCourses();
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -14,8 +16,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    { url: absoluteUrl("/learn"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/about"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
   ];
+
+  const courseRoutes: MetadataRoute.Sitemap = courses.flatMap((course) => [
+    {
+      url: absoluteUrl(`/learn/${course.slug}`),
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    },
+    ...course.lessons.map((lesson) => ({
+      url: absoluteUrl(`/learn/${course.slug}/${lesson.slug}`),
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+  ]);
 
   const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
     url: absoluteUrl(`/writing/${post.slug}`),
@@ -31,5 +49,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.4,
   }));
 
-  return [...staticRoutes, ...postRoutes, ...tagRoutes];
+  return [...staticRoutes, ...courseRoutes, ...postRoutes, ...tagRoutes];
 }

@@ -1,0 +1,5 @@
+{
+  "title": "System Design, From the Ground Up",
+  "description": "A practical, no-fluff path through system design: the method, the building blocks, and worked examples. Follow it in order and you will be able to reason about real systems instead of reciting buzzwords.",
+  "sections": ["Foundations", "Building Blocks", "Case Studies"]
+}

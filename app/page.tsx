@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getAllPosts } from "@/lib/posts";
+import { getAllCourses } from "@/lib/courses";
 import { site } from "@/lib/site";
 import { profile } from "@/lib/profile";
 import { PostList } from "@/components/post-list";
@@ -8,6 +9,7 @@ import { PostList } from "@/components/post-list";
 export default function HomePage() {
   const posts = getAllPosts();
   const latest = posts.slice(0, 4);
+  const courses = getAllCourses();
 
   return (
     <div className="mx-auto max-w-5xl px-5 sm:px-6">
@@ -187,6 +189,40 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Courses */}
+      {courses.length > 0 && (
+        <section className="border-b border-line py-12 sm:py-16">
+          <div className="mb-4 flex items-baseline justify-between">
+            <h2 className="label">Free courses</h2>
+            <Link
+              href="/learn"
+              className="label transition-colors hover:text-ink"
+            >
+              All courses →
+            </Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {courses.slice(0, 2).map((course) => (
+              <Link
+                key={course.slug}
+                href={`/learn/${course.slug}`}
+                className="group flex flex-col rounded-2xl border border-line p-6 transition-colors hover:border-line-strong"
+              >
+                <h3 className="font-display text-xl font-medium leading-snug text-ink transition-colors group-hover:text-accent">
+                  {course.title}
+                </h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
+                  {course.description}
+                </p>
+                <p className="label mt-5 text-faint">
+                  {course.lessonCount} lessons · {course.totalReadingTime} min
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Latest writing */}
       <section className="py-12 sm:py-16">

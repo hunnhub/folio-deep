@@ -26,7 +26,8 @@
     "remark-smartypants": "^3.0.2",
     "shiki": "^4.2.0",
     "unified": "^11.0.5",
-    "unist-util-visit": "^5.1.0"
+    "unist-util-visit": "^5.1.0",
+    "web-highlighter": "^0.7.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

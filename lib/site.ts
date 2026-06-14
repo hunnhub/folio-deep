@@ -40,6 +40,7 @@ export const site = {
 
   /** Primary navigation. Order matters; it's how the header renders. */
   nav: [
+    { href: "/learn", label: "Learn" },
     { href: "/writing", label: "Writing" },
     { href: "/about", label: "About" },
   ] as const,

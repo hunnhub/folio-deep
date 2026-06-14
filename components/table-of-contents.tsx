@@ -15,7 +15,6 @@ export function TableOfContents({ headings }: { headings: Heading[] }) {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        // Track the heading nearest the top that is at or above the reading line.
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
@@ -35,21 +34,20 @@ export function TableOfContents({ headings }: { headings: Heading[] }) {
   return (
     <nav aria-label="Table of contents" className="text-sm">
       <p className="label mb-4">On this page</p>
-      <ul className="space-y-2.5 border-l border-line">
+      <ul className="space-y-0.5 border-l border-line">
         {headings.map((heading) => {
           const active = activeId === heading.id;
           return (
-            <li
-              key={heading.id}
-              style={{ paddingLeft: heading.depth === 3 ? "1.5rem" : "1rem" }}
-            >
+            <li key={heading.id}>
               <a
                 href={`#${heading.id}`}
                 aria-current={active ? "location" : undefined}
-                className={`-ml-px block border-l-2 py-0.5 leading-snug transition-colors ${
+                className={`-ml-px block border-l-2 py-1.5 leading-snug transition-colors ${
+                  heading.depth === 3 ? "pl-8" : "pl-5"
+                } ${
                   active
                     ? "border-accent text-ink"
-                    : "border-transparent text-muted hover:text-ink"
+                    : "border-transparent text-muted hover:border-line-strong hover:text-ink"
                 }`}
               >
                 {heading.text}

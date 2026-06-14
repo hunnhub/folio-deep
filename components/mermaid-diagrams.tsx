@@ -79,6 +79,11 @@ export function MermaidDiagrams() {
         theme: "base",
         themeVariables: dark ? darkVars : lightVars,
         fontFamily: "var(--font-mono), ui-monospace, monospace",
+        // Wide left-to-right flowcharts render at full size and scroll
+        // horizontally instead of shrinking to an unreadable strip.
+        flowchart: { useMaxWidth: false, htmlLabels: true, padding: 18 },
+        // Sequence diagrams read fine scaled to the column width.
+        sequence: { useMaxWidth: true, wrap: true },
       });
 
       nodes.forEach((node) => {

@@ -14,6 +14,7 @@ import { TableOfContents } from "@/components/table-of-contents";
 import { ReadingProgress } from "@/components/reading-progress";
 import { CodeCopyEnhancer } from "@/components/code-copy";
 import { MermaidDiagrams } from "@/components/mermaid-diagrams";
+import { ArticleHighlighter } from "@/components/article-highlighter";
 import { JsonLd } from "@/components/json-ld";
 import {
   blogPostingSchema,
@@ -136,6 +137,7 @@ export default async function PostPage({ params }: Props) {
             />
             <CodeCopyEnhancer />
             <MermaidDiagrams />
+            <ArticleHighlighter storageKey={`writing/${slug}`} />
 
             {/* Sign-off */}
             <div className="mt-16 border-t border-line pt-8">
@@ -190,7 +192,7 @@ export default async function PostPage({ params }: Props) {
           </article>
 
           <aside className="hidden xl:block">
-            <div className="sticky top-12 py-14">
+            <div className="sticky top-20 max-h-[calc(100vh-7rem)] overflow-y-auto py-10 pr-1">
               <TableOfContents headings={headings} />
             </div>
           </aside>

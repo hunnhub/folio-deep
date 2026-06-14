@@ -538,16 +538,35 @@ figure[data-rehype-pretty-code-figure]:hover .code-copy,
 /* Mermaid diagrams are rendered on the client into these blocks. The raw
    source is hidden until the SVG replaces it. */
 .prose .mermaid {
-  display: flex;
-  justify-content: center;
   margin: 1.9em 0;
-  min-height: 1px;
+  overflow-x: auto;
+  text-align: center;
   color: transparent;
 }
 .prose .mermaid[data-processed="true"] {
   color: inherit;
 }
 .prose .mermaid svg {
-  max-width: 100%;
   height: auto;
+}
+/* Sequence diagrams (fit to width) shouldn't exceed the column. */
+.prose .mermaid svg[id^="mermaid-"][style*="max-width"] {
+  margin-inline: auto;
+}
+
+/* ── Reader highlights (Medium-style) ─────────────────────────────────────── */
+.prose .highlight-mark {
+  background-color: color-mix(in srgb, var(--accent) 24%, transparent);
+  border-radius: 2px;
+  padding: 0.05em 0;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.prose .highlight-mark:hover {
+  background-color: color-mix(in srgb, var(--accent) 36%, transparent);
+}
+.prose .highlight-flash {
+  background-color: color-mix(in srgb, var(--accent) 52%, transparent);
 }
