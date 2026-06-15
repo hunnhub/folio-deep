@@ -1,0 +1,47 @@
+<svg viewBox="0 0 1200 770" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A chart scaling computer latencies to human time, on a log scale. L1 cache as one second, RAM as two minutes, SSD as two days, a datacenter round trip as six days, a disk seek as four months, and a round trip across the world as five years.">
+  <rect x="0" y="0" width="1200" height="770" fill="#f1e8d8" />
+  <rect x="28" y="28" width="1144" height="714" fill="none" stroke="#d8ccb4" stroke-width="1.5" />
+
+  <text x="70" y="86" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="29" letter-spacing="1" fill="#26221c">If one CPU cycle were one second</text>
+  <text x="70" y="118" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" letter-spacing="1" fill="#6e675b">the same operations, scaled to a human sense of time</text>
+
+  <line x1="440" y1="176" x2="440" y2="704" stroke="#d8ccb4" stroke-width="1.5" />
+
+  <!-- Row 0 -->
+  <text x="70" y="194" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">L1 cache reference</text>
+  <text x="70" y="216" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">about 1 ns</text>
+  <rect x="440" y="178" width="16" height="16" rx="4" fill="#4a4337" />
+  <text x="1130" y="203" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">1 second</text>
+
+  <!-- Row 1 -->
+  <text x="70" y="290" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Main memory (RAM)</text>
+  <text x="70" y="312" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">about 100 ns</text>
+  <rect x="440" y="274" width="148" height="16" rx="4" fill="#4a4337" />
+  <text x="1130" y="299" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">about 2 minutes</text>
+
+  <!-- Row 2 -->
+  <text x="70" y="386" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">SSD random read</text>
+  <text x="70" y="408" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">about 150 us</text>
+  <rect x="440" y="370" width="357" height="16" rx="4" fill="#4a4337" />
+  <text x="1130" y="395" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">about 2 days</text>
+
+  <!-- Row 3 -->
+  <text x="70" y="482" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Round trip in a datacenter</text>
+  <text x="70" y="504" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">about 0.5 ms</text>
+  <rect x="440" y="466" width="391" height="16" rx="4" fill="#4a4337" />
+  <text x="1130" y="491" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">about 6 days</text>
+
+  <!-- Row 4 -->
+  <text x="70" y="578" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Disk seek (spinning HDD)</text>
+  <text x="70" y="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">about 10 ms</text>
+  <rect x="440" y="562" width="477" height="16" rx="4" fill="#9c3b27" />
+  <text x="1130" y="587" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">about 4 months</text>
+
+  <!-- Row 5 -->
+  <text x="70" y="674" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Round trip across the world</text>
+  <text x="70" y="696" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">about 150 ms</text>
+  <rect x="440" y="658" width="555" height="16" rx="4" fill="#9c3b27" />
+  <text x="1130" y="683" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">about 5 years</text>
+
+  <text x="1130" y="730" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#a39a87">bars on a log scale</text>
+</svg>

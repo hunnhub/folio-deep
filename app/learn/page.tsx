@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getAllCourses } from "@/lib/courses";
+import { GuideCard } from "@/components/guide-card";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Learn",
-  description: `Free, structured courses by ${site.author.name}. Follow each one from first principles to the finish, and track your progress as you go.`,
+  title: "Guides",
+  description: `Guides by ${site.author.name}: step-by-step paths through subjects worth understanding properly, written to build real intuition rather than interview answers.`,
   alternates: { canonical: "/learn" },
   openGraph: {
     type: "website",
-    title: `Learn · ${site.name}`,
-    description: "Free, structured courses you can follow start to finish.",
+    title: `Guides · ${site.name}`,
+    description:
+      "Step-by-step paths through subjects worth understanding properly.",
     url: "/learn",
   },
 };
@@ -23,37 +24,23 @@ export default function LearnPage() {
       <header className="border-b border-line py-16 sm:py-20">
         <p className="label mb-5">Learn</p>
         <h1 className="font-display text-5xl font-medium tracking-tight">
-          Courses
+          Guides
         </h1>
         <p className="mt-4 max-w-2xl font-serif text-lg leading-relaxed text-muted">
-          Structured paths, not scattered posts. Each course goes from first
-          principles to something you can actually use, one lesson at a time.
-          Free, no sign-up. Your progress is saved privately in your browser.
+          Step-by-step paths through the subjects I want to actually understand,
+          not just pass an interview on. Each one builds from first principles to
+          something you can reason about on your own. Work through a guide in
+          order; your place is saved privately on this device.
         </p>
       </header>
 
       <div className="grid gap-6 py-12 sm:grid-cols-2">
         {courses.map((course) => (
-          <Link
-            key={course.slug}
-            href={`/learn/${course.slug}`}
-            className="group flex flex-col rounded-2xl border border-line p-6 transition-colors hover:border-line-strong"
-          >
-            <h2 className="font-display text-2xl font-medium leading-snug text-ink transition-colors group-hover:text-accent">
-              {course.title}
-            </h2>
-            <p className="mt-2 flex-1 leading-relaxed text-muted">
-              {course.description}
-            </p>
-            <p className="label mt-6 text-faint">
-              {course.lessonCount} lessons · {course.sections.length} sections ·{" "}
-              {course.totalReadingTime} min
-            </p>
-          </Link>
+          <GuideCard key={course.slug} course={course} headingLevel="h2" />
         ))}
 
         {courses.length === 0 && (
-          <p className="text-muted">Courses are on the way. Check back soon.</p>
+          <p className="text-muted">More guides are on the way.</p>
         )}
       </div>
     </div>

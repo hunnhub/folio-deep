@@ -32,6 +32,8 @@ export type Course = {
   slug: string;
   title: string;
   description: string;
+  /** Optional cover art for the guide card, a path under `public/`. */
+  cover?: string;
   lessons: LessonMeta[];
   sections: CourseSection[];
   lessonCount: number;
@@ -49,18 +51,28 @@ function titleCase(slug: string): string {
 function readMeta(
   dir: string,
   slug: string
-): { title: string; description: string; sectionsOrder: string[] } {
+): {
+  title: string;
+  description: string;
+  cover?: string;
+  sectionsOrder: string[];
+} {
   const metaPath = path.join(dir, "meta.json");
   if (fs.existsSync(metaPath)) {
     try {
       const m = JSON.parse(fs.readFileSync(metaPath, "utf8")) as {
         title?: unknown;
         description?: unknown;
+        cover?: unknown;
         sections?: unknown;
       };
       return {
         title: typeof m.title === "string" ? m.title : titleCase(slug),
         description: typeof m.description === "string" ? m.description : "",
+        cover:
+          typeof m.cover === "string" && m.cover.trim()
+            ? m.cover.trim()
+            : undefined,
         sectionsOrder: Array.isArray(m.sections)
           ? m.sections.map((s) => String(s))
           : [],
@@ -147,6 +159,7 @@ function buildCourse(slug: string): Course {
     slug,
     title: meta.title,
     description: meta.description,
+    cover: meta.cover,
     lessons,
     sections,
     lessonCount: lessons.length,

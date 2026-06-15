@@ -5,6 +5,7 @@ import { getAllCourses } from "@/lib/courses";
 import { site } from "@/lib/site";
 import { profile } from "@/lib/profile";
 import { PostList } from "@/components/post-list";
+import { GuideCard } from "@/components/guide-card";
 
 export default function HomePage() {
   const posts = getAllPosts();
@@ -190,35 +191,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Courses */}
+      {/* Guides */}
       {courses.length > 0 && (
         <section className="border-b border-line py-12 sm:py-16">
-          <div className="mb-4 flex items-baseline justify-between">
-            <h2 className="label">Free courses</h2>
+          <div className="mb-6 flex items-baseline justify-between">
+            <h2 className="label">Guides</h2>
             <Link
               href="/learn"
               className="label transition-colors hover:text-ink"
             >
-              All courses →
+              All guides →
             </Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
             {courses.slice(0, 2).map((course) => (
-              <Link
+              <GuideCard
                 key={course.slug}
-                href={`/learn/${course.slug}`}
-                className="group flex flex-col rounded-2xl border border-line p-6 transition-colors hover:border-line-strong"
-              >
-                <h3 className="font-display text-xl font-medium leading-snug text-ink transition-colors group-hover:text-accent">
-                  {course.title}
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
-                  {course.description}
-                </p>
-                <p className="label mt-5 text-faint">
-                  {course.lessonCount} lessons · {course.totalReadingTime} min
-                </p>
-              </Link>
+                course={course}
+                headingLevel="h3"
+                compact
+              />
             ))}
           </div>
         </section>

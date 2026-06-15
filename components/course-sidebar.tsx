@@ -47,7 +47,7 @@ export function CourseSidebar({
         </div>
       </div>
 
-      <nav aria-label="Course contents" className="mt-7 space-y-5">
+      <nav aria-label="Guide contents" className="mt-7 space-y-5">
         {sections.map((section) => (
           <div key={section.name}>
             <p className="label mb-2 text-[0.62rem]">{section.name}</p>

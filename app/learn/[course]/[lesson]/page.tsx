@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `/learn/${course}/${lesson}`;
   const description =
     ctx.lesson.description ??
-    `${ctx.lesson.title}, part of the ${ctx.course.title} course.`;
+    `${ctx.lesson.title}, part of the ${ctx.course.title} guide.`;
   return {
     title: `${ctx.lesson.title} · ${ctx.course.title}`,
     description,
@@ -75,7 +75,7 @@ export default async function LessonPage({ params }: Props) {
           <article className="mx-auto max-w-3xl py-10 lg:py-16">
             <details className="group mb-8 rounded-xl border border-line lg:hidden">
               <summary className="label flex cursor-pointer items-center justify-between px-4 py-3">
-                Course contents
+                Guide contents
                 <span aria-hidden className="transition-transform group-open:rotate-180">
                   ⌄
                 </span>

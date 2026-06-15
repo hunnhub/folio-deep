@@ -20,7 +20,7 @@ export function CourseOverviewProgress({
   const target = allDone ? lessons[0] : firstIncomplete;
 
   const label =
-    !hydrated || done === 0 ? "Start course" : allDone ? "Review course" : "Continue";
+    !hydrated || done === 0 ? "Start guide" : allDone ? "Review guide" : "Continue";
 
   return (
     <div className="rounded-xl border border-line bg-surface/50 p-5">
