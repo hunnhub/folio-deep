@@ -2,7 +2,7 @@
 title: "Databases: SQL, NoSQL, and Scaling"
 description: "Picking a data store and making it survive scale: indexing, replication, sharding, and the trade-offs that actually bite."
 section: "Building Blocks"
-order: 5
+order: 6
 ---
 
 The database is usually the part of a system that breaks first under load, because it is the one piece that holds state and cannot simply be cloned. Most of database design at scale is about working around that fact.

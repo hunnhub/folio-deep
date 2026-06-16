@@ -2,7 +2,7 @@
 title: "Caching"
 description: "Where to put a cache, the read and write patterns, and why the hardest part is knowing when to throw data away."
 section: "Building Blocks"
-order: 3
+order: 4
 ---
 
 A cache is a small, fast copy of data kept close to where it is needed, so you avoid a slow or expensive lookup. It is the single highest-leverage tool for read-heavy systems, which is most systems.

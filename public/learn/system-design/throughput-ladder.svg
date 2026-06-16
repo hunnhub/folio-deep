@@ -1,0 +1,53 @@
+<svg viewBox="0 0 1200 866" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A log-scale ladder of how many operations one server handles per second. An in-memory lookup about 10 million per second. A cache GET over the network about 100 thousand per second. A simple cached web request about 50 thousand per second. A database read by primary key about 10 thousand per second. A durable single-row write about 1 thousand per second. A complex query about 300 per second. Spinning-disk random reads about 100 per second.">
+  <rect x="0" y="0" width="1200" height="866" fill="#f1e8d8" />
+  <rect x="28" y="28" width="1144" height="810" fill="none" stroke="#d8ccb4" stroke-width="1.5" />
+
+  <text x="70" y="86" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="29" letter-spacing="1" fill="#26221c">Roughly what one server does per second</text>
+  <text x="70" y="118" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" letter-spacing="1" fill="#6e675b">wildly dependent on the work; orders of magnitude, not promises</text>
+
+  <line x1="440" y1="176" x2="440" y2="800" stroke="#d8ccb4" stroke-width="1.5" />
+
+  <!-- Row 0 -->
+  <text x="70" y="194" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">In-memory lookup</text>
+  <text x="70" y="216" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">a hash map in RAM</text>
+  <rect x="440" y="178" width="560" height="16" rx="4" fill="#4a4337" />
+  <text x="1130" y="203" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">10 M / s</text>
+
+  <!-- Row 1 -->
+  <text x="70" y="290" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Cache GET over network</text>
+  <text x="70" y="312" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">Redis or Memcached</text>
+  <rect x="440" y="274" width="400" height="16" rx="4" fill="#4a4337" />
+  <text x="1130" y="299" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">100 k / s</text>
+
+  <!-- Row 2 -->
+  <text x="70" y="386" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Simple web request</text>
+  <text x="70" y="408" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">mostly served from cache</text>
+  <rect x="440" y="370" width="376" height="16" rx="4" fill="#4a4337" />
+  <text x="1130" y="395" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">50 k / s</text>
+
+  <!-- Row 3 -->
+  <text x="70" y="482" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Read a row by primary key</text>
+  <text x="70" y="504" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">indexed database lookup</text>
+  <rect x="440" y="466" width="320" height="16" rx="4" fill="#4a4337" />
+  <text x="1130" y="491" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">10 k / s</text>
+
+  <!-- Row 4 -->
+  <text x="70" y="578" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Durable single-row write</text>
+  <text x="70" y="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">committed to disk</text>
+  <rect x="440" y="562" width="240" height="16" rx="4" fill="#4a4337" />
+  <text x="1130" y="587" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">1 k / s</text>
+
+  <!-- Row 5 -->
+  <text x="70" y="674" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Complex query</text>
+  <text x="70" y="696" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">joins, scans, aggregation</text>
+  <rect x="440" y="658" width="200" height="16" rx="4" fill="#9c3b27" />
+  <text x="1130" y="683" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">about 300 / s</text>
+
+  <!-- Row 6 -->
+  <text x="70" y="770" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Spinning disk, random reads</text>
+  <text x="70" y="792" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">seek-bound IOPS</text>
+  <rect x="440" y="754" width="160" height="16" rx="4" fill="#9c3b27" />
+  <text x="1130" y="779" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">about 100 / s</text>
+
+  <text x="1130" y="826" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#a39a87">bars on a log scale</text>
+</svg>

@@ -2,7 +2,7 @@
 title: "Load Balancing"
 description: "Spreading traffic so no single server is a single point of failure: L4 versus L7, the common algorithms, and health checks."
 section: "Building Blocks"
-order: 4
+order: 5
 ---
 
 Once one server is not enough, you put several behind a load balancer: a component that spreads incoming requests across them. It does two jobs at once. It shares the load so no single machine is overwhelmed, and it keeps the system alive when a machine dies, by quietly routing around it.

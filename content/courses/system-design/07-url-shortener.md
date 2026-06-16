@@ -2,7 +2,7 @@
 title: "Worked Example: Design a URL Shortener"
 description: "Tie it all together: requirements, estimates, the key-generation problem, the schema, and the read path that makes redirects fast."
 section: "Case Studies"
-order: 6
+order: 7
 ---
 
 Let us run the whole framework on a classic: a service like Bitly that turns a long URL into a short one and redirects visitors back to the original.
