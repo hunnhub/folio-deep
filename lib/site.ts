@@ -7,7 +7,7 @@
  */
 
 const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://deepakkumar.dev"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://devdeepakfolio.vercel.app/"
 ).replace(/\/$/, "");
 
 export const site = {
