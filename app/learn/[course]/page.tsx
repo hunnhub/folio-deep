@@ -79,7 +79,7 @@ export default async function CoursePage({ params }: Props) {
         </p>
       </header>
 
-      <div className="grid gap-10 py-12 lg:grid-cols-[1fr_18rem]">
+      <div className="grid gap-10 py-12 lg:grid-cols-[1fr_16rem]">
         <div className="space-y-10">
           {data.sections.map((section) => (
             <section key={section.name}>

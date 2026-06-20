@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Newsreader, JetBrains_Mono } from "next/font/google";
+import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { site } from "@/lib/site";
@@ -9,17 +9,12 @@ import { ThemeScript } from "@/components/theme-script";
 import { JsonLd } from "@/components/json-ld";
 import { graph, personSchema, websiteSchema } from "@/lib/structured-data";
 
-const fraunces = Fraunces({
+// One readable sans does the work for both headings and body; JetBrains Mono
+// stays for the technical register (labels, dates, code).
+const hanken = Hanken_Grotesk({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-fraunces",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--font-newsreader",
+  variable: "--font-hanken",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -88,8 +83,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbf8f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#15130d" },
+    { media: "(prefers-color-scheme: light)", color: "#faf9f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a1916" },
   ],
 };
 
@@ -100,7 +95,7 @@ export default function RootLayout({
     <html
       lang={site.lang}
       suppressHydrationWarning
-      className={`${fraunces.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
+      className={`${hanken.variable} ${jetbrainsMono.variable}`}
     >
       <body className="flex min-h-dvh flex-col">
         <ThemeScript />

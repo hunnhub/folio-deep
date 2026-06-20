@@ -1,6 +1,6 @@
 <svg viewBox="0 0 1200 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The memory hierarchy as a table. From fastest and smallest to slowest and largest: CPU registers about 1 KB at under 1 nanosecond, L1 cache 64 KB at about 1 ns, L2 cache 1 MB at about 4 ns, L3 cache 32 MB at about 15 ns, main memory hundreds of GB at about 100 ns, NVMe SSD a few TB at about 100 microseconds, the next rack over the network at about 500 microseconds, a spinning hard disk seek tens of TB at about 10 milliseconds, and across the world over the network at about 150 milliseconds.">
-  <rect x="0" y="0" width="1200" height="900" fill="#f1e8d8" />
-  <rect x="28" y="28" width="1144" height="844" fill="none" stroke="#d8ccb4" stroke-width="1.5" />
+  <rect x="0" y="0" width="1200" height="900" fill="#f7f5ef" />
+  <rect x="28" y="28" width="1144" height="844" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
 
   <text x="70" y="86" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="29" letter-spacing="1" fill="#26221c">The memory hierarchy</text>
   <text x="70" y="118" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" letter-spacing="1" fill="#6e675b">every step down trades speed for space, and the gaps are enormous</text>
@@ -9,63 +9,72 @@
   <text x="70" y="170" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="2" fill="#a3957c">LAYER</text>
   <text x="522" y="170" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="2" fill="#a3957c">SIZE OR REACH</text>
   <text x="1130" y="170" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="2" fill="#a3957c">TIME TO REACH IT</text>
-  <line x1="70" y1="182" x2="1130" y2="182" stroke="#d8ccb4" stroke-width="1.5" />
+  <line x1="70" y1="182" x2="1130" y2="182" stroke="#e4dfd4" stroke-width="1.5" />
 
   <!-- vertical dividers -->
-  <line x1="482" y1="182" x2="482" y2="856" stroke="#e7ddc8" stroke-width="1" />
-  <line x1="862" y1="182" x2="862" y2="856" stroke="#e7ddc8" stroke-width="1" />
+  <line x1="482" y1="182" x2="482" y2="856" stroke="#ece7dc" stroke-width="1" />
+  <line x1="862" y1="182" x2="862" y2="856" stroke="#ece7dc" stroke-width="1" />
 
   <!-- row separators -->
-  <line x1="70" y1="264" x2="1130" y2="264" stroke="#e7ddc8" stroke-width="1" />
-  <line x1="70" y1="338" x2="1130" y2="338" stroke="#e7ddc8" stroke-width="1" />
-  <line x1="70" y1="412" x2="1130" y2="412" stroke="#e7ddc8" stroke-width="1" />
-  <line x1="70" y1="486" x2="1130" y2="486" stroke="#e7ddc8" stroke-width="1" />
-  <line x1="70" y1="560" x2="1130" y2="560" stroke="#e7ddc8" stroke-width="1" />
-  <line x1="70" y1="634" x2="1130" y2="634" stroke="#e7ddc8" stroke-width="1" />
-  <line x1="70" y1="708" x2="1130" y2="708" stroke="#e7ddc8" stroke-width="1" />
-  <line x1="70" y1="782" x2="1130" y2="782" stroke="#e7ddc8" stroke-width="1" />
+  <line x1="70" y1="264" x2="1130" y2="264" stroke="#ece7dc" stroke-width="1" />
+  <line x1="70" y1="338" x2="1130" y2="338" stroke="#ece7dc" stroke-width="1" />
+  <line x1="70" y1="412" x2="1130" y2="412" stroke="#ece7dc" stroke-width="1" />
+  <line x1="70" y1="486" x2="1130" y2="486" stroke="#ece7dc" stroke-width="1" />
+  <line x1="70" y1="560" x2="1130" y2="560" stroke="#ece7dc" stroke-width="1" />
+  <line x1="70" y1="634" x2="1130" y2="634" stroke="#ece7dc" stroke-width="1" />
+  <line x1="70" y1="708" x2="1130" y2="708" stroke="#ece7dc" stroke-width="1" />
+  <line x1="70" y1="782" x2="1130" y2="782" stroke="#ece7dc" stroke-width="1" />
 
   <!-- Row 1 -->
+  <rect x="44" y="223" width="12" height="12" rx="3" fill="#2f7e63" />
   <text x="70" y="236" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#26221c">CPU registers</text>
   <text x="522" y="236" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#8a8273">about 1 KB</text>
-  <text x="1130" y="237" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" fill="#4a4337">under 1 ns</text>
+  <text x="1130" y="237" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" fill="#2f7e63">under 1 ns</text>
 
   <!-- Row 2 -->
+  <rect x="44" y="297" width="12" height="12" rx="3" fill="#4a8356" />
   <text x="70" y="310" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#26221c">L1 cache</text>
   <text x="522" y="310" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#8a8273">about 64 KB</text>
-  <text x="1130" y="311" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" fill="#4a4337">about 1 ns</text>
+  <text x="1130" y="311" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" fill="#4a8356">about 1 ns</text>
 
   <!-- Row 3 -->
+  <rect x="44" y="371" width="12" height="12" rx="3" fill="#6a8a48" />
   <text x="70" y="384" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#26221c">L2 cache</text>
   <text x="522" y="384" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#8a8273">about 1 MB</text>
-  <text x="1130" y="385" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" fill="#4a4337">about 4 ns</text>
+  <text x="1130" y="385" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" fill="#6a8a48">about 4 ns</text>
 
   <!-- Row 4 -->
+  <rect x="44" y="445" width="12" height="12" rx="3" fill="#84883f" />
   <text x="70" y="458" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#26221c">L3 cache</text>
   <text x="522" y="458" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#8a8273">about 32 MB</text>
-  <text x="1130" y="459" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" fill="#4a4337">about 15 ns</text>
+  <text x="1130" y="459" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" fill="#84883f">about 15 ns</text>
 
   <!-- Row 5 -->
+  <rect x="44" y="519" width="12" height="12" rx="3" fill="#a08338" />
   <text x="70" y="532" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#26221c">Main memory (RAM)</text>
   <text x="522" y="532" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#8a8273">hundreds of GB</text>
-  <text x="1130" y="533" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" fill="#4a4337">about 100 ns</text>
+  <text x="1130" y="533" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" fill="#a08338">about 100 ns</text>
 
   <!-- Row 6 -->
+  <rect x="44" y="593" width="12" height="12" rx="3" fill="#bf7034" />
   <text x="70" y="606" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#26221c">SSD (NVMe)</text>
   <text x="522" y="606" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#8a8273">a few TB</text>
-  <text x="1130" y="607" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" fill="#4a4337">about 100 us</text>
+  <text x="1130" y="607" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" fill="#bf7034">about 100 us</text>
 
   <!-- Row 7 -->
+  <rect x="44" y="667" width="12" height="12" rx="3" fill="#b85a30" />
   <text x="70" y="680" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#26221c">The next rack (network)</text>
   <text x="522" y="680" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#8a8273">same building</text>
-  <text x="1130" y="681" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" fill="#4a4337">about 500 us</text>
+  <text x="1130" y="681" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" fill="#b85a30">about 500 us</text>
 
   <!-- Row 8 -->
+  <rect x="44" y="741" width="12" height="12" rx="3" fill="#a8462a" />
   <text x="70" y="754" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#26221c">Hard disk seek (spinning)</text>
   <text x="522" y="754" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#8a8273">tens of TB</text>
-  <text x="1130" y="755" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" fill="#9c3b27">about 10 ms</text>
+  <text x="1130" y="755" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" fill="#a8462a">about 10 ms</text>
 
   <!-- Row 9 -->
+  <rect x="44" y="815" width="12" height="12" rx="3" fill="#9c3b27" />
   <text x="70" y="828" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#26221c">Across the world (network)</text>
   <text x="522" y="828" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#8a8273">the whole planet</text>
   <text x="1130" y="829" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="21" fill="#9c3b27">about 150 ms</text>

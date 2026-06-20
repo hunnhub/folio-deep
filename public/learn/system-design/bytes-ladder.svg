@@ -1,41 +1,41 @@
 <svg viewBox="0 0 1200 770" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A log-scale ladder of data sizes, each rung about a thousand times the one above it. One byte is a single character. One kilobyte is a short email. One megabyte is about a minute of music. One gigabyte is roughly an hour of video. One terabyte is a laptop's whole drive. One petabyte is where the big platforms live.">
-  <rect x="0" y="0" width="1200" height="770" fill="#f1e8d8" />
-  <rect x="28" y="28" width="1144" height="714" fill="none" stroke="#d8ccb4" stroke-width="1.5" />
+  <rect x="0" y="0" width="1200" height="770" fill="#f7f5ef" />
+  <rect x="28" y="28" width="1144" height="714" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
 
   <text x="70" y="86" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="29" letter-spacing="1" fill="#26221c">Data sizes, byte to petabyte</text>
   <text x="70" y="118" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" letter-spacing="1" fill="#6e675b">each rung is about a thousand times the one above it</text>
 
-  <line x1="440" y1="176" x2="440" y2="704" stroke="#d8ccb4" stroke-width="1.5" />
+  <line x1="440" y1="176" x2="440" y2="704" stroke="#e4dfd4" stroke-width="1.5" />
 
   <!-- Row 0 -->
   <text x="70" y="194" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">One byte</text>
   <text x="70" y="216" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">a single character</text>
-  <rect x="440" y="178" width="8" height="16" rx="4" fill="#4a4337" />
-  <text x="1130" y="203" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">1 byte</text>
+  <rect x="440" y="178" width="8" height="16" rx="4" fill="#2f7e63" />
+  <text x="1130" y="203" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#2f7e63">1 byte</text>
 
   <!-- Row 1 -->
   <text x="70" y="290" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">One kilobyte</text>
   <text x="70" y="312" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">a short email</text>
-  <rect x="440" y="274" width="112" height="16" rx="4" fill="#4a4337" />
-  <text x="1130" y="299" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">1 KB</text>
+  <rect x="440" y="274" width="112" height="16" rx="4" fill="#5f8a4e" />
+  <text x="1130" y="299" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#5f8a4e">1 KB</text>
 
   <!-- Row 2 -->
   <text x="70" y="386" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">One megabyte</text>
   <text x="70" y="408" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">about a minute of music</text>
-  <rect x="440" y="370" width="224" height="16" rx="4" fill="#4a4337" />
-  <text x="1130" y="395" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">1 MB</text>
+  <rect x="440" y="370" width="224" height="16" rx="4" fill="#9a8638" />
+  <text x="1130" y="395" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9a8638">1 MB</text>
 
   <!-- Row 3 -->
   <text x="70" y="482" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">One gigabyte</text>
   <text x="70" y="504" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">roughly an hour of video</text>
-  <rect x="440" y="466" width="336" height="16" rx="4" fill="#4a4337" />
-  <text x="1130" y="491" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">1 GB</text>
+  <rect x="440" y="466" width="336" height="16" rx="4" fill="#bf7034" />
+  <text x="1130" y="491" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#bf7034">1 GB</text>
 
   <!-- Row 4 -->
   <text x="70" y="578" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">One terabyte</text>
   <text x="70" y="600" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">a laptop's whole drive</text>
-  <rect x="440" y="562" width="448" height="16" rx="4" fill="#9c3b27" />
-  <text x="1130" y="587" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">1 TB</text>
+  <rect x="440" y="562" width="448" height="16" rx="4" fill="#b04e2c" />
+  <text x="1130" y="587" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#b04e2c">1 TB</text>
 
   <!-- Row 5 -->
   <text x="70" y="674" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">One petabyte</text>
@@ -43,5 +43,5 @@
   <rect x="440" y="658" width="560" height="16" rx="4" fill="#9c3b27" />
   <text x="1130" y="683" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">1 PB</text>
 
-  <text x="1130" y="730" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#a39a87">bars on a log scale</text>
+  <text x="1130" y="730" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#a39a87">bars on a log scale, coloured small to large</text>
 </svg>

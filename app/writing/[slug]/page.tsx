@@ -98,7 +98,7 @@ export default async function PostPage({ params }: Props) {
                 <TagList tags={post.tags} className="mt-6" />
               )}
 
-              <h1 className="mt-5 text-balance font-display text-[2.2rem] font-medium leading-[1.08] tracking-tight sm:text-[2.9rem]">
+              <h1 className="mt-5 text-balance font-display text-[2.2rem] font-semibold leading-[1.08] tracking-tight sm:text-[2.9rem]">
                 {post.title}
               </h1>
 

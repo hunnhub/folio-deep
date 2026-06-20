@@ -8,8 +8,8 @@
     </marker>
   </defs>
 
-  <rect x="0" y="0" width="1200" height="560" fill="#f1e8d8" />
-  <rect x="28" y="28" width="1144" height="504" fill="none" stroke="#d8ccb4" stroke-width="1.5" />
+  <rect x="0" y="0" width="1200" height="560" fill="#f7f5ef" />
+  <rect x="28" y="28" width="1144" height="504" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
 
   <text x="64" y="86" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="28" letter-spacing="0.5" fill="#26221c">How to actually learn this</text>
   <text x="64" y="118" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#6e675b">you will forget the facts; build the thinking instead</text>
@@ -23,39 +23,39 @@
   </g>
 
   <!-- Card 1 -->
-  <rect x="64" y="196" width="196" height="208" rx="14" fill="#f7efe0" stroke="#d3c6aa" stroke-width="1.6" />
-  <circle cx="100" cy="242" r="21" fill="#9c3b27" />
-  <text x="100" y="249" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#f1e8d8">1</text>
+  <rect x="64" y="196" width="196" height="208" rx="14" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.6" />
+  <circle cx="100" cy="242" r="21" fill="#2f7e63" />
+  <text x="100" y="249" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#faf9f5">1</text>
   <text x="88" y="314" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Pick a real</text>
   <text x="88" y="342" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">system you use</text>
 
   <!-- Card 2 -->
-  <rect x="284" y="196" width="196" height="208" rx="14" fill="#f7efe0" stroke="#d3c6aa" stroke-width="1.6" />
-  <circle cx="320" cy="242" r="21" fill="#9c3b27" />
-  <text x="320" y="249" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#f1e8d8">2</text>
+  <rect x="284" y="196" width="196" height="208" rx="14" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.6" />
+  <circle cx="320" cy="242" r="21" fill="#5f8a4e" />
+  <text x="320" y="249" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#faf9f5">2</text>
   <text x="308" y="314" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Trace one</text>
   <text x="308" y="342" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">request, end</text>
   <text x="308" y="370" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">to end</text>
 
   <!-- Card 3 -->
-  <rect x="504" y="196" width="196" height="208" rx="14" fill="#f7efe0" stroke="#d3c6aa" stroke-width="1.6" />
-  <circle cx="540" cy="242" r="21" fill="#9c3b27" />
-  <text x="540" y="249" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#f1e8d8">3</text>
+  <rect x="504" y="196" width="196" height="208" rx="14" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.6" />
+  <circle cx="540" cy="242" r="21" fill="#9a8638" />
+  <text x="540" y="249" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#faf9f5">3</text>
   <text x="528" y="314" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Ask: why this,</text>
   <text x="528" y="342" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">not that?</text>
 
   <!-- Card 4 -->
-  <rect x="724" y="196" width="196" height="208" rx="14" fill="#f7efe0" stroke="#d3c6aa" stroke-width="1.6" />
-  <circle cx="760" cy="242" r="21" fill="#9c3b27" />
-  <text x="760" y="249" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#f1e8d8">4</text>
+  <rect x="724" y="196" width="196" height="208" rx="14" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.6" />
+  <circle cx="760" cy="242" r="21" fill="#bf7034" />
+  <text x="760" y="249" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#faf9f5">4</text>
   <text x="748" y="314" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Build a tiny</text>
   <text x="748" y="342" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">version</text>
   <text x="748" y="370" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">yourself</text>
 
   <!-- Card 5 -->
-  <rect x="944" y="196" width="196" height="208" rx="14" fill="#f7efe0" stroke="#d3c6aa" stroke-width="1.6" />
+  <rect x="944" y="196" width="196" height="208" rx="14" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.6" />
   <circle cx="980" cy="242" r="21" fill="#9c3b27" />
-  <text x="980" y="249" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#f1e8d8">5</text>
+  <text x="980" y="249" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#faf9f5">5</text>
   <text x="968" y="314" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Break it</text>
   <text x="968" y="342" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">on purpose</text>
 

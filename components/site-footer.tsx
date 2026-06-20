@@ -94,8 +94,8 @@ export function SiteFooter() {
             © {years} {site.name}. All rights reserved.
           </p>
           <p>
-            Designed &amp; built by hand. Set in Fraunces, Newsreader &amp;
-            JetBrains Mono.
+            Designed &amp; built by hand. Set in Hanken Grotesk &amp; JetBrains
+            Mono.
           </p>
         </div>
       </div>

@@ -106,10 +106,9 @@ export default function AboutPage() {
         <p className="text-muted">
           Built with Next.js and React, styled by hand with Tailwind, and
           written in plain Markdown rendered at build time. Set in{" "}
-          <span className="text-ink">Fraunces</span> for display,{" "}
-          <span className="text-ink">Newsreader</span> for reading, and{" "}
-          <span className="text-ink">JetBrains Mono</span> for code. No analytics
-          follow you here.
+          <span className="text-ink">Hanken Grotesk</span> for headings and
+          reading, and <span className="text-ink">JetBrains Mono</span> for code.
+          No analytics follow you here.
         </p>
 
         <p className="!mt-12">

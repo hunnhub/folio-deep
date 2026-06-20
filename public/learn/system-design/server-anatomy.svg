@@ -1,0 +1,85 @@
+<svg viewBox="0 0 1200 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The anatomy of one server. Inside a single machine sit the CPU with its dozens of cores and shared L3 cache (the fastest storage, about one to fifteen nanoseconds), the RAM (hundreds of gigabytes, about 100 nanoseconds), the SSD (terabytes, about 100 microseconds), and the network card or NIC, which is the door to everything else at 10 to 25 gigabits per second. Beyond the machine lies the network: another machine in the same datacenter is about half a millisecond away, and across the world is about 150 milliseconds away. The closer to a core, the faster and smaller the place data can live.">
+  <defs>
+    <marker id="sa-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a8273" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="820" fill="#f7f5ef" />
+  <rect x="28" y="28" width="1144" height="764" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <text x="70" y="86" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="29" letter-spacing="1" fill="#26221c">Anatomy of one server</text>
+  <text x="70" y="118" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" letter-spacing="1" fill="#6e675b">the closer to a core, the faster and smaller the place data can live</text>
+
+  <!-- chassis -->
+  <rect x="70" y="160" width="700" height="580" rx="16" fill="#fdfbf6" stroke="#c9b48f" stroke-width="2" />
+  <text x="92" y="198" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" letter-spacing="2.5" fill="#a3957c">ONE MACHINE</text>
+
+  <!-- CPU package -->
+  <rect x="100" y="220" width="380" height="300" rx="12" fill="#eef3ea" stroke="#6a8a48" stroke-width="1.5" />
+  <text x="120" y="252" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#26221c">CPU</text>
+  <text x="120" y="276" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">dozens of cores, each a few ops per ns</text>
+
+  <!-- cores: 3 x 2 -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">
+    <rect x="120" y="292" width="102" height="72" rx="8" fill="#2f7e63" />
+    <text x="171" y="334" font-size="14" fill="#f1efe7">core</text>
+    <rect x="237" y="292" width="102" height="72" rx="8" fill="#2f7e63" />
+    <text x="288" y="334" font-size="14" fill="#f1efe7">core</text>
+    <rect x="354" y="292" width="102" height="72" rx="8" fill="#2f7e63" />
+    <text x="405" y="334" font-size="14" fill="#f1efe7">core</text>
+    <rect x="120" y="378" width="102" height="72" rx="8" fill="#2f7e63" />
+    <text x="171" y="420" font-size="14" fill="#f1efe7">core</text>
+    <rect x="237" y="378" width="102" height="72" rx="8" fill="#2f7e63" />
+    <text x="288" y="420" font-size="14" fill="#f1efe7">core</text>
+    <rect x="354" y="378" width="102" height="72" rx="8" fill="#2f7e63" />
+    <text x="405" y="420" font-size="14" fill="#f1efe7">core</text>
+  </g>
+  <rect x="120" y="466" width="336" height="36" rx="6" fill="#6a8a48" />
+  <text x="288" y="490" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#f1efe7">shared L3 cache, about 1 to 15 ns</text>
+
+  <!-- RAM -->
+  <rect x="510" y="220" width="240" height="130" rx="12" fill="#f6efdd" stroke="#a08338" stroke-width="1.5" />
+  <rect x="528" y="240" width="12" height="12" rx="3" fill="#a08338" />
+  <text x="550" y="251" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#26221c">RAM</text>
+  <text x="528" y="290" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" fill="#8a8273">hundreds of GB</text>
+  <text x="528" y="320" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#a08338">about 100 ns</text>
+
+  <!-- SSD -->
+  <rect x="510" y="380" width="240" height="130" rx="12" fill="#f6ebdf" stroke="#bf7034" stroke-width="1.5" />
+  <rect x="528" y="400" width="12" height="12" rx="3" fill="#bf7034" />
+  <text x="550" y="411" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#26221c">SSD (NVMe)</text>
+  <text x="528" y="450" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" fill="#8a8273">terabytes</text>
+  <text x="528" y="480" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#bf7034">about 100 us</text>
+
+  <!-- NIC -->
+  <rect x="100" y="545" width="650" height="95" rx="12" fill="#f7e7df" stroke="#b85a30" stroke-width="1.5" />
+  <rect x="122" y="568" width="12" height="12" rx="3" fill="#b85a30" />
+  <text x="146" y="579" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">NIC, the door to everything else</text>
+  <text x="122" y="612" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" fill="#8a8273">10 to 25 Gbps, about 1.25 to 3 GB per second out</text>
+
+  <text x="120" y="690" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" fill="#6e675b">Everything above lives in one box. Crossing the NIC is where real distance begins.</text>
+
+  <!-- arrow out -->
+  <line x1="752" y1="592" x2="798" y2="592" stroke="#8a8273" stroke-width="2" marker-end="url(#sa-arrow)" />
+
+  <!-- network zone -->
+  <rect x="800" y="160" width="330" height="580" rx="16" fill="#9c3b27" fill-opacity="0.05" stroke="#c98f7f" stroke-width="1.5" stroke-dasharray="6 6" />
+  <text x="822" y="198" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" letter-spacing="2.5" fill="#a8462a">BEYOND THE MACHINE</text>
+
+  <rect x="822" y="252" width="12" height="12" rx="3" fill="#b85a30" />
+  <text x="848" y="263" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="17" fill="#26221c">Another machine</text>
+  <text x="822" y="296" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">same datacenter</text>
+  <text x="822" y="324" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#b85a30">about 0.5 ms away</text>
+
+  <rect x="822" y="392" width="12" height="12" rx="3" fill="#9c3b27" />
+  <text x="848" y="403" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="17" fill="#26221c">Across the world</text>
+  <text x="822" y="436" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">the whole planet</text>
+  <text x="822" y="464" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#9c3b27">about 150 ms away</text>
+
+  <line x1="822" y1="520" x2="1108" y2="520" stroke="#d8c4be" stroke-width="1" />
+  <text x="822" y="552" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">leaving the box costs you a</text>
+  <text x="822" y="574" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#8a8273">thousandfold or more in time</text>
+
+  <text x="1130" y="780" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#a39a87">order-of-magnitude times; your exact hardware and cloud will differ</text>
+</svg>

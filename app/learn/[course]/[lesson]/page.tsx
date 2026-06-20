@@ -8,6 +8,7 @@ import {
 import { renderMarkdown } from "@/lib/markdown";
 import { site } from "@/lib/site";
 import { CourseSidebar } from "@/components/course-sidebar";
+import { CourseNavDrawer } from "@/components/course-nav-drawer";
 import { LessonComplete } from "@/components/lesson-complete";
 import { CodeCopyEnhancer } from "@/components/code-copy";
 import { MermaidDiagrams } from "@/components/mermaid-diagrams";
@@ -64,30 +65,30 @@ export default async function LessonPage({ params }: Props) {
     <>
       <ReadingProgress />
 
+      <CourseNavDrawer>
+        <CourseSidebar
+          courseSlug={data.slug}
+          courseTitle={data.title}
+          sections={data.sections}
+          lessonCount={data.lessonCount}
+          variant="drawer"
+        />
+      </CourseNavDrawer>
+
       <div className="mx-auto flex max-w-[105rem] flex-col lg:flex-row">
-        <aside className="hidden shrink-0 lg:block lg:w-[18rem] lg:border-r lg:border-line">
-          <div className="scrollbar-slim sticky top-16 max-h-[calc(100vh-4rem)] overflow-y-auto px-6 py-10">
+        <aside className="hidden shrink-0 lg:block lg:w-60 lg:border-r lg:border-line">
+          <div className="scrollbar-slim sticky top-14 max-h-[calc(100vh-3.5rem)] overflow-y-auto px-5 py-8">
             {sidebar}
           </div>
         </aside>
 
         <div className="min-w-0 flex-1 px-5 sm:px-8 lg:px-12 xl:px-16">
           <article className="mx-auto max-w-3xl py-10 lg:py-16">
-            <details className="group mb-8 rounded-xl border border-line lg:hidden">
-              <summary className="label flex cursor-pointer items-center justify-between px-4 py-3">
-                Guide contents
-                <span aria-hidden className="transition-transform group-open:rotate-180">
-                  ⌄
-                </span>
-              </summary>
-              <div className="border-t border-line p-4">{sidebar}</div>
-            </details>
-
             <header>
               <p className="label">
                 {current.section} · Lesson {index + 1} of {total}
               </p>
-              <h1 className="mt-4 text-balance font-display text-3xl font-medium leading-tight tracking-tight sm:text-[2.5rem]">
+              <h1 className="mt-4 text-balance font-display text-3xl font-semibold leading-tight tracking-tight sm:text-[2.5rem]">
                 {current.title}
               </h1>
               {current.description && (

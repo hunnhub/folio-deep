@@ -1,0 +1,48 @@
+<svg viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reading one box's spec sheet, for a midrange m-series instance. Four specs translate into four ceilings. Thirty-two vCPUs, about sixteen real cores, buy tens of thousands of simple requests per second. One hundred and twenty-eight gigabytes of RAM hold roughly a hundred million small items hot in memory. A few terabytes of NVMe SSD give a hundred thousand or more random reads per second for warm data. A network card rated up to about 12.5 gigabits per second pushes roughly 1.5 gigabytes per second out, the egress ceiling. The smallest ceiling is the one that bites first.">
+  <rect x="0" y="0" width="1200" height="600" fill="#f7f5ef" />
+  <rect x="28" y="28" width="1144" height="544" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <text x="70" y="86" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="29" letter-spacing="1" fill="#26221c">Reading one box's spec sheet</text>
+  <text x="70" y="118" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" letter-spacing="1" fill="#6e675b">a midrange m-series box: each spec is a ceiling on a different kind of work</text>
+
+  <!-- column headers -->
+  <text x="70" y="170" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="2" fill="#a3957c">SPEC</text>
+  <text x="430" y="170" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="2" fill="#a3957c">WHAT IS LISTED</text>
+  <text x="690" y="170" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="2" fill="#a3957c">WHAT IT BUYS YOU</text>
+  <line x1="70" y1="182" x2="1130" y2="182" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- vertical dividers -->
+  <line x1="410" y1="182" x2="410" y2="510" stroke="#ece7dc" stroke-width="1" />
+  <line x1="670" y1="182" x2="670" y2="510" stroke="#ece7dc" stroke-width="1" />
+
+  <!-- row separators -->
+  <line x1="70" y1="264" x2="1130" y2="264" stroke="#ece7dc" stroke-width="1" />
+  <line x1="70" y1="346" x2="1130" y2="346" stroke="#ece7dc" stroke-width="1" />
+  <line x1="70" y1="428" x2="1130" y2="428" stroke="#ece7dc" stroke-width="1" />
+
+  <!-- Row 1: cores -->
+  <rect x="44" y="218" width="12" height="12" rx="3" fill="#2f7e63" />
+  <text x="70" y="230" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#26221c">CPU cores</text>
+  <text x="430" y="230" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#26221c">32 vCPU (~16 cores)</text>
+  <text x="690" y="230" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#6e675b">tens of thousands of simple req/sec</text>
+
+  <!-- Row 2: RAM -->
+  <rect x="44" y="300" width="12" height="12" rx="3" fill="#6a8a48" />
+  <text x="70" y="312" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#26221c">Memory (RAM)</text>
+  <text x="430" y="312" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#26221c">128 GB</text>
+  <text x="690" y="312" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#6e675b">~100 million small items kept hot</text>
+
+  <!-- Row 3: SSD -->
+  <rect x="44" y="382" width="12" height="12" rx="3" fill="#bf7034" />
+  <text x="70" y="394" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#26221c">SSD (NVMe)</text>
+  <text x="430" y="394" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#26221c">a few TB</text>
+  <text x="690" y="394" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#6e675b">100k+ random reads/sec, warm data</text>
+
+  <!-- Row 4: network -->
+  <rect x="44" y="464" width="12" height="12" rx="3" fill="#9c3b27" />
+  <text x="70" y="476" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#26221c">Network (NIC)</text>
+  <text x="430" y="476" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#26221c">up to ~12.5 Gbps</text>
+  <text x="690" y="476" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#6e675b">~1.5 GB/sec out, the egress ceiling</text>
+
+  <text x="1130" y="552" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#a39a87">representative numbers; check your real instance. The smallest ceiling bites first.</text>
+</svg>

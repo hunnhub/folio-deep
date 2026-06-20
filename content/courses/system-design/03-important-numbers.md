@@ -173,7 +173,7 @@ Two delightful asides, because numbers should occasionally be fun. A year is alm
 Two more adjustments turn these clean averages into something honest, because real traffic is neither flat nor symmetric:
 
 - **Peak is not average.** Traffic follows the sun and the clock; people pile in at lunch and in the evening and vanish at 4am. Your peak second can be several times your average second, so size for the peak. A common, crude move is to assume peak is two to three times average, or that most of a day's traffic lands in a handful of busy hours, then design for that.
-- **Reads usually dwarf writes.** Most consumer systems are read-heavy, often by a factor of 100 to 1 or more: far more people view a photo than post one. That ratio is why so much of this guide obsesses over the read path, and why caching, the very next lesson, is the highest-leverage tool you have.
+- **Reads usually dwarf writes.** Most consumer systems are read-heavy, often by a factor of 100 to 1 or more: far more people view a photo than post one. That ratio is why so much of this guide obsesses over the read path, and why caching, a couple of lessons on, is the highest-leverage tool you have.
 
 ## Availability: what the nines actually cost
 
@@ -224,7 +224,7 @@ Let me put all of it to work on one concrete problem, because the numbers only b
 
 **Finally bandwidth, the silent killer.** Serving 100,000 photo reads a second at 2 MB each is about 200 GB per second flowing out. A single server with a 10 Gbps card pushes only about 1.25 GB per second, so you would need on the order of 160 servers just to move the bytes, and that is before you have rendered anything. No sane team serves that from its own machines; it serves it from a CDN that caches the photos close to users. The bandwidth number did not suggest a CDN, it mandated one.
 
-Look at what just happened. Four short calculations, using nothing but the anchors in this lesson, and the architecture announced itself: object storage for the blobs, a sharded database for the lightweight metadata, aggressive caching on a read path that outweighs writes 50 to 1, and a CDN that is non-negotiable. We have not committed to a single specific technology, and we already know the shape of the system and where it will hurt. That is the entire payoff of carrying these numbers around, and it is the same muscle the [worked URL shortener](/learn/system-design/07-url-shortener) at the end of this guide leans on.
+Look at what just happened. Four short calculations, using nothing but the anchors in this lesson, and the architecture announced itself: object storage for the blobs, a sharded database for the lightweight metadata, aggressive caching on a read path that outweighs writes 50 to 1, and a CDN that is non-negotiable. We have not committed to a single specific technology, and we already know the shape of the system and where it will hurt. That is the entire payoff of carrying these numbers around, and it is the same muscle the [worked URL shortener](/learn/system-design/08-url-shortener) at the end of this guide leans on.
 
 ## What to actually keep in your head
 
@@ -250,4 +250,4 @@ Everything here is order-of-magnitude and everything here drifts as hardware imp
 - **[The Datacenter as a Computer](https://www.morganclaypool.com/doi/10.2200/S00874ED3V01Y201809CAC046)** by Barroso, Clidaras, and Holzle (free book). Where these hardware realities come from, written by the people who built the machines.
 - **Systems Performance** by Brendan Gregg (book). The deep version of "how fast is this really," for when you want to measure rather than estimate.
 
-That is the feel for scale. You now have the anchors, the ratios, and the one or two tricks that regenerate the rest, plus a worked example of the whole thing turning requirements into an architecture. The recurring theme was that reads outnumber writes and that touching memory beats touching anything else by a thousandfold, which is precisely why the next lesson is about the single highest-leverage tool those two facts hand you: [Caching](/learn/system-design/04-caching).
+That is the feel for scale. You now have the anchors, the ratios, and the one or two tricks that regenerate the rest, plus a worked example of the whole thing turning requirements into an architecture. The recurring theme was that reads outnumber writes and that touching memory beats touching anything else by a thousandfold. Before you can exploit that with caches and replicas, it helps to open up the machine itself and see where all of these numbers physically live, which is exactly what the next lesson does: [Anatomy of a Single Machine](/learn/system-design/04-single-machine).

@@ -2,10 +2,10 @@
 
 /*
   ── Design language ────────────────────────────────────────────────────────
-  "The Quiet Study": a print-inspired reading environment. Warm paper in the
-  light theme, warm ink in the dark. Type does the work; colour is rationed.
-  Three voices: Fraunces (display), Newsreader (reading), JetBrains Mono
-  (the technical register: labels, dates, code).
+  "The Quiet Study": a calm reading environment. A near-white, barely-warm
+  paper in the light theme, warm charcoal in the dark. Type does the work;
+  colour is rationed. Two voices: Hanken Grotesk (display and reading) and
+  JetBrains Mono (the technical register: labels, dates, code).
   Tokens are raw CSS variables that swap per theme; Tailwind utilities are
   mapped to them inline so `bg-paper`, `text-ink`, etc. follow the theme.
 */
@@ -23,44 +23,48 @@
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
 
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  --font-serif: var(--font-newsreader), Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: var(--font-hanken), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-hanken), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
 
   --tracking-label: 0.14em;
 }
 
 :root {
-  --paper: #fbf8f1;
-  --surface: #f3ecde;
-  --ink: #211e1a;
-  --muted: #6e675b;
-  --faint: #9a9081;
-  --line: #e7dfce;
-  --line-strong: #d6cab2;
+  --paper: #faf9f5;
+  --surface: #f0eee6;
+  --ink: #1f1e1b;
+  --muted: #6b6760;
+  --faint: #9b968b;
+  --line: #eae7df;
+  --line-strong: #dbd7cc;
   --accent: #9c3b27;
   --accent-strong: #7f2e1d;
 
-  --code-bg: #f4eede;
-  --code-line: #e3d9c5;
-  --selection: rgba(156, 59, 39, 0.16);
+  --code-bg: #f4f2ea;
+  --code-line: #e6e2d8;
+  --selection: rgba(156, 59, 39, 0.14);
 
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --paper: #15130d;
-  --surface: #1d1a13;
-  --ink: #ece5d6;
-  --muted: #a39a87;
-  --faint: #7b7363;
-  --line: #2a261d;
-  --line-strong: #3a3427;
+  --paper: #1a1916;
+  --surface: #232220;
+  --ink: #ecebe5;
+  --muted: #a29e94;
+  --faint: #767269;
+  --line: #2c2a26;
+  --line-strong: #3b3934;
   --accent: #e0875c;
   --accent-strong: #ec9a72;
 
-  --code-bg: #1a1812;
-  --code-line: #2c271d;
+  --code-bg: #201f1c;
+  --code-line: #2e2c28;
   --selection: rgba(224, 135, 92, 0.22);
 
   color-scheme: dark;
@@ -82,22 +86,22 @@
   body {
     background-color: var(--paper);
     color: var(--ink);
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-size: 1.0625rem;
-    line-height: 1.65;
+    line-height: 1.6;
     font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     /* A barely-there paper grain so flat colour never feels like a screen. */
     background-image: radial-gradient(
-      var(--grain, rgba(120, 100, 70, 0.02)) 0.5px,
+      var(--grain, rgba(92, 88, 80, 0.014)) 0.5px,
       transparent 0.5px
     );
     background-size: 3px 3px;
   }
 
   [data-theme="dark"] body {
-    --grain: rgba(255, 240, 210, 0.012);
+    --grain: rgba(255, 250, 242, 0.01);
   }
 
   ::selection {
@@ -120,9 +124,9 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 560;
-    letter-spacing: -0.012em;
-    line-height: 1.12;
+    font-weight: 600;
+    letter-spacing: -0.018em;
+    line-height: 1.14;
   }
 
   /* Honour readers who ask for less motion. */
@@ -222,9 +226,9 @@
 /* ── Reading column: bespoke typography for rendered Markdown ─────────────── */
 
 .prose {
-  font-family: var(--font-serif);
-  font-size: 1.1875rem;
-  line-height: 1.72;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.7;
   color: var(--ink);
   font-optical-sizing: auto;
   hanging-punctuation: first last;
@@ -252,7 +256,8 @@
 }
 
 .prose strong {
-  font-weight: 640;
+  font-weight: 680;
+  color: var(--ink);
 }
 
 .prose em {
@@ -565,7 +570,7 @@ figure[data-rehype-pretty-code-figure]:hover .code-copy,
 .portrait {
   position: relative;
   overflow: hidden;
-  background-color: #f4eede;
+  background-color: #f0eee6;
 }
 .portrait > img {
   display: block;
