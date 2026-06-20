@@ -58,7 +58,7 @@
   <text x="146" y="579" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">NIC, the door to everything else</text>
   <text x="122" y="612" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" fill="#8a8273">10 to 25 Gbps, about 1.25 to 3 GB per second out</text>
 
-  <text x="120" y="690" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" fill="#6e675b">Everything above lives in one box. Crossing the NIC is where real distance begins.</text>
+  <text x="120" y="690" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" fill="#6e675b">Everything here lives in one box. Past the NIC, real distance begins.</text>
 
   <!-- arrow out -->
   <line x1="752" y1="592" x2="798" y2="592" stroke="#8a8273" stroke-width="2" marker-end="url(#sa-arrow)" />
