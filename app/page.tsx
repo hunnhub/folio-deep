@@ -7,6 +7,119 @@ import { profile } from "@/lib/profile";
 import { isLearnDiscoverable } from "@/lib/learn-visibility";
 import { PostList } from "@/components/post-list";
 import { GuideCard } from "@/components/guide-card";
+import { TechBadge } from "@/components/tech-badge";
+
+type TechLogo = { src?: string; slug?: string; color?: string; fallback: string };
+
+const techLogos = {
+  React: { slug: "react", color: "61DAFB", fallback: "R" },
+  "Next.js": { slug: "nextdotjs", color: "111111", fallback: "N" },
+  TypeScript: { slug: "typescript", color: "3178C6", fallback: "TS" },
+  Vue: { slug: "vuedotjs", color: "4FC08D", fallback: "V" },
+  "Redux Toolkit": { slug: "redux", color: "764ABC", fallback: "RT" },
+  "Tailwind CSS": { slug: "tailwindcss", color: "06B6D4", fallback: "TW" },
+  "Node.js": { slug: "nodedotjs", color: "5FA04E", fallback: "JS" },
+  Express: { slug: "express", color: "111111", fallback: "EX" },
+  FastAPI: { slug: "fastapi", color: "009688", fallback: "FA" },
+  "Java / Spring Boot": { slug: "springboot", color: "6DB33F", fallback: "SB" },
+  "REST APIs": { fallback: "API" },
+  PostgreSQL: { slug: "postgresql", color: "4169E1", fallback: "PG" },
+  MongoDB: { slug: "mongodb", color: "47A248", fallback: "DB" },
+  MySQL: { slug: "mysql", color: "4479A1", fallback: "SQL" },
+  Redis: { slug: "redis", color: "FF4438", fallback: "R" },
+  Prisma: { slug: "prisma", color: "2D3748", fallback: "P" },
+  "GPT-4": {
+    src: "https://upload.wikimedia.org/wikipedia/commons/4/4d/OpenAI_Logo.svg",
+    fallback: "AI",
+  },
+  Claude: { slug: "anthropic", color: "191919", fallback: "C" },
+  Gemini: { slug: "googlegemini", color: "8E75B2", fallback: "G" },
+  LangChain: { slug: "langchain", color: "1C3C3C", fallback: "LC" },
+  RAG: { fallback: "RAG" },
+  "Fine-tuning": { fallback: "FT" },
+  AWS: {
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+    fallback: "AWS",
+  },
+  Docker: { slug: "docker", color: "2496ED", fallback: "D" },
+  Nginx: { slug: "nginx", color: "009639", fallback: "NX" },
+  "GitHub Actions": { slug: "githubactions", color: "2088FF", fallback: "GA" },
+  "CI/CD": { fallback: "CI" },
+} satisfies Record<string, TechLogo>;
+
+const companyLogos = {
+  "Zendev Studios Pvt Ltd": {
+    src: "/zendev.webp",
+    alt: "Zendev Studios logo",
+    frameClassName: "h-20 w-36 bg-black p-3",
+    imageClassName: "h-full w-auto object-contain",
+  },
+  "Enfusionize AI": {
+    src: "/enfusionize.gif",
+    alt: "Enfusionize AI logo",
+    frameClassName: "h-20 w-36 bg-black px-3",
+    imageClassName: "h-auto w-full object-contain",
+  },
+  "enfusionize\u2122 | AI Launch and Revenue Systems": {
+    src: "/enfusionize.gif",
+    alt: "enfusionize AI Launch and Revenue Systems logo",
+    frameClassName: "h-20 w-36 bg-black px-3",
+    imageClassName: "h-auto w-full object-contain",
+  },
+} satisfies Record<
+  string,
+  { src: string; alt: string; frameClassName: string; imageClassName: string }
+>;
+
+function initials(name: string) {
+  return name
+    .split(/[\s./+-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+}
+
+function CompanyLogo({ company }: { company: string }) {
+  const logo = companyLogos[company as keyof typeof companyLogos];
+
+  return (
+    <div
+      className={`flex shrink-0 items-center justify-center rounded-lg border border-line shadow-[0_1px_0_rgba(31,30,27,0.08)] ${
+        logo?.frameClassName ?? "h-20 w-20 bg-paper"
+      }`}
+    >
+      {logo ? (
+        <Image
+          src={logo.src}
+          alt={logo.alt}
+          width={176}
+          height={80}
+          className={logo.imageClassName}
+          unoptimized={logo.src.endsWith(".gif")}
+        />
+      ) : (
+        <span className="font-display text-base font-semibold text-faint">
+          {initials(company)}
+        </span>
+      )}
+    </div>
+  );
+}
+
+function ComsatsLogo() {
+  return (
+    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-line bg-white p-1 shadow-[0_1px_0_rgba(31,30,27,0.08)]">
+      <Image
+        src="/comsats.jpeg"
+        alt="COMSATS University Islamabad logo"
+        width={80}
+        height={80}
+        className="h-full w-full rounded-full object-cover"
+      />
+    </div>
+  );
+}
 
 export default function HomePage() {
   const posts = getAllPosts();
@@ -45,6 +158,12 @@ export default function HomePage() {
           </h1>
           <p className="label mt-3 text-[0.78rem]">
             {profile.role} · {profile.focus}
+          </p>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+            Also known as{" "}
+            <span className="text-ink">Deepak Khatri</span>, from Pakistan, with
+            a CS background from{" "}
+            <span className="text-ink">COMSATS University Islamabad</span>.
           </p>
 
           <div className="mt-6 space-y-4 font-serif text-lg leading-relaxed text-muted">
@@ -93,14 +212,21 @@ export default function HomePage() {
                 {group.group}
               </dt>
               <dd className="flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-line px-3 py-1 text-sm text-muted"
-                  >
-                    {item}
-                  </span>
-                ))}
+                {group.items.map((item) => {
+                  const logo: TechLogo | undefined =
+                    techLogos[item as keyof typeof techLogos];
+
+                  return (
+                    <TechBadge
+                      key={item}
+                      name={item}
+                      src={logo?.src}
+                      slug={logo?.slug}
+                      color={logo?.color}
+                      fallback={logo?.fallback ?? initials(item)}
+                    />
+                  );
+                })}
               </dd>
             </div>
           ))}
@@ -161,34 +287,99 @@ export default function HomePage() {
 
       {/* Experience */}
       <section className="border-b border-line py-12 sm:py-16">
-        <h2 className="label mb-8">Experience</h2>
-        <div className="space-y-8">
+        <div className="mb-9 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 className="label">Experience</h2>
+            <p className="mt-3 max-w-2xl font-display text-2xl font-medium leading-tight text-ink">
+              Product engineering across SaaS, AI workflows, and production
+              systems.
+            </p>
+          </div>
+          <p className="label text-faint">{profile.yearsExperience}</p>
+        </div>
+        <div className="divide-y divide-line border-y border-line">
           {profile.experience.map((job) => (
-            <div
+            <article
               key={job.company}
-              className="grid gap-x-8 gap-y-1.5 sm:grid-cols-[10rem_1fr]"
+              className="grid gap-6 py-8 sm:grid-cols-[10rem_1fr] sm:gap-10"
             >
-              <p className="label pt-1 text-faint">{job.period}</p>
-              <div>
-                <h3 className="font-display text-lg text-ink">
-                  {job.role},{" "}
-                  <span className="text-muted">{job.company}</span>
+              <div className="flex items-start justify-between gap-4 sm:block">
+                <CompanyLogo company={job.company} />
+                <div className="mt-1 text-right sm:mt-4 sm:text-left">
+                  <p className="label text-faint">{job.employmentType}</p>
+                  <p className="label mt-1 text-faint">{job.duration}</p>
+                </div>
+              </div>
+              <div className="min-w-0">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+                  <div>
+                    <h3 className="font-display text-2xl font-medium leading-tight text-ink">
+                      {job.company}
+                    </h3>
+                    <p className="mt-1 text-sm font-medium text-muted">
+                      {job.employmentType} / {job.duration}
+                    </p>
+                    {"location" in job && job.location && (
+                      <p className="mt-1 text-sm text-faint">{job.location}</p>
+                    )}
+                  </div>
+                  <p className="label text-faint">{job.period}</p>
+                </div>
+
+                <div className="mt-6 space-y-8">
+                  {job.roles.map((role) => (
+                    <section
+                      key={`${job.company}-${role.role}`}
+                      className="border-l border-line pl-5"
+                    >
+                      <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                        <h4 className="font-display text-xl font-medium leading-tight text-ink">
+                          {role.role}
+                        </h4>
+                        <p className="label text-faint">
+                          {role.period} / {role.duration}
+                        </p>
+                      </div>
+                      <ul className="mt-4 grid gap-2 text-sm leading-6 text-muted lg:grid-cols-2">
+                        {role.bullets.map((bullet) => (
+                          <li key={bullet} className="flex gap-2">
+                            <span
+                              aria-hidden
+                              className="mt-[0.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent/70"
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+          <article className="grid gap-6 py-8 sm:grid-cols-[10rem_1fr] sm:gap-10">
+            <div className="flex items-start justify-between gap-4 sm:block">
+              <ComsatsLogo />
+              <p className="label mt-1 text-right text-faint sm:mt-4 sm:text-left">
+                {profile.education.period}
+              </p>
+            </div>
+            <div className="min-w-0 pt-0.5">
+              <div className="flex flex-col gap-1">
+                <h3 className="font-display text-2xl font-medium leading-tight text-ink">
+                  {profile.education.degree}
                 </h3>
-                <p className="mt-1.5 max-w-2xl leading-relaxed text-muted">
-                  {job.summary}
+                <p className="text-base font-medium text-muted">
+                  {profile.education.school}
                 </p>
               </div>
+              <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">
+                Computer Science foundation from COMSATS University Islamabad,
+                with the portfolio work focused on full-stack systems, AI
+                products, and production engineering.
+              </p>
             </div>
-          ))}
-          <div className="grid gap-x-8 gap-y-1.5 sm:grid-cols-[10rem_1fr]">
-            <p className="label pt-1 text-faint">{profile.education.period}</p>
-            <div>
-              <h3 className="font-display text-lg text-ink">
-                {profile.education.degree}
-              </h3>
-              <p className="mt-1.5 text-muted">{profile.education.school}</p>
-            </div>
-          </div>
+          </article>
         </div>
       </section>
 

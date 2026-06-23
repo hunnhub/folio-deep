@@ -6,7 +6,7 @@ import { Monogram } from "./monogram";
 
 export function SiteFooter() {
   const now = new Date().getUTCFullYear();
-  const years = now > site.startYear ? `${site.startYear}–${now}` : `${now}`;
+  const years = now > site.startYear ? `${site.startYear}-${now}` : `${now}`;
 
   const navigate = [{ href: "/", label: "Home" }, ...getPrimaryNav()];
   const elsewhere = [
@@ -16,48 +16,52 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="mt-24 border-t border-line sm:mt-32">
+    <footer className="mt-24 border-t border-line bg-surface/45 sm:mt-32">
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
-        {/* Contact call to action */}
-        <div className="grid gap-6 border-b border-line py-12 sm:grid-cols-[1fr_auto] sm:items-end sm:py-16">
+        <div className="grid gap-8 border-b border-line py-12 sm:grid-cols-[1.35fr_0.9fr] sm:items-center sm:py-16">
           <div>
-            <p className="label mb-3">Get in touch</p>
-            <h2 className="max-w-md text-balance font-display text-2xl font-medium tracking-tight sm:text-[1.9rem]">
-              Have something to build, or just want to talk shop?
+            <p className="label mb-3">Available for select work</p>
+            <h2 className="max-w-2xl text-balance font-display text-3xl font-medium leading-tight tracking-tight text-ink sm:text-4xl">
+              Building a product, AI workflow, or engineering system that needs
+              a careful pair of hands?
             </h2>
           </div>
-          <a
-            href={`mailto:${site.author.email}`}
-            className="group inline-flex items-center gap-2 self-start sm:self-auto"
-          >
-            <span className="border-b border-accent pb-0.5 font-display text-lg text-ink">
-              Start a conversation
-            </span>
-            <span
-              aria-hidden
-              className="text-accent transition-transform duration-200 group-hover:translate-x-1"
+          <div className="space-y-4 sm:justify-self-end">
+            <a
+              href={`mailto:${site.author.email}`}
+              className="inline-flex w-full items-center justify-between gap-4 rounded-md border border-line-strong bg-paper px-4 py-3 font-display text-ink transition-colors hover:border-accent sm:w-72"
             >
-              →
-            </span>
-          </a>
+              <span>Start a conversation</span>
+              <span aria-hidden className="text-accent">
+                -&gt;
+              </span>
+            </a>
+            <p className="max-w-xs text-sm leading-relaxed text-muted">
+              Based in {profile.location}. Working across full-stack products,
+              AI systems, and production delivery.
+            </p>
+          </div>
         </div>
 
-        {/* Columns */}
-        <div className="grid gap-10 py-12 sm:grid-cols-[1.6fr_1fr_1fr]">
-          <div className="space-y-4">
-            <div className="flex items-center gap-2.5">
-              <Monogram className="h-7 w-7" />
-              <span className="font-display text-lg text-ink">{site.name}</span>
+        <div className="grid gap-10 py-10 sm:grid-cols-[1.4fr_1fr_1fr] sm:py-12">
+          <div>
+            <div className="mb-4 flex items-center gap-3">
+              <Monogram className="h-9 w-9" />
+              <div>
+                <p className="font-display text-lg font-medium text-ink">
+                  {site.name}
+                </p>
+                <p className="label text-faint">{profile.role}</p>
+              </div>
             </div>
-            <p className="max-w-xs text-sm leading-relaxed text-muted">
+            <p className="max-w-sm text-sm leading-relaxed text-muted">
               {site.tagline}
             </p>
-            <p className="label text-faint">{profile.location}</p>
           </div>
 
           <nav aria-label="Footer">
-            <p className="label mb-4">Navigate</p>
-            <ul className="space-y-2.5 text-sm text-muted">
+            <p className="label mb-4">Explore</p>
+            <ul className="grid grid-cols-2 gap-x-5 gap-y-2.5 text-sm text-muted sm:grid-cols-1">
               {navigate.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -72,8 +76,8 @@ export function SiteFooter() {
           </nav>
 
           <div>
-            <p className="label mb-4">Elsewhere</p>
-            <ul className="space-y-2.5 text-sm text-muted">
+            <p className="label mb-4">Connect</p>
+            <ul className="grid grid-cols-2 gap-x-5 gap-y-2.5 text-sm text-muted sm:grid-cols-1">
               {elsewhere.map((item) => (
                 <li key={item.href}>
                   <a
@@ -89,15 +93,11 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* Baseline */}
-        <div className="flex flex-col gap-2 border-t border-line py-7 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 border-t border-line py-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {years} {site.name}. All rights reserved.
+            &copy; {years} {site.name}. All rights reserved.
           </p>
-          <p>
-            Designed &amp; built by hand. Set in Hanken Grotesk &amp; JetBrains
-            Mono.
-          </p>
+          <p>Next.js, Markdown, and a stubborn preference for fast pages.</p>
         </div>
       </div>
     </footer>

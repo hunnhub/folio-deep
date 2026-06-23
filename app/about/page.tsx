@@ -5,12 +5,12 @@ import { profile } from "@/lib/profile";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `About ${site.author.name}, a software engineer in ${profile.location} working across full-stack web and AI systems.`,
+  description: `About ${site.author.name}, also known as Deepak Khatri: a software engineer from Pakistan, COMSATS University Islamabad CS graduate, and full-stack AI systems developer.`,
   alternates: { canonical: "/about" },
   openGraph: {
     type: "profile",
     title: `About · ${site.name}`,
-    description: `About ${site.author.name}, software engineer and writer.`,
+    description: `About ${site.author.name}, software engineer from Pakistan and COMSATS University Islamabad graduate.`,
     url: "/about",
   },
 };
@@ -29,12 +29,15 @@ export default function AboutPage() {
       <div className="max-w-2xl space-y-6 py-12 font-serif text-lg leading-relaxed text-ink sm:py-14">
         <p>
           For the last {profile.yearsExperience} I&rsquo;ve been shipping web
-          products and AI-powered SaaS, working from {profile.location}. I like
-          owning things end to end: sketching the architecture, designing the
-          API, building the interface, and then living with it in production and
-          making it faster. The work I&rsquo;m proudest of tends to be the kind
-          real people use every day, from trading terminals to enterprise
-          systems serving tens of thousands of users.
+          products and AI-powered SaaS, working from {profile.location}. I
+          studied computer science at COMSATS University Islamabad, and I use
+          the fuller name Deepak Kumar Khatri here so my work is easier to
+          distinguish from other Deepak Kumars. I like owning things end to end:
+          sketching the architecture, designing the API, building the interface,
+          and then living with it in production and making it faster. The work
+          I&rsquo;m proudest of tends to be the kind real people use every day,
+          from trading terminals to enterprise systems serving tens of thousands
+          of users.
         </p>
         <p>
           I genuinely enjoy both halves of the stack. On the frontend I care
@@ -56,11 +59,12 @@ export default function AboutPage() {
           What I&rsquo;m doing now
         </h2>
         <p>
-          I&rsquo;m a {profile.experience[0].role} at{" "}
-          {profile.experience[0].company}, building AI-powered SaaS that serves
-          around 40,000 daily users. Before that I led an AI engineering team for
-          US clients, designing retrieval pipelines and fine-tuned models. You
-          can see the details on my{" "}
+          I&rsquo;m a {profile.experience[0].roles[0].role} at{" "}
+          {profile.experience[0].company}, leading scalable systems for prop
+          firm platforms and CRM products used by high-traffic businesses.
+          Before that I led an AI engineering team for US clients, designing
+          retrieval pipelines and fine-tuned models. You can see the details on
+          my{" "}
           <a href={profile.resumeUrl} className="link text-ink">
             resume
           </a>

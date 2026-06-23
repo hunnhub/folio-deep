@@ -15,23 +15,34 @@ export const site = {
   url: siteUrl,
 
   /** The publication's name. */
-  name: "Deepak Kumar",
+  name: "Deepak Kumar Khatri",
+
+  /** Search/entity aliases that should point back to the same person. */
+  aliases: [
+    "Deepak Khatri",
+    "Deepak Kumar",
+    "Deepak Kumar Khatri",
+    "Deepak from Pakistan",
+    "Deepak from COMSATS Islamabad",
+    "Deepak from COMSATS ISB",
+  ],
 
   /** A short, specific line that sits under the name. Not marketing copy. */
-  tagline: "Software engineer building full-stack products and the AI systems behind them.",
+  tagline:
+    "Software engineer from Pakistan building full-stack products and AI systems.",
 
   /** Used for meta descriptions and the home intro. Written, not generated-sounding. */
   description:
-    "Deepak Kumar is a software engineer in Karachi focused on full-stack web and AI systems. Part portfolio, part notebook: selected work, plus essays on engineering, systems, and the things he keeps learning.",
+    "Deepak Kumar Khatri, also known as Deepak Khatri, is a software engineer from Pakistan and COMSATS University Islamabad CS graduate focused on full-stack web and AI systems.",
 
   /** Default social card language. */
   locale: "en_US",
   lang: "en",
 
   author: {
-    name: "Deepak Kumar",
+    name: "Deepak Kumar Khatri",
     /** How the name is signed at the foot of an essay. */
-    shortName: "Deepak",
+    shortName: "Deepak Khatri",
     email: "khatrideepak112@gmail.com",
     url: siteUrl,
     jobTitle: "Software Engineer",

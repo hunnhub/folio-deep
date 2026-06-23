@@ -17,14 +17,36 @@ export function personSchema() {
     "@type": "Person",
     "@id": personId,
     name: site.author.name,
+    alternateName: site.aliases,
+    description: site.description,
+    disambiguatingDescription:
+      "Deepak Kumar Khatri, also known as Deepak Khatri, is a Pakistan-based full-stack and AI systems software engineer educated at COMSATS University Islamabad.",
     url: site.url,
     email: site.author.email,
     jobTitle: site.author.jobTitle,
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "COMSATS University Islamabad",
+    },
+    nationality: {
+      "@type": "Country",
+      name: "Pakistan",
+    },
     address: {
       "@type": "PostalAddress",
       addressLocality: "Karachi",
       addressCountry: "PK",
     },
+    knowsAbout: [
+      "Full-stack software engineering",
+      "AI systems",
+      "React",
+      "Next.js",
+      "Node.js",
+      "LangChain",
+      "Retrieval augmented generation",
+      "System design",
+    ],
     sameAs: [`https://github.com/${site.author.github}`],
   };
 }
@@ -35,6 +57,7 @@ export function websiteSchema() {
     "@id": websiteId,
     url: site.url,
     name: site.name,
+    alternateName: site.aliases,
     description: site.description,
     inLanguage: site.lang,
     publisher: { "@id": personId },

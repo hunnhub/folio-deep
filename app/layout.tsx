@@ -26,7 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · Software Engineer & AI Systems Developer`,
+    default: `${site.name} · Software Engineer from Pakistan`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
@@ -36,6 +36,16 @@ export const metadata: Metadata = {
   publisher: site.author.name,
   keywords: [
     site.author.name,
+    ...site.aliases,
+    "Deepak Khatri software engineer",
+    "Deepak Kumar Khatri portfolio",
+    "Deepak Kumar Khatri COMSATS",
+    "Deepak Khatri Pakistan",
+    "Deepak COMSATS Islamabad",
+    "COMSATS University Islamabad",
+    "COMSATS ISB",
+    "Pakistan software engineer",
+    "Islamabad software engineer",
     "software engineer",
     "full-stack developer",
     "AI engineer",
@@ -45,7 +55,9 @@ export const metadata: Metadata = {
     "LangChain",
     "RAG",
     "system design",
+    "Islamabad",
     "Karachi",
+    "Pakistan",
   ],
   category: "technology",
   alternates: {
@@ -57,7 +69,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} · Software Engineer & AI Systems Developer`,
+    title: `${site.name} · Software Engineer from Pakistan`,
     description: site.description,
     url: site.url,
     locale: site.locale,
