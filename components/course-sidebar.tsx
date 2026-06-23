@@ -86,7 +86,7 @@ export function CourseSidebar({
                       )}
                       <span
                         aria-hidden
-                        className={`shrink-0 font-mono tabular-nums ${
+                        className={`shrink-0 tabular-nums ${
                           drawer ? "w-5 text-[0.68rem]" : "w-5 text-[0.62rem]"
                         } ${
                           finished ? "text-accent" : "text-faint"

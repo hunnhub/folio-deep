@@ -1,30 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 
 /**
- * The course contents on small screens: a left slide-out drawer, opened from
- * the menu button in the header (see `course-nav-button.tsx`, which dispatches
- * the `course-nav:open` event). Hidden entirely at `lg` and up, where the
- * static sidebar rail takes over. The drawer holds whatever sidebar is passed
- * as children.
+ * The course contents on small screens: a left slide-out drawer. Hidden
+ * entirely at `lg` and up, where the static sidebar rail takes over.
  */
 export function CourseNavDrawer({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-
-  // Close when the route changes (i.e. the reader tapped a lesson).
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
-  // Listen for the header button.
-  useEffect(() => {
-    const onOpen = () => setOpen(true);
-    window.addEventListener("course-nav:open", onOpen);
-    return () => window.removeEventListener("course-nav:open", onOpen);
-  }, []);
 
   // While open: lock body scroll and close on Escape.
   useEffect(() => {
@@ -42,7 +25,28 @@ export function CourseNavDrawer({ children }: { children: React.ReactNode }) {
   }, [open]);
 
   return (
-    <div className="lg:hidden" aria-hidden={!open}>
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label="Open guide contents"
+        className="fixed left-3 top-16 z-50 grid h-9 w-9 place-items-center rounded-md border border-line bg-paper text-muted shadow-sm transition-colors hover:border-line-strong hover:text-ink lg:hidden"
+      >
+        <svg
+          width="19"
+          height="19"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          aria-hidden="true"
+        >
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+      </button>
+
+      <div className="lg:hidden" aria-hidden={!open}>
       {/* Backdrop */}
       <div
         onClick={() => setOpen(false)}
@@ -86,6 +90,7 @@ export function CourseNavDrawer({ children }: { children: React.ReactNode }) {
           {children}
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

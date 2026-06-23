@@ -5,6 +5,7 @@ import { getAllCourses, getCourse } from "@/lib/courses";
 import { CourseOverviewProgress } from "@/components/course-overview-progress";
 import { JsonLd } from "@/components/json-ld";
 import { site, absoluteUrl } from "@/lib/site";
+import { isLearnOff } from "@/lib/learn-visibility";
 
 export const dynamicParams = false;
 
@@ -32,6 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CoursePage({ params }: Props) {
+  if (isLearnOff()) notFound();
+
   const { course } = await params;
   const data = getCourse(course);
   if (!data) notFound();

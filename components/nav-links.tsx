@@ -2,24 +2,39 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { site } from "@/lib/site";
 
-export function NavLinks() {
+type NavItem = {
+  href: string;
+  label: string;
+};
+
+type ReadingRoute = {
+  segment: string;
+  depth: number;
+};
+
+export function NavLinks({
+  items,
+  readingRoutes,
+}: {
+  items: readonly NavItem[];
+  readingRoutes: readonly ReadingRoute[];
+}) {
   const pathname = usePathname();
 
   // On a focused reading page (a single essay or a course lesson) the primary
   // nav is hidden so nothing pulls the reader away mid-article. The wordmark
   // (home) and the in-page back links are enough to get out.
   const segments = pathname.split("/").filter(Boolean);
-  const isReading =
-    (segments[0] === "writing" && segments.length === 2) ||
-    (segments[0] === "learn" && segments.length === 3);
+  const isReading = readingRoutes.some(
+    (route) => segments[0] === route.segment && segments.length === route.depth
+  );
   if (isReading) return null;
 
   return (
     <>
       <ul className="flex items-center gap-1 sm:gap-4">
-        {site.nav.map((item) => {
+        {items.map((item) => {
           const active =
             pathname === item.href || pathname.startsWith(`${item.href}/`);
           return (

@@ -38,9 +38,8 @@ export const site = {
     github: "DeepakKumarKhatri",
   },
 
-  /** Primary navigation. Order matters; it's how the header renders. */
+  /** Always-public navigation. Gated sections are added by lib/navigation. */
   nav: [
-    { href: "/learn", label: "Learn" },
     { href: "/writing", label: "Writing" },
     { href: "/about", label: "About" },
   ] as const,

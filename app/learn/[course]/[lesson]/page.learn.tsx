@@ -6,7 +6,7 @@ import {
   getLessonWithContext,
 } from "@/lib/courses";
 import { renderMarkdown } from "@/lib/markdown";
-import { site } from "@/lib/site";
+import { isLearnOff } from "@/lib/learn-visibility";
 import { CourseSidebar } from "@/components/course-sidebar";
 import { CourseNavDrawer } from "@/components/course-nav-drawer";
 import { LessonComplete } from "@/components/lesson-complete";
@@ -45,6 +45,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function LessonPage({ params }: Props) {
+  if (isLearnOff()) notFound();
+
   const { course, lesson } = await params;
   const ctx = getLessonWithContext(course, lesson);
   if (!ctx) notFound();

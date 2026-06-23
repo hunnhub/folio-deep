@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { getAllCourses } from "@/lib/courses";
 import { GuideCard } from "@/components/guide-card";
 import { site } from "@/lib/site";
+import { isLearnOff } from "@/lib/learn-visibility";
 
 export const metadata: Metadata = {
   title: "Guides",
@@ -17,6 +19,8 @@ export const metadata: Metadata = {
 };
 
 export default function LearnPage() {
+  if (isLearnOff()) notFound();
+
   const courses = getAllCourses();
 
   return (

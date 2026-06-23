@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { profile } from "@/lib/profile";
+import { getPrimaryNav } from "@/lib/navigation";
 import { Monogram } from "./monogram";
 
 export function SiteFooter() {
   const now = new Date().getUTCFullYear();
   const years = now > site.startYear ? `${site.startYear}–${now}` : `${now}`;
 
-  const navigate = [{ href: "/", label: "Home" }, ...site.nav];
+  const navigate = [{ href: "/", label: "Home" }, ...getPrimaryNav()];
   const elsewhere = [
     ...site.social,
     { href: "/feed.xml", label: "RSS" },

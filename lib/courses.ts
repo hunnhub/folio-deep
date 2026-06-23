@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { readingTime } from "./format";
+import { learnAssetDataUri } from "./course-assets";
 
 /**
  * Courses are structured, ordered learning paths. Drop a folder in
@@ -71,7 +72,7 @@ function readMeta(
         description: typeof m.description === "string" ? m.description : "",
         cover:
           typeof m.cover === "string" && m.cover.trim()
-            ? m.cover.trim()
+            ? learnAssetDataUri(m.cover.trim()) ?? m.cover.trim()
             : undefined,
         sectionsOrder: Array.isArray(m.sections)
           ? m.sections.map((s) => String(s))

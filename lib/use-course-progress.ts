@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 /**
  * Per-course lesson completion, persisted in the browser. Progress is private
@@ -11,44 +11,63 @@ import { useCallback, useEffect, useState } from "react";
 
 const keyFor = (courseSlug: string) => `course-progress:${courseSlug}`;
 const EVENT = "course-progress";
+const EMPTY: string[] = [];
+const cache = new Map<string, { raw: string | null; value: string[] }>();
 
-function read(courseSlug: string): string[] {
+function readSnapshot(courseSlug: string): string[] {
   try {
     const raw = localStorage.getItem(keyFor(courseSlug));
+    const cached = cache.get(courseSlug);
+    if (cached?.raw === raw) return cached.value;
+
     const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed.map(String) : [];
+    const value = Array.isArray(parsed) ? parsed.map(String) : EMPTY;
+    cache.set(courseSlug, { raw, value });
+    return value;
   } catch {
-    return [];
+    return EMPTY;
   }
 }
 
+function subscribeToProgress(courseSlug: string, onStoreChange: () => void) {
+  function onStorage(event: StorageEvent) {
+    if (event.key === keyFor(courseSlug)) onStoreChange();
+  }
+  function onCustom(event: Event) {
+    const detail = (event as CustomEvent).detail;
+    if (detail?.course === courseSlug) onStoreChange();
+  }
+
+  window.addEventListener("storage", onStorage);
+  window.addEventListener(EVENT, onCustom as EventListener);
+  return () => {
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener(EVENT, onCustom as EventListener);
+  };
+}
+
+function subscribeHydration(onStoreChange: () => void) {
+  queueMicrotask(onStoreChange);
+  return () => {};
+}
+
 export function useCourseProgress(courseSlug: string) {
-  const [completed, setCompleted] = useState<string[]>([]);
-  const [hydrated, setHydrated] = useState(false);
-
-  useEffect(() => {
-    setCompleted(read(courseSlug));
-    setHydrated(true);
-
-    function onStorage(event: StorageEvent) {
-      if (event.key === keyFor(courseSlug)) setCompleted(read(courseSlug));
-    }
-    function onCustom(event: Event) {
-      const detail = (event as CustomEvent).detail;
-      if (detail?.course === courseSlug) setCompleted(detail.completed);
-    }
-
-    window.addEventListener("storage", onStorage);
-    window.addEventListener(EVENT, onCustom as EventListener);
-    return () => {
-      window.removeEventListener("storage", onStorage);
-      window.removeEventListener(EVENT, onCustom as EventListener);
-    };
-  }, [courseSlug]);
+  const completed = useSyncExternalStore(
+    useCallback(
+      (onStoreChange) => subscribeToProgress(courseSlug, onStoreChange),
+      [courseSlug]
+    ),
+    useCallback(() => readSnapshot(courseSlug), [courseSlug]),
+    () => EMPTY
+  );
+  const hydrated = useSyncExternalStore(
+    subscribeHydration,
+    () => true,
+    () => false
+  );
 
   const persist = useCallback(
     (next: string[]) => {
-      setCompleted(next);
       try {
         localStorage.setItem(keyFor(courseSlug), JSON.stringify(next));
       } catch {

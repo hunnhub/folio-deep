@@ -12,6 +12,7 @@ import { toString as mdastToString } from "mdast-util-to-string";
 import GithubSlugger from "github-slugger";
 import type { Root } from "mdast";
 import type { Root as HastRoot, Element } from "hast";
+import { learnAssetDataUri } from "./course-assets";
 
 export type Heading = {
   depth: 2 | 3;
@@ -77,6 +78,22 @@ function rehypeMermaid() {
   };
 }
 
+function rehypeInlineLearnAssets() {
+  return (tree: HastRoot) => {
+    visit(tree, "element", (node: Element) => {
+      if (node.tagName !== "img") return;
+
+      const src = node.properties?.src;
+      if (typeof src !== "string") return;
+
+      const dataUri = learnAssetDataUri(src);
+      if (dataUri) {
+        node.properties.src = dataUri;
+      }
+    });
+  };
+}
+
 const prettyCodeOptions: PrettyCodeOptions = {
   // Two real Shiki themes, emitted as CSS variables so the code block
   // follows the site theme. Calm, editorial palettes, not neon.
@@ -106,6 +123,7 @@ const processor = unified()
     content: [],
   })
   .use(rehypeMermaid)
+  .use(rehypeInlineLearnAssets)
   .use(rehypeWrapTables)
   .use(rehypePrettyCode, prettyCodeOptions)
   .use(rehypeStringify);

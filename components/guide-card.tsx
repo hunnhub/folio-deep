@@ -3,9 +3,9 @@ import type { Course } from "@/lib/courses";
 
 /**
  * A single guide, shown as a card with its cover plate on top. Used on the
- * Learn index and the home page. The cover is an SVG in `public/`, so a plain
- * <img> is the right tool: next/image blocks SVG by default and adds nothing
- * for vector art. When a guide has no cover, a quiet placeholder stands in.
+ * Learn index and the home page. Course covers can be private data URLs, so a
+ * plain <img> is the right tool here. When a guide has no cover, a quiet
+ * placeholder stands in.
  */
 export function GuideCard({
   course,
