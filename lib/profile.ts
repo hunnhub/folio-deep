@@ -27,7 +27,6 @@ export const profile = {
         "React",
         "Next.js",
         "TypeScript",
-        "Vue",
         "Redux Toolkit",
         "Tailwind CSS",
       ],

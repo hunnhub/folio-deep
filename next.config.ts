@@ -12,18 +12,20 @@ const nextConfig: NextConfig = {
     ? ["tsx", "ts", "jsx", "js", "learn.tsx", "learn.ts"]
     : ["tsx", "ts", "jsx", "js"],
   async rewrites() {
-    return [
-      {
-        source: "/",
-        destination: "/agent.md",
-        has: [markdownAcceptHeader],
-      },
-      {
-        source: "/about",
-        destination: "/agent.md",
-        has: [markdownAcceptHeader],
-      },
-    ];
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          destination: "/agent.md",
+          has: [markdownAcceptHeader],
+        },
+        {
+          source: "/about",
+          destination: "/agent.md",
+          has: [markdownAcceptHeader],
+        },
+      ],
+    };
   },
 };
 

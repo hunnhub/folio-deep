@@ -21,7 +21,6 @@ const techLogos = {
   React: { slug: "react", color: "61DAFB", fallback: "R" },
   "Next.js": { slug: "nextdotjs", color: "111111", fallback: "N" },
   TypeScript: { slug: "typescript", color: "3178C6", fallback: "TS" },
-  Vue: { slug: "vuedotjs", color: "4FC08D", fallback: "V" },
   "Redux Toolkit": { slug: "redux", color: "764ABC", fallback: "RT" },
   "Tailwind CSS": { slug: "tailwindcss", color: "06B6D4", fallback: "TW" },
   "Node.js": { slug: "nodedotjs", color: "5FA04E", fallback: "JS" },
