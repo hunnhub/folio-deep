@@ -1,0 +1,38 @@
+---
+title: ""
+description: ""
+section: ""
+order: 5
+---
+
+# Content Domain 5: Security, Compliance, and Governance for AI Solutions
+
+<a name="ai-practitioner-01-domain5"></a>
+
+Domain 5 covers security, compliance, and governance for AI solutions and represents 14% of the scored content on the exam.
+
+**Topics**
+
+- [Content Domain 5: Security, Compliance, and Governance for AI Solutions](#content-domain-5-security-compliance-and-governance-for-ai-solutions)
+  - [Task Statement 5.1: Explain methods to secure AI systems](#task-statement-51-explain-methods-to-secure-ai-systems)
+  - [Task Statement 5.2: Recognize governance and compliance regulations for AI systems](#task-statement-52-recognize-governance-and-compliance-regulations-for-ai-systems)
+
+## Task Statement 5.1: Explain methods to secure AI systems
+
+<a name="ai-practitioner-01-task5.1"></a>
+
+Objectives:
+- Identify AWS services and features to secure AI systems (for example, IAM roles, policies, and permissions; encryption; Amazon Macie; AWS PrivateLink; AWS shared responsibility model; Amazon Bedrock AgentCore Identity; Policy in AgentCore; Amazon Bedrock Guardrails).
+- Describe the concept of source citation and documenting data origins (for example, data lineage, data cataloging, Amazon SageMaker Model Cards).
+- Describe best practices for secure data engineering (for example, assessing data quality, implementing privacy-enhancing technologies, data access control, data integrity).
+- Describe security and privacy considerations for AI systems (for example, application security, threat detection, vulnerability management, infrastructure protection, prompt injection, encryption at rest and in transit, data leakage prevention, output filtering and validation, audit trail and logging requirements for AI interactions, toxicity).
+- Describe hallucination detection methods and grounding techniques to improve output accuracy (for example, Retrieval Augmented Generation [RAG] grounding, output validation, confidence scoring).
+
+## Task Statement 5.2: Recognize governance and compliance regulations for AI systems
+
+<a name="ai-practitioner-01-task5.2"></a>
+
+Objectives:
+- Identify AWS services and features to assist with governance and regulation compliance (for example, AWS Config, Amazon Inspector, AWS Audit Manager, AWS Artifact, AWS CloudTrail, AWS Trusted Advisor).
+- Describe data governance strategies (for example, data lifecycles, logging, residency, monitoring, observation, retention).
+- Describe processes to follow governance protocols (for example, policies, review cadence, review strategies, governance frameworks such as the Generative AI Security Scoping Matrix, transparency standards, team training requirements).
