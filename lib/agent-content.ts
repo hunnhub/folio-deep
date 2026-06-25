@@ -102,7 +102,6 @@ export function getAgentProfileMarkdown() {
       `- Website: ${site.url}`,
       `- Email: ${site.author.email}`,
       `- GitHub: https://github.com/${site.author.github}`,
-      `- Resume: ${absoluteUrl(profile.resumeUrl)}`,
     ].join("\n"),
     "## Profile",
     profile.intro.join("\n\n"),
@@ -154,7 +153,6 @@ export function getLlmsTxt() {
     latestWriting,
     "## Optional",
     [
-      `- [Resume PDF](${link(profile.resumeUrl)}): Public resume.`,
       `- [GitHub](https://github.com/${site.author.github}): Public code profile.`,
       `- [Email](mailto:${site.author.email}): Contact Deepak directly.`,
     ].join("\n"),

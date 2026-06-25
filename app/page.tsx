@@ -208,9 +208,6 @@ export default function HomePage() {
             >
               GitHub
             </a>
-            <a href={profile.resumeUrl} className="link text-muted">
-              Resume
-            </a>
             <a href={`mailto:${site.author.email}`} className="link text-muted">
               Email
             </a>

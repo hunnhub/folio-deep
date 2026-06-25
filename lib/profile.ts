@@ -12,7 +12,6 @@ export const profile = {
   /** Shown as the small "currently" line and in the availability pill. */
   current: "Software Engineer II at Zendev Studios Pvt Ltd",
   availableForWork: true,
-  resumeUrl: "/deepak-kumar-resume.pdf",
 
   /** Two short paragraphs for the hero. Plain-spoken, specific, no fluff. */
   intro: [
