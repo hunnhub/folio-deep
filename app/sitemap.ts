@@ -31,6 +31,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/about"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
   ];
 
+  const agentRoutes: MetadataRoute.Sitemap = [
+    {
+      url: absoluteUrl("/llms.txt"),
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: absoluteUrl("/agent.md"),
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+  ];
+
   const courseRoutes: MetadataRoute.Sitemap = courses.flatMap((course) => [
     {
       url: absoluteUrl(`/learn/${course.slug}`),
@@ -60,5 +75,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.4,
   }));
 
-  return [...staticRoutes, ...courseRoutes, ...postRoutes, ...tagRoutes];
+  return [
+    ...staticRoutes,
+    ...agentRoutes,
+    ...courseRoutes,
+    ...postRoutes,
+    ...tagRoutes,
+  ];
 }

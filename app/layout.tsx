@@ -2,12 +2,18 @@ import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import { site } from "@/lib/site";
+import { absoluteUrl, site } from "@/lib/site";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ThemeScript } from "@/components/theme-script";
 import { JsonLd } from "@/components/json-ld";
-import { graph, personSchema, websiteSchema } from "@/lib/structured-data";
+import {
+  agentMarkdownSchema,
+  graph,
+  llmsTxtSchema,
+  personSchema,
+  websiteSchema,
+} from "@/lib/structured-data";
 
 // One readable sans does the work for both headings and body; JetBrains Mono
 // stays for the technical register (labels, dates, code).
@@ -63,7 +69,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
     types: {
-      "application/rss+xml": [{ url: "/feed.xml", title: `${site.name} · RSS` }],
+      "application/rss+xml": [
+        { url: "/feed.xml", title: `${site.name} RSS` },
+      ],
+      "text/markdown": [
+        { url: "/agent.md", title: `${site.name} agent-readable profile` },
+      ],
+      "text/plain": [{ url: "/llms.txt", title: `${site.name} llms.txt` }],
     },
   },
   openGraph: {
@@ -89,6 +101,10 @@ export const metadata: Metadata = {
       "max-snippet": -1,
       "max-video-preview": -1,
     },
+  },
+  other: {
+    "ai-agent-profile": absoluteUrl("/agent.md"),
+    "llms-txt": absoluteUrl("/llms.txt"),
   },
 };
 
@@ -122,7 +138,14 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
-        <JsonLd data={graph(websiteSchema(), personSchema())} />
+        <JsonLd
+          data={graph(
+            websiteSchema(),
+            personSchema(),
+            agentMarkdownSchema(),
+            llmsTxtSchema()
+          )}
+        />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-4RCDBFYZDB"
           strategy="afterInteractive"

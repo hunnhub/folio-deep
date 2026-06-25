@@ -11,6 +11,8 @@ export function SiteFooter() {
   const navigate = [{ href: "/", label: "Home" }, ...getPrimaryNav()];
   const elsewhere = [
     ...site.social,
+    { href: "/agent.md", label: "Agent Markdown" },
+    { href: "/llms.txt", label: "llms.txt" },
     { href: "/feed.xml", label: "RSS" },
     { href: profile.resumeUrl, label: "Resume" },
   ];

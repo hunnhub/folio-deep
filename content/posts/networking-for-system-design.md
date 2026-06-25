@@ -3,6 +3,7 @@ title: "Networking for System Design"
 description: "A single, deep reference on networking for system design. Follow one request from the browser to the server through DNS, TCP, TLS, HTTP/3, CDNs and BGP, with the real outages that taught each lesson."
 date: "2026-06-14"
 tags: ["Networking", "Systems", "System Design"]
+draft: true
 ---
 
 This is a single place to learn networking for system design, starting from no assumed knowledge and going as deep as a working engineer needs. It is written to be read top to bottom the first time, then used as a reference afterward. Every concept has links to authoritative sources, and the case studies point to real post-mortems and engineering write-ups so you can verify and go deeper.

@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { profile } from "@/lib/profile";
+import { JsonLd } from "@/components/json-ld";
+import {
+  breadcrumbSchema,
+  graph,
+  profilePageSchema,
+} from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "About",
@@ -17,7 +23,17 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-3xl px-5 sm:px-6">
+    <>
+      <JsonLd
+        data={graph(
+          profilePageSchema("/about"),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "About", path: "/about" },
+          ])
+        )}
+      />
+      <div className="mx-auto max-w-3xl px-5 sm:px-6">
       <header className="border-b border-line py-14 sm:py-20">
         <p className="label mb-5">About</p>
         <h1 className="max-w-2xl text-balance font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
@@ -132,6 +148,7 @@ export default function AboutPage() {
           </Link>
         </p>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

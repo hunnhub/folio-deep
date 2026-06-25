@@ -1,4 +1,5 @@
 import { site, absoluteUrl } from "./site";
+import { profile } from "./profile";
 import type { Post } from "./posts";
 import { toISODate } from "./format";
 
@@ -12,6 +13,19 @@ import { toISODate } from "./format";
 const personId = `${site.url}/#person`;
 const websiteId = `${site.url}/#website`;
 
+function slugify(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function projectId(name: string) {
+  return `${site.url}/#project-${slugify(name)}`;
+}
+
+const skillNames = [...new Set(profile.skills.flatMap((group) => group.items))];
+
 export function personSchema() {
   return {
     "@type": "Person",
@@ -22,8 +36,19 @@ export function personSchema() {
     disambiguatingDescription:
       "Deepak Kumar Khatri, also known as Deepak Khatri, is a Pakistan-based full-stack and AI systems software engineer educated at COMSATS University Islamabad.",
     url: site.url,
+    image: absoluteUrl("/deepak-kumar.jpg"),
     email: site.author.email,
     jobTitle: site.author.jobTitle,
+    hasOccupation: {
+      "@type": "Occupation",
+      name: site.author.jobTitle,
+      description: profile.focus,
+      skills: skillNames.join(", "),
+    },
+    worksFor: {
+      "@type": "Organization",
+      name: profile.experience[0].company,
+    },
     alumniOf: {
       "@type": "CollegeOrUniversity",
       name: "COMSATS University Islamabad",
@@ -40,14 +65,28 @@ export function personSchema() {
     knowsAbout: [
       "Full-stack software engineering",
       "AI systems",
-      "React",
-      "Next.js",
-      "Node.js",
-      "LangChain",
       "Retrieval augmented generation",
       "System design",
+      ...skillNames,
     ],
     sameAs: [`https://github.com/${site.author.github}`],
+    workExample: profile.projects.map((project) => ({
+      "@id": projectId(project.name),
+    })),
+    subjectOf: [
+      {
+        "@type": "DigitalDocument",
+        name: `${site.name} agent-readable Markdown profile`,
+        url: absoluteUrl("/agent.md"),
+        encodingFormat: "text/markdown",
+      },
+      {
+        "@type": "DigitalDocument",
+        name: `${site.name} llms.txt`,
+        url: absoluteUrl("/llms.txt"),
+        encodingFormat: "text/plain",
+      },
+    ],
   };
 }
 
@@ -61,6 +100,89 @@ export function websiteSchema() {
     description: site.description,
     inLanguage: site.lang,
     publisher: { "@id": personId },
+    hasPart: [
+      { "@id": `${absoluteUrl("/agent.md")}#document` },
+      { "@id": `${absoluteUrl("/llms.txt")}#document` },
+    ],
+  };
+}
+
+function projectSchema(project: (typeof profile.projects)[number]) {
+  return {
+    "@type": "CreativeWork",
+    "@id": projectId(project.name),
+    name: project.name,
+    description: project.description,
+    applicationCategory: project.kind,
+    keywords: project.stack.join(", "),
+    creator: { "@id": personId },
+    isPartOf: { "@id": websiteId },
+    ...(project.url ? { url: project.url } : {}),
+  };
+}
+
+export function portfolioItemListSchema() {
+  return {
+    "@type": "ItemList",
+    "@id": `${site.url}/#portfolio-work`,
+    name: `${site.name} selected software engineering work`,
+    itemListElement: profile.projects.map((project, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: projectSchema(project),
+    })),
+  };
+}
+
+export function profilePageSchema(path = "/") {
+  const url = absoluteUrl(path);
+
+  return {
+    "@type": "ProfilePage",
+    "@id": `${url}#profile-page`,
+    url,
+    name: `${site.name} software engineering profile`,
+    description: site.description,
+    inLanguage: site.lang,
+    isPartOf: { "@id": websiteId },
+    about: { "@id": personId },
+    mainEntity: { "@id": personId },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: absoluteUrl("/deepak-kumar.jpg"),
+    },
+  };
+}
+
+export function agentMarkdownSchema() {
+  return {
+    "@type": "DigitalDocument",
+    "@id": `${absoluteUrl("/agent.md")}#document`,
+    url: absoluteUrl("/agent.md"),
+    name: `${site.name} agent-readable Markdown profile`,
+    description:
+      "A detailed Markdown profile for AI agents, search assistants, recruiters, and collaborators.",
+    encodingFormat: "text/markdown",
+    inLanguage: site.lang,
+    about: { "@id": personId },
+    author: { "@id": personId },
+    isPartOf: { "@id": websiteId },
+  };
+}
+
+export function llmsTxtSchema() {
+  return {
+    "@type": "DigitalDocument",
+    "@id": `${absoluteUrl("/llms.txt")}#document`,
+    url: absoluteUrl("/llms.txt"),
+    name: `${site.name} llms.txt`,
+    description:
+      "A concise agent discovery map pointing to the portfolio's key machine-readable resources.",
+    encodingFormat: "text/plain",
+    inLanguage: site.lang,
+    about: { "@id": personId },
+    author: { "@id": personId },
+    isPartOf: { "@id": websiteId },
   };
 }
 

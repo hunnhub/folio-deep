@@ -8,6 +8,12 @@ import { isLearnDiscoverable } from "@/lib/learn-visibility";
 import { PostList } from "@/components/post-list";
 import { GuideCard } from "@/components/guide-card";
 import { TechBadge } from "@/components/tech-badge";
+import { JsonLd } from "@/components/json-ld";
+import {
+  graph,
+  portfolioItemListSchema,
+  profilePageSchema,
+} from "@/lib/structured-data";
 
 type TechLogo = { src?: string; slug?: string; color?: string; fallback: string };
 
@@ -127,7 +133,9 @@ export default function HomePage() {
   const courses = isLearnDiscoverable() ? getAllCourses() : [];
 
   return (
-    <div className="mx-auto max-w-5xl px-5 sm:px-6">
+    <>
+      <JsonLd data={graph(profilePageSchema("/"), portfolioItemListSchema())} />
+      <div className="mx-auto max-w-5xl px-5 sm:px-6">
       {/* Hero */}
       <section className="grid items-center gap-10 border-b border-line py-12 sm:py-16 lg:grid-cols-[1.55fr_1fr] lg:gap-14 lg:py-20">
         <div className="order-1 mx-auto w-full max-w-[240px] sm:max-w-[260px] lg:order-2 lg:max-w-none">
@@ -184,6 +192,15 @@ export default function HomePage() {
               >
                 ↓
               </span>
+            </Link>
+            <Link
+              href="/agent.md"
+              rel="alternate"
+              type="text/markdown"
+              aria-label="Are you agent? Open the agent-readable Markdown profile."
+              className="inline-flex items-center justify-center rounded-md border border-line-strong bg-paper px-3.5 py-2 font-display text-sm text-ink transition-colors hover:border-accent hover:text-accent"
+            >
+              Are you agent?
             </Link>
             <a
               href={`https://github.com/${site.author.github}`}
@@ -429,6 +446,7 @@ export default function HomePage() {
           </p>
         )}
       </section>
-    </div>
+      </div>
+    </>
   );
 }
