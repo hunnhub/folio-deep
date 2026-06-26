@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllCourses, getCourse } from "@/lib/courses";
+import { getCourseTracker } from "@/lib/course-tracker";
 import { CourseOverviewProgress } from "@/components/course-overview-progress";
+import { CourseTopicTracker } from "@/components/course-topic-tracker";
 import { JsonLd } from "@/components/json-ld";
 import { site, absoluteUrl } from "@/lib/site";
 import { isLearnOff } from "@/lib/learn-visibility";
@@ -38,6 +40,7 @@ export default async function CoursePage({ params }: Props) {
   const { course } = await params;
   const data = getCourse(course);
   if (!data) notFound();
+  const tracker = getCourseTracker(course);
 
   let counter = 0;
 
@@ -60,7 +63,11 @@ export default async function CoursePage({ params }: Props) {
   };
 
   return (
-    <div className="mx-auto max-w-4xl px-5 sm:px-6">
+    <div
+      className={`mx-auto px-5 sm:px-6 ${
+        tracker ? "max-w-6xl" : "max-w-4xl"
+      }`}
+    >
       <JsonLd data={courseSchema} />
 
       <header className="border-b border-line py-14 sm:py-20">
@@ -81,6 +88,8 @@ export default async function CoursePage({ params }: Props) {
           {data.totalReadingTime} min read
         </p>
       </header>
+
+      {tracker && <CourseTopicTracker courseSlug={data.slug} tracker={tracker} />}
 
       <div className="grid gap-10 py-12 lg:grid-cols-[1fr_16rem]">
         <div className="space-y-10">

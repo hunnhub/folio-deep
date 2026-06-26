@@ -6,12 +6,6 @@ function list(items: readonly string[]) {
   return items.map((item) => `- ${item}`).join("\n");
 }
 
-function link(pathOrUrl: string) {
-  return pathOrUrl.startsWith("http") || pathOrUrl.startsWith("mailto:")
-    ? pathOrUrl
-    : absoluteUrl(pathOrUrl);
-}
-
 function projectLines() {
   return profile.projects
     .map((project) => {

@@ -1,5 +1,6 @@
 {
   "title": "AIF-C01: AWS Certified AI Practitioner",
   "description": "A structured study guide for the AWS Certified AI Practitioner exam: exam format, content domains, service scope, and revision notes arranged as a learning path.",
-  "sections": ["Exam Guide", "Content Domains", "Scope Reference", "Change Log"]
+  "cover": "/learn/aif-c01/cover.svg",
+  "sections": ["Study Hub"]
 }
