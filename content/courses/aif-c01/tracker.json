@@ -34,7 +34,14 @@
             "Avoid deep coding, data engineering, hyperparameter tuning, and model optimization rabbit holes.",
             "Keep focus on selecting, explaining, and responsibly using AI/ML and GenAI solutions."
           ],
-          "services": ["Amazon EC2", "Amazon S3", "AWS Lambda", "Amazon Bedrock", "Amazon SageMaker AI", "IAM"]
+          "services": [
+            "Amazon EC2",
+            "Amazon S3",
+            "AWS Lambda",
+            "Amazon Bedrock",
+            "Amazon SageMaker AI",
+            "IAM"
+          ]
         },
         {
           "id": "study-operating-system",
@@ -61,7 +68,14 @@
             "Review the newly added objectives across Domains 1, 2, 3, and 5.",
             "Review services added to the in-scope list."
           ],
-          "services": ["Amazon Bedrock AgentCore", "Kiro", "Strands Agents", "Amazon Q", "Amazon SageMaker JumpStart", "AWS Transform"]
+          "services": [
+            "Amazon Bedrock AgentCore",
+            "Kiro",
+            "Strands Agents",
+            "Amazon Q",
+            "Amazon SageMaker JumpStart",
+            "AWS Transform"
+          ]
         }
       ]
     },
@@ -100,7 +114,14 @@
             "Recognize computer vision, NLP, speech, recommendations, fraud detection, forecasting, knowledge bases, and agentic AI.",
             "Explain managed AI/ML service capabilities."
           ],
-          "services": ["Amazon SageMaker AI", "Amazon Transcribe", "Amazon Translate", "Amazon Comprehend", "Amazon Lex", "Amazon Polly"]
+          "services": [
+            "Amazon SageMaker AI",
+            "Amazon Transcribe",
+            "Amazon Translate",
+            "Amazon Comprehend",
+            "Amazon Lex",
+            "Amazon Polly"
+          ]
         },
         {
           "id": "domain-1-3-ml-lifecycle",
@@ -116,7 +137,12 @@
             "Map AWS services and features to each lifecycle stage.",
             "Describe MLOps, model metrics, and business metrics."
           ],
-          "services": ["Amazon Bedrock", "Amazon Q", "Kiro", "Amazon SageMaker AI"]
+          "services": [
+            "Amazon Bedrock",
+            "Amazon Q",
+            "Kiro",
+            "Amazon SageMaker AI"
+          ]
         },
         {
           "id": "domain-2-1-genai-concepts",
@@ -160,7 +186,15 @@
             "Describe AWS benefits for security, compliance, responsibility, and safety.",
             "Explain cost tradeoffs around responsiveness, availability, redundancy, performance, region coverage, token pricing, provisioned throughput, and custom models."
           ],
-          "services": ["Amazon Bedrock", "Amazon SageMaker AI", "SageMaker JumpStart", "Amazon Q", "Kiro", "Strands Agents", "Amazon Bedrock AgentCore"]
+          "services": [
+            "Amazon Bedrock",
+            "Amazon SageMaker AI",
+            "SageMaker JumpStart",
+            "Amazon Q",
+            "Kiro",
+            "Strands Agents",
+            "Amazon Bedrock AgentCore"
+          ]
         },
         {
           "id": "domain-3-1-fm-design",
@@ -176,7 +210,13 @@
             "Identify AWS services for storing embeddings in vector databases.",
             "Explain customization cost tradeoffs and the role of AI agents."
           ],
-          "services": ["Amazon Bedrock Knowledge Bases", "Amazon OpenSearch Service", "Amazon Aurora", "Amazon Neptune", "Amazon RDS for PostgreSQL"]
+          "services": [
+            "Amazon Bedrock Knowledge Bases",
+            "Amazon OpenSearch Service",
+            "Amazon Aurora",
+            "Amazon Neptune",
+            "Amazon RDS for PostgreSQL"
+          ]
         },
         {
           "id": "domain-3-2-prompt-engineering",
@@ -237,7 +277,12 @@
             "Evaluate dataset inclusivity, diversity, curated sources, and balance.",
             "Detect and monitor bias, trustworthiness, and truthfulness."
           ],
-          "services": ["Amazon Bedrock Guardrails", "Amazon SageMaker Clarify", "SageMaker Model Monitor", "Amazon Augmented AI"]
+          "services": [
+            "Amazon Bedrock Guardrails",
+            "Amazon SageMaker Clarify",
+            "SageMaker Model Monitor",
+            "Amazon Augmented AI"
+          ]
         },
         {
           "id": "domain-4-2-explainability",
@@ -252,7 +297,11 @@
             "Identify tradeoffs between model safety, interpretability, and performance.",
             "Describe human-centered design, user feedback, and AI decision transparency."
           ],
-          "services": ["Amazon SageMaker Model Cards", "Amazon SageMaker Clarify", "Amazon Bedrock Model Evaluations"]
+          "services": [
+            "Amazon SageMaker Model Cards",
+            "Amazon SageMaker Clarify",
+            "Amazon Bedrock Model Evaluations"
+          ]
         },
         {
           "id": "domain-5-1-secure-ai",
@@ -268,7 +317,14 @@
             "Recognize prompt injection, data leakage, output filtering, validation, audit trails, toxicity, and encryption concerns.",
             "Use grounding, validation, and confidence scoring for hallucination detection."
           ],
-          "services": ["IAM", "Amazon Macie", "AWS PrivateLink", "Amazon Bedrock AgentCore Identity", "Amazon Bedrock Guardrails", "Amazon SageMaker Model Cards"]
+          "services": [
+            "IAM",
+            "Amazon Macie",
+            "AWS PrivateLink",
+            "Amazon Bedrock AgentCore Identity",
+            "Amazon Bedrock Guardrails",
+            "Amazon SageMaker Model Cards"
+          ]
         },
         {
           "id": "domain-5-2-governance-compliance",
@@ -282,7 +338,14 @@
             "Describe data lifecycle, logging, residency, monitoring, observation, and retention.",
             "Follow governance protocols such as policies, review cadence, review strategies, frameworks, transparency standards, and team training."
           ],
-          "services": ["AWS Config", "Amazon Inspector", "AWS Audit Manager", "AWS Artifact", "AWS CloudTrail", "AWS Trusted Advisor"]
+          "services": [
+            "AWS Config",
+            "Amazon Inspector",
+            "AWS Audit Manager",
+            "AWS Artifact",
+            "AWS CloudTrail",
+            "AWS Trusted Advisor"
+          ]
         }
       ]
     },
@@ -303,7 +366,16 @@
             "Prioritize Bedrock, SageMaker AI, core AI services, governance services, and security services.",
             "Use service categories to answer elimination questions."
           ],
-          "services": ["Amazon Bedrock", "Amazon SageMaker AI", "Amazon Q", "Amazon OpenSearch Service", "Amazon S3", "AWS CloudTrail", "IAM", "AWS KMS"]
+          "services": [
+            "Amazon Bedrock",
+            "Amazon SageMaker AI",
+            "Amazon Q",
+            "Amazon OpenSearch Service",
+            "Amazon S3",
+            "AWS CloudTrail",
+            "IAM",
+            "AWS KMS"
+          ]
         },
         {
           "id": "out-of-scope-services",
@@ -316,7 +388,14 @@
             "Use the out-of-scope list to avoid overstudying unrelated AWS domains.",
             "Remember the list is non-exhaustive and can change."
           ],
-          "services": ["AWS App Runner", "AWS Amplify", "Amazon Cognito", "Amazon GuardDuty", "AWS WAF", "AWS Backup"]
+          "services": [
+            "AWS App Runner",
+            "AWS Amplify",
+            "Amazon Cognito",
+            "Amazon GuardDuty",
+            "AWS WAF",
+            "AWS Backup"
+          ]
         }
       ]
     }
