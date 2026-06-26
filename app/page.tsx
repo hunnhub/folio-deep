@@ -408,7 +408,7 @@ export default function HomePage() {
               All guides →
             </Link>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid max-w-[58rem] gap-4 sm:grid-cols-2">
             {courses.slice(0, 2).map((course) => (
               <GuideCard
                 key={course.slug}
