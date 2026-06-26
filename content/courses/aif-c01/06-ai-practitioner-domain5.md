@@ -1,25 +1,18 @@
 ---
-title: ""
-description: ""
-section: ""
+title: "Content Domain 5: Security, Compliance, and Governance for AI Solutions"
+description: "Domain 5 objectives for AIF-C01: securing AI systems and recognizing governance and compliance requirements."
+section: "Content Domains"
 order: 5
 ---
-
-# Content Domain 5: Security, Compliance, and Governance for AI Solutions
-
-<a name="ai-practitioner-01-domain5"></a>
 
 Domain 5 covers security, compliance, and governance for AI solutions and represents 14% of the scored content on the exam.
 
 **Topics**
 
-- [Content Domain 5: Security, Compliance, and Governance for AI Solutions](#content-domain-5-security-compliance-and-governance-for-ai-solutions)
-  - [Task Statement 5.1: Explain methods to secure AI systems](#task-statement-51-explain-methods-to-secure-ai-systems)
-  - [Task Statement 5.2: Recognize governance and compliance regulations for AI systems](#task-statement-52-recognize-governance-and-compliance-regulations-for-ai-systems)
+- [Task Statement 5.1: Explain methods to secure AI systems](#task-statement-51-explain-methods-to-secure-ai-systems)
+- [Task Statement 5.2: Recognize governance and compliance regulations for AI systems](#task-statement-52-recognize-governance-and-compliance-regulations-for-ai-systems)
 
 ## Task Statement 5.1: Explain methods to secure AI systems
-
-<a name="ai-practitioner-01-task5.1"></a>
 
 Objectives:
 - Identify AWS services and features to secure AI systems (for example, IAM roles, policies, and permissions; encryption; Amazon Macie; AWS PrivateLink; AWS shared responsibility model; Amazon Bedrock AgentCore Identity; Policy in AgentCore; Amazon Bedrock Guardrails).
@@ -29,8 +22,6 @@ Objectives:
 - Describe hallucination detection methods and grounding techniques to improve output accuracy (for example, Retrieval Augmented Generation [RAG] grounding, output validation, confidence scoring).
 
 ## Task Statement 5.2: Recognize governance and compliance regulations for AI systems
-
-<a name="ai-practitioner-01-task5.2"></a>
 
 Objectives:
 - Identify AWS services and features to assist with governance and regulation compliance (for example, AWS Config, Amazon Inspector, AWS Audit Manager, AWS Artifact, AWS CloudTrail, AWS Trusted Advisor).

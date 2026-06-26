@@ -1,25 +1,19 @@
 ---
-title: ""
-description: ""
-section: ""
+title: "Revisions"
+description: "AIF-C01 exam guide version history, objective changes, and service scope changes."
+section: "Change Log"
 order: 8
 ---
-
-# Revisions
-
-<a name="aif-01-revisions"></a>
 
 AWS exam guides are periodically reviewed and updated to ensure that our certification exams test skills and AWS services and features that are relevant for the job role(s) that a certification is designed to target. Exam guide updates will be published approximately one month before updates will be reflected on your exam.
 
 **Topics**
 
-+ [Change History](#aif-01-change-history)
-+ [Changes to objectives](#aif-01-changes-objectives)
-+ [Changes to in- and out-of-scope services](#aif-01-changes-services)
+- [Change History](#change-history)
+- [Changes to objectives](#changes-to-objectives)
+- [Changes to in- and out-of-scope services](#changes-to-in--and-out-of-scope-services)
 
 ## Change History
-
-<a name="aif-01-change-history"></a>
 
 | Version | Publication date |
 | --- | --- |
@@ -27,8 +21,6 @@ AWS exam guides are periodically reviewed and updated to ensure that our certifi
 | 1.1 | April 30, 2026 |
 
 ## Changes to objectives
-
-<a name="aif-01-changes-objectives"></a>
 
 | **Version 1.0** | **Version 1.1** |
 | --- | --- |
@@ -55,44 +47,36 @@ AWS exam guides are periodically reviewed and updated to ensure that our certifi
 
 **Objectives added**
 
-+ Objective 1.2.6: Identify when traditional ML models versus foundation models (FMs) are appropriate for a given use case (for example, due to regulatory concerns, explainability, operational constraints).
-+ Objective 2.1.4: Describe the token-based pricing model and its effect on cost and performance for inference.
-+ Objective 2.1.5: Describe the role of context engineering in FM applications.
-+ Objective 2.1.6: Define foundational agentic AI concepts (for example, multi-agent system patterns for complex AI applications, Model Context Protocol [MCP] and its role in connecting agents to external systems, multi-agent communication patterns, memory management, tool usage, and workflow orchestration).
-+ Objective 3.2.5: Describe prompt versioning and management strategies that use Amazon Bedrock Prompt Management.
-+ Objective 3.4.5: Identify business objective alignment metrics for AI applications (for example, task completion rate, user satisfaction, cost per interaction).
-+ Objective 5.1.5: Describe hallucination detection methods and grounding techniques to improve output accuracy (for example, Retrieval Augmented Generation [RAG] grounding, output validation, confidence scoring).
+- Objective 1.2.6: Identify when traditional ML models versus foundation models (FMs) are appropriate for a given use case (for example, due to regulatory concerns, explainability, operational constraints).
+- Objective 2.1.4: Describe the token-based pricing model and its effect on cost and performance for inference.
+- Objective 2.1.5: Describe the role of context engineering in FM applications.
+- Objective 2.1.6: Define foundational agentic AI concepts (for example, multi-agent system patterns for complex AI applications, Model Context Protocol [MCP] and its role in connecting agents to external systems, multi-agent communication patterns, memory management, tool usage, and workflow orchestration).
+- Objective 3.2.5: Describe prompt versioning and management strategies that use Amazon Bedrock Prompt Management.
+- Objective 3.4.5: Identify business objective alignment metrics for AI applications (for example, task completion rate, user satisfaction, cost per interaction).
+- Objective 5.1.5: Describe hallucination detection methods and grounding techniques to improve output accuracy (for example, Retrieval Augmented Generation [RAG] grounding, output validation, confidence scoring).
 
 ## Changes to in- and out-of-scope services
 
-<a name="aif-01-changes-services"></a>
-
 ### Services added to the in-scope list
 
-<a name="aif-01-services-added-in-scope"></a>
-
-+ Amazon Aurora
-+ Amazon Bedrock AgentCore
-+ Kiro
-+ Strands Agents
-+ Amazon Q
-+ Amazon SageMaker JumpStart
-+ AWS Transform
+- Amazon Aurora
+- Amazon Bedrock AgentCore
+- Kiro
+- Strands Agents
+- Amazon Q
+- Amazon SageMaker JumpStart
+- AWS Transform
 
 ### Services removed from the in-scope list
 
-<a name="aif-01-services-removed-in-scope"></a>
-
-+ Amazon MemoryDB
+- Amazon MemoryDB
 
 ### Services removed from the out-of-scope list
 
-<a name="aif-01-services-removed-out-scope"></a>
-
-+ AWS DeepComposer
-+ Amazon FinSpace
-+ Amazon Honeycode
-+ AWS IAM Identity Center
-+ AWS Marketplace
-+ AWS Organizations
-+ Amazon WorkDocs
+- AWS DeepComposer
+- Amazon FinSpace
+- Amazon Honeycode
+- AWS IAM Identity Center
+- AWS Marketplace
+- AWS Organizations
+- Amazon WorkDocs

@@ -1,27 +1,20 @@
 ---
-title: ""
-description: ""
-section: ""
+title: "Content Domain 3: Applications of Foundation Models"
+description: "Domain 3 objectives for AIF-C01: FM design choices, prompt engineering, fine-tuning, and evaluation methods."
+section: "Content Domains"
 order: 3
 ---
-
-# Content Domain 3: Applications of Foundation Models
-
-<a name="ai-practitioner-01-domain3"></a>
 
 Domain 3 covers applications of foundation models and represents 28% of the scored content on the exam.
 
 **Topics**
 
-- [Content Domain 3: Applications of Foundation Models](#content-domain-3-applications-of-foundation-models)
-  - [Task Statement 3.1: Describe design considerations for applications that use foundation models (FMs)](#task-statement-31-describe-design-considerations-for-applications-that-use-foundation-models-fms)
-  - [Task Statement 3.2: Choose effective prompt engineering techniques](#task-statement-32-choose-effective-prompt-engineering-techniques)
-  - [Task Statement 3.3: Describe the training and fine-tuning process for FMs](#task-statement-33-describe-the-training-and-fine-tuning-process-for-fms)
-  - [Task Statement 3.4: Describe methods to evaluate FM performance](#task-statement-34-describe-methods-to-evaluate-fm-performance)
+- [Task Statement 3.1: Describe design considerations for applications that use foundation models (FMs)](#task-statement-31-describe-design-considerations-for-applications-that-use-foundation-models-fms)
+- [Task Statement 3.2: Choose effective prompt engineering techniques](#task-statement-32-choose-effective-prompt-engineering-techniques)
+- [Task Statement 3.3: Describe the training and fine-tuning process for FMs](#task-statement-33-describe-the-training-and-fine-tuning-process-for-fms)
+- [Task Statement 3.4: Describe methods to evaluate FM performance](#task-statement-34-describe-methods-to-evaluate-fm-performance)
 
 ## Task Statement 3.1: Describe design considerations for applications that use foundation models (FMs)
-
-<a name="ai-practitioner-01-task3.1"></a>
 
 Objectives:
 - Identify selection criteria to choose FMs (for example, cost, modality, latency, multi-lingual, model size, model complexity, customization, input/output length, prompt caching).
@@ -33,8 +26,6 @@ Objectives:
 
 ## Task Statement 3.2: Choose effective prompt engineering techniques
 
-<a name="ai-practitioner-01-task3.2"></a>
-
 Objectives:
 - Define the concepts and constructs of prompt engineering (for example, context, instruction, negative prompts).
 - Define techniques for prompt engineering (for example, chain-of-thought, zero-shot, single-shot, few-shot, prompt templates).
@@ -44,16 +35,12 @@ Objectives:
 
 ## Task Statement 3.3: Describe the training and fine-tuning process for FMs
 
-<a name="ai-practitioner-01-task3.3"></a>
-
 Objectives:
 - Describe the key elements of training an FM (for example, pre-training, fine-tuning, continuous pre-training, distillation).
 - Define methods for fine-tuning an FM (for example, instruction tuning, adapting models for specific domains, transfer learning, continuous pre-training).
 - Describe how to prepare data to fine-tune an FM (for example, data curation, governance, size, labeling, representativeness, reinforcement learning from human feedback [RLHF]).
 
 ## Task Statement 3.4: Describe methods to evaluate FM performance
-
-<a name="ai-practitioner-01-task3.4"></a>
 
 Objectives:
 - Determine approaches to evaluate FM performance (for example, human-in-the-loop evaluation, benchmark datasets, Amazon Bedrock Model Evaluation).

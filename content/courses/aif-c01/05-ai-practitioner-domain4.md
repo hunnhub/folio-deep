@@ -1,25 +1,18 @@
 ---
-title: ""
-description: ""
-section: ""
+title: "Content Domain 4: Guidelines for Responsible AI"
+description: "Domain 4 objectives for AIF-C01: responsible AI practices, transparency, and explainability."
+section: "Content Domains"
 order: 4
 ---
-
-# Content Domain 4: Guidelines for Responsible AI
-
-<a name="ai-practitioner-01-domain4"></a>
 
 Domain 4 covers guidelines for responsible AI and represents 14% of the scored content on the exam.
 
 **Topics**
 
-- [Content Domain 4: Guidelines for Responsible AI](#content-domain-4-guidelines-for-responsible-ai)
-  - [Task Statement 4.1: Explain the development of AI systems that are responsible](#task-statement-41-explain-the-development-of-ai-systems-that-are-responsible)
-  - [Task Statement 4.2: Recognize the importance of transparent and explainable models](#task-statement-42-recognize-the-importance-of-transparent-and-explainable-models)
+- [Task Statement 4.1: Explain the development of AI systems that are responsible](#task-statement-41-explain-the-development-of-ai-systems-that-are-responsible)
+- [Task Statement 4.2: Recognize the importance of transparent and explainable models](#task-statement-42-recognize-the-importance-of-transparent-and-explainable-models)
 
 ## Task Statement 4.1: Explain the development of AI systems that are responsible
-
-<a name="ai-practitioner-01-task4.1"></a>
 
 Objectives:
 - Identify features of responsible AI (for example, bias, fairness, inclusivity, robustness, safety, veracity).
@@ -31,8 +24,6 @@ Objectives:
 - Describe tools to detect and monitor bias, trustworthiness, and truthfulness (for example, analyzing label quality, human audits, subgroup analysis, Amazon SageMaker Clarify, SageMaker Model Monitor, Amazon Augmented AI [Amazon A2I]).
 
 ## Task Statement 4.2: Recognize the importance of transparent and explainable models
-
-<a name="ai-practitioner-01-task4.2"></a>
 
 Objectives:
 - Describe the differences between models that are transparent and explainable and models that are not transparent and explainable.
