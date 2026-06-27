@@ -1,0 +1,110 @@
+{
+  "title": "German A1 learning map",
+  "description": "A simple progress map for the guide. The first grammar lesson is ready now; the remaining topics are set up as the course grows.",
+  "storageKey": "course-topic-progress:german-a1",
+  "groups": [
+    {
+      "id": "grammar-basics",
+      "title": "Grammar basics",
+      "summary": "The small grammar pieces that make German sentences work.",
+      "accent": "#9c3b27",
+      "topics": [
+        {
+          "id": "nominative-articles",
+          "title": "Nominative articles",
+          "description": "Use der, die, das, die and ein, eine, ein when the noun is the subject or after Das ist.",
+          "href": "/learn/german-a1/01-nominative-articles",
+          "status": "First lesson ready.",
+          "objectives": [
+            "Understand what nominative means in beginner German.",
+            "Choose der, die, das, or die for definite nouns.",
+            "Choose ein, eine, or ein for singular indefinite nouns.",
+            "Remember that plural indefinite nouns usually use no ein-word."
+          ]
+        },
+        {
+          "id": "noun-gender",
+          "title": "Noun gender",
+          "description": "Learn why German nouns are masculine, feminine, or neuter, and why the article should be learned with the noun.",
+          "status": "Planned.",
+          "objectives": [
+            "Learn nouns together with their article.",
+            "Understand that grammatical gender is not always natural gender.",
+            "Build article-noun memory with short vocabulary groups."
+          ]
+        },
+        {
+          "id": "present-tense-basics",
+          "title": "Present tense basics",
+          "description": "Start using common verbs in simple present-tense sentences.",
+          "status": "Planned.",
+          "objectives": [
+            "Use ich, du, er, sie, es, wir, ihr, and sie with basic verb endings.",
+            "Practice sein and haben as high-frequency verbs.",
+            "Write short A1 sentences about daily life."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily-german",
+      "title": "Daily German",
+      "summary": "Everyday words and phrases learners can use early.",
+      "accent": "#2f7e63",
+      "topics": [
+        {
+          "id": "greetings",
+          "title": "Greetings and introductions",
+          "description": "Say hello, give your name, ask simple questions, and answer politely.",
+          "status": "Planned.",
+          "objectives": [
+            "Use Hallo, Guten Morgen, Guten Tag, and Tschüss.",
+            "Say your name and ask another person's name.",
+            "Use polite beginner phrases like bitte and danke."
+          ]
+        },
+        {
+          "id": "numbers-time",
+          "title": "Numbers, dates, and time",
+          "description": "Build the number and time vocabulary needed for A1 tasks.",
+          "status": "Planned.",
+          "objectives": [
+            "Count and recognize common numbers.",
+            "Talk about simple dates and times.",
+            "Use numbers in phone, price, and schedule examples."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "summary": "Short exercises, review prompts, and learner-friendly checks.",
+      "accent": "#3a6b8a",
+      "topics": [
+        {
+          "id": "article-drills",
+          "title": "Article drills",
+          "description": "Practice choosing the correct article with common A1 nouns.",
+          "status": "Planned.",
+          "objectives": [
+            "Match nouns with der, die, or das.",
+            "Change definite articles to indefinite articles.",
+            "Check answers with short explanations."
+          ]
+        },
+        {
+          "id": "mini-dialogues",
+          "title": "Mini dialogues",
+          "description": "Use new grammar in very short speaking and writing situations.",
+          "status": "Planned.",
+          "objectives": [
+            "Read simple A1 dialogues.",
+            "Replace words to make your own version.",
+            "Practice grammar inside real beginner sentences."
+          ]
+        }
+      ]
+    }
+  ]
+}
