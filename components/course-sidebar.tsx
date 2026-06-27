@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { CourseSection } from "@/lib/courses";
 import type { Heading } from "@/lib/markdown";
@@ -58,6 +58,37 @@ function useActiveHeading(ids: string[]): string | null {
   }, [key]);
 
   return active;
+}
+
+/** Nearest ancestor that actually scrolls, so we can follow without DOM coupling. */
+function getScrollParent(el: HTMLElement | null): HTMLElement | null {
+  let node = el?.parentElement ?? null;
+  while (node) {
+    const overflowY = getComputedStyle(node).overflowY;
+    const scrollable =
+      overflowY === "auto" || overflowY === "scroll" || overflowY === "overlay";
+    if (scrollable && node.scrollHeight > node.clientHeight) return node;
+    node = node.parentElement;
+  }
+  return null;
+}
+
+/**
+ * Keep the active contents link inside its own scroll area without ever moving
+ * the page: nudge only the sidebar's scroll container, and only when the active
+ * item has drifted out of view (so reading near the top never jolts the rail).
+ */
+function followActiveLink(link: HTMLElement) {
+  const container = getScrollParent(link);
+  if (!container) return;
+  const margin = 28;
+  const cRect = container.getBoundingClientRect();
+  const lRect = link.getBoundingClientRect();
+  if (lRect.top < cRect.top + margin) {
+    container.scrollTop -= cRect.top + margin - lRect.top;
+  } else if (lRect.bottom > cRect.bottom - margin) {
+    container.scrollTop += lRect.bottom - (cRect.bottom - margin);
+  }
 }
 
 function ExerciseIcon() {
@@ -117,6 +148,17 @@ export function CourseSidebar({
   // inside the mobile drawer would leave it open over the content.
   const showToc = !drawer && headings.length > 0;
   const activeId = useActiveHeading(showToc ? headings.map((h) => h.id) : []);
+  const tocRef = useRef<HTMLElement>(null);
+
+  // On long lessons the contents list outgrows the rail; keep the active item
+  // in view by scrolling the rail's own container, never the page.
+  useEffect(() => {
+    if (!activeId || !tocRef.current) return;
+    const link = tocRef.current.querySelector<HTMLElement>(
+      `[data-toc="${activeId}"]`
+    );
+    if (link) followActiveLink(link);
+  }, [activeId]);
 
   let counter = 0;
 
@@ -150,7 +192,7 @@ export function CourseSidebar({
       </div>
 
       {showToc && (
-        <nav aria-label="On this page" className="mt-8">
+        <nav ref={tocRef} aria-label="On this page" className="mt-8">
           <p className="label mb-2.5 text-[0.58rem] text-faint">On this page</p>
           <ul>
             {headings.map((heading) => {
@@ -159,6 +201,7 @@ export function CourseSidebar({
                 <li key={heading.id}>
                   <a
                     href={`#${heading.id}`}
+                    data-toc={heading.id}
                     aria-current={active ? "true" : undefined}
                     className={`block border-l-2 py-1 text-[0.78rem] leading-snug transition-colors ${
                       heading.depth === 3 ? "pl-5" : "pl-3"
