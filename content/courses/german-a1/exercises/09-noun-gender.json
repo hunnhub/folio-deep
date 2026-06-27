@@ -1,0 +1,889 @@
+{
+  "title": "Noun Gender Practice",
+  "description": "Focused A1 practice for recognizing German noun gender and learning nouns with der, die, and das.",
+  "level": "A1",
+  "estimatedMinutes": 12,
+  "timeLimitMinutes": 10,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level grammar practice for German noun gender, article memory, and familiar beginner nouns.",
+    "The exercise uses short everyday noun phrases and sentences. No exam or textbook questions were copied."
+  ],
+  "glossary": [
+    { "term": "Artikel", "meaning": "article, such as der, die, das" },
+    { "term": "Nomen", "meaning": "noun" },
+    { "term": "maskulin", "meaning": "masculine" },
+    { "term": "feminin", "meaning": "feminine" },
+    { "term": "neutral", "meaning": "neuter" },
+    { "term": "Plural", "meaning": "plural" },
+    { "term": "Mann", "meaning": "man" },
+    { "term": "Frau", "meaning": "woman" },
+    { "term": "Vater", "meaning": "father" },
+    { "term": "Mutter", "meaning": "mother" },
+    { "term": "Lehrer", "meaning": "male teacher" },
+    { "term": "Lehrerin", "meaning": "female teacher" },
+    { "term": "Freund", "meaning": "male friend" },
+    { "term": "Freundin", "meaning": "female friend" },
+    { "term": "Kind", "meaning": "child" },
+    { "term": "Kinder", "meaning": "children" },
+    { "term": "Mädchen", "meaning": "girl", "note": "German grammar uses das." },
+    { "term": "Tisch", "meaning": "table" },
+    { "term": "Tische", "meaning": "tables" },
+    { "term": "Stuhl", "meaning": "chair" },
+    { "term": "Stühle", "meaning": "chairs" },
+    { "term": "Tasche", "meaning": "bag" },
+    { "term": "Taschen", "meaning": "bags" },
+    { "term": "Buch", "meaning": "book" },
+    { "term": "Bücher", "meaning": "books" },
+    { "term": "Haus", "meaning": "house" },
+    { "term": "Auto", "meaning": "car" },
+    { "term": "Lampe", "meaning": "lamp" },
+    { "term": "Schule", "meaning": "school" },
+    { "term": "Wohnung", "meaning": "apartment" },
+    { "term": "Zeitung", "meaning": "newspaper" },
+    { "term": "Übung", "meaning": "exercise" },
+    { "term": "Brötchen", "meaning": "bread roll" },
+    { "term": "Schlüssel", "meaning": "key" },
+    { "term": "Fenster", "meaning": "window" },
+    { "term": "Tür", "meaning": "door" },
+    { "term": "Apfel", "meaning": "apple" },
+    { "term": "Uhr", "meaning": "clock or watch" },
+    { "term": "Kaffee", "meaning": "coffee" },
+    { "term": "Wasser", "meaning": "water" },
+    { "term": "klein", "meaning": "small" },
+    { "term": "neu", "meaning": "new" },
+    { "term": "hier", "meaning": "here" },
+    { "term": "offen", "meaning": "open" }
+  ],
+  "questions": [
+    {
+      "id": "q01-article-shows-gender",
+      "type": "single-choice",
+      "skill": "Gender concept",
+      "title": "What shows the gender?",
+      "context": "You see the vocabulary phrase: der Tisch.",
+      "prompt": "What tells you that Tisch is masculine?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The article der",
+          "feedback": "Correct. Der marks a masculine singular noun in this lesson pattern."
+        },
+        {
+          "id": "b",
+          "text": "The English word table",
+          "feedback": "English does not tell you German noun gender."
+        },
+        {
+          "id": "c",
+          "text": "The first letter T",
+          "feedback": "The first letter does not decide German noun gender."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Learn the phrase as der Tisch. The article der tells you the noun is masculine."
+    },
+    {
+      "id": "q02-der-tisch",
+      "type": "single-choice",
+      "skill": "Masculine article",
+      "title": "Choose the article",
+      "context": "The table is small.",
+      "prompt": "___ Tisch ist klein.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Der",
+          "feedback": "Correct. Tisch is masculine, so use der."
+        },
+        {
+          "id": "b",
+          "text": "Die",
+          "feedback": "Die is feminine singular or plural. Tisch is masculine singular."
+        },
+        {
+          "id": "c",
+          "text": "Das",
+          "feedback": "Das is neuter. Tisch is masculine."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The noun phrase is der Tisch."
+    },
+    {
+      "id": "q03-die-tasche",
+      "type": "single-choice",
+      "skill": "Feminine article",
+      "title": "Choose the article",
+      "context": "The bag is new.",
+      "prompt": "___ Tasche ist neu.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Der",
+          "feedback": "Der is masculine. Tasche is feminine."
+        },
+        {
+          "id": "b",
+          "text": "Die",
+          "feedback": "Correct. Tasche is feminine, so use die."
+        },
+        {
+          "id": "c",
+          "text": "Das",
+          "feedback": "Das is neuter. Tasche is feminine."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The noun phrase is die Tasche."
+    },
+    {
+      "id": "q04-das-buch",
+      "type": "single-choice",
+      "skill": "Neuter article",
+      "title": "Choose the article",
+      "context": "The book is here.",
+      "prompt": "___ Buch ist hier.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Der",
+          "feedback": "Der is masculine. Buch is neuter."
+        },
+        {
+          "id": "b",
+          "text": "Die",
+          "feedback": "Die is feminine or plural. Buch is neuter singular."
+        },
+        {
+          "id": "c",
+          "text": "Das",
+          "feedback": "Correct. Buch is neuter, so use das."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "The noun phrase is das Buch."
+    },
+    {
+      "id": "q05-learn-with-article",
+      "type": "fill-blank",
+      "skill": "Article memory",
+      "title": "Write the article",
+      "context": "You make a vocabulary card for Lampe.",
+      "prompt": "Learn it as ___ Lampe.",
+      "placeholder": "Type der, die, or das",
+      "acceptedAnswers": ["die"],
+      "explanation": "Lampe is feminine. Learn it as die Lampe, not just Lampe."
+    },
+    {
+      "id": "q06-match-basic-genders",
+      "type": "matching",
+      "skill": "Article matching",
+      "title": "Match noun and article",
+      "context": "Match each noun to the full article phrase.",
+      "prompt": "Choose the correct German phrase.",
+      "pairs": [
+        {
+          "id": "mann",
+          "left": "Mann",
+          "right": "der Mann",
+          "explanation": "Mann is masculine."
+        },
+        {
+          "id": "frau",
+          "left": "Frau",
+          "right": "die Frau",
+          "explanation": "Frau is feminine."
+        },
+        {
+          "id": "kind",
+          "left": "Kind",
+          "right": "das Kind",
+          "explanation": "Kind is neuter."
+        },
+        {
+          "id": "buecher",
+          "left": "Bücher",
+          "right": "die Bücher",
+          "explanation": "Bücher is plural, and definite plural uses die."
+        }
+      ],
+      "explanation": "Learn each noun with its article: der, die, das, or plural die."
+    },
+    {
+      "id": "q07-find-neuter",
+      "type": "multi-choice",
+      "skill": "Neuter nouns",
+      "title": "Find neuter phrases",
+      "context": "Select the phrases that use a neuter singular noun.",
+      "prompt": "Which phrases are neuter singular?",
+      "options": [
+        {
+          "id": "a",
+          "text": "das Haus",
+          "feedback": "Correct. Haus is neuter."
+        },
+        {
+          "id": "b",
+          "text": "ein Auto",
+          "feedback": "Correct. Auto is neuter, and neuter indefinite uses ein."
+        },
+        {
+          "id": "c",
+          "text": "das Mädchen",
+          "feedback": "Correct. Mädchen is grammatically neuter."
+        },
+        {
+          "id": "d",
+          "text": "die Schule",
+          "feedback": "Schule is feminine, not neuter."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Das Haus, ein Auto, and das Mädchen are neuter singular phrases."
+    },
+    {
+      "id": "q08-natural-vs-grammar",
+      "type": "single-choice",
+      "skill": "Grammatical gender",
+      "title": "Meaning is not enough",
+      "context": "Mädchen means girl, but German grammar decides the article.",
+      "prompt": "Which phrase is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "der Mädchen",
+          "feedback": "Mädchen is not masculine."
+        },
+        {
+          "id": "b",
+          "text": "die Mädchen",
+          "feedback": "Die Mädchen can be plural, but one girl is das Mädchen."
+        },
+        {
+          "id": "c",
+          "text": "das Mädchen",
+          "feedback": "Correct. One girl is das Mädchen in German grammar."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Gender is grammar. Learn the word as das Mädchen."
+    },
+    {
+      "id": "q09-broetchen",
+      "type": "fill-blank",
+      "skill": "-chen clue",
+      "title": "Use a noun clue",
+      "context": "Words ending in -chen are usually neuter.",
+      "prompt": "Das ist ___ Brötchen.",
+      "placeholder": "Type ein or eine",
+      "acceptedAnswers": ["ein"],
+      "explanation": "Brötchen is neuter because of the -chen ending. Neuter indefinite uses ein."
+    },
+    {
+      "id": "q10-ung-clue",
+      "type": "single-choice",
+      "skill": "-ung clue",
+      "title": "Use a noun clue",
+      "context": "Many words ending in -ung are feminine.",
+      "prompt": "Which phrase is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "der Wohnung",
+          "feedback": "Wohnung is feminine, not masculine."
+        },
+        {
+          "id": "b",
+          "text": "die Wohnung",
+          "feedback": "Correct. Wohnung ends in -ung and is feminine."
+        },
+        {
+          "id": "c",
+          "text": "das Wohnung",
+          "feedback": "Wohnung is feminine, not neuter."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Learn it as die Wohnung. The ending -ung is a strong feminine clue."
+    },
+    {
+      "id": "q11-plural-die",
+      "type": "multi-choice",
+      "skill": "Plural article",
+      "title": "Find plural die",
+      "context": "Die can be feminine singular or plural.",
+      "prompt": "Which phrases are plural?",
+      "options": [
+        {
+          "id": "a",
+          "text": "die Bücher",
+          "feedback": "Correct. Bücher is plural."
+        },
+        {
+          "id": "b",
+          "text": "die Kinder",
+          "feedback": "Correct. Kinder is plural."
+        },
+        {
+          "id": "c",
+          "text": "die Stühle",
+          "feedback": "Correct. Stühle is plural."
+        },
+        {
+          "id": "d",
+          "text": "die Tasche",
+          "feedback": "Tasche is feminine singular, not plural."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Die Bücher, die Kinder, and die Stühle are plural. Die Tasche is one feminine noun."
+    },
+    {
+      "id": "q12-match-labels",
+      "type": "matching",
+      "skill": "Gender labels",
+      "title": "Match article and label",
+      "context": "Match each grammar label to the article used in this lesson.",
+      "prompt": "Choose the correct article.",
+      "pairs": [
+        {
+          "id": "masculine",
+          "left": "masculine singular",
+          "right": "der",
+          "explanation": "Der marks masculine singular in the definite nominative form."
+        },
+        {
+          "id": "feminine",
+          "left": "feminine singular",
+          "right": "die",
+          "explanation": "Die marks feminine singular."
+        },
+        {
+          "id": "neuter",
+          "left": "neuter singular",
+          "right": "das",
+          "explanation": "Das marks neuter singular."
+        },
+        {
+          "id": "plural",
+          "left": "plural",
+          "right": "die",
+          "explanation": "The definite plural article is also die."
+        }
+      ],
+      "explanation": "The core article set is der, die, das, and plural die."
+    },
+    {
+      "id": "q13-schluessel",
+      "type": "fill-blank",
+      "skill": "Article memory",
+      "title": "Known noun",
+      "context": "The key is here.",
+      "prompt": "___ Schlüssel ist hier.",
+      "placeholder": "Type der, die, or das",
+      "acceptedAnswers": ["der"],
+      "explanation": "Schlüssel is masculine: der Schlüssel."
+    },
+    {
+      "id": "q14-vocabulary-card",
+      "type": "single-choice",
+      "skill": "Article memory",
+      "title": "Choose the best vocabulary card",
+      "context": "You want a card that helps later grammar.",
+      "prompt": "Which vocabulary card is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buch = book",
+          "feedback": "This gives the meaning, but it does not show the article."
+        },
+        {
+          "id": "b",
+          "text": "das Buch = the book",
+          "feedback": "Correct. This card teaches the article with the noun."
+        },
+        {
+          "id": "c",
+          "text": "die Buch = the book",
+          "feedback": "Buch is neuter, so the article is das."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Learn nouns with the article: das Buch."
+    },
+    {
+      "id": "q15-good-habits",
+      "type": "multi-choice",
+      "skill": "Learning strategy",
+      "title": "Choose good A1 habits",
+      "context": "Gender clues help, but article memory is the main habit.",
+      "prompt": "Which habits are good for learning noun gender?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Learn der, die, or das with the noun.",
+          "feedback": "Correct. This is the best habit."
+        },
+        {
+          "id": "b",
+          "text": "Use clues, then check the article.",
+          "feedback": "Correct. Clues are helpful, but you still check."
+        },
+        {
+          "id": "c",
+          "text": "Guess from English every time.",
+          "feedback": "English usually does not tell you German noun gender."
+        },
+        {
+          "id": "d",
+          "text": "Ignore the article until later.",
+          "feedback": "The article helps with many later grammar patterns."
+        }
+      ],
+      "correctOptionIds": ["a", "b"],
+      "explanation": "Learn the article with the noun. Clues are useful, but checking and memorizing the phrase matters most."
+    },
+    {
+      "id": "q16-error-school",
+      "type": "single-choice",
+      "skill": "Error correction",
+      "title": "Fix the article",
+      "context": "A learner writes: Der Schule ist groß.",
+      "prompt": "Which correction is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Die Schule ist groß.",
+          "feedback": "Correct. Schule is feminine."
+        },
+        {
+          "id": "b",
+          "text": "Das Schule ist groß.",
+          "feedback": "Schule is not neuter."
+        },
+        {
+          "id": "c",
+          "text": "Ein Schule ist groß.",
+          "feedback": "Ein is masculine or neuter indefinite. Schule is feminine."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Learn the noun as die Schule."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh objects, people, and short article checks.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-apfel",
+          "type": "single-choice",
+          "skill": "Masculine article",
+          "title": "Choose the article",
+          "context": "The apple is on the table.",
+          "prompt": "___ Apfel ist hier.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Der",
+              "feedback": "Correct. Apfel is masculine."
+            },
+            {
+              "id": "b",
+              "text": "Die",
+              "feedback": "Apfel is not feminine or plural here."
+            },
+            {
+              "id": "c",
+              "text": "Das",
+              "feedback": "Apfel is not neuter."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Learn it as der Apfel."
+        },
+        {
+          "id": "v2-q02-uhr",
+          "type": "single-choice",
+          "skill": "Feminine article",
+          "title": "Choose the article",
+          "context": "The clock is new.",
+          "prompt": "___ Uhr ist neu.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Der",
+              "feedback": "Uhr is feminine, not masculine."
+            },
+            {
+              "id": "b",
+              "text": "Die",
+              "feedback": "Correct. Uhr is feminine."
+            },
+            {
+              "id": "c",
+              "text": "Das",
+              "feedback": "Uhr is feminine, not neuter."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Learn it as die Uhr."
+        },
+        {
+          "id": "v2-q03-fenster",
+          "type": "fill-blank",
+          "skill": "Neuter article",
+          "title": "Known object",
+          "context": "The window is open.",
+          "prompt": "___ Fenster ist offen.",
+          "placeholder": "Type der, die, or das",
+          "acceptedAnswers": ["das"],
+          "explanation": "Fenster is neuter: das Fenster."
+        },
+        {
+          "id": "v2-q04-auto",
+          "type": "fill-blank",
+          "skill": "Indefinite article",
+          "title": "A first mention",
+          "context": "You point to one car.",
+          "prompt": "Das ist ___ Auto.",
+          "placeholder": "Type ein or eine",
+          "acceptedAnswers": ["ein"],
+          "explanation": "Auto is neuter, so the indefinite article is ein."
+        },
+        {
+          "id": "v2-q05-match-objects",
+          "type": "matching",
+          "skill": "Article matching",
+          "title": "Match noun and article",
+          "context": "Match each noun to the correct phrase.",
+          "prompt": "Choose the full article phrase.",
+          "pairs": [
+            {
+              "id": "stuhl",
+              "left": "Stuhl",
+              "right": "der Stuhl",
+              "explanation": "Stuhl is masculine."
+            },
+            {
+              "id": "wohnung",
+              "left": "Wohnung",
+              "right": "die Wohnung",
+              "explanation": "Wohnung is feminine."
+            },
+            {
+              "id": "haus",
+              "left": "Haus",
+              "right": "das Haus",
+              "explanation": "Haus is neuter."
+            },
+            {
+              "id": "tische",
+              "left": "Tische",
+              "right": "die Tische",
+              "explanation": "Tische is plural."
+            }
+          ],
+          "explanation": "The article belongs with the noun phrase."
+        },
+        {
+          "id": "v2-q06-feminine-people",
+          "type": "multi-choice",
+          "skill": "Feminine nouns",
+          "title": "Find feminine phrases",
+          "context": "Select the feminine singular phrases.",
+          "prompt": "Which phrases are feminine singular?",
+          "options": [
+            {
+              "id": "a",
+              "text": "die Lehrerin",
+              "feedback": "Correct. Lehrerin is feminine."
+            },
+            {
+              "id": "b",
+              "text": "eine Freundin",
+              "feedback": "Correct. Freundin is feminine, and feminine indefinite uses eine."
+            },
+            {
+              "id": "c",
+              "text": "die Lampe",
+              "feedback": "Correct. Lampe is feminine."
+            },
+            {
+              "id": "d",
+              "text": "der Lehrer",
+              "feedback": "Lehrer is masculine."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Die Lehrerin, eine Freundin, and die Lampe are feminine singular phrases."
+        },
+        {
+          "id": "v2-q07-chen-clue",
+          "type": "single-choice",
+          "skill": "-chen clue",
+          "title": "Choose the clue",
+          "context": "The ending -chen often points to neuter nouns.",
+          "prompt": "Which article usually fits a word ending in -chen?",
+          "options": [
+            {
+              "id": "a",
+              "text": "der",
+              "feedback": "-chen words are usually not masculine."
+            },
+            {
+              "id": "b",
+              "text": "die",
+              "feedback": "-chen words are usually not feminine singular."
+            },
+            {
+              "id": "c",
+              "text": "das",
+              "feedback": "Correct. Words ending in -chen are usually neuter."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Examples: das Mädchen and das Brötchen."
+        },
+        {
+          "id": "v2-q08-error-broetchen",
+          "type": "single-choice",
+          "skill": "Error correction",
+          "title": "Fix the article",
+          "context": "A learner writes: Die Brötchen ist klein.",
+          "prompt": "Which correction is right for one bread roll?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Das Brötchen ist klein.",
+              "feedback": "Correct. One Brötchen is neuter."
+            },
+            {
+              "id": "b",
+              "text": "Der Brötchen ist klein.",
+              "feedback": "Brötchen is not masculine."
+            },
+            {
+              "id": "c",
+              "text": "Eine Brötchen ist klein.",
+              "feedback": "Eine is feminine indefinite. Brötchen is neuter."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The singular noun phrase is das Brötchen."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Home, family, and article-memory practice.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-lehrer",
+          "type": "single-choice",
+          "skill": "People nouns",
+          "title": "Choose the article",
+          "context": "You talk about a male teacher.",
+          "prompt": "___ Lehrer ist hier.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Der",
+              "feedback": "Correct. Lehrer is masculine."
+            },
+            {
+              "id": "b",
+              "text": "Die",
+              "feedback": "Die Lehrerin is feminine. Lehrer is masculine."
+            },
+            {
+              "id": "c",
+              "text": "Das",
+              "feedback": "Lehrer is not neuter."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Learn the pair der Lehrer and die Lehrerin."
+        },
+        {
+          "id": "v3-q02-freundin",
+          "type": "single-choice",
+          "skill": "-in clue",
+          "title": "Choose the article",
+          "context": "You talk about a female friend.",
+          "prompt": "___ Freundin ist nett.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Der",
+              "feedback": "Freundin is feminine, not masculine."
+            },
+            {
+              "id": "b",
+              "text": "Die",
+              "feedback": "Correct. The -in ending often marks a female person."
+            },
+            {
+              "id": "c",
+              "text": "Das",
+              "feedback": "Freundin is not neuter."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Learn it as die Freundin."
+        },
+        {
+          "id": "v3-q03-kind",
+          "type": "fill-blank",
+          "skill": "Neuter article",
+          "title": "Known noun",
+          "context": "The child is here.",
+          "prompt": "___ Kind ist hier.",
+          "placeholder": "Type der, die, or das",
+          "acceptedAnswers": ["das"],
+          "explanation": "Kind is neuter: das Kind."
+        },
+        {
+          "id": "v3-q04-wohnung",
+          "type": "fill-blank",
+          "skill": "-ung clue",
+          "title": "A first mention",
+          "context": "You show one apartment.",
+          "prompt": "Das ist ___ Wohnung.",
+          "placeholder": "Type ein or eine",
+          "acceptedAnswers": ["eine"],
+          "explanation": "Wohnung is feminine, so the indefinite article is eine."
+        },
+        {
+          "id": "v3-q05-neuter-home",
+          "type": "multi-choice",
+          "skill": "Neuter nouns",
+          "title": "Find neuter phrases",
+          "context": "Select the neuter singular phrases.",
+          "prompt": "Which phrases are neuter singular?",
+          "options": [
+            {
+              "id": "a",
+              "text": "das Haus",
+              "feedback": "Correct. Haus is neuter."
+            },
+            {
+              "id": "b",
+              "text": "ein Fenster",
+              "feedback": "Correct. Fenster is neuter."
+            },
+            {
+              "id": "c",
+              "text": "das Mädchen",
+              "feedback": "Correct. Mädchen is neuter in German grammar."
+            },
+            {
+              "id": "d",
+              "text": "die Tür",
+              "feedback": "Tür is feminine."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Das Haus, ein Fenster, and das Mädchen are neuter singular phrases."
+        },
+        {
+          "id": "v3-q06-match-clues",
+          "type": "matching",
+          "skill": "Gender clues",
+          "title": "Match clues to articles",
+          "context": "These clues are helpful, but you still learn the article with the noun.",
+          "prompt": "Choose the article clue.",
+          "pairs": [
+            {
+              "id": "ung",
+              "left": "many -ung words",
+              "right": "die",
+              "explanation": "Examples: die Wohnung, die Zeitung, die Übung."
+            },
+            {
+              "id": "chen",
+              "left": "most -chen words",
+              "right": "das",
+              "explanation": "Examples: das Mädchen, das Brötchen."
+            },
+            {
+              "id": "male-person",
+              "left": "many male person words",
+              "right": "der",
+              "explanation": "Examples: der Vater, der Lehrer."
+            },
+            {
+              "id": "female-in",
+              "left": "many female -in words",
+              "right": "die",
+              "explanation": "Examples: die Lehrerin, die Freundin."
+            }
+          ],
+          "explanation": "Clues can help you guess, but the final habit is article plus noun."
+        },
+        {
+          "id": "v3-q07-die-singular-or-plural",
+          "type": "single-choice",
+          "skill": "Plural article",
+          "title": "Read die correctly",
+          "context": "You see the sentence: Die Freunde sind hier.",
+          "prompt": "What does die mean here?",
+          "options": [
+            {
+              "id": "a",
+              "text": "feminine singular",
+              "feedback": "Freunde is plural, and sind is a plural verb."
+            },
+            {
+              "id": "b",
+              "text": "plural",
+              "feedback": "Correct. Die Freunde means the friends."
+            },
+            {
+              "id": "c",
+              "text": "neuter singular",
+              "feedback": "Neuter singular uses das."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Die can be feminine singular or plural. Freunde and sind show plural here."
+        },
+        {
+          "id": "v3-q08-best-memory",
+          "type": "single-choice",
+          "skill": "Learning strategy",
+          "title": "Best memory habit",
+          "context": "You add a new word to your vocabulary list.",
+          "prompt": "Which entry is best for A1 learning?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Schlüssel = key",
+              "feedback": "This misses the article."
+            },
+            {
+              "id": "b",
+              "text": "der Schlüssel = the key",
+              "feedback": "Correct. This teaches the article and noun together."
+            },
+            {
+              "id": "c",
+              "text": "key = maybe der/die/das",
+              "feedback": "A maybe does not help you use the noun."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The useful memory unit is der Schlüssel."
+        }
+      ]
+    }
+  ]
+}

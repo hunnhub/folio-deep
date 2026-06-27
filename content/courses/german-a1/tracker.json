@@ -78,23 +78,14 @@
         {
           "id": "noun-gender",
           "title": "Noun gender",
-          "description": "Learn why German nouns are masculine, feminine, or neuter, and why the article should be learned with the noun.",
-          "status": "Planned.",
+          "description": "Learn German noun gender as der, die, and das article memory, with simple A1 noun clues and examples.",
+          "href": "/learn/german-a1/09-noun-gender",
+          "status": "Lesson and exercise ready.",
           "objectives": [
-            "Learn nouns together with their article.",
+            "Understand that every singular German noun is masculine, feminine, or neuter.",
+            "Learn nouns together with der, die, or das.",
             "Understand that grammatical gender is not always natural gender.",
-            "Build article-noun memory with short vocabulary groups."
-          ]
-        },
-        {
-          "id": "present-tense-basics",
-          "title": "Present tense basics",
-          "description": "Start using common verbs in simple present-tense sentences.",
-          "status": "Planned.",
-          "objectives": [
-            "Use ich, du, er, sie, es, wir, ihr, and sie with basic verb endings.",
-            "Practice sein and haben as high-frequency verbs.",
-            "Write short A1 sentences about daily life."
+            "Use simple clues like -ung, -chen, and -in without treating them as perfect rules."
           ]
         },
         {
@@ -121,6 +112,19 @@
             "Match each subject pronoun with the correct present-tense form of sein.",
             "Use sein for identity, location, and simple descriptions.",
             "Read sind correctly with wir, they-sie, and formal Sie."
+          ]
+        },
+        {
+          "id": "present-tense-basics",
+          "title": "Present tense basics",
+          "description": "Use regular German present-tense endings in short A1 statements and yes/no questions.",
+          "href": "/learn/german-a1/08-present-tense-basics",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Match ich, du, er, sie, es, wir, ihr, sie, and Sie with regular present-tense endings.",
+            "Use common verbs such as lernen, machen, wohnen, spielen, kommen, and arbeiten.",
+            "Build simple statements and yes/no questions with present-tense action verbs.",
+            "Avoid adding bin, bist, or sind before regular action verbs."
           ]
         }
       ]

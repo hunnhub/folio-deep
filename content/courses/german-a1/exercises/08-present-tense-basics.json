@@ -1,0 +1,832 @@
+{
+  "title": "Present Tense Basics Practice",
+  "description": "Practice regular present-tense endings, simple statements, and short yes/no questions.",
+  "level": "A1",
+  "estimatedMinutes": 14,
+  "timeLimitMinutes": 12,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level grammar practice for German present-tense basics using familiar verbs and short learner sentences.",
+    "No exam or textbook questions were copied."
+  ],
+  "glossary": [
+    { "term": "present tense", "meaning": "a verb form for now, habits, or general facts" },
+    { "term": "lernen", "meaning": "to learn" },
+    { "term": "wohnen", "meaning": "to live" },
+    { "term": "machen", "meaning": "to do or to make" },
+    { "term": "spielen", "meaning": "to play" },
+    { "term": "kommen", "meaning": "to come" },
+    { "term": "arbeiten", "meaning": "to work" },
+    { "term": "trinken", "meaning": "to drink" },
+    { "term": "kaufen", "meaning": "to buy" },
+    { "term": "Deutsch", "meaning": "German, the language" },
+    { "term": "Wasser", "meaning": "water" },
+    { "term": "Kaffee", "meaning": "coffee" },
+    { "term": "Musik", "meaning": "music" },
+    { "term": "Schule", "meaning": "school" },
+    { "term": "heute", "meaning": "today" },
+    { "term": "hier", "meaning": "here" },
+    { "term": "jeden Tag", "meaning": "every day" },
+    { "term": "Hausaufgaben", "meaning": "homework" },
+    { "term": "Freunde", "meaning": "friends" },
+    { "term": "Familie", "meaning": "family" },
+    { "term": "zusammen", "meaning": "together" },
+    { "term": "gern", "meaning": "gladly; like to" },
+    { "term": "Brot", "meaning": "bread" },
+    { "term": "Zeit", "meaning": "time" }
+  ],
+  "questions": [
+    {
+      "id": "q01-ich-lerne",
+      "type": "single-choice",
+      "skill": "ich ending",
+      "title": "Choose the ich form",
+      "context": "You talk about yourself.",
+      "prompt": "Ich ___ Deutsch.",
+      "options": [
+        {
+          "id": "a",
+          "text": "lerne",
+          "feedback": "Correct. Ich usually takes the -e ending."
+        },
+        {
+          "id": "b",
+          "text": "lernst",
+          "feedback": "Lernst pairs with du, not ich."
+        },
+        {
+          "id": "c",
+          "text": "lernen",
+          "feedback": "Lernen pairs with wir, sie, or formal Sie here."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The regular present-tense form for ich is lerne: Ich lerne Deutsch."
+    },
+    {
+      "id": "q02-du-spielst",
+      "type": "fill-blank",
+      "skill": "du ending",
+      "title": "Fill in the du form",
+      "context": "You speak to one friend.",
+      "prompt": "Du ___ Musik.",
+      "placeholder": "Type the verb form",
+      "acceptedAnswers": ["spielst"],
+      "explanation": "Du usually takes the -st ending: Du spielst Musik."
+    },
+    {
+      "id": "q03-er-wohnt",
+      "type": "single-choice",
+      "skill": "er ending",
+      "title": "Choose the er form",
+      "context": "You talk about one male person.",
+      "prompt": "Er ___ in Berlin.",
+      "options": [
+        {
+          "id": "a",
+          "text": "wohne",
+          "feedback": "Wohne pairs with ich."
+        },
+        {
+          "id": "b",
+          "text": "wohnst",
+          "feedback": "Wohnst pairs with du."
+        },
+        {
+          "id": "c",
+          "text": "wohnt",
+          "feedback": "Correct. Er uses the -t ending."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Er uses the same regular ending as sie and es: Er wohnt in Berlin."
+    },
+    {
+      "id": "q04-wir-lernen",
+      "type": "fill-blank",
+      "skill": "wir ending",
+      "title": "We learn",
+      "context": "You include yourself in the group.",
+      "prompt": "Wir ___ Deutsch.",
+      "placeholder": "Type the verb form",
+      "acceptedAnswers": ["lernen"],
+      "explanation": "Wir uses the -en form: Wir lernen Deutsch."
+    },
+    {
+      "id": "q05-ihr-arbeitet",
+      "type": "single-choice",
+      "skill": "ihr ending",
+      "title": "Speaking to a familiar group",
+      "context": "You speak to two friends.",
+      "prompt": "Ihr ___ heute.",
+      "options": [
+        {
+          "id": "a",
+          "text": "arbeitest",
+          "feedback": "Arbeitest pairs with du."
+        },
+        {
+          "id": "b",
+          "text": "arbeitet",
+          "feedback": "Correct. Ihr uses -t, and arbeiten adds a small e before it."
+        },
+        {
+          "id": "c",
+          "text": "arbeiten",
+          "feedback": "Arbeiten pairs with wir, sie, or formal Sie."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Ihr uses the -t ending. With arbeiten, the form is ihr arbeitet."
+    },
+    {
+      "id": "q06-plural-trinken",
+      "type": "single-choice",
+      "skill": "Plural noun subject",
+      "title": "Plural subject",
+      "context": "You talk about several children.",
+      "prompt": "Die Kinder ___ Wasser.",
+      "options": [
+        {
+          "id": "a",
+          "text": "trinkt",
+          "feedback": "Trinkt fits er, sie, es, or ihr, not this plural noun."
+        },
+        {
+          "id": "b",
+          "text": "trinken",
+          "feedback": "Correct. Plural die Kinder uses the same form as sie."
+        },
+        {
+          "id": "c",
+          "text": "trinke",
+          "feedback": "Trinke pairs with ich."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Plural noun subjects use the plural verb form: Die Kinder trinken Wasser."
+    },
+    {
+      "id": "q07-match-endings",
+      "type": "matching",
+      "skill": "Regular endings",
+      "title": "Match subject groups to endings",
+      "context": "Use the regular present-tense pattern.",
+      "prompt": "Choose the correct ending group.",
+      "pairs": [
+        {
+          "id": "ich",
+          "left": "ich",
+          "right": "-e",
+          "explanation": "Ich lerne, ich mache, ich wohne."
+        },
+        {
+          "id": "du",
+          "left": "du",
+          "right": "-st",
+          "explanation": "Du lernst, du machst, du wohnst."
+        },
+        {
+          "id": "third-and-ihr",
+          "left": "er / sie / es and ihr",
+          "right": "-t",
+          "explanation": "Er lernt and ihr lernt both use -t."
+        },
+        {
+          "id": "plural-form",
+          "left": "wir / sie / Sie",
+          "right": "-en",
+          "explanation": "Wir lernen, sie lernen, and Sie lernen all use -en."
+        }
+      ],
+      "explanation": "The core regular endings are ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en."
+    },
+    {
+      "id": "q08-correct-sentences",
+      "type": "multi-choice",
+      "skill": "Correct regular forms",
+      "title": "Choose all correct sentences",
+      "context": "Select the sentences where the subject and verb form match.",
+      "prompt": "Which sentences are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich mache Hausaufgaben.",
+          "feedback": "Correct. Ich uses mache."
+        },
+        {
+          "id": "b",
+          "text": "Du lernst Deutsch.",
+          "feedback": "Correct. Du uses lernst."
+        },
+        {
+          "id": "c",
+          "text": "Er wohnen hier.",
+          "feedback": "Er needs wohnt, not wohnen."
+        },
+        {
+          "id": "d",
+          "text": "Wir spielen zusammen.",
+          "feedback": "Correct. Wir uses spielen."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "d"],
+      "explanation": "Ich mache, du lernst, and wir spielen are correct. Er uses wohnt."
+    },
+    {
+      "id": "q09-fix-ich",
+      "type": "single-choice",
+      "skill": "Error correction",
+      "title": "Fix the sentence",
+      "context": "A learner writes: Ich lernen Deutsch.",
+      "prompt": "Which correction is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich lerne Deutsch.",
+          "feedback": "Correct. Ich uses the -e ending."
+        },
+        {
+          "id": "b",
+          "text": "Ich lernst Deutsch.",
+          "feedback": "Lernst pairs with du."
+        },
+        {
+          "id": "c",
+          "text": "Ich lernt Deutsch.",
+          "feedback": "Lernt pairs with er, sie, es, or ihr."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Regular ich forms usually end in -e: Ich lerne Deutsch."
+    },
+    {
+      "id": "q10-no-helper",
+      "type": "single-choice",
+      "skill": "No sein helper with action verbs",
+      "title": "Avoid English word order",
+      "context": "German does not use bin before a normal action verb like spielen.",
+      "prompt": "Which sentence is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich spiele Musik.",
+          "feedback": "Correct. German uses the present-tense action verb directly."
+        },
+        {
+          "id": "b",
+          "text": "Ich bin spiele Musik.",
+          "feedback": "Do not add bin before the action verb."
+        },
+        {
+          "id": "c",
+          "text": "Ich bin spielen Musik.",
+          "feedback": "This copies English too closely. Use Ich spiele Musik."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "For I am playing music, German says Ich spiele Musik."
+    },
+    {
+      "id": "q11-two-names",
+      "type": "fill-blank",
+      "skill": "Plural named subject",
+      "title": "Two people",
+      "context": "Anna and Tom are two people.",
+      "prompt": "Anna und Tom ___ in Hamburg.",
+      "placeholder": "Type the verb form",
+      "acceptedAnswers": ["wohnen"],
+      "explanation": "Anna und Tom is plural, so use wohnen: Anna und Tom wohnen in Hamburg."
+    },
+    {
+      "id": "q12-question-order",
+      "type": "single-choice",
+      "skill": "Yes/no questions",
+      "title": "Ask a yes/no question",
+      "context": "You ask one friend if they are learning German.",
+      "prompt": "Which question is the standard written German form?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lernst du Deutsch?",
+          "feedback": "Correct. In a yes/no question, the verb comes first."
+        },
+        {
+          "id": "b",
+          "text": "Du lernst Deutsch?",
+          "feedback": "This can sound like a spoken confirmation question, but the standard pattern is verb first."
+        },
+        {
+          "id": "c",
+          "text": "Lernen du Deutsch?",
+          "feedback": "Du needs lernst, not lernen."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "For a simple yes/no question, put the verb first: Lernst du Deutsch?"
+    },
+    {
+      "id": "q13-formal-sie",
+      "type": "fill-blank",
+      "skill": "Formal Sie",
+      "title": "Polite you",
+      "context": "You speak politely to Frau Becker.",
+      "prompt": "Frau Becker, Sie ___ hier.",
+      "placeholder": "Type the verb form",
+      "acceptedAnswers": ["arbeiten"],
+      "explanation": "Formal Sie uses the -en form: Frau Becker, Sie arbeiten hier."
+    },
+    {
+      "id": "q14-das-kind",
+      "type": "single-choice",
+      "skill": "Singular noun subject",
+      "title": "One child",
+      "context": "Das Kind is one neuter noun.",
+      "prompt": "Das Kind ___ gern.",
+      "options": [
+        {
+          "id": "a",
+          "text": "spiele",
+          "feedback": "Spiele pairs with ich."
+        },
+        {
+          "id": "b",
+          "text": "spielst",
+          "feedback": "Spielst pairs with du."
+        },
+        {
+          "id": "c",
+          "text": "spielt",
+          "feedback": "Correct. Das Kind uses the same verb form as es."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "A singular neuter noun uses the er/sie/es form: Das Kind spielt gern."
+    },
+    {
+      "id": "q15-en-forms",
+      "type": "multi-choice",
+      "skill": "-en forms",
+      "title": "Who uses lernen?",
+      "context": "The form lernen can appear with several subjects.",
+      "prompt": "Which subjects use lernen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "wir",
+          "feedback": "Correct. Wir lernen."
+        },
+        {
+          "id": "b",
+          "text": "sie, meaning they",
+          "feedback": "Correct. They-sie uses lernen."
+        },
+        {
+          "id": "c",
+          "text": "Sie, formal you",
+          "feedback": "Correct. Formal Sie uses lernen."
+        },
+        {
+          "id": "d",
+          "text": "ich",
+          "feedback": "Ich uses lerne, not lernen."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Wir, they-sie, and formal Sie all use the -en form."
+    },
+    {
+      "id": "q16-special-verbs",
+      "type": "single-choice",
+      "skill": "Special high-frequency verbs",
+      "title": "Remember special verbs",
+      "context": "Some very common verbs do not follow the regular pattern.",
+      "prompt": "Which sentence is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich bin hier.",
+          "feedback": "Correct. Sein is special, and ich uses bin."
+        },
+        {
+          "id": "b",
+          "text": "Ich seie hier.",
+          "feedback": "This is not the A1 present-tense form for ich with sein."
+        },
+        {
+          "id": "c",
+          "text": "Ich ist hier.",
+          "feedback": "Ist pairs with er, sie, es, or das, not ich."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Sein is a special verb. Use ich bin, not a regular-looking form."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh home, school, and daily-life examples.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-ich-wohne",
+          "type": "fill-blank",
+          "skill": "ich ending",
+          "title": "I live here",
+          "context": "You talk about yourself.",
+          "prompt": "Ich ___ hier.",
+          "placeholder": "Type the verb form",
+          "acceptedAnswers": ["wohne"],
+          "explanation": "Ich uses the -e ending: Ich wohne hier."
+        },
+        {
+          "id": "v2-q02-du-machst",
+          "type": "single-choice",
+          "skill": "du ending",
+          "title": "One familiar person",
+          "context": "You speak to one friend.",
+          "prompt": "Du ___ Kaffee.",
+          "options": [
+            {
+              "id": "a",
+              "text": "machst",
+              "feedback": "Correct. Du uses the -st ending."
+            },
+            {
+              "id": "b",
+              "text": "macht",
+              "feedback": "Macht pairs with er, sie, es, or ihr."
+            },
+            {
+              "id": "c",
+              "text": "machen",
+              "feedback": "Machen pairs with wir, sie, or formal Sie."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Du machst Kaffee means you are making coffee."
+        },
+        {
+          "id": "v2-q03-mia-kommt",
+          "type": "single-choice",
+          "skill": "Singular noun subject",
+          "title": "One person",
+          "context": "You talk about Mia.",
+          "prompt": "Mia ___ heute.",
+          "options": [
+            {
+              "id": "a",
+              "text": "komme",
+              "feedback": "Komme pairs with ich."
+            },
+            {
+              "id": "b",
+              "text": "kommt",
+              "feedback": "Correct. Mia is one person, so use the er/sie/es form."
+            },
+            {
+              "id": "c",
+              "text": "kommen",
+              "feedback": "Kommen is the plural or formal Sie form."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "A singular name like Mia uses the same form as sie: Mia kommt heute."
+        },
+        {
+          "id": "v2-q04-wir-spielen",
+          "type": "fill-blank",
+          "skill": "wir ending",
+          "title": "Together",
+          "context": "You include yourself in the group.",
+          "prompt": "Wir ___ zusammen.",
+          "placeholder": "Type the verb form",
+          "acceptedAnswers": ["spielen"],
+          "explanation": "Wir uses the -en form: Wir spielen zusammen."
+        },
+        {
+          "id": "v2-q05-ihr-trinkt",
+          "type": "single-choice",
+          "skill": "ihr ending",
+          "title": "You all drink water",
+          "context": "You speak to a familiar group.",
+          "prompt": "Ihr ___ Wasser.",
+          "options": [
+            {
+              "id": "a",
+              "text": "trinkst",
+              "feedback": "Trinkst pairs with du."
+            },
+            {
+              "id": "b",
+              "text": "trinkt",
+              "feedback": "Correct. Ihr uses the -t ending."
+            },
+            {
+              "id": "c",
+              "text": "trinken",
+              "feedback": "Trinken pairs with wir, sie, or formal Sie."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The familiar plural you form is ihr trinkt."
+        },
+        {
+          "id": "v2-q06-match-meaning",
+          "type": "matching",
+          "skill": "Meaning from present tense",
+          "title": "Match German and English",
+          "context": "Match each short sentence to its meaning.",
+          "prompt": "Choose the correct meaning.",
+          "pairs": [
+            {
+              "id": "ich-wohne",
+              "left": "Ich wohne hier.",
+              "right": "I live here.",
+              "explanation": "Ich wohne means I live or I am living."
+            },
+            {
+              "id": "du-lernst",
+              "left": "Du lernst Deutsch.",
+              "right": "You are learning German.",
+              "explanation": "Du lernst can mean you learn or you are learning."
+            },
+            {
+              "id": "wir-arbeiten",
+              "left": "Wir arbeiten heute.",
+              "right": "We are working today.",
+              "explanation": "Wir uses arbeiten."
+            },
+            {
+              "id": "sie-kaufen",
+              "left": "Sie kaufen Brot.",
+              "right": "They buy bread.",
+              "explanation": "Sie kaufen can mean they buy or formal you buy. Here the English choice is they."
+            }
+          ],
+          "explanation": "German present tense can translate as simple present or present continuous in English."
+        },
+        {
+          "id": "v2-q07-correct-forms",
+          "type": "multi-choice",
+          "skill": "Correct machen forms",
+          "title": "Choose all correct pairs",
+          "context": "Select only the subject and verb pairs that match.",
+          "prompt": "Which pairs are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "er macht",
+              "feedback": "Correct. Er uses macht."
+            },
+            {
+              "id": "b",
+              "text": "ihr macht",
+              "feedback": "Correct. Ihr also uses macht."
+            },
+            {
+              "id": "c",
+              "text": "du machst",
+              "feedback": "Correct. Du uses machst."
+            },
+            {
+              "id": "d",
+              "text": "ich macht",
+              "feedback": "Ich uses mache, not macht."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Er macht, ihr macht, and du machst are correct. Ich uses mache."
+        },
+        {
+          "id": "v2-q08-error-wir",
+          "type": "single-choice",
+          "skill": "Error correction",
+          "title": "Fix the sentence",
+          "context": "A learner writes: Wir lernt Deutsch.",
+          "prompt": "Which correction is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wir lernen Deutsch.",
+              "feedback": "Correct. Wir uses the -en form."
+            },
+            {
+              "id": "b",
+              "text": "Wir lernst Deutsch.",
+              "feedback": "Lernst pairs with du."
+            },
+            {
+              "id": "c",
+              "text": "Wir lerne Deutsch.",
+              "feedback": "Lerne pairs with ich."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Wir uses lernen: Wir lernen Deutsch."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Fresh practice with questions, plural subjects, and special-verb reminders.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-ich-kaufe",
+          "type": "fill-blank",
+          "skill": "ich ending",
+          "title": "I buy bread",
+          "context": "You talk about yourself.",
+          "prompt": "Ich ___ Brot.",
+          "placeholder": "Type the verb form",
+          "acceptedAnswers": ["kaufe"],
+          "explanation": "Ich uses the -e ending: Ich kaufe Brot."
+        },
+        {
+          "id": "v3-q02-du-arbeitest",
+          "type": "single-choice",
+          "skill": "du ending with arbeiten",
+          "title": "The small e in arbeitest",
+          "context": "You speak to one friend.",
+          "prompt": "Du ___ heute.",
+          "options": [
+            {
+              "id": "a",
+              "text": "arbeitest",
+              "feedback": "Correct. Arbeiten adds a small e before the du ending."
+            },
+            {
+              "id": "b",
+              "text": "arbeitst",
+              "feedback": "German uses arbeitest because arbeitst is hard to say."
+            },
+            {
+              "id": "c",
+              "text": "arbeiten",
+              "feedback": "Arbeiten pairs with wir, sie, or formal Sie."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The du form of arbeiten is du arbeitest."
+        },
+        {
+          "id": "v3-q03-lehrer-arbeitet",
+          "type": "single-choice",
+          "skill": "Singular noun subject",
+          "title": "One teacher",
+          "context": "Der Lehrer is one person.",
+          "prompt": "Der Lehrer ___ heute.",
+          "options": [
+            {
+              "id": "a",
+              "text": "arbeite",
+              "feedback": "Arbeite pairs with ich."
+            },
+            {
+              "id": "b",
+              "text": "arbeitest",
+              "feedback": "Arbeitest pairs with du."
+            },
+            {
+              "id": "c",
+              "text": "arbeitet",
+              "feedback": "Correct. One singular noun uses the er/sie/es form."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Der Lehrer is singular, so use arbeitet."
+        },
+        {
+          "id": "v3-q04-freunde-kommen",
+          "type": "fill-blank",
+          "skill": "Plural noun subject",
+          "title": "Friends come today",
+          "context": "Meine Freunde is plural.",
+          "prompt": "Meine Freunde ___ heute.",
+          "placeholder": "Type the verb form",
+          "acceptedAnswers": ["kommen"],
+          "explanation": "Plural subjects use the -en form: Meine Freunde kommen heute."
+        },
+        {
+          "id": "v3-q05-question",
+          "type": "single-choice",
+          "skill": "Yes/no questions",
+          "title": "Verb first",
+          "context": "You ask one person where they live.",
+          "prompt": "Which question is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wohnst du in Berlin?",
+              "feedback": "Correct. The verb comes first and du uses wohnst."
+            },
+            {
+              "id": "b",
+              "text": "Wohnen du in Berlin?",
+              "feedback": "Du needs wohnst, not wohnen."
+            },
+            {
+              "id": "c",
+              "text": "Du wohnst in Berlin?",
+              "feedback": "This can be a spoken confirmation question, but the standard yes/no pattern starts with the verb."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "A simple yes/no question starts with the verb: Wohnst du in Berlin?"
+        },
+        {
+          "id": "v3-q06-no-helper",
+          "type": "multi-choice",
+          "skill": "No sein helper with action verbs",
+          "title": "Choose all natural action sentences",
+          "context": "Do not add sein before a normal action verb.",
+          "prompt": "Which sentences are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wir spielen heute.",
+              "feedback": "Correct. The action verb carries the present tense."
+            },
+            {
+              "id": "b",
+              "text": "Ich wohne hier.",
+              "feedback": "Correct. No helper verb is needed."
+            },
+            {
+              "id": "c",
+              "text": "Wir sind spielen heute.",
+              "feedback": "Do not add sind before spielen."
+            },
+            {
+              "id": "d",
+              "text": "Ich bin wohne hier.",
+              "feedback": "Do not add bin before wohne."
+            }
+          ],
+          "correctOptionIds": ["a", "b"],
+          "explanation": "German uses Wir spielen and Ich wohne for these action sentences."
+        },
+        {
+          "id": "v3-q07-formal-sie",
+          "type": "single-choice",
+          "skill": "Formal Sie",
+          "title": "Formal you",
+          "context": "You speak politely to Herr Weber.",
+          "prompt": "Herr Weber, Sie ___ jeden Tag.",
+          "options": [
+            {
+              "id": "a",
+              "text": "arbeitet",
+              "feedback": "Arbeitet pairs with ihr or a singular subject."
+            },
+            {
+              "id": "b",
+              "text": "arbeiten",
+              "feedback": "Correct. Formal Sie uses the -en form."
+            },
+            {
+              "id": "c",
+              "text": "arbeitest",
+              "feedback": "Arbeitest pairs with du."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Formal Sie uses arbeiten: Herr Weber, Sie arbeiten jeden Tag."
+        },
+        {
+          "id": "v3-q08-haben-reminder",
+          "type": "single-choice",
+          "skill": "Special high-frequency verbs",
+          "title": "Haben is special",
+          "context": "Haben is common and partly irregular.",
+          "prompt": "Which sentence is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Du hast Zeit.",
+              "feedback": "Correct. The du form of haben is hast."
+            },
+            {
+              "id": "b",
+              "text": "Du habst Zeit.",
+              "feedback": "Haben is special. Use du hast."
+            },
+            {
+              "id": "c",
+              "text": "Du haben Zeit.",
+              "feedback": "Haben pairs with wir, sie, or formal Sie, not du."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Haben is not fully regular. The A1 form is du hast."
+        }
+      ]
+    }
+  ]
+}
