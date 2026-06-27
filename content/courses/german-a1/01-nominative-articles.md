@@ -1,7 +1,7 @@
 ---
 title: "Nominative Articles: der, die, das and ein, eine"
 description: "A plain-English first lesson on German nominative articles: bestimmter Artikel and unbestimmter Artikel, with easy A1 examples."
-section: "Grammar Basics"
+section: "Nominative"
 order: 1
 ---
 

@@ -1,12 +1,12 @@
 {
   "title": "German A1 learning map",
-  "description": "A simple progress map for the guide. The first grammar lessons are ready now; the remaining topics are set up as the course grows.",
+  "description": "A simple progress map for the guide, organized by German case. The Nominative lessons are ready now. Accusative and Dative are set up as the course grows.",
   "storageKey": "course-topic-progress:german-a1",
   "groups": [
     {
-      "id": "grammar-basics",
-      "title": "Grammar basics",
-      "summary": "The small grammar pieces that make German sentences work.",
+      "id": "nominative",
+      "title": "Nominative",
+      "summary": "The subject case for who or what does the action.",
       "accent": "#9c3b27",
       "topics": [
         {
@@ -87,7 +87,15 @@
             "Understand that grammatical gender is not always natural gender.",
             "Use simple clues like -ung, -chen, and -in without treating them as perfect rules."
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "verbs-sentence-basics",
+      "title": "Verbs and sentence basics",
+      "summary": "Core verbs and present tense for building everyday sentences.",
+      "accent": "#8a5a2b",
+      "topics": [
         {
           "id": "haben-verb-conjugation",
           "title": "Haben verb conjugation",
@@ -125,6 +133,92 @@
             "Use common verbs such as lernen, machen, wohnen, spielen, kommen, and arbeiten.",
             "Build simple statements and yes/no questions with present-tense action verbs.",
             "Avoid adding bin, bist, or sind before regular action verbs."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accusative",
+      "title": "Accusative",
+      "summary": "The direct object case for the noun an action lands on.",
+      "accent": "#1f6f78",
+      "topics": [
+        {
+          "id": "accusative-articles",
+          "title": "Accusative articles",
+          "description": "Use den, die, das, die and einen, eine, ein when the noun is the direct object.",
+          "status": "Planned.",
+          "objectives": [
+            "Understand what accusative means in beginner German.",
+            "Change der to den for masculine direct objects.",
+            "Keep die, das, and plural die the same as in the nominative.",
+            "Use einen, eine, and ein for indefinite direct objects."
+          ]
+        },
+        {
+          "id": "accusative-pronouns",
+          "title": "Personal pronouns in accusative",
+          "description": "Use mich, dich, ihn, sie, es, uns, euch, and sie as direct objects.",
+          "status": "Planned.",
+          "objectives": [
+            "Replace direct object nouns with accusative pronouns.",
+            "Use mich and dich for me and you as the object.",
+            "Use ihn for a masculine noun that receives the action.",
+            "Keep sie and es the same as in the nominative."
+          ]
+        },
+        {
+          "id": "accusative-prepositions",
+          "title": "Accusative prepositions",
+          "description": "Use durch, für, gegen, ohne, and um with the accusative case.",
+          "status": "Planned.",
+          "objectives": [
+            "Learn the common prepositions that always take the accusative.",
+            "Use für and ohne with accusative articles and pronouns.",
+            "Build short phrases like für dich and ohne den Mann."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dative",
+      "title": "Dative",
+      "summary": "The indirect object case for the receiver of an action.",
+      "accent": "#6a4aa0",
+      "topics": [
+        {
+          "id": "dative-articles",
+          "title": "Dative articles",
+          "description": "Use dem, der, dem, den and einem, einer, einem for the indirect object.",
+          "status": "Planned.",
+          "objectives": [
+            "Understand what dative means in beginner German.",
+            "Use dem for masculine and neuter nouns that receive something.",
+            "Use der for feminine nouns in the dative.",
+            "Add -n to plural nouns in the dative where needed."
+          ]
+        },
+        {
+          "id": "dative-pronouns",
+          "title": "Personal pronouns in dative",
+          "description": "Use mir, dir, ihm, ihr, ihm, uns, euch, and ihnen as indirect objects.",
+          "status": "Planned.",
+          "objectives": [
+            "Replace indirect object nouns with dative pronouns.",
+            "Use mir and dir for to me and to you.",
+            "Use ihm and ihr for to him and to her.",
+            "Use the dative after verbs like geben and helfen."
+          ]
+        },
+        {
+          "id": "dative-prepositions",
+          "title": "Dative prepositions",
+          "description": "Use aus, bei, mit, nach, seit, von, and zu with the dative case.",
+          "status": "Planned.",
+          "objectives": [
+            "Learn the common prepositions that always take the dative.",
+            "Use mit and zu with dative articles and pronouns.",
+            "Build short phrases like mit dem Bus and zu der Schule."
           ]
         }
       ]

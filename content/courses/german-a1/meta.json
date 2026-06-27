@@ -3,9 +3,11 @@
   "description": "A beginner-friendly German guide for A1 learners, written in plain English with small examples, clear grammar patterns, and room to grow into vocabulary, practice, listening, speaking, and review lessons.",
   "cover": "/learn/german-a1/cover.webp",
   "sections": [
-    "Grammar Basics",
+    "Nominative",
+    "Verbs and Sentence Basics",
+    "Accusative",
+    "Dative",
     "Vocabulary and Daily German",
-    "Sentence Building",
     "Practice"
   ]
 }

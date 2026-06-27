@@ -1,7 +1,7 @@
 ---
 title: "Possessive Words with Adjective Endings in the Nominative"
 description: "Learn how to say my new book, your small bag, and our good friends with nominative adjective endings."
-section: "Grammar Basics"
+section: "Nominative"
 order: 5
 ---
 

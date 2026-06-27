@@ -1,7 +1,7 @@
 ---
 title: "Possessive Pronouns in the Nominative: mein, dein, sein"
 description: "Learn how to say my, your, his, her, our, and their before German nouns in simple nominative sentences."
-section: "Grammar Basics"
+section: "Nominative"
 order: 3
 ---
 

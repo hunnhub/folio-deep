@@ -1,7 +1,7 @@
 ---
 title: "Personal Pronouns in Nominative: ich, du, er, sie, es"
 description: "Learn German subject pronouns for I, you, he, she, it, we, you all, they, and formal you."
-section: "Grammar Basics"
+section: "Nominative"
 order: 2
 ---
 
