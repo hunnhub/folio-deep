@@ -1,0 +1,830 @@
+{
+  "title": "Possessive Words + Adjective Endings in the Nominative Practice",
+  "description": "A focused A1 exercise for phrases like mein neuer Tisch, deine kleine Tasche, mein neues Buch, and meine guten Freunde.",
+  "level": "A1",
+  "estimatedMinutes": 15,
+  "timeLimitMinutes": 12,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level grammar practice for possessive words with adjective endings in nominative noun phrases.",
+    "The exercise uses familiar beginner contexts such as family, class, home, and everyday objects. No exam or textbook questions were copied."
+  ],
+  "glossary": [
+    { "term": "Freund", "meaning": "male friend" },
+    { "term": "Freundin", "meaning": "female friend" },
+    { "term": "Freunde", "meaning": "friends" },
+    { "term": "Bruder", "meaning": "brother" },
+    { "term": "Schwester", "meaning": "sister" },
+    { "term": "Mutter", "meaning": "mother" },
+    { "term": "Vater", "meaning": "father" },
+    { "term": "Kind", "meaning": "child" },
+    { "term": "Kinder", "meaning": "children" },
+    { "term": "Eltern", "meaning": "parents" },
+    { "term": "Tisch", "meaning": "table" },
+    { "term": "Tasche", "meaning": "bag" },
+    { "term": "Buch", "meaning": "book" },
+    { "term": "Bücher", "meaning": "books" },
+    { "term": "Heft", "meaning": "notebook" },
+    { "term": "Hefte", "meaning": "notebooks" },
+    { "term": "Lampe", "meaning": "lamp" },
+    { "term": "Auto", "meaning": "car" },
+    { "term": "Zimmer", "meaning": "room" },
+    { "term": "Haus", "meaning": "house" },
+    { "term": "Stuhl", "meaning": "chair" },
+    { "term": "Stühle", "meaning": "chairs" },
+    { "term": "Schule", "meaning": "school" },
+    { "term": "Klasse", "meaning": "class" },
+    { "term": "Lehrer", "meaning": "male teacher" },
+    { "term": "Lehrerin", "meaning": "female teacher" },
+    { "term": "Wohnung", "meaning": "apartment" },
+    { "term": "alt", "meaning": "old" },
+    { "term": "gut", "meaning": "good" },
+    { "term": "klein", "meaning": "small" },
+    { "term": "neu", "meaning": "new" },
+    { "term": "nett", "meaning": "nice" },
+    { "term": "schnell", "meaning": "fast" },
+    { "term": "frei", "meaning": "free / available" },
+    { "term": "freundlich", "meaning": "friendly" },
+    { "term": "hier", "meaning": "here" },
+    { "term": "lernt", "meaning": "learns" },
+    { "term": "spielen", "meaning": "play" }
+  ],
+  "questions": [
+    {
+      "id": "q01-my-good-friend",
+      "type": "single-choice",
+      "skill": "Masculine adjective ending",
+      "title": "Choose the adjective ending",
+      "context": "You mean my good friend.",
+      "prompt": "Mein ___ Freund ist hier.",
+      "options": [
+        {
+          "id": "a",
+          "text": "guter",
+          "feedback": "Correct. Freund is masculine, so the adjective gets -er."
+        },
+        {
+          "id": "b",
+          "text": "gute",
+          "feedback": "Gute is for feminine singular here, not masculine Freund."
+        },
+        {
+          "id": "c",
+          "text": "gutes",
+          "feedback": "Gutes is for neuter nouns, not masculine Freund."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "After a possessive word, masculine nominative uses adjective ending -er: mein guter Freund."
+    },
+    {
+      "id": "q02-your-small-bag",
+      "type": "single-choice",
+      "skill": "Feminine adjective ending",
+      "title": "Choose the adjective ending",
+      "context": "You speak to one familiar person. You mean your small bag.",
+      "prompt": "Deine ___ Tasche ist neu.",
+      "options": [
+        {
+          "id": "a",
+          "text": "kleiner",
+          "feedback": "Kleiner is masculine. Tasche is feminine."
+        },
+        {
+          "id": "b",
+          "text": "kleine",
+          "feedback": "Correct. Tasche is feminine, so the adjective gets -e."
+        },
+        {
+          "id": "c",
+          "text": "kleines",
+          "feedback": "Kleines is neuter. Tasche is feminine."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Feminine nominative after a possessive word uses -e: deine kleine Tasche."
+    },
+    {
+      "id": "q03-your-new-book",
+      "type": "fill-blank",
+      "skill": "Neuter adjective ending",
+      "title": "Fill in the adjective",
+      "context": "You speak to one familiar person. You mean your new book.",
+      "prompt": "Dein ___ Buch ist hier.",
+      "placeholder": "Type neues",
+      "acceptedAnswers": ["neues"],
+      "explanation": "Buch is neuter: das Buch. Neuter nominative after a possessive word uses -es: dein neues Buch."
+    },
+    {
+      "id": "q04-our-good-friends",
+      "type": "fill-blank",
+      "skill": "Plural adjective ending",
+      "title": "Fill in the adjective",
+      "context": "You mean our good friends.",
+      "prompt": "Unsere ___ Freunde lernen Deutsch.",
+      "placeholder": "Type guten",
+      "acceptedAnswers": ["guten"],
+      "explanation": "Freunde is plural. After a possessive word, plural nominative uses -en: unsere guten Freunde."
+    },
+    {
+      "id": "q05-his-fast-car",
+      "type": "single-choice",
+      "skill": "Neuter adjective ending",
+      "title": "Choose the adjective ending",
+      "context": "You mean his fast car.",
+      "prompt": "Sein ___ Auto ist neu.",
+      "options": [
+        {
+          "id": "a",
+          "text": "schneller",
+          "feedback": "Schneller is masculine. Auto is neuter."
+        },
+        {
+          "id": "b",
+          "text": "schnelle",
+          "feedback": "Schnelle is feminine here. Auto is neuter."
+        },
+        {
+          "id": "c",
+          "text": "schnelles",
+          "feedback": "Correct. Auto is neuter, so the adjective gets -es."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Use sein for a neuter noun and -es on the adjective: sein schnelles Auto."
+    },
+    {
+      "id": "q06-my-new-table",
+      "type": "single-choice",
+      "skill": "Full phrase",
+      "title": "Choose the correct phrase",
+      "context": "You mean my new table.",
+      "prompt": "Which phrase is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "mein neuer Tisch",
+          "feedback": "Correct. Tisch is masculine: mein neuer Tisch."
+        },
+        {
+          "id": "b",
+          "text": "meine neue Tisch",
+          "feedback": "Tisch is masculine, so use mein and neuer."
+        },
+        {
+          "id": "c",
+          "text": "mein neues Tisch",
+          "feedback": "Neues is neuter. Tisch is masculine."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Masculine nominative after a possessive word uses adjective ending -er."
+    },
+    {
+      "id": "q07-all-correct-phrases",
+      "type": "multi-choice",
+      "skill": "Mixed endings",
+      "title": "Choose all correct phrases",
+      "context": "Select the phrases where the possessive word and adjective ending both match the noun.",
+      "prompt": "Which phrases are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "deine kleine Schwester",
+          "feedback": "Correct. Schwester is feminine: deine kleine Schwester."
+        },
+        {
+          "id": "b",
+          "text": "sein neues Zimmer",
+          "feedback": "Correct. Zimmer is neuter: sein neues Zimmer."
+        },
+        {
+          "id": "c",
+          "text": "unsere guten Bücher",
+          "feedback": "Correct. Bücher is plural: unsere guten Bücher."
+        },
+        {
+          "id": "d",
+          "text": "mein gute Freund",
+          "feedback": "Freund is masculine, so the correct phrase is mein guter Freund."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "The four nominative endings after possessive words are -er, -e, -es, and -en."
+    },
+    {
+      "id": "q08-match-my-good",
+      "type": "matching",
+      "skill": "Four noun groups",
+      "title": "Match the noun phrase",
+      "context": "Match each article phrase to the correct phrase with my and good.",
+      "prompt": "Choose the correct possessive adjective phrase.",
+      "pairs": [
+        {
+          "id": "freund",
+          "left": "der Freund",
+          "right": "mein guter Freund",
+          "explanation": "Freund is masculine, so gut becomes guter."
+        },
+        {
+          "id": "freundin",
+          "left": "die Freundin",
+          "right": "meine gute Freundin",
+          "explanation": "Freundin is feminine, so gut becomes gute."
+        },
+        {
+          "id": "kind",
+          "left": "das Kind",
+          "right": "mein gutes Kind",
+          "explanation": "Kind is neuter, so gut becomes gutes."
+        },
+        {
+          "id": "freunde",
+          "left": "die Freunde",
+          "right": "meine guten Freunde",
+          "explanation": "Freunde is plural, so gut becomes guten."
+        }
+      ],
+      "explanation": "After possessive words in nominative: masculine -er, feminine -e, neuter -es, plural -en."
+    },
+    {
+      "id": "q09-her-old-lamp",
+      "type": "fill-blank",
+      "skill": "Feminine adjective ending",
+      "title": "Fill in the adjective",
+      "context": "You mean her old lamp.",
+      "prompt": "Ihre ___ Lampe ist hier.",
+      "placeholder": "Type alte",
+      "acceptedAnswers": ["alte"],
+      "explanation": "Lampe is feminine, so alt becomes alte: ihre alte Lampe."
+    },
+    {
+      "id": "q10-fix-brother",
+      "type": "single-choice",
+      "skill": "Error check",
+      "title": "Fix the sentence",
+      "context": "A learner writes: Meine kleine Bruder ist hier.",
+      "prompt": "Which correction is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mein kleiner Bruder ist hier.",
+          "feedback": "Correct. Bruder is masculine, so use mein kleiner."
+        },
+        {
+          "id": "b",
+          "text": "Meine kleiner Bruder ist hier.",
+          "feedback": "Kleiner is right for Bruder, but meine is feminine or plural."
+        },
+        {
+          "id": "c",
+          "text": "Mein kleine Bruder ist hier.",
+          "feedback": "Mein is right, but the adjective needs -er: kleiner."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Bruder is masculine nominative. Use the short possessive and adjective ending -er: mein kleiner Bruder."
+    },
+    {
+      "id": "q11-your-plural-nice-teacher",
+      "type": "single-choice",
+      "skill": "Euer with masculine",
+      "title": "Choose the adjective ending",
+      "context": "You speak to several familiar people. You mean your nice teacher.",
+      "prompt": "Euer ___ Lehrer ist freundlich.",
+      "options": [
+        {
+          "id": "a",
+          "text": "netter",
+          "feedback": "Correct. Lehrer is masculine, so nett becomes netter."
+        },
+        {
+          "id": "b",
+          "text": "nette",
+          "feedback": "Nette is feminine here. Lehrer is masculine."
+        },
+        {
+          "id": "c",
+          "text": "nettes",
+          "feedback": "Nettes is neuter. Lehrer is masculine."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Euer is the possessive form for masculine nominative. The adjective gets -er: euer netter Lehrer."
+    },
+    {
+      "id": "q12-your-new-chairs",
+      "type": "fill-blank",
+      "skill": "Plural adjective ending",
+      "title": "Fill in the adjective",
+      "context": "You speak formally. You mean your new chairs.",
+      "prompt": "Ihre ___ Stühle sind frei.",
+      "placeholder": "Type neuen",
+      "acceptedAnswers": ["neuen"],
+      "explanation": "Stühle is plural. After a possessive word, plural adjective ending is -en: Ihre neuen Stühle."
+    },
+    {
+      "id": "q13-match-endings",
+      "type": "matching",
+      "skill": "Ending pattern",
+      "title": "Match the ending",
+      "context": "Match each noun type to the adjective ending after a possessive word.",
+      "prompt": "Choose the correct ending.",
+      "pairs": [
+        {
+          "id": "masculine",
+          "left": "masculine: mein ___ Tisch",
+          "right": "-er",
+          "explanation": "Masculine nominative uses -er: mein neuer Tisch."
+        },
+        {
+          "id": "feminine",
+          "left": "feminine: meine ___ Tasche",
+          "right": "-e",
+          "explanation": "Feminine nominative uses -e: meine neue Tasche."
+        },
+        {
+          "id": "neuter",
+          "left": "neuter: mein ___ Buch",
+          "right": "-es",
+          "explanation": "Neuter nominative uses -es: mein neues Buch."
+        },
+        {
+          "id": "plural",
+          "left": "plural: meine ___ Bücher",
+          "right": "-en",
+          "explanation": "Plural nominative after a possessive word uses -en: meine neuen Bücher."
+        }
+      ],
+      "explanation": "The short memory pattern is -er, -e, -es, -en."
+    },
+    {
+      "id": "q14-find-plurals",
+      "type": "multi-choice",
+      "skill": "Plural phrases",
+      "title": "Choose all plural phrases",
+      "context": "Select the phrases that correctly use the plural -en adjective ending.",
+      "prompt": "Which phrases are correct plural phrases?",
+      "options": [
+        {
+          "id": "a",
+          "text": "meine neuen Bücher",
+          "feedback": "Correct. Bücher is plural, so use neuen."
+        },
+        {
+          "id": "b",
+          "text": "deine kleinen Taschen",
+          "feedback": "Correct. Taschen is plural, so use kleinen."
+        },
+        {
+          "id": "c",
+          "text": "unsere guten Freunde",
+          "feedback": "Correct. Freunde is plural, so use guten."
+        },
+        {
+          "id": "d",
+          "text": "seine gute Kinder",
+          "feedback": "Kinder is plural, so the correct phrase is seine guten Kinder."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Plural nouns after possessive words use adjective ending -en."
+    },
+    {
+      "id": "q15-my-small-notebook",
+      "type": "fill-blank",
+      "skill": "Neuter adjective ending",
+      "title": "Fill in the adjective",
+      "context": "You mean my small notebook.",
+      "prompt": "Das ist mein ___ Heft.",
+      "placeholder": "Type kleines",
+      "acceptedAnswers": ["kleines"],
+      "explanation": "Heft is neuter, so klein becomes kleines: mein kleines Heft."
+    },
+    {
+      "id": "q16-final-memory",
+      "type": "single-choice",
+      "skill": "Memory pattern",
+      "title": "Choose the memory pattern",
+      "context": "Use the order masculine, feminine, neuter, plural.",
+      "prompt": "What is the nominative adjective-ending pattern after possessive words?",
+      "options": [
+        {
+          "id": "a",
+          "text": "-er, -e, -es, -en",
+          "feedback": "Correct. Masculine -er, feminine -e, neuter -es, plural -en."
+        },
+        {
+          "id": "b",
+          "text": "-e, -e, -e, -en",
+          "feedback": "This is not the possessive-word pattern for masculine and neuter nouns."
+        },
+        {
+          "id": "c",
+          "text": "-en, -en, -en, -en",
+          "feedback": "That is not the nominative pattern taught in this lesson."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "After possessive words in nominative, remember: mein guter Freund, meine gute Tasche, mein gutes Buch, meine guten Bücher."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh home, family, and classroom examples.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-my-new-school",
+          "type": "single-choice",
+          "skill": "Feminine adjective ending",
+          "title": "Choose the phrase",
+          "context": "You mean my new school.",
+          "prompt": "Which phrase is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "mein neuer Schule",
+              "feedback": "Schule is feminine, so mein neuer is not correct."
+            },
+            {
+              "id": "b",
+              "text": "meine neue Schule",
+              "feedback": "Correct. Schule is feminine: meine neue Schule."
+            },
+            {
+              "id": "c",
+              "text": "mein neues Schule",
+              "feedback": "Neues is neuter. Schule is feminine."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Feminine nominative uses the -e possessive form and adjective ending -e."
+        },
+        {
+          "id": "v2-q02-our-old-house",
+          "type": "fill-blank",
+          "skill": "Neuter adjective ending",
+          "title": "Fill in the adjective",
+          "context": "You mean our old house.",
+          "prompt": "Unser ___ Haus ist klein.",
+          "placeholder": "Type altes",
+          "acceptedAnswers": ["altes"],
+          "explanation": "Haus is neuter, so alt becomes altes: unser altes Haus."
+        },
+        {
+          "id": "v2-q03-her-good-mother",
+          "type": "single-choice",
+          "skill": "Feminine adjective ending",
+          "title": "Choose the adjective",
+          "context": "You mean her good mother.",
+          "prompt": "Ihre ___ Mutter ist hier.",
+          "options": [
+            {
+              "id": "a",
+              "text": "guter",
+              "feedback": "Guter is masculine. Mutter is feminine."
+            },
+            {
+              "id": "b",
+              "text": "gute",
+              "feedback": "Correct. Mutter is feminine, so gut becomes gute."
+            },
+            {
+              "id": "c",
+              "text": "gutes",
+              "feedback": "Gutes is neuter. Mutter is feminine."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Feminine nominative after a possessive word uses adjective ending -e."
+        },
+        {
+          "id": "v2-q04-your-small-children",
+          "type": "fill-blank",
+          "skill": "Plural adjective ending",
+          "title": "Fill in the adjective",
+          "context": "You speak to one familiar person. You mean your small children.",
+          "prompt": "Deine ___ Kinder spielen.",
+          "placeholder": "Type kleinen",
+          "acceptedAnswers": ["kleinen"],
+          "explanation": "Kinder is plural. After a possessive word, plural adjective ending is -en: deine kleinen Kinder."
+        },
+        {
+          "id": "v2-q05-your-several-new-room",
+          "type": "single-choice",
+          "skill": "Euer with neuter",
+          "title": "Choose the phrase",
+          "context": "You speak to several familiar people. You mean your new room.",
+          "prompt": "Which phrase is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "euer neues Zimmer",
+              "feedback": "Correct. Zimmer is neuter: euer neues Zimmer."
+            },
+            {
+              "id": "b",
+              "text": "eure neue Zimmer",
+              "feedback": "Zimmer is neuter singular here, so use euer neues."
+            },
+            {
+              "id": "c",
+              "text": "euer neuer Zimmer",
+              "feedback": "Neuer is masculine. Zimmer is neuter."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Neuter nominative uses the short possessive and adjective ending -es."
+        },
+        {
+          "id": "v2-q06-correct-mixed",
+          "type": "multi-choice",
+          "skill": "Mixed phrase check",
+          "title": "Choose all correct phrases",
+          "context": "Select all correct possessive adjective phrases.",
+          "prompt": "Which phrases are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "sein kleiner Stuhl",
+              "feedback": "Correct. Stuhl is masculine."
+            },
+            {
+              "id": "b",
+              "text": "ihre alte Wohnung",
+              "feedback": "Correct. Wohnung is feminine."
+            },
+            {
+              "id": "c",
+              "text": "unser gutes Heft",
+              "feedback": "Correct. Heft is neuter."
+            },
+            {
+              "id": "d",
+              "text": "deine neue Bücher",
+              "feedback": "Bücher is plural, so the adjective should be neuen."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Check both the possessive form and the adjective ending against the noun."
+        },
+        {
+          "id": "v2-q07-match-new",
+          "type": "matching",
+          "skill": "New adjective pattern",
+          "title": "Match the phrase",
+          "context": "Match each article phrase to the correct phrase with your and new.",
+          "prompt": "Choose the correct phrase.",
+          "pairs": [
+            {
+              "id": "tisch",
+              "left": "der Tisch",
+              "right": "dein neuer Tisch",
+              "explanation": "Tisch is masculine."
+            },
+            {
+              "id": "tasche",
+              "left": "die Tasche",
+              "right": "deine neue Tasche",
+              "explanation": "Tasche is feminine."
+            },
+            {
+              "id": "buch",
+              "left": "das Buch",
+              "right": "dein neues Buch",
+              "explanation": "Buch is neuter."
+            },
+            {
+              "id": "hefte",
+              "left": "die Hefte",
+              "right": "deine neuen Hefte",
+              "explanation": "Hefte is plural."
+            }
+          ],
+          "explanation": "Dein/deine follows the same adjective-ending pattern as mein/meine."
+        },
+        {
+          "id": "v2-q08-error-books",
+          "type": "single-choice",
+          "skill": "Error check",
+          "title": "Fix the sentence",
+          "context": "A learner writes: Unsere gute Bücher sind hier.",
+          "prompt": "Which correction is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Unsere guten Bücher sind hier.",
+              "feedback": "Correct. Bücher is plural, so use guten."
+            },
+            {
+              "id": "b",
+              "text": "Unser gutes Bücher sind hier.",
+              "feedback": "Bücher is plural, not neuter singular."
+            },
+            {
+              "id": "c",
+              "text": "Unser guter Bücher sind hier.",
+              "feedback": "Bücher is plural, so unser guter is not correct."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Plural adjective ending after a possessive word is -en: unsere guten Bücher."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Different family, school, and object examples.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-my-nice-father",
+          "type": "fill-blank",
+          "skill": "Masculine adjective ending",
+          "title": "Fill in the adjective",
+          "context": "You mean my nice father.",
+          "prompt": "Mein ___ Vater ist hier.",
+          "placeholder": "Type netter",
+          "acceptedAnswers": ["netter"],
+          "explanation": "Vater is masculine, so nett becomes netter: mein netter Vater."
+        },
+        {
+          "id": "v3-q02-his-new-class",
+          "type": "single-choice",
+          "skill": "Feminine adjective ending",
+          "title": "Choose the adjective",
+          "context": "You mean his new class.",
+          "prompt": "Seine ___ Klasse ist klein.",
+          "options": [
+            {
+              "id": "a",
+              "text": "neuer",
+              "feedback": "Neuer is masculine. Klasse is feminine."
+            },
+            {
+              "id": "b",
+              "text": "neue",
+              "feedback": "Correct. Klasse is feminine, so neu becomes neue."
+            },
+            {
+              "id": "c",
+              "text": "neues",
+              "feedback": "Neues is neuter. Klasse is feminine."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Feminine nominative uses adjective ending -e: seine neue Klasse."
+        },
+        {
+          "id": "v3-q03-our-fast-car",
+          "type": "single-choice",
+          "skill": "Neuter adjective ending",
+          "title": "Choose the phrase",
+          "context": "You mean our fast car.",
+          "prompt": "Which phrase is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "unser schnelles Auto",
+              "feedback": "Correct. Auto is neuter: unser schnelles Auto."
+            },
+            {
+              "id": "b",
+              "text": "unsere schnelle Auto",
+              "feedback": "Auto is neuter, so use unser schnelles."
+            },
+            {
+              "id": "c",
+              "text": "unser schneller Auto",
+              "feedback": "Schneller is masculine. Auto is neuter."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Neuter nominative uses the short possessive and adjective ending -es."
+        },
+        {
+          "id": "v3-q04-their-old-parents",
+          "type": "fill-blank",
+          "skill": "Plural adjective ending",
+          "title": "Fill in the adjective",
+          "context": "You mean their old parents.",
+          "prompt": "Ihre ___ Eltern sind hier.",
+          "placeholder": "Type alten",
+          "acceptedAnswers": ["alten"],
+          "explanation": "Eltern is plural. After a possessive word, plural adjective ending is -en: ihre alten Eltern."
+        },
+        {
+          "id": "v3-q05-match-small",
+          "type": "matching",
+          "skill": "Small adjective pattern",
+          "title": "Match the phrase",
+          "context": "Match each article phrase to the correct phrase with his and small.",
+          "prompt": "Choose the correct phrase.",
+          "pairs": [
+            {
+              "id": "bruder",
+              "left": "der Bruder",
+              "right": "sein kleiner Bruder",
+              "explanation": "Bruder is masculine."
+            },
+            {
+              "id": "schwester",
+              "left": "die Schwester",
+              "right": "seine kleine Schwester",
+              "explanation": "Schwester is feminine."
+            },
+            {
+              "id": "haus",
+              "left": "das Haus",
+              "right": "sein kleines Haus",
+              "explanation": "Haus is neuter."
+            },
+            {
+              "id": "kinder",
+              "left": "die Kinder",
+              "right": "seine kleinen Kinder",
+              "explanation": "Kinder is plural."
+            }
+          ],
+          "explanation": "Sein/seine uses the same four adjective endings: -er, -e, -es, -en."
+        },
+        {
+          "id": "v3-q06-choose-feminine-and-neuter",
+          "type": "multi-choice",
+          "skill": "Phrase recognition",
+          "title": "Choose all correct phrases",
+          "context": "Select all correct phrases.",
+          "prompt": "Which phrases are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "eure nette Lehrerin",
+              "feedback": "Correct. Lehrerin is feminine."
+            },
+            {
+              "id": "b",
+              "text": "euer nettes Kind",
+              "feedback": "Correct. Kind is neuter."
+            },
+            {
+              "id": "c",
+              "text": "eure netten Kinder",
+              "feedback": "Correct. Kinder is plural."
+            },
+            {
+              "id": "d",
+              "text": "euer nette Lehrer",
+              "feedback": "Lehrer is masculine, so use euer netter Lehrer."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Euer/eure follows the same nominative adjective-ending pattern."
+        },
+        {
+          "id": "v3-q07-my-good-notebook",
+          "type": "fill-blank",
+          "skill": "Neuter adjective ending",
+          "title": "Fill in the adjective",
+          "context": "You mean my good notebook.",
+          "prompt": "Das ist mein ___ Heft.",
+          "placeholder": "Type gutes",
+          "acceptedAnswers": ["gutes"],
+          "explanation": "Heft is neuter, so gut becomes gutes: mein gutes Heft."
+        },
+        {
+          "id": "v3-q08-error-lamp",
+          "type": "single-choice",
+          "skill": "Error check",
+          "title": "Fix the phrase",
+          "context": "A learner writes: Dein kleines Lampe.",
+          "prompt": "Which correction is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Deine kleine Lampe.",
+              "feedback": "Correct. Lampe is feminine, so use deine kleine."
+            },
+            {
+              "id": "b",
+              "text": "Dein kleiner Lampe.",
+              "feedback": "Kleiner is masculine. Lampe is feminine."
+            },
+            {
+              "id": "c",
+              "text": "Deine kleines Lampe.",
+              "feedback": "Kleines is neuter. Lampe is feminine."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Feminine nominative uses deine and adjective ending -e: deine kleine Lampe."
+        }
+      ]
+    }
+  ]
+}

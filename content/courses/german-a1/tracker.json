@@ -49,6 +49,33 @@
           ]
         },
         {
+          "id": "adjective-endings-nominative",
+          "title": "Adjective endings in nominative",
+          "description": "Use simple adjective endings before nominative nouns with der, die, das, ein, eine, and plural noun phrases.",
+          "href": "/learn/german-a1/04-adjective-endings-nominative",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Know when an adjective needs an ending before a noun.",
+            "Use -e after der, die, and das in singular nominative phrases.",
+            "Use -en after definite plural die.",
+            "Use -er, -e, and -es after ein, eine, and ein.",
+            "Keep possessive word plus adjective endings for a later lesson."
+          ]
+        },
+        {
+          "id": "possessive-adjective-endings-nominative",
+          "title": "Possessive words with adjective endings",
+          "description": "Build nominative phrases like mein neuer Tisch, deine kleine Tasche, mein neues Buch, and meine guten Freunde.",
+          "href": "/learn/german-a1/05-possessive-adjective-endings-nominative",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Understand how possessive words and adjectives work together before a nominative noun.",
+            "Use -er for masculine adjective endings after possessive words.",
+            "Use -e for feminine and -es for neuter adjective endings after possessive words.",
+            "Use -en for plural adjective endings after possessive words."
+          ]
+        },
+        {
           "id": "noun-gender",
           "title": "Noun gender",
           "description": "Learn why German nouns are masculine, feminine, or neuter, and why the article should be learned with the noun.",
@@ -68,6 +95,32 @@
             "Use ich, du, er, sie, es, wir, ihr, and sie with basic verb endings.",
             "Practice sein and haben as high-frequency verbs.",
             "Write short A1 sentences about daily life."
+          ]
+        },
+        {
+          "id": "haben-verb-conjugation",
+          "title": "Haben verb conjugation",
+          "description": "Use habe, hast, hat, haben, and habt in simple A1 statements and questions.",
+          "href": "/learn/german-a1/06-haben-verb-conjugation",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Understand that haben means to have in common A1 sentences.",
+            "Choose the correct present-tense haben form for each subject pronoun.",
+            "Use haben with simple phrases such as Zeit, Hunger, Durst, ein Buch, and eine Tasche.",
+            "Form yes/no questions such as Hast du Zeit? and Haben Sie Zeit?"
+          ]
+        },
+        {
+          "id": "sein-verb-conjugation",
+          "title": "Sein verb conjugation",
+          "description": "Use ich bin, du bist, er ist, wir sind, ihr seid, and sie/Sie sind in simple A1 sentences.",
+          "href": "/learn/german-a1/07-sein-verb-conjugation",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Know that sein means to be and is irregular.",
+            "Match each subject pronoun with the correct present-tense form of sein.",
+            "Use sein for identity, location, and simple descriptions.",
+            "Read sind correctly with wir, they-sie, and formal Sie."
           ]
         }
       ]

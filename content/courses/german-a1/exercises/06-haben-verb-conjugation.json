@@ -1,0 +1,787 @@
+{
+  "title": "Haben Verb Conjugation Practice",
+  "description": "A focused A1 exercise for present-tense haben forms in simple statements and yes/no questions.",
+  "level": "A1",
+  "estimatedMinutes": 14,
+  "timeLimitMinutes": 12,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level grammar practice for present-tense haben conjugation in statements and yes/no questions.",
+    "The exercise uses familiar beginner contexts such as time, hunger, thirst, class, and everyday objects. No exam or textbook questions were copied."
+  ],
+  "glossary": [
+    { "term": "haben", "meaning": "to have" },
+    { "term": "habe", "meaning": "have, used with ich" },
+    { "term": "hast", "meaning": "have, used with du" },
+    { "term": "hat", "meaning": "has, used with er, sie, es, or one named person" },
+    { "term": "habt", "meaning": "have, used with ihr" },
+    { "term": "Zeit", "meaning": "time" },
+    { "term": "Hunger", "meaning": "hunger; used for being hungry" },
+    { "term": "Durst", "meaning": "thirst; used for being thirsty" },
+    { "term": "Buch", "meaning": "book" },
+    { "term": "Bücher", "meaning": "books" },
+    { "term": "Tasche", "meaning": "bag" },
+    { "term": "Heft", "meaning": "notebook" },
+    { "term": "Auto", "meaning": "car" },
+    { "term": "Schwester", "meaning": "sister" },
+    { "term": "Kind", "meaning": "child" },
+    { "term": "Kinder", "meaning": "children" },
+    { "term": "Frage", "meaning": "question" },
+    { "term": "Fragen", "meaning": "questions" },
+    { "term": "Deutsch", "meaning": "German; German class" },
+    { "term": "Kaffee", "meaning": "coffee" },
+    { "term": "heute", "meaning": "today" },
+    { "term": "formal", "meaning": "polite or respectful form of you" }
+  ],
+  "questions": [
+    {
+      "id": "q01-ich-habe",
+      "type": "single-choice",
+      "skill": "Ich form",
+      "title": "Choose the haben form",
+      "context": "You mean I have time.",
+      "prompt": "Ich ___ Zeit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "habe",
+          "feedback": "Correct. Ich uses habe."
+        },
+        {
+          "id": "b",
+          "text": "haben",
+          "feedback": "Haben is used with wir, sie, Sie, and as the dictionary form. Ich uses habe."
+        },
+        {
+          "id": "c",
+          "text": "hast",
+          "feedback": "Hast is used with du, not ich."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The correct pattern is ich habe: Ich habe Zeit."
+    },
+    {
+      "id": "q02-du-hast",
+      "type": "single-choice",
+      "skill": "Du form",
+      "title": "Choose the haben form",
+      "context": "You speak to one familiar person.",
+      "prompt": "Du ___ ein Buch.",
+      "options": [
+        {
+          "id": "a",
+          "text": "hast",
+          "feedback": "Correct. Du uses hast."
+        },
+        {
+          "id": "b",
+          "text": "hat",
+          "feedback": "Hat is used with er, sie, es, or one named person."
+        },
+        {
+          "id": "c",
+          "text": "habt",
+          "feedback": "Habt is used with ihr, a familiar group."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The correct pattern is du hast: Du hast ein Buch."
+    },
+    {
+      "id": "q03-mia-hat",
+      "type": "fill-blank",
+      "skill": "One named person",
+      "title": "Fill in the blank",
+      "context": "Mia is one person.",
+      "prompt": "Mia ___ eine Tasche.",
+      "placeholder": "Type the haben form",
+      "acceptedAnswers": ["hat"],
+      "explanation": "One named person uses the er/sie/es form: Mia hat eine Tasche."
+    },
+    {
+      "id": "q04-wir-haben",
+      "type": "fill-blank",
+      "skill": "Wir form",
+      "title": "Fill in the blank",
+      "context": "You mean we have German class today.",
+      "prompt": "Wir ___ heute Deutsch.",
+      "placeholder": "Type the haben form",
+      "acceptedAnswers": ["haben"],
+      "explanation": "Wir uses haben: Wir haben heute Deutsch."
+    },
+    {
+      "id": "q05-ihr-habt",
+      "type": "single-choice",
+      "skill": "Ihr form",
+      "title": "Choose the haben form",
+      "context": "You speak to several familiar people.",
+      "prompt": "Ihr ___ ein Heft.",
+      "options": [
+        {
+          "id": "a",
+          "text": "habt",
+          "feedback": "Correct. Ihr uses habt."
+        },
+        {
+          "id": "b",
+          "text": "haben",
+          "feedback": "Haben is used with wir, sie, and formal Sie. Ihr uses habt."
+        },
+        {
+          "id": "c",
+          "text": "hat",
+          "feedback": "Hat is used with er, sie, es, or one named person."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The correct pattern is ihr habt: Ihr habt ein Heft."
+    },
+    {
+      "id": "q06-formal-sie",
+      "type": "single-choice",
+      "skill": "Formal Sie",
+      "title": "Choose the haben form",
+      "context": "You speak formally to Frau Klein.",
+      "prompt": "Frau Klein, Sie ___ Zeit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "haben",
+          "feedback": "Correct. Formal Sie uses haben."
+        },
+        {
+          "id": "b",
+          "text": "habt",
+          "feedback": "Habt is used with ihr, not formal Sie."
+        },
+        {
+          "id": "c",
+          "text": "hat",
+          "feedback": "Hat is used when talking about one person, not when speaking formally to someone as Sie."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Formal Sie uses haben: Sie haben Zeit."
+    },
+    {
+      "id": "q07-match-pronouns",
+      "type": "matching",
+      "skill": "Conjugation table",
+      "title": "Match subject and form",
+      "context": "Match each subject to the correct present-tense form of haben.",
+      "prompt": "Choose the correct haben form.",
+      "pairs": [
+        {
+          "id": "ich",
+          "left": "ich",
+          "right": "habe",
+          "explanation": "Ich uses habe."
+        },
+        {
+          "id": "du",
+          "left": "du",
+          "right": "hast",
+          "explanation": "Du uses hast."
+        },
+        {
+          "id": "er-sie-es",
+          "left": "er / sie / es",
+          "right": "hat",
+          "explanation": "Er, sie, and es use hat."
+        },
+        {
+          "id": "wir-sie-sie",
+          "left": "wir / sie / Sie",
+          "right": "haben",
+          "explanation": "Wir, plural sie, and formal Sie use haben."
+        },
+        {
+          "id": "ihr",
+          "left": "ihr",
+          "right": "habt",
+          "explanation": "Ihr uses habt."
+        }
+      ],
+      "explanation": "The core table is ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben."
+    },
+    {
+      "id": "q08-correct-forms",
+      "type": "multi-choice",
+      "skill": "Correct forms",
+      "title": "Choose all correct forms",
+      "context": "Select every subject and verb pair that is correct.",
+      "prompt": "Which pairs are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ich habe",
+          "feedback": "Correct. Ich uses habe."
+        },
+        {
+          "id": "b",
+          "text": "du hast",
+          "feedback": "Correct. Du uses hast."
+        },
+        {
+          "id": "c",
+          "text": "er hat",
+          "feedback": "Correct. Er uses hat."
+        },
+        {
+          "id": "d",
+          "text": "ihr haben",
+          "feedback": "Ihr uses habt, not haben."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Ich habe, du hast, and er hat are correct. Ihr needs habt."
+    },
+    {
+      "id": "q09-fix-ich",
+      "type": "single-choice",
+      "skill": "Error correction",
+      "title": "Fix the sentence",
+      "context": "A learner writes: Ich haben Zeit.",
+      "prompt": "Which correction is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich habe Zeit.",
+          "feedback": "Correct. Ich uses habe."
+        },
+        {
+          "id": "b",
+          "text": "Ich hast Zeit.",
+          "feedback": "Hast is used with du."
+        },
+        {
+          "id": "c",
+          "text": "Ich hat Zeit.",
+          "feedback": "Hat is used with er, sie, es, or one named person."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Use habe with ich: Ich habe Zeit."
+    },
+    {
+      "id": "q10-question-order",
+      "type": "single-choice",
+      "skill": "Yes/no question",
+      "title": "Choose the question",
+      "context": "You ask one familiar person if they have time.",
+      "prompt": "Which question is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hast du Zeit?",
+          "feedback": "Correct. In a yes/no question, the verb comes first: Hast du..."
+        },
+        {
+          "id": "b",
+          "text": "Du hast Zeit?",
+          "feedback": "This can sound like a confirming statement. The clear A1 question is Hast du Zeit?"
+        },
+        {
+          "id": "c",
+          "text": "Hat du Zeit?",
+          "feedback": "Du uses hast, not hat."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "For a yes/no question, put the verb first: Hast du Zeit?"
+    },
+    {
+      "id": "q11-mini-dialogue",
+      "type": "fill-blank",
+      "skill": "Mini dialogue",
+      "title": "Complete the answer",
+      "context": "Person A: Hast du Durst? Person B: Ja, ich ___ Durst.",
+      "prompt": "Fill in the haben form.",
+      "placeholder": "Type the haben form",
+      "acceptedAnswers": ["habe"],
+      "explanation": "The answer uses ich, so the verb is habe: Ja, ich habe Durst."
+    },
+    {
+      "id": "q12-lena-hat",
+      "type": "single-choice",
+      "skill": "One named person",
+      "title": "Choose the haben form",
+      "context": "Lena is one person.",
+      "prompt": "Lena ___ ein Auto.",
+      "options": [
+        {
+          "id": "a",
+          "text": "hat",
+          "feedback": "Correct. One named person uses hat."
+        },
+        {
+          "id": "b",
+          "text": "haben",
+          "feedback": "Haben is used with plural subjects, wir, or formal Sie."
+        },
+        {
+          "id": "c",
+          "text": "habt",
+          "feedback": "Habt is used with ihr."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A single named person uses hat: Lena hat ein Auto."
+    },
+    {
+      "id": "q13-plural-subject",
+      "type": "single-choice",
+      "skill": "Plural subject",
+      "title": "Choose the haben form",
+      "context": "Die Kinder is plural.",
+      "prompt": "Die Kinder ___ Hunger.",
+      "options": [
+        {
+          "id": "a",
+          "text": "haben",
+          "feedback": "Correct. Plural subjects use haben."
+        },
+        {
+          "id": "b",
+          "text": "hat",
+          "feedback": "Hat is for one person or thing."
+        },
+        {
+          "id": "c",
+          "text": "hast",
+          "feedback": "Hast is used with du."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Die Kinder is plural, so use haben: Die Kinder haben Hunger."
+    },
+    {
+      "id": "q14-they-have",
+      "type": "single-choice",
+      "skill": "Plural sie",
+      "title": "Choose the haben form",
+      "context": "You mean they have questions.",
+      "prompt": "Sie ___ Fragen.",
+      "options": [
+        {
+          "id": "a",
+          "text": "haben",
+          "feedback": "Correct. Plural sie uses haben."
+        },
+        {
+          "id": "b",
+          "text": "hast",
+          "feedback": "Hast is used with du."
+        },
+        {
+          "id": "c",
+          "text": "hat",
+          "feedback": "Hat is singular. Plural sie uses haben."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Plural sie uses haben: Sie haben Fragen."
+    },
+    {
+      "id": "q15-match-grouped-subjects",
+      "type": "matching",
+      "skill": "Subject groups",
+      "title": "Match grouped subjects",
+      "context": "Some subjects share the same haben form.",
+      "prompt": "Choose the correct form.",
+      "pairs": [
+        {
+          "id": "ich",
+          "left": "ich",
+          "right": "habe",
+          "explanation": "Ich uses habe."
+        },
+        {
+          "id": "du",
+          "left": "du",
+          "right": "hast",
+          "explanation": "Du uses hast."
+        },
+        {
+          "id": "single-person",
+          "left": "Ali / meine Schwester",
+          "right": "hat",
+          "explanation": "One person uses hat."
+        },
+        {
+          "id": "plural",
+          "left": "wir / die Kinder",
+          "right": "haben",
+          "explanation": "Wir and plural subjects use haben."
+        },
+        {
+          "id": "ihr",
+          "left": "ihr",
+          "right": "habt",
+          "explanation": "Ihr uses habt."
+        }
+      ],
+      "explanation": "Use the subject to choose the verb form. One person uses hat; plural subjects usually use haben."
+    },
+    {
+      "id": "q16-final-du",
+      "type": "fill-blank",
+      "skill": "Memory check",
+      "title": "Final check",
+      "context": "Remember the special du form.",
+      "prompt": "The dictionary form is haben. With du, use ___.",
+      "placeholder": "Type the du form",
+      "acceptedAnswers": ["hast"],
+      "explanation": "The du form is hast: du hast."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh time, class, hunger, thirst, and question examples.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-question",
+          "type": "fill-blank",
+          "skill": "Ich form",
+          "title": "Fill in the blank",
+          "context": "You mean I have a question.",
+          "prompt": "Ich ___ eine Frage.",
+          "placeholder": "Type the haben form",
+          "acceptedAnswers": ["habe"],
+          "explanation": "Ich uses habe: Ich habe eine Frage."
+        },
+        {
+          "id": "v2-q02-tom-hunger",
+          "type": "single-choice",
+          "skill": "Du form",
+          "title": "Choose the haben form",
+          "context": "You speak to Tom as one familiar person.",
+          "prompt": "Tom, du ___ Hunger.",
+          "options": [
+            {
+              "id": "a",
+              "text": "hast",
+              "feedback": "Correct. Du uses hast."
+            },
+            {
+              "id": "b",
+              "text": "hat",
+              "feedback": "Hat is used when talking about Tom, not when speaking to Tom as du."
+            },
+            {
+              "id": "c",
+              "text": "habt",
+              "feedback": "Habt is used with ihr."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "When you speak to one familiar person, use du hast."
+        },
+        {
+          "id": "v2-q03-child-thirst",
+          "type": "fill-blank",
+          "skill": "Er/sie/es form",
+          "title": "Fill in the blank",
+          "context": "Das Kind is one child.",
+          "prompt": "Das Kind ___ Durst.",
+          "placeholder": "Type the haben form",
+          "acceptedAnswers": ["hat"],
+          "explanation": "Das Kind is singular, so use hat: Das Kind hat Durst."
+        },
+        {
+          "id": "v2-q04-german-class",
+          "type": "fill-blank",
+          "skill": "Wir form",
+          "title": "Fill in the blank",
+          "context": "You mean we have German class today.",
+          "prompt": "Wir ___ heute Deutsch.",
+          "placeholder": "Type the haben form",
+          "acceptedAnswers": ["haben"],
+          "explanation": "Wir uses haben: Wir haben heute Deutsch."
+        },
+        {
+          "id": "v2-q05-ihr-books",
+          "type": "single-choice",
+          "skill": "Ihr form",
+          "title": "Choose the haben form",
+          "context": "You speak to several familiar people.",
+          "prompt": "Ihr ___ Bücher.",
+          "options": [
+            {
+              "id": "a",
+              "text": "habt",
+              "feedback": "Correct. Ihr uses habt."
+            },
+            {
+              "id": "b",
+              "text": "haben",
+              "feedback": "Haben is used with wir, sie, and formal Sie. Ihr uses habt."
+            },
+            {
+              "id": "c",
+              "text": "habe",
+              "feedback": "Habe is used with ich."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The correct form is ihr habt: Ihr habt Bücher."
+        },
+        {
+          "id": "v2-q06-formal-question",
+          "type": "single-choice",
+          "skill": "Formal question",
+          "title": "Choose the formal question",
+          "context": "You politely ask a teacher if they have time.",
+          "prompt": "Which question is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Haben Sie Zeit?",
+              "feedback": "Correct. Formal Sie uses haben, and the verb comes first in a yes/no question."
+            },
+            {
+              "id": "b",
+              "text": "Habt Sie Zeit?",
+              "feedback": "Habt is used with ihr, not formal Sie."
+            },
+            {
+              "id": "c",
+              "text": "Hat Sie Zeit?",
+              "feedback": "Formal Sie uses haben, not hat."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The polite question is Haben Sie Zeit?"
+        },
+        {
+          "id": "v2-q07-correct-questions",
+          "type": "multi-choice",
+          "skill": "Yes/no questions",
+          "title": "Choose all correct questions",
+          "context": "Select every question with the right haben form.",
+          "prompt": "Which questions are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hast du Hunger?",
+              "feedback": "Correct. Du uses hast."
+            },
+            {
+              "id": "b",
+              "text": "Hat Mia Zeit?",
+              "feedback": "Correct. One named person uses hat."
+            },
+            {
+              "id": "c",
+              "text": "Haben wir Deutsch?",
+              "feedback": "Correct. Wir uses haben."
+            },
+            {
+              "id": "d",
+              "text": "Habt er ein Buch?",
+              "feedback": "Er uses hat, so the question is Hat er ein Buch?"
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "In yes/no questions, the haben form comes first: Hast du, Hat Mia, Haben wir."
+        },
+        {
+          "id": "v2-q08-match-fresh",
+          "type": "matching",
+          "skill": "Conjugation table",
+          "title": "Match the forms",
+          "context": "Match each subject group to the correct haben form.",
+          "prompt": "Choose the correct form.",
+          "pairs": [
+            {
+              "id": "ich",
+              "left": "ich",
+              "right": "habe",
+              "explanation": "Ich uses habe."
+            },
+            {
+              "id": "du",
+              "left": "du",
+              "right": "hast",
+              "explanation": "Du uses hast."
+            },
+            {
+              "id": "anna-kind",
+              "left": "Anna / das Kind",
+              "right": "hat",
+              "explanation": "One person or one child uses hat."
+            },
+            {
+              "id": "wir-sie",
+              "left": "wir / sie / Sie",
+              "right": "haben",
+              "explanation": "Wir, plural sie, and formal Sie use haben."
+            },
+            {
+              "id": "ihr",
+              "left": "ihr",
+              "right": "habt",
+              "explanation": "Ihr uses habt."
+            }
+          ],
+          "explanation": "Memorize the full pattern: habe, hast, hat, haben, habt, haben."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Coffee, family, object, plural, and error-correction examples.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-coffee",
+          "type": "fill-blank",
+          "skill": "Ich form",
+          "title": "Fill in the blank",
+          "context": "You mean I have coffee.",
+          "prompt": "Ich ___ Kaffee.",
+          "placeholder": "Type the haben form",
+          "acceptedAnswers": ["habe"],
+          "explanation": "Ich uses habe: Ich habe Kaffee."
+        },
+        {
+          "id": "v3-q02-sister",
+          "type": "fill-blank",
+          "skill": "Du form",
+          "title": "Fill in the blank",
+          "context": "You speak to one familiar person.",
+          "prompt": "Du ___ eine Schwester.",
+          "placeholder": "Type the haben form",
+          "acceptedAnswers": ["hast"],
+          "explanation": "Du uses hast: Du hast eine Schwester."
+        },
+        {
+          "id": "v3-q03-omar-car",
+          "type": "single-choice",
+          "skill": "One named person",
+          "title": "Choose the haben form",
+          "context": "Omar is one person.",
+          "prompt": "Omar ___ ein Auto.",
+          "options": [
+            {
+              "id": "a",
+              "text": "hat",
+              "feedback": "Correct. One named person uses hat."
+            },
+            {
+              "id": "b",
+              "text": "haben",
+              "feedback": "Haben is used with plural subjects, wir, and formal Sie."
+            },
+            {
+              "id": "c",
+              "text": "hast",
+              "feedback": "Hast is used with du."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Omar is one person, so use hat: Omar hat ein Auto."
+        },
+        {
+          "id": "v3-q04-questions",
+          "type": "fill-blank",
+          "skill": "Wir form",
+          "title": "Fill in the blank",
+          "context": "You mean we have questions.",
+          "prompt": "Wir ___ Fragen.",
+          "placeholder": "Type the haben form",
+          "acceptedAnswers": ["haben"],
+          "explanation": "Wir uses haben: Wir haben Fragen."
+        },
+        {
+          "id": "v3-q05-ihr-thirst",
+          "type": "fill-blank",
+          "skill": "Ihr form",
+          "title": "Fill in the blank",
+          "context": "You speak to several familiar people.",
+          "prompt": "Ihr ___ Durst.",
+          "placeholder": "Type the haben form",
+          "acceptedAnswers": ["habt"],
+          "explanation": "Ihr uses habt: Ihr habt Durst."
+        },
+        {
+          "id": "v3-q06-error-er",
+          "type": "single-choice",
+          "skill": "Error correction",
+          "title": "Fix the sentence",
+          "context": "A learner writes: Er haben ein Heft.",
+          "prompt": "Which correction is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Er hat ein Heft.",
+              "feedback": "Correct. Er uses hat."
+            },
+            {
+              "id": "b",
+              "text": "Er hast ein Heft.",
+              "feedback": "Hast is used with du, not er."
+            },
+            {
+              "id": "c",
+              "text": "Er habt ein Heft.",
+              "feedback": "Habt is used with ihr, not er."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Use hat with er: Er hat ein Heft."
+        },
+        {
+          "id": "v3-q07-haben-forms",
+          "type": "multi-choice",
+          "skill": "Haben with plural subjects",
+          "title": "Choose all correct haben sentences",
+          "context": "Select every sentence where haben is the correct form.",
+          "prompt": "Which sentences are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sie haben Zeit.",
+              "feedback": "Correct. This can mean they have time or formal you have time."
+            },
+            {
+              "id": "b",
+              "text": "Wir haben Deutsch.",
+              "feedback": "Correct. Wir uses haben."
+            },
+            {
+              "id": "c",
+              "text": "Ich haben Hunger.",
+              "feedback": "Ich uses habe, not haben."
+            },
+            {
+              "id": "d",
+              "text": "Ihr haben Bücher.",
+              "feedback": "Ihr uses habt, not haben."
+            }
+          ],
+          "correctOptionIds": ["a", "b"],
+          "explanation": "Haben is correct with wir, plural sie, and formal Sie. Ich uses habe; ihr uses habt."
+        },
+        {
+          "id": "v3-q08-anna-answer",
+          "type": "fill-blank",
+          "skill": "Short answer",
+          "title": "Complete the answer",
+          "context": "Person A: Hat Anna ein Buch? Person B: Ja, sie ___ ein Buch.",
+          "prompt": "Fill in the haben form.",
+          "placeholder": "Type the haben form",
+          "acceptedAnswers": ["hat"],
+          "explanation": "Sie means Anna here, one person, so use hat: Ja, sie hat ein Buch."
+        }
+      ]
+    }
+  ]
+}
