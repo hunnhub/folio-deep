@@ -2,7 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import type {
   ExerciseOption,
+  ExerciseGlossaryTerm,
   ExerciseQuestion,
+  ExerciseVariant,
   FillBlankQuestion,
   LessonExercise,
   LessonExerciseSummary,
@@ -67,6 +69,54 @@ function normalizePairs(value: unknown): MatchingPair[] {
         : { id, left, right };
     })
     .filter((pair): pair is MatchingPair => pair !== null);
+}
+
+function normalizeGlossary(value: unknown): ExerciseGlossaryTerm[] {
+  if (!Array.isArray(value)) return [];
+
+  return value
+    .map((item) => {
+      if (!item || typeof item !== "object") return null;
+      const raw = item as Record<string, unknown>;
+      const term = asString(raw.term);
+      const meaning = asString(raw.meaning);
+      if (!term || !meaning) return null;
+      const note = asString(raw.note);
+      return note ? { term, meaning, note } : { term, meaning };
+    })
+    .filter((item): item is ExerciseGlossaryTerm => item !== null);
+}
+
+function normalizeVariants(value: unknown): ExerciseVariant[] {
+  if (!Array.isArray(value)) return [];
+
+  return value
+    .map((item) => {
+      if (!item || typeof item !== "object") return null;
+      const raw = item as Record<string, unknown>;
+      const id = asString(raw.id);
+      const title = asString(raw.title);
+      const questions = Array.isArray(raw.questions)
+        ? raw.questions
+            .map(normalizeQuestion)
+            .filter((q): q is ExerciseQuestion => q !== null)
+        : [];
+      if (!id || !title || questions.length === 0) return null;
+
+      const description = asString(raw.description);
+      const estimatedMinutes = asNumber(raw.estimatedMinutes);
+      const timeLimitMinutes = asNumber(raw.timeLimitMinutes);
+
+      return {
+        id,
+        title,
+        ...(description ? { description } : {}),
+        ...(estimatedMinutes ? { estimatedMinutes } : {}),
+        ...(timeLimitMinutes ? { timeLimitMinutes } : {}),
+        questions,
+      };
+    })
+    .filter((item): item is ExerciseVariant => item !== null);
 }
 
 function normalizeQuestion(value: unknown): ExerciseQuestion | null {
@@ -166,6 +216,7 @@ function normalizeExercise(
         .map(normalizeQuestion)
         .filter((q): q is ExerciseQuestion => q !== null)
     : [];
+  const variants = normalizeVariants(raw.variants);
 
   if (!title || !description || questions.length === 0) return null;
 
@@ -176,10 +227,14 @@ function normalizeExercise(
     description,
     level,
     estimatedMinutes,
-    timeLimitMinutes: asNumber(raw.timeLimitMinutes),
+    ...(asNumber(raw.timeLimitMinutes)
+      ? { timeLimitMinutes: asNumber(raw.timeLimitMinutes) }
+      : {}),
     passingScorePercent,
     sourceBasis: asStringArray(raw.sourceBasis),
+    glossary: normalizeGlossary(raw.glossary),
     questions,
+    ...(variants.length > 0 ? { variants } : {}),
   };
 }
 
@@ -210,6 +265,7 @@ export function getLessonExerciseSummary(
     ...summary,
     questionCount: questions.length,
     totalPoints: questions.reduce((sum, q) => sum + (q.points ?? 1), 0),
+    variantCount: 1 + (exercise.variants?.length ?? 0),
   };
 }
 

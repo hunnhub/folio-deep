@@ -20,6 +20,7 @@ export function ExerciseLaunchCard({
           </p>
           <p className="label mt-4 text-faint">
             {exercise.questionCount} questions · {exercise.estimatedMinutes} min
+            {exercise.variantCount > 1 ? ` · ${exercise.variantCount} versions` : ""}
             {exercise.timeLimitMinutes
               ? ` · timed option ${exercise.timeLimitMinutes} min`
               : ""}
@@ -28,7 +29,7 @@ export function ExerciseLaunchCard({
 
         <Link
           href={exerciseHref(exercise.courseSlug, exercise.lessonSlug)}
-          className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-opacity hover:opacity-90"
+          className="group inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-opacity hover:opacity-90"
         >
           Start exercise
           <span

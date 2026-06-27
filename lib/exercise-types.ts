@@ -6,6 +6,12 @@ export type ExerciseOption = {
   feedback?: string;
 };
 
+export type ExerciseGlossaryTerm = {
+  term: string;
+  meaning: string;
+  note?: string;
+};
+
 export type ExerciseQuestionBase = {
   id: string;
   type: "single-choice" | "multi-choice" | "fill-blank" | "matching";
@@ -63,12 +69,24 @@ export type LessonExercise = {
   timeLimitMinutes?: number;
   passingScorePercent: number;
   sourceBasis?: string[];
+  glossary?: ExerciseGlossaryTerm[];
+  questions: ExerciseQuestion[];
+  variants?: ExerciseVariant[];
+};
+
+export type ExerciseVariant = {
+  id: string;
+  title: string;
+  description?: string;
+  estimatedMinutes?: number;
+  timeLimitMinutes?: number;
   questions: ExerciseQuestion[];
 };
 
 export type LessonExerciseSummary = Omit<LessonExercise, "questions"> & {
   questionCount: number;
   totalPoints: number;
+  variantCount: number;
 };
 
 export type ExerciseAnswer =

@@ -2,9 +2,12 @@
 
 import type {
   ExerciseAnswers,
+  ExerciseMode,
   LessonExercise,
 } from "@/lib/exercise-types";
 import {
+  answerLabel,
+  correctAnswerLabel,
   feedbackFor,
   scoreExercise,
   scoreQuestion,
@@ -14,17 +17,28 @@ export function ExerciseResults({
   answers,
   exercise,
   flagged,
+  mode,
   onRestart,
+  onReviewFirstMissed,
   onReviewQuestion,
+  variantTitle,
 }: {
   answers: ExerciseAnswers;
   exercise: LessonExercise;
   flagged: Set<string>;
+  mode: ExerciseMode;
   onRestart: () => void;
+  onReviewFirstMissed: () => void;
   onReviewQuestion: (index: number) => void;
+  variantTitle: string;
 }) {
   const score = scoreExercise(exercise, answers);
   const passed = score.percent >= exercise.passingScorePercent;
+  const missed = exercise.questions
+    .map((question, index) =>
+      scoreQuestion(question, answers[question.id]).correct ? -1 : index
+    )
+    .filter((index) => index >= 0);
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-8 sm:px-6 lg:py-12">
@@ -36,8 +50,8 @@ export function ExerciseResults({
               {passed ? "Ready for the next pass" : "Review, then try again"}
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-              Score: {score.earned}/{score.possible} points ·{" "}
-              {score.correctCount}/{exercise.questions.length} correct ·{" "}
+              {variantTitle} · {mode} · Score: {score.earned}/{score.possible}{" "}
+              points · {score.correctCount}/{exercise.questions.length} correct ·{" "}
               {score.percent}%
             </p>
           </div>
@@ -61,12 +75,21 @@ export function ExerciseResults({
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
+          {missed.length > 0 && (
+            <button
+              type="button"
+              onClick={onReviewFirstMissed}
+              className="cursor-pointer rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-90"
+            >
+              Review missed items
+            </button>
+          )}
           <button
             type="button"
             onClick={onRestart}
-            className="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-90"
+            className="cursor-pointer rounded-full border border-line-strong px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
           >
-            Restart
+            Try another version
           </button>
         </div>
       </section>
@@ -101,6 +124,23 @@ export function ExerciseResults({
                 </span>
               </div>
 
+              <div className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+                <div className="rounded-lg border border-line bg-surface/45 p-3">
+                  <p className="label text-[0.55rem] text-faint">Your answer</p>
+                  <p className="mt-1 leading-relaxed text-muted">
+                    {answerLabel(question, answer)}
+                  </p>
+                </div>
+                <div className="rounded-lg border border-line bg-surface/45 p-3">
+                  <p className="label text-[0.55rem] text-faint">
+                    Correct answer
+                  </p>
+                  <p className="mt-1 leading-relaxed text-ink">
+                    {correctAnswerLabel(question)}
+                  </p>
+                </div>
+              </div>
+
               <p className="mt-4 text-sm leading-relaxed text-muted">
                 {feedbackFor(question, answer)}
               </p>
@@ -108,9 +148,9 @@ export function ExerciseResults({
               <button
                 type="button"
                 onClick={() => onReviewQuestion(index)}
-                className="mt-4 rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
+                className="mt-4 cursor-pointer rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
               >
-                Review question
+                Open detailed review
               </button>
             </article>
           );

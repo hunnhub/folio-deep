@@ -2,6 +2,7 @@
 
 import type {
   ExerciseAnswer,
+  ExerciseGlossaryTerm,
   ExerciseQuestion,
 } from "@/lib/exercise-types";
 import {
@@ -9,11 +10,13 @@ import {
   feedbackFor,
   scoreQuestion,
 } from "./exercise-utils";
+import { TextWithHints } from "./text-with-hints";
 
 export function ExerciseQuestionCard({
   answer,
   current,
   flagged,
+  glossary,
   index,
   onAnswerChange,
   onToggleFlag,
@@ -24,6 +27,7 @@ export function ExerciseQuestionCard({
   answer: ExerciseAnswer | undefined;
   current: boolean;
   flagged: boolean;
+  glossary?: ExerciseGlossaryTerm[];
   index: number;
   onAnswerChange: (answer: ExerciseAnswer) => void;
   onToggleFlag: () => void;
@@ -57,7 +61,7 @@ export function ExerciseQuestionCard({
           type="button"
           onClick={onToggleFlag}
           aria-pressed={flagged}
-          className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+          className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
             flagged
               ? "border-accent bg-accent text-paper"
               : "border-line text-muted hover:border-line-strong hover:text-ink"
@@ -69,13 +73,23 @@ export function ExerciseQuestionCard({
 
       {question.context && (
         <p className="mt-5 rounded-lg border border-line bg-surface/55 p-4 text-sm leading-relaxed text-muted">
-          {question.context}
+          <TextWithHints glossary={glossary} text={question.context} />
         </p>
       )}
 
-      <p className="mt-6 text-xl leading-relaxed text-ink">{question.prompt}</p>
+      <p className="mt-6 text-xl leading-relaxed text-ink">
+        <TextWithHints glossary={glossary} text={question.prompt} />
+      </p>
 
-      <div className="mt-6">{renderQuestionControl(question, answer, onAnswerChange, showFeedback)}</div>
+      <div className="mt-6">
+        {renderQuestionControl(
+          question,
+          answer,
+          onAnswerChange,
+          showFeedback,
+          glossary
+        )}
+      </div>
 
       {showFeedback && ready && score && (
         <div
@@ -99,7 +113,8 @@ function renderQuestionControl(
   question: ExerciseQuestion,
   answer: ExerciseAnswer | undefined,
   onAnswerChange: (answer: ExerciseAnswer) => void,
-  showFeedback: boolean
+  showFeedback: boolean,
+  glossary?: ExerciseGlossaryTerm[]
 ) {
   if (question.type === "single-choice") {
     const selected =
@@ -122,7 +137,11 @@ function renderQuestionControl(
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-current text-xs font-semibold">
                 {option.id.toUpperCase()}
               </span>
-              <span>{option.text}</span>
+              <TextWithHints
+                glossary={glossary}
+                interactive={false}
+                text={option.text}
+              />
             </button>
           );
         })}
@@ -160,7 +179,11 @@ function renderQuestionControl(
                 }}
                 className="mt-1 h-4 w-4 accent-[var(--accent)]"
               />
-              <span>{option.text}</span>
+              <TextWithHints
+                glossary={glossary}
+                interactive={false}
+                text={option.text}
+              />
             </label>
           );
         })}
@@ -193,7 +216,12 @@ function renderQuestionControl(
           key={pair.id}
           className="grid gap-2 rounded-lg border border-line bg-surface/45 p-3 sm:grid-cols-[1fr_13rem] sm:items-center"
         >
-          <span className="font-medium text-ink">{pair.left}</span>
+          <TextWithHints
+            className="font-medium text-ink"
+            glossary={glossary}
+            interactive={false}
+            text={pair.left}
+          />
           <select
             value={selected[pair.id] ?? ""}
             onChange={(event) =>
@@ -202,7 +230,7 @@ function renderQuestionControl(
                 pairs: { ...selected, [pair.id]: event.target.value },
               })
             }
-            className="h-11 rounded-lg border border-line bg-paper px-3 text-sm text-ink outline-none transition-colors focus:border-accent"
+            className="h-11 cursor-pointer rounded-lg border border-line bg-paper px-3 text-sm text-ink outline-none transition-colors focus:border-accent"
           >
             <option value="">Choose</option>
             {question.pairs.map((option) => (
@@ -223,16 +251,16 @@ function optionClassName(
   correct: boolean
 ): string {
   if (showFeedback && correct) {
-    return "flex w-full items-start gap-3 rounded-lg border border-[#2f7e63] bg-[#edf7f1] p-4 text-left text-[#225d49] dark:bg-[#153127] dark:text-[#9ed7be]";
+    return "flex w-full cursor-pointer items-start gap-3 rounded-lg border border-[#2f7e63] bg-[#edf7f1] p-4 text-left text-[#225d49] dark:bg-[#153127] dark:text-[#9ed7be]";
   }
 
   if (showFeedback && active && !correct) {
-    return "flex w-full items-start gap-3 rounded-lg border border-accent bg-surface p-4 text-left text-muted";
+    return "flex w-full cursor-pointer items-start gap-3 rounded-lg border border-accent bg-surface p-4 text-left text-muted";
   }
 
   if (active) {
-    return "flex w-full items-start gap-3 rounded-lg border border-accent bg-surface p-4 text-left text-ink";
+    return "flex w-full cursor-pointer items-start gap-3 rounded-lg border border-accent bg-surface p-4 text-left text-ink";
   }
 
-  return "flex w-full items-start gap-3 rounded-lg border border-line bg-paper p-4 text-left text-muted transition-colors hover:border-line-strong hover:text-ink";
+  return "flex w-full cursor-pointer items-start gap-3 rounded-lg border border-line bg-paper p-4 text-left text-muted transition-colors hover:border-line-strong hover:text-ink";
 }

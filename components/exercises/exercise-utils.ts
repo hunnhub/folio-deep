@@ -98,6 +98,68 @@ export function feedbackFor(
   return matchingFeedback(question, answer);
 }
 
+export function answerLabel(
+  question: ExerciseQuestion,
+  answer: ExerciseAnswer | undefined
+): string {
+  if (!answerIsReady(question, answer)) return "Not answered";
+
+  if (question.type === "single-choice" && answer?.type === "single-choice") {
+    return (
+      question.options.find((option) => option.id === answer.optionId)?.text ??
+      "Not answered"
+    );
+  }
+
+  if (question.type === "multi-choice" && answer?.type === "multi-choice") {
+    return question.options
+      .filter((option) => answer.optionIds.includes(option.id))
+      .map((option) => option.text)
+      .join(", ");
+  }
+
+  if (question.type === "fill-blank" && answer?.type === "fill-blank") {
+    return answer.value.trim();
+  }
+
+  if (question.type === "matching" && answer?.type === "matching") {
+    return question.pairs
+      .map((pair) => {
+        const selected = question.pairs.find(
+          (option) => option.id === answer.pairs[pair.id]
+        );
+        return `${pair.left} -> ${selected?.right ?? "not chosen"}`;
+      })
+      .join("; ");
+  }
+
+  return "Not answered";
+}
+
+export function correctAnswerLabel(question: ExerciseQuestion): string {
+  if (question.type === "single-choice") {
+    return (
+      question.options.find((option) => option.id === question.correctOptionId)
+        ?.text ?? ""
+    );
+  }
+
+  if (question.type === "multi-choice") {
+    return question.options
+      .filter((option) => question.correctOptionIds.includes(option.id))
+      .map((option) => option.text)
+      .join(", ");
+  }
+
+  if (question.type === "fill-blank") {
+    return question.acceptedAnswers.join(" / ");
+  }
+
+  return question.pairs
+    .map((pair) => `${pair.left} -> ${pair.right}`)
+    .join("; ");
+}
+
 function isCorrect(
   question: ExerciseQuestion,
   answer: ExerciseAnswer | undefined
