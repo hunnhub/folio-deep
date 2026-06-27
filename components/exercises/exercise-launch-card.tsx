@@ -20,7 +20,7 @@ export function ExerciseLaunchCard({
           </p>
           <p className="label mt-4 text-faint">
             {exercise.questionCount} questions · {exercise.estimatedMinutes} min
-            {exercise.variantCount > 1 ? ` · ${exercise.variantCount} versions` : ""}
+            {exercise.variantCount > 1 ? ` · ${exercise.variantCount} tests` : ""}
             {exercise.timeLimitMinutes
               ? ` · timed option ${exercise.timeLimitMinutes} min`
               : ""}

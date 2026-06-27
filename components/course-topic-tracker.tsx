@@ -631,7 +631,7 @@ export function CourseTopicTracker({
                     {selected.exercise.questionCount} questions ·{" "}
                     {selected.exercise.estimatedMinutes} min
                     {selected.exercise.variantCount > 1
-                      ? ` · ${selected.exercise.variantCount} versions`
+                      ? ` · ${selected.exercise.variantCount} tests`
                       : ""}
                   </p>
                 </div>

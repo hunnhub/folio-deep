@@ -265,7 +265,7 @@ export function ExerciseRunner({
               {exercise.description}
             </p>
             <p className="label mt-6 text-faint">
-              {variants.length} versions · {exercise.passingScorePercent}% target
+              {variants.length} tests · {exercise.passingScorePercent}% target
             </p>
 
             <VariantPicker
