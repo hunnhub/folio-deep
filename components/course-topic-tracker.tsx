@@ -138,6 +138,24 @@ function StatusMark({ status }: { status: TopicStatus }) {
   );
 }
 
+function ExerciseIcon({ className = "h-3 w-3" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M9 11l3 3L22 4" />
+      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+    </svg>
+  );
+}
+
 export function CourseTopicTracker({
   courseSlug,
   tracker,
@@ -159,7 +177,7 @@ export function CourseTopicTracker({
   const [groupFilter, setGroupFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(
+  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(
     () => new Set()
   );
 
@@ -277,7 +295,7 @@ export function CourseTopicTracker({
     topics[0];
   const selectedStatus = selected ? getStatus(selected.id) : "todo";
   const toggleGroup = useCallback((groupId: string) => {
-    setCollapsedGroups((current) => {
+    setExpandedGroups((current) => {
       const next = new Set(current);
       if (next.has(groupId)) next.delete(groupId);
       else next.add(groupId);
@@ -286,10 +304,10 @@ export function CourseTopicTracker({
   }, []);
   const revealTopic = useCallback((topic: TopicWithGroup) => {
     setSelectedId(topic.id);
-    setCollapsedGroups((current) => {
-      if (!current.has(topic.groupId)) return current;
+    setExpandedGroups((current) => {
+      if (current.has(topic.groupId)) return current;
       const next = new Set(current);
-      next.delete(topic.groupId);
+      next.add(topic.groupId);
       return next;
     });
   }, []);
@@ -400,7 +418,7 @@ export function CourseTopicTracker({
 
           <ol className="mt-5 border-t border-line">
             {visibleGroups.map((group) => {
-              const expanded = !collapsedGroups.has(group.id);
+              const expanded = expandedGroups.has(group.id);
               const progressPct =
                 group.total > 0
                   ? Math.round((group.done / group.total) * 100)
@@ -505,14 +523,28 @@ export function CourseTopicTracker({
                                 </span>
                               </button>
 
-                              {topic.href && (
-                                <Link
-                                  href={topic.href}
-                                  title={`Open reference for ${topic.title}`}
-                                  className="mt-0.5 shrink-0 self-center text-xs text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-                                >
-                                  Open
-                                </Link>
+                              {(topic.exercise || topic.href) && (
+                                <div className="flex shrink-0 items-center gap-2 self-center">
+                                  {topic.exercise && (
+                                    <Link
+                                      href={topic.exercise.href}
+                                      title={`Attempt the exercise: ${topic.exercise.title}`}
+                                      className="inline-flex items-center gap-1.5 rounded-md border border-accent/40 bg-accent/5 px-2 py-1 text-[0.7rem] font-medium text-accent transition-colors hover:bg-accent hover:text-paper"
+                                    >
+                                      <ExerciseIcon />
+                                      Exercise
+                                    </Link>
+                                  )}
+                                  {topic.href && (
+                                    <Link
+                                      href={topic.href}
+                                      title={`Open reference for ${topic.title}`}
+                                      className="text-xs text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                                    >
+                                      Open
+                                    </Link>
+                                  )}
+                                </div>
                               )}
                             </div>
                           </li>
@@ -583,6 +615,25 @@ export function CourseTopicTracker({
                       </span>
                     ))}
                   </div>
+                </div>
+              )}
+
+              {selected.exercise && (
+                <div className="mt-6">
+                  <Link
+                    href={selected.exercise.href}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-accent-strong"
+                  >
+                    <ExerciseIcon className="h-3.5 w-3.5" />
+                    Attempt exercise
+                  </Link>
+                  <p className="mt-2 text-center font-mono text-[0.64rem] text-faint">
+                    {selected.exercise.questionCount} questions ·{" "}
+                    {selected.exercise.estimatedMinutes} min
+                    {selected.exercise.variantCount > 1
+                      ? ` · ${selected.exercise.variantCount} versions`
+                      : ""}
+                  </p>
                 </div>
               )}
 

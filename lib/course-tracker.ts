@@ -1,7 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
+import { exerciseHref, getLessonExerciseSummary } from "./exercises";
 
 const COURSES_DIR = path.join(process.cwd(), "content", "courses");
+
+export type CourseTrackerExercise = {
+  href: string;
+  title: string;
+  questionCount: number;
+  estimatedMinutes: number;
+  variantCount: number;
+};
 
 export type CourseTrackerTopic = {
   id: string;
@@ -12,6 +21,7 @@ export type CourseTrackerTopic = {
   status?: string;
   objectives: string[];
   services?: string[];
+  exercise?: CourseTrackerExercise;
 };
 
 export type CourseTrackerGroup = {
@@ -102,6 +112,46 @@ function normalizeTracker(value: unknown): CourseTracker | null {
     : null;
 }
 
+// Topics link to lessons by href (e.g. /learn/<course>/<lesson>). Pull the
+// lesson slug back out so we can ask whether that lesson ships an exercise.
+function lessonSlugFromHref(href: string, courseSlug: string): string | null {
+  const parts = href.split(/[?#]/)[0].split("/").filter(Boolean);
+  const learnAt = parts.indexOf("learn");
+  if (learnAt === -1 || parts[learnAt + 1] !== courseSlug) return null;
+  return parts[learnAt + 2] ?? null;
+}
+
+// Attach a lightweight exercise summary to any topic whose lesson has one, so
+// the tracker can offer an "attempt exercise" action without a second fetch.
+function withExercises(
+  courseSlug: string,
+  tracker: CourseTracker
+): CourseTracker {
+  return {
+    ...tracker,
+    groups: tracker.groups.map((group) => ({
+      ...group,
+      topics: group.topics.map((topic) => {
+        if (!topic.href) return topic;
+        const lessonSlug = lessonSlugFromHref(topic.href, courseSlug);
+        if (!lessonSlug) return topic;
+        const summary = getLessonExerciseSummary(courseSlug, lessonSlug);
+        if (!summary) return topic;
+        return {
+          ...topic,
+          exercise: {
+            href: exerciseHref(courseSlug, lessonSlug),
+            title: summary.title,
+            questionCount: summary.questionCount,
+            estimatedMinutes: summary.estimatedMinutes,
+            variantCount: summary.variantCount,
+          },
+        };
+      }),
+    })),
+  };
+}
+
 export function getCourseTracker(courseSlug: string): CourseTracker | null {
   if (!/^[a-z0-9][a-z0-9-]*$/i.test(courseSlug)) return null;
 
@@ -109,7 +159,8 @@ export function getCourseTracker(courseSlug: string): CourseTracker | null {
   if (!fs.existsSync(file)) return null;
 
   try {
-    return normalizeTracker(JSON.parse(fs.readFileSync(file, "utf8")));
+    const tracker = normalizeTracker(JSON.parse(fs.readFileSync(file, "utf8")));
+    return tracker ? withExercises(courseSlug, tracker) : null;
   } catch {
     return null;
   }
