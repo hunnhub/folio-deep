@@ -1,0 +1,799 @@
+{
+  "title": "Possessive Pronouns in the Accusative Practice",
+  "description": "A focused A1 exercise for meinen, meine, mein, deinen, deine, dein, and other possessive forms before accusative direct objects.",
+  "level": "A1",
+  "estimatedMinutes": 14,
+  "timeLimitMinutes": 12,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level grammar practice for possessive words before accusative direct objects.",
+    "The exercise uses familiar beginner contexts such as family, class, home, and everyday objects. No exam or textbook questions were copied."
+  ],
+  "glossary": [
+    { "term": "Vater", "meaning": "father" },
+    { "term": "Mutter", "meaning": "mother" },
+    { "term": "Bruder", "meaning": "brother" },
+    { "term": "Schwester", "meaning": "sister" },
+    { "term": "Kind", "meaning": "child" },
+    { "term": "Kinder", "meaning": "children" },
+    { "term": "Eltern", "meaning": "parents" },
+    { "term": "Freund", "meaning": "male friend" },
+    { "term": "Freunde", "meaning": "friends" },
+    { "term": "Lehrer", "meaning": "male teacher" },
+    { "term": "Buch", "meaning": "book" },
+    { "term": "Bücher", "meaning": "books" },
+    { "term": "Heft", "meaning": "notebook" },
+    { "term": "Tasche", "meaning": "bag" },
+    { "term": "Tisch", "meaning": "table" },
+    { "term": "Stuhl", "meaning": "chair" },
+    { "term": "Stühle", "meaning": "chairs" },
+    { "term": "Lampe", "meaning": "lamp" },
+    { "term": "Auto", "meaning": "car" },
+    { "term": "Zimmer", "meaning": "room" },
+    { "term": "Schlüssel", "meaning": "key" },
+    { "term": "Handy", "meaning": "mobile phone" },
+    { "term": "Haus", "meaning": "house" },
+    { "term": "Klasse", "meaning": "class" },
+    { "term": "Schule", "meaning": "school" },
+    { "term": "sehe", "meaning": "see" },
+    { "term": "sieht", "meaning": "sees" },
+    { "term": "suche", "meaning": "am looking for" },
+    { "term": "sucht", "meaning": "is looking for" },
+    { "term": "finde", "meaning": "find" },
+    { "term": "findet", "meaning": "finds" },
+    { "term": "habe", "meaning": "have" },
+    { "term": "hast", "meaning": "have" },
+    { "term": "hat", "meaning": "has" },
+    { "term": "kaufe", "meaning": "buy" },
+    { "term": "brauche", "meaning": "need" },
+    { "term": "besuche", "meaning": "visit" },
+    { "term": "besucht", "meaning": "visits" },
+    { "term": "kenne", "meaning": "know" }
+  ],
+  "questions": [
+    {
+      "id": "q01-my-father",
+      "type": "single-choice",
+      "skill": "My: masculine accusative",
+      "title": "Choose the possessive word",
+      "context": "You mean my father as the direct object.",
+      "prompt": "Ich sehe ___ Vater.",
+      "options": [
+        {
+          "id": "a",
+          "text": "mein",
+          "feedback": "Mein is nominative masculine or accusative neuter. Vater is a masculine direct object here."
+        },
+        {
+          "id": "b",
+          "text": "meine",
+          "feedback": "Meine is for feminine or plural nouns. Vater is masculine singular."
+        },
+        {
+          "id": "c",
+          "text": "meinen",
+          "feedback": "Correct. Vater is masculine and receives the action, so use meinen."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Masculine singular direct objects add -en: meinen Vater."
+    },
+    {
+      "id": "q02-my-bag",
+      "type": "fill-blank",
+      "skill": "My: feminine accusative",
+      "title": "Fill in the blank",
+      "context": "You mean my bag as the direct object.",
+      "prompt": "Ich suche ___ Tasche.",
+      "placeholder": "Type mein, meine, or meinen",
+      "acceptedAnswers": ["meine"],
+      "explanation": "Tasche is feminine. Feminine accusative keeps the -e form: meine Tasche."
+    },
+    {
+      "id": "q03-my-book",
+      "type": "fill-blank",
+      "skill": "My: neuter accusative",
+      "title": "Fill in the blank",
+      "context": "You mean my book as the direct object.",
+      "prompt": "Ich finde ___ Buch.",
+      "placeholder": "Type mein, meine, or meinen",
+      "acceptedAnswers": ["mein"],
+      "explanation": "Buch is neuter. Neuter accusative keeps the short form: mein Buch."
+    },
+    {
+      "id": "q04-my-friends",
+      "type": "fill-blank",
+      "skill": "My: plural accusative",
+      "title": "Fill in the blank",
+      "context": "You mean my friends as the direct object.",
+      "prompt": "Ich besuche ___ Freunde.",
+      "placeholder": "Type mein, meine, or meinen",
+      "acceptedAnswers": ["meine"],
+      "explanation": "Freunde is plural. Plural accusative uses the -e form: meine Freunde."
+    },
+    {
+      "id": "q05-your-brother",
+      "type": "single-choice",
+      "skill": "Your: masculine accusative",
+      "title": "Choose the possessive word",
+      "context": "You speak to one familiar person. You mean your brother.",
+      "prompt": "Ich kenne ___ Bruder.",
+      "options": [
+        {
+          "id": "a",
+          "text": "dein",
+          "feedback": "Dein is the short form. A masculine direct object needs deinen."
+        },
+        {
+          "id": "b",
+          "text": "deine",
+          "feedback": "Deine is for feminine or plural nouns. Bruder is masculine singular."
+        },
+        {
+          "id": "c",
+          "text": "deinen",
+          "feedback": "Correct. Bruder is masculine and is the direct object."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "For your to one familiar person, masculine accusative is deinen: deinen Bruder."
+    },
+    {
+      "id": "q06-his-mother",
+      "type": "single-choice",
+      "skill": "His: feminine accusative",
+      "title": "Choose the possessive word",
+      "context": "You mean his mother.",
+      "prompt": "Er sucht ___ Mutter.",
+      "options": [
+        {
+          "id": "a",
+          "text": "sein",
+          "feedback": "Sein is the short form for masculine nominative or neuter. Mutter is feminine."
+        },
+        {
+          "id": "b",
+          "text": "seine",
+          "feedback": "Correct. Mutter is feminine, so his mother is seine Mutter."
+        },
+        {
+          "id": "c",
+          "text": "seinen",
+          "feedback": "Seinen is masculine accusative. Mutter is feminine."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The owner is his, so use sein/seine/seinen. Feminine accusative is seine."
+    },
+    {
+      "id": "q07-her-father",
+      "type": "single-choice",
+      "skill": "Her: masculine accusative",
+      "title": "Choose the possessive word",
+      "context": "You mean her father.",
+      "prompt": "Sie besucht ___ Vater.",
+      "options": [
+        {
+          "id": "a",
+          "text": "ihr",
+          "feedback": "Ihr is the short form. A masculine direct object needs ihren."
+        },
+        {
+          "id": "b",
+          "text": "ihre",
+          "feedback": "Ihre is for feminine or plural nouns. Vater is masculine singular."
+        },
+        {
+          "id": "c",
+          "text": "ihren",
+          "feedback": "Correct. Vater is masculine and receives the action."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Her father as a direct object is ihren Vater."
+    },
+    {
+      "id": "q08-our-notebook",
+      "type": "fill-blank",
+      "skill": "Our: neuter accusative",
+      "title": "Fill in the blank",
+      "context": "You mean our notebook.",
+      "prompt": "Wir haben ___ Heft.",
+      "placeholder": "Type unser, unsere, or unseren",
+      "acceptedAnswers": ["unser"],
+      "explanation": "Heft is neuter. Neuter accusative keeps the short form: unser Heft."
+    },
+    {
+      "id": "q09-your-plural-books",
+      "type": "single-choice",
+      "skill": "Your: several people, plural accusative",
+      "title": "Choose the possessive word",
+      "context": "You speak to several familiar people. You mean your books.",
+      "prompt": "Ich finde ___ Bücher.",
+      "options": [
+        {
+          "id": "a",
+          "text": "euer",
+          "feedback": "Euer is the short form for masculine nominative or neuter. Bücher is plural."
+        },
+        {
+          "id": "b",
+          "text": "eure",
+          "feedback": "Correct. Bücher is plural, so use eure."
+        },
+        {
+          "id": "c",
+          "text": "euren",
+          "feedback": "Euren is masculine accusative. Bücher is plural."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Plural accusative uses the -e form: eure Bücher."
+    },
+    {
+      "id": "q10-formal-your-chair",
+      "type": "single-choice",
+      "skill": "Formal your: masculine accusative",
+      "title": "Choose the formal possessive word",
+      "context": "You speak formally. You mean your chair.",
+      "prompt": "Ich sehe ___ Stuhl.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ihr",
+          "feedback": "Ihr is the short formal form. A masculine direct object needs Ihren."
+        },
+        {
+          "id": "b",
+          "text": "Ihre",
+          "feedback": "Ihre is for feminine or plural nouns. Stuhl is masculine singular."
+        },
+        {
+          "id": "c",
+          "text": "Ihren",
+          "feedback": "Correct. Formal your is capitalized, and masculine accusative adds -en."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Formal your is capitalized: Ihren Stuhl."
+    },
+    {
+      "id": "q11-correct-objects",
+      "type": "multi-choice",
+      "skill": "Accusative object phrases",
+      "title": "Choose all correct direct objects",
+      "context": "Select the possessive phrases that can correctly follow Ich sehe or Ich finde.",
+      "prompt": "Which phrases are correct accusative direct objects?",
+      "options": [
+        {
+          "id": "a",
+          "text": "meinen Vater",
+          "feedback": "Correct. Vater is masculine, so use meinen."
+        },
+        {
+          "id": "b",
+          "text": "deine Tasche",
+          "feedback": "Correct. Tasche is feminine, so use deine."
+        },
+        {
+          "id": "c",
+          "text": "unser Buch",
+          "feedback": "Correct. Buch is neuter, so use unser."
+        },
+        {
+          "id": "d",
+          "text": "mein Vater",
+          "feedback": "Vater is masculine. As a direct object, it needs meinen Vater."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Only masculine singular changes in the accusative. Feminine and neuter forms stay the same."
+    },
+    {
+      "id": "q12-en-forms",
+      "type": "multi-choice",
+      "skill": "Masculine accusative -en",
+      "title": "Choose all -en forms",
+      "context": "Select the phrases where the possessive word correctly ends in -en.",
+      "prompt": "Which phrases are correct for a masculine direct object?",
+      "options": [
+        {
+          "id": "a",
+          "text": "meinen Bruder",
+          "feedback": "Correct. Bruder is masculine accusative."
+        },
+        {
+          "id": "b",
+          "text": "deinen Tisch",
+          "feedback": "Correct. Tisch is masculine accusative."
+        },
+        {
+          "id": "c",
+          "text": "ihren Stuhl",
+          "feedback": "Correct. Stuhl is masculine accusative."
+        },
+        {
+          "id": "d",
+          "text": "meinen Buch",
+          "feedback": "Buch is neuter, so the correct phrase is mein Buch."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Use -en only with masculine singular direct objects: meinen, deinen, seinen, ihren, unseren, euren, Ihren."
+    },
+    {
+      "id": "q13-match-my-forms",
+      "type": "matching",
+      "skill": "My forms in accusative",
+      "title": "Match nominative and accusative",
+      "context": "Match each subject phrase to the matching direct object phrase.",
+      "prompt": "Choose the correct accusative phrase.",
+      "pairs": [
+        {
+          "id": "vater",
+          "left": "mein Vater",
+          "right": "meinen Vater",
+          "explanation": "Vater is masculine, so accusative adds -en."
+        },
+        {
+          "id": "mutter",
+          "left": "meine Mutter",
+          "right": "meine Mutter",
+          "explanation": "Mutter is feminine, so the form stays meine."
+        },
+        {
+          "id": "buch",
+          "left": "mein Buch",
+          "right": "mein Buch",
+          "explanation": "Buch is neuter, so the form stays mein."
+        },
+        {
+          "id": "freunde",
+          "left": "meine Freunde",
+          "right": "meine Freunde",
+          "explanation": "Freunde is plural, so the form stays meine."
+        }
+      ],
+      "explanation": "In the accusative, only the masculine singular possessive form changes."
+    },
+    {
+      "id": "q14-match-owner-forms",
+      "type": "matching",
+      "skill": "Owner words",
+      "title": "Match owner and masculine object form",
+      "context": "Match each English idea to the masculine accusative possessive form.",
+      "prompt": "Choose the form used before a masculine direct object.",
+      "pairs": [
+        {
+          "id": "my",
+          "left": "my father",
+          "right": "meinen Vater",
+          "explanation": "My before a masculine direct object is meinen."
+        },
+        {
+          "id": "your-du",
+          "left": "your brother (one familiar person)",
+          "right": "deinen Bruder",
+          "explanation": "Your to one familiar person before a masculine direct object is deinen."
+        },
+        {
+          "id": "our",
+          "left": "our table",
+          "right": "unseren Tisch",
+          "explanation": "Our before a masculine direct object is unseren."
+        },
+        {
+          "id": "your-plural",
+          "left": "your chair (several familiar people)",
+          "right": "euren Stuhl",
+          "explanation": "Your to several familiar people before a masculine direct object is euren."
+        }
+      ],
+      "explanation": "All masculine singular possessive forms take -en in the accusative."
+    },
+    {
+      "id": "q15-error-check",
+      "type": "single-choice",
+      "skill": "Error check",
+      "title": "Fix the sentence",
+      "context": "A learner writes: Ich sehe mein Vater.",
+      "prompt": "Which correction is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich sehe meinen Vater.",
+          "feedback": "Correct. Vater is masculine and is the direct object."
+        },
+        {
+          "id": "b",
+          "text": "Ich sehe meine Vater.",
+          "feedback": "Meine is for feminine or plural nouns. Vater is masculine singular."
+        },
+        {
+          "id": "c",
+          "text": "Mein Vater sehe ich.",
+          "feedback": "This changes the sentence structure and still does not teach the needed direct object pattern."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Mein Vater becomes meinen Vater when it is the direct object."
+    },
+    {
+      "id": "q16-mini-dialogue",
+      "type": "fill-blank",
+      "skill": "Short dialogue",
+      "title": "Mini dialogue",
+      "context": "Person A: Ist das dein Buch? Person B: Ja, ich habe ___ Buch.",
+      "prompt": "Fill in the blank with my.",
+      "placeholder": "Type mein, meine, or meinen",
+      "acceptedAnswers": ["mein"],
+      "explanation": "Buch is neuter. Even as a direct object after habe, the correct form is mein Buch."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh object, family, and classroom examples.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-your-table",
+          "type": "single-choice",
+          "skill": "Your: masculine accusative",
+          "title": "Choose the possessive word",
+          "context": "You speak to one familiar person. You mean your table.",
+          "prompt": "Ich suche ___ Tisch.",
+          "options": [
+            {
+              "id": "a",
+              "text": "dein",
+              "feedback": "Dein is the short form. Tisch is masculine and is the direct object."
+            },
+            {
+              "id": "b",
+              "text": "deine",
+              "feedback": "Deine is for feminine or plural nouns. Tisch is masculine singular."
+            },
+            {
+              "id": "c",
+              "text": "deinen",
+              "feedback": "Correct. Tisch is a masculine direct object."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Masculine accusative uses -en: deinen Tisch."
+        },
+        {
+          "id": "v2-q02-our-lamp",
+          "type": "fill-blank",
+          "skill": "Our: feminine accusative",
+          "title": "Fill in the blank",
+          "context": "You mean our lamp.",
+          "prompt": "Wir haben ___ Lampe.",
+          "placeholder": "Type unser, unsere, or unseren",
+          "acceptedAnswers": ["unsere"],
+          "explanation": "Lampe is feminine, so the accusative form is unsere Lampe."
+        },
+        {
+          "id": "v2-q03-his-notebook",
+          "type": "fill-blank",
+          "skill": "His: neuter accusative",
+          "title": "Fill in the blank",
+          "context": "You mean his notebook.",
+          "prompt": "Er findet ___ Heft.",
+          "placeholder": "Type sein, seine, or seinen",
+          "acceptedAnswers": ["sein"],
+          "explanation": "Heft is neuter, so use the short form: sein Heft."
+        },
+        {
+          "id": "v2-q04-her-parents",
+          "type": "fill-blank",
+          "skill": "Her: plural accusative",
+          "title": "Fill in the blank",
+          "context": "You mean her parents.",
+          "prompt": "Sie besucht ___ Eltern.",
+          "placeholder": "Type ihr, ihre, or ihren",
+          "acceptedAnswers": ["ihre"],
+          "explanation": "Eltern is plural, so use the -e form: ihre Eltern."
+        },
+        {
+          "id": "v2-q05-formal-chair",
+          "type": "single-choice",
+          "skill": "Formal your: masculine accusative",
+          "title": "Choose the formal possessive word",
+          "context": "You speak formally. You mean your chair.",
+          "prompt": "Ich brauche ___ Stuhl.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ihr",
+              "feedback": "Ihr is the short formal form. Stuhl is masculine and direct object here."
+            },
+            {
+              "id": "b",
+              "text": "Ihre",
+              "feedback": "Ihre is for feminine or plural nouns. Stuhl is masculine singular."
+            },
+            {
+              "id": "c",
+              "text": "Ihren",
+              "feedback": "Correct. Masculine accusative formal your is Ihren."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Use the capital form for formal your: Ihren Stuhl."
+        },
+        {
+          "id": "v2-q06-correct-phrases",
+          "type": "multi-choice",
+          "skill": "Mixed accusative forms",
+          "title": "Choose all correct phrases",
+          "context": "Select the phrases that are correct as direct objects.",
+          "prompt": "Which phrases are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "seinen Bruder",
+              "feedback": "Correct. Bruder is masculine accusative."
+            },
+            {
+              "id": "b",
+              "text": "ihre Schwester",
+              "feedback": "Correct. Schwester is feminine accusative."
+            },
+            {
+              "id": "c",
+              "text": "unser Auto",
+              "feedback": "Correct. Auto is neuter accusative."
+            },
+            {
+              "id": "d",
+              "text": "sein Bruder",
+              "feedback": "Bruder is masculine and would need seinen as a direct object."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Masculine singular gets -en; feminine and neuter keep the nominative-looking forms."
+        },
+        {
+          "id": "v2-q07-match-your-forms",
+          "type": "matching",
+          "skill": "Your forms in accusative",
+          "title": "Match the noun phrase",
+          "context": "Match each noun to your form for one familiar person.",
+          "prompt": "Choose the correct accusative phrase.",
+          "pairs": [
+            {
+              "id": "stuhl",
+              "left": "der Stuhl",
+              "right": "deinen Stuhl",
+              "explanation": "Stuhl is masculine, so use deinen."
+            },
+            {
+              "id": "tasche",
+              "left": "die Tasche",
+              "right": "deine Tasche",
+              "explanation": "Tasche is feminine, so use deine."
+            },
+            {
+              "id": "zimmer",
+              "left": "das Zimmer",
+              "right": "dein Zimmer",
+              "explanation": "Zimmer is neuter, so use dein."
+            },
+            {
+              "id": "buecher",
+              "left": "die Bücher",
+              "right": "deine Bücher",
+              "explanation": "Bücher is plural, so use deine."
+            }
+          ],
+          "explanation": "For one familiar person's your, the accusative forms are deinen, deine, dein, deine."
+        },
+        {
+          "id": "v2-q08-error-check",
+          "type": "single-choice",
+          "skill": "Error check",
+          "title": "Fix the sentence",
+          "context": "A learner writes: Wir sehen unser Vater.",
+          "prompt": "Which correction is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wir sehen unseren Vater.",
+              "feedback": "Correct. Vater is a masculine direct object."
+            },
+            {
+              "id": "b",
+              "text": "Wir sehen unsere Vater.",
+              "feedback": "Unsere is for feminine or plural nouns. Vater is masculine singular."
+            },
+            {
+              "id": "c",
+              "text": "Wir sehen unser Buch.",
+              "feedback": "This is correct German, but it changes father to book."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Unser Vater becomes unseren Vater as a direct object."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "More family, school, and everyday object checks.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-my-teacher",
+          "type": "single-choice",
+          "skill": "My: masculine accusative",
+          "title": "Choose the possessive word",
+          "context": "You mean my teacher.",
+          "prompt": "Ich kenne ___ Lehrer.",
+          "options": [
+            {
+              "id": "a",
+              "text": "mein",
+              "feedback": "Mein is not the masculine accusative form."
+            },
+            {
+              "id": "b",
+              "text": "meine",
+              "feedback": "Meine is for feminine or plural nouns."
+            },
+            {
+              "id": "c",
+              "text": "meinen",
+              "feedback": "Correct. Lehrer is masculine and is the direct object."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Masculine accusative uses meinen: meinen Lehrer."
+        },
+        {
+          "id": "v3-q02-his-bag",
+          "type": "fill-blank",
+          "skill": "His: feminine accusative",
+          "title": "Fill in the blank",
+          "context": "You mean his bag.",
+          "prompt": "Du findest ___ Tasche.",
+          "placeholder": "Type sein, seine, or seinen",
+          "acceptedAnswers": ["seine"],
+          "explanation": "Tasche is feminine, so his bag is seine Tasche."
+        },
+        {
+          "id": "v3-q03-our-child",
+          "type": "fill-blank",
+          "skill": "Our: neuter accusative",
+          "title": "Fill in the blank",
+          "context": "You mean our child.",
+          "prompt": "Wir suchen ___ Kind.",
+          "placeholder": "Type unser, unsere, or unseren",
+          "acceptedAnswers": ["unser"],
+          "explanation": "Kind is neuter, so the accusative form is unser Kind."
+        },
+        {
+          "id": "v3-q04-their-children",
+          "type": "fill-blank",
+          "skill": "Their: plural accusative",
+          "title": "Fill in the blank",
+          "context": "You mean their children.",
+          "prompt": "Sie sehen ___ Kinder.",
+          "placeholder": "Type ihr, ihre, or ihren",
+          "acceptedAnswers": ["ihre"],
+          "explanation": "Kinder is plural, so their children is ihre Kinder."
+        },
+        {
+          "id": "v3-q05-your-group-book",
+          "type": "single-choice",
+          "skill": "Your: several people, neuter accusative",
+          "title": "Choose the possessive word",
+          "context": "You speak to several familiar people. You mean your book.",
+          "prompt": "Ihr habt ___ Buch.",
+          "options": [
+            {
+              "id": "a",
+              "text": "euer",
+              "feedback": "Correct. Buch is neuter, so use euer."
+            },
+            {
+              "id": "b",
+              "text": "eure",
+              "feedback": "Eure is for feminine or plural nouns. Buch is neuter."
+            },
+            {
+              "id": "c",
+              "text": "euren",
+              "feedback": "Euren is masculine accusative. Buch is neuter."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Neuter accusative keeps the short form: euer Buch."
+        },
+        {
+          "id": "v3-q06-masculine-objects",
+          "type": "multi-choice",
+          "skill": "Masculine accusative",
+          "title": "Choose all masculine accusative phrases",
+          "context": "Select the phrases where -en is needed because the noun is masculine.",
+          "prompt": "Which phrases are correct masculine direct objects?",
+          "options": [
+            {
+              "id": "a",
+              "text": "meinen Lehrer",
+              "feedback": "Correct. Lehrer is masculine."
+            },
+            {
+              "id": "b",
+              "text": "deinen Bruder",
+              "feedback": "Correct. Bruder is masculine."
+            },
+            {
+              "id": "c",
+              "text": "euren Tisch",
+              "feedback": "Correct. Tisch is masculine."
+            },
+            {
+              "id": "d",
+              "text": "unser Zimmer",
+              "feedback": "This is a correct neuter direct object, but it is not masculine and does not use -en."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Masculine singular direct objects use -en on the possessive word."
+        },
+        {
+          "id": "v3-q07-match-english",
+          "type": "matching",
+          "skill": "Meaning",
+          "title": "Match English and German",
+          "context": "Match the English phrase to the correct German accusative phrase.",
+          "prompt": "Choose the correct German phrase.",
+          "pairs": [
+            {
+              "id": "my-key",
+              "left": "my key",
+              "right": "meinen Schlüssel",
+              "explanation": "Schlüssel is masculine, so use meinen."
+            },
+            {
+              "id": "your-phone",
+              "left": "your phone (one familiar person)",
+              "right": "dein Handy",
+              "explanation": "Handy is neuter, so use dein."
+            },
+            {
+              "id": "her-school",
+              "left": "her school",
+              "right": "ihre Schule",
+              "explanation": "Schule is feminine, so use ihre."
+            },
+            {
+              "id": "our-children",
+              "left": "our children",
+              "right": "unsere Kinder",
+              "explanation": "Kinder is plural, so use unsere."
+            }
+          ],
+          "explanation": "Choose the owner first, then use the noun type to choose the accusative ending."
+        },
+        {
+          "id": "v3-q08-mini-dialogue",
+          "type": "fill-blank",
+          "skill": "Short dialogue",
+          "title": "Mini dialogue",
+          "context": "Person A: Ist das dein Stuhl? Person B: Ja, ich brauche ___ Stuhl.",
+          "prompt": "Fill in the blank with my.",
+          "placeholder": "Type mein, meine, or meinen",
+          "acceptedAnswers": ["meinen"],
+          "explanation": "Stuhl is masculine and is the direct object after brauche, so use meinen Stuhl."
+        }
+      ]
+    }
+  ]
+}

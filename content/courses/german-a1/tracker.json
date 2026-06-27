@@ -147,24 +147,55 @@
           "id": "accusative-articles",
           "title": "Accusative articles",
           "description": "Use den, die, das, die and einen, eine, ein when the noun is the direct object.",
-          "status": "Planned.",
+          "href": "/learn/german-a1/10-accusative-articles",
+          "status": "Lesson and exercise ready.",
           "objectives": [
             "Understand what accusative means in beginner German.",
             "Change der to den for masculine direct objects.",
             "Keep die, das, and plural die the same as in the nominative.",
-            "Use einen, eine, and ein for indefinite direct objects."
+            "Use einen, eine, and ein for indefinite direct objects.",
+            "Keep the subject in nominative while the direct object takes accusative."
           ]
         },
         {
           "id": "accusative-pronouns",
           "title": "Personal pronouns in accusative",
-          "description": "Use mich, dich, ihn, sie, es, uns, euch, and sie as direct objects.",
-          "status": "Planned.",
+          "description": "Use mich, dich, ihn, sie, es, uns, euch, sie, and formal Sie as direct objects.",
+          "href": "/learn/german-a1/11-personal-pronouns-accusative",
+          "status": "Lesson and exercise ready.",
           "objectives": [
-            "Replace direct object nouns with accusative pronouns.",
-            "Use mich and dich for me and you as the object.",
-            "Use ihn for a masculine noun that receives the action.",
-            "Keep sie and es the same as in the nominative."
+            "Understand that accusative pronouns replace direct objects.",
+            "Use mich, dich, uns, and euch when people receive the action.",
+            "Replace masculine direct objects with ihn.",
+            "Use sie and es for feminine, plural, and neuter direct objects.",
+            "Read lowercase sie and formal Sie carefully in object position."
+          ]
+        },
+        {
+          "id": "adjective-endings-accusative",
+          "title": "Adjective endings in accusative",
+          "description": "Use adjective endings before accusative direct-object nouns with den, die, das, einen, eine, ein, and plural phrases.",
+          "href": "/learn/german-a1/12-adjective-endings-accusative",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Understand when an adjective before a direct-object noun needs an accusative ending.",
+            "Use -en after den and einen with masculine accusative nouns.",
+            "Use -e with feminine forms and -es after ein with neuter nouns.",
+            "Use -en with definite plural die and -e with no-article plural objects.",
+            "Keep possessive-word adjective endings for a later lesson."
+          ]
+        },
+        {
+          "id": "possessive-pronouns-accusative",
+          "title": "Possessive pronouns in accusative",
+          "description": "Use meinen, deine, mein, meine and the matching possessive forms before accusative direct objects.",
+          "href": "/learn/german-a1/13-possessive-pronouns-accusative",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Understand that possessive words can mark a direct object in the accusative.",
+            "Use -en for masculine singular possessive direct objects such as meinen Vater.",
+            "Keep feminine, neuter, and plural possessive forms the same as their nominative-looking forms.",
+            "Choose the owner first, then choose the accusative ending from the noun."
           ]
         },
         {

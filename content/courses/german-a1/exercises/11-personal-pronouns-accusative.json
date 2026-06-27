@@ -1,0 +1,928 @@
+{
+  "title": "Accusative Personal Pronouns Practice",
+  "description": "Focused A1 practice for mich, dich, ihn, sie, es, uns, euch, sie, and formal Sie as direct object pronouns.",
+  "level": "A1",
+  "estimatedMinutes": 12,
+  "timeLimitMinutes": 10,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level grammar practice for personal pronouns as direct objects in short everyday sentences.",
+    "No exam or textbook questions were copied. Formal Sie is tested with choice questions so capitalization remains visible."
+  ],
+  "glossary": [
+    { "term": "mich", "meaning": "me, as a direct object" },
+    { "term": "dich", "meaning": "you, one familiar person, as a direct object" },
+    { "term": "ihn", "meaning": "him; also it for a masculine noun" },
+    { "term": "sie", "meaning": "her, them, or it for a feminine noun" },
+    { "term": "es", "meaning": "it for a neuter noun" },
+    { "term": "uns", "meaning": "us" },
+    { "term": "euch", "meaning": "you all, familiar, as a direct object" },
+    { "term": "Sie", "meaning": "you, formal" },
+    { "term": "sehe", "meaning": "see, with ich" },
+    { "term": "siehst", "meaning": "see, with du" },
+    { "term": "sieht", "meaning": "sees" },
+    { "term": "kennen", "meaning": "know a person or place" },
+    { "term": "kenne", "meaning": "know, with ich" },
+    { "term": "kennst", "meaning": "know, with du" },
+    { "term": "kennt", "meaning": "knows" },
+    { "term": "brauche", "meaning": "need, with ich" },
+    { "term": "braucht", "meaning": "needs or need, with ihr" },
+    { "term": "frage", "meaning": "ask, with ich" },
+    { "term": "fragt", "meaning": "asks" },
+    { "term": "besuchen", "meaning": "visit" },
+    { "term": "mag", "meaning": "like" },
+    { "term": "heute", "meaning": "today" },
+    { "term": "hier", "meaning": "here" },
+    { "term": "Mann", "meaning": "man" },
+    { "term": "Frau", "meaning": "woman" },
+    { "term": "Kind", "meaning": "child" },
+    { "term": "Kinder", "meaning": "children" },
+    { "term": "Buch", "meaning": "book" },
+    { "term": "Tisch", "meaning": "table" },
+    { "term": "Tasche", "meaning": "bag" },
+    { "term": "Lampe", "meaning": "lamp" },
+    { "term": "Handy", "meaning": "mobile phone" },
+    { "term": "Freunde", "meaning": "friends" },
+    { "term": "Eltern", "meaning": "parents" },
+    { "term": "Schlüssel", "meaning": "key" },
+    { "term": "Auto", "meaning": "car" },
+    { "term": "Bruder", "meaning": "brother" },
+    { "term": "Schwester", "meaning": "sister" },
+    { "term": "Mutter", "meaning": "mother" },
+    { "term": "Vater", "meaning": "father" },
+    { "term": "Lehrer", "meaning": "male teacher" },
+    { "term": "Lehrerin", "meaning": "female teacher" },
+    { "term": "Herr", "meaning": "Mr." },
+    { "term": "Frau Becker", "meaning": "Ms. / Mrs. Becker" },
+    { "term": "Frau Meier", "meaning": "Ms. / Mrs. Meier" }
+  ],
+  "questions": [
+    {
+      "id": "q01-me-object",
+      "type": "single-choice",
+      "skill": "mich and dich",
+      "title": "You see me",
+      "context": "You are the direct object of the sentence.",
+      "prompt": "Du siehst ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "mich",
+          "feedback": "Correct. Mich means me as the direct object."
+        },
+        {
+          "id": "b",
+          "text": "ich",
+          "feedback": "Ich is the subject form, not the object form."
+        },
+        {
+          "id": "c",
+          "text": "dich",
+          "feedback": "Dich means you as the object, not me."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Ich becomes mich when it receives the action."
+    },
+    {
+      "id": "q02-you-object",
+      "type": "fill-blank",
+      "skill": "mich and dich",
+      "title": "I know you",
+      "context": "You speak to one familiar person.",
+      "prompt": "Ich kenne ___.",
+      "placeholder": "Type the object pronoun",
+      "acceptedAnswers": ["dich"],
+      "explanation": "Du becomes dich as a direct object: Ich kenne dich."
+    },
+    {
+      "id": "q03-replace-mann",
+      "type": "single-choice",
+      "skill": "Replacing masculine objects",
+      "title": "Replace den Mann",
+      "context": "Replace the direct object: Ich sehe den Mann.",
+      "prompt": "Ich sehe ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "ihn",
+          "feedback": "Correct. Den Mann becomes ihn."
+        },
+        {
+          "id": "b",
+          "text": "er",
+          "feedback": "Er is the subject form. The direct object form is ihn."
+        },
+        {
+          "id": "c",
+          "text": "es",
+          "feedback": "Es replaces neuter objects, not den Mann."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Masculine direct object nouns use ihn as the pronoun."
+    },
+    {
+      "id": "q04-replace-frau",
+      "type": "single-choice",
+      "skill": "Replacing feminine objects",
+      "title": "Replace die Frau",
+      "context": "Replace the direct object: Wir fragen die Frau.",
+      "prompt": "Wir fragen ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "sie",
+          "feedback": "Correct. Die Frau becomes sie."
+        },
+        {
+          "id": "b",
+          "text": "ihn",
+          "feedback": "Ihn is for masculine direct objects."
+        },
+        {
+          "id": "c",
+          "text": "es",
+          "feedback": "Es is for neuter direct objects."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Feminine direct object nouns use sie as the pronoun."
+    },
+    {
+      "id": "q05-replace-buch",
+      "type": "fill-blank",
+      "skill": "Replacing neuter objects",
+      "title": "Replace das Buch",
+      "context": "Replace the direct object: Ich brauche das Buch.",
+      "prompt": "Ich brauche ___.",
+      "placeholder": "Type the object pronoun",
+      "acceptedAnswers": ["es"],
+      "explanation": "Das Buch is neuter, so the direct object pronoun is es."
+    },
+    {
+      "id": "q06-us-object",
+      "type": "single-choice",
+      "skill": "uns",
+      "title": "Anna knows us",
+      "context": "You and Lena are the direct object.",
+      "prompt": "Anna kennt ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "uns",
+          "feedback": "Correct. Uns means us as an object."
+        },
+        {
+          "id": "b",
+          "text": "wir",
+          "feedback": "Wir is the subject form, not the object form."
+        },
+        {
+          "id": "c",
+          "text": "euch",
+          "feedback": "Euch means you all as the object."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Wir becomes uns when the group receives the action."
+    },
+    {
+      "id": "q07-you-all-object",
+      "type": "single-choice",
+      "skill": "euch",
+      "title": "I see you all",
+      "context": "You speak to Tom and Mia.",
+      "prompt": "Tom und Mia, ich sehe ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "euch",
+          "feedback": "Correct. Euch means you all as a direct object."
+        },
+        {
+          "id": "b",
+          "text": "ihr",
+          "feedback": "Ihr is the subject form."
+        },
+        {
+          "id": "c",
+          "text": "uns",
+          "feedback": "Uns means us, not you all."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Ihr becomes euch as a direct object."
+    },
+    {
+      "id": "q08-formal-sie",
+      "type": "single-choice",
+      "skill": "Formal Sie",
+      "title": "Formal object",
+      "context": "You speak politely to Herr Becker.",
+      "prompt": "Herr Becker, ich frage ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sie",
+          "feedback": "Correct. Formal Sie stays capitalized as an object."
+        },
+        {
+          "id": "b",
+          "text": "sie",
+          "feedback": "Lowercase sie means her, them, or it for a feminine noun."
+        },
+        {
+          "id": "c",
+          "text": "dich",
+          "feedback": "Dich is familiar, not formal."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Formal Sie stays Sie in the accusative."
+    },
+    {
+      "id": "q09-match-subject-object",
+      "type": "matching",
+      "skill": "Pronoun forms",
+      "title": "Match subject and object forms",
+      "context": "Match each subject pronoun to its accusative object form.",
+      "prompt": "Choose the object pronoun.",
+      "pairs": [
+        {
+          "id": "ich",
+          "left": "ich",
+          "right": "mich",
+          "explanation": "Ich becomes mich as a direct object."
+        },
+        {
+          "id": "du",
+          "left": "du",
+          "right": "dich",
+          "explanation": "Du becomes dich as a direct object."
+        },
+        {
+          "id": "er",
+          "left": "er",
+          "right": "ihn",
+          "explanation": "Er becomes ihn as a direct object."
+        },
+        {
+          "id": "wir",
+          "left": "wir",
+          "right": "uns",
+          "explanation": "Wir becomes uns as a direct object."
+        },
+        {
+          "id": "ihr",
+          "left": "ihr",
+          "right": "euch",
+          "explanation": "Ihr becomes euch as a direct object."
+        }
+      ],
+      "explanation": "These are the forms that change most clearly in the accusative."
+    },
+    {
+      "id": "q10-object-pronouns",
+      "type": "multi-choice",
+      "skill": "Pronoun forms",
+      "title": "Choose object pronouns",
+      "context": "Choose only accusative personal pronouns from this lesson.",
+      "prompt": "Which words can be direct object pronouns?",
+      "options": [
+        {
+          "id": "a",
+          "text": "mich",
+          "feedback": "Correct. Mich is an accusative object pronoun."
+        },
+        {
+          "id": "b",
+          "text": "dich",
+          "feedback": "Correct. Dich is an accusative object pronoun."
+        },
+        {
+          "id": "c",
+          "text": "ihn",
+          "feedback": "Correct. Ihn is an accusative object pronoun."
+        },
+        {
+          "id": "d",
+          "text": "ich",
+          "feedback": "Ich is the subject form."
+        },
+        {
+          "id": "e",
+          "text": "wir",
+          "feedback": "Wir is the subject form."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Mich, dich, and ihn are accusative forms. Ich and wir are subject forms."
+    },
+    {
+      "id": "q11-subject-still-needed",
+      "type": "single-choice",
+      "skill": "Subject versus object",
+      "title": "Subject form or object form?",
+      "context": "The first word is doing the action.",
+      "prompt": "___ sehe dich.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich",
+          "feedback": "Correct. The person doing the seeing uses the subject form ich."
+        },
+        {
+          "id": "b",
+          "text": "Mich",
+          "feedback": "Mich is the object form. Here the first word is the subject."
+        },
+        {
+          "id": "c",
+          "text": "Dich",
+          "feedback": "Dich means you as an object, not I as the subject."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Use ich for the subject and dich for the direct object: Ich sehe dich."
+    },
+    {
+      "id": "q12-feminine-object",
+      "type": "single-choice",
+      "skill": "Replacing feminine objects",
+      "title": "A familiar woman",
+      "context": "Replace the direct object: Du kennst die Frau.",
+      "prompt": "Du kennst ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "sie",
+          "feedback": "Correct. Die Frau becomes sie."
+        },
+        {
+          "id": "b",
+          "text": "ihn",
+          "feedback": "Ihn replaces masculine direct objects."
+        },
+        {
+          "id": "c",
+          "text": "es",
+          "feedback": "Es replaces neuter direct objects."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The feminine direct object pronoun is sie."
+    },
+    {
+      "id": "q13-same-looking-forms",
+      "type": "multi-choice",
+      "skill": "Forms that stay the same",
+      "title": "Forms that stay the same",
+      "context": "Some accusative pronouns look like their subject forms.",
+      "prompt": "Which direct object pronouns can look the same as subject pronouns?",
+      "options": [
+        {
+          "id": "a",
+          "text": "sie",
+          "feedback": "Correct. Sie/sie can stay the same, depending on meaning and capitalization."
+        },
+        {
+          "id": "b",
+          "text": "es",
+          "feedback": "Correct. Es stays es."
+        },
+        {
+          "id": "c",
+          "text": "mich",
+          "feedback": "Mich is not the subject form. The subject form is ich."
+        },
+        {
+          "id": "d",
+          "text": "uns",
+          "feedback": "Uns is not the subject form. The subject form is wir."
+        }
+      ],
+      "correctOptionIds": ["a", "b"],
+      "explanation": "Sie/sie and es can look the same in subject and object positions. Context tells the job."
+    },
+    {
+      "id": "q14-match-noun-object",
+      "type": "matching",
+      "skill": "Replacing noun objects",
+      "title": "Match objects to pronouns",
+      "context": "Match each direct object noun phrase to the pronoun that can replace it.",
+      "prompt": "Choose the object pronoun.",
+      "pairs": [
+        {
+          "id": "tisch",
+          "left": "den Tisch",
+          "right": "ihn",
+          "explanation": "Tisch is masculine, so the direct object pronoun is ihn."
+        },
+        {
+          "id": "tasche",
+          "left": "die Tasche",
+          "right": "sie",
+          "explanation": "Tasche is feminine, so the direct object pronoun is sie."
+        },
+        {
+          "id": "handy",
+          "left": "das Handy",
+          "right": "es",
+          "explanation": "Handy is neuter, so the direct object pronoun is es."
+        },
+        {
+          "id": "freunde",
+          "left": "die Freunde",
+          "right": "sie",
+          "explanation": "Freunde is plural, so the direct object pronoun is sie."
+        }
+      ],
+      "explanation": "German follows the noun pattern: masculine -> ihn, feminine -> sie, neuter -> es, plural -> sie."
+    },
+    {
+      "id": "q15-fix-du-object",
+      "type": "single-choice",
+      "skill": "Error correction",
+      "title": "Fix the object pronoun",
+      "context": "A learner writes: Ich sehe du.",
+      "prompt": "Which correction is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich sehe dich.",
+          "feedback": "Correct. Du becomes dich as a direct object."
+        },
+        {
+          "id": "b",
+          "text": "Ich sehe ich.",
+          "feedback": "Ich is a subject form and does not mean you."
+        },
+        {
+          "id": "c",
+          "text": "Mich sehe du.",
+          "feedback": "This uses object and subject forms in the wrong places."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Use dich when you means the direct object."
+    },
+    {
+      "id": "q16-question-uns",
+      "type": "single-choice",
+      "skill": "uns",
+      "title": "Do you know us?",
+      "context": "A friend asks if Tom knows you and your sister.",
+      "prompt": "Kennst du ___?",
+      "options": [
+        {
+          "id": "a",
+          "text": "uns",
+          "feedback": "Correct. Uns means us as the direct object."
+        },
+        {
+          "id": "b",
+          "text": "wir",
+          "feedback": "Wir is the subject form."
+        },
+        {
+          "id": "c",
+          "text": "euch",
+          "feedback": "Euch means you all, not us."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "In Kennst du uns?, du is the subject and uns is the direct object."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh people, objects, and polite speech.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-schluessel",
+          "type": "single-choice",
+          "skill": "Replacing masculine objects",
+          "title": "Replace den Schlüssel",
+          "context": "Replace the direct object: Ich brauche den Schlüssel.",
+          "prompt": "Ich brauche ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "ihn",
+              "feedback": "Correct. Den Schlüssel becomes ihn."
+            },
+            {
+              "id": "b",
+              "text": "sie",
+              "feedback": "Sie is not used for masculine direct objects."
+            },
+            {
+              "id": "c",
+              "text": "es",
+              "feedback": "Es is for neuter direct objects."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Schlüssel is masculine, so German uses ihn."
+        },
+        {
+          "id": "v2-q02-dich",
+          "type": "fill-blank",
+          "skill": "mich and dich",
+          "title": "Lena sees you",
+          "context": "Lena sees one familiar person: you.",
+          "prompt": "Lena sieht ___.",
+          "placeholder": "Type the object pronoun",
+          "acceptedAnswers": ["dich"],
+          "explanation": "Du becomes dich as a direct object."
+        },
+        {
+          "id": "v2-q03-kind",
+          "type": "single-choice",
+          "skill": "Replacing neuter objects",
+          "title": "Replace das Kind",
+          "context": "Replace the direct object: Wir kennen das Kind.",
+          "prompt": "Wir kennen ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "es",
+              "feedback": "Correct. Das Kind becomes es."
+            },
+            {
+              "id": "b",
+              "text": "ihn",
+              "feedback": "Ihn is for masculine direct objects."
+            },
+            {
+              "id": "c",
+              "text": "sie",
+              "feedback": "Sie is for feminine or plural direct objects."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Kind is neuter: das Kind, so the pronoun is es."
+        },
+        {
+          "id": "v2-q04-formal",
+          "type": "single-choice",
+          "skill": "Formal Sie",
+          "title": "Formal direct object",
+          "context": "You speak politely to Frau Meier.",
+          "prompt": "Frau Meier, wir kennen ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sie",
+              "feedback": "Correct. Formal Sie stays capitalized."
+            },
+            {
+              "id": "b",
+              "text": "sie",
+              "feedback": "Lowercase sie is not formal you."
+            },
+            {
+              "id": "c",
+              "text": "euch",
+              "feedback": "Euch is familiar plural, not formal."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Formal Sie is used for polite you as subject and object."
+        },
+        {
+          "id": "v2-q05-match-family",
+          "type": "matching",
+          "skill": "Replacing noun objects",
+          "title": "Match family words",
+          "context": "Match each direct object to the pronoun that can replace it.",
+          "prompt": "Choose the object pronoun.",
+          "pairs": [
+            {
+              "id": "mutter",
+              "left": "die Mutter",
+              "right": "sie",
+              "explanation": "Mutter is feminine."
+            },
+            {
+              "id": "vater",
+              "left": "den Vater",
+              "right": "ihn",
+              "explanation": "Vater is masculine, and the direct object pronoun is ihn."
+            },
+            {
+              "id": "auto",
+              "left": "das Auto",
+              "right": "es",
+              "explanation": "Auto is neuter."
+            },
+            {
+              "id": "eltern",
+              "left": "die Eltern",
+              "right": "sie",
+              "explanation": "Eltern is plural."
+            }
+          ],
+          "explanation": "Use ihn for masculine, sie for feminine or plural, and es for neuter direct objects."
+        },
+        {
+          "id": "v2-q06-correct-sentences",
+          "type": "multi-choice",
+          "skill": "Sentence check",
+          "title": "Find correct sentences",
+          "context": "Choose the sentences with correct subject and object pronouns.",
+          "prompt": "Which sentences are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ich kenne dich.",
+              "feedback": "Correct. Ich is the subject and dich is the object."
+            },
+            {
+              "id": "b",
+              "text": "Er sieht uns.",
+              "feedback": "Correct. Uns is the direct object form for we."
+            },
+            {
+              "id": "c",
+              "text": "Mich sieht Tom.",
+              "feedback": "This can be grammatical in special word order, but it is not the simple A1 pattern asked here."
+            },
+            {
+              "id": "d",
+              "text": "Wir fragen euch.",
+              "feedback": "Correct. Euch is the direct object form for ihr."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "d"],
+          "explanation": "The simple A1 pattern is subject + verb + direct object pronoun."
+        },
+        {
+          "id": "v2-q07-mich",
+          "type": "fill-blank",
+          "skill": "mich",
+          "title": "They see me",
+          "context": "Tom and Mia see you.",
+          "prompt": "Tom und Mia sehen ___.",
+          "placeholder": "Type the object pronoun",
+          "acceptedAnswers": ["mich"],
+          "explanation": "Ich becomes mich as a direct object."
+        },
+        {
+          "id": "v2-q08-euch",
+          "type": "single-choice",
+          "skill": "euch",
+          "title": "Speaking to children",
+          "context": "You speak to several familiar children.",
+          "prompt": "Kinder, ich sehe ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "euch",
+              "feedback": "Correct. Use euch when you speak to a familiar group as the object."
+            },
+            {
+              "id": "b",
+              "text": "ihr",
+              "feedback": "Ihr is the subject form."
+            },
+            {
+              "id": "c",
+              "text": "uns",
+              "feedback": "Uns means us."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Ihr becomes euch as a direct object."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "More direct-object checks with school and family examples.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-mich",
+          "type": "single-choice",
+          "skill": "mich",
+          "title": "Anna asks me",
+          "context": "You are the direct object.",
+          "prompt": "Anna fragt ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "mich",
+              "feedback": "Correct. Mich means me as the direct object."
+            },
+            {
+              "id": "b",
+              "text": "ich",
+              "feedback": "Ich is the subject form."
+            },
+            {
+              "id": "c",
+              "text": "dich",
+              "feedback": "Dich means you as the direct object."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Ich becomes mich when another person asks me."
+        },
+        {
+          "id": "v3-q02-book",
+          "type": "single-choice",
+          "skill": "Replacing neuter objects",
+          "title": "Replace das Buch",
+          "context": "A friend asks if you know the book.",
+          "prompt": "Kennst du ___?",
+          "options": [
+            {
+              "id": "a",
+              "text": "es",
+              "feedback": "Correct. Das Buch becomes es."
+            },
+            {
+              "id": "b",
+              "text": "ihn",
+              "feedback": "Ihn is for masculine direct objects."
+            },
+            {
+              "id": "c",
+              "text": "sie",
+              "feedback": "Sie is for feminine or plural direct objects."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Buch is neuter, so the object pronoun is es."
+        },
+        {
+          "id": "v3-q03-bruder",
+          "type": "fill-blank",
+          "skill": "Replacing masculine objects",
+          "title": "My brother",
+          "context": "You see your brother.",
+          "prompt": "Ich sehe ___.",
+          "placeholder": "Type the pronoun for den Bruder",
+          "acceptedAnswers": ["ihn"],
+          "explanation": "Bruder is masculine, so the direct object pronoun is ihn."
+        },
+        {
+          "id": "v3-q04-schwester",
+          "type": "single-choice",
+          "skill": "Replacing feminine objects",
+          "title": "My sister",
+          "context": "Replace the direct object: Wir besuchen die Schwester.",
+          "prompt": "Wir besuchen ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "sie",
+              "feedback": "Correct. Die Schwester becomes sie."
+            },
+            {
+              "id": "b",
+              "text": "ihn",
+              "feedback": "Ihn is for masculine direct objects."
+            },
+            {
+              "id": "c",
+              "text": "es",
+              "feedback": "Es is for neuter direct objects."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Feminine direct objects use sie."
+        },
+        {
+          "id": "v3-q05-match-forms",
+          "type": "matching",
+          "skill": "Pronoun forms",
+          "title": "Match the forms",
+          "context": "Match each meaning to the German object pronoun.",
+          "prompt": "Choose the object pronoun.",
+          "pairs": [
+            {
+              "id": "me",
+              "left": "me",
+              "right": "mich",
+              "explanation": "Mich means me as a direct object."
+            },
+            {
+              "id": "you-one",
+              "left": "you, one familiar person",
+              "right": "dich",
+              "explanation": "Dich is the object form of du."
+            },
+            {
+              "id": "us",
+              "left": "us",
+              "right": "uns",
+              "explanation": "Uns is the object form of wir."
+            },
+            {
+              "id": "you-all",
+              "left": "you all, familiar",
+              "right": "euch",
+              "explanation": "Euch is the object form of ihr."
+            }
+          ],
+          "explanation": "These forms are common in short A1 sentences."
+        },
+        {
+          "id": "v3-q06-formal",
+          "type": "single-choice",
+          "skill": "Formal Sie",
+          "title": "Polite object",
+          "context": "You speak politely to Frau Becker.",
+          "prompt": "Frau Becker, ich sehe ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sie",
+              "feedback": "Correct. Formal Sie is capitalized."
+            },
+            {
+              "id": "b",
+              "text": "sie",
+              "feedback": "Lowercase sie means her, them, or it for a feminine noun."
+            },
+            {
+              "id": "c",
+              "text": "dich",
+              "feedback": "Dich is familiar, not formal."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Formal Sie stays Sie as a direct object."
+        },
+        {
+          "id": "v3-q07-sie-meanings",
+          "type": "multi-choice",
+          "skill": "sie and Sie",
+          "title": "Read sie as an object",
+          "context": "The lowercase object pronoun sie can have more than one meaning.",
+          "prompt": "Which meanings can lowercase sie have as a direct object?",
+          "options": [
+            {
+              "id": "a",
+              "text": "her",
+              "feedback": "Correct. Ich kenne sie can mean I know her."
+            },
+            {
+              "id": "b",
+              "text": "them",
+              "feedback": "Correct. Ich kenne sie can mean I know them."
+            },
+            {
+              "id": "c",
+              "text": "it for a feminine noun",
+              "feedback": "Correct. Ich brauche die Tasche -> Ich brauche sie."
+            },
+            {
+              "id": "d",
+              "text": "you, formal",
+              "feedback": "Formal you is capital Sie inside a sentence."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Lowercase sie can mean her, them, or it for a feminine noun. Formal you is Sie."
+        },
+        {
+          "id": "v3-q08-error-ich",
+          "type": "single-choice",
+          "skill": "Error correction",
+          "title": "Fix the object form",
+          "context": "A learner writes: Du kennst ich.",
+          "prompt": "Which correction is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Du kennst mich.",
+              "feedback": "Correct. Ich becomes mich as the direct object."
+            },
+            {
+              "id": "b",
+              "text": "Du kennst dich.",
+              "feedback": "This means you know yourself or you know you, not me."
+            },
+            {
+              "id": "c",
+              "text": "Dich kennst ich.",
+              "feedback": "This does not follow the simple A1 subject + verb + object pattern."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Use mich for me as a direct object."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,841 @@
+{
+  "title": "Possessive Pronouns and Adjectives in the Accusative Practice",
+  "description": "A focused A1 exercise for direct-object phrases like meinen kleinen Bruder, deine neue Tasche, mein neues Buch, and meine guten Freunde.",
+  "level": "A1",
+  "estimatedMinutes": 15,
+  "timeLimitMinutes": 12,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level grammar practice for possessive words and adjective endings before accusative direct objects.",
+    "Scope is informed by Goethe-Institut A1 exam framing around simple familiar contexts and Council of Europe A1 descriptors for familiar everyday language. No exam or textbook questions were copied."
+  ],
+  "glossary": [
+    { "term": "Bruder", "meaning": "brother" },
+    { "term": "Schwester", "meaning": "sister" },
+    { "term": "Vater", "meaning": "father" },
+    { "term": "Mutter", "meaning": "mother" },
+    { "term": "Freund", "meaning": "male friend" },
+    { "term": "Freundin", "meaning": "female friend" },
+    { "term": "Freunde", "meaning": "friends" },
+    { "term": "Eltern", "meaning": "parents" },
+    { "term": "Kind", "meaning": "child" },
+    { "term": "Kinder", "meaning": "children" },
+    { "term": "Lehrer", "meaning": "male teacher" },
+    { "term": "Lehrerin", "meaning": "female teacher" },
+    { "term": "Tisch", "meaning": "table" },
+    { "term": "Stuhl", "meaning": "chair" },
+    { "term": "Stühle", "meaning": "chairs" },
+    { "term": "Tasche", "meaning": "bag" },
+    { "term": "Lampe", "meaning": "lamp" },
+    { "term": "Buch", "meaning": "book" },
+    { "term": "Bücher", "meaning": "books" },
+    { "term": "Heft", "meaning": "notebook" },
+    { "term": "Hefte", "meaning": "notebooks" },
+    { "term": "Auto", "meaning": "car" },
+    { "term": "Handy", "meaning": "mobile phone" },
+    { "term": "Zimmer", "meaning": "room" },
+    { "term": "Haus", "meaning": "house" },
+    { "term": "Schule", "meaning": "school" },
+    { "term": "Klasse", "meaning": "class" },
+    { "term": "Wohnung", "meaning": "apartment" },
+    { "term": "Schlüssel", "meaning": "key" },
+    { "term": "alt", "meaning": "old" },
+    { "term": "gut", "meaning": "good" },
+    { "term": "klein", "meaning": "small" },
+    { "term": "neu", "meaning": "new" },
+    { "term": "nett", "meaning": "nice" },
+    { "term": "schnell", "meaning": "fast" },
+    { "term": "sehe", "meaning": "see" },
+    { "term": "sieht", "meaning": "sees" },
+    { "term": "suche", "meaning": "am looking for" },
+    { "term": "sucht", "meaning": "is looking for" },
+    { "term": "finde", "meaning": "find" },
+    { "term": "findet", "meaning": "finds" },
+    { "term": "kenne", "meaning": "know" },
+    { "term": "kennt", "meaning": "knows" },
+    { "term": "brauche", "meaning": "need" },
+    { "term": "braucht", "meaning": "needs" },
+    { "term": "besuche", "meaning": "visit" },
+    { "term": "besucht", "meaning": "visits" },
+    { "term": "kaufe", "meaning": "buy" },
+    { "term": "kauft", "meaning": "buys" }
+  ],
+  "questions": [
+    {
+      "id": "q01-my-small-brother",
+      "type": "single-choice",
+      "skill": "Masculine accusative phrase",
+      "title": "Choose the phrase",
+      "context": "You mean my small brother as the direct object.",
+      "prompt": "Ich sehe ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "mein kleiner Bruder",
+          "feedback": "This is nominative. As a direct object, masculine Bruder needs meinen kleinen."
+        },
+        {
+          "id": "b",
+          "text": "meinen kleiner Bruder",
+          "feedback": "Meinen is right, but the adjective also needs -en: kleinen."
+        },
+        {
+          "id": "c",
+          "text": "meinen kleinen Bruder",
+          "feedback": "Correct. Masculine accusative uses -en on the possessive word and the adjective."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Der Bruder is masculine and receives the action, so use meinen kleinen Bruder."
+    },
+    {
+      "id": "q02-your-new-bag",
+      "type": "fill-blank",
+      "skill": "Feminine adjective ending",
+      "title": "Fill in the adjective",
+      "context": "You speak to one familiar person. You mean your new bag.",
+      "prompt": "Ich suche deine ___ Tasche.",
+      "placeholder": "Type neue",
+      "acceptedAnswers": ["neue"],
+      "explanation": "Tasche is feminine. Feminine accusative keeps the -e adjective ending: deine neue Tasche."
+    },
+    {
+      "id": "q03-his-old-book",
+      "type": "single-choice",
+      "skill": "Neuter accusative phrase",
+      "title": "Choose the phrase",
+      "context": "You mean his old book as the direct object.",
+      "prompt": "Er findet ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "sein altes Buch",
+          "feedback": "Correct. Buch is neuter, so use sein and adjective ending -es."
+        },
+        {
+          "id": "b",
+          "text": "seinen alten Buch",
+          "feedback": "Seinen alten is masculine accusative. Buch is neuter."
+        },
+        {
+          "id": "c",
+          "text": "seine alte Buch",
+          "feedback": "Seine alte is feminine. Buch is neuter."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Das Buch is neuter. Neuter accusative after a possessive word is sein altes Buch."
+    },
+    {
+      "id": "q04-our-good-friends",
+      "type": "fill-blank",
+      "skill": "Plural adjective ending",
+      "title": "Fill in the adjective",
+      "context": "You mean our good friends as the direct object.",
+      "prompt": "Wir besuchen unsere ___ Freunde.",
+      "placeholder": "Type guten",
+      "acceptedAnswers": ["guten"],
+      "explanation": "Freunde is plural. Plural adjective ending after a possessive word is -en: unsere guten Freunde."
+    },
+    {
+      "id": "q05-your-nice-teacher",
+      "type": "single-choice",
+      "skill": "Masculine adjective ending",
+      "title": "Choose the adjective",
+      "context": "You speak to one familiar person. You mean your nice teacher.",
+      "prompt": "Du kennst deinen ___ Lehrer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "netter",
+          "feedback": "Netter is nominative masculine. After deinen in the accusative, use netten."
+        },
+        {
+          "id": "b",
+          "text": "nette",
+          "feedback": "Nette is feminine here. Lehrer is masculine."
+        },
+        {
+          "id": "c",
+          "text": "netten",
+          "feedback": "Correct. Masculine accusative uses the adjective ending -en."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Der Lehrer is masculine and is the direct object: deinen netten Lehrer."
+    },
+    {
+      "id": "q06-her-new-phone",
+      "type": "fill-blank",
+      "skill": "Neuter adjective ending",
+      "title": "Fill in the adjective",
+      "context": "You mean her new phone.",
+      "prompt": "Sie braucht ihr ___ Handy.",
+      "placeholder": "Type neues",
+      "acceptedAnswers": ["neues"],
+      "explanation": "Handy is neuter. Use ihr with adjective ending -es: ihr neues Handy."
+    },
+    {
+      "id": "q07-formal-your-chair",
+      "type": "single-choice",
+      "skill": "Formal possessive phrase",
+      "title": "Choose the formal phrase",
+      "context": "You speak formally. You mean your new chair.",
+      "prompt": "Ich sehe ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ihr neuer Stuhl",
+          "feedback": "This is nominative. Stuhl is a masculine direct object here."
+        },
+        {
+          "id": "b",
+          "text": "Ihren neuen Stuhl",
+          "feedback": "Correct. Formal your is capitalized, and masculine accusative uses -en + -en."
+        },
+        {
+          "id": "c",
+          "text": "Ihre neue Stuhl",
+          "feedback": "Ihre neue is for feminine nouns. Stuhl is masculine."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Formal your keeps the capital I: Ihren neuen Stuhl."
+    },
+    {
+      "id": "q08-correct-direct-objects",
+      "type": "multi-choice",
+      "skill": "Mixed accusative phrases",
+      "title": "Choose all correct phrases",
+      "context": "Select the possessive-adjective phrases that are correct direct objects.",
+      "prompt": "Which phrases are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "meinen kleinen Bruder",
+          "feedback": "Correct. Bruder is masculine accusative."
+        },
+        {
+          "id": "b",
+          "text": "deine alte Tasche",
+          "feedback": "Correct. Tasche is feminine accusative."
+        },
+        {
+          "id": "c",
+          "text": "unser neues Heft",
+          "feedback": "Correct. Heft is neuter accusative."
+        },
+        {
+          "id": "d",
+          "text": "unser neues Tisch",
+          "feedback": "Tisch is masculine, so the correct phrase is unseren neuen Tisch."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Masculine uses -en + -en. Feminine uses -e + -e. Neuter uses the short possessive plus -es."
+    },
+    {
+      "id": "q09-match-my-new",
+      "type": "matching",
+      "skill": "Four noun groups",
+      "title": "Match the direct object",
+      "context": "Match each noun to the accusative phrase with my and new.",
+      "prompt": "Choose the correct phrase.",
+      "pairs": [
+        {
+          "id": "tisch",
+          "left": "der Tisch",
+          "right": "meinen neuen Tisch",
+          "explanation": "Tisch is masculine, so use meinen neuen."
+        },
+        {
+          "id": "tasche",
+          "left": "die Tasche",
+          "right": "meine neue Tasche",
+          "explanation": "Tasche is feminine, so use meine neue."
+        },
+        {
+          "id": "buch",
+          "left": "das Buch",
+          "right": "mein neues Buch",
+          "explanation": "Buch is neuter, so use mein neues."
+        },
+        {
+          "id": "buecher",
+          "left": "die Bücher",
+          "right": "meine neuen Bücher",
+          "explanation": "Bücher is plural, so use meine neuen."
+        }
+      ],
+      "explanation": "The accusative pattern after my is meinen neuen, meine neue, mein neues, meine neuen."
+    },
+    {
+      "id": "q10-error-friend",
+      "type": "single-choice",
+      "skill": "Error check",
+      "title": "Fix the sentence",
+      "context": "A learner writes: Ich sehe mein guter Freund.",
+      "prompt": "Which correction is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich sehe meinen guten Freund.",
+          "feedback": "Correct. Freund is masculine and receives the action."
+        },
+        {
+          "id": "b",
+          "text": "Ich sehe meinen guter Freund.",
+          "feedback": "Meinen is right, but guter must become guten."
+        },
+        {
+          "id": "c",
+          "text": "Ich sehe meine gute Freund.",
+          "feedback": "Meine gute is for feminine nouns. Freund is masculine."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Mein guter Freund becomes meinen guten Freund as a direct object."
+    },
+    {
+      "id": "q11-direct-object-phrase",
+      "type": "single-choice",
+      "skill": "Nominative vs accusative",
+      "title": "Choose the direct object",
+      "context": "Complete the sentence with my new teacher.",
+      "prompt": "Ich kenne ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "mein neuer Lehrer",
+          "feedback": "This is nominative. After kenne, Lehrer is the direct object."
+        },
+        {
+          "id": "b",
+          "text": "meinen neuen Lehrer",
+          "feedback": "Correct. Lehrer is masculine accusative."
+        },
+        {
+          "id": "c",
+          "text": "meinen neuer Lehrer",
+          "feedback": "Meinen is right, but neuer must become neuen."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "A masculine direct object needs -en on the possessive and the adjective: meinen neuen Lehrer."
+    },
+    {
+      "id": "q12-your-several-old-key",
+      "type": "single-choice",
+      "skill": "Euer in accusative",
+      "title": "Choose the possessive word",
+      "context": "You speak to several familiar people. You mean your old key.",
+      "prompt": "Ihr sucht ___ alten Schlüssel.",
+      "options": [
+        {
+          "id": "a",
+          "text": "euer",
+          "feedback": "Euer is the short form. Schlüssel is masculine and is the direct object."
+        },
+        {
+          "id": "b",
+          "text": "eure",
+          "feedback": "Eure is for feminine or plural nouns."
+        },
+        {
+          "id": "c",
+          "text": "euren",
+          "feedback": "Correct. Masculine accusative for your to several people is euren."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Der Schlüssel is masculine, so use euren alten Schlüssel."
+    },
+    {
+      "id": "q13-my-small-sister",
+      "type": "fill-blank",
+      "skill": "Feminine accusative phrase",
+      "title": "Fill in the adjective",
+      "context": "You mean my small sister as the direct object.",
+      "prompt": "Ich besuche meine ___ Schwester.",
+      "placeholder": "Type kleine",
+      "acceptedAnswers": ["kleine"],
+      "explanation": "Schwester is feminine, so the adjective ending is -e: meine kleine Schwester."
+    },
+    {
+      "id": "q14-two-en-forms",
+      "type": "multi-choice",
+      "skill": "Masculine accusative -en + -en",
+      "title": "Choose all two-en phrases",
+      "context": "Select the phrases where both the possessive word and the adjective correctly end in -en.",
+      "prompt": "Which phrases are correct masculine direct objects?",
+      "options": [
+        {
+          "id": "a",
+          "text": "meinen alten Vater",
+          "feedback": "Correct. Vater is masculine accusative."
+        },
+        {
+          "id": "b",
+          "text": "deinen neuen Tisch",
+          "feedback": "Correct. Tisch is masculine accusative."
+        },
+        {
+          "id": "c",
+          "text": "ihren kleinen Bruder",
+          "feedback": "Correct. Bruder is masculine accusative."
+        },
+        {
+          "id": "d",
+          "text": "meine neue Lampe",
+          "feedback": "This is a correct feminine direct object, but it is not a two-en masculine phrase."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Masculine accusative phrases after possessive words show -en twice: meinen alten Vater."
+    },
+    {
+      "id": "q15-match-meanings",
+      "type": "matching",
+      "skill": "Meaning and form",
+      "title": "Match English and German",
+      "context": "Match each English phrase to the correct German accusative phrase.",
+      "prompt": "Choose the correct direct object phrase.",
+      "pairs": [
+        {
+          "id": "my-old-table",
+          "left": "my old table",
+          "right": "meinen alten Tisch",
+          "explanation": "Tisch is masculine, so use meinen alten."
+        },
+        {
+          "id": "your-new-bag",
+          "left": "your new bag",
+          "right": "deine neue Tasche",
+          "explanation": "Tasche is feminine, so use deine neue."
+        },
+        {
+          "id": "his-small-room",
+          "left": "his small room",
+          "right": "sein kleines Zimmer",
+          "explanation": "Zimmer is neuter, so use sein kleines."
+        },
+        {
+          "id": "our-good-books",
+          "left": "our good books",
+          "right": "unsere guten Bücher",
+          "explanation": "Bücher is plural, so use unsere guten."
+        }
+      ],
+      "explanation": "Choose the owner first, then use the noun type to choose the possessive and adjective endings."
+    },
+    {
+      "id": "q16-memory-pattern",
+      "type": "single-choice",
+      "skill": "Memory pattern",
+      "title": "Choose the pattern",
+      "context": "Use the order masculine, feminine, neuter, plural.",
+      "prompt": "Which pattern is right after possessive words in the accusative?",
+      "options": [
+        {
+          "id": "a",
+          "text": "meinen guten, meine gute, mein gutes, meine guten",
+          "feedback": "Correct. This is the accusative possessive-adjective pattern."
+        },
+        {
+          "id": "b",
+          "text": "mein guter, meine gute, mein gutes, meine guten",
+          "feedback": "This is the nominative pattern. Masculine accusative changes to meinen guten."
+        },
+        {
+          "id": "c",
+          "text": "meinen guten, meinen gute, meinen gutes, meinen guten",
+          "feedback": "This overuses meinen. Feminine, neuter, and plural use different forms."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "In the accusative, masculine is meinen guten; feminine is meine gute; neuter is mein gutes; plural is meine guten."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh family, school, and object examples.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-my-nice-father",
+          "type": "single-choice",
+          "skill": "Masculine accusative phrase",
+          "title": "Choose the phrase",
+          "context": "You mean my nice father as the direct object.",
+          "prompt": "Ich sehe ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "mein netter Vater",
+              "feedback": "This is nominative. Vater is a masculine direct object here."
+            },
+            {
+              "id": "b",
+              "text": "meinen netten Vater",
+              "feedback": "Correct. Masculine accusative uses -en + -en."
+            },
+            {
+              "id": "c",
+              "text": "meine nette Vater",
+              "feedback": "Meine nette is for feminine nouns. Vater is masculine."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Der Vater is masculine and receives the action: meinen netten Vater."
+        },
+        {
+          "id": "v2-q02-your-old-bag",
+          "type": "fill-blank",
+          "skill": "Feminine adjective ending",
+          "title": "Fill in the adjective",
+          "context": "You speak to one familiar person. You mean your old bag.",
+          "prompt": "Du brauchst deine ___ Tasche.",
+          "placeholder": "Type alte",
+          "acceptedAnswers": ["alte"],
+          "explanation": "Tasche is feminine, so alt becomes alte: deine alte Tasche."
+        },
+        {
+          "id": "v2-q03-his-small-notebook",
+          "type": "fill-blank",
+          "skill": "Neuter adjective ending",
+          "title": "Fill in the adjective",
+          "context": "You mean his small notebook.",
+          "prompt": "Er hat sein ___ Heft.",
+          "placeholder": "Type kleines",
+          "acceptedAnswers": ["kleines"],
+          "explanation": "Heft is neuter, so klein becomes kleines: sein kleines Heft."
+        },
+        {
+          "id": "v2-q04-our-new-books",
+          "type": "fill-blank",
+          "skill": "Plural adjective ending",
+          "title": "Fill in the adjective",
+          "context": "You mean our new books.",
+          "prompt": "Wir finden unsere ___ Bücher.",
+          "placeholder": "Type neuen",
+          "acceptedAnswers": ["neuen"],
+          "explanation": "Bücher is plural, so the adjective ending is -en: unsere neuen Bücher."
+        },
+        {
+          "id": "v2-q05-her-fast-car",
+          "type": "single-choice",
+          "skill": "Neuter accusative phrase",
+          "title": "Choose the phrase",
+          "context": "You mean her fast car as the direct object.",
+          "prompt": "Sie sieht ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "ihr schnelles Auto",
+              "feedback": "Correct. Auto is neuter, so use ihr schnelles."
+            },
+            {
+              "id": "b",
+              "text": "ihren schnellen Auto",
+              "feedback": "Ihren schnellen is masculine accusative. Auto is neuter."
+            },
+            {
+              "id": "c",
+              "text": "ihre schnelle Auto",
+              "feedback": "Ihre schnelle is feminine. Auto is neuter."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Das Auto is neuter. The correct phrase is ihr schnelles Auto."
+        },
+        {
+          "id": "v2-q06-correct-phrases",
+          "type": "multi-choice",
+          "skill": "Mixed phrase check",
+          "title": "Choose all correct phrases",
+          "context": "Select the correct direct object phrases.",
+          "prompt": "Which phrases are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "deinen alten Schlüssel",
+              "feedback": "Correct. Schlüssel is masculine accusative."
+            },
+            {
+              "id": "b",
+              "text": "ihre neue Klasse",
+              "feedback": "Correct. Klasse is feminine accusative."
+            },
+            {
+              "id": "c",
+              "text": "unser gutes Haus",
+              "feedback": "Correct. Haus is neuter accusative."
+            },
+            {
+              "id": "d",
+              "text": "euer guten Stuhl",
+              "feedback": "Stuhl is masculine accusative, so use euren guten Stuhl."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Check both the possessive word and the adjective ending against the noun."
+        },
+        {
+          "id": "v2-q07-match-euer-good",
+          "type": "matching",
+          "skill": "Euer/eure pattern",
+          "title": "Match the phrase",
+          "context": "Match each noun to your to several people plus good.",
+          "prompt": "Choose the correct accusative phrase.",
+          "pairs": [
+            {
+              "id": "lehrer",
+              "left": "der Lehrer",
+              "right": "euren guten Lehrer",
+              "explanation": "Lehrer is masculine accusative."
+            },
+            {
+              "id": "lehrerin",
+              "left": "die Lehrerin",
+              "right": "eure gute Lehrerin",
+              "explanation": "Lehrerin is feminine accusative."
+            },
+            {
+              "id": "kind",
+              "left": "das Kind",
+              "right": "euer gutes Kind",
+              "explanation": "Kind is neuter accusative."
+            },
+            {
+              "id": "kinder",
+              "left": "die Kinder",
+              "right": "eure guten Kinder",
+              "explanation": "Kinder is plural accusative."
+            }
+          ],
+          "explanation": "Euer/eure follows the same accusative pattern: euren guten, eure gute, euer gutes, eure guten."
+        },
+        {
+          "id": "v2-q08-error-book",
+          "type": "single-choice",
+          "skill": "Error check",
+          "title": "Fix the phrase",
+          "context": "A learner writes: Ich finde meinen neues Buch.",
+          "prompt": "Which correction is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ich finde mein neues Buch.",
+              "feedback": "Correct. Buch is neuter, so use mein neues."
+            },
+            {
+              "id": "b",
+              "text": "Ich finde meinen neuen Buch.",
+              "feedback": "Meinen neuen is masculine accusative. Buch is neuter."
+            },
+            {
+              "id": "c",
+              "text": "Ich finde meine neue Buch.",
+              "feedback": "Meine neue is feminine. Buch is neuter."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Das Buch is neuter. Neuter accusative uses the short possessive and -es: mein neues Buch."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Different home, family, and classroom examples.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-your-new-chair",
+          "type": "fill-blank",
+          "skill": "Masculine adjective ending",
+          "title": "Fill in the adjective",
+          "context": "You speak to one familiar person. You mean your new chair.",
+          "prompt": "Ich suche deinen ___ Stuhl.",
+          "placeholder": "Type neuen",
+          "acceptedAnswers": ["neuen"],
+          "explanation": "Stuhl is masculine accusative, so neu becomes neuen: deinen neuen Stuhl."
+        },
+        {
+          "id": "v3-q02-our-nice-mother",
+          "type": "fill-blank",
+          "skill": "Feminine adjective ending",
+          "title": "Fill in the adjective",
+          "context": "You mean our nice mother as the direct object.",
+          "prompt": "Wir besuchen unsere ___ Mutter.",
+          "placeholder": "Type nette",
+          "acceptedAnswers": ["nette"],
+          "explanation": "Mutter is feminine, so nett becomes nette: unsere nette Mutter."
+        },
+        {
+          "id": "v3-q03-her-small-brother",
+          "type": "single-choice",
+          "skill": "Masculine accusative phrase",
+          "title": "Choose the adjective",
+          "context": "You mean her small brother.",
+          "prompt": "Sie kennt ihren ___ Bruder.",
+          "options": [
+            {
+              "id": "a",
+              "text": "kleiner",
+              "feedback": "Kleiner is nominative masculine. Use kleinen after ihren."
+            },
+            {
+              "id": "b",
+              "text": "kleine",
+              "feedback": "Kleine is feminine here. Bruder is masculine."
+            },
+            {
+              "id": "c",
+              "text": "kleinen",
+              "feedback": "Correct. Masculine accusative uses adjective ending -en."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Der Bruder is masculine and a direct object: ihren kleinen Bruder."
+        },
+        {
+          "id": "v3-q04-my-new-phone",
+          "type": "fill-blank",
+          "skill": "Neuter adjective ending",
+          "title": "Fill in the adjective",
+          "context": "You mean my new phone.",
+          "prompt": "Ich brauche mein ___ Handy.",
+          "placeholder": "Type neues",
+          "acceptedAnswers": ["neues"],
+          "explanation": "Handy is neuter, so use mein neues Handy."
+        },
+        {
+          "id": "v3-q05-formal-your-bag",
+          "type": "single-choice",
+          "skill": "Formal possessive phrase",
+          "title": "Choose the formal phrase",
+          "context": "You speak formally. You mean your new bag.",
+          "prompt": "Ich suche ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ihre neue Tasche",
+              "feedback": "Correct. Tasche is feminine, and formal your is capitalized."
+            },
+            {
+              "id": "b",
+              "text": "Ihren neuen Tasche",
+              "feedback": "Ihren neuen is masculine accusative. Tasche is feminine."
+            },
+            {
+              "id": "c",
+              "text": "Ihr neues Tasche",
+              "feedback": "Ihr neues is neuter. Tasche is feminine."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Die Tasche is feminine, so the correct formal phrase is Ihre neue Tasche."
+        },
+        {
+          "id": "v3-q06-correct-direct-objects",
+          "type": "multi-choice",
+          "skill": "Mixed phrase recognition",
+          "title": "Choose all correct phrases",
+          "context": "Select all correct accusative direct objects.",
+          "prompt": "Which phrases are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "meinen guten Freund",
+              "feedback": "Correct. Freund is masculine accusative."
+            },
+            {
+              "id": "b",
+              "text": "sein kleines Zimmer",
+              "feedback": "Correct. Zimmer is neuter accusative."
+            },
+            {
+              "id": "c",
+              "text": "eure neuen Hefte",
+              "feedback": "Correct. Hefte is plural accusative."
+            },
+            {
+              "id": "d",
+              "text": "ihre alter Lampe",
+              "feedback": "Lampe is feminine, so the correct phrase is ihre alte Lampe."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Correct phrases match both the possessive word and the adjective ending to the noun."
+        },
+        {
+          "id": "v3-q07-match-my-phrases",
+          "type": "matching",
+          "skill": "My accusative forms",
+          "title": "Match the phrase",
+          "context": "Match each noun to my plus the adjective.",
+          "prompt": "Choose the correct accusative phrase.",
+          "pairs": [
+            {
+              "id": "schluessel",
+              "left": "der alte Schlüssel",
+              "right": "meinen alten Schlüssel",
+              "explanation": "Schlüssel is masculine accusative."
+            },
+            {
+              "id": "schule",
+              "left": "die neue Schule",
+              "right": "meine neue Schule",
+              "explanation": "Schule is feminine accusative."
+            },
+            {
+              "id": "haus",
+              "left": "das kleine Haus",
+              "right": "mein kleines Haus",
+              "explanation": "Haus is neuter accusative."
+            },
+            {
+              "id": "eltern",
+              "left": "die guten Eltern",
+              "right": "meine guten Eltern",
+              "explanation": "Eltern is plural accusative."
+            }
+          ],
+          "explanation": "My in accusative uses meinen alten, meine neue, mein kleines, and meine guten."
+        },
+        {
+          "id": "v3-q08-error-friends",
+          "type": "single-choice",
+          "skill": "Error check",
+          "title": "Fix the sentence",
+          "context": "A learner writes: Wir besuchen unsere gute Freunde.",
+          "prompt": "Which correction is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wir besuchen unsere guten Freunde.",
+              "feedback": "Correct. Freunde is plural, so the adjective ending is -en."
+            },
+            {
+              "id": "b",
+              "text": "Wir besuchen unseren guten Freunde.",
+              "feedback": "Unseren is masculine accusative. Freunde is plural."
+            },
+            {
+              "id": "c",
+              "text": "Wir besuchen unser gutes Freunde.",
+              "feedback": "Unser gutes is neuter singular, not plural."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Plural after a possessive word uses adjective ending -en: unsere guten Freunde."
+        }
+      ]
+    }
+  ]
+}
