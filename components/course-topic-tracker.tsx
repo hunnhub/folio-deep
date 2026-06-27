@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import Link from "next/link";
 import type {
   CourseTracker,
@@ -19,6 +19,17 @@ type TopicWithGroup = CourseTrackerTopic & {
 
 type StatusFilter = "all" | TopicStatus;
 
+type VisibleTopicGroup = {
+  id: string;
+  title: string;
+  summary: string;
+  accent?: string;
+  topics: TopicWithGroup[];
+  total: number;
+  done: number;
+  inProgress: number;
+};
+
 const STATUS_FILTERS: StatusFilter[] = [
   "all",
   "todo",
@@ -33,28 +44,11 @@ const STATUS_LABELS: Record<TopicStatus, string> = {
   done: "Done",
 };
 
-const STATUS_DOTS: Record<TopicStatus, string> = {
-  todo: "",
-  "in-progress": "IP",
-  done: "D",
-};
-
 const STATUS_HINTS: Record<TopicStatus, string> = {
   todo: "Move this topic back to the study queue.",
   "in-progress": "Save this topic as the place to resume from.",
   done: "Mark this topic as completed.",
 };
-
-function ButtonHint({ children }: { children: string }) {
-  return (
-    <span
-      role="tooltip"
-      className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-2 w-max max-w-[15rem] -translate-x-1/2 whitespace-normal rounded-md border border-line bg-ink px-2.5 py-1.5 text-center font-sans text-[0.68rem] font-medium leading-snug tracking-normal text-paper opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
-    >
-      {children}
-    </span>
-  );
-}
 
 function filterLabel(status: StatusFilter): string {
   return status === "all" ? "All" : STATUS_LABELS[status];
@@ -80,7 +74,68 @@ function statusBadgeClass(status: TopicStatus): string {
   if (status === "in-progress") {
     return "border-[#ba7a22] bg-[#f8f0dd] text-[#8d5d1d] dark:bg-[#3b2a17] dark:text-[#f0b56f]";
   }
-  return "border-line bg-surface/60 text-muted";
+  return "border-line-strong bg-transparent text-muted";
+}
+
+function groupProgressLabel(
+  done: number,
+  inProgress: number,
+  total: number
+): string {
+  if (done === total) return "Done";
+  if (done === 0 && inProgress === 0) return "Not started";
+  if (inProgress > 0) return `${done}/${total} done, ${inProgress} active`;
+  return `${done}/${total} done`;
+}
+
+function Caret({ open }: { open: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden
+      className={`h-3.5 w-3.5 shrink-0 text-faint transition-transform duration-200 ${
+        open ? "rotate-90" : ""
+      }`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="m9 6 6 6-6 6" />
+    </svg>
+  );
+}
+
+function StatusMark({ status }: { status: TopicStatus }) {
+  if (status === "done") {
+    return (
+      <span className="grid h-full w-full place-items-center rounded-full bg-accent text-paper">
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden
+          className="h-3 w-3"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={3.2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="m5 13 4 4L19 7" />
+        </svg>
+      </span>
+    );
+  }
+  if (status === "in-progress") {
+    return (
+      <span className="grid h-full w-full place-items-center rounded-full border-[1.5px] border-[#ba7a22] dark:border-[#d99a4e]">
+        <span className="h-[0.34rem] w-[0.34rem] rounded-full bg-[#ba7a22] dark:bg-[#d99a4e]" />
+      </span>
+    );
+  }
+  return (
+    <span className="block h-full w-full rounded-full border-[1.5px] border-line-strong transition-colors group-hover:border-accent" />
+  );
 }
 
 export function CourseTopicTracker({
@@ -104,6 +159,9 @@ export function CourseTopicTracker({
   const [groupFilter, setGroupFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(
+    () => new Set()
+  );
 
   const topics = useMemo<TopicWithGroup[]>(
     () =>
@@ -122,6 +180,10 @@ export function CourseTopicTracker({
     () => new Set(topics.map((topic) => topic.id)),
     [topics]
   );
+  const topicsById = useMemo(
+    () => new Map(topics.map((topic) => [topic.id, topic])),
+    [topics]
+  );
   const done = hydrated
     ? completed.filter((id) => topicIds.has(id)).length
     : 0;
@@ -136,25 +198,77 @@ export function CourseTopicTracker({
     (topic) => getStatus(topic.id) === "in-progress"
   );
 
-  const visibleTopics = topics.filter((topic) => {
-    const topicStatus = getStatus(topic.id);
-    const matchesGroup = groupFilter === "all" || topic.groupId === groupFilter;
-    const matchesStatus =
-      statusFilter === "all" || topicStatus === statusFilter;
-    const haystack = [
-      topic.title,
-      topic.description,
-      topic.groupTitle,
-      topic.weight,
-      topic.status,
-      STATUS_LABELS[topicStatus],
-      ...topic.objectives,
-      ...(topic.services ?? []),
-    ]
-      .join(" ")
-      .toLowerCase();
-    return matchesGroup && matchesStatus && haystack.includes(normalizedQuery);
-  });
+  const visibleTopics = useMemo(
+    () =>
+      topics.filter((topic) => {
+        const topicStatus = getStatus(topic.id);
+        const matchesGroup =
+          groupFilter === "all" || topic.groupId === groupFilter;
+        const matchesStatus =
+          statusFilter === "all" || topicStatus === statusFilter;
+        const haystack = [
+          topic.title,
+          topic.description,
+          topic.groupTitle,
+          topic.weight,
+          topic.status,
+          STATUS_LABELS[topicStatus],
+          ...topic.objectives,
+          ...(topic.services ?? []),
+        ]
+          .join(" ")
+          .toLowerCase();
+        return (
+          matchesGroup && matchesStatus && haystack.includes(normalizedQuery)
+        );
+      }),
+    [getStatus, groupFilter, normalizedQuery, statusFilter, topics]
+  );
+  const visibleTopicIds = useMemo(
+    () => new Set(visibleTopics.map((topic) => topic.id)),
+    [visibleTopics]
+  );
+  const visibleGroups = useMemo<VisibleTopicGroup[]>(
+    () =>
+      tracker.groups
+        .map((group) => {
+          const groupTopics = group.topics.reduce<TopicWithGroup[]>(
+            (matches, topic) => {
+              const trackedTopic = topicsById.get(topic.id);
+              if (trackedTopic && visibleTopicIds.has(trackedTopic.id)) {
+                matches.push(trackedTopic);
+              }
+              return matches;
+            },
+            []
+          );
+          const allGroupTopics = group.topics.reduce<TopicWithGroup[]>(
+            (matches, topic) => {
+              const trackedTopic = topicsById.get(topic.id);
+              if (trackedTopic) matches.push(trackedTopic);
+              return matches;
+            },
+            []
+          );
+
+          return {
+            id: group.id,
+            title: group.title,
+            summary: group.summary,
+            accent: group.accent,
+            topics: groupTopics,
+            total: allGroupTopics.length,
+            done: allGroupTopics.filter(
+              (topic) => getStatus(topic.id) === "done"
+            ).length,
+            inProgress: allGroupTopics.filter(
+              (topic) => getStatus(topic.id) === "in-progress"
+            ).length,
+          };
+        })
+        .filter((group) => group.topics.length > 0),
+    [getStatus, topicsById, tracker.groups, visibleTopicIds]
+  );
 
   const selected =
     topics.find((topic) => topic.id === selectedId) ??
@@ -162,79 +276,95 @@ export function CourseTopicTracker({
     topics.find((topic) => !isComplete(topic.id)) ??
     topics[0];
   const selectedStatus = selected ? getStatus(selected.id) : "todo";
+  const toggleGroup = useCallback((groupId: string) => {
+    setCollapsedGroups((current) => {
+      const next = new Set(current);
+      if (next.has(groupId)) next.delete(groupId);
+      else next.add(groupId);
+      return next;
+    });
+  }, []);
+  const revealTopic = useCallback((topic: TopicWithGroup) => {
+    setSelectedId(topic.id);
+    setCollapsedGroups((current) => {
+      if (!current.has(topic.groupId)) return current;
+      const next = new Set(current);
+      next.delete(topic.groupId);
+      return next;
+    });
+  }, []);
 
   return (
     <section
       aria-labelledby="course-topic-tracker"
       className="border-y border-line py-10"
     >
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div>
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="label">Study tracker</p>
               <h2
                 id="course-topic-tracker"
-                className="mt-3 font-display text-3xl font-semibold leading-tight"
+                className="mt-2.5 font-display text-2xl font-semibold leading-tight sm:text-[1.7rem]"
               >
                 {tracker.title}
               </h2>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+              <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-muted">
                 {tracker.description}
               </p>
             </div>
 
-            <div className="min-w-48">
-              <div className="label flex items-center justify-between">
+            <div className="shrink-0 sm:w-44">
+              <div className="label flex items-center justify-between text-[0.62rem]">
                 <span>Progress</span>
-                <span className="text-ink">
+                <span className="font-mono text-ink">
                   {hydrated ? `${done}/${total}` : total}
                 </span>
               </div>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-line">
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
                 <div
                   className="h-full rounded-full bg-accent transition-[width] duration-500"
                   style={{ width: hydrated ? `${pct}%` : "0%" }}
                 />
               </div>
               {hydrated && inProgressCount > 0 && (
-                <p className="mt-2 text-xs text-faint">
+                <p className="mt-2 font-mono text-[0.66rem] text-faint">
                   {inProgressCount} in progress
                 </p>
               )}
               {resumeTopic && (
                 <button
                   type="button"
-                  onClick={() => setSelectedId(resumeTopic.id)}
+                  onClick={() => revealTopic(resumeTopic)}
                   title={`Resume ${resumeTopic.title}`}
-                  className="group relative mt-3 rounded-full border border-line-strong px-3 py-1.5 text-xs text-ink transition-colors hover:border-accent hover:text-accent"
+                  className="mt-3 inline-flex items-center gap-1.5 text-xs text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
                 >
-                  Resume current
-                  <ButtonHint>Jump to your in-progress topic.</ButtonHint>
+                  <span aria-hidden>&rsaquo;</span> Resume current topic
                 </button>
               )}
             </div>
           </div>
 
-          <div className="mt-7 grid gap-3 sm:grid-cols-[1fr_12rem]">
-            <label className="block">
-              <span className="label mb-2 block text-[0.62rem]">
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-end">
+            <label className="block flex-1">
+              <span className="label mb-2 block text-[0.6rem]">
                 Search topics
               </span>
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="RAG, Bedrock, governance..."
-                className="h-11 w-full rounded-lg border border-line bg-paper px-3 text-sm text-ink outline-none transition-colors placeholder:text-faint focus:border-accent"
+                placeholder="Search this guide"
+                className="h-10 w-full rounded-md border border-line bg-paper px-3 text-sm text-ink outline-none transition-colors placeholder:text-faint focus:border-accent"
               />
             </label>
 
-            <label className="block">
-              <span className="label mb-2 block text-[0.62rem]">Area</span>
+            <label className="block sm:w-44">
+              <span className="label mb-2 block text-[0.6rem]">Area</span>
               <select
                 value={groupFilter}
                 onChange={(event) => setGroupFilter(event.target.value)}
-                className="h-11 w-full rounded-lg border border-line bg-paper px-3 text-sm text-ink outline-none transition-colors focus:border-accent"
+                className="h-10 w-full rounded-md border border-line bg-paper px-3 text-sm text-ink outline-none transition-colors focus:border-accent"
               >
                 <option value="all">All areas</option>
                 {tracker.groups.map((group) => (
@@ -246,7 +376,7 @@ export function CourseTopicTracker({
             </label>
           </div>
 
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
             {STATUS_FILTERS.map((status) => {
               const active = statusFilter === status;
               return (
@@ -256,95 +386,147 @@ export function CourseTopicTracker({
                   onClick={() => setStatusFilter(status)}
                   aria-pressed={active}
                   title={filterHint(status)}
-                  className={`group relative rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`relative pb-1 text-xs font-medium transition-colors ${
                     active
-                      ? "border-accent bg-accent text-paper"
-                      : "border-line text-muted hover:border-line-strong hover:text-ink"
+                      ? "text-ink after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-accent"
+                      : "text-faint hover:text-muted"
                   }`}
                 >
                   {filterLabel(status)}
-                  <ButtonHint>{filterHint(status)}</ButtonHint>
                 </button>
               );
             })}
           </div>
 
-          <ol className="mt-6 grid gap-3">
-            {visibleTopics.map((topic) => {
-              const topicStatus = getStatus(topic.id);
-              const active = selected?.id === topic.id;
+          <ol className="mt-5 border-t border-line">
+            {visibleGroups.map((group) => {
+              const expanded = !collapsedGroups.has(group.id);
+              const progressPct =
+                group.total > 0
+                  ? Math.round((group.done / group.total) * 100)
+                  : 0;
+              const panelId = `tracker-group-${group.id}`;
 
               return (
-                <li
-                  key={topic.id}
-                  className={`rounded-lg border bg-paper transition-colors ${
-                    active
-                      ? "border-line-strong"
-                      : "border-line hover:border-line-strong"
-                  }`}
-                  style={{ borderLeftColor: topic.accent }}
-                >
-                  <div className="grid grid-cols-[2.75rem_1fr] gap-1 p-3 sm:grid-cols-[2.75rem_1fr_auto] sm:items-start">
-                    <button
-                      type="button"
-                      onClick={() => toggle(topic.id)}
-                      aria-label={quickActionHint(topicStatus)}
-                      title={quickActionHint(topicStatus)}
-                      className={`group relative mt-0.5 grid h-9 w-9 place-items-center rounded-full border text-[0.62rem] font-semibold transition-colors ${statusBadgeClass(
-                        topicStatus
-                      )}`}
-                    >
-                      <span aria-hidden>{STATUS_DOTS[topicStatus]}</span>
-                      <ButtonHint>{quickActionHint(topicStatus)}</ButtonHint>
-                    </button>
+                <li key={group.id} className="border-b border-line">
+                  <button
+                    type="button"
+                    onClick={() => toggleGroup(group.id)}
+                    aria-expanded={expanded}
+                    aria-controls={panelId}
+                    className="group flex w-full items-center gap-3 py-3 text-left"
+                  >
+                    <Caret open={expanded} />
 
-                    <button
-                      type="button"
-                      onClick={() => setSelectedId(topic.id)}
-                      title={`Preview ${topic.title}`}
-                      className="group relative text-left"
-                    >
-                      <span className="label text-[0.58rem] text-faint">
-                        {topic.groupTitle}
-                        {topic.weight ? ` / ${topic.weight}` : ""}
-                      </span>
-                      <span className="mt-1 flex flex-wrap items-center gap-2">
-                        <span className="font-display text-lg font-medium leading-snug text-ink">
-                          {topic.title}
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-baseline gap-2">
+                        <span className="font-display text-[0.98rem] font-semibold leading-snug text-ink transition-colors group-hover:text-accent">
+                          {group.title}
                         </span>
+                        <span className="font-mono text-[0.6rem] text-faint">
+                          {group.done}/{group.total}
+                        </span>
+                      </span>
+                      <span className="mt-0.5 block truncate text-xs leading-relaxed text-muted">
+                        {group.summary}
+                      </span>
+                    </span>
+
+                    <span className="flex shrink-0 items-center gap-3">
+                      <span className="hidden font-mono text-[0.6rem] text-faint sm:inline">
+                        {groupProgressLabel(
+                          group.done,
+                          group.inProgress,
+                          group.total
+                        )}
+                      </span>
+                      <span className="h-1 w-14 overflow-hidden rounded-full bg-line">
                         <span
-                          className={`rounded-full border px-2 py-0.5 text-[0.62rem] font-medium ${statusBadgeClass(
-                            topicStatus
-                          )}`}
-                        >
-                          {STATUS_LABELS[topicStatus]}
-                        </span>
+                          className="block h-full rounded-full bg-accent transition-[width] duration-500"
+                          style={{
+                            width: hydrated ? `${progressPct}%` : "0%",
+                          }}
+                        />
                       </span>
-                      <span className="mt-1 block text-sm leading-relaxed text-muted">
-                        {topic.description}
-                      </span>
-                    </button>
+                    </span>
+                  </button>
 
-                    <div className="col-span-2 flex items-center gap-2 pl-11 sm:col-span-1 sm:pl-0">
-                      {topic.href && (
-                        <Link
-                          href={topic.href}
-                          title={`Open reference for ${topic.title}`}
-                          className="group relative rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
-                        >
-                          Open
-                          <ButtonHint>Open the merged reference section.</ButtonHint>
-                        </Link>
-                      )}
-                    </div>
-                  </div>
+                  {expanded && (
+                    <ol id={panelId} className="pb-1 pl-[1.6rem]">
+                      {group.topics.map((topic) => {
+                        const topicStatus = getStatus(topic.id);
+                        const active = selected?.id === topic.id;
+
+                        return (
+                          <li
+                            key={topic.id}
+                            className={`border-l transition-colors ${
+                              active
+                                ? "border-accent bg-surface/50"
+                                : "border-line hover:bg-surface/30"
+                            }`}
+                          >
+                            <div className="flex items-start gap-3 py-2.5 pl-4 pr-1">
+                              <button
+                                type="button"
+                                onClick={() => toggle(topic.id)}
+                                aria-label={quickActionHint(topicStatus)}
+                                title={quickActionHint(topicStatus)}
+                                className="group mt-0.5 grid h-[1.35rem] w-[1.35rem] shrink-0 place-items-center"
+                              >
+                                <StatusMark status={topicStatus} />
+                              </button>
+
+                              <button
+                                type="button"
+                                onClick={() => setSelectedId(topic.id)}
+                                title={`Preview ${topic.title}`}
+                                className="min-w-0 flex-1 text-left"
+                              >
+                                <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                                  <span className="font-display text-[0.92rem] font-medium leading-snug text-ink">
+                                    {topic.title}
+                                  </span>
+                                  <span
+                                    className={`rounded-full border px-1.5 py-px text-[0.58rem] font-medium ${statusBadgeClass(
+                                      topicStatus
+                                    )}`}
+                                  >
+                                    {STATUS_LABELS[topicStatus]}
+                                  </span>
+                                  {topic.weight && (
+                                    <span className="label text-[0.54rem] text-faint">
+                                      {topic.weight}
+                                    </span>
+                                  )}
+                                </span>
+                                <span className="mt-1 block text-[0.82rem] leading-relaxed text-muted">
+                                  {topic.description}
+                                </span>
+                              </button>
+
+                              {topic.href && (
+                                <Link
+                                  href={topic.href}
+                                  title={`Open reference for ${topic.title}`}
+                                  className="mt-0.5 shrink-0 self-center text-xs text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                                >
+                                  Open
+                                </Link>
+                              )}
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  )}
                 </li>
               );
             })}
           </ol>
 
           {visibleTopics.length === 0 && (
-            <p className="mt-6 rounded-lg border border-line bg-surface/50 p-4 text-sm text-muted">
+            <p className="mt-5 text-sm text-muted">
               No topics match this filter.
             </p>
           )}
@@ -352,17 +534,17 @@ export function CourseTopicTracker({
 
         {selected && (
           <aside className="lg:sticky lg:top-20 lg:self-start">
-            <div className="rounded-lg border border-line bg-surface/50 p-5">
+            <div className="border-l border-line pl-5">
               <p className="label text-[0.6rem]">
                 {selected.groupTitle}
                 {selected.weight ? ` / ${selected.weight}` : ""}
               </p>
-              <div className="mt-3 flex flex-wrap items-start gap-2">
-                <h3 className="font-display text-2xl font-semibold leading-tight">
+              <div className="mt-2.5 flex flex-wrap items-start gap-2">
+                <h3 className="font-display text-xl font-semibold leading-tight">
                   {selected.title}
                 </h3>
                 <span
-                  className={`mt-1 rounded-full border px-2 py-0.5 text-[0.62rem] font-medium ${statusBadgeClass(
+                  className={`mt-1 rounded-full border px-2 py-0.5 text-[0.6rem] font-medium ${statusBadgeClass(
                     selectedStatus
                   )}`}
                 >
@@ -374,13 +556,13 @@ export function CourseTopicTracker({
               </p>
 
               <div className="mt-5">
-                <p className="label text-[0.6rem]">Preview</p>
+                <p className="label text-[0.6rem]">What you will cover</p>
                 <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
                   {selected.objectives.slice(0, 5).map((objective) => (
-                    <li key={objective} className="flex gap-2">
+                    <li key={objective} className="flex gap-2.5">
                       <span
                         aria-hidden
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                        className="mt-2 h-1 w-1 shrink-0 rounded-full bg-faint"
                       />
                       <span>{objective}</span>
                     </li>
@@ -390,8 +572,8 @@ export function CourseTopicTracker({
 
               {selected.services && selected.services.length > 0 && (
                 <div className="mt-5">
-                  <p className="label text-[0.6rem]">AWS touchpoints</p>
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <p className="label text-[0.6rem]">Related services</p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
                     {selected.services.map((service) => (
                       <span
                         key={service}
@@ -416,35 +598,33 @@ export function CourseTopicTracker({
                         onClick={() => setStatus(selected.id, status)}
                         aria-pressed={active}
                         title={STATUS_HINTS[status]}
-                        className={`group relative rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                        className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                           active
                             ? statusBadgeClass(status)
                             : "border-line text-muted hover:border-line-strong hover:text-ink"
                         }`}
                       >
                         {STATUS_LABELS[status]}
-                        <ButtonHint>{STATUS_HINTS[status]}</ButtonHint>
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              <div className="mt-5 flex flex-wrap gap-2">
-                {selected.href && (
+              {selected.href && (
+                <div className="mt-5">
                   <Link
                     href={selected.href}
                     title={`Open reference for ${selected.title}`}
-                    className="group relative rounded-full border border-line-strong px-4 py-2 text-sm text-ink transition-colors hover:border-accent hover:text-accent"
+                    className="inline-flex items-center gap-1.5 text-sm text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
                   >
-                    Open reference
-                    <ButtonHint>Open the source section in the merged hub.</ButtonHint>
+                    Open reference <span aria-hidden>&rarr;</span>
                   </Link>
-                )}
-              </div>
+                </div>
+              )}
 
               {selected.status && (
-                <p className="mt-4 text-xs leading-relaxed text-faint">
+                <p className="mt-5 text-xs leading-relaxed text-faint">
                   Content status: {selected.status}
                 </p>
               )}
