@@ -1,0 +1,800 @@
+{
+  "title": "Possessive Pronouns in the Nominative Practice",
+  "description": "A focused A1 exercise for mein, meine, dein, deine, sein, seine, ihr, ihre, unser, unsere, euer, eure, Ihr, and Ihre in nominative sentences.",
+  "level": "A1",
+  "estimatedMinutes": 14,
+  "timeLimitMinutes": 12,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level grammar practice for possessive words before nouns in nominative sentences.",
+    "The exercise uses familiar beginner contexts such as family, class, home, and everyday objects. No exam or textbook questions were copied."
+  ],
+  "glossary": [
+    { "term": "Vater", "meaning": "father" },
+    { "term": "Mutter", "meaning": "mother" },
+    { "term": "Bruder", "meaning": "brother" },
+    { "term": "Schwester", "meaning": "sister" },
+    { "term": "Kind", "meaning": "child" },
+    { "term": "Kinder", "meaning": "children" },
+    { "term": "Eltern", "meaning": "parents" },
+    { "term": "Freund", "meaning": "male friend" },
+    { "term": "Freunde", "meaning": "friends" },
+    { "term": "Buch", "meaning": "book" },
+    { "term": "Bücher", "meaning": "books" },
+    { "term": "Heft", "meaning": "notebook" },
+    { "term": "Tasche", "meaning": "bag" },
+    { "term": "Tisch", "meaning": "table" },
+    { "term": "Tische", "meaning": "tables" },
+    { "term": "Stuhl", "meaning": "chair" },
+    { "term": "Stühle", "meaning": "chairs" },
+    { "term": "Lampe", "meaning": "lamp" },
+    { "term": "Auto", "meaning": "car" },
+    { "term": "Zimmer", "meaning": "room" },
+    { "term": "Wohnung", "meaning": "apartment" },
+    { "term": "Haus", "meaning": "house" },
+    { "term": "Klasse", "meaning": "class" },
+    { "term": "Lehrer", "meaning": "male teacher" },
+    { "term": "Lehrerin", "meaning": "female teacher" },
+    { "term": "Adresse", "meaning": "address" },
+    { "term": "Name", "meaning": "name" },
+    { "term": "Familie", "meaning": "family" },
+    { "term": "hier", "meaning": "here" },
+    { "term": "nett", "meaning": "nice" },
+    { "term": "klein", "meaning": "small" },
+    { "term": "neu", "meaning": "new" },
+    { "term": "groß", "meaning": "big" },
+    { "term": "wohnt", "meaning": "lives" }
+  ],
+  "questions": [
+    {
+      "id": "q01-my-father",
+      "type": "single-choice",
+      "skill": "My: masculine",
+      "title": "Choose the possessive word",
+      "context": "You mean my father.",
+      "prompt": "___ Vater ist hier.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mein",
+          "feedback": "Correct. Vater is masculine, so my is mein."
+        },
+        {
+          "id": "b",
+          "text": "Meine",
+          "feedback": "Meine is for feminine or plural nouns. Vater is masculine singular."
+        },
+        {
+          "id": "c",
+          "text": "Dein",
+          "feedback": "Dein means your, not my."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Masculine nominative nouns use the short form: mein Vater."
+    },
+    {
+      "id": "q02-my-mother",
+      "type": "single-choice",
+      "skill": "My: feminine",
+      "title": "Choose the possessive word",
+      "context": "You mean my mother.",
+      "prompt": "___ Mutter lernt Deutsch.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mein",
+          "feedback": "Mein is the short form for masculine or neuter. Mutter is feminine."
+        },
+        {
+          "id": "b",
+          "text": "Meine",
+          "feedback": "Correct. Mutter is feminine, so my is meine."
+        },
+        {
+          "id": "c",
+          "text": "Deine",
+          "feedback": "Deine means your, not my."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Feminine nominative nouns add -e: meine Mutter."
+    },
+    {
+      "id": "q03-your-book",
+      "type": "fill-blank",
+      "skill": "Your: neuter",
+      "title": "Fill in the blank",
+      "context": "You speak to one familiar person. You mean your book.",
+      "prompt": "Das ist ___ Buch.",
+      "placeholder": "Type dein or deine",
+      "acceptedAnswers": ["dein"],
+      "explanation": "Buch is neuter: das Buch. Neuter nominative uses the short form dein."
+    },
+    {
+      "id": "q04-your-bag",
+      "type": "fill-blank",
+      "skill": "Your: feminine",
+      "title": "Fill in the blank",
+      "context": "You speak to one familiar person. You mean your bag.",
+      "prompt": "Das ist ___ Tasche.",
+      "placeholder": "Type dein or deine",
+      "acceptedAnswers": ["deine"],
+      "explanation": "Tasche is feminine: die Tasche. Feminine nominative uses deine."
+    },
+    {
+      "id": "q05-his-sister",
+      "type": "single-choice",
+      "skill": "His: feminine",
+      "title": "Choose the possessive word",
+      "context": "You mean his sister.",
+      "prompt": "___ Schwester ist nett.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sein",
+          "feedback": "Sein is for masculine or neuter nouns. Schwester is feminine."
+        },
+        {
+          "id": "b",
+          "text": "Seine",
+          "feedback": "Correct. Schwester is feminine, so his is seine."
+        },
+        {
+          "id": "c",
+          "text": "Ihre",
+          "feedback": "Ihre can mean her, their, or formal your. The context asks for his."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The owner is his, so use sein/seine. The noun Schwester is feminine, so use seine."
+    },
+    {
+      "id": "q06-her-brother",
+      "type": "single-choice",
+      "skill": "Her: masculine",
+      "title": "Choose the possessive word",
+      "context": "You mean her brother.",
+      "prompt": "___ Bruder wohnt hier.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ihr",
+          "feedback": "Correct. Bruder is masculine, so her is ihr."
+        },
+        {
+          "id": "b",
+          "text": "Ihre",
+          "feedback": "Ihre is for feminine or plural nouns. Bruder is masculine singular."
+        },
+        {
+          "id": "c",
+          "text": "Sein",
+          "feedback": "Sein means his or its, not her."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The owner is her, so use ihr/ihre. The noun Bruder is masculine, so use ihr."
+    },
+    {
+      "id": "q07-our-class",
+      "type": "fill-blank",
+      "skill": "Our: feminine",
+      "title": "Fill in the blank",
+      "context": "You mean our class.",
+      "prompt": "___ Klasse ist klein.",
+      "placeholder": "Type unser or unsere",
+      "acceptedAnswers": ["unsere"],
+      "explanation": "Klasse is feminine: die Klasse. Feminine nominative uses unsere."
+    },
+    {
+      "id": "q08-your-plural-father",
+      "type": "single-choice",
+      "skill": "Your: several people",
+      "title": "Choose the possessive word",
+      "context": "You speak to two friends. You mean your father.",
+      "prompt": "___ Vater ist Lehrer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Euer",
+          "feedback": "Correct. Vater is masculine, so your to several people is euer."
+        },
+        {
+          "id": "b",
+          "text": "Eure",
+          "feedback": "Eure is for feminine or plural nouns. Vater is masculine singular."
+        },
+        {
+          "id": "c",
+          "text": "Ihr",
+          "feedback": "Ihr can be formal your, but the context says you are speaking to friends."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "For your to several familiar people, use euer/eure. Masculine Vater uses euer."
+    },
+    {
+      "id": "q09-your-plural-mother",
+      "type": "single-choice",
+      "skill": "Your: several people",
+      "title": "Choose the possessive word",
+      "context": "You speak to two friends. You mean your mother.",
+      "prompt": "___ Mutter ist Lehrerin.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Euer",
+          "feedback": "Euer is for masculine or neuter nouns. Mutter is feminine."
+        },
+        {
+          "id": "b",
+          "text": "Eure",
+          "feedback": "Correct. Mutter is feminine, so your to several people is eure."
+        },
+        {
+          "id": "c",
+          "text": "Dein",
+          "feedback": "Dein is your to one familiar person and is also the short masculine/neuter form."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Feminine nominative nouns use the -e form: eure Mutter."
+    },
+    {
+      "id": "q10-formal-address",
+      "type": "single-choice",
+      "skill": "Formal your",
+      "title": "Choose the possessive word",
+      "context": "You speak formally. You mean your address.",
+      "prompt": "___ Adresse ist neu.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ihr",
+          "feedback": "Ihr is the short formal form for masculine or neuter nouns. Adresse is feminine."
+        },
+        {
+          "id": "b",
+          "text": "Ihre",
+          "feedback": "Correct. Adresse is feminine, so formal your is Ihre."
+        },
+        {
+          "id": "c",
+          "text": "Deine",
+          "feedback": "Deine is familiar your, not formal your."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Formal your is capitalized: Ihr/Ihre. Feminine Adresse uses Ihre."
+    },
+    {
+      "id": "q11-e-form",
+      "type": "multi-choice",
+      "skill": "Feminine and plural",
+      "title": "Choose all correct -e forms",
+      "context": "Select the phrases where the possessive word correctly ends in -e.",
+      "prompt": "Which phrases are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "meine Mutter",
+          "feedback": "Correct. Mutter is feminine."
+        },
+        {
+          "id": "b",
+          "text": "deine Bücher",
+          "feedback": "Correct. Bücher is plural."
+        },
+        {
+          "id": "c",
+          "text": "unsere Freunde",
+          "feedback": "Correct. Freunde is plural."
+        },
+        {
+          "id": "d",
+          "text": "mein Tasche",
+          "feedback": "Tasche is feminine, so it needs meine."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Feminine and plural nominative nouns use the -e form: meine, deine, seine, ihre, unsere, eure."
+    },
+    {
+      "id": "q12-short-form",
+      "type": "multi-choice",
+      "skill": "Masculine and neuter",
+      "title": "Choose all correct short forms",
+      "context": "Select the phrases where the possessive word correctly has no -e.",
+      "prompt": "Which phrases are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "mein Tisch",
+          "feedback": "Correct. Tisch is masculine."
+        },
+        {
+          "id": "b",
+          "text": "dein Buch",
+          "feedback": "Correct. Buch is neuter."
+        },
+        {
+          "id": "c",
+          "text": "sein Zimmer",
+          "feedback": "Correct. Zimmer is neuter."
+        },
+        {
+          "id": "d",
+          "text": "unsere Vater",
+          "feedback": "Vater is masculine, so the correct phrase is unser Vater."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Masculine and neuter singular nouns use the short form: mein, dein, sein, ihr, unser, euer."
+    },
+    {
+      "id": "q13-match-my-forms",
+      "type": "matching",
+      "skill": "My forms",
+      "title": "Match the noun phrase",
+      "context": "Match each article phrase to the correct my phrase.",
+      "prompt": "Choose the correct possessive phrase.",
+      "pairs": [
+        {
+          "id": "vater",
+          "left": "der Vater",
+          "right": "mein Vater",
+          "explanation": "Vater is masculine."
+        },
+        {
+          "id": "mutter",
+          "left": "die Mutter",
+          "right": "meine Mutter",
+          "explanation": "Mutter is feminine."
+        },
+        {
+          "id": "kind",
+          "left": "das Kind",
+          "right": "mein Kind",
+          "explanation": "Kind is neuter."
+        },
+        {
+          "id": "eltern",
+          "left": "die Eltern",
+          "right": "meine Eltern",
+          "explanation": "Eltern is plural."
+        }
+      ],
+      "explanation": "Mein works like ein: masculine and neuter stay short; feminine and plural add -e."
+    },
+    {
+      "id": "q14-match-owner-words",
+      "type": "matching",
+      "skill": "Owner words",
+      "title": "Match meaning and form",
+      "context": "Match each English idea to the German possessive pair.",
+      "prompt": "Choose the correct pair.",
+      "pairs": [
+        {
+          "id": "my",
+          "left": "my",
+          "right": "mein / meine",
+          "explanation": "Mein is the short form; meine is the feminine/plural form."
+        },
+        {
+          "id": "your-du",
+          "left": "your (one familiar person)",
+          "right": "dein / deine",
+          "explanation": "Use dein/deine with du."
+        },
+        {
+          "id": "his",
+          "left": "his",
+          "right": "sein / seine",
+          "explanation": "Use sein/seine for his."
+        },
+        {
+          "id": "her",
+          "left": "her",
+          "right": "ihr / ihre",
+          "explanation": "Use ihr/ihre for her."
+        },
+        {
+          "id": "our",
+          "left": "our",
+          "right": "unser / unsere",
+          "explanation": "Use unser/unsere for our."
+        }
+      ],
+      "explanation": "First choose the owner, then choose the ending from the noun."
+    },
+    {
+      "id": "q15-mini-dialogue",
+      "type": "fill-blank",
+      "skill": "Short dialogue",
+      "title": "Mini dialogue",
+      "context": "Person A: Ist das dein Heft? Person B: Ja, das ist ___ Heft.",
+      "prompt": "Fill in the blank with my.",
+      "placeholder": "Type mein or meine",
+      "acceptedAnswers": ["mein"],
+      "explanation": "Heft is neuter: das Heft. My notebook is mein Heft."
+    },
+    {
+      "id": "q16-final-plural",
+      "type": "fill-blank",
+      "skill": "Plural",
+      "title": "Final plural check",
+      "context": "You mean my parents.",
+      "prompt": "___ Eltern sind hier.",
+      "placeholder": "Type mein or meine",
+      "acceptedAnswers": ["meine"],
+      "explanation": "Eltern is plural, so use the -e form: meine Eltern."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh family, class, and object examples.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-your-brother",
+          "type": "single-choice",
+          "skill": "Your: masculine",
+          "title": "Choose the possessive word",
+          "context": "You speak to one familiar person. You mean your brother.",
+          "prompt": "___ Bruder ist hier.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Dein",
+              "feedback": "Correct. Bruder is masculine, so use dein."
+            },
+            {
+              "id": "b",
+              "text": "Deine",
+              "feedback": "Deine is for feminine or plural nouns."
+            },
+            {
+              "id": "c",
+              "text": "Mein",
+              "feedback": "Mein means my, not your."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Masculine nominative nouns use the short form: dein Bruder."
+        },
+        {
+          "id": "v2-q02-your-sister",
+          "type": "fill-blank",
+          "skill": "Your: feminine",
+          "title": "Fill in the blank",
+          "context": "You speak to one familiar person. You mean your sister.",
+          "prompt": "___ Schwester lernt Deutsch.",
+          "placeholder": "Type dein or deine",
+          "acceptedAnswers": ["deine"],
+          "explanation": "Schwester is feminine, so use deine."
+        },
+        {
+          "id": "v2-q03-his-car",
+          "type": "fill-blank",
+          "skill": "His: neuter",
+          "title": "Fill in the blank",
+          "context": "You mean his car.",
+          "prompt": "___ Auto ist neu.",
+          "placeholder": "Type sein or seine",
+          "acceptedAnswers": ["sein"],
+          "explanation": "Auto is neuter, so his car is sein Auto."
+        },
+        {
+          "id": "v2-q04-her-bag",
+          "type": "fill-blank",
+          "skill": "Her: feminine",
+          "title": "Fill in the blank",
+          "context": "You mean her bag.",
+          "prompt": "Das ist ___ Tasche.",
+          "placeholder": "Type ihr or ihre",
+          "acceptedAnswers": ["ihre"],
+          "explanation": "Tasche is feminine, so her bag is ihre Tasche."
+        },
+        {
+          "id": "v2-q05-our-room",
+          "type": "single-choice",
+          "skill": "Our: neuter",
+          "title": "Choose the possessive word",
+          "context": "You mean our room.",
+          "prompt": "___ Zimmer ist klein.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Unser",
+              "feedback": "Correct. Zimmer is neuter, so use unser."
+            },
+            {
+              "id": "b",
+              "text": "Unsere",
+              "feedback": "Unsere is for feminine or plural nouns."
+            },
+            {
+              "id": "c",
+              "text": "Eure",
+              "feedback": "Eure means your to several people, not our."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Neuter nominative nouns use the short form: unser Zimmer."
+        },
+        {
+          "id": "v2-q06-our-books",
+          "type": "fill-blank",
+          "skill": "Our: plural",
+          "title": "Fill in the blank",
+          "context": "You mean our books.",
+          "prompt": "___ Bücher sind neu.",
+          "placeholder": "Type unser or unsere",
+          "acceptedAnswers": ["unsere"],
+          "explanation": "Bücher is plural, so use unsere."
+        },
+        {
+          "id": "v2-q07-formal-your",
+          "type": "multi-choice",
+          "skill": "Formal your",
+          "title": "Choose all formal your phrases",
+          "context": "Select the correct polite/formal possessive phrases.",
+          "prompt": "Which phrases are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ihr Name",
+              "feedback": "Correct. Name is masculine, so the formal form is Ihr."
+            },
+            {
+              "id": "b",
+              "text": "Ihre Adresse",
+              "feedback": "Correct. Adresse is feminine, so the formal form is Ihre."
+            },
+            {
+              "id": "c",
+              "text": "Ihre Bücher",
+              "feedback": "Correct. Bücher is plural, so the formal form is Ihre."
+            },
+            {
+              "id": "d",
+              "text": "Ihr Tasche",
+              "feedback": "Tasche is feminine, so the correct phrase is Ihre Tasche."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Formal your is capitalized: Ihr for masculine/neuter, Ihre for feminine/plural."
+        },
+        {
+          "id": "v2-q08-match-your-forms",
+          "type": "matching",
+          "skill": "Your forms",
+          "title": "Match the noun phrase",
+          "context": "Match each article phrase to your phrase for one familiar person.",
+          "prompt": "Choose the correct possessive phrase.",
+          "pairs": [
+            {
+              "id": "stuhl",
+              "left": "der Stuhl",
+              "right": "dein Stuhl",
+              "explanation": "Stuhl is masculine."
+            },
+            {
+              "id": "lampe",
+              "left": "die Lampe",
+              "right": "deine Lampe",
+              "explanation": "Lampe is feminine."
+            },
+            {
+              "id": "heft",
+              "left": "das Heft",
+              "right": "dein Heft",
+              "explanation": "Heft is neuter."
+            },
+            {
+              "id": "tische",
+              "left": "die Tische",
+              "right": "deine Tische",
+              "explanation": "Tische is plural."
+            }
+          ],
+          "explanation": "Dein works like mein: masculine and neuter stay short; feminine and plural add -e."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Names, addresses, home words, and small error checks.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-my-name",
+          "type": "single-choice",
+          "skill": "My: masculine",
+          "title": "Choose the possessive word",
+          "context": "You mean my name.",
+          "prompt": "___ Name ist kurz.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Mein",
+              "feedback": "Correct. Name is masculine, so use mein."
+            },
+            {
+              "id": "b",
+              "text": "Meine",
+              "feedback": "Meine is for feminine or plural nouns."
+            },
+            {
+              "id": "c",
+              "text": "Deine",
+              "feedback": "Deine means your and is also not the short masculine form."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Name is masculine in German: der Name. Use mein Name."
+        },
+        {
+          "id": "v3-q02-my-address",
+          "type": "fill-blank",
+          "skill": "My: feminine",
+          "title": "Fill in the blank",
+          "context": "You mean my address.",
+          "prompt": "___ Adresse ist neu.",
+          "placeholder": "Type mein or meine",
+          "acceptedAnswers": ["meine"],
+          "explanation": "Adresse is feminine, so use meine."
+        },
+        {
+          "id": "v3-q03-his-family",
+          "type": "single-choice",
+          "skill": "His: feminine",
+          "title": "Choose the possessive word",
+          "context": "You mean his family.",
+          "prompt": "___ Familie ist groß.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sein",
+              "feedback": "Familie is feminine, so the short form sein is not correct here."
+            },
+            {
+              "id": "b",
+              "text": "Seine",
+              "feedback": "Correct. Familie is feminine, so use seine."
+            },
+            {
+              "id": "c",
+              "text": "Ihr",
+              "feedback": "Ihr means her or their with masculine/neuter nouns, not his family."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Use sein/seine for his. Feminine Familie uses seine."
+        },
+        {
+          "id": "v3-q04-her-house",
+          "type": "fill-blank",
+          "skill": "Her: neuter",
+          "title": "Fill in the blank",
+          "context": "You mean her house.",
+          "prompt": "___ Haus ist klein.",
+          "placeholder": "Type ihr or ihre",
+          "acceptedAnswers": ["ihr"],
+          "explanation": "Haus is neuter, so her house is ihr Haus."
+        },
+        {
+          "id": "v3-q05-your-plural-friends",
+          "type": "fill-blank",
+          "skill": "Your: plural",
+          "title": "Fill in the blank",
+          "context": "You speak to several familiar people. You mean your friends.",
+          "prompt": "___ Freunde sind nett.",
+          "placeholder": "Type euer or eure",
+          "acceptedAnswers": ["eure"],
+          "explanation": "Freunde is plural, so your to several people is eure Freunde."
+        },
+        {
+          "id": "v3-q06-short-forms",
+          "type": "multi-choice",
+          "skill": "Masculine and neuter",
+          "title": "Choose all short forms",
+          "context": "Select the correct masculine or neuter phrases.",
+          "prompt": "Which phrases are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "unser Haus",
+              "feedback": "Correct. Haus is neuter."
+            },
+            {
+              "id": "b",
+              "text": "euer Tisch",
+              "feedback": "Correct. Tisch is masculine."
+            },
+            {
+              "id": "c",
+              "text": "ihr Buch",
+              "feedback": "Correct. Buch is neuter."
+            },
+            {
+              "id": "d",
+              "text": "ihre Bruder",
+              "feedback": "Bruder is masculine, so the correct phrase is ihr Bruder."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Masculine and neuter nominative nouns use the short form."
+        },
+        {
+          "id": "v3-q07-match-our-your",
+          "type": "matching",
+          "skill": "Our and your",
+          "title": "Match English and German",
+          "context": "Match each English phrase to the correct German possessive phrase.",
+          "prompt": "Choose the correct German phrase.",
+          "pairs": [
+            {
+              "id": "our-table",
+              "left": "our table",
+              "right": "unser Tisch",
+              "explanation": "Tisch is masculine."
+            },
+            {
+              "id": "our-chairs",
+              "left": "our chairs",
+              "right": "unsere Stühle",
+              "explanation": "Stühle is plural."
+            },
+            {
+              "id": "your-teacher",
+              "left": "your teacher (several people)",
+              "right": "euer Lehrer",
+              "explanation": "Lehrer is masculine."
+            },
+            {
+              "id": "your-class",
+              "left": "your class (several people)",
+              "right": "eure Klasse",
+              "explanation": "Klasse is feminine."
+            }
+          ],
+          "explanation": "Unser/euer stay short before masculine and neuter nouns. Unsere/eure are used before feminine and plural nouns."
+        },
+        {
+          "id": "v3-q08-error-check",
+          "type": "single-choice",
+          "skill": "Error check",
+          "title": "Fix the sentence",
+          "context": "A learner writes: Meine Vater ist hier.",
+          "prompt": "Which correction is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Mein Vater ist hier.",
+              "feedback": "Correct. Vater is masculine, so use mein."
+            },
+            {
+              "id": "b",
+              "text": "Meine Mutter ist hier.",
+              "feedback": "This sentence is correct German, but it changes the noun from father to mother."
+            },
+            {
+              "id": "c",
+              "text": "Mein Mutter ist hier.",
+              "feedback": "Mutter is feminine, so that phrase would need meine."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The original noun is Vater. Masculine nominative nouns use the short form: mein Vater."
+        }
+      ]
+    }
+  ]
+}

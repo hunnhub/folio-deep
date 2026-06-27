@@ -1,6 +1,6 @@
 {
   "title": "German A1 learning map",
-  "description": "A simple progress map for the guide. The first grammar lesson is ready now; the remaining topics are set up as the course grows.",
+  "description": "A simple progress map for the guide. The first grammar lessons are ready now; the remaining topics are set up as the course grows.",
   "storageKey": "course-topic-progress:german-a1",
   "groups": [
     {
@@ -20,6 +20,32 @@
             "Choose der, die, das, or die for definite nouns.",
             "Choose ein, eine, or ein for singular indefinite nouns.",
             "Remember that plural indefinite nouns usually use no ein-word."
+          ]
+        },
+        {
+          "id": "personal-pronouns-nominative",
+          "title": "Personal pronouns in nominative",
+          "description": "Use ich, du, er, sie, es, wir, ihr, sie, and Sie when the pronoun is the subject.",
+          "href": "/learn/german-a1/02-personal-pronouns-nominative",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Name the German nominative personal pronouns.",
+            "Replace simple subject nouns with er, sie, or es.",
+            "Choose du, ihr, or Sie based on who you are speaking to.",
+            "Use the verb and context to understand sie and Sie."
+          ]
+        },
+        {
+          "id": "possessive-pronouns-nominative",
+          "title": "Possessive pronouns in nominative",
+          "description": "Use mein, meine, dein, deine, sein, seine, ihr, ihre, unser, unsere, euer, eure, Ihr, and Ihre before nominative nouns.",
+          "href": "/learn/german-a1/03-possessive-pronouns-nominative",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Understand that possessive words show who owns or is connected to a noun.",
+            "Choose the possessive base word for my, your, his, her, our, their, and formal your.",
+            "Use the short form before masculine and neuter nominative nouns.",
+            "Use the -e form before feminine and plural nominative nouns."
           ]
         },
         {

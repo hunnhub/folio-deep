@@ -1,0 +1,986 @@
+{
+  "title": "Nominative Personal Pronouns Practice",
+  "description": "A focused A1 exercise for ich, du, er, sie, es, wir, ihr, sie, and Sie as subject pronouns.",
+  "level": "A1",
+  "estimatedMinutes": 12,
+  "timeLimitMinutes": 10,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1 practice using everyday classroom, family, and introduction sentences.",
+    "The exercise focuses on nominative subject pronouns only; object pronouns such as mich and dich are intentionally not tested."
+  ],
+  "glossary": [
+    { "term": "ich", "meaning": "I" },
+    { "term": "du", "meaning": "you, one familiar person" },
+    { "term": "er", "meaning": "he; also it for a masculine noun" },
+    { "term": "sie", "meaning": "she or they; also it for a feminine noun" },
+    { "term": "es", "meaning": "it" },
+    { "term": "wir", "meaning": "we" },
+    { "term": "ihr", "meaning": "you, two or more familiar people" },
+    { "term": "Sie", "meaning": "you, formal" },
+    { "term": "bin", "meaning": "am" },
+    { "term": "bist", "meaning": "are, with du" },
+    { "term": "ist", "meaning": "is" },
+    { "term": "sind", "meaning": "are" },
+    { "term": "seid", "meaning": "are, with ihr" },
+    { "term": "hier", "meaning": "here" },
+    { "term": "nett", "meaning": "nice" },
+    { "term": "sehr", "meaning": "very" },
+    { "term": "zu Hause", "meaning": "at home" },
+    { "term": "heute", "meaning": "today" },
+    { "term": "lernt", "meaning": "learns" },
+    { "term": "Deutsch", "meaning": "German" },
+    { "term": "spielt", "meaning": "plays" },
+    { "term": "klein", "meaning": "small" },
+    { "term": "Mann", "meaning": "man" },
+    { "term": "Frau", "meaning": "woman" },
+    { "term": "Kind", "meaning": "child" },
+    { "term": "Kinder", "meaning": "children" },
+    { "term": "Buch", "meaning": "book" },
+    { "term": "Tisch", "meaning": "table" },
+    { "term": "Lampe", "meaning": "lamp" },
+    { "term": "Auto", "meaning": "car" },
+    { "term": "Eltern", "meaning": "parents" },
+    { "term": "Herr", "meaning": "Mr." },
+    { "term": "Frau Becker", "meaning": "Ms. / Mrs. Becker" },
+    { "term": "Lehrer", "meaning": "male teacher" },
+    { "term": "Tasche", "meaning": "bag" },
+    { "term": "Handy", "meaning": "mobile phone" },
+    { "term": "heiße", "meaning": "am called / my name is" },
+    { "term": "sprechen", "meaning": "speak" },
+    { "term": "Freunde", "meaning": "friends" },
+    { "term": "Geschwister", "meaning": "siblings" },
+    { "term": "müde", "meaning": "tired" },
+    { "term": "Mädchen", "meaning": "girl", "note": "German grammar uses das." },
+    { "term": "Mutter", "meaning": "mother" }
+  ],
+  "questions": [
+    {
+      "id": "q01-ich-intro",
+      "type": "single-choice",
+      "skill": "Subject pronouns",
+      "title": "Introduce yourself",
+      "context": "You are Anna and you introduce yourself.",
+      "prompt": "___ bin Anna.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich",
+          "feedback": "Correct. Use ich when you speak about yourself."
+        },
+        {
+          "id": "b",
+          "text": "Du",
+          "feedback": "Du means you, one familiar person."
+        },
+        {
+          "id": "c",
+          "text": "Wir",
+          "feedback": "Wir means we, not I."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Ich is the nominative pronoun for I."
+    },
+    {
+      "id": "q02-du-one-friend",
+      "type": "single-choice",
+      "skill": "You forms",
+      "title": "One familiar person",
+      "context": "You speak to one friend, Tom.",
+      "prompt": "Tom, ___ bist nett.",
+      "options": [
+        {
+          "id": "a",
+          "text": "du",
+          "feedback": "Correct. Du is for one familiar person."
+        },
+        {
+          "id": "b",
+          "text": "ihr",
+          "feedback": "Ihr is for two or more familiar people."
+        },
+        {
+          "id": "c",
+          "text": "Sie",
+          "feedback": "Sie is formal. With a friend, du is the A1 choice here."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Du pairs with bist: du bist nett."
+    },
+    {
+      "id": "q03-er-mann",
+      "type": "single-choice",
+      "skill": "Replacing nouns",
+      "title": "Replace der Mann",
+      "context": "Replace the subject noun: Der Mann ist hier.",
+      "prompt": "___ ist hier.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Er",
+          "feedback": "Correct. Der Mann becomes er."
+        },
+        {
+          "id": "b",
+          "text": "Sie",
+          "feedback": "Sie can mean she, they, or formal you. It does not replace der Mann."
+        },
+        {
+          "id": "c",
+          "text": "Es",
+          "feedback": "Es replaces neuter nouns like das Buch or das Kind."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Masculine singular nouns usually use er when replaced by a pronoun."
+    },
+    {
+      "id": "q04-sie-frau",
+      "type": "single-choice",
+      "skill": "Replacing nouns",
+      "title": "Replace die Frau",
+      "context": "Replace the subject noun: Die Frau lernt Deutsch.",
+      "prompt": "___ lernt Deutsch.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Er",
+          "feedback": "Er is for masculine singular nouns or a male person."
+        },
+        {
+          "id": "b",
+          "text": "Sie",
+          "feedback": "Correct. Die Frau becomes sie."
+        },
+        {
+          "id": "c",
+          "text": "Es",
+          "feedback": "Es is for neuter nouns."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Feminine singular nouns and female people usually use sie."
+    },
+    {
+      "id": "q05-es-buch",
+      "type": "single-choice",
+      "skill": "Replacing nouns",
+      "title": "Replace das Buch",
+      "context": "Replace the subject noun: Das Buch ist neu.",
+      "prompt": "___ ist neu.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Er",
+          "feedback": "Er does not replace das Buch."
+        },
+        {
+          "id": "b",
+          "text": "Sie",
+          "feedback": "Sie does not replace das Buch."
+        },
+        {
+          "id": "c",
+          "text": "Es",
+          "feedback": "Correct. Das Buch becomes es."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Neuter singular nouns usually use es when replaced by a pronoun."
+    },
+    {
+      "id": "q06-wir-home",
+      "type": "fill-blank",
+      "skill": "We",
+      "title": "You and another person",
+      "context": "You and Lena are at home.",
+      "prompt": "___ sind zu Hause.",
+      "placeholder": "Type the pronoun",
+      "acceptedAnswers": ["wir"],
+      "explanation": "Wir means we. Use wir when you include yourself with one or more other people."
+    },
+    {
+      "id": "q07-ihr-two-friends",
+      "type": "single-choice",
+      "skill": "You forms",
+      "title": "Two familiar people",
+      "context": "You speak to two friends, Paul and Mia.",
+      "prompt": "Paul und Mia, ___ seid hier.",
+      "options": [
+        {
+          "id": "a",
+          "text": "ihr",
+          "feedback": "Correct. Ihr is for two or more familiar people."
+        },
+        {
+          "id": "b",
+          "text": "du",
+          "feedback": "Du is only for one familiar person."
+        },
+        {
+          "id": "c",
+          "text": "sie",
+          "feedback": "Sie/sie can mean they, but here you are speaking to the people directly."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Ihr pairs with seid: ihr seid hier."
+    },
+    {
+      "id": "q08-sie-children",
+      "type": "single-choice",
+      "skill": "They",
+      "title": "Replace a plural noun",
+      "context": "Replace the subject noun: Die Kinder sind klein.",
+      "prompt": "Heute sind ___ klein.",
+      "options": [
+        {
+          "id": "a",
+          "text": "sie",
+          "feedback": "Correct. Die Kinder becomes sie, meaning they."
+        },
+        {
+          "id": "b",
+          "text": "ihr",
+          "feedback": "Ihr means you all, used when speaking to the group."
+        },
+        {
+          "id": "c",
+          "text": "du",
+          "feedback": "Du means you, one familiar person."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Plural subject nouns use sie when the meaning is they."
+    },
+    {
+      "id": "q09-formal-sie",
+      "type": "single-choice",
+      "skill": "Formal you",
+      "title": "Polite speech",
+      "context": "You speak politely to Herr Becker.",
+      "prompt": "Herr Becker, ___ sind sehr nett.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sie",
+          "feedback": "Correct. Use capital Sie for formal you."
+        },
+        {
+          "id": "b",
+          "text": "du",
+          "feedback": "Du is familiar, not formal."
+        },
+        {
+          "id": "c",
+          "text": "ihr",
+          "feedback": "Ihr is for a familiar group, not one formal person."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Formal Sie pairs with sind: Sie sind sehr nett."
+    },
+    {
+      "id": "q10-subject-pronoun-list",
+      "type": "multi-choice",
+      "skill": "Pronoun forms",
+      "title": "Choose subject pronouns",
+      "context": "Choose only nominative personal pronouns from this lesson.",
+      "prompt": "Which words can be subject pronouns?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ich",
+          "feedback": "Correct. Ich is a subject pronoun."
+        },
+        {
+          "id": "b",
+          "text": "mich",
+          "feedback": "Mich is an object form, not the subject form."
+        },
+        {
+          "id": "c",
+          "text": "du",
+          "feedback": "Correct. Du is a subject pronoun."
+        },
+        {
+          "id": "d",
+          "text": "dein",
+          "feedback": "Dein means your. It is not a subject pronoun."
+        }
+      ],
+      "correctOptionIds": ["a", "c"],
+      "explanation": "This lesson uses subject pronouns like ich and du. Object and possessive forms come later."
+    },
+    {
+      "id": "q11-match-noun-pronoun",
+      "type": "matching",
+      "skill": "Replacing nouns",
+      "title": "Match noun phrases to pronouns",
+      "context": "Match each subject noun phrase to the pronoun that can replace it.",
+      "prompt": "Choose the correct pronoun.",
+      "pairs": [
+        {
+          "id": "tisch",
+          "left": "der Tisch",
+          "right": "er",
+          "explanation": "Tisch is masculine, so German uses er for it."
+        },
+        {
+          "id": "lampe",
+          "left": "die Lampe",
+          "right": "sie",
+          "explanation": "Lampe is feminine, so German uses sie for it."
+        },
+        {
+          "id": "auto",
+          "left": "das Auto",
+          "right": "es",
+          "explanation": "Auto is neuter, so German uses es for it."
+        },
+        {
+          "id": "eltern",
+          "left": "die Eltern",
+          "right": "sie",
+          "explanation": "Eltern is plural, so German uses sie for they."
+        }
+      ],
+      "explanation": "German pronouns often follow the article pattern: der -> er, die -> sie, das -> es, plural die -> sie."
+    },
+    {
+      "id": "q12-sie-ist",
+      "type": "single-choice",
+      "skill": "sie and Sie",
+      "title": "Use the verb clue",
+      "context": "Read the verb as the clue.",
+      "prompt": "Which meaning is most likely for: Heute ist sie hier.",
+      "options": [
+        {
+          "id": "a",
+          "text": "She is here today.",
+          "feedback": "Correct. Ist fits she/he/it singular."
+        },
+        {
+          "id": "b",
+          "text": "They are here today.",
+          "feedback": "They would use sind, not ist."
+        },
+        {
+          "id": "c",
+          "text": "You formal are here today.",
+          "feedback": "Formal Sie uses sind, not ist."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Heute ist sie hier means Today she is here."
+    },
+    {
+      "id": "q13-sie-sind",
+      "type": "multi-choice",
+      "skill": "sie and Sie",
+      "title": "Two possible meanings",
+      "context": "The sentence begins with Sie, so capitalization alone is not enough.",
+      "prompt": "Which meanings can Sie sind hier have without more context?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are here.",
+          "feedback": "Correct. Sie sind can mean they are."
+        },
+        {
+          "id": "b",
+          "text": "You are here. (formal)",
+          "feedback": "Correct. Sie sind can also mean formal you are."
+        },
+        {
+          "id": "c",
+          "text": "She is here.",
+          "feedback": "She is here would be Sie ist hier at the start of a sentence."
+        },
+        {
+          "id": "d",
+          "text": "I am here.",
+          "feedback": "I am here is Ich bin hier."
+        }
+      ],
+      "correctOptionIds": ["a", "b"],
+      "explanation": "Sie sind can mean they are or formal you are. Context decides."
+    },
+    {
+      "id": "q14-es-kind",
+      "type": "fill-blank",
+      "skill": "Replacing nouns",
+      "title": "Replace das Kind",
+      "context": "Replace the subject noun: Das Kind spielt.",
+      "prompt": "___ spielt.",
+      "placeholder": "Type the pronoun",
+      "acceptedAnswers": ["es"],
+      "explanation": "Kind is neuter: das Kind. The grammar pattern uses es."
+    },
+    {
+      "id": "q15-error-ihr",
+      "type": "single-choice",
+      "skill": "Error check",
+      "title": "Fix the sentence",
+      "context": "A learner speaks to two friends: Du seid hier.",
+      "prompt": "Which correction is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ihr seid hier.",
+          "feedback": "Correct. Use ihr with seid for two or more familiar people."
+        },
+        {
+          "id": "b",
+          "text": "Sie ist hier.",
+          "feedback": "This means she is here and does not address two friends."
+        },
+        {
+          "id": "c",
+          "text": "Er seid hier.",
+          "feedback": "Er does not pair with seid."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Du is one person. Ihr is the informal plural you."
+    },
+    {
+      "id": "q16-match-meaning",
+      "type": "matching",
+      "skill": "Pronoun meanings",
+      "title": "Match pronoun and meaning",
+      "context": "Match each pronoun to its basic A1 meaning.",
+      "prompt": "Choose the correct meaning.",
+      "pairs": [
+        {
+          "id": "ich",
+          "left": "ich",
+          "right": "I",
+          "explanation": "Ich means I."
+        },
+        {
+          "id": "du",
+          "left": "du",
+          "right": "you, one familiar person",
+          "explanation": "Du is singular informal you."
+        },
+        {
+          "id": "wir",
+          "left": "wir",
+          "right": "we",
+          "explanation": "Wir means we."
+        },
+        {
+          "id": "ihr",
+          "left": "ihr",
+          "right": "you, familiar group",
+          "explanation": "Ihr is plural informal you."
+        },
+        {
+          "id": "formal-sie",
+          "left": "Sie",
+          "right": "you, formal",
+          "explanation": "Capital Sie is formal you."
+        }
+      ],
+      "explanation": "These are nominative subject pronouns."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Names, classroom sentences, and polite speech.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-ich-heisse",
+          "type": "fill-blank",
+          "skill": "Subject pronouns",
+          "title": "Say your name",
+          "context": "You introduce yourself as Ben.",
+          "prompt": "___ heiße Ben.",
+          "placeholder": "Type the pronoun",
+          "acceptedAnswers": ["ich"],
+          "explanation": "Ich heiße Ben means My name is Ben."
+        },
+        {
+          "id": "v2-q02-du-classmate",
+          "type": "single-choice",
+          "skill": "You forms",
+          "title": "One classmate",
+          "context": "You speak to one classmate, Sara.",
+          "prompt": "Sara, ___ bist hier.",
+          "options": [
+            {
+              "id": "a",
+              "text": "du",
+              "feedback": "Correct. Du is for one familiar person."
+            },
+            {
+              "id": "b",
+              "text": "ihr",
+              "feedback": "Ihr is for two or more familiar people."
+            },
+            {
+              "id": "c",
+              "text": "wir",
+              "feedback": "Wir means we, not you."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Du pairs with bist."
+        },
+        {
+          "id": "v2-q03-teacher",
+          "type": "single-choice",
+          "skill": "Replacing nouns",
+          "title": "Replace der Lehrer",
+          "context": "Replace the subject noun: Der Lehrer ist nett.",
+          "prompt": "___ ist nett.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Er",
+              "feedback": "Correct. Der Lehrer becomes er."
+            },
+            {
+              "id": "b",
+              "text": "Sie",
+              "feedback": "Sie does not replace der Lehrer."
+            },
+            {
+              "id": "c",
+              "text": "Es",
+              "feedback": "Es is for neuter nouns."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Der is masculine, so the pronoun is er."
+        },
+        {
+          "id": "v2-q04-tasche",
+          "type": "single-choice",
+          "skill": "Replacing nouns",
+          "title": "Replace die Tasche",
+          "context": "Die Tasche ist neu.",
+          "prompt": "Heute ist ___ neu.",
+          "options": [
+            {
+              "id": "a",
+              "text": "sie",
+              "feedback": "Correct. Die Tasche becomes sie."
+            },
+            {
+              "id": "b",
+              "text": "er",
+              "feedback": "Er is for masculine nouns."
+            },
+            {
+              "id": "c",
+              "text": "es",
+              "feedback": "Es is for neuter nouns."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "German uses sie for feminine things like die Tasche."
+        },
+        {
+          "id": "v2-q05-handy",
+          "type": "single-choice",
+          "skill": "Replacing nouns",
+          "title": "Replace das Handy",
+          "context": "Replace the subject noun: Das Handy ist klein.",
+          "prompt": "___ ist klein.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Es",
+              "feedback": "Correct. Das Handy becomes es."
+            },
+            {
+              "id": "b",
+              "text": "Er",
+              "feedback": "Er is for masculine nouns."
+            },
+            {
+              "id": "c",
+              "text": "Sie",
+              "feedback": "Sie is not the pronoun for das Handy."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Das is neuter, so the pronoun is es."
+        },
+        {
+          "id": "v2-q06-you-forms",
+          "type": "multi-choice",
+          "skill": "You forms",
+          "title": "Find all you forms",
+          "context": "German has three common A1 forms for you.",
+          "prompt": "Which pronouns can mean you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "du",
+              "feedback": "Correct. Du means you, one familiar person."
+            },
+            {
+              "id": "b",
+              "text": "ihr",
+              "feedback": "Correct. Ihr means you, familiar group."
+            },
+            {
+              "id": "c",
+              "text": "Sie",
+              "feedback": "Correct. Sie means formal you."
+            },
+            {
+              "id": "d",
+              "text": "er",
+              "feedback": "Er means he or it for a masculine noun."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Du, ihr, and Sie are the main A1 you forms."
+        },
+        {
+          "id": "v2-q07-match-people-things",
+          "type": "matching",
+          "skill": "Replacing nouns",
+          "title": "People and things",
+          "context": "Match each subject to the pronoun that can replace it.",
+          "prompt": "Choose the correct pronoun.",
+          "pairs": [
+            {
+              "id": "maria",
+              "left": "Maria",
+              "right": "sie",
+              "explanation": "Maria is a female person, so use sie."
+            },
+            {
+              "id": "ali",
+              "left": "Ali",
+              "right": "er",
+              "explanation": "Ali is a male person in this item, so use er."
+            },
+            {
+              "id": "buch",
+              "left": "das Buch",
+              "right": "es",
+              "explanation": "Buch is neuter."
+            },
+            {
+              "id": "freunde",
+              "left": "die Freunde",
+              "right": "sie",
+              "explanation": "Freunde is plural, so use sie for they."
+            }
+          ],
+          "explanation": "Pronouns can replace names, people, things, and plural groups."
+        },
+        {
+          "id": "v2-q08-formal-frau",
+          "type": "single-choice",
+          "skill": "Formal you",
+          "title": "Polite question",
+          "context": "You speak politely to Frau Becker.",
+          "prompt": "Frau Becker, ___ sprechen Deutsch?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sie",
+              "feedback": "Correct. Use capital Sie for formal you."
+            },
+            {
+              "id": "b",
+              "text": "sie",
+              "feedback": "Lowercase sie can mean she or they, not formal you."
+            },
+            {
+              "id": "c",
+              "text": "ihr",
+              "feedback": "Ihr is familiar plural, not formal."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Formal questions use Sie: Sprechen Sie Deutsch? Here the sentence keeps the same formal pronoun after the comma."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Family, groups, verb clues, and quick error checks.",
+      "estimatedMinutes": 9,
+      "timeLimitMinutes": 9,
+      "questions": [
+        {
+          "id": "v3-q01-wir-siblings",
+          "type": "single-choice",
+          "skill": "We",
+          "title": "You and another person",
+          "context": "You talk about your brother and yourself.",
+          "prompt": "Mein Bruder und ich: ___ sind Geschwister.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wir",
+              "feedback": "Correct. Use wir when you include yourself."
+            },
+            {
+              "id": "b",
+              "text": "Ihr",
+              "feedback": "Ihr means you all, not we."
+            },
+            {
+              "id": "c",
+              "text": "Sie",
+              "feedback": "Sie can mean they or formal you, but here you include yourself."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Wir means we."
+        },
+        {
+          "id": "v3-q02-parents",
+          "type": "single-choice",
+          "skill": "They",
+          "title": "Replace die Eltern",
+          "context": "Replace the subject noun: Die Eltern sind zu Hause.",
+          "prompt": "Heute sind ___ zu Hause.",
+          "options": [
+            {
+              "id": "a",
+              "text": "sie",
+              "feedback": "Correct. Die Eltern becomes sie."
+            },
+            {
+              "id": "b",
+              "text": "wir",
+              "feedback": "Wir means we."
+            },
+            {
+              "id": "c",
+              "text": "du",
+              "feedback": "Du means you, one familiar person."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Plural nouns use sie when the meaning is they."
+        },
+        {
+          "id": "v3-q03-ihr-tired",
+          "type": "single-choice",
+          "skill": "You forms",
+          "title": "Speaking to two people",
+          "context": "You speak to Lena and Tim.",
+          "prompt": "Lena und Tim, ___ seid müde.",
+          "options": [
+            {
+              "id": "a",
+              "text": "ihr",
+              "feedback": "Correct. Ihr is for two or more familiar people."
+            },
+            {
+              "id": "b",
+              "text": "du",
+              "feedback": "Du is only for one familiar person."
+            },
+            {
+              "id": "c",
+              "text": "sie",
+              "feedback": "Sie/sie can mean they, but here you are speaking directly to them."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Ihr pairs with seid: ihr seid müde."
+        },
+        {
+          "id": "v3-q04-maedchen",
+          "type": "single-choice",
+          "skill": "Replacing nouns",
+          "title": "Careful grammar gender",
+          "context": "A1 grammar pattern: das Mädchen.",
+          "prompt": "Das Mädchen ist hier. ___ ist hier.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Es",
+              "feedback": "Correct for the grammar pattern. Das Mädchen can be replaced by es."
+            },
+            {
+              "id": "b",
+              "text": "Er",
+              "feedback": "Er is masculine."
+            },
+            {
+              "id": "c",
+              "text": "Wir",
+              "feedback": "Wir means we."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Mädchen means girl, but the article is das, so the simple grammar pattern uses es."
+        },
+        {
+          "id": "v3-q05-mutter",
+          "type": "single-choice",
+          "skill": "Replacing nouns",
+          "title": "Replace die Mutter",
+          "context": "Replace the subject noun: Die Mutter ist hier.",
+          "prompt": "___ ist hier.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sie",
+              "feedback": "Correct. Die Mutter becomes sie."
+            },
+            {
+              "id": "b",
+              "text": "Er",
+              "feedback": "Er is masculine."
+            },
+            {
+              "id": "c",
+              "text": "Es",
+              "feedback": "Es is neuter."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Die Mutter is feminine, so use sie."
+        },
+        {
+          "id": "v3-q06-formal-sentence",
+          "type": "single-choice",
+          "skill": "Formal you",
+          "title": "Find formal you",
+          "context": "You speak politely to Herr Braun.",
+          "prompt": "Which sentence uses formal you correctly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Herr Braun, Sie sind hier.",
+              "feedback": "Correct. Capital Sie is formal you."
+            },
+            {
+              "id": "b",
+              "text": "Herr Braun, du bist hier.",
+              "feedback": "Du is familiar, not formal."
+            },
+            {
+              "id": "c",
+              "text": "Herr Braun, er ist hier.",
+              "feedback": "Er talks about Herr Braun, not directly to him."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Use Sie when speaking politely or formally to someone."
+        },
+        {
+          "id": "v3-q07-match-sein",
+          "type": "matching",
+          "skill": "Verb clues",
+          "title": "Match pronouns to sein forms",
+          "context": "Use the verb as a pronoun clue.",
+          "prompt": "Choose the form of sein that matches the pronoun group.",
+          "pairs": [
+            {
+              "id": "ich",
+              "left": "ich",
+              "right": "bin",
+              "explanation": "Ich bin means I am."
+            },
+            {
+              "id": "du",
+              "left": "du",
+              "right": "bist",
+              "explanation": "Du bist means you are."
+            },
+            {
+              "id": "third-singular",
+              "left": "er / sie / es",
+              "right": "ist",
+              "explanation": "Er ist, sie ist, and es ist all use ist."
+            },
+            {
+              "id": "plural-sind",
+              "left": "wir / sie / Sie",
+              "right": "sind",
+              "explanation": "Wir, they-sie, and formal Sie use sind."
+            },
+            {
+              "id": "ihr",
+              "left": "ihr",
+              "right": "seid",
+              "explanation": "Ihr seid means you all are."
+            }
+          ],
+          "explanation": "The verb can help you understand which pronoun meaning fits."
+        },
+        {
+          "id": "v3-q08-subject-error",
+          "type": "multi-choice",
+          "skill": "Error check",
+          "title": "Correct subject pronouns",
+          "context": "Choose sentences where the pronoun works as the subject.",
+          "prompt": "Which sentences are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ich bin hier.",
+              "feedback": "Correct. Ich is the subject form."
+            },
+            {
+              "id": "b",
+              "text": "Du bist hier.",
+              "feedback": "Correct. Du is the subject form."
+            },
+            {
+              "id": "c",
+              "text": "Mich bin hier.",
+              "feedback": "Mich is not the subject form."
+            },
+            {
+              "id": "d",
+              "text": "Dich bist hier.",
+              "feedback": "Dich is not the subject form."
+            }
+          ],
+          "correctOptionIds": ["a", "b"],
+          "explanation": "Use ich and du as subject pronouns. Mich and dich are object forms for later."
+        },
+        {
+          "id": "v3-q09-capital-sie",
+          "type": "single-choice",
+          "skill": "Formal you",
+          "title": "Capital Sie",
+          "context": "Inside a sentence after a comma, capitalization matters.",
+          "prompt": "Herr Braun, ___ sind hier.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sie",
+              "feedback": "Correct. Capital Sie is formal you."
+            },
+            {
+              "id": "b",
+              "text": "sie",
+              "feedback": "Lowercase sie means she or they, not formal you."
+            },
+            {
+              "id": "c",
+              "text": "es",
+              "feedback": "Es means it."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Use capital Sie when speaking formally to someone."
+        }
+      ]
+    }
+  ]
+}
