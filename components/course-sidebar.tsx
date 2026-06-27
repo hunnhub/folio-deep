@@ -1,9 +1,82 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { CourseSection } from "@/lib/courses";
+import type { Heading } from "@/lib/markdown";
 import { useCourseProgress } from "@/lib/use-course-progress";
+
+type SidebarExercise = {
+  href: string;
+  questionCount: number;
+  estimatedMinutes: number;
+};
+
+/**
+ * Scroll-spy for the "On this page" contents: returns the id of the section the
+ * reader is currently in. We walk the headings in document order and keep the
+ * last one whose top has passed the offset, so the active item tracks reading.
+ */
+function useActiveHeading(ids: string[]): string | null {
+  const [active, setActive] = useState<string | null>(null);
+  const key = ids.join("|");
+
+  useEffect(() => {
+    if (ids.length === 0) {
+      setActive(null);
+      return;
+    }
+
+    let frame = 0;
+    const compute = () => {
+      frame = 0;
+      const offset = 96; // clears the sticky header
+      let current: string | null = null;
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top - offset <= 0) current = id;
+      }
+      // Above the first heading, light the first item rather than nothing.
+      setActive(current ?? ids[0]);
+    };
+
+    const onScroll = () => {
+      if (frame === 0) frame = requestAnimationFrame(compute);
+    };
+
+    compute();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+    // ids is stable per render; key tracks its contents.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+
+  return active;
+}
+
+function ExerciseIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden
+      className="h-3.5 w-3.5 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M9 11l3 3L22 4" />
+      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+    </svg>
+  );
+}
 
 export function CourseSidebar({
   courseSlug,
@@ -11,6 +84,9 @@ export function CourseSidebar({
   sections,
   lessonCount,
   variant = "rail",
+  headings = [],
+  exercise = null,
+  current,
 }: {
   courseSlug: string;
   courseTitle: string;
@@ -18,14 +94,29 @@ export function CourseSidebar({
   lessonCount: number;
   /** "rail" is the compact desktop sidebar; "drawer" has roomier tap targets. */
   variant?: "rail" | "drawer";
+  /** Headings of the current lesson, for the "On this page" contents. */
+  headings?: Heading[];
+  /** Practice exercise for the current lesson, if one exists. */
+  exercise?: SidebarExercise | null;
+  /** Position + length of the current lesson, for the header meta. */
+  current?: { index: number; total: number; readingTime: number };
 }) {
   const pathname = usePathname();
-  const { completed, hydrated, isComplete } = useCourseProgress(courseSlug);
+  const { completed, hydrated, isComplete, setComplete } =
+    useCourseProgress(courseSlug);
   const drawer = variant === "drawer";
 
   const slugs = sections.flatMap((s) => s.lessons.map((l) => l.slug));
   const done = completed.filter((s) => slugs.includes(s)).length;
   const pct = lessonCount > 0 ? Math.round((done / lessonCount) * 100) : 0;
+
+  const currentSlug = pathname?.split("/").filter(Boolean).pop() ?? "";
+  const lessonDone = isComplete(currentSlug);
+
+  // The on-this-page contents live on the desktop rail only: in-page anchors
+  // inside the mobile drawer would leave it open over the content.
+  const showToc = !drawer && headings.length > 0;
+  const activeId = useActiveHeading(showToc ? headings.map((h) => h.id) : []);
 
   let counter = 0;
 
@@ -38,8 +129,15 @@ export function CourseSidebar({
         <span aria-hidden>←</span> {courseTitle}
       </Link>
 
+      {current && (
+        <p className="label mt-3 text-[0.56rem] text-faint">
+          Lesson {current.index + 1} of {current.total} · {current.readingTime}{" "}
+          min
+        </p>
+      )}
+
       {/* Compact progress: a hairline bar with the count tucked beside it. */}
-      <div className="mt-4 flex items-center gap-2.5">
+      <div className="mt-3 flex items-center gap-2.5">
         <div className="h-1 flex-1 overflow-hidden rounded-full bg-line">
           <div
             className="h-full rounded-full bg-accent transition-[width] duration-500"
@@ -51,60 +149,125 @@ export function CourseSidebar({
         </span>
       </div>
 
-      <nav aria-label="Guide contents" className="mt-7 space-y-6">
-        {sections.map((section) => (
-          <div key={section.name}>
-            <p className="label mb-1.5 text-[0.58rem] text-faint">
-              {section.name}
-            </p>
-            <ul className="-mx-2">
-              {section.lessons.map((lesson) => {
-                const number = ++counter;
-                const href = `/learn/${courseSlug}/${lesson.slug}`;
-                const active = pathname === href;
-                const finished = isComplete(lesson.slug);
-                return (
-                  <li key={lesson.slug}>
-                    <Link
-                      href={href}
-                      aria-current={active ? "page" : undefined}
-                      className={`group relative flex items-baseline gap-2.5 rounded-md leading-snug transition-colors ${
-                        drawer ? "px-2.5 py-2.5 text-[0.9rem]" : "px-2 py-1.5 text-[0.8rem]"
-                      } ${
-                        active
-                          ? "bg-surface text-ink"
-                          : "text-muted hover:bg-surface/60 hover:text-ink"
-                      }`}
-                    >
-                      {active && (
-                        <span
-                          aria-hidden
-                          className={`absolute left-0 w-0.5 rounded-full bg-accent ${
-                            drawer ? "inset-y-2" : "inset-y-1.5"
-                          }`}
-                        />
-                      )}
-                      <span
-                        aria-hidden
-                        className={`shrink-0 tabular-nums ${
-                          drawer ? "w-5 text-[0.68rem]" : "w-5 text-[0.62rem]"
+      {showToc && (
+        <nav aria-label="On this page" className="mt-8">
+          <p className="label mb-2.5 text-[0.58rem] text-faint">On this page</p>
+          <ul>
+            {headings.map((heading) => {
+              const active = activeId === heading.id;
+              return (
+                <li key={heading.id}>
+                  <a
+                    href={`#${heading.id}`}
+                    aria-current={active ? "true" : undefined}
+                    className={`block border-l-2 py-1 text-[0.78rem] leading-snug transition-colors ${
+                      heading.depth === 3 ? "pl-5" : "pl-3"
+                    } ${
+                      active
+                        ? "border-accent font-medium text-ink"
+                        : "border-line text-muted hover:border-line-strong hover:text-ink"
+                    }`}
+                  >
+                    {heading.text}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
+
+      {exercise && (
+        <div className="mt-8">
+          <p className="label mb-2.5 text-[0.58rem] text-faint">Practice</p>
+          <Link
+            href={exercise.href}
+            className="group block rounded-md border border-line bg-surface/40 p-3 transition-colors hover:border-accent/50 hover:bg-accent/5"
+          >
+            <span className="flex items-center gap-2 text-[0.82rem] font-medium text-ink transition-colors group-hover:text-accent">
+              <ExerciseIcon /> Attempt exercise
+            </span>
+            <span className="mt-1.5 block font-mono text-[0.58rem] text-faint">
+              {exercise.questionCount} questions · {exercise.estimatedMinutes}{" "}
+              min
+            </span>
+          </Link>
+        </div>
+      )}
+
+      <nav aria-label="Guide contents" className="mt-8">
+        <p className="label mb-3 text-[0.58rem] text-faint">In this guide</p>
+        <div className="space-y-5">
+          {sections.map((section) => (
+            <div key={section.name}>
+              <p className="mb-1.5 px-2 text-[0.62rem] font-medium uppercase tracking-wider text-faint/80">
+                {section.name}
+              </p>
+              <ul className="-mx-2">
+                {section.lessons.map((lesson) => {
+                  const number = ++counter;
+                  const href = `/learn/${courseSlug}/${lesson.slug}`;
+                  const active = pathname === href;
+                  const finished = isComplete(lesson.slug);
+                  return (
+                    <li key={lesson.slug}>
+                      <Link
+                        href={href}
+                        aria-current={active ? "page" : undefined}
+                        className={`group relative flex items-baseline gap-2.5 rounded-md leading-snug transition-colors ${
+                          drawer
+                            ? "px-2.5 py-2.5 text-[0.9rem]"
+                            : "px-2 py-1.5 text-[0.8rem]"
                         } ${
-                          finished ? "text-accent" : "text-faint"
+                          active
+                            ? "bg-surface text-ink"
+                            : "text-muted hover:bg-surface/60 hover:text-ink"
                         }`}
                       >
-                        {finished ? "✓" : String(number).padStart(2, "0")}
-                      </span>
-                      <span className={active ? "font-medium" : undefined}>
-                        {lesson.title}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
+                        {active && (
+                          <span
+                            aria-hidden
+                            className={`absolute left-0 w-0.5 rounded-full bg-accent ${
+                              drawer ? "inset-y-2" : "inset-y-1.5"
+                            }`}
+                          />
+                        )}
+                        <span
+                          aria-hidden
+                          className={`shrink-0 tabular-nums ${
+                            drawer ? "w-5 text-[0.68rem]" : "w-5 text-[0.62rem]"
+                          } ${finished ? "text-accent" : "text-faint"}`}
+                        >
+                          {finished ? "✓" : String(number).padStart(2, "0")}
+                        </span>
+                        <span className={active ? "font-medium" : undefined}>
+                          {lesson.title}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
       </nav>
+
+      {current && (
+        <button
+          type="button"
+          onClick={() => setComplete(currentSlug, !lessonDone)}
+          aria-pressed={lessonDone}
+          className={`mt-8 flex w-full items-center justify-center gap-2 rounded-md border px-3 py-2 text-[0.78rem] font-medium transition-colors ${
+            lessonDone
+              ? "border-accent bg-accent text-paper"
+              : "border-line-strong text-ink hover:border-accent hover:text-accent"
+          }`}
+        >
+          <span aria-hidden>{lessonDone ? "✓" : "○"}</span>
+          {lessonDone ? "Lesson complete" : "Mark complete"}
+        </button>
+      )}
     </div>
   );
 }

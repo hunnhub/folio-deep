@@ -5,8 +5,8 @@ import {
   getAllCourseLessonParams,
   getLessonWithContext,
 } from "@/lib/courses";
-import { renderMarkdown } from "@/lib/markdown";
-import { getLessonExerciseSummary } from "@/lib/exercises";
+import { renderMarkdown, collectHeadings } from "@/lib/markdown";
+import { exerciseHref, getLessonExerciseSummary } from "@/lib/exercises";
 import { isLearnOff } from "@/lib/learn-visibility";
 import { CourseSidebar } from "@/components/course-sidebar";
 import { CourseNavDrawer } from "@/components/course-nav-drawer";
@@ -55,7 +55,21 @@ export default async function LessonPage({ params }: Props) {
 
   const { course: data, lesson: current, prev, next, index, total } = ctx;
   const exercise = getLessonExerciseSummary(course, lesson);
+  const headings = collectHeadings(current.content);
+  const sidebarExercise = exercise
+    ? {
+        href: exerciseHref(course, lesson),
+        questionCount: exercise.questionCount,
+        estimatedMinutes: exercise.estimatedMinutes,
+      }
+    : null;
   const html = await renderMarkdown(current.content);
+
+  const lessonMeta = {
+    index,
+    total,
+    readingTime: current.readingTime,
+  };
 
   const sidebar = (
     <CourseSidebar
@@ -63,6 +77,9 @@ export default async function LessonPage({ params }: Props) {
       courseTitle={data.title}
       sections={data.sections}
       lessonCount={data.lessonCount}
+      headings={headings}
+      exercise={sidebarExercise}
+      current={lessonMeta}
     />
   );
 
@@ -76,6 +93,8 @@ export default async function LessonPage({ params }: Props) {
           courseTitle={data.title}
           sections={data.sections}
           lessonCount={data.lessonCount}
+          exercise={sidebarExercise}
+          current={lessonMeta}
           variant="drawer"
         />
       </CourseNavDrawer>
