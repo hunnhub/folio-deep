@@ -1,0 +1,240 @@
+import fs from "node:fs";
+import path from "node:path";
+import type {
+  ExerciseOption,
+  ExerciseQuestion,
+  FillBlankQuestion,
+  LessonExercise,
+  LessonExerciseSummary,
+  MatchingPair,
+  MatchingQuestion,
+  MultiChoiceQuestion,
+  SingleChoiceQuestion,
+} from "./exercise-types";
+
+const COURSES_DIR = path.join(process.cwd(), "content", "courses");
+
+function isSafeSlug(slug: string): boolean {
+  return /^[a-z0-9][a-z0-9-]*$/i.test(slug);
+}
+
+function asString(value: unknown): string | undefined {
+  return typeof value === "string" && value.trim() ? value.trim() : undefined;
+}
+
+function asNumber(value: unknown): number | undefined {
+  return typeof value === "number" && Number.isFinite(value)
+    ? value
+    : undefined;
+}
+
+function asStringArray(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value.map((item) => String(item).trim()).filter(Boolean)
+    : [];
+}
+
+function normalizeOptions(value: unknown): ExerciseOption[] {
+  if (!Array.isArray(value)) return [];
+
+  return value
+    .map((option) => {
+      if (!option || typeof option !== "object") return null;
+      const raw = option as Record<string, unknown>;
+      const id = asString(raw.id);
+      const text = asString(raw.text);
+      if (!id || !text) return null;
+      const feedback = asString(raw.feedback);
+      return feedback ? { id, text, feedback } : { id, text };
+    })
+    .filter((option): option is ExerciseOption => option !== null);
+}
+
+function normalizePairs(value: unknown): MatchingPair[] {
+  if (!Array.isArray(value)) return [];
+
+  return value
+    .map((pair) => {
+      if (!pair || typeof pair !== "object") return null;
+      const raw = pair as Record<string, unknown>;
+      const id = asString(raw.id);
+      const left = asString(raw.left);
+      const right = asString(raw.right);
+      if (!id || !left || !right) return null;
+      const explanation = asString(raw.explanation);
+      return explanation
+        ? { id, left, right, explanation }
+        : { id, left, right };
+    })
+    .filter((pair): pair is MatchingPair => pair !== null);
+}
+
+function normalizeQuestion(value: unknown): ExerciseQuestion | null {
+  if (!value || typeof value !== "object") return null;
+
+  const raw = value as Record<string, unknown>;
+  const id = asString(raw.id);
+  const prompt = asString(raw.prompt);
+  const explanation = asString(raw.explanation);
+  const type = asString(raw.type);
+
+  if (!id || !prompt || !explanation) return null;
+
+  const base = {
+    id,
+    prompt,
+    explanation,
+    title: asString(raw.title),
+    context: asString(raw.context),
+    skill: asString(raw.skill),
+    points: asNumber(raw.points),
+  };
+
+  if (type === "single-choice") {
+    const options = normalizeOptions(raw.options);
+    const correctOptionId = asString(raw.correctOptionId);
+    if (!correctOptionId || !options.some((o) => o.id === correctOptionId)) {
+      return null;
+    }
+    return {
+      ...base,
+      type,
+      options,
+      correctOptionId,
+    } satisfies SingleChoiceQuestion;
+  }
+
+  if (type === "multi-choice") {
+    const options = normalizeOptions(raw.options);
+    const optionIds = new Set(options.map((option) => option.id));
+    const correctOptionIds = asStringArray(raw.correctOptionIds).filter((id) =>
+      optionIds.has(id)
+    );
+    if (correctOptionIds.length === 0) return null;
+    return {
+      ...base,
+      type,
+      options,
+      correctOptionIds,
+    } satisfies MultiChoiceQuestion;
+  }
+
+  if (type === "fill-blank") {
+    const acceptedAnswers = asStringArray(raw.acceptedAnswers);
+    if (acceptedAnswers.length === 0) return null;
+    return {
+      ...base,
+      type,
+      acceptedAnswers,
+      placeholder: asString(raw.placeholder),
+    } satisfies FillBlankQuestion;
+  }
+
+  if (type === "matching") {
+    const pairs = normalizePairs(raw.pairs);
+    if (pairs.length < 2) return null;
+    return {
+      ...base,
+      type,
+      pairs,
+    } satisfies MatchingQuestion;
+  }
+
+  return null;
+}
+
+function exercisePath(courseSlug: string, lessonSlug: string): string | null {
+  if (!isSafeSlug(courseSlug) || !isSafeSlug(lessonSlug)) return null;
+  return path.join(COURSES_DIR, courseSlug, "exercises", `${lessonSlug}.json`);
+}
+
+function normalizeExercise(
+  courseSlug: string,
+  lessonSlug: string,
+  value: unknown
+): LessonExercise | null {
+  if (!value || typeof value !== "object") return null;
+  const raw = value as Record<string, unknown>;
+
+  const title = asString(raw.title);
+  const description = asString(raw.description);
+  const level = asString(raw.level) ?? "A1";
+  const estimatedMinutes = asNumber(raw.estimatedMinutes) ?? 10;
+  const passingScorePercent = asNumber(raw.passingScorePercent) ?? 70;
+  const questions = Array.isArray(raw.questions)
+    ? raw.questions
+        .map(normalizeQuestion)
+        .filter((q): q is ExerciseQuestion => q !== null)
+    : [];
+
+  if (!title || !description || questions.length === 0) return null;
+
+  return {
+    courseSlug,
+    lessonSlug,
+    title,
+    description,
+    level,
+    estimatedMinutes,
+    timeLimitMinutes: asNumber(raw.timeLimitMinutes),
+    passingScorePercent,
+    sourceBasis: asStringArray(raw.sourceBasis),
+    questions,
+  };
+}
+
+export function getLessonExercise(
+  courseSlug: string,
+  lessonSlug: string
+): LessonExercise | null {
+  const file = exercisePath(courseSlug, lessonSlug);
+  if (!file || !fs.existsSync(file)) return null;
+
+  try {
+    const raw = JSON.parse(fs.readFileSync(file, "utf8"));
+    return normalizeExercise(courseSlug, lessonSlug, raw);
+  } catch {
+    return null;
+  }
+}
+
+export function getLessonExerciseSummary(
+  courseSlug: string,
+  lessonSlug: string
+): LessonExerciseSummary | null {
+  const exercise = getLessonExercise(courseSlug, lessonSlug);
+  if (!exercise) return null;
+
+  const { questions, ...summary } = exercise;
+  return {
+    ...summary,
+    questionCount: questions.length,
+    totalPoints: questions.reduce((sum, q) => sum + (q.points ?? 1), 0),
+  };
+}
+
+export function getAllExerciseParams(): {
+  course: string;
+  lesson: string;
+}[] {
+  if (!fs.existsSync(COURSES_DIR)) return [];
+
+  return fs
+    .readdirSync(COURSES_DIR, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && isSafeSlug(entry.name))
+    .flatMap((entry) => {
+      const exercisesDir = path.join(COURSES_DIR, entry.name, "exercises");
+      if (!fs.existsSync(exercisesDir)) return [];
+
+      return fs
+        .readdirSync(exercisesDir)
+        .filter((file) => file.endsWith(".json"))
+        .map((file) => file.replace(/\.json$/, ""))
+        .filter(isSafeSlug)
+        .map((lesson) => ({ course: entry.name, lesson }));
+    });
+}
+
+export function exerciseHref(courseSlug: string, lessonSlug: string): string {
+  return `/learn/${courseSlug}/${lessonSlug}/exercise`;
+}

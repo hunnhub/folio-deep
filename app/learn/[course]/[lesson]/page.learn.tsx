@@ -6,10 +6,12 @@ import {
   getLessonWithContext,
 } from "@/lib/courses";
 import { renderMarkdown } from "@/lib/markdown";
+import { getLessonExerciseSummary } from "@/lib/exercises";
 import { isLearnOff } from "@/lib/learn-visibility";
 import { CourseSidebar } from "@/components/course-sidebar";
 import { CourseNavDrawer } from "@/components/course-nav-drawer";
 import { LessonComplete } from "@/components/lesson-complete";
+import { ExerciseLaunchCard } from "@/components/exercises/exercise-launch-card";
 import { CodeCopyEnhancer } from "@/components/code-copy";
 import { MermaidDiagrams } from "@/components/mermaid-diagrams";
 import { ReadingProgress } from "@/components/reading-progress";
@@ -52,6 +54,7 @@ export default async function LessonPage({ params }: Props) {
   if (!ctx) notFound();
 
   const { course: data, lesson: current, prev, next, index, total } = ctx;
+  const exercise = getLessonExerciseSummary(course, lesson);
   const html = await renderMarkdown(current.content);
 
   const sidebar = (
@@ -112,6 +115,8 @@ export default async function LessonPage({ params }: Props) {
             <CodeCopyEnhancer />
             <MermaidDiagrams />
             <ArticleHighlighter storageKey={`learn/${course}/${lesson}`} />
+
+            {exercise && <ExerciseLaunchCard exercise={exercise} />}
 
             <LessonComplete
               courseSlug={data.slug}

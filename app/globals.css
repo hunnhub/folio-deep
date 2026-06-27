@@ -624,3 +624,10 @@ figure[data-rehype-pretty-code-figure]:hover .code-copy,
 .prose .highlight-flash {
   background-color: color-mix(in srgb, var(--accent) 52%, transparent);
 }
+
+body.exercise-focus > header,
+body.exercise-focus > footer,
+body:has(.exercise-focus-root) > header,
+body:has(.exercise-focus-root) > footer {
+  display: none;
+}
