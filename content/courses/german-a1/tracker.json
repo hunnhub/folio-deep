@@ -199,6 +199,20 @@
           ]
         },
         {
+          "id": "possessive-adjective-endings-accusative",
+          "title": "Possessive pronouns and adjectives in accusative",
+          "description": "Build direct-object phrases like meinen kleinen Bruder, deine neue Tasche, mein neues Buch, and meine guten Freunde.",
+          "href": "/learn/german-a1/15-possessive-adjective-endings-accusative",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Understand how possessive words and adjectives work together before accusative direct objects.",
+            "Use -en on both the possessive word and adjective for masculine accusative phrases.",
+            "Use -e for feminine adjective endings and -es for neuter adjective endings after possessive words.",
+            "Use -en for plural adjective endings after possessive words.",
+            "Compare nominative phrases like mein kleiner Bruder with accusative phrases like meinen kleinen Bruder."
+          ]
+        },
+        {
           "id": "accusative-prepositions",
           "title": "Accusative prepositions",
           "description": "Use durch, für, gegen, ohne, and um with the accusative case.",
