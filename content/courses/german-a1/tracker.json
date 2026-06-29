@@ -1,6 +1,6 @@
 {
   "title": "German A1 learning map",
-  "description": "A simple progress map for the guide, organized by German case. The Nominative lessons are ready now. Accusative and Dative are set up as the course grows.",
+  "description": "A simple progress map for the guide, organized from grammar foundations into daily German and Goethe A1 exam skills for listening, reading, writing, and speaking.",
   "storageKey": "course-topic-progress:german-a1",
   "groups": [
     {
@@ -138,6 +138,86 @@
       ]
     },
     {
+      "id": "questions-word-order",
+      "title": "Questions and Word Order",
+      "summary": "Sentence patterns for asking, answering, negating, and making simple requests.",
+      "accent": "#5f6f1f",
+      "topics": [
+        {
+          "id": "verb-second-word-order",
+          "title": "Verb-second word order",
+          "description": "Build clear A1 statements where the conjugated verb stays in the second position.",
+          "status": "Planned.",
+          "objectives": [
+            "Understand the basic German statement pattern: subject + verb + rest.",
+            "Keep the conjugated verb in position 2 after short time or place phrases.",
+            "Read simple everyday sentences without losing the main verb.",
+            "Avoid English word order when a sentence starts with heute, morgen, or hier."
+          ]
+        },
+        {
+          "id": "yes-no-and-w-questions",
+          "title": "Yes/no and W-questions",
+          "description": "Ask and answer beginner questions with wer, wie, wo, woher, wohin, was, wann, and wie viel.",
+          "status": "Planned.",
+          "objectives": [
+            "Form yes/no questions by putting the verb first.",
+            "Ask for name, origin, address, time, price, and place with common W-question words.",
+            "Answer short Goethe A1-style personal questions in complete simple sentences.",
+            "Recognize question words in listening and reading tasks."
+          ]
+        },
+        {
+          "id": "negation-nicht-kein",
+          "title": "Negation with nicht and kein",
+          "description": "Say not, no, and not any in simple A1 sentences.",
+          "status": "Planned.",
+          "objectives": [
+            "Use kein before nouns where English says no or not a.",
+            "Use nicht for simple verbs, adjectives, and fixed phrases.",
+            "Compare Ich habe ein Buch with Ich habe kein Buch.",
+            "Avoid mixing nicht and kein in the same simple noun phrase."
+          ]
+        },
+        {
+          "id": "modal-verbs-and-moechten",
+          "title": "Modal verbs and möchten",
+          "description": "Use kann, muss, will, and möchte with an infinitive for ability, need, wants, and polite requests.",
+          "status": "Planned.",
+          "objectives": [
+            "Match ich, du, er/sie/es, wir, ihr, and sie/Sie with common modal forms.",
+            "Put the action verb at the end in sentences such as Ich möchte Kaffee trinken.",
+            "Use können for ability and möchten for polite requests.",
+            "Build short exam-useful sentences about plans, needs, and appointments."
+          ]
+        },
+        {
+          "id": "separable-verbs-daily-routine",
+          "title": "Separable verbs and daily routine",
+          "description": "Use common separable verbs such as aufstehen, einkaufen, anrufen, and mitkommen in present tense.",
+          "status": "Planned.",
+          "objectives": [
+            "Understand that the prefix often moves to the end in a main sentence.",
+            "Use daily routine verbs in short A1 sentences.",
+            "Recognize separable verbs in short messages and schedules.",
+            "Avoid keeping the whole infinitive together in normal present-tense statements."
+          ]
+        },
+        {
+          "id": "polite-requests-and-imperatives",
+          "title": "Polite requests and imperatives",
+          "description": "Understand simple instructions and make short requests with bitte, koennen, and imperative forms.",
+          "status": "Planned.",
+          "objectives": [
+            "Understand classroom and exam instructions such as lesen Sie, hören Sie, and schreiben Sie.",
+            "Make polite requests like Können Sie mir helfen?",
+            "Use simple du, ihr, and Sie command patterns at A1 level.",
+            "Respond to requests with Ja, gern, Bitte, Danke, and Entschuldigung."
+          ]
+        }
+      ]
+    },
+    {
       "id": "accusative",
       "title": "Accusative",
       "summary": "The direct object case for the noun an action lands on.",
@@ -215,12 +295,14 @@
         {
           "id": "accusative-prepositions",
           "title": "Accusative prepositions",
-          "description": "Use durch, für, gegen, ohne, and um with the accusative case.",
-          "status": "Planned.",
+          "description": "Use durch, für, gegen, ohne, and um with accusative articles and pronouns.",
+          "href": "/learn/german-a1/15-accusative-prepositions",
+          "status": "Lesson and exercise ready.",
           "objectives": [
             "Learn the common prepositions that always take the accusative.",
-            "Use für and ohne with accusative articles and pronouns.",
-            "Build short phrases like für dich and ohne den Mann."
+            "Use für, ohne, durch, gegen, and um with accusative articles.",
+            "Build short phrases like für dich, ohne den Schlüssel, and um den Tisch.",
+            "Choose accusative pronouns after these prepositions, such as mich, dich, ihn, uns, and euch."
           ]
         }
       ]
@@ -228,7 +310,7 @@
     {
       "id": "dative",
       "title": "Dative",
-      "summary": "The indirect object case for the receiver of an action.",
+      "summary": "The receiver case, common dative prepositions, and simple place phrases.",
       "accent": "#6a4aa0",
       "topics": [
         {
@@ -265,6 +347,30 @@
             "Use mit and zu with dative articles and pronouns.",
             "Build short phrases like mit dem Bus and zu der Schule."
           ]
+        },
+        {
+          "id": "dative-everyday-verbs",
+          "title": "Dative verbs in everyday sentences",
+          "description": "Use common A1 verbs and phrases that need a dative person, such as helfen, danken, gefallen, and es geht mir.",
+          "status": "Planned.",
+          "objectives": [
+            "Use mir, dir, ihm, ihr, uns, euch, and Ihnen with selected beginner verbs.",
+            "Say how someone is doing with Mir geht es gut and Wie geht es dir?",
+            "Build short sentences such as Ich helfe dir and Das gefaellt mir.",
+            "Avoid treating every English object as accusative in German."
+          ]
+        },
+        {
+          "id": "place-phrases-wo-wohin",
+          "title": "Place phrases with wo and wohin",
+          "description": "Use simple location and direction phrases with in, an, auf, bei, zu, and nach.",
+          "status": "Planned.",
+          "objectives": [
+            "Ask where something is with wo and where someone is going with wohin.",
+            "Use dative for simple locations such as in der Schule and auf dem Tisch.",
+            "Use direction phrases such as zur Schule, nach Hause, and in den Park.",
+            "Keep the lesson A1-sized by practicing common fixed phrases first."
+          ]
         }
       ]
     },
@@ -286,22 +392,272 @@
           ]
         },
         {
-          "id": "numbers-time",
-          "title": "Numbers, dates, and time",
-          "description": "Build the number and time vocabulary needed for A1 tasks.",
+          "id": "alphabet-and-spelling",
+          "title": "Alphabet and spelling",
+          "description": "Spell names, addresses, email words, and short personal details clearly.",
           "status": "Planned.",
           "objectives": [
-            "Count and recognize common numbers.",
-            "Talk about simple dates and times.",
-            "Use numbers in phone, price, and schedule examples."
+            "Recognize the German alphabet and common letter sounds.",
+            "Spell your first name, family name, city, and email address.",
+            "Understand beginner prompts such as Wie schreibt man das? and Buchstabieren Sie bitte.",
+            "Practice letters and numbers together for forms and phone details."
+          ]
+        },
+        {
+          "id": "personal-details-and-forms",
+          "title": "Personal details and forms",
+          "description": "Give and understand basic information such as name, age, origin, address, phone number, and email.",
+          "status": "Planned.",
+          "objectives": [
+            "Introduce yourself with name, age, country, city, language, and job or study.",
+            "Fill simple A1 forms with personal information.",
+            "Ask for another person's address, phone number, and email.",
+            "Read short personal profiles and registration details."
+          ]
+        },
+        {
+          "id": "numbers-in-german",
+          "title": "Numbers in German",
+          "description": "Recognize and build German numbers from zero to one hundred, including patterns like einundzwanzig and siebenundsechzig.",
+          "href": "/learn/german-a1/16-numbers-in-german",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Recognize German numbers from 0 to 20.",
+            "Learn the tens from zwanzig to neunzig.",
+            "Build two-digit numbers with the ones + und + tens pattern.",
+            "Avoid common spelling mistakes such as einsundzwanzig, sechszehn, and siebenzig.",
+            "Read simple hundreds and phone numbers in beginner contexts."
+          ]
+        },
+        {
+          "id": "dates-and-time",
+          "title": "Dates and time",
+          "description": "Use numbers in simple dates, clock times, appointments, and schedules.",
+          "status": "Planned.",
+          "objectives": [
+            "Say simple clock times and appointment times.",
+            "Recognize dates in short A1 messages.",
+            "Use numbers with everyday schedule words."
+          ]
+        },
+        {
+          "id": "days-months-and-schedules",
+          "title": "Days, months, and schedules",
+          "description": "Talk about weekdays, months, dates, opening hours, and simple calendar plans.",
+          "status": "Planned.",
+          "objectives": [
+            "Use weekdays and months in simple plans.",
+            "Read opening hours, appointment cards, and short schedules.",
+            "Say when something happens with am Montag, im Mai, and um acht Uhr.",
+            "Understand simple exam listening items about times and dates."
+          ]
+        },
+        {
+          "id": "family-and-people",
+          "title": "Family and people",
+          "description": "Describe family members, friends, age, marital status, and simple personal relationships.",
+          "status": "Planned.",
+          "objectives": [
+            "Name close family members and common people words.",
+            "Use simple possessive phrases for my mother, his brother, and our children.",
+            "Describe people with A1 adjectives such as alt, jung, nett, gross, and klein.",
+            "Answer personal questions about family in short spoken sentences."
+          ]
+        },
+        {
+          "id": "home-and-living",
+          "title": "Home and living",
+          "description": "Talk about rooms, furniture, address, rent, and simple living situations.",
+          "status": "Planned.",
+          "objectives": [
+            "Name common rooms and household objects with articles.",
+            "Describe where you live using simple location phrases.",
+            "Read short housing ads and address details.",
+            "Ask and answer basic questions about an apartment or room."
+          ]
+        },
+        {
+          "id": "food-shopping-prices",
+          "title": "Food, shopping, and prices",
+          "description": "Use A1 words for food, shops, quantities, prices, and polite buying phrases.",
+          "status": "Planned.",
+          "objectives": [
+            "Name common food, drink, shops, and shopping objects.",
+            "Ask for a price and understand simple euro amounts.",
+            "Use ich möchte, bitte, danke, and numbers in buying situations.",
+            "Read short signs, offers, and shopping notes."
+          ]
+        },
+        {
+          "id": "work-school-and-daily-routine",
+          "title": "Work, school, and daily routine",
+          "description": "Talk about jobs, school, courses, common activities, and a simple day.",
+          "status": "Planned.",
+          "objectives": [
+            "Name common A1 jobs, school words, and course words.",
+            "Describe a simple daily routine with present-tense verbs.",
+            "Use time phrases such as morgens, mittags, abends, heute, and morgen.",
+            "Read short messages about work, school, and appointments."
+          ]
+        },
+        {
+          "id": "travel-directions-transport",
+          "title": "Travel, directions, and transport",
+          "description": "Understand basic transport words, directions, addresses, tickets, and travel times.",
+          "status": "Planned.",
+          "objectives": [
+            "Name common transport words such as Bus, Bahn, Zug, Auto, and Fahrrad.",
+            "Ask where something is and how to get there with simple phrases.",
+            "Read simple station signs, platform details, and travel times.",
+            "Use nach, zu, in, links, rechts, geradeaus, and umsteigen in A1-sized contexts."
+          ]
+        },
+        {
+          "id": "free-time-hobbies-invitations",
+          "title": "Free time, hobbies, and invitations",
+          "description": "Talk about hobbies, weekend plans, invitations, likes, dislikes, and simple replies.",
+          "status": "Planned.",
+          "objectives": [
+            "Name common hobbies and free-time activities.",
+            "Use gern, nicht gern, and lieber in short sentences.",
+            "Invite someone and accept or decline politely.",
+            "Write and understand short messages about meeting times and plans."
+          ]
+        },
+        {
+          "id": "weather-seasons-clothing",
+          "title": "Weather, seasons, and clothing",
+          "description": "Use simple weather, season, color, and clothing words in everyday A1 contexts.",
+          "status": "Planned.",
+          "objectives": [
+            "Understand basic weather words and seasons.",
+            "Name common clothes and colors with articles.",
+            "Use simple descriptions such as Es ist kalt and Die Jacke ist blau.",
+            "Read short weather, clothing, and shopping contexts."
+          ]
+        },
+        {
+          "id": "health-and-appointments",
+          "title": "Health and appointments",
+          "description": "Use simple body, health, doctor, and appointment phrases without going beyond A1.",
+          "status": "Planned.",
+          "objectives": [
+            "Name common body and health words.",
+            "Say simple problems such as Ich habe Kopfschmerzen and Mir geht es nicht gut.",
+            "Make or understand a short appointment message.",
+            "Use polite phrases at a reception, pharmacy, or doctor's office."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exam-skills",
+      "title": "Goethe A1 Exam Skills",
+      "summary": "Start Deutsch 1-focused practice for listening, reading, writing, and speaking.",
+      "accent": "#7a3f72",
+      "topics": [
+        {
+          "id": "start-deutsch-1-orientation",
+          "title": "Start Deutsch 1 exam orientation",
+          "description": "Understand the adult Goethe-Zertifikat A1: Start Deutsch 1 structure before doing mock practice.",
+          "status": "Planned.",
+          "objectives": [
+            "Know that the exam checks listening, reading, writing, and speaking.",
+            "Understand that the official sample uses Hören, Lesen, Schreiben, and Sprechen sections.",
+            "Use official practice PDFs, audio, solutions, and the vocabulary list as reference points.",
+            "Build a personal weak-skill checklist after each practice attempt."
+          ]
+        },
+        {
+          "id": "hoeren-key-information",
+          "title": "Hören: key information",
+          "description": "Practice listening for numbers, prices, times, days, places, names, and simple decisions in short conversations and announcements.",
+          "status": "Planned.",
+          "objectives": [
+            "Identify key information in short everyday conversations.",
+            "Recognize public announcements, phone messages, and short service situations.",
+            "Practice true/false and multiple-choice listening tasks without translating every word.",
+            "Train number, time, date, and price recognition under time pressure."
+          ]
+        },
+        {
+          "id": "lesen-signs-ads-messages",
+          "title": "Lesen: signs, ads, and messages",
+          "description": "Read short emails, notices, ads, websites, signs, schedules, and service information.",
+          "status": "Planned.",
+          "objectives": [
+            "Find specific information in short personal messages.",
+            "Choose the right notice, ad, or website for a simple need.",
+            "Understand signs and public information at school, shops, stations, and offices.",
+            "Practice true/false and matching-style reading tasks."
+          ]
+        },
+        {
+          "id": "schreiben-forms-short-message",
+          "title": "Schreiben: forms and short messages",
+          "description": "Fill simple forms and write a short personal message with greeting, reason, questions or requests, and closing.",
+          "status": "Planned.",
+          "objectives": [
+            "Fill missing details in a simple form using personal and travel information.",
+            "Write about 30 beginner-friendly words for a short message.",
+            "Include a suitable greeting and closing.",
+            "Answer all bullet points with simple, understandable sentences."
+          ]
+        },
+        {
+          "id": "sprechen-teil-1-introduce-yourself",
+          "title": "Sprechen Teil 1: introduce yourself",
+          "description": "Prepare a short self-introduction and answer basic follow-up questions about spelling and numbers.",
+          "status": "Planned.",
+          "objectives": [
+            "Introduce yourself with name, country, city, languages, job or study, and hobby.",
+            "Spell your first name, family name, city, or street.",
+            "Say phone, mobile, house, postal-code, and simple ID-style numbers clearly.",
+            "Answer personal questions calmly in one or two short sentences."
+          ]
+        },
+        {
+          "id": "sprechen-teil-2-ask-give-information",
+          "title": "Sprechen Teil 2: ask and give information",
+          "description": "Ask and answer simple topic-card questions about familiar themes such as shopping, family, food, and free time.",
+          "status": "Planned.",
+          "objectives": [
+            "Build simple questions from a topic word and a card word.",
+            "Answer another learner's question with short, relevant information.",
+            "Use polite repair phrases when you do not understand.",
+            "Practice two everyday themes per run, like the official speaking format."
+          ]
+        },
+        {
+          "id": "sprechen-teil-3-requests-responses",
+          "title": "Sprechen Teil 3: requests and responses",
+          "description": "Make everyday requests and respond with simple yes, no, apology, or offer phrases.",
+          "status": "Planned.",
+          "objectives": [
+            "Form a short request from an everyday object or situation.",
+            "Respond with Ja, gern, Natürlich, Leider nicht, or Entschuldigung.",
+            "Use bitte naturally in requests and responses.",
+            "Practice gestures and simple spoken repair without relying on English."
+          ]
+        },
+        {
+          "id": "full-a1-mock-and-error-review",
+          "title": "Full A1 mock test and error review",
+          "description": "Combine original A1-style tasks into timed mock practice and turn mistakes into focused review topics.",
+          "status": "Planned.",
+          "objectives": [
+            "Complete listening, reading, writing, and speaking practice in one sitting.",
+            "Review wrong answers by topic: numbers, articles, questions, vocabulary, or task strategy.",
+            "Rewrite weak writing answers with clearer A1 sentences.",
+            "Repeat speaking cards until answers are understandable, short, and calm."
           ]
         }
       ]
     },
     {
       "id": "practice",
-      "title": "Practice",
-      "summary": "Short exercises, review prompts, and learner-friendly checks.",
+      "title": "Review and Mixed Practice",
+      "summary": "Short drills, mixed reviews, and learner-friendly checks for long-term retention.",
       "accent": "#3a6b8a",
       "topics": [
         {
@@ -324,6 +680,54 @@
             "Read simple A1 dialogues.",
             "Replace words to make your own version.",
             "Practice grammar inside real beginner sentences."
+          ]
+        },
+        {
+          "id": "mixed-case-review",
+          "title": "Mixed nominative, accusative, and dative review",
+          "description": "Compare who does the action, what receives the action, and who receives something.",
+          "status": "Planned.",
+          "objectives": [
+            "Identify subject, direct object, and indirect object in short A1 sentences.",
+            "Choose articles and pronouns across nominative, accusative, and dative.",
+            "Use short explanations instead of memorizing disconnected tables.",
+            "Review common mistakes from earlier grammar lessons."
+          ]
+        },
+        {
+          "id": "verb-form-review",
+          "title": "Verb form review",
+          "description": "Review sein, haben, regular verbs, modal verbs, separable verbs, and question patterns together.",
+          "status": "Planned.",
+          "objectives": [
+            "Choose the correct verb form for each subject pronoun.",
+            "Build short statements, yes/no questions, and W-questions.",
+            "Use modal verb plus infinitive patterns.",
+            "Spot missing or extra verbs in simple learner sentences."
+          ]
+        },
+        {
+          "id": "a1-vocabulary-spaced-review",
+          "title": "A1 vocabulary spaced review",
+          "description": "Review official-theme beginner vocabulary in small sets instead of large memorization dumps.",
+          "status": "Planned.",
+          "objectives": [
+            "Review nouns with articles and useful example phrases.",
+            "Group words by exam-relevant themes such as family, shopping, living, travel, and appointments.",
+            "Practice active recall from English to German and German to meaning.",
+            "Mark words for retry when they block listening, reading, writing, or speaking."
+          ]
+        },
+        {
+          "id": "personal-error-log",
+          "title": "Personal error log",
+          "description": "Turn repeated mistakes into a small weekly correction plan.",
+          "status": "Planned.",
+          "objectives": [
+            "Record frequent article, word order, verb, number, spelling, and vocabulary errors.",
+            "Write one corrected example for each mistake.",
+            "Choose the next lesson or drill based on repeated errors.",
+            "Retest weak points after a short delay."
           ]
         }
       ]

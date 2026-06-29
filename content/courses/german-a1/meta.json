@@ -1,13 +1,15 @@
 {
   "title": "German A1 Language Guide",
-  "description": "A beginner-friendly German guide for A1 learners, written in plain English with small examples, clear grammar patterns, and room to grow into vocabulary, practice, listening, speaking, and review lessons.",
+  "description": "A beginner-friendly German guide for A1 learners, written in plain English with small examples, clear grammar patterns, everyday vocabulary, and Goethe A1 exam practice for listening, reading, writing, and speaking.",
   "cover": "/learn/german-a1/cover.webp",
   "sections": [
     "Nominative",
     "Verbs and Sentence Basics",
+    "Questions and Word Order",
     "Accusative",
     "Dative",
     "Vocabulary and Daily German",
+    "Goethe A1 Exam Skills",
     "Practice"
   ]
 }

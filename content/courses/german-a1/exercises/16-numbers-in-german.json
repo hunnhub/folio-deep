@@ -1,0 +1,858 @@
+{
+  "title": "Numbers in German Practice",
+  "description": "A focused A1 exercise for recognizing and building German numbers from 0 to 100, with a first look at hundreds and phone-number reading.",
+  "level": "A1",
+  "estimatedMinutes": 14,
+  "timeLimitMinutes": 12,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level number practice for recognition, spelling patterns, and everyday number contexts.",
+    "No exam or textbook questions were copied."
+  ],
+  "glossary": [
+    { "term": "Zahl", "meaning": "number" },
+    { "term": "Nummer", "meaning": "number, such as a phone or address number" },
+    { "term": "Telefonnummer", "meaning": "phone number" },
+    { "term": "Hausnummer", "meaning": "house number" },
+    { "term": "Preis", "meaning": "price" },
+    { "term": "Alter", "meaning": "age" },
+    { "term": "Euro", "meaning": "euro" },
+    { "term": "Cent", "meaning": "cent" },
+    { "term": "und", "meaning": "and" },
+    { "term": "null", "meaning": "zero" },
+    { "term": "eins", "meaning": "one" },
+    { "term": "ein", "meaning": "one inside a larger number, as in einundzwanzig" },
+    { "term": "zwei", "meaning": "two" },
+    { "term": "drei", "meaning": "three" },
+    { "term": "vier", "meaning": "four" },
+    { "term": "fünf", "meaning": "five" },
+    { "term": "sechs", "meaning": "six" },
+    { "term": "sieben", "meaning": "seven" },
+    { "term": "acht", "meaning": "eight" },
+    { "term": "neun", "meaning": "nine" },
+    { "term": "zehn", "meaning": "ten" },
+    { "term": "elf", "meaning": "eleven" },
+    { "term": "zwölf", "meaning": "twelve" },
+    { "term": "sechzehn", "meaning": "sixteen" },
+    { "term": "siebzehn", "meaning": "seventeen" },
+    { "term": "zwanzig", "meaning": "twenty" },
+    { "term": "dreißig", "meaning": "thirty" },
+    { "term": "sechzig", "meaning": "sixty" },
+    { "term": "siebzig", "meaning": "seventy" },
+    { "term": "hundert", "meaning": "hundred" },
+    { "term": "tausend", "meaning": "thousand" }
+  ],
+  "questions": [
+    {
+      "id": "q01-null",
+      "type": "single-choice",
+      "skill": "Basic numbers",
+      "title": "Recognize zero",
+      "context": "You see the German number word null.",
+      "prompt": "What number is null?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0",
+          "feedback": "Correct. Null means zero."
+        },
+        {
+          "id": "b",
+          "text": "1",
+          "feedback": "One is eins."
+        },
+        {
+          "id": "c",
+          "text": "9",
+          "feedback": "Nine is neun."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Null is the German word for 0."
+    },
+    {
+      "id": "q02-match-0-5",
+      "type": "matching",
+      "skill": "Basic number recognition",
+      "title": "Match small numbers",
+      "context": "Match each digit to the German word.",
+      "prompt": "Choose the matching German number word.",
+      "pairs": [
+        {
+          "id": "one",
+          "left": "1",
+          "right": "eins",
+          "explanation": "1 is eins."
+        },
+        {
+          "id": "two",
+          "left": "2",
+          "right": "zwei",
+          "explanation": "2 is zwei."
+        },
+        {
+          "id": "four",
+          "left": "4",
+          "right": "vier",
+          "explanation": "4 is vier."
+        },
+        {
+          "id": "five",
+          "left": "5",
+          "right": "fünf",
+          "explanation": "5 is fünf."
+        }
+      ],
+      "explanation": "The first numbers are memory words: eins, zwei, drei, vier, fünf."
+    },
+    {
+      "id": "q03-eleven",
+      "type": "fill-blank",
+      "skill": "Numbers 11 and 12",
+      "title": "Write eleven",
+      "context": "You count past ten.",
+      "prompt": "11 = ___",
+      "placeholder": "Type elf",
+      "acceptedAnswers": ["elf"],
+      "explanation": "11 is elf. 12 is zwölf."
+    },
+    {
+      "id": "q04-fifteen",
+      "type": "single-choice",
+      "skill": "Teen numbers",
+      "title": "Choose fifteen",
+      "context": "Most teen numbers use a small number plus zehn.",
+      "prompt": "Which German word means 15?",
+      "options": [
+        {
+          "id": "a",
+          "text": "fünfzehn",
+          "feedback": "Correct. 15 is fünfzehn."
+        },
+        {
+          "id": "b",
+          "text": "fünfzig",
+          "feedback": "Fünfzig means 50, not 15."
+        },
+        {
+          "id": "c",
+          "text": "vierzehn",
+          "feedback": "Vierzehn means 14."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "15 is built from fünf plus zehn: fünfzehn."
+    },
+    {
+      "id": "q05-sixteen",
+      "type": "single-choice",
+      "skill": "Short teen forms",
+      "title": "Choose sixteen",
+      "context": "Sechs becomes shorter in 16.",
+      "prompt": "Which spelling is correct for 16?",
+      "options": [
+        {
+          "id": "a",
+          "text": "sechszehn",
+          "feedback": "This keeps the full sechs. The correct form drops the s."
+        },
+        {
+          "id": "b",
+          "text": "sechzehn",
+          "feedback": "Correct. 16 is sechzehn."
+        },
+        {
+          "id": "c",
+          "text": "sechzig",
+          "feedback": "Sechzig means 60."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "16 is sechzehn, not sechszehn."
+    },
+    {
+      "id": "q06-seventeen",
+      "type": "single-choice",
+      "skill": "Short teen forms",
+      "title": "Choose seventeen",
+      "context": "Sieben becomes shorter in 17.",
+      "prompt": "Which spelling is correct for 17?",
+      "options": [
+        {
+          "id": "a",
+          "text": "siebenzehn",
+          "feedback": "This keeps the full sieben. The correct form drops en."
+        },
+        {
+          "id": "b",
+          "text": "siebzehn",
+          "feedback": "Correct. 17 is siebzehn."
+        },
+        {
+          "id": "c",
+          "text": "siebzig",
+          "feedback": "Siebzig means 70."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "17 is siebzehn, not siebenzehn."
+    },
+    {
+      "id": "q07-match-tens",
+      "type": "matching",
+      "skill": "Tens",
+      "title": "Match tens",
+      "context": "Match each tens number to the German word.",
+      "prompt": "Choose the correct tens word.",
+      "pairs": [
+        {
+          "id": "twenty",
+          "left": "20",
+          "right": "zwanzig",
+          "explanation": "20 is zwanzig."
+        },
+        {
+          "id": "thirty",
+          "left": "30",
+          "right": "dreißig",
+          "explanation": "30 is dreißig."
+        },
+        {
+          "id": "forty",
+          "left": "40",
+          "right": "vierzig",
+          "explanation": "40 is vierzig."
+        },
+        {
+          "id": "fifty",
+          "left": "50",
+          "right": "fünfzig",
+          "explanation": "50 is fünfzig."
+        }
+      ],
+      "explanation": "The tens are memory words, often ending in -zig. Dreißig is the special 30 word."
+    },
+    {
+      "id": "q08-thirty",
+      "type": "fill-blank",
+      "skill": "Tens spelling",
+      "title": "Write thirty",
+      "context": "30 has a special spelling with ß.",
+      "prompt": "30 = ___",
+      "placeholder": "Type dreißig",
+      "acceptedAnswers": ["dreißig", "dreissig"],
+      "explanation": "30 is dreißig. In German spelling, use ß; dreissig is accepted here if your keyboard is limited."
+    },
+    {
+      "id": "q09-twenty-one",
+      "type": "single-choice",
+      "skill": "Compound number order",
+      "title": "Build twenty-one",
+      "context": "German says one-and-twenty.",
+      "prompt": "Which German word means 21?",
+      "options": [
+        {
+          "id": "a",
+          "text": "zwanzigundeins",
+          "feedback": "This follows English order. German puts the one first."
+        },
+        {
+          "id": "b",
+          "text": "einsundzwanzig",
+          "feedback": "Inside a larger number, eins becomes ein before und."
+        },
+        {
+          "id": "c",
+          "text": "einundzwanzig",
+          "feedback": "Correct. 21 is einundzwanzig."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "German builds 21 as ein + und + zwanzig: einundzwanzig."
+    },
+    {
+      "id": "q10-twenty-four",
+      "type": "fill-blank",
+      "skill": "Compound number building",
+      "title": "Write twenty-four",
+      "context": "Use ones + und + tens.",
+      "prompt": "24 = ___",
+      "placeholder": "Type vierundzwanzig",
+      "acceptedAnswers": ["vierundzwanzig"],
+      "explanation": "24 is vier + und + zwanzig: vierundzwanzig."
+    },
+    {
+      "id": "q11-match-compounds",
+      "type": "matching",
+      "skill": "Compound number recognition",
+      "title": "Match compound numbers",
+      "context": "Look for the ones word before und.",
+      "prompt": "Choose the matching number.",
+      "pairs": [
+        {
+          "id": "twenty-two",
+          "left": "zweiundzwanzig",
+          "right": "22",
+          "explanation": "Zwei + zwanzig means 22."
+        },
+        {
+          "id": "thirty-five",
+          "left": "fünfunddreißig",
+          "right": "35",
+          "explanation": "Fünf + dreißig means 35."
+        },
+        {
+          "id": "forty-eight",
+          "left": "achtundvierzig",
+          "right": "48",
+          "explanation": "Acht + vierzig means 48."
+        },
+        {
+          "id": "fifty-nine",
+          "left": "neunundfünfzig",
+          "right": "59",
+          "explanation": "Neun + fünfzig means 59."
+        }
+      ],
+      "explanation": "For 21 to 99, read the ones first, then the tens."
+    },
+    {
+      "id": "q12-correct-order",
+      "type": "multi-choice",
+      "skill": "Compound number order",
+      "title": "Choose correct German numbers",
+      "context": "Select the words that use correct German order and spelling.",
+      "prompt": "Which number words are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "dreiundvierzig",
+          "feedback": "Correct. 43 is three-and-forty."
+        },
+        {
+          "id": "b",
+          "text": "vierzigunddrei",
+          "feedback": "This follows English order. German uses dreiundvierzig."
+        },
+        {
+          "id": "c",
+          "text": "einunddreißig",
+          "feedback": "Correct. 31 uses ein before und."
+        },
+        {
+          "id": "d",
+          "text": "sechsundsiebzig",
+          "feedback": "Correct. 76 is sechs + und + siebzig."
+        }
+      ],
+      "correctOptionIds": ["a", "c", "d"],
+      "explanation": "Correct compound numbers use ones + und + tens, and 1 becomes ein inside the number."
+    },
+    {
+      "id": "q13-sixty-seven",
+      "type": "single-choice",
+      "skill": "Compound number recognition",
+      "title": "Choose sixty-seven",
+      "context": "Be careful with sechzig and siebzig.",
+      "prompt": "Which German word means 67?",
+      "options": [
+        {
+          "id": "a",
+          "text": "siebenundsechzig",
+          "feedback": "Correct. 67 is seven-and-sixty."
+        },
+        {
+          "id": "b",
+          "text": "sechsundsiebzig",
+          "feedback": "This means 76, not 67."
+        },
+        {
+          "id": "c",
+          "text": "siebenundsiebzig",
+          "feedback": "This means 77."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "67 is sieben + und + sechzig: siebenundsechzig."
+    },
+    {
+      "id": "q14-one-hundred",
+      "type": "fill-blank",
+      "skill": "Hundreds",
+      "title": "Write one hundred",
+      "context": "German can use hundert or einhundert for 100.",
+      "prompt": "100 = ___",
+      "placeholder": "Type hundert",
+      "acceptedAnswers": ["hundert", "einhundert"],
+      "explanation": "100 can be hundert or einhundert. In many simple contexts, hundert is enough."
+    },
+    {
+      "id": "q15-one-hundred-twenty-five",
+      "type": "single-choice",
+      "skill": "Hundreds with compound numbers",
+      "title": "Read 125",
+      "context": "After hundert, the final two-digit number still uses ones + und + tens.",
+      "prompt": "Which German word means 125?",
+      "options": [
+        {
+          "id": "a",
+          "text": "hundertfünfundzwanzig",
+          "feedback": "Correct. 125 is hundert + fünf + und + zwanzig."
+        },
+        {
+          "id": "b",
+          "text": "hundertzwanzigundfünf",
+          "feedback": "This follows English order for the last part. German uses fünfundzwanzig."
+        },
+        {
+          "id": "c",
+          "text": "fünfundzwanzighundert",
+          "feedback": "This puts the hundred part in the wrong place."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Build 125 as hundert + fünfundzwanzig: hundertfünfundzwanzig."
+    },
+    {
+      "id": "q16-phone-digits",
+      "type": "single-choice",
+      "skill": "Phone number reading",
+      "title": "Read a phone number",
+      "context": "Phone numbers are often read digit by digit.",
+      "prompt": "How can you read 0176 as phone digits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "null eins sieben sechs",
+          "feedback": "Correct. Phone numbers are often read digit by digit."
+        },
+        {
+          "id": "b",
+          "text": "hundertsiebenundsiebzig",
+          "feedback": "This is not a natural digit-by-digit phone reading."
+        },
+        {
+          "id": "c",
+          "text": "null siebzehn sechs",
+          "feedback": "This groups 17. The simple phone reading here is digit by digit."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "For a phone number, 0176 can be read as null eins sieben sechs."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh number-recognition and compound-building examples.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-nine",
+          "type": "single-choice",
+          "skill": "Basic numbers",
+          "title": "Recognize nine",
+          "context": "You see the German number word neun.",
+          "prompt": "What number is neun?",
+          "options": [
+            {
+              "id": "a",
+              "text": "7",
+              "feedback": "Seven is sieben."
+            },
+            {
+              "id": "b",
+              "text": "9",
+              "feedback": "Correct. Neun means 9."
+            },
+            {
+              "id": "c",
+              "text": "10",
+              "feedback": "Ten is zehn."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "9 is neun."
+        },
+        {
+          "id": "v2-q02-twelve",
+          "type": "fill-blank",
+          "skill": "Numbers 11 and 12",
+          "title": "Write twelve",
+          "context": "You count after elf.",
+          "prompt": "12 = ___",
+          "placeholder": "Type zwölf",
+          "acceptedAnswers": ["zwölf", "zwoelf"],
+          "explanation": "12 is zwölf. Zwoelf is accepted here if your keyboard is limited."
+        },
+        {
+          "id": "v2-q03-nineteen",
+          "type": "single-choice",
+          "skill": "Teen numbers",
+          "title": "Choose nineteen",
+          "context": "Use the teen pattern with neun.",
+          "prompt": "Which German word means 19?",
+          "options": [
+            {
+              "id": "a",
+              "text": "neunzehn",
+              "feedback": "Correct. 19 is neunzehn."
+            },
+            {
+              "id": "b",
+              "text": "neunzig",
+              "feedback": "Neunzig means 90."
+            },
+            {
+              "id": "c",
+              "text": "neunzeig",
+              "feedback": "This is not the correct spelling."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "19 is neun + zehn: neunzehn."
+        },
+        {
+          "id": "v2-q04-match-tens",
+          "type": "matching",
+          "skill": "Tens",
+          "title": "Match later tens",
+          "context": "Match each number to the German tens word.",
+          "prompt": "Choose the correct tens word.",
+          "pairs": [
+            {
+              "id": "sixty",
+              "left": "60",
+              "right": "sechzig",
+              "explanation": "60 is sechzig."
+            },
+            {
+              "id": "seventy",
+              "left": "70",
+              "right": "siebzig",
+              "explanation": "70 is siebzig."
+            },
+            {
+              "id": "eighty",
+              "left": "80",
+              "right": "achtzig",
+              "explanation": "80 is achtzig."
+            },
+            {
+              "id": "ninety",
+              "left": "90",
+              "right": "neunzig",
+              "explanation": "90 is neunzig."
+            }
+          ],
+          "explanation": "Sechzig and siebzig use shortened forms; achtzig and neunzig are more regular."
+        },
+        {
+          "id": "v2-q05-forty-one",
+          "type": "fill-blank",
+          "skill": "Compound number building",
+          "title": "Write forty-one",
+          "context": "Use ein, not eins, inside a larger number.",
+          "prompt": "41 = ___",
+          "placeholder": "Type einundvierzig",
+          "acceptedAnswers": ["einundvierzig"],
+          "explanation": "41 is ein + und + vierzig: einundvierzig."
+        },
+        {
+          "id": "v2-q06-sixty-eight",
+          "type": "single-choice",
+          "skill": "Compound number recognition",
+          "title": "Choose sixty-eight",
+          "context": "German puts the ones first.",
+          "prompt": "Which German word means 68?",
+          "options": [
+            {
+              "id": "a",
+              "text": "sechzigundacht",
+              "feedback": "This follows English order. German uses achtundsechzig."
+            },
+            {
+              "id": "b",
+              "text": "achtundsechzig",
+              "feedback": "Correct. 68 is eight-and-sixty."
+            },
+            {
+              "id": "c",
+              "text": "sechsundachtzig",
+              "feedback": "This means 86, not 68."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "68 is acht + und + sechzig: achtundsechzig."
+        },
+        {
+          "id": "v2-q07-correct-compounds",
+          "type": "multi-choice",
+          "skill": "Compound number order",
+          "title": "Find correct number words",
+          "context": "Choose the number words with correct German order.",
+          "prompt": "Which words are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "zweiunddreißig",
+              "feedback": "Correct. 32 is zweiunddreißig."
+            },
+            {
+              "id": "b",
+              "text": "dreißigundzwei",
+              "feedback": "This follows English order. German uses zweiunddreißig."
+            },
+            {
+              "id": "c",
+              "text": "neunundachtzig",
+              "feedback": "Correct. 89 is neunundachtzig."
+            },
+            {
+              "id": "d",
+              "text": "einundsiebzig",
+              "feedback": "Correct. 71 uses ein before und."
+            }
+          ],
+          "correctOptionIds": ["a", "c", "d"],
+          "explanation": "German compounds use ones + und + tens. For 1 inside the number, use ein."
+        },
+        {
+          "id": "v2-q08-two-hundred",
+          "type": "single-choice",
+          "skill": "Hundreds",
+          "title": "Read two hundred",
+          "context": "German uses the small number before hundert.",
+          "prompt": "Which German word means 200?",
+          "options": [
+            {
+              "id": "a",
+              "text": "zweihundert",
+              "feedback": "Correct. 200 is zweihundert."
+            },
+            {
+              "id": "b",
+              "text": "hundertzwei",
+              "feedback": "Hundertzwei means 102."
+            },
+            {
+              "id": "c",
+              "text": "zweitausend",
+              "feedback": "Zweitausend means 2000."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "200 is zwei + hundert: zweihundert."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Everyday contexts with ages, addresses, prices, and phone digits.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-age",
+          "type": "single-choice",
+          "skill": "Everyday number context",
+          "title": "Read an age",
+          "context": "A person says: Ich bin achtzehn.",
+          "prompt": "How old is the person?",
+          "options": [
+            {
+              "id": "a",
+              "text": "8",
+              "feedback": "Eight is acht. Achtzehn means 18."
+            },
+            {
+              "id": "b",
+              "text": "18",
+              "feedback": "Correct. Achtzehn means 18."
+            },
+            {
+              "id": "c",
+              "text": "80",
+              "feedback": "Eighty is achtzig."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Ich bin achtzehn means I am eighteen."
+        },
+        {
+          "id": "v3-q02-address",
+          "type": "fill-blank",
+          "skill": "Compound number building",
+          "title": "Write an address number",
+          "context": "The house number is 34.",
+          "prompt": "34 = ___",
+          "placeholder": "Type vierunddreißig",
+          "acceptedAnswers": ["vierunddreißig", "vierunddreissig"],
+          "explanation": "34 is vier + und + dreißig: vierunddreißig."
+        },
+        {
+          "id": "v3-q03-price",
+          "type": "single-choice",
+          "skill": "Price number recognition",
+          "title": "Read a price number",
+          "context": "A price tag says 56 Euro.",
+          "prompt": "Which German number word fits 56?",
+          "options": [
+            {
+              "id": "a",
+              "text": "sechsundfünfzig",
+              "feedback": "Correct. 56 is six-and-fifty."
+            },
+            {
+              "id": "b",
+              "text": "fünfzigundsechs",
+              "feedback": "This follows English order. German uses sechsundfünfzig."
+            },
+            {
+              "id": "c",
+              "text": "fünfundsechzig",
+              "feedback": "This means 65, not 56."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "56 is sechs + und + fünfzig: sechsundfünfzig."
+        },
+        {
+          "id": "v3-q04-match-contexts",
+          "type": "matching",
+          "skill": "Number recognition",
+          "title": "Match words and digits",
+          "context": "Match each German number word to the digit number.",
+          "prompt": "Choose the correct number.",
+          "pairs": [
+            {
+              "id": "twenty-seven",
+              "left": "siebenundzwanzig",
+              "right": "27",
+              "explanation": "Sieben + zwanzig means 27."
+            },
+            {
+              "id": "forty-three",
+              "left": "dreiundvierzig",
+              "right": "43",
+              "explanation": "Drei + vierzig means 43."
+            },
+            {
+              "id": "seventy-two",
+              "left": "zweiundsiebzig",
+              "right": "72",
+              "explanation": "Zwei + siebzig means 72."
+            },
+            {
+              "id": "ninety-four",
+              "left": "vierundneunzig",
+              "right": "94",
+              "explanation": "Vier + neunzig means 94."
+            }
+          ],
+          "explanation": "Break each word at und: ones first, tens second."
+        },
+        {
+          "id": "v3-q05-phone-030",
+          "type": "single-choice",
+          "skill": "Phone number reading",
+          "title": "Read phone digits",
+          "context": "You read the phone code 030.",
+          "prompt": "Which digit-by-digit reading fits 030?",
+          "options": [
+            {
+              "id": "a",
+              "text": "null drei null",
+              "feedback": "Correct. Read each phone digit separately."
+            },
+            {
+              "id": "b",
+              "text": "dreißig",
+              "feedback": "Dreißig is 30, but phone numbers are often read digit by digit."
+            },
+            {
+              "id": "c",
+              "text": "null dreißig",
+              "feedback": "This mixes digit reading and number reading."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "A phone code like 030 can be read as null drei null."
+        },
+        {
+          "id": "v3-q06-thousand",
+          "type": "fill-blank",
+          "skill": "Thousands",
+          "title": "Write one thousand",
+          "context": "German can use tausend or eintausend for 1000.",
+          "prompt": "1000 = ___",
+          "placeholder": "Type tausend",
+          "acceptedAnswers": ["tausend", "eintausend"],
+          "explanation": "1000 can be tausend or eintausend."
+        },
+        {
+          "id": "v3-q07-short-forms",
+          "type": "multi-choice",
+          "skill": "Short forms",
+          "title": "Choose correct short forms",
+          "context": "Some number words become shorter.",
+          "prompt": "Which spellings are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "sechzehn",
+              "feedback": "Correct. 16 is sechzehn."
+            },
+            {
+              "id": "b",
+              "text": "siebzehn",
+              "feedback": "Correct. 17 is siebzehn."
+            },
+            {
+              "id": "c",
+              "text": "sechzig",
+              "feedback": "Correct. 60 is sechzig."
+            },
+            {
+              "id": "d",
+              "text": "siebenzig",
+              "feedback": "70 is siebzig, not siebenzig."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Use the shortened forms sechzehn, siebzehn, sechzig, and siebzig."
+        },
+        {
+          "id": "v3-q08-one-inside-number",
+          "type": "single-choice",
+          "skill": "Ein inside compound numbers",
+          "title": "Use ein before und",
+          "context": "You want to write 91.",
+          "prompt": "Which German word is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "einsundneunzig",
+              "feedback": "Inside a larger number, eins becomes ein before und."
+            },
+            {
+              "id": "b",
+              "text": "einundneunzig",
+              "feedback": "Correct. 91 is einundneunzig."
+            },
+            {
+              "id": "c",
+              "text": "neunzigundeins",
+              "feedback": "This follows English order. German puts ein first."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "91 is ein + und + neunzig: einundneunzig."
+        }
+      ]
+    }
+  ]
+}
