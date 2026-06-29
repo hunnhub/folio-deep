@@ -94,6 +94,102 @@ function rehypeInlineLearnAssets() {
   };
 }
 
+function recallLabel(href: string): string {
+  const raw = href.slice("recall:".length).trim();
+  if (!raw) return "hidden lesson text";
+
+  try {
+    return decodeURIComponent(raw).replace(/[-_]+/g, " ");
+  } catch {
+    return raw.replace(/[-_]+/g, " ");
+  }
+}
+
+function recallIcon(): Element {
+  return {
+    type: "element",
+    tagName: "svg",
+    properties: {
+      className: ["recall-reveal__icon"],
+      viewBox: "0 0 20 20",
+      fill: "none",
+      "aria-hidden": "true",
+    },
+    children: [
+      {
+        type: "element",
+        tagName: "path",
+        properties: {
+          d: "M3.5 16.5 12 8M11.2 2.5l.6 2.1 2.1.6-2.1.6-.6 2.1-.6-2.1-2.1-.6 2.1-.6.6-2.1ZM16 8.5l.4 1.2 1.2.4-1.2.4-.4 1.2-.4-1.2-1.2-.4 1.2-.4.4-1.2Z",
+          stroke: "currentColor",
+          strokeWidth: 1.5,
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+        },
+        children: [],
+      },
+    ],
+  };
+}
+
+function rehypeRecallReveals() {
+  return (tree: HastRoot) => {
+    let count = 0;
+
+    visit(tree, "element", (node: Element, index, parent) => {
+      if (node.tagName !== "a" || !parent || typeof index !== "number") return;
+
+      const href = node.properties?.href;
+      if (typeof href !== "string" || !href.startsWith("recall:")) return;
+
+      const id = `recall-answer-${count++}`;
+      const label = recallLabel(href);
+
+      parent.children[index] = {
+        type: "element",
+        tagName: "span",
+        properties: {
+          className: ["recall-reveal"],
+          "data-revealed": "false",
+        },
+        children: [
+          {
+            type: "element",
+            tagName: "span",
+            properties: {
+              id,
+              className: ["recall-reveal__text"],
+              "aria-hidden": "true",
+            },
+            children: node.children,
+          },
+          { type: "text", value: " " },
+          {
+            type: "element",
+            tagName: "button",
+            properties: {
+              type: "button",
+              className: ["recall-reveal__button"],
+              "aria-controls": id,
+              "aria-expanded": "false",
+              "aria-label": `Reveal ${label}`,
+            },
+            children: [
+              recallIcon(),
+              {
+                type: "element",
+                tagName: "span",
+                properties: { className: ["recall-reveal__button-text"] },
+                children: [{ type: "text", value: "Reveal" }],
+              },
+            ],
+          },
+        ],
+      };
+    });
+  };
+}
+
 const prettyCodeOptions: PrettyCodeOptions = {
   // Two real Shiki themes, emitted as CSS variables so the code block
   // follows the site theme. Calm, editorial palettes, not neon.
@@ -124,6 +220,7 @@ const processor = unified()
   })
   .use(rehypeMermaid)
   .use(rehypeInlineLearnAssets)
+  .use(rehypeRecallReveals)
   .use(rehypeWrapTables)
   .use(rehypePrettyCode, prettyCodeOptions)
   .use(rehypeStringify);

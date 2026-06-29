@@ -129,9 +129,9 @@ The pattern is:
 | --- | --- | --- |
 | 21 | ein + und + zwanzig | einundzwanzig |
 | 22 | zwei + und + zwanzig | zweiundzwanzig |
-| 34 | vier + und + dreißig | vierunddreißig |
+| 34 | vier + und + dreißig | [vierunddreißig](recall:german-word-for-34) |
 | 45 | fünf + und + vierzig | fünfundvierzig |
-| 67 | sieben + und + sechzig | siebenundsechzig |
+| 67 | sieben + und + sechzig | [siebenundsechzig](recall:german-word-for-67) |
 | 98 | acht + und + neunzig | achtundneunzig |
 
 Important spelling habit:
@@ -190,9 +190,9 @@ More examples:
 | --- | --- | --- | --- |
 | 23 | drei | zwanzig | dreiundzwanzig |
 | 35 | fünf | dreißig | fünfunddreißig |
-| 48 | acht | vierzig | achtundvierzig |
+| 48 | acht | vierzig | [achtundvierzig](recall:german-word-for-48) |
 | 59 | neun | fünfzig | neunundfünfzig |
-| 72 | zwei | siebzig | zweiundsiebzig |
+| 72 | zwei | siebzig | [zweiundsiebzig](recall:german-word-for-72) |
 | 86 | sechs | achtzig | sechsundachtzig |
 
 The order may feel strange at first. That is normal. Read slowly and look for **und**.
@@ -312,17 +312,17 @@ Build the number from the pieces:
 | --- | --- | --- |
 | ein + und + zwanzig | einundzwanzig | 21 |
 | drei + und + dreißig | dreiunddreißig | 33 |
-| sechs + und + vierzig | sechsundvierzig | 46 |
-| neun + und + siebzig | neunundsiebzig | 79 |
+| sechs + und + vierzig | [sechsundvierzig](recall:german-word-for-46) | 46 |
+| neun + und + siebzig | [neunundsiebzig](recall:german-word-for-79) | 79 |
 
 Now recognize the number:
 
 | German | Number |
 | --- | --- |
 | zweiundzwanzig | 22 |
-| achtunddreißig | 38 |
+| achtunddreißig | [38](recall:number-answer-for-achtunddreissig) |
 | fünfundfünfzig | 55 |
-| vierundneunzig | 94 |
+| vierundneunzig | [94](recall:number-answer-for-vierundneunzig) |
 
 ## Quick memory box
 

@@ -16,6 +16,7 @@ import { CodeCopyEnhancer } from "@/components/code-copy";
 import { MermaidDiagrams } from "@/components/mermaid-diagrams";
 import { ReadingProgress } from "@/components/reading-progress";
 import { ArticleHighlighter } from "@/components/article-highlighter";
+import { RecallRevealEnhancer } from "@/components/recall-reveal";
 
 export const dynamicParams = false;
 
@@ -133,6 +134,7 @@ export default async function LessonPage({ params }: Props) {
             />
             <CodeCopyEnhancer />
             <MermaidDiagrams />
+            <RecallRevealEnhancer />
             <ArticleHighlighter storageKey={`learn/${course}/${lesson}`} />
 
             {exercise && <ExerciseLaunchCard exercise={exercise} />}

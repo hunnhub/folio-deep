@@ -36,7 +36,14 @@ type HLCtor = {
   event: { CREATE: string; REMOVE: string; CLICK: string };
 };
 
-const EXCEPT = ["pre", "code", ".mermaid", ".table-wrap", ".heading-anchor"];
+const EXCEPT = [
+  "pre",
+  "code",
+  ".mermaid",
+  ".table-wrap",
+  ".heading-anchor",
+  ".recall-reveal",
+];
 
 type Toolbar =
   | { mode: "create"; x: number; y: number; range: Range }

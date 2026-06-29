@@ -376,6 +376,131 @@
   word-break: break-word;
 }
 
+/* Recall reveals for lesson answers that should be tried from memory first. */
+.prose .recall-reveal {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.34em;
+  vertical-align: baseline;
+}
+
+.prose .recall-reveal__text {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  border-radius: 4px;
+  padding: 0 0.04em;
+  color: color-mix(in srgb, var(--ink) 76%, var(--paper));
+  filter: blur(0.28em);
+  opacity: 0.74;
+  text-shadow: 0 0 0.45em color-mix(in srgb, var(--ink) 42%, transparent);
+  user-select: none;
+  transition: color 0.32s ease, filter 0.46s ease, opacity 0.32s ease,
+    text-shadow 0.32s ease;
+  will-change: filter, opacity;
+}
+
+.prose .recall-reveal__text::after {
+  content: "";
+  position: absolute;
+  inset: -0.08em -0.12em;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--surface) 72%, transparent),
+    color-mix(in srgb, var(--paper) 88%, transparent)
+  );
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+}
+
+.prose .recall-reveal__button {
+  display: inline-flex;
+  min-height: 1.35rem;
+  align-items: center;
+  gap: 0.2rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  border-radius: 999px;
+  background-color: transparent;
+  background-color: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 0.72em;
+  font-weight: 620;
+  line-height: 1;
+  padding: 0.12rem 0.42rem;
+  transform: translateY(-0.08em);
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    color 0.18s ease, transform 0.18s ease;
+  white-space: nowrap;
+}
+
+.prose .recall-reveal__button:hover {
+  border-color: var(--accent);
+  background-color: transparent;
+  background-color: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent-strong);
+  transform: translateY(-0.12em);
+}
+
+.prose .recall-reveal__icon {
+  width: 0.9em;
+  height: 0.9em;
+  flex: 0 0 auto;
+}
+
+.prose .recall-reveal[data-revealed="true"] .recall-reveal__text {
+  color: inherit;
+  filter: none;
+  opacity: 1;
+  text-shadow: none;
+  user-select: text;
+}
+
+.prose .recall-reveal[data-revealed="true"] .recall-reveal__text::after {
+  animation: recall-sheen 0.7s ease-out forwards;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    transparent
+  );
+}
+
+.prose .recall-reveal[data-revealed="true"] .recall-reveal__button {
+  border-color: var(--line-strong);
+  background-color: transparent;
+  color: var(--muted);
+}
+
+@keyframes recall-sheen {
+  0% {
+    opacity: 0;
+    transform: translateX(-90%) scaleX(0.35);
+  }
+  35% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(90%) scaleX(0.65);
+  }
+}
+
+@media print {
+  .prose .recall-reveal__text {
+    color: inherit;
+    filter: none;
+    opacity: 1;
+    text-shadow: none;
+    user-select: text;
+  }
+  .prose .recall-reveal__text::after,
+  .prose .recall-reveal__button {
+    display: none;
+  }
+}
+
 .prose img {
   display: block;
   width: 100%;
