@@ -6,7 +6,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * Medium-style highlighting. Select text in an article to highlight it; the
  * highlight is saved in the browser (localStorage), restored on return, and
  * listed in a small panel. Built on `web-highlighter` for robust range
- * serialization across the DOM. Code blocks, tables and diagrams are excluded.
+ * serialization across the DOM. Code blocks and diagrams are excluded; prose
+ * tables are highlightable so readers can mark values inside them.
  */
 
 type HighlightSource = {
@@ -40,7 +41,6 @@ const EXCEPT = [
   "pre",
   "code",
   ".mermaid",
-  ".table-wrap",
   ".heading-anchor",
   ".recall-reveal",
   ".lesson-check",

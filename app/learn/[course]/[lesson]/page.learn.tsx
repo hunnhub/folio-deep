@@ -89,7 +89,7 @@ export default async function LessonPage({ params }: Props) {
     <>
       <ReadingProgress />
 
-      <CourseNavDrawer>
+      <CourseNavDrawer position={{ index, total }}>
         <CourseSidebar
           courseSlug={data.slug}
           courseTitle={data.title}

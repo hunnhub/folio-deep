@@ -717,12 +717,24 @@
 .prose .table-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  /* Let the scroll container bleed to the column edges on small screens so a
+     wide table has the full width to scroll within, not a cramped inset. */
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
 }
 .prose table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.95rem;
   font-family: var(--font-serif);
+}
+/* Keep every column readable: rather than letting cells squeeze down and wrap
+   each value onto its own stack of lines on a phone, give them a sensible floor
+   so a wide table simply scrolls sideways within its wrapper. The floor times
+   the widest table (five columns) still fits the reading column on desktop, so
+   nothing scrolls that does not need to. */
+.prose :where(th, td) {
+  min-width: 8rem;
 }
 .prose th {
   font-family: var(--font-sans);
