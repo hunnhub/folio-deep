@@ -78,6 +78,34 @@ Two words become shorter:
 
 So do not write **sechszehn** or **siebenzehn**.
 
+```lesson-check
+{
+  "id": "teen-17",
+  "label": "Mini check",
+  "question": "Which spelling means 17?",
+  "options": [
+    {
+      "id": "a",
+      "text": "siebzehn",
+      "feedback": "Correct. German shortens sieben to sieb before zehn."
+    },
+    {
+      "id": "b",
+      "text": "siebenzehn",
+      "feedback": "Very close. The full word sieben becomes shorter before zehn."
+    },
+    {
+      "id": "c",
+      "text": "siebzig",
+      "feedback": "That means 70, not 17. Look for zehn when you need a teen number."
+    }
+  ],
+  "correctOptionId": "a",
+  "success": "Yes. 17 is siebzehn, with sieb instead of sieben.",
+  "explanation": "For 16 and 17, German shortens the first part before zehn."
+}
+```
+
 ## Twenty and the tens
 
 Here are the tens from 20 to 90.
@@ -174,6 +202,34 @@ Think:
 
 > If 1 is inside a bigger number, use **ein** before **und**.
 
+```lesson-check
+{
+  "id": "ein-inside-31",
+  "label": "Mini check",
+  "question": "Which German word means 31?",
+  "options": [
+    {
+      "id": "a",
+      "text": "einsunddreißig",
+      "feedback": "Good instinct on the pieces, but German uses ein inside a larger number, not eins."
+    },
+    {
+      "id": "b",
+      "text": "dreißigundeins",
+      "feedback": "This follows English order. German puts the one before und and the tens after it."
+    },
+    {
+      "id": "c",
+      "text": "einunddreißig",
+      "feedback": "Correct. 31 is ein + und + dreißig."
+    }
+  ],
+  "correctOptionId": "c",
+  "success": "Exactly. 31 is einunddreißig: ein + und + dreißig.",
+  "explanation": "Inside 21, 31, 41, and similar numbers, German uses ein before und."
+}
+```
+
 ## Build a number step by step
 
 Use this little routine for numbers from 21 to 99.
@@ -259,6 +315,34 @@ For phone numbers, people often read each digit separately.
 | 4892 | vier acht neun zwei |
 
 So **0176** is not usually read as **hundertsechsundsiebzig** in a phone number. Context matters.
+
+```lesson-check
+{
+  "id": "phone-030",
+  "label": "Mini check",
+  "question": "You see 030 as part of a phone number. How would you usually read it?",
+  "options": [
+    {
+      "id": "a",
+      "text": "dreißig",
+      "feedback": "That reads 30 as a normal number. In phone numbers, German often says each digit."
+    },
+    {
+      "id": "b",
+      "text": "null drei null",
+      "feedback": "Correct. Phone numbers are often read digit by digit."
+    },
+    {
+      "id": "c",
+      "text": "null dreißig",
+      "feedback": "This mixes digit reading and normal number reading. For phone numbers, keep the digits separate."
+    }
+  ],
+  "correctOptionId": "b",
+  "success": "Right. In a phone number, 030 is usually null drei null.",
+  "explanation": "Context matters: phone numbers are commonly spoken digit by digit."
+}
+```
 
 ## Common mistakes
 

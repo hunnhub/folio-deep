@@ -501,6 +501,199 @@
   }
 }
 
+/* Inline lesson checks: small understanding tests inside a guide page. */
+.prose .lesson-check {
+  --lesson-check-success: #2f7e63;
+  --lesson-check-success-bg: #edf7f1;
+  --lesson-check-success-text: #225d49;
+  position: relative;
+  overflow: hidden;
+  margin: 2em 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--surface) 58%, var(--paper));
+  padding: 1rem;
+}
+
+[data-theme="dark"] .prose .lesson-check {
+  --lesson-check-success: #9ed7be;
+  --lesson-check-success-bg: #153127;
+  --lesson-check-success-text: #9ed7be;
+}
+
+.prose .lesson-check__label,
+.prose .lesson-check__question,
+.prose .lesson-check__feedback-title,
+.prose .lesson-check__feedback-body {
+  margin: 0;
+}
+
+.prose .lesson-check__label {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 680;
+  letter-spacing: 0;
+}
+
+.prose .lesson-check__question {
+  margin-top: 0.35rem;
+  font-size: 1.02rem;
+  font-weight: 650;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.prose .lesson-check__options {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+
+.prose .lesson-check__option {
+  display: flex;
+  width: 100%;
+  min-height: 2.75rem;
+  align-items: flex-start;
+  gap: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--paper);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  padding: 0.68rem 0.78rem;
+  text-align: left;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    color 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+
+.prose .lesson-check__option:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.prose .lesson-check__option-letter {
+  display: grid;
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.prose .lesson-check__option-text {
+  min-width: 0;
+}
+
+.prose .lesson-check[data-answered="true"] .lesson-check__option {
+  opacity: 0.72;
+}
+
+.prose
+  .lesson-check[data-answered="true"]
+  .lesson-check__option[data-correct="true"] {
+  border-color: var(--lesson-check-success);
+  background-color: var(--lesson-check-success-bg);
+  color: var(--lesson-check-success-text);
+  opacity: 1;
+}
+
+.prose
+  .lesson-check[data-answered="true"]
+  .lesson-check__option[data-selected="true"][data-correct="false"] {
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 9%, transparent);
+  color: var(--accent-strong);
+  opacity: 1;
+}
+
+.prose .lesson-check__feedback {
+  margin-top: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--paper);
+  padding: 0.78rem 0.85rem;
+}
+
+.prose .lesson-check__feedback[hidden] {
+  display: none;
+}
+
+.prose .lesson-check__feedback-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.prose .lesson-check__feedback-body {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.prose .lesson-check[data-correct="true"] .lesson-check__feedback {
+  border-color: var(--lesson-check-success);
+  background-color: var(--lesson-check-success-bg);
+}
+
+.prose .lesson-check[data-correct="true"] .lesson-check__feedback-title,
+.prose .lesson-check[data-correct="true"] .lesson-check__feedback-body {
+  color: var(--lesson-check-success-text);
+}
+
+.prose .lesson-check[data-correct="false"] .lesson-check__feedback {
+  border-color: color-mix(in srgb, var(--accent) 46%, var(--line));
+  background-color: color-mix(in srgb, var(--accent) 7%, var(--paper));
+}
+
+.prose .lesson-check__confetti {
+  position: absolute;
+  top: 1.05rem;
+  right: 1.05rem;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.prose .lesson-check__confetti span {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.18rem;
+  border-radius: 1px;
+  background-color: var(--color);
+  opacity: 0;
+  transform: translate(0, 0) rotate(0);
+  animation: lesson-check-confetti 0.72s cubic-bezier(0.16, 1, 0.3, 1)
+    forwards;
+  animation-delay: var(--delay);
+}
+
+.prose .lesson-check__confetti span:nth-child(3n) {
+  width: 0.28rem;
+  height: 0.28rem;
+}
+
+@keyframes lesson-check-confetti {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.7) rotate(0);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(1) rotate(var(--r));
+  }
+}
+
 .prose img {
   display: block;
   width: 100%;

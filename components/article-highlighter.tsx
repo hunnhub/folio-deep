@@ -43,6 +43,7 @@ const EXCEPT = [
   ".table-wrap",
   ".heading-anchor",
   ".recall-reveal",
+  ".lesson-check",
 ];
 
 type Toolbar =

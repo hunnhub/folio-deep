@@ -11,7 +11,7 @@ import { visit } from "unist-util-visit";
 import { toString as mdastToString } from "mdast-util-to-string";
 import GithubSlugger from "github-slugger";
 import type { Root } from "mdast";
-import type { Root as HastRoot, Element } from "hast";
+import type { Root as HastRoot, Element, ElementContent } from "hast";
 import { learnAssetDataUri } from "./course-assets";
 
 export type Heading = {
@@ -74,6 +74,178 @@ function rehypeMermaid() {
         properties: { className: ["mermaid"] },
         children: [{ type: "text", value: source }],
       };
+    });
+  };
+}
+
+type LessonCheckOption = {
+  id: string;
+  text: string;
+  feedback: string;
+};
+
+function text(value: string): ElementContent {
+  return { type: "text", value };
+}
+
+function element(
+  tagName: string,
+  properties: Element["properties"],
+  children: ElementContent[] = []
+): Element {
+  return { type: "element", tagName, properties, children };
+}
+
+function stringValue(value: unknown): string | null {
+  return typeof value === "string" && value.trim() ? value.trim() : null;
+}
+
+function normalizeLessonCheckOption(
+  raw: unknown,
+  index: number
+): LessonCheckOption | null {
+  if (!raw || typeof raw !== "object") return null;
+
+  const record = raw as Record<string, unknown>;
+  const text = stringValue(record.text);
+  if (!text) return null;
+
+  return {
+    id: stringValue(record.id) ?? String.fromCharCode(97 + index),
+    text,
+    feedback: stringValue(record.feedback) ?? "",
+  };
+}
+
+function lessonCheckFromSource(source: string, count: number): Element | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(source);
+  } catch {
+    return null;
+  }
+
+  if (!parsed || typeof parsed !== "object") return null;
+
+  const record = parsed as Record<string, unknown>;
+  const question = stringValue(record.question);
+  const correctOptionId = stringValue(record.correctOptionId);
+  const options = Array.isArray(record.options)
+    ? record.options
+        .map((option, index) => normalizeLessonCheckOption(option, index))
+        .filter((option): option is LessonCheckOption => Boolean(option))
+    : [];
+
+  if (!question || !correctOptionId || options.length < 2) return null;
+  if (!options.some((option) => option.id === correctOptionId)) return null;
+
+  const label = stringValue(record.label) ?? "Quick check";
+  const success =
+    stringValue(record.success) ?? "Correct. You have the pattern.";
+  const explanation =
+    stringValue(record.explanation) ?? "Review the pattern above and try again.";
+  const id = stringValue(record.id) ?? `lesson-check-${count}`;
+
+  return element(
+    "section",
+    {
+      className: ["lesson-check"],
+      "data-check-id": id,
+      "data-correct-option-id": correctOptionId,
+      "data-success": success,
+      "data-explanation": explanation,
+    },
+    [
+      element("p", { className: ["lesson-check__label"] }, [text(label)]),
+      element("p", { className: ["lesson-check__question"] }, [
+        text(question),
+      ]),
+      element(
+        "div",
+        {
+          className: ["lesson-check__options"],
+          role: "group",
+          "aria-label": question,
+        },
+        options.map((option) =>
+          element(
+            "button",
+            {
+              type: "button",
+              className: ["lesson-check__option"],
+              "data-option-id": option.id,
+              "data-feedback": option.feedback,
+              "aria-pressed": "false",
+            },
+            [
+              element(
+                "span",
+                {
+                  className: ["lesson-check__option-letter"],
+                  "aria-hidden": "true",
+                },
+                [text(option.id.toUpperCase())]
+              ),
+              element(
+                "span",
+                { className: ["lesson-check__option-text"] },
+                [text(option.text)]
+              ),
+            ]
+          )
+        )
+      ),
+      element(
+        "div",
+        {
+          className: ["lesson-check__feedback"],
+          role: "status",
+          "aria-live": "polite",
+          hidden: true,
+        },
+        [
+          element("p", { className: ["lesson-check__feedback-title"] }),
+          element("p", { className: ["lesson-check__feedback-body"] }),
+        ]
+      ),
+      element("div", {
+        className: ["lesson-check__confetti"],
+        "aria-hidden": "true",
+      }),
+    ]
+  );
+}
+
+/**
+ * Turn ```lesson-check fences into small interactive lesson checks. The
+ * client enhancer adds answer feedback and celebration without making the
+ * whole Markdown renderer a client component.
+ */
+function rehypeLessonChecks() {
+  return (tree: HastRoot) => {
+    let count = 0;
+
+    visit(tree, "element", (node: Element, index, parent) => {
+      if (node.tagName !== "pre" || !parent || typeof index !== "number") return;
+
+      const code = node.children.find(
+        (child): child is Element =>
+          child.type === "element" && child.tagName === "code"
+      );
+      if (!code) return;
+
+      const className = code.properties?.className;
+      const classes = Array.isArray(className) ? className.map(String) : [];
+      if (!classes.includes("language-lesson-check")) return;
+
+      const source = code.children
+        .map((child) => (child.type === "text" ? child.value : ""))
+        .join("");
+      const lessonCheck = lessonCheckFromSource(source, count);
+      if (!lessonCheck) return;
+
+      count += 1;
+      parent.children[index] = lessonCheck;
     });
   };
 }
@@ -219,6 +391,7 @@ const processor = unified()
     content: [],
   })
   .use(rehypeMermaid)
+  .use(rehypeLessonChecks)
   .use(rehypeInlineLearnAssets)
   .use(rehypeRecallReveals)
   .use(rehypeWrapTables)
