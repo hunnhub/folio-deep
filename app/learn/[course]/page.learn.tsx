@@ -64,26 +64,26 @@ export default async function CoursePage({ params }: Props) {
 
   return (
     <div
-      className={`mx-auto px-5 sm:px-6 ${
+      className={`mx-auto w-full px-4 sm:px-6 ${
         tracker ? "max-w-6xl" : "max-w-4xl"
       }`}
     >
       <JsonLd data={courseSchema} />
 
-      <header className="border-b border-line py-14 sm:py-20">
+      <header className="border-b border-line py-12 sm:py-20">
         <Link
           href="/learn"
           className="label inline-flex items-center gap-1.5 transition-colors hover:text-ink"
         >
           <span aria-hidden>←</span> Learn
         </Link>
-        <h1 className="mt-6 text-balance font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
+        <h1 className="mt-6 break-words text-balance font-display text-3xl font-medium leading-tight tracking-tight sm:text-5xl">
           {data.title}
         </h1>
-        <p className="mt-4 max-w-2xl font-serif text-lg leading-relaxed text-muted">
+        <p className="mt-4 max-w-2xl text-balance font-serif text-base leading-relaxed text-muted sm:text-lg">
           {data.description}
         </p>
-        <p className="label mt-6 text-faint">
+        <p className="label mt-6 break-words text-faint">
           {data.lessonCount} lessons · {data.sections.length} sections ·{" "}
           {data.totalReadingTime} min read
         </p>
@@ -91,8 +91,8 @@ export default async function CoursePage({ params }: Props) {
 
       {tracker && <CourseTopicTracker courseSlug={data.slug} tracker={tracker} />}
 
-      <div className="grid gap-10 py-12 lg:grid-cols-[1fr_16rem]">
-        <div className="space-y-10">
+      <div className="grid gap-10 py-10 sm:py-12 lg:grid-cols-[minmax(0,1fr)_16rem]">
+        <div className="min-w-0 space-y-10">
           {data.sections.map((section) => (
             <section key={section.name}>
               <h2 className="label mb-3">{section.name}</h2>
@@ -103,22 +103,25 @@ export default async function CoursePage({ params }: Props) {
                     <li key={lesson.slug} className="border-b border-line">
                       <Link
                         href={`/learn/${course}/${lesson.slug}`}
-                        className="group flex items-baseline gap-4 py-4"
+                        className="group grid gap-2 py-4 sm:grid-cols-[2rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-4"
                       >
-                        <span className="label w-6 shrink-0 text-faint">
+                        <span className="label flex items-center justify-between text-faint sm:block sm:w-6">
                           {String(number).padStart(2, "0")}
+                          <span className="sm:hidden">
+                            {lesson.readingTime} min
+                          </span>
                         </span>
-                        <span className="flex-1">
-                          <span className="font-display text-lg leading-snug text-ink transition-colors group-hover:text-accent">
+                        <span className="min-w-0">
+                          <span className="block break-words font-display text-lg leading-snug text-ink transition-colors group-hover:text-accent">
                             {lesson.title}
                           </span>
                           {lesson.description && (
-                            <span className="mt-0.5 block text-sm leading-relaxed text-muted">
+                            <span className="mt-0.5 block break-words text-sm leading-relaxed text-muted">
                               {lesson.description}
                             </span>
                           )}
                         </span>
-                        <span className="label shrink-0 text-faint">
+                        <span className="label hidden shrink-0 text-faint sm:block">
                           {lesson.readingTime} min
                         </span>
                       </Link>
@@ -130,7 +133,7 @@ export default async function CoursePage({ params }: Props) {
           ))}
         </div>
 
-        <aside>
+        <aside className="min-w-0">
           <div className="lg:sticky lg:top-20">
             <CourseOverviewProgress
               courseSlug={data.slug}
