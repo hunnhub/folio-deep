@@ -1,6 +1,15 @@
 "use client";
 
 import { useEffect } from "react";
+import {
+  canUseSpeechSynthesis,
+  normalizeSpeech,
+  speechSimilarity,
+  speechWords,
+  speakGermanText,
+  splitSpeechText,
+  type SpeakGermanController,
+} from "@/lib/german-speech";
 
 type RecognitionAlternativeLike = {
   transcript?: string;
@@ -43,16 +52,6 @@ type BrowserSpeechRecognitionConstructor = new () => BrowserSpeechRecognition;
 type VoiceAction = "speak" | "slow" | "dictate";
 
 const SUCCESS_THRESHOLD = 0.8;
-const GERMAN_VOICE_HINTS = [
-  "google deutsch",
-  "google german",
-  "microsoft katja",
-  "microsoft conrad",
-  "microsoft amalie",
-  "marlene",
-  "anna",
-  "markus",
-];
 
 export function PronunciationPracticeEnhancer() {
   useEffect(() => {
@@ -60,15 +59,31 @@ export function PronunciationPracticeEnhancer() {
     if (!root) return;
 
     let activeRecognition: BrowserSpeechRecognition | null = null;
-    let activeCard: HTMLElement | null = null;
+    let activeRecognitionCard: HTMLElement | null = null;
+    let activeSpeech: SpeakGermanController | null = null;
+    let activeSpeechCard: HTMLElement | null = null;
+    let activeSpeechCleanup: (() => void) | null = null;
 
     const stopActiveRecognition = () => {
       activeRecognition?.abort();
-      if (activeCard?.dataset.voiceState === "listening") {
-        activeCard.dataset.voiceState = "idle";
+      if (activeRecognitionCard?.dataset.voiceState === "listening") {
+        activeRecognitionCard.dataset.voiceState = "idle";
+        setActiveButton(activeRecognitionCard, null);
       }
       activeRecognition = null;
-      activeCard = null;
+      activeRecognitionCard = null;
+    };
+
+    const stopActiveSpeech = () => {
+      activeSpeech?.cancel();
+      activeSpeechCleanup?.();
+      if (activeSpeechCard?.dataset.voiceState === "speaking") {
+        activeSpeechCard.dataset.voiceState = "idle";
+        setActiveButton(activeSpeechCard, null);
+      }
+      activeSpeech = null;
+      activeSpeechCard = null;
+      activeSpeechCleanup = null;
     };
 
     prepareCards(root);
@@ -87,10 +102,11 @@ export function PronunciationPracticeEnhancer() {
       if (!action || !card) return;
 
       if (action === "dictate") {
+        stopActiveSpeech();
         startDictation(card, {
           setActive(recognition) {
             activeRecognition = recognition;
-            activeCard = card;
+            activeRecognitionCard = card;
           },
           stopActiveRecognition,
         });
@@ -98,7 +114,20 @@ export function PronunciationPracticeEnhancer() {
       }
 
       stopActiveRecognition();
-      speak(card, action === "slow" ? 0.68 : 0.88);
+      stopActiveSpeech();
+      playCard(card, action === "slow" ? 0.68 : 0.88, {
+        setActive(controller, cleanup) {
+          activeSpeech = controller;
+          activeSpeechCard = card;
+          activeSpeechCleanup = cleanup;
+        },
+        clearActive(controller) {
+          if (activeSpeech !== controller) return;
+          activeSpeech = null;
+          activeSpeechCard = null;
+          activeSpeechCleanup = null;
+        },
+      });
     };
 
     root.addEventListener("click", onClick);
@@ -106,9 +135,7 @@ export function PronunciationPracticeEnhancer() {
     return () => {
       root.removeEventListener("click", onClick);
       stopActiveRecognition();
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      stopActiveSpeech();
     };
   }, []);
 
@@ -116,109 +143,128 @@ export function PronunciationPracticeEnhancer() {
 }
 
 function prepareCards(root: HTMLElement) {
-  const cards = root.querySelectorAll<HTMLElement>(".voice-practice");
-  const canSpeak =
-    "speechSynthesis" in window &&
-    typeof window.SpeechSynthesisUtterance !== "undefined";
+  const cards = [...root.querySelectorAll<HTMLElement>(".voice-practice")];
+
+  if (!canUseSpeechSynthesis()) {
+    cards.forEach((card) => card.remove());
+    return;
+  }
+
   const canDictate = Boolean(getRecognitionConstructor());
 
   cards.forEach((card) => {
-    card.dataset.voiceSpeechSupported = String(canSpeak);
+    wrapTargetText(card);
+    card.dataset.voiceReady = "true";
+    card.dataset.voiceSpeechSupported = "true";
     card.dataset.voiceDictationSupported = String(canDictate);
+    clearFeedback(card);
+    clearHeard(card);
 
-    setActionDisabled(card, "speak", !canSpeak);
-    setActionDisabled(card, "slow", !canSpeak);
-    setActionDisabled(card, "dictate", !canDictate);
-
-    if (!canSpeak && !canDictate) {
-      setStatus(card, "Voice practice is not available in this browser.");
-    } else if (!canDictate) {
-      setStatus(
-        card,
-        "Pronunciation playback is ready. Dictation needs Chrome or Edge speech support."
-      );
+    if (canDictate) {
+      setStatus(card, "Ready for listening and speaking practice.");
+    } else {
+      removeAction(card, "dictate");
+      setStatus(card, "Ready for listening practice.");
     }
   });
 }
 
-function setActionDisabled(
-  card: HTMLElement,
-  action: VoiceAction,
-  disabled: boolean
-) {
-  const button = card.querySelector<HTMLButtonElement>(
-    `.voice-practice__button[data-voice-action="${action}"]`
-  );
-  if (!button) return;
-
-  button.disabled = disabled;
-  button.setAttribute("aria-disabled", String(disabled));
+function removeAction(card: HTMLElement, action: VoiceAction) {
+  card
+    .querySelector<HTMLButtonElement>(
+      `.voice-practice__button[data-voice-action="${action}"]`
+    )
+    ?.remove();
 }
 
-function speak(card: HTMLElement, rate: number) {
-  if (
-    !("speechSynthesis" in window) ||
-    typeof window.SpeechSynthesisUtterance === "undefined"
-  ) {
-    setStatus(card, "Pronunciation playback is not available here.");
-    return;
-  }
+function wrapTargetText(card: HTMLElement) {
+  const target = card.querySelector<HTMLElement>(".voice-practice__target");
+  if (!target || target.dataset.voiceWrapped === "true") return;
 
+  const source = target.textContent ?? "";
+  const fragment = document.createDocumentFragment();
+
+  splitSpeechText(source).forEach((token) => {
+    const span = document.createElement("span");
+    span.textContent = token.value;
+    span.className = token.isWord
+      ? "voice-practice__word"
+      : "voice-practice__punctuation";
+    span.dataset.voiceStart = String(token.start);
+    span.dataset.voiceEnd = String(token.end);
+    fragment.append(span);
+  });
+
+  target.replaceChildren(fragment);
+  target.dataset.voiceWrapped = "true";
+}
+
+function playCard(
+  card: HTMLElement,
+  rate: number,
+  controls: {
+    clearActive(controller: SpeakGermanController): void;
+    setActive(controller: SpeakGermanController, cleanup: () => void): void;
+  }
+) {
   const text = card.dataset.voiceText?.trim();
   if (!text) return;
 
-  window.speechSynthesis.cancel();
-
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = card.dataset.voiceLang || "de-DE";
-  utterance.rate = rate;
-  utterance.pitch = 1;
-  utterance.volume = 1;
-
-  const voice = chooseGermanVoice(window.speechSynthesis.getVoices());
-  if (voice) utterance.voice = voice;
-
+  clearFeedback(card);
+  resetWordHighlight(card);
   card.dataset.voiceState = "speaking";
   delete card.dataset.voiceResult;
   setActiveButton(card, rate < 0.8 ? "slow" : "speak");
   setStatus(card, rate < 0.8 ? "Playing slowly..." : "Playing German voice...");
 
-  utterance.onend = () => {
+  let cleanupHighlight: (() => void) | null = startTimedWordHighlight(
+    card,
+    text,
+    rate
+  );
+  let controller: SpeakGermanController | null = null;
+
+  controller = speakGermanText(text, {
+    lang: card.dataset.voiceLang || "de-DE",
+    rate,
+    onBoundary(boundary) {
+      if (boundary.charIndex < 0) return;
+      cleanupHighlight?.();
+      cleanupHighlight = null;
+      highlightWordAt(card, boundary.charIndex);
+    },
+    onEnd() {
+      cleanupHighlight?.();
+      cleanupHighlight = null;
+      markAllWordsSpoken(card);
+      card.dataset.voiceState = "idle";
+      setActiveButton(card, null);
+      setStatus(card, "Now try saying it aloud.");
+      if (controller) controls.clearActive(controller);
+    },
+    onError() {
+      cleanupHighlight?.();
+      cleanupHighlight = null;
+      resetWordHighlight(card);
+      card.dataset.voiceState = "idle";
+      setActiveButton(card, null);
+      setStatus(card, "The browser could not play this pronunciation.");
+      if (controller) controls.clearActive(controller);
+    },
+  });
+
+  if (!controller) {
+    cleanupHighlight?.();
+    resetWordHighlight(card);
     card.dataset.voiceState = "idle";
     setActiveButton(card, null);
-    setStatus(card, "Now try saying it aloud.");
-  };
-  utterance.onerror = () => {
-    card.dataset.voiceState = "idle";
-    setActiveButton(card, null);
-    setStatus(card, "The browser could not play this pronunciation.");
-  };
+    return;
+  }
 
-  window.speechSynthesis.speak(utterance);
-}
-
-function chooseGermanVoice(voices: SpeechSynthesisVoice[]) {
-  const germanVoices = voices.filter((voice) =>
-    voice.lang.toLowerCase().startsWith("de")
-  );
-  if (germanVoices.length === 0) return null;
-
-  return germanVoices
-    .map((voice) => ({ voice, score: voiceScore(voice) }))
-    .sort((a, b) => b.score - a.score)[0].voice;
-}
-
-function voiceScore(voice: SpeechSynthesisVoice) {
-  const name = voice.name.toLowerCase();
-  const lang = voice.lang.toLowerCase();
-  const hinted = GERMAN_VOICE_HINTS.some((hint) => name.includes(hint));
-
-  return (
-    (lang === "de-de" ? 40 : 0) +
-    (hinted ? 20 : 0) +
-    (voice.localService ? 8 : 0) +
-    (voice.default ? 5 : 0)
-  );
+  controls.setActive(controller, () => {
+    cleanupHighlight?.();
+    resetWordHighlight(card);
+  });
 }
 
 function startDictation(
@@ -229,15 +275,9 @@ function startDictation(
   }
 ) {
   const Recognition = getRecognitionConstructor();
-  if (!Recognition) {
-    setStatus(card, "Dictation is not available in this browser.");
-    return;
-  }
+  if (!Recognition) return;
 
   controls.stopActiveRecognition();
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
 
   const recognition = new Recognition();
   recognition.lang = card.dataset.voiceLang || "de-DE";
@@ -246,6 +286,7 @@ function startDictation(
   recognition.maxAlternatives = 3;
 
   let lastHeard = "";
+  let lastScore = 0;
   let matched = false;
 
   recognition.onresult = (event) => {
@@ -253,15 +294,15 @@ function startDictation(
     if (!heard) return;
 
     lastHeard = heard;
+    lastScore = bestScoreForCard(card, heard);
     setHeard(card, heard);
+    card.dataset.voiceScore = String(Math.round(lastScore * 100));
 
-    const score = bestScoreForCard(card, heard);
-    card.dataset.voiceScore = String(Math.round(score * 100));
-
-    if (score >= SUCCESS_THRESHOLD) {
+    if (lastScore >= SUCCESS_THRESHOLD) {
       matched = true;
       card.dataset.voiceResult = "success";
       setStatus(card, "Good match. Your pronunciation was understood.");
+      showSpeechFeedback(card, heard, lastScore, true);
       if (hasFinalResult(event.results)) recognition.stop();
       return;
     }
@@ -281,6 +322,7 @@ function startDictation(
     setActiveButton(card, null);
 
     if (matched) {
+      showSpeechFeedback(card, lastHeard, lastScore, true);
       window.setTimeout(() => {
         if (card.dataset.voiceState === "success") {
           card.dataset.voiceState = "idle";
@@ -289,12 +331,16 @@ function startDictation(
     } else if (lastHeard) {
       card.dataset.voiceResult = "retry";
       setStatus(card, "Try once more after listening again.");
+      showSpeechFeedback(card, lastHeard, lastScore, false);
     } else {
       setStatus(card, "No speech heard. Try again.");
+      clearFeedback(card);
     }
   };
 
   clearHeard(card);
+  clearFeedback(card);
+  resetWordHighlight(card);
   card.dataset.voiceState = "listening";
   delete card.dataset.voiceResult;
   setActiveButton(card, "dictate");
@@ -340,8 +386,7 @@ function hasFinalResult(results: RecognitionResultListLike) {
 }
 
 function bestScoreForCard(card: HTMLElement, heard: string) {
-  const accepted = acceptedAnswers(card);
-  return accepted.reduce(
+  return acceptedAnswers(card).reduce(
     (best, answer) => Math.max(best, speechSimilarity(answer, heard)),
     0
   );
@@ -366,55 +411,166 @@ function acceptedAnswers(card: HTMLElement) {
   return [...answers];
 }
 
-function speechSimilarity(target: string, heard: string) {
-  const targetCompact = normalizeSpeech(target).replace(/\s+/g, "");
+function showSpeechFeedback(
+  card: HTMLElement,
+  heard: string,
+  score: number,
+  matched: boolean
+) {
+  const feedback = card.querySelector<HTMLElement>(
+    ".voice-practice__feedback"
+  );
+  if (!feedback) return;
+
+  const title = feedback.querySelector<HTMLElement>(
+    ".voice-practice__feedback-title"
+  );
+  const body = feedback.querySelector<HTMLElement>(
+    ".voice-practice__feedback-body"
+  );
+  const expected = feedback.querySelector<HTMLElement>(
+    ".voice-practice__feedback-expected"
+  );
+  const heardContainer = feedback.querySelector<HTMLElement>(
+    ".voice-practice__feedback-heard"
+  );
+
+  const percent = Math.round(score * 100);
+  const target = card.dataset.voiceText ?? "";
+
+  if (title) title.textContent = matched ? "Understood" : "Needs another try";
+  if (body) {
+    body.textContent = matched
+      ? `Score ${percent}%. The browser understood the target phrase.`
+      : `Score ${percent}%. Compare the target with what the browser heard.`;
+  }
+
+  if (expected) renderExpectedChips(expected, target, heard, matched);
+  if (heardContainer) renderHeardChips(heardContainer, target, heard, matched);
+
+  feedback.hidden = false;
+}
+
+function renderExpectedChips(
+  container: HTMLElement,
+  target: string,
+  heard: string,
+  matched: boolean
+) {
   const heardCompact = normalizeSpeech(heard).replace(/\s+/g, "");
-
-  if (!targetCompact || !heardCompact) return 0;
-  if (targetCompact === heardCompact) return 1;
-  if (heardCompact.includes(targetCompact) && targetCompact.length >= 4) {
-    return 0.96;
-  }
-
-  const distance = levenshtein(targetCompact, heardCompact);
-  return 1 - distance / Math.max(targetCompact.length, heardCompact.length);
-}
-
-function normalizeSpeech(value: string) {
-  return value
-    .toLowerCase()
-    .replace(/\u00df/g, "ss")
-    .replace(/\u00e4/g, "ae")
-    .replace(/\u00f6/g, "oe")
-    .replace(/\u00fc/g, "ue")
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-}
-
-function levenshtein(left: string, right: string) {
-  const previous = Array.from({ length: right.length + 1 }, (_, index) => index);
-  const current = Array.from({ length: right.length + 1 }, () => 0);
-
-  for (let leftIndex = 1; leftIndex <= left.length; leftIndex += 1) {
-    current[0] = leftIndex;
-
-    for (let rightIndex = 1; rightIndex <= right.length; rightIndex += 1) {
-      const cost = left[leftIndex - 1] === right[rightIndex - 1] ? 0 : 1;
-      current[rightIndex] = Math.min(
-        current[rightIndex - 1] + 1,
-        previous[rightIndex] + 1,
-        previous[rightIndex - 1] + cost
+  container.replaceChildren(
+    ...speechWords(target).map((word) => {
+      const chip = document.createElement("span");
+      const normalized = normalizeSpeech(word).replace(/\s+/g, "");
+      chip.className = "voice-practice__feedback-chip";
+      chip.dataset.match = String(
+        matched || (normalized ? heardCompact.includes(normalized) : false)
       );
-    }
+      chip.textContent = word;
+      return chip;
+    })
+  );
+}
 
-    for (let index = 0; index < previous.length; index += 1) {
-      previous[index] = current[index];
-    }
+function renderHeardChips(
+  container: HTMLElement,
+  target: string,
+  heard: string,
+  matched: boolean
+) {
+  const targetCompact = normalizeSpeech(target).replace(/\s+/g, "");
+  const words = speechWords(heard);
+
+  container.replaceChildren(
+    ...(words.length > 0 ? words : ["No clear words"]).map((word) => {
+      const chip = document.createElement("span");
+      const normalized = normalizeSpeech(word).replace(/\s+/g, "");
+      chip.className = "voice-practice__feedback-chip";
+      chip.dataset.match = String(
+        matched || (normalized ? targetCompact.includes(normalized) : false)
+      );
+      chip.textContent = word;
+      return chip;
+    })
+  );
+}
+
+function clearFeedback(card: HTMLElement) {
+  const feedback = card.querySelector<HTMLElement>(
+    ".voice-practice__feedback"
+  );
+  if (!feedback) return;
+
+  feedback.hidden = true;
+  feedback
+    .querySelectorAll<HTMLElement>(".voice-practice__feedback-chips")
+    .forEach((node) => node.replaceChildren());
+}
+
+function targetWordSpans(card: HTMLElement) {
+  return [
+    ...card.querySelectorAll<HTMLElement>(".voice-practice__word"),
+  ];
+}
+
+function highlightWordAt(card: HTMLElement, charIndex: number) {
+  const words = targetWordSpans(card);
+  let activeIndex = words.findIndex((word) => {
+    const start = Number(word.dataset.voiceStart ?? "0");
+    const end = Number(word.dataset.voiceEnd ?? "0");
+    return charIndex >= start && charIndex < end;
+  });
+
+  if (activeIndex < 0) {
+    activeIndex = words.findIndex(
+      (word) => Number(word.dataset.voiceStart ?? "0") >= charIndex
+    );
   }
 
-  return previous[right.length];
+  markActiveWord(words, activeIndex >= 0 ? activeIndex : words.length - 1);
+}
+
+function markActiveWord(words: HTMLElement[], activeIndex: number) {
+  words.forEach((word, index) => {
+    word.dataset.voiceActive = String(index === activeIndex);
+    word.dataset.voiceSpoken = String(index < activeIndex);
+  });
+}
+
+function markAllWordsSpoken(card: HTMLElement) {
+  targetWordSpans(card).forEach((word) => {
+    delete word.dataset.voiceActive;
+    word.dataset.voiceSpoken = "true";
+  });
+}
+
+function resetWordHighlight(card: HTMLElement) {
+  targetWordSpans(card).forEach((word) => {
+    delete word.dataset.voiceActive;
+    delete word.dataset.voiceSpoken;
+  });
+}
+
+function startTimedWordHighlight(card: HTMLElement, text: string, rate: number) {
+  const words = targetWordSpans(card);
+  if (words.length === 0) return null;
+
+  let index = 0;
+  markActiveWord(words, index);
+
+  const duration = Math.max(900, text.length * (rate < 0.8 ? 105 : 72));
+  const step = Math.max(180, duration / words.length);
+  const interval = window.setInterval(() => {
+    index += 1;
+    if (index >= words.length) {
+      window.clearInterval(interval);
+      markAllWordsSpoken(card);
+      return;
+    }
+    markActiveWord(words, index);
+  }, step);
+
+  return () => window.clearInterval(interval);
 }
 
 function setStatus(card: HTMLElement, message: string) {

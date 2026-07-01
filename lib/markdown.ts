@@ -412,6 +412,47 @@ function voicePracticeFromSource(
             element("span", { className: ["voice-practice__heard-text"] }),
           ]
         ),
+        element(
+          "div",
+          {
+            className: ["voice-practice__feedback"],
+            role: "status",
+            "aria-live": "polite",
+            hidden: true,
+          },
+          [
+            element("p", { className: ["voice-practice__feedback-title"] }),
+            element("p", { className: ["voice-practice__feedback-body"] }),
+            element("div", { className: ["voice-practice__feedback-grid"] }, [
+              element("div", { className: ["voice-practice__feedback-row"] }, [
+                element(
+                  "span",
+                  { className: ["voice-practice__feedback-label"] },
+                  [text("Target")]
+                ),
+                element("span", {
+                  className: [
+                    "voice-practice__feedback-chips",
+                    "voice-practice__feedback-expected",
+                  ],
+                }),
+              ]),
+              element("div", { className: ["voice-practice__feedback-row"] }, [
+                element(
+                  "span",
+                  { className: ["voice-practice__feedback-label"] },
+                  [text("Heard")]
+                ),
+                element("span", {
+                  className: [
+                    "voice-practice__feedback-chips",
+                    "voice-practice__feedback-heard",
+                  ],
+                }),
+              ]),
+            ]),
+          ]
+        ),
       ]),
     ]
   );

@@ -1,6 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  canUseSpeechSynthesis,
+  isLikelyGermanText,
+  speakGermanText,
+} from "@/lib/german-speech";
 
 /**
  * Medium-style highlighting. Select text in an article to highlight it; the
@@ -47,9 +52,27 @@ const EXCEPT = [
   ".voice-practice",
 ];
 
+function canSpeakSelection(text: string) {
+  return canUseSpeechSynthesis() && isLikelyGermanText(text);
+}
+
 type Toolbar =
-  | { mode: "create"; x: number; y: number; range: Range }
-  | { mode: "remove"; x: number; y: number; id: string }
+  | {
+      mode: "create";
+      canSpeak: boolean;
+      range: Range;
+      text: string;
+      x: number;
+      y: number;
+    }
+  | {
+      mode: "remove";
+      canSpeak: boolean;
+      id: string;
+      text: string;
+      x: number;
+      y: number;
+    }
   | null;
 
 export function ArticleHighlighter({ storageKey }: { storageKey: string }) {
@@ -107,9 +130,15 @@ export function ArticleHighlighter({ storageKey }: { storageKey: string }) {
         const dom = hl.getDoms(id)[0];
         if (!dom) return;
         const rect = dom.getBoundingClientRect();
+        const text =
+          sourcesRef.current.find((source) => source.id === id)?.text ??
+          dom.textContent?.trim() ??
+          "";
         setToolbar({
           mode: "remove",
+          canSpeak: canSpeakSelection(text),
           id,
+          text,
           x: rect.left + rect.width / 2,
           y: rect.top,
         });
@@ -158,7 +187,9 @@ export function ArticleHighlighter({ storageKey }: { storageKey: string }) {
         const rect = range.getBoundingClientRect();
         setToolbar({
           mode: "create",
+          canSpeak: canSpeakSelection(text),
           range,
+          text,
           x: rect.left + rect.width / 2,
           y: rect.top,
         });
@@ -205,6 +236,10 @@ export function ArticleHighlighter({ storageKey }: { storageKey: string }) {
     []
   );
 
+  const speakToolbarText = useCallback((text: string) => {
+    speakGermanText(text, { rate: 0.88 });
+  }, []);
+
   const scrollTo = useCallback((id: string) => {
     const dom = hlRef.current?.getDoms(id)[0];
     if (dom) {
@@ -218,14 +253,14 @@ export function ArticleHighlighter({ storageKey }: { storageKey: string }) {
     <>
       {toolbar && (
         <div
-          className="hl-toolbar fixed z-50 -translate-x-1/2 -translate-y-full"
+          className="hl-toolbar fixed z-50 flex -translate-x-1/2 -translate-y-full items-center gap-1 rounded-lg bg-ink p-1 shadow-lg"
           style={{ left: toolbar.x, top: toolbar.y - 10 }}
         >
           {toolbar.mode === "create" ? (
             <button
               type="button"
               onClick={createHighlight}
-              className="flex items-center gap-1.5 rounded-lg bg-ink px-3 py-2 text-xs font-medium text-paper shadow-lg"
+              className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-paper transition-colors hover:bg-paper/10"
             >
               <Pen /> Highlight
             </button>
@@ -233,9 +268,19 @@ export function ArticleHighlighter({ storageKey }: { storageKey: string }) {
             <button
               type="button"
               onClick={() => removeHighlight(toolbar.id)}
-              className="flex items-center gap-1.5 rounded-lg bg-ink px-3 py-2 text-xs font-medium text-paper shadow-lg"
+              className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-paper transition-colors hover:bg-paper/10"
             >
               <Trash /> Remove highlight
+            </button>
+          )}
+          {toolbar.canSpeak && (
+            <button
+              type="button"
+              aria-label={`Listen to ${toolbar.text}`}
+              onClick={() => speakToolbarText(toolbar.text)}
+              className="flex items-center gap-1.5 rounded-md border-l border-paper/20 px-2.5 py-1.5 text-xs font-medium text-paper transition-colors hover:bg-paper/10"
+            >
+              <Speaker /> Listen
             </button>
           )}
         </div>
@@ -308,6 +353,14 @@ function Marker() {
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d="M9 11l-4 4v4h4l9-9M14 6l4 4" />
       <path d="M11 9l4 4" />
+    </svg>
+  );
+}
+function Speaker() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M5 9v6h4l5 4V5L9 9H5Z" />
+      <path d="M16 9.5c1 .8 1.5 1.6 1.5 2.5S17 13.7 16 14.5" />
     </svg>
   );
 }
