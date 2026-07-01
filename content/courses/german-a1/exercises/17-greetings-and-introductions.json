@@ -1,0 +1,866 @@
+{
+  "title": "Greetings and Introductions Practice",
+  "description": "A focused A1 exercise for German greetings, name questions, short introductions, and polite beginner phrases.",
+  "level": "A1",
+  "estimatedMinutes": 12,
+  "timeLimitMinutes": 10,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level practice for greetings, short introductions, and simple personal-detail exchanges.",
+    "Scope is informed by the Council of Europe CEFR A1 global scale for familiar everyday expressions, introducing yourself, and asking or answering simple personal-detail questions.",
+    "No exam or textbook questions were copied."
+  ],
+  "glossary": [
+    { "term": "Hallo", "meaning": "hello" },
+    { "term": "Guten Morgen", "meaning": "good morning" },
+    { "term": "Guten Tag", "meaning": "good day; polite hello" },
+    { "term": "Guten Abend", "meaning": "good evening" },
+    { "term": "Tschüss", "meaning": "bye" },
+    { "term": "Auf Wiedersehen", "meaning": "goodbye" },
+    { "term": "heiße", "meaning": "am called; my name is" },
+    { "term": "heißt", "meaning": "is called; used with du or er/sie/es" },
+    { "term": "heißen", "meaning": "are called; used with Sie or plural subjects" },
+    { "term": "Name", "meaning": "name" },
+    { "term": "du", "meaning": "you, familiar singular" },
+    { "term": "Sie", "meaning": "you, formal" },
+    { "term": "dir", "meaning": "to you; familiar in Wie geht es dir?" },
+    { "term": "Ihnen", "meaning": "to you; formal in Wie geht es Ihnen?" },
+    { "term": "Freut mich", "meaning": "nice to meet you" },
+    { "term": "auch", "meaning": "too; also" },
+    { "term": "bitte", "meaning": "please; you're welcome" },
+    { "term": "danke", "meaning": "thank you" },
+    { "term": "Entschuldigung", "meaning": "excuse me; sorry" },
+    { "term": "komme", "meaning": "come; used in Ich komme aus..." },
+    { "term": "aus", "meaning": "from" },
+    { "term": "wohne", "meaning": "live; used in Ich wohne in..." },
+    { "term": "spreche", "meaning": "speak; used in Ich spreche..." },
+    { "term": "Englisch", "meaning": "English" },
+    { "term": "Deutsch", "meaning": "German" },
+    { "term": "Pakistan", "meaning": "Pakistan" },
+    { "term": "Indien", "meaning": "India" },
+    { "term": "Spanien", "meaning": "Spain" },
+    { "term": "Türkei", "meaning": "Turkey" },
+    { "term": "Berlin", "meaning": "Berlin" },
+    { "term": "Hamburg", "meaning": "Hamburg" },
+    { "term": "München", "meaning": "Munich" },
+    { "term": "Köln", "meaning": "Cologne" }
+  ],
+  "questions": [
+    {
+      "id": "q01-match-greetings",
+      "type": "matching",
+      "skill": "Greeting meanings",
+      "title": "Match basic greetings",
+      "context": "Match each German greeting to its simple English meaning.",
+      "prompt": "Choose the correct meaning.",
+      "pairs": [
+        {
+          "id": "hallo",
+          "left": "Hallo",
+          "right": "hello",
+          "explanation": "Hallo means hello."
+        },
+        {
+          "id": "morgen",
+          "left": "Guten Morgen",
+          "right": "good morning",
+          "explanation": "Guten Morgen is used in the morning."
+        },
+        {
+          "id": "tschuss",
+          "left": "Tschüss",
+          "right": "bye",
+          "explanation": "Tschüss is a friendly goodbye."
+        },
+        {
+          "id": "wiedersehen",
+          "left": "Auf Wiedersehen",
+          "right": "goodbye",
+          "explanation": "Auf Wiedersehen is a polite goodbye."
+        }
+      ],
+      "explanation": "These are the core hello and goodbye phrases from the lesson."
+    },
+    {
+      "id": "q02-morning",
+      "type": "single-choice",
+      "skill": "Greeting choice",
+      "title": "Choose a morning greeting",
+      "context": "It is 8:00 in the morning.",
+      "prompt": "Which greeting fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Guten Morgen!",
+          "feedback": "Correct. Guten Morgen is the morning greeting."
+        },
+        {
+          "id": "b",
+          "text": "Guten Abend!",
+          "feedback": "Guten Abend is for the evening."
+        },
+        {
+          "id": "c",
+          "text": "Auf Wiedersehen!",
+          "feedback": "Auf Wiedersehen is a goodbye, not a morning hello."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Use Guten Morgen in the morning."
+    },
+    {
+      "id": "q03-my-name-is",
+      "type": "fill-blank",
+      "skill": "Name introduction",
+      "title": "Say your name",
+      "context": "You want to say: My name is Lina.",
+      "prompt": "Ich ___ Lina.",
+      "placeholder": "Type heiße",
+      "acceptedAnswers": ["heiße", "heisse"],
+      "explanation": "Ich heiße Lina means My name is Lina. Heisse is accepted if your keyboard is limited."
+    },
+    {
+      "id": "q04-familiar-name-question",
+      "type": "single-choice",
+      "skill": "Familiar name question",
+      "title": "Ask a classmate's name",
+      "context": "You are speaking to one classmate and using du.",
+      "prompt": "Which question means What is your name?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wie heißt du?",
+          "feedback": "Correct. This is the familiar name question."
+        },
+        {
+          "id": "b",
+          "text": "Wie heißen Sie?",
+          "feedback": "This is the formal name question, not the du form."
+        },
+        {
+          "id": "c",
+          "text": "Wie geht es dir?",
+          "feedback": "That asks How are you?, not What is your name?"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Use Wie heißt du? with one familiar person."
+    },
+    {
+      "id": "q05-formal-name-question",
+      "type": "single-choice",
+      "skill": "Formal name question",
+      "title": "Ask politely",
+      "context": "You are speaking to an adult you do not know well.",
+      "prompt": "Which question is polite/formal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wie heißt du?",
+          "feedback": "This is familiar. Use it with friends, classmates, children, or people who invite du."
+        },
+        {
+          "id": "b",
+          "text": "Wie heißen Sie?",
+          "feedback": "Correct. Sie is the polite/formal you."
+        },
+        {
+          "id": "c",
+          "text": "Wie heiße ich?",
+          "feedback": "This asks What is my name?, not What is your name?"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Use Wie heißen Sie? when you are being polite or formal."
+    },
+    {
+      "id": "q06-match-name-lines",
+      "type": "matching",
+      "skill": "Name exchange",
+      "title": "Match name phrases",
+      "context": "Match each English idea to the German phrase.",
+      "prompt": "Choose the correct German phrase.",
+      "pairs": [
+        {
+          "id": "my-name",
+          "left": "My name is Anna.",
+          "right": "Ich heiße Anna.",
+          "explanation": "Ich heiße... is the basic name pattern."
+        },
+        {
+          "id": "formal-your-name",
+          "left": "What is your name? formal",
+          "right": "Wie heißen Sie?",
+          "explanation": "Sie makes the question polite/formal."
+        },
+        {
+          "id": "familiar-and-you",
+          "left": "And you? familiar",
+          "right": "Und du?",
+          "explanation": "Du is the familiar form."
+        },
+        {
+          "id": "formal-and-you",
+          "left": "And you? formal",
+          "right": "Und Sie?",
+          "explanation": "Sie is the formal form."
+        }
+      ],
+      "explanation": "Name exchanges often use Ich heiße..., Wie heißt du?, Wie heißen Sie?, and Und du/Sie?"
+    },
+    {
+      "id": "q07-how-are-you-answer",
+      "type": "single-choice",
+      "skill": "How are you response",
+      "title": "Answer how are you",
+      "context": "A classmate asks: Wie geht es dir?",
+      "prompt": "Which answer fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gut, danke.",
+          "feedback": "Correct. This means Good, thanks."
+        },
+        {
+          "id": "b",
+          "text": "Ich heiße gut.",
+          "feedback": "This mixes the name pattern with the answer good."
+        },
+        {
+          "id": "c",
+          "text": "Auf Wiedersehen.",
+          "feedback": "That is a goodbye, not an answer to How are you?"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Gut, danke is a short and natural answer to Wie geht es dir?"
+    },
+    {
+      "id": "q08-origin",
+      "type": "fill-blank",
+      "skill": "Origin phrase",
+      "title": "Say where you come from",
+      "context": "You want to say: I come from Pakistan.",
+      "prompt": "Ich komme ___ Pakistan.",
+      "placeholder": "Type aus",
+      "acceptedAnswers": ["aus"],
+      "explanation": "Ich komme aus Pakistan means I come from Pakistan."
+    },
+    {
+      "id": "q09-formal-follow-up",
+      "type": "single-choice",
+      "skill": "Formal follow-up",
+      "title": "Say and you formally",
+      "context": "You are speaking politely and want to ask And you?",
+      "prompt": "Which phrase fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Und du?",
+          "feedback": "This is familiar, not formal."
+        },
+        {
+          "id": "b",
+          "text": "Und Sie?",
+          "feedback": "Correct. Und Sie? is the formal And you?"
+        },
+        {
+          "id": "c",
+          "text": "Und ich?",
+          "feedback": "That means And me?, not And you?"
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Use Und Sie? when the conversation is polite/formal."
+    },
+    {
+      "id": "q10-polite-words",
+      "type": "multi-choice",
+      "skill": "Polite words",
+      "title": "Choose polite words",
+      "context": "Select the words that are polite beginner phrases.",
+      "prompt": "Which words or phrases are polite words from this lesson?",
+      "options": [
+        {
+          "id": "a",
+          "text": "bitte",
+          "feedback": "Correct. Bitte can mean please or you're welcome."
+        },
+        {
+          "id": "b",
+          "text": "danke",
+          "feedback": "Correct. Danke means thank you."
+        },
+        {
+          "id": "c",
+          "text": "Entschuldigung",
+          "feedback": "Correct. Entschuldigung means excuse me or sorry."
+        },
+        {
+          "id": "d",
+          "text": "Guten Morgen",
+          "feedback": "This is a greeting. It is useful, but it is not one of the polite words bitte, danke, or Entschuldigung."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Bitte, danke, and Entschuldigung are small polite words that help in many beginner exchanges."
+    },
+    {
+      "id": "q11-match-intro-patterns",
+      "type": "matching",
+      "skill": "Short introduction patterns",
+      "title": "Match introduction sentences",
+      "context": "Match each English sentence to the German starter phrase.",
+      "prompt": "Choose the correct German sentence.",
+      "pairs": [
+        {
+          "id": "name",
+          "left": "My name is Omar.",
+          "right": "Ich heiße Omar.",
+          "explanation": "Ich heiße... gives your name."
+        },
+        {
+          "id": "country",
+          "left": "I come from India.",
+          "right": "Ich komme aus Indien.",
+          "explanation": "Ich komme aus... gives origin."
+        },
+        {
+          "id": "city",
+          "left": "I live in Berlin.",
+          "right": "Ich wohne in Berlin.",
+          "explanation": "Ich wohne in... gives where you live."
+        },
+        {
+          "id": "language",
+          "left": "I speak English.",
+          "right": "Ich spreche Englisch.",
+          "explanation": "Ich spreche... gives a language."
+        }
+      ],
+      "explanation": "A tiny A1 introduction can use name, origin, city, and language sentences."
+    },
+    {
+      "id": "q12-error-name",
+      "type": "single-choice",
+      "skill": "Error correction",
+      "title": "Fix the name sentence",
+      "context": "A learner writes: Ich heiße ist Anna.",
+      "prompt": "Which correction is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich heiße Anna.",
+          "feedback": "Correct. Ich heiße already means My name is."
+        },
+        {
+          "id": "b",
+          "text": "Ich bin heiße Anna.",
+          "feedback": "This adds an extra verb. Use either Ich heiße Anna or Ich bin Anna."
+        },
+        {
+          "id": "c",
+          "text": "Ich heißen Anna.",
+          "feedback": "Heißen is not the correct form after ich. Use heiße."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Do not add ist after Ich heiße. The simple sentence is Ich heiße Anna."
+    },
+    {
+      "id": "q13-polite-goodbye",
+      "type": "fill-blank",
+      "skill": "Goodbye phrase",
+      "title": "Complete the polite goodbye",
+      "context": "You want to say Goodbye politely.",
+      "prompt": "Auf ___.",
+      "placeholder": "Type Wiedersehen",
+      "acceptedAnswers": ["Wiedersehen", "wiedersehen"],
+      "explanation": "Auf Wiedersehen means goodbye and is more formal than Tschüss."
+    },
+    {
+      "id": "q14-read-introduction",
+      "type": "single-choice",
+      "skill": "Read a short introduction",
+      "title": "Find the city",
+      "context": "Omar says: Guten Tag. Ich heiße Omar. Ich komme aus Pakistan. Ich wohne in Hamburg.",
+      "prompt": "Where does Omar live?",
+      "options": [
+        {
+          "id": "a",
+          "text": "in Hamburg",
+          "feedback": "Correct. Ich wohne in Hamburg means I live in Hamburg."
+        },
+        {
+          "id": "b",
+          "text": "in Pakistan",
+          "feedback": "Pakistan is where he comes from, not where he lives in this sentence."
+        },
+        {
+          "id": "c",
+          "text": "in Guten Tag",
+          "feedback": "Guten Tag is a greeting, not a place."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Ich wohne in Hamburg tells you the city where Omar lives."
+    },
+    {
+      "id": "q15-correct-introduction-sentences",
+      "type": "multi-choice",
+      "skill": "Introduction sentence check",
+      "title": "Choose correct introduction sentences",
+      "context": "Select all sentences that are natural A1 introduction sentences.",
+      "prompt": "Which sentences are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich heiße Nina.",
+          "feedback": "Correct. This gives a name."
+        },
+        {
+          "id": "b",
+          "text": "Ich komme aus Spanien.",
+          "feedback": "Correct. This gives origin."
+        },
+        {
+          "id": "c",
+          "text": "Ich wohne in Köln.",
+          "feedback": "Correct. This gives a city."
+        },
+        {
+          "id": "d",
+          "text": "Ich bin wohne Berlin.",
+          "feedback": "This mixes two patterns. Use Ich wohne in Berlin."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Correct starter sentences include Ich heiße..., Ich komme aus..., and Ich wohne in..."
+    },
+    {
+      "id": "q16-nice-to-meet-you",
+      "type": "fill-blank",
+      "skill": "Polite response",
+      "title": "Complete nice to meet you",
+      "context": "You want to say Nice to meet you.",
+      "prompt": "Freut ___.",
+      "placeholder": "Type mich",
+      "acceptedAnswers": ["mich"],
+      "explanation": "Freut mich means Nice to meet you."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh greeting, name, and short-introduction examples.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-evening",
+          "type": "single-choice",
+          "skill": "Greeting choice",
+          "title": "Choose an evening greeting",
+          "context": "It is 19:00.",
+          "prompt": "Which greeting fits best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Guten Morgen!",
+              "feedback": "Guten Morgen is for the morning."
+            },
+            {
+              "id": "b",
+              "text": "Guten Abend!",
+              "feedback": "Correct. Guten Abend is used in the evening."
+            },
+            {
+              "id": "c",
+              "text": "Tschüss!",
+              "feedback": "Tschüss is a goodbye."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Use Guten Abend in the evening."
+        },
+        {
+          "id": "v2-q02-name",
+          "type": "fill-blank",
+          "skill": "Name introduction",
+          "title": "Introduce Ben",
+          "context": "You want to say: My name is Ben.",
+          "prompt": "Ich ___ Ben.",
+          "placeholder": "Type heiße",
+          "acceptedAnswers": ["heiße", "heisse"],
+          "explanation": "Ich heiße Ben means My name is Ben."
+        },
+        {
+          "id": "v2-q03-formal-how",
+          "type": "single-choice",
+          "skill": "Formal how are you",
+          "title": "Ask how someone is formally",
+          "context": "You are speaking politely to a teacher.",
+          "prompt": "Which question fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wie geht es Ihnen?",
+              "feedback": "Correct. Ihnen belongs with formal Sie in this question."
+            },
+            {
+              "id": "b",
+              "text": "Wie geht es dir?",
+              "feedback": "This is familiar, not formal."
+            },
+            {
+              "id": "c",
+              "text": "Wie heißen Sie?",
+              "feedback": "This asks for a name, not how someone is."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Use Wie geht es Ihnen? in a formal conversation."
+        },
+        {
+          "id": "v2-q04-match-phrases",
+          "type": "matching",
+          "skill": "Phrase meanings",
+          "title": "Match useful phrases",
+          "context": "Match each German phrase to the meaning.",
+          "prompt": "Choose the correct meaning.",
+          "pairs": [
+            {
+              "id": "freut",
+              "left": "Freut mich",
+              "right": "nice to meet you",
+              "explanation": "Freut mich is a polite response after meeting someone."
+            },
+            {
+              "id": "danke",
+              "left": "Danke",
+              "right": "thank you",
+              "explanation": "Danke means thank you."
+            },
+            {
+              "id": "bitte",
+              "left": "Bitte",
+              "right": "please or you're welcome",
+              "explanation": "Bitte has both meanings depending on the situation."
+            },
+            {
+              "id": "entschuldigung",
+              "left": "Entschuldigung",
+              "right": "excuse me or sorry",
+              "explanation": "Entschuldigung is useful before a polite question."
+            }
+          ],
+          "explanation": "These phrases make short A1 exchanges sound polite."
+        },
+        {
+          "id": "v2-q05-origin",
+          "type": "fill-blank",
+          "skill": "Origin phrase",
+          "title": "Say where you come from",
+          "context": "You want to say: I come from India.",
+          "prompt": "Ich komme ___ Indien.",
+          "placeholder": "Type aus",
+          "acceptedAnswers": ["aus"],
+          "explanation": "Ich komme aus Indien means I come from India."
+        },
+        {
+          "id": "v2-q06-read-intro",
+          "type": "single-choice",
+          "skill": "Read a short introduction",
+          "title": "Find the language",
+          "context": "Maya says: Hallo. Ich heiße Maya. Ich wohne in München. Ich spreche Englisch.",
+          "prompt": "What language does Maya speak?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Englisch",
+              "feedback": "Correct. Ich spreche Englisch means I speak English."
+            },
+            {
+              "id": "b",
+              "text": "München",
+              "feedback": "München is the city where Maya lives."
+            },
+            {
+              "id": "c",
+              "text": "Hallo",
+              "feedback": "Hallo is a greeting, not a language."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The language sentence is Ich spreche Englisch."
+        },
+        {
+          "id": "v2-q07-correct-phrases",
+          "type": "multi-choice",
+          "skill": "Correct phrase recognition",
+          "title": "Choose correct phrases",
+          "context": "Select the correct phrases from the lesson.",
+          "prompt": "Which phrases are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wie heißt du?",
+              "feedback": "Correct. This is the familiar name question."
+            },
+            {
+              "id": "b",
+              "text": "Wie heißen Sie?",
+              "feedback": "Correct. This is the formal name question."
+            },
+            {
+              "id": "c",
+              "text": "Ich wohne in Hamburg.",
+              "feedback": "Correct. This gives where someone lives."
+            },
+            {
+              "id": "d",
+              "text": "Ich heiße ist Ben.",
+              "feedback": "This adds an extra verb. Use Ich heiße Ben."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "The correct phrases use the lesson patterns without extra verbs."
+        },
+        {
+          "id": "v2-q08-goodbye",
+          "type": "single-choice",
+          "skill": "Goodbye choice",
+          "title": "Choose a friendly goodbye",
+          "context": "You are leaving a classmate.",
+          "prompt": "Which phrase fits best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tschüss!",
+              "feedback": "Correct. Tschüss is a friendly goodbye."
+            },
+            {
+              "id": "b",
+              "text": "Guten Morgen!",
+              "feedback": "This is a morning greeting, not a goodbye."
+            },
+            {
+              "id": "c",
+              "text": "Wie heißt du?",
+              "feedback": "This asks for a name."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Tschüss is a common friendly goodbye."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Different names, countries, cities, and polite exchanges.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-polite-day",
+          "type": "single-choice",
+          "skill": "Polite greeting",
+          "title": "Choose a safe polite hello",
+          "context": "It is daytime and you are speaking politely.",
+          "prompt": "Which greeting is a safe choice?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Guten Tag!",
+              "feedback": "Correct. Guten Tag is a safe polite daytime greeting."
+            },
+            {
+              "id": "b",
+              "text": "Tschüss!",
+              "feedback": "Tschüss is a goodbye."
+            },
+            {
+              "id": "c",
+              "text": "Freut mich.",
+              "feedback": "Freut mich means Nice to meet you, not hello."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Guten Tag is a useful polite greeting during the day."
+        },
+        {
+          "id": "v3-q02-formal-name",
+          "type": "single-choice",
+          "skill": "Formal name question",
+          "title": "Ask an official person's name",
+          "context": "You are using polite Sie.",
+          "prompt": "Which question fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wie heißt du?",
+              "feedback": "This is familiar, not formal."
+            },
+            {
+              "id": "b",
+              "text": "Wie heißen Sie?",
+              "feedback": "Correct. This is the polite/formal name question."
+            },
+            {
+              "id": "c",
+              "text": "Und du?",
+              "feedback": "This means And you? familiar, not What is your name?"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Use Sie and heißen in the formal question: Wie heißen Sie?"
+        },
+        {
+          "id": "v3-q03-city",
+          "type": "fill-blank",
+          "skill": "City phrase",
+          "title": "Say where you live",
+          "context": "You want to say: I live in Berlin.",
+          "prompt": "Ich ___ in Berlin.",
+          "placeholder": "Type wohne",
+          "acceptedAnswers": ["wohne"],
+          "explanation": "Ich wohne in Berlin means I live in Berlin."
+        },
+        {
+          "id": "v3-q04-match-intro",
+          "type": "matching",
+          "skill": "Introduction patterns",
+          "title": "Match short introduction lines",
+          "context": "Match each English idea to the German sentence.",
+          "prompt": "Choose the correct sentence.",
+          "pairs": [
+            {
+              "id": "name",
+              "left": "My name is Sara.",
+              "right": "Ich heiße Sara.",
+              "explanation": "Ich heiße... gives a name."
+            },
+            {
+              "id": "origin",
+              "left": "I come from Turkey.",
+              "right": "Ich komme aus der Türkei.",
+              "explanation": "Ich komme aus... gives origin. Türkei is commonly used with der."
+            },
+            {
+              "id": "city",
+              "left": "I live in Cologne.",
+              "right": "Ich wohne in Köln.",
+              "explanation": "Ich wohne in... gives a city."
+            },
+            {
+              "id": "language",
+              "left": "I speak German.",
+              "right": "Ich spreche Deutsch.",
+              "explanation": "Ich spreche... gives a language."
+            }
+          ],
+          "explanation": "A short introduction can combine name, origin, city, and language."
+        },
+        {
+          "id": "v3-q05-answer-how",
+          "type": "single-choice",
+          "skill": "How are you response",
+          "title": "Choose a natural answer",
+          "context": "Someone asks: Wie geht's?",
+          "prompt": "Which answer fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sehr gut, danke.",
+              "feedback": "Correct. This means Very good, thanks."
+            },
+            {
+              "id": "b",
+              "text": "Ich komme aus.",
+              "feedback": "This is incomplete and does not answer How are you?"
+            },
+            {
+              "id": "c",
+              "text": "Wie heißen Sie?",
+              "feedback": "This asks for a name; it is not an answer."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Sehr gut, danke is a short answer to Wie geht's?"
+        },
+        {
+          "id": "v3-q06-polite-request-word",
+          "type": "fill-blank",
+          "skill": "Polite word",
+          "title": "Add please",
+          "context": "You want to say Water, please.",
+          "prompt": "Wasser, ___.",
+          "placeholder": "Type bitte",
+          "acceptedAnswers": ["bitte"],
+          "explanation": "Bitte can mean please: Wasser, bitte."
+        },
+        {
+          "id": "v3-q07-correct-dialogue-lines",
+          "type": "multi-choice",
+          "skill": "Dialogue line check",
+          "title": "Choose useful dialogue lines",
+          "context": "Select the lines that fit a first meeting.",
+          "prompt": "Which lines are useful and correct in a first meeting?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hallo, ich heiße Lara.",
+              "feedback": "Correct. This is a simple greeting plus name."
+            },
+            {
+              "id": "b",
+              "text": "Freut mich.",
+              "feedback": "Correct. This means Nice to meet you."
+            },
+            {
+              "id": "c",
+              "text": "Und Sie?",
+              "feedback": "Correct. This is a formal And you?"
+            },
+            {
+              "id": "d",
+              "text": "Ich heiße wohne Lara.",
+              "feedback": "This mixes two patterns. Use Ich heiße Lara or Ich wohne in..."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "A first meeting can use Hallo, ich heiße..., Freut mich, and Und du/Sie?"
+        },
+        {
+          "id": "v3-q08-excuse-me",
+          "type": "single-choice",
+          "skill": "Polite phrase choice",
+          "title": "Choose excuse me",
+          "context": "You want to politely get someone's attention before a question.",
+          "prompt": "Which word fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Entschuldigung",
+              "feedback": "Correct. Entschuldigung means excuse me or sorry."
+            },
+            {
+              "id": "b",
+              "text": "Tschüss",
+              "feedback": "Tschüss means bye."
+            },
+            {
+              "id": "c",
+              "text": "Auf Wiedersehen",
+              "feedback": "Auf Wiedersehen means goodbye."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Use Entschuldigung before a polite question or when you need someone's attention."
+        }
+      ]
+    }
+  ]
+}

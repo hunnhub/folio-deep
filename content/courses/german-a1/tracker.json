@@ -384,11 +384,13 @@
           "id": "greetings",
           "title": "Greetings and introductions",
           "description": "Say hello, give your name, ask simple questions, and answer politely.",
-          "status": "Planned.",
+          "href": "/learn/german-a1/17-greetings-and-introductions",
+          "status": "Lesson and exercise ready.",
           "objectives": [
-            "Use Hallo, Guten Morgen, Guten Tag, and Tschüss.",
-            "Say your name and ask another person's name.",
-            "Use polite beginner phrases like bitte and danke."
+            "Choose common greetings and goodbyes for friendly and polite situations.",
+            "Say your name with Ich heiße and ask another person's name with du or Sie.",
+            "Give a tiny introduction with name, origin, city, and language.",
+            "Use polite beginner phrases like bitte, danke, Entschuldigung, and Freut mich."
           ]
         },
         {
