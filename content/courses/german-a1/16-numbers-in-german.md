@@ -51,6 +51,19 @@ Read them slowly:
 - **acht, neun, zehn**
 - **elf, zwölf**
 
+```voice-practice
+{
+  "id": "numbers-0-12-chant",
+  "title": "Chant the first numbers",
+  "text": "null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn, elf, zwölf",
+  "meaning": "0 to 12",
+  "tip": "Keep sechs short. Let zwölf begin with a soft ts sound.",
+  "accepted": [
+    "null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf"
+  ]
+}
+```
+
 These words do not follow one simple pattern, so repetition helps.
 
 ## The teen pattern: 13 to 19
@@ -137,6 +150,19 @@ For A1, learn these three as special memory words:
 - **sechzig**
 - **siebzig**
 
+```voice-practice
+{
+  "id": "numbers-short-forms",
+  "title": "Hear the short forms",
+  "text": "sechzehn, siebzehn, sechzig, siebzig",
+  "meaning": "16, 17, 60, 70",
+  "tip": "Notice how sechs and sieben become shorter in these number words.",
+  "accepted": [
+    "sechzehn siebzehn sechzig siebzig"
+  ]
+}
+```
+
 ## The key pattern: 21 to 99
 
 German builds many two-digit numbers in the opposite order from English.
@@ -173,6 +199,20 @@ For learning, it is okay to split the pieces:
 But the normal written word is:
 
 - **siebenundsechzig**
+
+```voice-practice
+{
+  "id": "numbers-compound-48",
+  "title": "Practice the ones-first rhythm",
+  "text": "achtundvierzig",
+  "meaning": "48",
+  "tip": "Say the pieces in German order: acht, und, vierzig.",
+  "accepted": [
+    "acht und vierzig",
+    "48"
+  ]
+}
+```
 
 ## Why 21 uses ein, not eins
 
@@ -315,6 +355,20 @@ For phone numbers, people often read each digit separately.
 | 4892 | vier acht neun zwei |
 
 So **0176** is not usually read as **hundertsechsundsiebzig** in a phone number. Context matters.
+
+```voice-practice
+{
+  "id": "numbers-phone-0176",
+  "title": "Say a phone number as digits",
+  "text": "null eins sieben sechs",
+  "meaning": "0176",
+  "tip": "Phone numbers often stay digit by digit, not as one big number.",
+  "accepted": [
+    "0176",
+    "null 1 7 6"
+  ]
+}
+```
 
 ```lesson-check
 {

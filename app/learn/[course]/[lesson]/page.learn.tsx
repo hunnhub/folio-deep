@@ -19,6 +19,7 @@ import { ReadingProgress } from "@/components/reading-progress";
 import { ArticleHighlighter } from "@/components/article-highlighter";
 import { RecallRevealEnhancer } from "@/components/recall-reveal";
 import { LessonCheckEnhancer } from "@/components/lesson-check";
+import { PronunciationPracticeEnhancer } from "@/components/pronunciation-practice";
 import { ArrowLeftIcon } from "@/components/learn-icons";
 
 export const dynamicParams = false;
@@ -132,6 +133,7 @@ export default async function LessonPage({ params }: Props) {
             <MermaidDiagrams />
             <RecallRevealEnhancer />
             <LessonCheckEnhancer />
+            <PronunciationPracticeEnhancer />
             <ArticleHighlighter storageKey={`learn/${course}/${lesson}`} />
 
             {exercise && <ExerciseLaunchCard exercise={exercise} />}

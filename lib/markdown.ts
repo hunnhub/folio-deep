@@ -84,6 +84,17 @@ type LessonCheckOption = {
   feedback: string;
 };
 
+type VoicePracticeBlock = {
+  id: string;
+  label: string;
+  title: string;
+  text: string;
+  meaning?: string;
+  tip?: string;
+  lang: string;
+  accepted: string[];
+};
+
 function text(value: string): ElementContent {
   return { type: "text", value };
 }
@@ -216,6 +227,196 @@ function lessonCheckFromSource(source: string, count: number): Element | null {
   );
 }
 
+function stringArrayValue(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+
+  return value
+    .map((item) => stringValue(item))
+    .filter((item): item is string => Boolean(item));
+}
+
+function voiceIcon(kind: "play" | "slow" | "mic"): Element {
+  const paths: Record<typeof kind, string[]> = {
+    play: [
+      "M5 9v6h4l5 4V5L9 9H5Z",
+      "M16 9.5c1 .8 1.5 1.6 1.5 2.5S17 13.7 16 14.5",
+    ],
+    slow: [
+      "M5 9v6h4l5 4V5L9 9H5Z",
+      "M18.5 8.5a5 5 0 0 1 0 7",
+      "M19 12h1.5",
+    ],
+    mic: [
+      "M12 4a3 3 0 0 0-3 3v4a3 3 0 0 0 6 0V7a3 3 0 0 0-3-3Z",
+      "M6.5 10.5a5.5 5.5 0 0 0 11 0",
+      "M12 16v4",
+      "M9 20h6",
+    ],
+  };
+
+  return element(
+    "svg",
+    {
+      className: ["voice-practice__button-icon"],
+      viewBox: "0 0 24 24",
+      fill: "none",
+      "aria-hidden": "true",
+    },
+    paths[kind].map((d) =>
+      element("path", {
+        d,
+        stroke: "currentColor",
+        strokeWidth: 1.8,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+      })
+    )
+  );
+}
+
+function voicePracticeFromSource(
+  source: string,
+  count: number
+): Element | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(source);
+  } catch {
+    return null;
+  }
+
+  if (!parsed || typeof parsed !== "object") return null;
+
+  const record = parsed as Record<string, unknown>;
+  const practiceText = stringValue(record.text);
+  if (!practiceText) return null;
+
+  const accepted = stringArrayValue(record.accepted);
+  const block: VoicePracticeBlock = {
+    id: stringValue(record.id) ?? `voice-practice-${count}`,
+    label: stringValue(record.label) ?? "Pronunciation practice",
+    title: stringValue(record.title) ?? "Listen, then say it",
+    text: practiceText,
+    meaning: stringValue(record.meaning) ?? undefined,
+    tip: stringValue(record.tip) ?? undefined,
+    lang: stringValue(record.lang) ?? "de-DE",
+    accepted: accepted.includes(practiceText)
+      ? accepted
+      : [practiceText, ...accepted],
+  };
+
+  return element(
+    "section",
+    {
+      className: ["voice-practice"],
+      "data-voice-id": block.id,
+      "data-voice-text": block.text,
+      "data-voice-lang": block.lang,
+      "data-voice-accepted": JSON.stringify(block.accepted),
+      "data-voice-state": "idle",
+    },
+    [
+      element(
+        "div",
+        { className: ["voice-practice__meter"], "aria-hidden": "true" },
+        [0, 1, 2, 3, 4].map((index) =>
+          element("span", {
+            style: `--voice-bar-index:${index}`,
+          })
+        )
+      ),
+      element("div", { className: ["voice-practice__content"] }, [
+        element("p", { className: ["voice-practice__label"] }, [
+          text(block.label),
+        ]),
+        element("p", { className: ["voice-practice__title"] }, [
+          text(block.title),
+        ]),
+        element(
+          "p",
+          {
+            className: ["voice-practice__target"],
+            lang: block.lang,
+          },
+          [text(block.text)]
+        ),
+        ...(block.meaning
+          ? [
+              element("p", { className: ["voice-practice__meaning"] }, [
+                text(block.meaning),
+              ]),
+            ]
+          : []),
+        ...(block.tip
+          ? [
+              element("p", { className: ["voice-practice__tip"] }, [
+                text(block.tip),
+              ]),
+            ]
+          : []),
+        element("div", { className: ["voice-practice__controls"] }, [
+          element(
+            "button",
+            {
+              type: "button",
+              className: [
+                "voice-practice__button",
+                "voice-practice__button--primary",
+              ],
+              "data-voice-action": "speak",
+            },
+            [voiceIcon("play"), element("span", {}, [text("Listen")])]
+          ),
+          element(
+            "button",
+            {
+              type: "button",
+              className: ["voice-practice__button"],
+              "data-voice-action": "slow",
+            },
+            [voiceIcon("slow"), element("span", {}, [text("Slow")])]
+          ),
+          element(
+            "button",
+            {
+              type: "button",
+              className: [
+                "voice-practice__button",
+                "voice-practice__button--mic",
+              ],
+              "data-voice-action": "dictate",
+            },
+            [voiceIcon("mic"), element("span", {}, [text("Speak")])]
+          ),
+        ]),
+        element(
+          "p",
+          {
+            className: ["voice-practice__status"],
+            role: "status",
+            "aria-live": "polite",
+          },
+          [text("Ready for listening and speaking practice.")]
+        ),
+        element(
+          "p",
+          {
+            className: ["voice-practice__heard"],
+            hidden: true,
+          },
+          [
+            element("span", { className: ["voice-practice__heard-label"] }, [
+              text("Heard"),
+            ]),
+            text(" "),
+            element("span", { className: ["voice-practice__heard-text"] }),
+          ]
+        ),
+      ]),
+    ]
+  );
+}
+
 /**
  * Turn ```lesson-check fences into small interactive lesson checks. The
  * client enhancer adds answer feedback and celebration without making the
@@ -246,6 +447,39 @@ function rehypeLessonChecks() {
 
       count += 1;
       parent.children[index] = lessonCheck;
+    });
+  };
+}
+
+/**
+ * Turn ```voice-practice fences into reusable pronunciation and dictation
+ * cards. The browser-only speech work stays in a tiny client enhancer.
+ */
+function rehypeVoicePractices() {
+  return (tree: HastRoot) => {
+    let count = 0;
+
+    visit(tree, "element", (node: Element, index, parent) => {
+      if (node.tagName !== "pre" || !parent || typeof index !== "number") return;
+
+      const code = node.children.find(
+        (child): child is Element =>
+          child.type === "element" && child.tagName === "code"
+      );
+      if (!code) return;
+
+      const className = code.properties?.className;
+      const classes = Array.isArray(className) ? className.map(String) : [];
+      if (!classes.includes("language-voice-practice")) return;
+
+      const source = code.children
+        .map((child) => (child.type === "text" ? child.value : ""))
+        .join("");
+      const voicePractice = voicePracticeFromSource(source, count);
+      if (!voicePractice) return;
+
+      count += 1;
+      parent.children[index] = voicePractice;
     });
   };
 }
@@ -392,6 +626,7 @@ const processor = unified()
   })
   .use(rehypeMermaid)
   .use(rehypeLessonChecks)
+  .use(rehypeVoicePractices)
   .use(rehypeInlineLearnAssets)
   .use(rehypeRecallReveals)
   .use(rehypeWrapTables)

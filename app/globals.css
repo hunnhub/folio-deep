@@ -694,6 +694,290 @@
   }
 }
 
+/* Pronunciation practice cards for browser-native German speech. */
+.prose .voice-practice {
+  --voice-blue: #2f6f8f;
+  --voice-blue-soft: #edf6f8;
+  --voice-green: #2f7e63;
+  --voice-green-soft: #edf7f1;
+  --voice-gold: #c9942f;
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 1rem;
+  overflow: hidden;
+  margin: 2em 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--voice-blue-soft) 58%, var(--paper));
+  padding: 1rem;
+}
+
+[data-theme="dark"] .prose .voice-practice {
+  --voice-blue: #95c9dd;
+  --voice-blue-soft: #172c35;
+  --voice-green: #9ed7be;
+  --voice-green-soft: #153127;
+  --voice-gold: #e4c16f;
+  background-color: color-mix(in srgb, var(--voice-blue-soft) 62%, var(--paper));
+}
+
+.prose .voice-practice__meter {
+  display: flex;
+  min-height: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22rem;
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--paper) 58%, transparent);
+  padding: 0.45rem 0.35rem;
+}
+
+.prose .voice-practice__meter span {
+  width: 0.24rem;
+  height: 1rem;
+  border-radius: 999px;
+  background-color: var(--voice-blue);
+  opacity: 0.38;
+  transform-origin: center;
+}
+
+.prose
+  .voice-practice:is(
+    [data-voice-state="speaking"],
+    [data-voice-state="listening"]
+  )
+  .voice-practice__meter
+  span {
+  animation: voice-practice-bars 0.84s ease-in-out infinite;
+  animation-delay: calc(var(--voice-bar-index) * 76ms);
+  opacity: 0.9;
+}
+
+.prose .voice-practice[data-voice-state="listening"] .voice-practice__meter span {
+  background-color: var(--voice-gold);
+}
+
+.prose .voice-practice[data-voice-state="success"] .voice-practice__meter span,
+.prose .voice-practice[data-voice-result="success"] .voice-practice__meter span {
+  background-color: var(--voice-green);
+  opacity: 0.95;
+}
+
+.prose .voice-practice__content {
+  min-width: 0;
+}
+
+.prose .voice-practice__label,
+.prose .voice-practice__title,
+.prose .voice-practice__target,
+.prose .voice-practice__meaning,
+.prose .voice-practice__tip,
+.prose .voice-practice__status,
+.prose .voice-practice__heard {
+  margin: 0;
+}
+
+.prose .voice-practice__label {
+  color: var(--voice-blue);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.prose .voice-practice__title {
+  margin-top: 0.3rem;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.prose .voice-practice__target {
+  margin-top: 0.65rem;
+  color: var(--ink);
+  font-size: 1.32rem;
+  font-weight: 720;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.prose .voice-practice__meaning,
+.prose .voice-practice__tip,
+.prose .voice-practice__status,
+.prose .voice-practice__heard {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.prose .voice-practice__meaning {
+  margin-top: 0.25rem;
+}
+
+.prose .voice-practice__tip {
+  margin-top: 0.55rem;
+  border-left: 2px solid color-mix(in srgb, var(--voice-gold) 58%, var(--line));
+  padding-left: 0.7rem;
+}
+
+.prose .voice-practice__controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+
+.prose .voice-practice__button {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 2.7rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background-color: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 650;
+  line-height: 1;
+  padding: 0.68rem 0.72rem;
+  text-align: center;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.prose .voice-practice__button:hover:not(:disabled) {
+  border-color: var(--voice-blue);
+  transform: translateY(-1px);
+}
+
+.prose .voice-practice__button[aria-pressed="true"] {
+  border-color: var(--voice-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--voice-blue) 16%, transparent);
+}
+
+.prose .voice-practice__button:disabled {
+  opacity: 0.52;
+}
+
+.prose .voice-practice__button--primary {
+  border-color: var(--voice-blue);
+  background-color: var(--voice-blue);
+  color: #fff;
+}
+
+.prose .voice-practice__button--primary:hover:not(:disabled) {
+  color: #fff;
+}
+
+.prose .voice-practice__button--mic {
+  border-color: color-mix(in srgb, var(--voice-green) 46%, var(--line));
+  color: var(--voice-green);
+}
+
+.prose
+  .voice-practice[data-voice-state="listening"]
+  .voice-practice__button--mic {
+  border-color: var(--voice-gold);
+  color: var(--voice-gold);
+  animation: voice-practice-listening 1.18s ease-in-out infinite;
+}
+
+.prose .voice-practice__button-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: 0 0 auto;
+}
+
+.prose .voice-practice__status {
+  margin-top: 0.75rem;
+}
+
+.prose .voice-practice__heard {
+  margin-top: 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--paper) 78%, transparent);
+  padding: 0.58rem 0.68rem;
+}
+
+.prose .voice-practice__heard[hidden] {
+  display: none;
+}
+
+.prose .voice-practice__heard-label {
+  color: var(--faint);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.prose .voice-practice[data-voice-result="success"] {
+  border-color: var(--voice-green);
+  background-color: color-mix(in srgb, var(--voice-green-soft) 68%, var(--paper));
+}
+
+.prose .voice-practice[data-voice-result="success"] .voice-practice__status {
+  color: var(--voice-green);
+  font-weight: 650;
+}
+
+.prose .voice-practice[data-voice-result="retry"] {
+  border-color: color-mix(in srgb, var(--voice-gold) 62%, var(--line));
+}
+
+@keyframes voice-practice-bars {
+  0%,
+  100% {
+    transform: scaleY(0.55);
+  }
+  45% {
+    transform: scaleY(1.55);
+  }
+}
+
+@keyframes voice-practice-listening {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--voice-gold) 0%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px
+      color-mix(in srgb, var(--voice-gold) 18%, transparent);
+  }
+}
+
+@media (max-width: 540px) {
+  .prose .voice-practice {
+    grid-template-columns: 1fr;
+  }
+
+  .prose .voice-practice__meter {
+    min-height: 2.15rem;
+  }
+
+  .prose .voice-practice__controls {
+    grid-template-columns: 1fr;
+  }
+
+  .prose .voice-practice__target {
+    font-size: 1.16rem;
+  }
+}
+
+@media print {
+  .prose .voice-practice__controls,
+  .prose .voice-practice__meter,
+  .prose .voice-practice__status,
+  .prose .voice-practice__heard {
+    display: none;
+  }
+}
+
 .prose img {
   display: block;
   width: 100%;
