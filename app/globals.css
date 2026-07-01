@@ -972,3 +972,17 @@ body:has(.exercise-focus-root) > header,
 body:has(.exercise-focus-root) > footer {
   display: none;
 }
+
+body:has(.learn-lesson-shell) > footer {
+  display: none;
+}
+
+.learn-lesson-shell [data-lesson-scroll="true"] {
+  scroll-padding-top: 5rem;
+}
+
+@media (min-width: 1024px) {
+  body:has(.learn-lesson-shell) {
+    overflow: hidden;
+  }
+}

@@ -6,6 +6,12 @@ import { usePathname } from "next/navigation";
 import type { CourseSection } from "@/lib/courses";
 import type { Heading } from "@/lib/markdown";
 import { useCourseProgress } from "@/lib/use-course-progress";
+import {
+  ArrowLeftIcon,
+  CheckIcon,
+  CircleIcon,
+  ClipboardCheckIcon,
+} from "@/components/learn-icons";
 
 type SidebarExercise = {
   href: string;
@@ -23,10 +29,7 @@ function useActiveHeading(ids: string[]): string | null {
   const key = ids.join("|");
 
   useEffect(() => {
-    if (ids.length === 0) {
-      setActive(null);
-      return;
-    }
+    if (ids.length === 0) return;
 
     let frame = 0;
     const compute = () => {
@@ -45,19 +48,25 @@ function useActiveHeading(ids: string[]): string | null {
       if (frame === 0) frame = requestAnimationFrame(compute);
     };
 
-    compute();
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
+    document.addEventListener("scroll", onScroll, {
+      capture: true,
+      passive: true,
+    });
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      document.removeEventListener("scroll", onScroll, true);
       if (frame) cancelAnimationFrame(frame);
     };
     // ids is stable per render; key tracks its contents.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
 
-  return active;
+  if (ids.length === 0) return null;
+  return active && ids.includes(active) ? active : ids[0];
 }
 
 /** Nearest ancestor that actually scrolls, so we can follow without DOM coupling. */
@@ -89,24 +98,6 @@ function followActiveLink(link: HTMLElement) {
   } else if (lRect.bottom > cRect.bottom - margin) {
     container.scrollTop += lRect.bottom - (cRect.bottom - margin);
   }
-}
-
-function ExerciseIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden
-      className="h-3.5 w-3.5 shrink-0"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M9 11l3 3L22 4" />
-      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-    </svg>
-  );
 }
 
 export function CourseSidebar({
@@ -168,7 +159,7 @@ export function CourseSidebar({
         href={`/learn/${courseSlug}`}
         className="label inline-flex items-center gap-1.5 text-[0.6rem] transition-colors hover:text-ink"
       >
-        <span aria-hidden>←</span> {courseTitle}
+        <ArrowLeftIcon className="h-3.5 w-3.5" /> {courseTitle}
       </Link>
 
       {current && (
@@ -228,7 +219,8 @@ export function CourseSidebar({
             className="group block rounded-md border border-line bg-surface/40 p-3 transition-colors hover:border-accent/50 hover:bg-accent/5"
           >
             <span className="flex items-center gap-2 text-[0.82rem] font-medium text-ink transition-colors group-hover:text-accent">
-              <ExerciseIcon /> Attempt exercise
+              <ClipboardCheckIcon className="h-3.5 w-3.5 shrink-0" />
+              <span>Attempt exercise</span>
             </span>
             <span className="mt-1.5 block font-mono text-[0.58rem] text-faint">
               {exercise.questionCount} questions · {exercise.estimatedMinutes}{" "}
@@ -257,7 +249,7 @@ export function CourseSidebar({
                       <Link
                         href={href}
                         aria-current={active ? "page" : undefined}
-                        className={`group relative flex items-baseline gap-2.5 rounded-md leading-snug transition-colors ${
+                        className={`group relative flex items-start gap-2.5 rounded-md leading-snug transition-colors ${
                           drawer
                             ? "px-2.5 py-2.5 text-[0.9rem]"
                             : "px-2 py-1.5 text-[0.8rem]"
@@ -277,11 +269,15 @@ export function CourseSidebar({
                         )}
                         <span
                           aria-hidden
-                          className={`shrink-0 tabular-nums ${
+                          className={`grid shrink-0 place-items-center tabular-nums ${
                             drawer ? "w-5 text-[0.68rem]" : "w-5 text-[0.62rem]"
                           } ${finished ? "text-accent" : "text-faint"}`}
                         >
-                          {finished ? "✓" : String(number).padStart(2, "0")}
+                          {finished ? (
+                            <CheckIcon className="h-3.5 w-3.5" />
+                          ) : (
+                            String(number).padStart(2, "0")
+                          )}
                         </span>
                         <span className={active ? "font-medium" : undefined}>
                           {lesson.title}
@@ -307,7 +303,11 @@ export function CourseSidebar({
               : "border-line-strong text-ink hover:border-accent hover:text-accent"
           }`}
         >
-          <span aria-hidden>{lessonDone ? "✓" : "○"}</span>
+          {lessonDone ? (
+            <CheckIcon className="h-3.5 w-3.5" />
+          ) : (
+            <CircleIcon className="h-3.5 w-3.5" />
+          )}
           {lessonDone ? "Lesson complete" : "Mark complete"}
         </button>
       )}

@@ -10,6 +10,7 @@ import { exerciseHref, getLessonExerciseSummary } from "@/lib/exercises";
 import { isLearnOff } from "@/lib/learn-visibility";
 import { CourseSidebar } from "@/components/course-sidebar";
 import { CourseNavDrawer } from "@/components/course-nav-drawer";
+import { CourseLessonShell } from "@/components/course-lesson-shell";
 import { LessonComplete } from "@/components/lesson-complete";
 import { ExerciseLaunchCard } from "@/components/exercises/exercise-launch-card";
 import { CodeCopyEnhancer } from "@/components/code-copy";
@@ -18,6 +19,7 @@ import { ReadingProgress } from "@/components/reading-progress";
 import { ArticleHighlighter } from "@/components/article-highlighter";
 import { RecallRevealEnhancer } from "@/components/recall-reveal";
 import { LessonCheckEnhancer } from "@/components/lesson-check";
+import { ArrowLeftIcon } from "@/components/learn-icons";
 
 export const dynamicParams = false;
 
@@ -101,15 +103,8 @@ export default async function LessonPage({ params }: Props) {
         />
       </CourseNavDrawer>
 
-      <div className="mx-auto flex max-w-[105rem] flex-col lg:flex-row">
-        <aside className="hidden shrink-0 lg:block lg:w-60 lg:border-r lg:border-line">
-          <div className="scrollbar-slim sticky top-14 max-h-[calc(100vh-3.5rem)] overflow-y-auto px-5 py-8">
-            {sidebar}
-          </div>
-        </aside>
-
-        <div className="min-w-0 flex-1 px-5 sm:px-8 lg:px-12 xl:px-16">
-          <article className="mx-auto max-w-3xl py-10 lg:py-16">
+      <CourseLessonShell sidebar={sidebar}>
+        <article className="mx-auto max-w-3xl py-10 lg:py-16">
             <header>
               <p className="label">
                 {current.section} · Lesson {index + 1} of {total}
@@ -154,13 +149,12 @@ export default async function LessonPage({ params }: Props) {
                   href={`/learn/${course}/${prev.slug}`}
                   className="label inline-flex items-center gap-1.5 transition-colors hover:text-ink"
                 >
-                  <span aria-hidden>←</span> {prev.title}
+                  <ArrowLeftIcon className="h-3.5 w-3.5" /> {prev.title}
                 </Link>
               </div>
             )}
-          </article>
-        </div>
-      </div>
+        </article>
+      </CourseLessonShell>
     </>
   );
 }

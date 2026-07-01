@@ -2,6 +2,11 @@
 
 import Link from "next/link";
 import { useCourseProgress } from "@/lib/use-course-progress";
+import {
+  ArrowRightIcon,
+  CheckCircleIcon,
+  CircleIcon,
+} from "@/components/learn-icons";
 
 export function LessonComplete({
   courseSlug,
@@ -29,7 +34,11 @@ export function LessonComplete({
             : "border-line-strong text-ink hover:border-accent hover:text-accent"
         }`}
       >
-        <span aria-hidden>{done ? "✓" : "○"}</span>
+        {done ? (
+          <CheckCircleIcon className="h-4 w-4" />
+        ) : (
+          <CircleIcon className="h-4 w-4" />
+        )}
         {done ? "Completed" : "Mark as complete"}
       </button>
 
@@ -42,12 +51,7 @@ export function LessonComplete({
           <span className="border-b border-accent pb-0.5">
             Next: {nextTitle}
           </span>
-          <span
-            aria-hidden
-            className="text-accent transition-transform duration-200 group-hover:translate-x-1"
-          >
-            →
-          </span>
+          <ArrowRightIcon className="h-4 w-4 text-accent transition-transform duration-200 group-hover:translate-x-1" />
         </Link>
       )}
     </div>

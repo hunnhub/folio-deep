@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CloseIcon, ListIcon } from "@/components/learn-icons";
 
 /**
  * The course contents on small screens. A slim bar pinned just under the site
@@ -47,7 +48,7 @@ export function CourseNavDrawer({
             aria-expanded={open}
             className="-ml-1.5 inline-flex items-center gap-2 rounded-md px-1.5 py-1.5 text-sm font-medium text-ink transition-colors hover:text-accent"
           >
-            <ContentsIcon />
+            <ListIcon className="h-[1.125rem] w-[1.125rem]" />
             Contents
           </button>
           {position && (
@@ -85,18 +86,7 @@ export function CourseNavDrawer({
               aria-label="Close guide contents"
               className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-ink"
             >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
-                <path d="M18 6 6 18M6 6l12 12" />
-              </svg>
+              <CloseIcon className="h-4 w-4" />
             </button>
           </div>
           <div className="scrollbar-slim flex-1 overflow-y-auto px-5 py-6">
@@ -105,31 +95,5 @@ export function CourseNavDrawer({
         </div>
       </div>
     </>
-  );
-}
-
-/**
- * A table-of-contents glyph (ruled lines led by markers) rather than a generic
- * hamburger, so the control reads as "jump to a lesson", not "site menu".
- */
-function ContentsIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M9 6h11M9 12h11M9 18h11"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
-      <circle cx="4.25" cy="6" r="1.35" fill="currentColor" />
-      <circle cx="4.25" cy="12" r="1.35" fill="currentColor" />
-      <circle cx="4.25" cy="18" r="1.35" fill="currentColor" />
-    </svg>
   );
 }

@@ -11,12 +11,22 @@ export function ReadingProgress() {
 
   useEffect(() => {
     let frame = 0;
+    const lessonScroller = document.querySelector<HTMLElement>(
+      '[data-lesson-scroll="true"]'
+    );
 
     function update() {
       frame = 0;
-      const scrollTop = window.scrollY;
-      const height =
-        document.documentElement.scrollHeight - window.innerHeight;
+      const useLessonScroller =
+        lessonScroller &&
+        lessonScroller.scrollHeight > lessonScroller.clientHeight + 1 &&
+        getComputedStyle(lessonScroller).overflowY !== "visible";
+      const scrollTop = useLessonScroller
+        ? lessonScroller.scrollTop
+        : window.scrollY;
+      const height = useLessonScroller
+        ? lessonScroller.scrollHeight - lessonScroller.clientHeight
+        : document.documentElement.scrollHeight - window.innerHeight;
       setProgress(height > 0 ? Math.min(1, scrollTop / height) : 0);
     }
 
@@ -24,12 +34,14 @@ export function ReadingProgress() {
       if (frame === 0) frame = requestAnimationFrame(update);
     }
 
-    update();
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
+    lessonScroller?.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      lessonScroller?.removeEventListener("scroll", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
   }, []);

@@ -397,12 +397,14 @@
           "id": "alphabet-and-spelling",
           "title": "Alphabet and spelling",
           "description": "Spell names, addresses, email words, and short personal details clearly.",
-          "status": "Planned.",
+          "href": "/learn/german-a1/18-alphabet-and-spelling",
+          "status": "Lesson and exercise ready.",
           "objectives": [
-            "Recognize the German alphabet and common letter sounds.",
-            "Spell your first name, family name, city, and email address.",
-            "Understand beginner prompts such as Wie schreibt man das? and Buchstabieren Sie bitte.",
-            "Practice letters and numbers together for forms and phone details."
+            "Recognize the German alphabet and common letter names that confuse English speakers.",
+            "Spell first names, family names, cities, and simple email addresses.",
+            "Use beginner prompts such as Wie schreibt man das? and Buchstabieren Sie bitte.",
+            "Ask for repetition or slower spelling with Wie bitte?, Noch einmal bitte, and Langsam bitte.",
+            "Use simple alternatives for ä, ö, ü, and ß when a keyboard or form requires them."
           ]
         },
         {
