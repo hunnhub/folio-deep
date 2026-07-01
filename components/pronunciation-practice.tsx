@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import {
   canUseSpeechSynthesis,
+  expandGermanNumberTokens,
   normalizeSpeech,
   speechSimilarity,
   speechWords,
@@ -49,9 +50,10 @@ type BrowserSpeechRecognition = {
 
 type BrowserSpeechRecognitionConstructor = new () => BrowserSpeechRecognition;
 
-type VoiceAction = "speak" | "slow" | "dictate";
+type VoiceAction = "speak" | "slow" | "dictate" | "hide" | "show";
 
 const SUCCESS_THRESHOLD = 0.8;
+const HIDDEN_STORAGE_PREFIX = "learn:voice-practice:hidden";
 
 export function PronunciationPracticeEnhancer() {
   useEffect(() => {
@@ -93,13 +95,25 @@ export function PronunciationPracticeEnhancer() {
       if (!(target instanceof Element)) return;
 
       const button = target.closest<HTMLButtonElement>(
-        ".voice-practice__button"
+        ".voice-practice [data-voice-action]"
       );
       if (!button || !root.contains(button) || button.disabled) return;
 
       const action = button.dataset.voiceAction as VoiceAction | undefined;
       const card = button.closest<HTMLElement>(".voice-practice");
       if (!action || !card) return;
+
+      if (action === "hide") {
+        stopActiveRecognition();
+        stopActiveSpeech();
+        setCardHidden(card, true);
+        return;
+      }
+
+      if (action === "show") {
+        setCardHidden(card, false);
+        return;
+      }
 
       if (action === "dictate") {
         stopActiveSpeech();
@@ -157,6 +171,7 @@ function prepareCards(root: HTMLElement) {
     card.dataset.voiceReady = "true";
     card.dataset.voiceSpeechSupported = "true";
     card.dataset.voiceDictationSupported = String(canDictate);
+    setCardHidden(card, readCardHidden(card));
     clearFeedback(card);
     clearHeard(card);
 
@@ -175,6 +190,59 @@ function removeAction(card: HTMLElement, action: VoiceAction) {
       `.voice-practice__button[data-voice-action="${action}"]`
     )
     ?.remove();
+}
+
+function readCardHidden(card: HTMLElement) {
+  const key = cardStorageKey(card);
+  if (!key) return false;
+
+  try {
+    return window.localStorage.getItem(key) === "true";
+  } catch {
+    return false;
+  }
+}
+
+function setCardHidden(card: HTMLElement, hidden: boolean) {
+  const panel = card.querySelector<HTMLElement>(".voice-practice__hidden");
+  const hideButton = card.querySelector<HTMLButtonElement>(
+    '.voice-practice__hide[data-voice-action="hide"]'
+  );
+
+  if (hidden) {
+    card.dataset.voiceHidden = "true";
+    card.dataset.voiceState = "idle";
+    setActiveButton(card, null);
+    resetWordHighlight(card);
+  } else {
+    delete card.dataset.voiceHidden;
+  }
+
+  if (panel) panel.hidden = !hidden;
+  hideButton?.setAttribute("aria-expanded", String(!hidden));
+  storeCardHidden(card, hidden);
+}
+
+function storeCardHidden(card: HTMLElement, hidden: boolean) {
+  const key = cardStorageKey(card);
+  if (!key) return;
+
+  try {
+    if (hidden) {
+      window.localStorage.setItem(key, "true");
+    } else {
+      window.localStorage.removeItem(key);
+    }
+  } catch {
+    /* Visibility still works for this page load without storage. */
+  }
+}
+
+function cardStorageKey(card: HTMLElement) {
+  const id = card.dataset.voiceId;
+  if (!id) return null;
+
+  return `${HIDDEN_STORAGE_PREFIX}:${window.location.pathname}:${id}`;
 }
 
 function wrapTargetText(card: HTMLElement) {
@@ -479,7 +547,7 @@ function renderHeardChips(
   matched: boolean
 ) {
   const targetCompact = normalizeSpeech(target).replace(/\s+/g, "");
-  const words = speechWords(heard);
+  const words = speechWords(expandGermanNumberTokens(heard));
 
   container.replaceChildren(
     ...(words.length > 0 ? words : ["No clear words"]).map((word) => {

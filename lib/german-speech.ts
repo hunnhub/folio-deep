@@ -21,8 +21,54 @@ export type SpeakGermanOptions = {
 const SPACE_RE = /\s+/g;
 const COMBINING_MARK_RE = /[\u0300-\u036f]/g;
 const NON_SPEECH_RE = /[^a-z0-9]+/g;
+const NUMBER_TOKEN_RE = /\d+/g;
 const SPEECH_WORD_CHAR_RE = /[A-Za-z0-9\u00c0-\u024f]/;
 const GERMAN_MARK_RE = /[\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\u00df]/;
+const MAX_SPEECH_VARIANTS = 48;
+
+const GERMAN_DIGIT_WORDS = [
+  "null",
+  "eins",
+  "zwei",
+  "drei",
+  "vier",
+  "f\u00fcnf",
+  "sechs",
+  "sieben",
+  "acht",
+  "neun",
+];
+
+const GERMAN_NUMBER_WORDS = new Map<number, string>([
+  [0, "null"],
+  [1, "eins"],
+  [2, "zwei"],
+  [3, "drei"],
+  [4, "vier"],
+  [5, "f\u00fcnf"],
+  [6, "sechs"],
+  [7, "sieben"],
+  [8, "acht"],
+  [9, "neun"],
+  [10, "zehn"],
+  [11, "elf"],
+  [12, "zw\u00f6lf"],
+  [13, "dreizehn"],
+  [14, "vierzehn"],
+  [15, "f\u00fcnfzehn"],
+  [16, "sechzehn"],
+  [17, "siebzehn"],
+  [18, "achtzehn"],
+  [19, "neunzehn"],
+  [20, "zwanzig"],
+  [30, "drei\u00dfig"],
+  [40, "vierzig"],
+  [50, "f\u00fcnfzig"],
+  [60, "sechzig"],
+  [70, "siebzig"],
+  [80, "achtzig"],
+  [90, "neunzig"],
+]);
 
 const GERMAN_VOICE_HINTS = [
   "google deutsch",
@@ -136,6 +182,16 @@ export function speakGermanText(
 }
 
 export function normalizeSpeech(value: string) {
+  return normalizeExpandedSpeech(expandGermanNumberTokens(value));
+}
+
+export function expandGermanNumberTokens(value: string) {
+  return value.replace(NUMBER_TOKEN_RE, (token) => {
+    return primaryGermanNumberToken(token) ?? token;
+  });
+}
+
+function normalizeExpandedSpeech(value: string) {
   return value
     .toLowerCase()
     .replace(/\u00df/g, "ss")
@@ -149,17 +205,21 @@ export function normalizeSpeech(value: string) {
 }
 
 export function speechSimilarity(target: string, heard: string) {
-  const targetCompact = normalizeSpeech(target).replace(SPACE_RE, "");
-  const heardCompact = normalizeSpeech(heard).replace(SPACE_RE, "");
+  const targetVariants = speechNormalizationVariants(target).map((variant) =>
+    variant.replace(SPACE_RE, "")
+  );
+  const heardVariants = speechNormalizationVariants(heard).map((variant) =>
+    variant.replace(SPACE_RE, "")
+  );
 
-  if (!targetCompact || !heardCompact) return 0;
-  if (targetCompact === heardCompact) return 1;
-  if (heardCompact.includes(targetCompact) && targetCompact.length >= 4) {
-    return 0.96;
-  }
+  let best = 0;
+  targetVariants.forEach((targetCompact) => {
+    heardVariants.forEach((heardCompact) => {
+      best = Math.max(best, compactSpeechSimilarity(targetCompact, heardCompact));
+    });
+  });
 
-  const distance = levenshtein(targetCompact, heardCompact);
-  return 1 - distance / Math.max(targetCompact.length, heardCompact.length);
+  return best;
 }
 
 export function splitSpeechText(text: string): SpeechTextToken[] {
@@ -217,6 +277,121 @@ function chooseGermanVoice(voices: SpeechSynthesisVoice[]) {
   return germanVoices
     .map((voice) => ({ voice, score: voiceScore(voice) }))
     .sort((a, b) => b.score - a.score)[0].voice;
+}
+
+function compactSpeechSimilarity(targetCompact: string, heardCompact: string) {
+  if (!targetCompact || !heardCompact) return 0;
+  if (targetCompact === heardCompact) return 1;
+  if (heardCompact.includes(targetCompact) && targetCompact.length >= 4) {
+    return 0.96;
+  }
+
+  const distance = levenshtein(targetCompact, heardCompact);
+  return 1 - distance / Math.max(targetCompact.length, heardCompact.length);
+}
+
+function speechNormalizationVariants(value: string) {
+  const normalized = new Set<string>();
+
+  expandGermanNumberTokenVariants(value).forEach((variant) => {
+    const clean = normalizeExpandedSpeech(variant);
+    if (clean) normalized.add(clean);
+  });
+
+  return normalized.size > 0 ? [...normalized] : [normalizeSpeech(value)];
+}
+
+function expandGermanNumberTokenVariants(value: string) {
+  const variants = [""];
+  let lastIndex = 0;
+
+  for (const match of value.matchAll(NUMBER_TOKEN_RE)) {
+    const token = match[0];
+    const index = match.index ?? 0;
+    const before = value.slice(lastIndex, index);
+    const replacements = germanNumberTokenVariants(token);
+    const next: string[] = [];
+
+    variants.forEach((prefix) => {
+      replacements.forEach((replacement) => {
+        if (next.length < MAX_SPEECH_VARIANTS) {
+          next.push(`${prefix}${before}${replacement}`);
+        }
+      });
+    });
+
+    variants.splice(0, variants.length, ...next);
+    lastIndex = index + token.length;
+  }
+
+  return variants.map((variant) => `${variant}${value.slice(lastIndex)}`);
+}
+
+function germanNumberTokenVariants(token: string) {
+  const variants = new Set<string>();
+  const digitSequence = digitsAsGermanWords(token);
+  const numberWord = numberToGermanWord(Number(token));
+  const primary = primaryGermanNumberToken(token);
+
+  if (primary) variants.add(primary);
+  if (numberWord) variants.add(numberWord);
+  if (digitSequence) variants.add(digitSequence);
+
+  return variants.size > 0 ? [...variants] : [token];
+}
+
+function primaryGermanNumberToken(token: string) {
+  if (!/^\d+$/.test(token)) return null;
+  if (token.length > 1 && token.startsWith("0")) {
+    return digitsAsGermanWords(token);
+  }
+
+  return numberToGermanWord(Number(token)) ?? digitsAsGermanWords(token);
+}
+
+function digitsAsGermanWords(token: string) {
+  const words = [...token]
+    .map((digit) => GERMAN_DIGIT_WORDS[Number(digit)])
+    .filter(Boolean);
+
+  return words.length > 0 ? words.join(" ") : null;
+}
+
+function numberToGermanWord(value: number): string | null {
+  if (!Number.isSafeInteger(value) || value < 0 || value > 9999) return null;
+
+  if (value < 100) return numberUnder100ToGerman(value);
+
+  if (value < 1000) {
+    const hundreds = Math.floor(value / 100);
+    const remainder = value % 100;
+    const prefix =
+      hundreds === 1 ? "einhundert" : `${GERMAN_DIGIT_WORDS[hundreds]}hundert`;
+    const suffix = remainder > 0 ? numberUnder100ToGerman(remainder) : "";
+    return suffix ? `${prefix}${suffix}` : prefix;
+  }
+
+  const thousands = Math.floor(value / 1000);
+  const remainder = value % 1000;
+  const prefix =
+    thousands === 1
+      ? "eintausend"
+      : `${numberUnder100ToGerman(thousands)}tausend`;
+  const suffix = remainder > 0 ? numberToGermanWord(remainder) : "";
+  return suffix ? `${prefix}${suffix}` : prefix;
+}
+
+function numberUnder100ToGerman(value: number): string | null {
+  const direct = GERMAN_NUMBER_WORDS.get(value);
+  if (direct) return direct;
+  if (value < 21 || value > 99) return null;
+
+  const ones = value % 10;
+  const tens = value - ones;
+  const onesWord = ones === 1 ? "ein" : GERMAN_NUMBER_WORDS.get(ones);
+  const tensWord = GERMAN_NUMBER_WORDS.get(tens);
+
+  return onesWord && tensWord ? `${onesWord}und${tensWord}` : null;
 }
 
 function voiceScore(voice: SpeechSynthesisVoice) {

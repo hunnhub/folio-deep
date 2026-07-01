@@ -235,7 +235,7 @@ function stringArrayValue(value: unknown): string[] {
     .filter((item): item is string => Boolean(item));
 }
 
-function voiceIcon(kind: "play" | "slow" | "mic"): Element {
+function voiceIcon(kind: "play" | "slow" | "mic" | "hide" | "show"): Element {
   const paths: Record<typeof kind, string[]> = {
     play: [
       "M5 9v6h4l5 4V5L9 9H5Z",
@@ -251,6 +251,16 @@ function voiceIcon(kind: "play" | "slow" | "mic"): Element {
       "M6.5 10.5a5.5 5.5 0 0 0 11 0",
       "M12 16v4",
       "M9 20h6",
+    ],
+    hide: [
+      "M3 3l18 18",
+      "M10.7 5.2A9.7 9.7 0 0 1 12 5c6 0 9.5 7 9.5 7a16.7 16.7 0 0 1-2.1 2.8",
+      "M6.1 6.8A16.8 16.8 0 0 0 2.5 12S6 19 12 19a9.7 9.7 0 0 0 4.1-.9",
+      "M9.9 9.9a3 3 0 0 0 4.2 4.2",
+    ],
+    show: [
+      "M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z",
+      "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",
     ],
   };
 
@@ -316,6 +326,18 @@ function voicePracticeFromSource(
       "data-voice-state": "idle",
     },
     [
+      element(
+        "button",
+        {
+          type: "button",
+          className: ["voice-practice__hide"],
+          "data-voice-action": "hide",
+          "aria-label": "Hide this pronunciation practice",
+          "aria-expanded": "true",
+          title: "Hide this pronunciation practice",
+        },
+        [voiceIcon("hide")]
+      ),
       element(
         "div",
         { className: ["voice-practice__meter"], "aria-hidden": "true" },
@@ -454,6 +476,24 @@ function voicePracticeFromSource(
           ]
         ),
       ]),
+      element(
+        "div",
+        { className: ["voice-practice__hidden"], hidden: true },
+        [
+          element("span", { className: ["voice-practice__hidden-label"] }, [
+            text("Pronunciation practice hidden"),
+          ]),
+          element(
+            "button",
+            {
+              type: "button",
+              className: ["voice-practice__restore"],
+              "data-voice-action": "show",
+            },
+            [voiceIcon("show"), element("span", {}, [text("Show")])]
+          ),
+        ]
+      ),
     ]
   );
 }
