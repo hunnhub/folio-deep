@@ -1,0 +1,857 @@
+{
+  "title": "Dates and Time Practice",
+  "description": "A focused A1 exercise for clock times, dates, appointments, opening hours, and original Goethe A1-style schedule questions.",
+  "level": "A1",
+  "estimatedMinutes": 15,
+  "timeLimitMinutes": 12,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level practice for time, dates, appointments, opening hours, short messages, forms, and speaking prompts.",
+    "Exam-style scope is informed by Goethe-Institut A1 Start Deutsch 1 materials: the adult A1 exam checks listening, reading, writing, and speaking, and the official model set includes understanding numbers, times, prices, short announcements, notices, forms, and short messages.",
+    "The Goethe-Institut A1 vocabulary list includes date, weekday, month, number, and time vocabulary as part of Start Deutsch 1 reference scope.",
+    "No official exam or textbook questions were copied."
+  ],
+  "glossary": [
+    { "term": "Uhrzeit", "meaning": "clock time" },
+    { "term": "Datum", "meaning": "date" },
+    { "term": "Termin", "meaning": "appointment" },
+    { "term": "Öffnungszeiten", "meaning": "opening hours" },
+    { "term": "geöffnet", "meaning": "open" },
+    { "term": "geschlossen", "meaning": "closed" },
+    { "term": "beginnen", "meaning": "to begin" },
+    { "term": "anfangen", "meaning": "to start" },
+    { "term": "treffen", "meaning": "to meet" },
+    { "term": "ab", "meaning": "from; starting at" },
+    { "term": "bis", "meaning": "until; to" },
+    { "term": "von", "meaning": "from" },
+    { "term": "halb", "meaning": "half; in time expressions, halfway to the next hour" },
+    { "term": "Viertel", "meaning": "quarter" },
+    { "term": "nach", "meaning": "after; past" },
+    { "term": "vor", "meaning": "before; to" },
+    { "term": "morgen", "meaning": "tomorrow" },
+    { "term": "übermorgen", "meaning": "the day after tomorrow" },
+    { "term": "Wochenende", "meaning": "weekend" },
+    { "term": "Sprechstunde", "meaning": "office hour; consultation hour" },
+    { "term": "Reisetermin", "meaning": "travel date" },
+    { "term": "Kursbeginn", "meaning": "course start" },
+    { "term": "Uhr", "meaning": "o'clock; clock" }
+  ],
+  "questions": [
+    {
+      "id": "q01-match-time-words",
+      "type": "matching",
+      "skill": "Time prepositions",
+      "title": "Match time patterns",
+      "context": "German uses small words before times, days, dates, and months.",
+      "prompt": "Match each German pattern to its meaning.",
+      "pairs": [
+        {
+          "id": "um",
+          "left": "um 10 Uhr",
+          "right": "at 10 o'clock",
+          "explanation": "Use um with a clock time."
+        },
+        {
+          "id": "am-day",
+          "left": "am Montag",
+          "right": "on Monday",
+          "explanation": "Use am with a weekday."
+        },
+        {
+          "id": "im-month",
+          "left": "im April",
+          "right": "in April",
+          "explanation": "Use im with a month."
+        },
+        {
+          "id": "von-bis",
+          "left": "von 9 bis 12 Uhr",
+          "right": "from 9 to 12 o'clock",
+          "explanation": "Von...bis... shows a time range."
+        }
+      ],
+      "explanation": "The core A1 pattern is um for clock time, am for a day/date, and im for a month."
+    },
+    {
+      "id": "q02-half-nine",
+      "type": "single-choice",
+      "skill": "Clock time",
+      "title": "Understand halb",
+      "context": "A friend says: Wir treffen uns um halb neun.",
+      "prompt": "What time is halb neun?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8:30",
+          "feedback": "Correct. Halb neun means halfway to nine."
+        },
+        {
+          "id": "b",
+          "text": "9:00",
+          "feedback": "Neun Uhr is 9:00. Halb neun is earlier."
+        },
+        {
+          "id": "c",
+          "text": "9:30",
+          "feedback": "In German, halb neun does not mean half after nine. It means 8:30."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "German halb plus the next hour means halfway to that next hour."
+    },
+    {
+      "id": "q03-time-preposition",
+      "type": "fill-blank",
+      "skill": "Time prepositions",
+      "title": "Choose um",
+      "context": "You want to say: The course begins at 9 o'clock.",
+      "prompt": "Der Kurs beginnt ___ 9 Uhr.",
+      "placeholder": "Type um",
+      "acceptedAnswers": ["um"],
+      "explanation": "Use um before a clock time: um 9 Uhr."
+    },
+    {
+      "id": "q04-date-reading",
+      "type": "single-choice",
+      "skill": "Dates",
+      "title": "Read a German date",
+      "context": "A German notice says: Termin: 03.04.",
+      "prompt": "Which date is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 April",
+          "feedback": "Correct. German written dates usually use day.month."
+        },
+        {
+          "id": "b",
+          "text": "4 March",
+          "feedback": "That follows month-day order. German normally writes day.month."
+        },
+        {
+          "id": "c",
+          "text": "30 April",
+          "feedback": "03 means the third day, not the thirtieth."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "03.04. means the third day of the fourth month: 3 April."
+    },
+    {
+      "id": "q05-match-weekdays",
+      "type": "matching",
+      "skill": "Weekdays",
+      "title": "Match weekdays",
+      "context": "A calendar shows German weekdays.",
+      "prompt": "Match each German weekday to English.",
+      "pairs": [
+        {
+          "id": "montag",
+          "left": "Montag",
+          "right": "Monday",
+          "explanation": "Montag means Monday."
+        },
+        {
+          "id": "mittwoch",
+          "left": "Mittwoch",
+          "right": "Wednesday",
+          "explanation": "Mittwoch means Wednesday."
+        },
+        {
+          "id": "freitag",
+          "left": "Freitag",
+          "right": "Friday",
+          "explanation": "Freitag means Friday."
+        },
+        {
+          "id": "sonntag",
+          "left": "Sonntag",
+          "right": "Sunday",
+          "explanation": "Sonntag means Sunday."
+        }
+      ],
+      "explanation": "Weekdays are common in appointment and opening-hours tasks."
+    },
+    {
+      "id": "q06-day-and-time",
+      "type": "fill-blank",
+      "skill": "Appointments",
+      "title": "Complete an appointment sentence",
+      "context": "You want to say: We meet on Friday at 18:00.",
+      "prompt": "Wir treffen uns am Freitag ___ 18 Uhr.",
+      "placeholder": "Type um",
+      "acceptedAnswers": ["um"],
+      "explanation": "Use am Freitag for the day and um 18 Uhr for the time."
+    },
+    {
+      "id": "q07-short-message",
+      "type": "single-choice",
+      "skill": "Reading messages",
+      "title": "Find the meeting time",
+      "context": "Message: Hallo Ana, der Film beginnt am Samstag um 20 Uhr. Treffen wir uns um 19.30 Uhr vor dem Kino?",
+      "prompt": "When do they meet?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Saturday at 19:30",
+          "feedback": "Correct. The film begins at 20:00, but they meet at 19:30."
+        },
+        {
+          "id": "b",
+          "text": "Saturday at 20:00",
+          "feedback": "That is when the film begins, not when they meet."
+        },
+        {
+          "id": "c",
+          "text": "Friday at 19:30",
+          "feedback": "The message says Samstag, not Freitag."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "In short messages, look for the exact task: meeting time, start time, day, or place."
+    },
+    {
+      "id": "q08-opening-hours",
+      "type": "multi-choice",
+      "skill": "Reading notices",
+      "title": "Read opening hours",
+      "context": "Notice: Öffnungszeiten: Mo-Fr 9-18 Uhr, Sa 9-12 Uhr, So geschlossen.",
+      "prompt": "Which statements are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The shop is open on Monday at 10:00.",
+          "feedback": "Correct. Monday is in Mo-Fr, 9-18 Uhr."
+        },
+        {
+          "id": "b",
+          "text": "The shop is open on Saturday at 11:00.",
+          "feedback": "Correct. Saturday hours are 9-12 Uhr."
+        },
+        {
+          "id": "c",
+          "text": "The shop is open on Sunday.",
+          "feedback": "So geschlossen means closed on Sunday."
+        },
+        {
+          "id": "d",
+          "text": "The shop closes at 18:00 from Monday to Friday.",
+          "feedback": "Correct. Mo-Fr 9-18 Uhr means Monday to Friday, 9:00 to 18:00."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "d"],
+      "explanation": "Opening-hours tasks often use short weekday forms such as Mo, Fr, Sa, and So."
+    },
+    {
+      "id": "q09-listening-style-time",
+      "type": "single-choice",
+      "skill": "Goethe-style Hören",
+      "title": "Hören-style key information",
+      "context": "You hear a short announcement: Der Deutschkurs beginnt heute nicht um neun Uhr. Er beginnt um zehn Uhr.",
+      "prompt": "When does the German course begin?",
+      "options": [
+        {
+          "id": "a",
+          "text": "at 9:00",
+          "feedback": "The announcement says not at nine."
+        },
+        {
+          "id": "b",
+          "text": "at 10:00",
+          "feedback": "Correct. Er beginnt um zehn Uhr."
+        },
+        {
+          "id": "c",
+          "text": "tomorrow",
+          "feedback": "The announcement says heute, today."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "This is original Hören-style practice shown as text. Listen or read for the corrected time after nicht."
+    },
+    {
+      "id": "q10-form-date",
+      "type": "fill-blank",
+      "skill": "Goethe-style Schreiben form",
+      "title": "Fill a date field",
+      "context": "Profile: Der Arzttermin ist am 14.06. um 11 Uhr.",
+      "prompt": "Form field: Datum: ___",
+      "placeholder": "Type 14.06.",
+      "acceptedAnswers": ["14.06.", "14.6.", "14.06", "14.6"],
+      "explanation": "Datum asks for the date. The time belongs in a different field."
+    },
+    {
+      "id": "q11-when-question",
+      "type": "single-choice",
+      "skill": "Questions",
+      "title": "Answer Wann?",
+      "context": "Question: Wann ist der Termin?",
+      "prompt": "Which answer fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Am Dienstag um 15 Uhr.",
+          "feedback": "Correct. This answers when with a day and time."
+        },
+        {
+          "id": "b",
+          "text": "Im Bahnhof.",
+          "feedback": "This answers where, not when."
+        },
+        {
+          "id": "c",
+          "text": "Mit dem Bus.",
+          "feedback": "This answers how, not when."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Wann asks when. A day, date, month, or time can answer it."
+    },
+    {
+      "id": "q12-match-questions-answers",
+      "type": "matching",
+      "skill": "Speaking prompts",
+      "title": "Match time questions and answers",
+      "context": "These are useful A1 speaking chunks.",
+      "prompt": "Match each question to a good short answer.",
+      "pairs": [
+        {
+          "id": "current-time",
+          "left": "Wie spät ist es?",
+          "right": "Es ist acht Uhr.",
+          "explanation": "Wie spät ist es? asks for the current time."
+        },
+        {
+          "id": "course-time",
+          "left": "Um wie viel Uhr beginnt der Kurs?",
+          "right": "Um neun Uhr.",
+          "explanation": "Um wie viel Uhr asks for a clock time."
+        },
+        {
+          "id": "meeting-day",
+          "left": "Wann treffen wir uns?",
+          "right": "Am Freitag um 18 Uhr.",
+          "explanation": "Wann can be answered with day and time."
+        },
+        {
+          "id": "birthday",
+          "left": "Wann haben Sie Geburtstag?",
+          "right": "Am dritten April.",
+          "explanation": "A birthday date uses am plus the date."
+        }
+      ],
+      "explanation": "In speaking tasks, short complete answers are enough at A1."
+    },
+    {
+      "id": "q13-appointment-card",
+      "type": "multi-choice",
+      "skill": "Reading appointment cards",
+      "title": "Read an appointment card",
+      "context": "Karte: Zahnarzt Dr. Weber. Termin: Donnerstag, 07.11., 16.30 Uhr. Bitte 10 Minuten früher kommen.",
+      "prompt": "Which information is on the appointment card?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The appointment is on Thursday.",
+          "feedback": "Correct. Donnerstag means Thursday."
+        },
+        {
+          "id": "b",
+          "text": "The appointment is at 16:30.",
+          "feedback": "Correct. 16.30 Uhr is 4:30 p.m."
+        },
+        {
+          "id": "c",
+          "text": "The date is 7 November.",
+          "feedback": "Correct. 07.11. means day 7, month 11."
+        },
+        {
+          "id": "d",
+          "text": "The patient should come 10 minutes later.",
+          "feedback": "Früher means earlier, not later."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Appointment cards often combine day, date, time, and one short instruction."
+    },
+    {
+      "id": "q14-short-writing",
+      "type": "single-choice",
+      "skill": "Goethe-style Schreiben message",
+      "title": "Choose a short message",
+      "context": "Writing task: Ask your friend to meet on Friday at 18:00.",
+      "prompt": "Which sentence is clear and A1-friendly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Treffen wir uns am Freitag um 18 Uhr?",
+          "feedback": "Correct. This asks clearly for a meeting day and time."
+        },
+        {
+          "id": "b",
+          "text": "Treffen wir uns im Freitag am 18 Uhr?",
+          "feedback": "Use am Freitag and um 18 Uhr."
+        },
+        {
+          "id": "c",
+          "text": "Freitag 18 Uhr du ich?",
+          "feedback": "The meaning may be guessed, but it is not a clear sentence."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A strong A1 message can be short, but it should still use the right small words."
+    },
+    {
+      "id": "q15-speaking-question",
+      "type": "single-choice",
+      "skill": "Goethe-style Sprechen",
+      "title": "Ask for a start time",
+      "context": "Speaking: You need to ask when a course begins.",
+      "prompt": "Which question fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Um wie viel Uhr beginnt der Kurs?",
+          "feedback": "Correct. This asks for the start time."
+        },
+        {
+          "id": "b",
+          "text": "Wo ist der Kurs?",
+          "feedback": "This asks where the course is."
+        },
+        {
+          "id": "c",
+          "text": "Wie heißt der Kurs?",
+          "feedback": "This asks what the course is called."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Use Um wie viel Uhr...? when you need a clock time."
+    },
+    {
+      "id": "q16-travel-form",
+      "type": "fill-blank",
+      "skill": "Goethe-style Schreiben form",
+      "title": "Fill a travel date",
+      "context": "Situation: Frau Keller fährt am 20.08. nach Hamburg. Der Zug fährt um 07.30 Uhr.",
+      "prompt": "Form field: Reisetermin: ___",
+      "placeholder": "Type 20.08.",
+      "acceptedAnswers": ["20.08.", "20.8.", "20.08", "20.8"],
+      "explanation": "Reisetermin asks for the travel date. The train time is separate information."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh appointment, month, opening-hours, and exam-style time examples.",
+      "estimatedMinutes": 9,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-am-day",
+          "type": "fill-blank",
+          "skill": "Time prepositions",
+          "title": "Use am with a weekday",
+          "context": "You want to say: The appointment is on Tuesday.",
+          "prompt": "Der Termin ist ___ Dienstag.",
+          "placeholder": "Type am",
+          "acceptedAnswers": ["am"],
+          "explanation": "Use am with weekdays: am Dienstag."
+        },
+        {
+          "id": "v2-q02-quarter-past",
+          "type": "single-choice",
+          "skill": "Clock time",
+          "title": "Understand Viertel nach",
+          "context": "A colleague says: Der Bus kommt um Viertel nach sieben.",
+          "prompt": "What time is Viertel nach sieben?",
+          "options": [
+            {
+              "id": "a",
+              "text": "7:15",
+              "feedback": "Correct. Viertel nach sieben means quarter past seven."
+            },
+            {
+              "id": "b",
+              "text": "6:45",
+              "feedback": "That would be Viertel vor sieben."
+            },
+            {
+              "id": "c",
+              "text": "7:45",
+              "feedback": "That would be Viertel vor acht."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Viertel nach plus an hour means quarter past that hour."
+        },
+        {
+          "id": "v2-q03-train-table",
+          "type": "single-choice",
+          "skill": "Reading schedules",
+          "title": "Read a small train table",
+          "context": "Tabelle: Berlin ab 08.12 Uhr. Leipzig an 09.35 Uhr.",
+          "prompt": "When does the train leave Berlin?",
+          "options": [
+            {
+              "id": "a",
+              "text": "08:12",
+              "feedback": "Correct. Ab means departure."
+            },
+            {
+              "id": "b",
+              "text": "09:35",
+              "feedback": "That is the arrival time in Leipzig."
+            },
+            {
+              "id": "c",
+              "text": "08:35",
+              "feedback": "The table says 08.12, not 08.35."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "In travel tables, ab is departure and an is arrival."
+        },
+        {
+          "id": "v2-q04-match-months",
+          "type": "matching",
+          "skill": "Months",
+          "title": "Match months",
+          "context": "Match German month names to English.",
+          "prompt": "Choose the matching month.",
+          "pairs": [
+            {
+              "id": "maerz",
+              "left": "März",
+              "right": "March",
+              "explanation": "März means March."
+            },
+            {
+              "id": "mai",
+              "left": "Mai",
+              "right": "May",
+              "explanation": "Mai means May."
+            },
+            {
+              "id": "oktober",
+              "left": "Oktober",
+              "right": "October",
+              "explanation": "Oktober means October."
+            },
+            {
+              "id": "dezember",
+              "left": "Dezember",
+              "right": "December",
+              "explanation": "Dezember means December."
+            }
+          ],
+          "explanation": "Months are useful for forms, birthdays, travel dates, and appointments."
+        },
+        {
+          "id": "v2-q05-doctor-card",
+          "type": "multi-choice",
+          "skill": "Reading appointment cards",
+          "title": "Read a doctor appointment",
+          "context": "Karte: Praxis Dr. Brandt. Sprechstunde: Mo, Mi, Fr 8-12 Uhr. Ihr Termin: Mittwoch, 15.05., 9.30 Uhr.",
+          "prompt": "Which statements are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The appointment is on Wednesday.",
+              "feedback": "Correct. Mittwoch means Wednesday."
+            },
+            {
+              "id": "b",
+              "text": "The appointment is at 9:30.",
+              "feedback": "Correct. 9.30 Uhr means 9:30."
+            },
+            {
+              "id": "c",
+              "text": "The appointment date is 15 May.",
+              "feedback": "Correct. 15.05. means 15 May."
+            },
+            {
+              "id": "d",
+              "text": "The appointment is on Thursday.",
+              "feedback": "The card says Mittwoch, not Donnerstag."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Appointment cards often use short date format and weekday names."
+        },
+        {
+          "id": "v2-q06-listening-style-day",
+          "type": "single-choice",
+          "skill": "Goethe-style Hören",
+          "title": "Hören-style day change",
+          "context": "You hear a phone message: Guten Tag, hier ist Praxis Neumann. Ihr Termin ist nicht am Montag. Der Termin ist am Dienstag um 14 Uhr.",
+          "prompt": "When is the appointment?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Monday at 14:00",
+              "feedback": "The message says not on Monday."
+            },
+            {
+              "id": "b",
+              "text": "Tuesday at 14:00",
+              "feedback": "Correct. Der Termin ist am Dienstag um 14 Uhr."
+            },
+            {
+              "id": "c",
+              "text": "Tuesday at 4:00",
+              "feedback": "Vierzehn Uhr is 14:00, not 4:00 in this context."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "When two days are mentioned, listen for nicht and the corrected information."
+        },
+        {
+          "id": "v2-q07-writing-message",
+          "type": "single-choice",
+          "skill": "Goethe-style Schreiben message",
+          "title": "Ask for a meeting time",
+          "context": "Writing task: You want to ask whether 16:00 on Thursday is okay.",
+          "prompt": "Which sentence is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Passt Donnerstag um 16 Uhr?",
+              "feedback": "Correct. This is short, natural, and clear."
+            },
+            {
+              "id": "b",
+              "text": "Passt im Donnerstag am 16 Uhr?",
+              "feedback": "Use Donnerstag or am Donnerstag, and use um for the time."
+            },
+            {
+              "id": "c",
+              "text": "Passt Uhr Donnerstag 16?",
+              "feedback": "This word order is not a clear A1 sentence."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "A short message can be simple: day plus um plus time."
+        },
+        {
+          "id": "v2-q08-date-field",
+          "type": "fill-blank",
+          "skill": "Goethe-style Schreiben form",
+          "title": "Fill a course start date",
+          "context": "Situation: Der Deutschkurs beginnt am 01.09.",
+          "prompt": "Form field: Kursbeginn: ___",
+          "placeholder": "Type 01.09.",
+          "acceptedAnswers": ["01.09.", "1.09.", "01.9.", "1.9.", "01.09", "1.09", "01.9", "1.9"],
+          "explanation": "Kursbeginn asks when the course starts, so the date 01.09. fits."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Different dates, opening hours, spoken prompts, and short-message practice.",
+      "estimatedMinutes": 9,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-im-month",
+          "type": "fill-blank",
+          "skill": "Time prepositions",
+          "title": "Use im with a month",
+          "context": "You want to say: The course is in October.",
+          "prompt": "Der Kurs ist ___ Oktober.",
+          "placeholder": "Type im",
+          "acceptedAnswers": ["im"],
+          "explanation": "Use im with a month: im Oktober."
+        },
+        {
+          "id": "v3-q02-quarter-to",
+          "type": "single-choice",
+          "skill": "Clock time",
+          "title": "Understand Viertel vor",
+          "context": "A friend says: Ich komme um Viertel vor acht.",
+          "prompt": "What time is Viertel vor acht?",
+          "options": [
+            {
+              "id": "a",
+              "text": "7:45",
+              "feedback": "Correct. Viertel vor acht means quarter to eight."
+            },
+            {
+              "id": "b",
+              "text": "8:15",
+              "feedback": "That would be Viertel nach acht."
+            },
+            {
+              "id": "c",
+              "text": "8:45",
+              "feedback": "That would be Viertel vor neun."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Viertel vor plus an hour means quarter before that hour."
+        },
+        {
+          "id": "v3-q03-library-hours",
+          "type": "multi-choice",
+          "skill": "Reading notices",
+          "title": "Read library hours",
+          "context": "Aushang: Bibliothek geöffnet Di-Do 10-17 Uhr, Fr 10-14 Uhr. Montag geschlossen.",
+          "prompt": "Which statements are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The library is open on Wednesday at 11:00.",
+              "feedback": "Correct. Wednesday is within Di-Do, 10-17 Uhr."
+            },
+            {
+              "id": "b",
+              "text": "The library is open on Friday at 15:00.",
+              "feedback": "Friday hours end at 14:00."
+            },
+            {
+              "id": "c",
+              "text": "The library is closed on Monday.",
+              "feedback": "Correct. Montag geschlossen means closed on Monday."
+            },
+            {
+              "id": "d",
+              "text": "The library opens at 10:00 on Tuesday.",
+              "feedback": "Correct. Di-Do 10-17 Uhr includes Tuesday."
+            }
+          ],
+          "correctOptionIds": ["a", "c", "d"],
+          "explanation": "For notices, read weekday abbreviations first, then the time range."
+        },
+        {
+          "id": "v3-q04-message-date",
+          "type": "single-choice",
+          "skill": "Reading messages",
+          "title": "Find a birthday date",
+          "context": "Message: Hallo Ben, ich habe am 12.10. Geburtstag. Die Party ist am Samstag um 18 Uhr.",
+          "prompt": "When is the birthday?",
+          "options": [
+            {
+              "id": "a",
+              "text": "12 October",
+              "feedback": "Correct. 12.10. means 12 October."
+            },
+            {
+              "id": "b",
+              "text": "10 December",
+              "feedback": "That follows month-day order. German dates normally use day.month."
+            },
+            {
+              "id": "c",
+              "text": "Saturday at 18:00",
+              "feedback": "That is the party time, not the birthday date."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The task asks for Geburtstag, so use the date after am."
+        },
+        {
+          "id": "v3-q05-speaking-answer",
+          "type": "single-choice",
+          "skill": "Goethe-style Sprechen",
+          "title": "Answer a birthday question",
+          "context": "Speaking: The examiner asks, Wann haben Sie Geburtstag?",
+          "prompt": "Which answer fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Am ersten Mai.",
+              "feedback": "Correct. This gives a date."
+            },
+            {
+              "id": "b",
+              "text": "Um ersten Mai.",
+              "feedback": "Use am with a date, not um."
+            },
+            {
+              "id": "c",
+              "text": "Ich bin 25 Jahre alt.",
+              "feedback": "This gives age, not birthday."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Wann haben Sie Geburtstag? can be answered with am plus a date."
+        },
+        {
+          "id": "v3-q06-match-short-forms",
+          "type": "matching",
+          "skill": "Weekday abbreviations",
+          "title": "Match weekday short forms",
+          "context": "Opening-hours notices often use short weekday forms.",
+          "prompt": "Match the short form to the full word.",
+          "pairs": [
+            {
+              "id": "mo",
+              "left": "Mo",
+              "right": "Montag",
+              "explanation": "Mo is short for Montag."
+            },
+            {
+              "id": "di",
+              "left": "Di",
+              "right": "Dienstag",
+              "explanation": "Di is short for Dienstag."
+            },
+            {
+              "id": "fr",
+              "left": "Fr",
+              "right": "Freitag",
+              "explanation": "Fr is short for Freitag."
+            },
+            {
+              "id": "so",
+              "left": "So",
+              "right": "Sonntag",
+              "explanation": "So is short for Sonntag."
+            }
+          ],
+          "explanation": "Short forms help you read signs and schedules quickly."
+        },
+        {
+          "id": "v3-q07-listening-style-place-time",
+          "type": "single-choice",
+          "skill": "Goethe-style Hören",
+          "title": "Hören-style meeting time",
+          "context": "You hear a message: Hallo Mia, ich warte vor der Schule. Ich bleibe noch 20 Minuten. Bitte komm bis halb vier.",
+          "prompt": "By what time should Mia come?",
+          "options": [
+            {
+              "id": "a",
+              "text": "by 3:30",
+              "feedback": "Correct. Halb vier means 3:30."
+            },
+            {
+              "id": "b",
+              "text": "by 4:30",
+              "feedback": "Halb vier means 3:30, not 4:30."
+            },
+            {
+              "id": "c",
+              "text": "in 20 hours",
+              "feedback": "20 Minuten means 20 minutes, not 20 hours."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "This is original Hören-style practice shown as text. Watch for halb plus the next hour."
+        },
+        {
+          "id": "v3-q08-time-field",
+          "type": "fill-blank",
+          "skill": "Goethe-style Schreiben form",
+          "title": "Fill a time field",
+          "context": "Situation: Der Termin ist am 08.03. um 13.45 Uhr.",
+          "prompt": "Form field: Uhrzeit: ___",
+          "placeholder": "Type 13.45 Uhr",
+          "acceptedAnswers": ["13.45 Uhr", "13.45", "13:45 Uhr", "13:45"],
+          "explanation": "Uhrzeit asks for the clock time, so 13.45 Uhr fits."
+        }
+      ]
+    }
+  ]
+}

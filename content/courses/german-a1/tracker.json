@@ -438,11 +438,14 @@
           "id": "dates-and-time",
           "title": "Dates and time",
           "description": "Use numbers in simple dates, clock times, appointments, and schedules.",
-          "status": "Planned.",
+          "href": "/learn/german-a1/20-dates-and-time",
+          "status": "Lesson and exercise ready.",
           "objectives": [
-            "Say simple clock times and appointment times.",
-            "Recognize dates in short A1 messages.",
-            "Use numbers with everyday schedule words."
+            "Say simple clock times and understand everyday forms such as halb neun and Viertel nach acht.",
+            "Read German dates in day.month order and use dates in short messages and forms.",
+            "Use um for clock times, am for days and exact dates, and im for months.",
+            "Read appointment cards, opening hours, and short Goethe A1-style schedule tasks.",
+            "Ask and answer simple time questions with Wann...? and Um wie viel Uhr...?"
           ]
         },
         {
