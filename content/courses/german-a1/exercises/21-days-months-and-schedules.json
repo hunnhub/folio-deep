@@ -1,0 +1,879 @@
+{
+  "title": "Days, Months, and Schedules Practice",
+  "description": "A focused A1 exercise for weekdays, months, opening hours, calendar plans, and original Goethe A1-style schedule questions.",
+  "level": "A1",
+  "estimatedMinutes": 15,
+  "timeLimitMinutes": 12,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level practice for weekdays, months, opening hours, appointment cards, course plans, short messages, forms, and speaking prompts.",
+    "Exam-style scope is informed by Goethe-Institut A1 Start Deutsch 1 materials: the exam has Hören, Lesen, Schreiben, and Sprechen parts, and tasks focus on elementary everyday communication in private, public, work, and education settings.",
+    "The official Goethe-Institut Start Deutsch 1 test description includes A1 vocabulary and task design for understanding key information in short spoken and written everyday texts.",
+    "No official exam or textbook questions were copied."
+  ],
+  "glossary": [
+    { "term": "Kalender", "meaning": "calendar" },
+    { "term": "Tag", "meaning": "day" },
+    { "term": "Woche", "meaning": "week" },
+    { "term": "Monat", "meaning": "month" },
+    { "term": "Jahr", "meaning": "year" },
+    { "term": "Termin", "meaning": "appointment" },
+    { "term": "Kursplan", "meaning": "course schedule" },
+    { "term": "Öffnungszeiten", "meaning": "opening hours" },
+    { "term": "geöffnet", "meaning": "open" },
+    { "term": "geschlossen", "meaning": "closed" },
+    { "term": "täglich", "meaning": "daily; every day" },
+    { "term": "nur", "meaning": "only" },
+    { "term": "außer", "meaning": "except" },
+    { "term": "jeden", "meaning": "every" },
+    { "term": "vormittags", "meaning": "in the mornings" },
+    { "term": "nachmittags", "meaning": "in the afternoons" },
+    { "term": "abends", "meaning": "in the evenings" },
+    { "term": "von", "meaning": "from" },
+    { "term": "bis", "meaning": "until; to" },
+    { "term": "ab", "meaning": "from; starting at" },
+    { "term": "Sprechstunde", "meaning": "office hour; consultation hour" },
+    { "term": "Kursbeginn", "meaning": "course start" },
+    { "term": "Fahrplan", "meaning": "timetable" },
+    { "term": "Abfahrt", "meaning": "departure" },
+    { "term": "Ankunft", "meaning": "arrival" },
+    { "term": "Anmeldung", "meaning": "registration" }
+  ],
+  "questions": [
+    {
+      "id": "q01-match-calendar-words",
+      "type": "matching",
+      "skill": "Calendar vocabulary",
+      "title": "Match calendar words",
+      "context": "A calendar page uses basic time words.",
+      "prompt": "Match each German word to its meaning.",
+      "pairs": [
+        {
+          "id": "tag",
+          "left": "der Tag",
+          "right": "day",
+          "explanation": "Der Tag means day."
+        },
+        {
+          "id": "woche",
+          "left": "die Woche",
+          "right": "week",
+          "explanation": "Die Woche means week."
+        },
+        {
+          "id": "monat",
+          "left": "der Monat",
+          "right": "month",
+          "explanation": "Der Monat means month."
+        },
+        {
+          "id": "jahr",
+          "left": "das Jahr",
+          "right": "year",
+          "explanation": "Das Jahr means year."
+        }
+      ],
+      "explanation": "These words help you read calendars, forms, and schedules."
+    },
+    {
+      "id": "q02-match-weekdays",
+      "type": "matching",
+      "skill": "Weekdays",
+      "title": "Match weekdays",
+      "context": "A course plan lists weekday names.",
+      "prompt": "Match each German weekday to English.",
+      "pairs": [
+        {
+          "id": "dienstag",
+          "left": "Dienstag",
+          "right": "Tuesday",
+          "explanation": "Dienstag means Tuesday."
+        },
+        {
+          "id": "mittwoch",
+          "left": "Mittwoch",
+          "right": "Wednesday",
+          "explanation": "Mittwoch means Wednesday."
+        },
+        {
+          "id": "donnerstag",
+          "left": "Donnerstag",
+          "right": "Thursday",
+          "explanation": "Donnerstag means Thursday."
+        },
+        {
+          "id": "samstag",
+          "left": "Samstag",
+          "right": "Saturday",
+          "explanation": "Samstag means Saturday."
+        }
+      ],
+      "explanation": "Weekday names are common in appointment cards, invitations, and opening hours."
+    },
+    {
+      "id": "q03-am-weekday",
+      "type": "fill-blank",
+      "skill": "Day prepositions",
+      "title": "Use am with a weekday",
+      "context": "You want to say: The appointment is on Monday.",
+      "prompt": "Der Termin ist ___ Montag.",
+      "placeholder": "Type am",
+      "acceptedAnswers": ["am"],
+      "explanation": "Use am with a weekday: am Montag."
+    },
+    {
+      "id": "q04-recurring-day",
+      "type": "single-choice",
+      "skill": "Recurring schedules",
+      "title": "Understand montags",
+      "context": "A schedule says: Der Deutschkurs ist montags.",
+      "prompt": "What does montags mean here?",
+      "options": [
+        {
+          "id": "a",
+          "text": "on Mondays / every Monday",
+          "feedback": "Correct. Montags means the plan repeats on Mondays."
+        },
+        {
+          "id": "b",
+          "text": "only this Monday",
+          "feedback": "For one Monday, German usually says am Montag."
+        },
+        {
+          "id": "c",
+          "text": "in the month Monday",
+          "feedback": "Montag is a weekday, not a month."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Weekday plus -s often means regularly: montags, dienstags, mittwochs."
+    },
+    {
+      "id": "q05-im-month",
+      "type": "fill-blank",
+      "skill": "Month prepositions",
+      "title": "Use im with a month",
+      "context": "You want to say: The course begins in May.",
+      "prompt": "Der Kurs beginnt ___ Mai.",
+      "placeholder": "Type im",
+      "acceptedAnswers": ["im"],
+      "explanation": "Use im with a month: im Mai."
+    },
+    {
+      "id": "q06-match-months",
+      "type": "matching",
+      "skill": "Months",
+      "title": "Match months",
+      "context": "A form asks for a month.",
+      "prompt": "Match each German month to English.",
+      "pairs": [
+        {
+          "id": "maerz",
+          "left": "März",
+          "right": "March",
+          "explanation": "März means March."
+        },
+        {
+          "id": "juni",
+          "left": "Juni",
+          "right": "June",
+          "explanation": "Juni means June."
+        },
+        {
+          "id": "oktober",
+          "left": "Oktober",
+          "right": "October",
+          "explanation": "Oktober means October."
+        },
+        {
+          "id": "dezember",
+          "left": "Dezember",
+          "right": "December",
+          "explanation": "Dezember means December."
+        }
+      ],
+      "explanation": "Months appear in birthdays, course dates, travel dates, and appointments."
+    },
+    {
+      "id": "q07-read-opening-hours",
+      "type": "multi-choice",
+      "skill": "Reading opening hours",
+      "title": "Read opening hours",
+      "context": "Notice: Öffnungszeiten: Mo-Do 9-17 Uhr, Fr 9-13 Uhr, Sa und So geschlossen.",
+      "prompt": "Which statements are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The office is open on Tuesday at 10:00.",
+          "feedback": "Correct. Tuesday is inside Mo-Do, 9-17 Uhr."
+        },
+        {
+          "id": "b",
+          "text": "The office is open on Friday at 14:00.",
+          "feedback": "Friday hours end at 13:00."
+        },
+        {
+          "id": "c",
+          "text": "The office is closed on Saturday.",
+          "feedback": "Correct. Sa und So geschlossen means Saturday and Sunday closed."
+        },
+        {
+          "id": "d",
+          "text": "The office closes at 17:00 from Monday to Thursday.",
+          "feedback": "Correct. Mo-Do 9-17 Uhr means Monday to Thursday, 9:00 to 17:00."
+        }
+      ],
+      "correctOptionIds": ["a", "c", "d"],
+      "explanation": "Opening-hours tasks require both pieces: the weekday and the time range."
+    },
+    {
+      "id": "q08-match-short-forms",
+      "type": "matching",
+      "skill": "Weekday abbreviations",
+      "title": "Match short forms",
+      "context": "German notices often shorten weekday names.",
+      "prompt": "Match each short form to the full word.",
+      "pairs": [
+        {
+          "id": "mo",
+          "left": "Mo",
+          "right": "Montag",
+          "explanation": "Mo is short for Montag."
+        },
+        {
+          "id": "mi",
+          "left": "Mi",
+          "right": "Mittwoch",
+          "explanation": "Mi is short for Mittwoch."
+        },
+        {
+          "id": "fr",
+          "left": "Fr",
+          "right": "Freitag",
+          "explanation": "Fr is short for Freitag."
+        },
+        {
+          "id": "so",
+          "left": "So",
+          "right": "Sonntag",
+          "explanation": "So is short for Sonntag."
+        }
+      ],
+      "explanation": "Short forms help you read schedules quickly."
+    },
+    {
+      "id": "q09-course-plan",
+      "type": "single-choice",
+      "skill": "Reading course plans",
+      "title": "Read a course plan",
+      "context": "Kursplan: Deutsch A1, Mo und Mi, 18-19.30 Uhr. Kursbeginn: 04.09.",
+      "prompt": "When does the course take place each week?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Monday and Wednesday, 18:00-19:30",
+          "feedback": "Correct. Mo und Mi means Monday and Wednesday."
+        },
+        {
+          "id": "b",
+          "text": "Tuesday and Thursday, 18:00-19:30",
+          "feedback": "That would be Di und Do."
+        },
+        {
+          "id": "c",
+          "text": "Only on 04.09.",
+          "feedback": "04.09. is the course start date, not the weekly schedule."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Read the weekly days separately from Kursbeginn, the course start date."
+    },
+    {
+      "id": "q10-hoeren-style-change",
+      "type": "single-choice",
+      "skill": "Goethe-style Hören",
+      "title": "Hören-style appointment change",
+      "context": "You hear a phone message: Guten Tag, hier ist Praxis Klein. Ihr Termin ist nicht am Mittwoch. Er ist am Freitag um 11 Uhr.",
+      "prompt": "When is the appointment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wednesday at 11:00",
+          "feedback": "The message says not on Wednesday."
+        },
+        {
+          "id": "b",
+          "text": "Friday at 11:00",
+          "feedback": "Correct. Er ist am Freitag um 11 Uhr."
+        },
+        {
+          "id": "c",
+          "text": "Friday at 15:00",
+          "feedback": "The message says 11 Uhr, not 15 Uhr."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "This original Hören-style item tests key information. Listen for nicht and the corrected day."
+    },
+    {
+      "id": "q11-lesen-style-notice",
+      "type": "single-choice",
+      "skill": "Goethe-style Lesen",
+      "title": "Read a short notice",
+      "context": "Notice: Bibliothek im August nur vormittags geöffnet: Mo-Fr 9-12 Uhr.",
+      "prompt": "When can you go to the library in August?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Monday at 10:00",
+          "feedback": "Correct. Mo-Fr 9-12 Uhr includes Monday at 10:00."
+        },
+        {
+          "id": "b",
+          "text": "Friday at 15:00",
+          "feedback": "The notice says only in the mornings, 9-12 Uhr."
+        },
+        {
+          "id": "c",
+          "text": "Sunday at 10:00",
+          "feedback": "The notice says Mo-Fr, not Sunday."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "For notices, find the month, the days, and the time range."
+    },
+    {
+      "id": "q12-form-course-start",
+      "type": "fill-blank",
+      "skill": "Goethe-style Schreiben form",
+      "title": "Fill a course start date",
+      "context": "Situation: Der Deutschkurs beginnt am 04.09. Der Unterricht ist montags und mittwochs.",
+      "prompt": "Form field: Kursbeginn: ___",
+      "placeholder": "Type 04.09.",
+      "acceptedAnswers": ["04.09.", "4.09.", "04.9.", "4.9.", "04.09", "4.09", "04.9", "4.9"],
+      "explanation": "Kursbeginn asks for the date the course starts, so 04.09. fits."
+    },
+    {
+      "id": "q13-speaking-answer",
+      "type": "single-choice",
+      "skill": "Goethe-style Sprechen",
+      "title": "Answer a schedule question",
+      "context": "Speaking: The examiner asks, Wann haben Sie Deutschkurs?",
+      "prompt": "Which answer fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Montags und mittwochs um 18 Uhr.",
+          "feedback": "Correct. This gives repeated days and a time."
+        },
+        {
+          "id": "b",
+          "text": "Im Bahnhof.",
+          "feedback": "This answers where, not when."
+        },
+        {
+          "id": "c",
+          "text": "Ich heiße Deutschkurs.",
+          "feedback": "This mixes a name sentence with the course topic."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Wann asks when. Days, months, dates, and times can answer it."
+    },
+    {
+      "id": "q14-writing-message",
+      "type": "single-choice",
+      "skill": "Goethe-style Schreiben message",
+      "title": "Choose a short schedule message",
+      "context": "Writing task: Ask your friend to meet on Saturday in June.",
+      "prompt": "Which sentence is clear and A1-friendly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Treffen wir uns im Juni am Samstag?",
+          "feedback": "Correct. The sentence gives the month and day clearly."
+        },
+        {
+          "id": "b",
+          "text": "Treffen wir uns am Juni im Samstag?",
+          "feedback": "Use im Juni for the month and am Samstag for the day."
+        },
+        {
+          "id": "c",
+          "text": "Samstag Juni wir?",
+          "feedback": "The meaning may be guessed, but it is not a clear sentence."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A1 writing can be short, but im + month and am + day should be clear."
+    },
+    {
+      "id": "q15-jeden-dienstag",
+      "type": "single-choice",
+      "skill": "Recurring schedules",
+      "title": "Understand jeden Dienstag",
+      "context": "A plan says: Sportkurs jeden Dienstag.",
+      "prompt": "What does jeden Dienstag mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "every Tuesday",
+          "feedback": "Correct. Jeden Dienstag means every Tuesday."
+        },
+        {
+          "id": "b",
+          "text": "this Tuesday only",
+          "feedback": "That would normally be am Dienstag."
+        },
+        {
+          "id": "c",
+          "text": "in Tuesday",
+          "feedback": "In Tuesday is not the schedule meaning."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Jeden plus a weekday marks a repeated plan."
+    },
+    {
+      "id": "q16-exam-question-words",
+      "type": "matching",
+      "skill": "Exam strategy",
+      "title": "Match exam questions",
+      "context": "In exam tasks, first notice what information the question asks for.",
+      "prompt": "Match each question to the information needed.",
+      "pairs": [
+        {
+          "id": "wann",
+          "left": "Wann ist der Termin?",
+          "right": "day, date, month, or time",
+          "explanation": "Wann asks when."
+        },
+        {
+          "id": "tag",
+          "left": "An welchem Tag ist der Kurs?",
+          "right": "weekday",
+          "explanation": "An welchem Tag asks which day."
+        },
+        {
+          "id": "monat",
+          "left": "In welchem Monat beginnt der Kurs?",
+          "right": "month",
+          "explanation": "In welchem Monat asks which month."
+        },
+        {
+          "id": "uhr",
+          "left": "Um wie viel Uhr öffnet die Praxis?",
+          "right": "clock time",
+          "explanation": "Um wie viel Uhr asks for a clock time."
+        }
+      ],
+      "explanation": "Question words help you find the right piece of schedule information."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh course, office-hours, and appointment examples.",
+      "estimatedMinutes": 9,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-am-friday",
+          "type": "fill-blank",
+          "skill": "Day prepositions",
+          "title": "Use am with Friday",
+          "context": "You want to say: The test is on Friday.",
+          "prompt": "Der Test ist ___ Freitag.",
+          "placeholder": "Type am",
+          "acceptedAnswers": ["am"],
+          "explanation": "Use am with a weekday: am Freitag."
+        },
+        {
+          "id": "v2-q02-im-october",
+          "type": "fill-blank",
+          "skill": "Month prepositions",
+          "title": "Use im with October",
+          "context": "You want to say: The course is in October.",
+          "prompt": "Der Kurs ist ___ Oktober.",
+          "placeholder": "Type im",
+          "acceptedAnswers": ["im"],
+          "explanation": "Use im with a month: im Oktober."
+        },
+        {
+          "id": "v2-q03-read-office-hours",
+          "type": "multi-choice",
+          "skill": "Reading opening hours",
+          "title": "Read office hours",
+          "context": "Aushang: Büro geöffnet Di und Do 14-17 Uhr. Mo, Mi, Fr geschlossen.",
+          "prompt": "Which statements are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The office is open on Tuesday at 15:00.",
+              "feedback": "Correct. Tuesday is open 14-17 Uhr."
+            },
+            {
+              "id": "b",
+              "text": "The office is open on Wednesday.",
+              "feedback": "The notice says Mi geschlossen."
+            },
+            {
+              "id": "c",
+              "text": "The office is open on Thursday at 16:00.",
+              "feedback": "Correct. Thursday is open 14-17 Uhr."
+            },
+            {
+              "id": "d",
+              "text": "The office is closed on Friday.",
+              "feedback": "Correct. Fr geschlossen means closed on Friday."
+            }
+          ],
+          "correctOptionIds": ["a", "c", "d"],
+          "explanation": "Check the open days and the closed days separately."
+        },
+        {
+          "id": "v2-q04-course-start-month",
+          "type": "single-choice",
+          "skill": "Reading course plans",
+          "title": "Find the course month",
+          "context": "Kursplan: Deutsch am Abend. Beginn: 15.10. Unterricht: Di und Do, 18-20 Uhr.",
+          "prompt": "In which month does the course begin?",
+          "options": [
+            {
+              "id": "a",
+              "text": "October",
+              "feedback": "Correct. 15.10. means 15 October."
+            },
+            {
+              "id": "b",
+              "text": "May",
+              "feedback": "The number 15 is the day, not the month."
+            },
+            {
+              "id": "c",
+              "text": "December",
+              "feedback": "There is no 12 in this date."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "German written dates use day.month, so 15.10. is 15 October."
+        },
+        {
+          "id": "v2-q05-hoeren-style-new-day",
+          "type": "single-choice",
+          "skill": "Goethe-style Hören",
+          "title": "Hören-style changed day",
+          "context": "You hear: Hallo Tom, der Film ist nicht am Samstag. Er ist am Sonntag um 19 Uhr.",
+          "prompt": "When is the film?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Saturday at 19:00",
+              "feedback": "The message says not on Saturday."
+            },
+            {
+              "id": "b",
+              "text": "Sunday at 19:00",
+              "feedback": "Correct. Er ist am Sonntag um 19 Uhr."
+            },
+            {
+              "id": "c",
+              "text": "Sunday morning",
+              "feedback": "The message gives 19 Uhr, evening."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Listen for the correction after nicht."
+        },
+        {
+          "id": "v2-q06-form-date",
+          "type": "fill-blank",
+          "skill": "Goethe-style Schreiben form",
+          "title": "Fill an appointment date",
+          "context": "Situation: Der Arzttermin ist am 22.11. um 9 Uhr.",
+          "prompt": "Form field: Datum: ___",
+          "placeholder": "Type 22.11.",
+          "acceptedAnswers": ["22.11.", "22.11", "22/11"],
+          "explanation": "Datum asks for the date, so 22.11. fits."
+        },
+        {
+          "id": "v2-q07-speaking-question",
+          "type": "single-choice",
+          "skill": "Goethe-style Sprechen",
+          "title": "Ask when a place opens",
+          "context": "Speaking: You need to ask what time the office opens.",
+          "prompt": "Which question fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Um wie viel Uhr öffnet das Büro?",
+              "feedback": "Correct. This asks for the opening time."
+            },
+            {
+              "id": "b",
+              "text": "Wie heißt das Büro?",
+              "feedback": "This asks the name, not the time."
+            },
+            {
+              "id": "c",
+              "text": "Woher kommt das Büro?",
+              "feedback": "This does not fit the situation."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Use Um wie viel Uhr...? when you need a clock time."
+        },
+        {
+          "id": "v2-q08-match-regular-days",
+          "type": "matching",
+          "skill": "Recurring schedules",
+          "title": "Match recurring days",
+          "context": "A weekly plan uses recurring weekday words.",
+          "prompt": "Match each phrase to its meaning.",
+          "pairs": [
+            {
+              "id": "freitags",
+              "left": "freitags",
+              "right": "on Fridays",
+              "explanation": "Freitags means on Fridays."
+            },
+            {
+              "id": "sonntags",
+              "left": "sonntags",
+              "right": "on Sundays",
+              "explanation": "Sonntags means on Sundays."
+            },
+            {
+              "id": "jeden-mittwoch",
+              "left": "jeden Mittwoch",
+              "right": "every Wednesday",
+              "explanation": "Jeden Mittwoch means every Wednesday."
+            },
+            {
+              "id": "am-donnerstag",
+              "left": "am Donnerstag",
+              "right": "on Thursday",
+              "explanation": "Am Donnerstag usually means on one Thursday."
+            }
+          ],
+          "explanation": "Recurring schedules often use weekday + -s or jeden plus a weekday."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Different notices, messages, schedule abbreviations, and exam-style prompts.",
+      "estimatedMinutes": 9,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-date-reading",
+          "type": "single-choice",
+          "skill": "Dates in schedules",
+          "title": "Read a schedule date",
+          "context": "A notice says: Anmeldung bis 03.06.",
+          "prompt": "What date is 03.06.?",
+          "options": [
+            {
+              "id": "a",
+              "text": "3 June",
+              "feedback": "Correct. German written dates use day.month."
+            },
+            {
+              "id": "b",
+              "text": "6 March",
+              "feedback": "That follows month-day order, not German day.month order."
+            },
+            {
+              "id": "c",
+              "text": "30 June",
+              "feedback": "03 means the third day, not the thirtieth."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "03.06. means the third day of the sixth month: 3 June."
+        },
+        {
+          "id": "v3-q02-weekend-hours",
+          "type": "multi-choice",
+          "skill": "Reading opening hours",
+          "title": "Read weekend hours",
+          "context": "Notice: Café geöffnet täglich 8-18 Uhr, außer Montag.",
+          "prompt": "Which statements are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The café is open on Sunday at 10:00.",
+              "feedback": "Correct. Täglich includes Sunday, and 10:00 is inside 8-18 Uhr."
+            },
+            {
+              "id": "b",
+              "text": "The café is open on Monday.",
+              "feedback": "Außer Montag means except Monday."
+            },
+            {
+              "id": "c",
+              "text": "The café is open every day except Monday.",
+              "feedback": "Correct. Täglich ... außer Montag means every day except Monday."
+            },
+            {
+              "id": "d",
+              "text": "The café closes at 18:00.",
+              "feedback": "Correct. The range ends at 18 Uhr."
+            }
+          ],
+          "correctOptionIds": ["a", "c", "d"],
+          "explanation": "Täglich means daily; außer marks the exception."
+        },
+        {
+          "id": "v3-q03-train-timetable",
+          "type": "single-choice",
+          "skill": "Reading timetables",
+          "title": "Read a small timetable",
+          "context": "Fahrplan: Hamburg ab 08.20 Uhr. Berlin an 10.10 Uhr. Nur Mo-Fr.",
+          "prompt": "When does the train leave Hamburg?",
+          "options": [
+            {
+              "id": "a",
+              "text": "08:20",
+              "feedback": "Correct. Ab means departure."
+            },
+            {
+              "id": "b",
+              "text": "10:10",
+              "feedback": "That is the arrival time in Berlin."
+            },
+            {
+              "id": "c",
+              "text": "Only on Sunday",
+              "feedback": "Nur Mo-Fr means only Monday to Friday."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "In timetables, ab marks departure and an marks arrival."
+        },
+        {
+          "id": "v3-q04-lese-message",
+          "type": "single-choice",
+          "skill": "Goethe-style Lesen",
+          "title": "Read a short message",
+          "context": "Message: Hallo Sara, ich kann im Mai nicht. Treffen wir uns im Juni? Samstag passt gut.",
+          "prompt": "When does the person suggest meeting?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in June, on Saturday",
+              "feedback": "Correct. Im Juni and Samstag are the suggested time."
+            },
+            {
+              "id": "b",
+              "text": "in May, on Saturday",
+              "feedback": "The message says ich kann im Mai nicht."
+            },
+            {
+              "id": "c",
+              "text": "on Monday in June",
+              "feedback": "The message says Samstag, not Montag."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Short messages often include an unavailable time and then a suggested time."
+        },
+        {
+          "id": "v3-q05-writing-choice",
+          "type": "single-choice",
+          "skill": "Goethe-style Schreiben message",
+          "title": "Write a simple calendar reply",
+          "context": "Writing task: Say you have time on Tuesday evening.",
+          "prompt": "Which sentence is clear and A1-friendly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ich habe am Dienstagabend Zeit.",
+              "feedback": "Correct. This clearly gives the day and evening."
+            },
+            {
+              "id": "b",
+              "text": "Ich habe im Dienstag Abend Zeit.",
+              "feedback": "Use am with the day, not im."
+            },
+            {
+              "id": "c",
+              "text": "Zeit Dienstag Abend ich.",
+              "feedback": "This is not a clear sentence."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "A short writing answer should use a clear time phrase."
+        },
+        {
+          "id": "v3-q06-month-fill",
+          "type": "fill-blank",
+          "skill": "Month prepositions",
+          "title": "Complete a month phrase",
+          "context": "You want to say: The exam is in December.",
+          "prompt": "Die Prüfung ist ___ Dezember.",
+          "placeholder": "Type im",
+          "acceptedAnswers": ["im"],
+          "explanation": "Use im with a month: im Dezember."
+        },
+        {
+          "id": "v3-q07-hoeren-start-date",
+          "type": "single-choice",
+          "skill": "Goethe-style Hören",
+          "title": "Hören-style course start",
+          "context": "You hear: Der neue Kurs beginnt nicht am 1. April. Er beginnt am 8. April.",
+          "prompt": "When does the new course begin?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1 April",
+              "feedback": "The message says not on 1 April."
+            },
+            {
+              "id": "b",
+              "text": "8 April",
+              "feedback": "Correct. Er beginnt am 8. April."
+            },
+            {
+              "id": "c",
+              "text": "in August",
+              "feedback": "Acht is the day here, not the month August."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Listen for the corrected date after nicht."
+        },
+        {
+          "id": "v3-q08-speaking-prompt",
+          "type": "single-choice",
+          "skill": "Goethe-style Sprechen",
+          "title": "Ask about an appointment",
+          "context": "Speaking: You need to ask when the appointment is.",
+          "prompt": "Which question fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wann ist der Termin?",
+              "feedback": "Correct. Wann asks when."
+            },
+            {
+              "id": "b",
+              "text": "Wo ist der Termin?",
+              "feedback": "This asks where, not when."
+            },
+            {
+              "id": "c",
+              "text": "Wie heißt der Termin?",
+              "feedback": "This asks for a name, not a schedule time."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Use Wann ist der Termin? to ask when the appointment is."
+        }
+      ]
+    }
+  ]
+}
