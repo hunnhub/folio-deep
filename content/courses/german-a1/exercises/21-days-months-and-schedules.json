@@ -37,7 +37,13 @@
     { "term": "Fahrplan", "meaning": "timetable" },
     { "term": "Abfahrt", "meaning": "departure" },
     { "term": "Ankunft", "meaning": "arrival" },
-    { "term": "Anmeldung", "meaning": "registration" }
+    { "term": "Anmeldung", "meaning": "registration" },
+    { "term": "Prüfung", "meaning": "exam" },
+    { "term": "Büro", "meaning": "office" },
+    { "term": "Praxis", "meaning": "medical practice; clinic" },
+    { "term": "Café", "meaning": "cafe" },
+    { "term": "Film", "meaning": "film; movie" },
+    { "term": "Sportkurs", "meaning": "sports course" }
   ],
   "questions": [
     {
