@@ -1,0 +1,802 @@
+{
+  "title": "Personal Details and Forms Practice",
+  "description": "A focused A1 exercise for giving personal details, reading simple form labels, filling Goethe A1-style form fields, and answering short speaking prompts.",
+  "level": "A1",
+  "estimatedMinutes": 14,
+  "timeLimitMinutes": 12,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level practice for personal details, simple registration forms, and short spoken self-introduction.",
+    "Exam-style scope is informed by Goethe-Institut A1 Start Deutsch 1 materials: the adult A1 exam checks listening, reading, writing, and speaking; Writing has a form-style part 1; Speaking part 1 includes self-introduction, spelling a word, and giving a number.",
+    "No official exam or textbook questions were copied."
+  ],
+  "glossary": [
+    { "term": "Personalien", "meaning": "personal details" },
+    { "term": "Formular", "meaning": "form" },
+    { "term": "Anmeldeformular", "meaning": "registration form" },
+    { "term": "Feld", "meaning": "field on a form" },
+    { "term": "Vorname", "meaning": "first name" },
+    { "term": "Familienname", "meaning": "family name; surname" },
+    { "term": "Name", "meaning": "name" },
+    { "term": "Geburtsdatum", "meaning": "date of birth" },
+    { "term": "Geburtsort", "meaning": "place of birth" },
+    { "term": "Staatsangehörigkeit", "meaning": "nationality" },
+    { "term": "Land", "meaning": "country" },
+    { "term": "Adresse", "meaning": "address" },
+    { "term": "Straße", "meaning": "street" },
+    { "term": "Hausnummer", "meaning": "house number" },
+    { "term": "Postleitzahl", "meaning": "postal code" },
+    { "term": "PLZ", "meaning": "postal code, short form" },
+    { "term": "Wohnort", "meaning": "place where you live; city/town" },
+    { "term": "Telefonnummer", "meaning": "phone number" },
+    { "term": "Handynummer", "meaning": "mobile phone number" },
+    { "term": "E-Mail-Adresse", "meaning": "email address" },
+    { "term": "Beruf", "meaning": "job; profession" },
+    { "term": "Alter", "meaning": "age" },
+    { "term": "ledig", "meaning": "single; unmarried" },
+    { "term": "verheiratet", "meaning": "married" },
+    { "term": "pakistanisch", "meaning": "Pakistani, as nationality adjective" },
+    { "term": "indisch", "meaning": "Indian, as nationality adjective" },
+    { "term": "türkisch", "meaning": "Turkish, as nationality adjective" },
+    { "term": "Kurs", "meaning": "course" },
+    { "term": "Prüfer", "meaning": "examiner" },
+    { "term": "buchstabieren", "meaning": "to spell" }
+  ],
+  "questions": [
+    {
+      "id": "q01-match-form-labels",
+      "type": "matching",
+      "skill": "Form labels",
+      "title": "Match common form labels",
+      "context": "A German form uses short labels.",
+      "prompt": "Match each form label to its meaning.",
+      "pairs": [
+        {
+          "id": "vorname",
+          "left": "Vorname",
+          "right": "first name",
+          "explanation": "Vorname means first name."
+        },
+        {
+          "id": "familienname",
+          "left": "Familienname",
+          "right": "family name",
+          "explanation": "Familienname means family name or surname."
+        },
+        {
+          "id": "geburtsdatum",
+          "left": "Geburtsdatum",
+          "right": "date of birth",
+          "explanation": "Geburtsdatum means date of birth."
+        },
+        {
+          "id": "wohnort",
+          "left": "Wohnort",
+          "right": "place where you live",
+          "explanation": "Wohnort means the city or town where you live."
+        }
+      ],
+      "explanation": "Many A1 form tasks depend on reading short labels accurately."
+    },
+    {
+      "id": "q02-vorname-lina",
+      "type": "single-choice",
+      "skill": "Names",
+      "title": "Find the first name",
+      "context": "Full name: Lina Meyer",
+      "prompt": "What is the Vorname?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lina",
+          "feedback": "Correct. Lina is the first name."
+        },
+        {
+          "id": "b",
+          "text": "Meyer",
+          "feedback": "Meyer is the Familienname, not the Vorname."
+        },
+        {
+          "id": "c",
+          "text": "Lina Meyer",
+          "feedback": "This is the full name. The form asks only for Vorname."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Vorname means first name. Familienname means family name."
+    },
+    {
+      "id": "q03-my-name-is",
+      "type": "fill-blank",
+      "skill": "Personal details sentence",
+      "title": "Say your name",
+      "context": "You want to say: My name is Sara.",
+      "prompt": "Ich ___ Sara.",
+      "placeholder": "Type heiße",
+      "acceptedAnswers": ["heiße", "heisse"],
+      "explanation": "Ich heiße Sara means My name is Sara. Heisse is accepted as a keyboard alternative."
+    },
+    {
+      "id": "q04-age-question",
+      "type": "single-choice",
+      "skill": "Age",
+      "title": "Answer an age question",
+      "context": "Question: Wie alt sind Sie?",
+      "prompt": "Which answer fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich bin 25 Jahre alt.",
+          "feedback": "Correct. German uses sein for age."
+        },
+        {
+          "id": "b",
+          "text": "Ich habe 25 Jahre.",
+          "feedback": "This follows another language pattern. In German, use Ich bin ... Jahre alt."
+        },
+        {
+          "id": "c",
+          "text": "Ich wohne in Berlin.",
+          "feedback": "This answers where you live, not your age."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Use Ich bin ... Jahre alt to give your age."
+    },
+    {
+      "id": "q05-origin-preposition",
+      "type": "fill-blank",
+      "skill": "Origin",
+      "title": "Give origin",
+      "context": "You want to say: I come from Pakistan.",
+      "prompt": "Ich komme ___ Pakistan.",
+      "placeholder": "Type aus",
+      "acceptedAnswers": ["aus"],
+      "explanation": "Ich komme aus Pakistan means I come from Pakistan."
+    },
+    {
+      "id": "q06-city-preposition",
+      "type": "fill-blank",
+      "skill": "City",
+      "title": "Say where you live",
+      "context": "You want to say: I live in Berlin.",
+      "prompt": "Ich wohne ___ Berlin.",
+      "placeholder": "Type in",
+      "acceptedAnswers": ["in"],
+      "explanation": "Ich wohne in Berlin means I live in Berlin."
+    },
+    {
+      "id": "q07-address-parts",
+      "type": "multi-choice",
+      "skill": "Address",
+      "title": "Choose address details",
+      "context": "A form asks for Adresse.",
+      "prompt": "Which details can belong to an address?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Straße",
+          "feedback": "Correct. Street is part of an address."
+        },
+        {
+          "id": "b",
+          "text": "Hausnummer",
+          "feedback": "Correct. House number is part of an address."
+        },
+        {
+          "id": "c",
+          "text": "Postleitzahl",
+          "feedback": "Correct. Postal code is part of an address."
+        },
+        {
+          "id": "d",
+          "text": "Hobby",
+          "feedback": "Hobby is personal information, but it is not normally part of an address."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "A German address commonly includes street, house number, postal code, and city."
+    },
+    {
+      "id": "q08-form-plz",
+      "type": "fill-blank",
+      "skill": "Form filling",
+      "title": "Fill the postal code",
+      "context": "Profile: Sara Khan wohnt in Berlin. Die Postleitzahl ist 12045.",
+      "prompt": "Form field: PLZ: ___",
+      "placeholder": "Type 12045",
+      "acceptedAnswers": ["12045"],
+      "explanation": "PLZ is the short form for Postleitzahl, postal code."
+    },
+    {
+      "id": "q09-form-phone",
+      "type": "fill-blank",
+      "skill": "Form filling",
+      "title": "Fill the phone number",
+      "context": "Profile: Saras Telefonnummer ist 0176 345678.",
+      "prompt": "Form field: Telefonnummer: ___",
+      "placeholder": "Type the phone number",
+      "acceptedAnswers": ["0176 345678", "0176345678", "0176-345678"],
+      "explanation": "Telefonnummer asks for the phone number. Spaces or a simple hyphen are acceptable in this practice."
+    },
+    {
+      "id": "q10-email-field",
+      "type": "single-choice",
+      "skill": "Form filling",
+      "title": "Choose the email address",
+      "context": "Profile: Die E-Mail-Adresse ist sara.khan@beispiel.de.",
+      "prompt": "Which answer belongs in the E-Mail-Adresse field?",
+      "options": [
+        {
+          "id": "a",
+          "text": "sara.khan@beispiel.de",
+          "feedback": "Correct. This is the email address."
+        },
+        {
+          "id": "b",
+          "text": "Sonnenstraße 8",
+          "feedback": "This is a street address, not an email address."
+        },
+        {
+          "id": "c",
+          "text": "12045",
+          "feedback": "This is a postal code, not an email address."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "E-Mail-Adresse asks for the email address."
+    },
+    {
+      "id": "q11-match-questions-answers",
+      "type": "matching",
+      "skill": "Personal questions",
+      "title": "Match questions and answers",
+      "context": "Match each polite question to a good short answer.",
+      "prompt": "Choose the matching answer.",
+      "pairs": [
+        {
+          "id": "name",
+          "left": "Wie heißen Sie?",
+          "right": "Ich heiße Sara Khan.",
+          "explanation": "Wie heißen Sie? asks for the name."
+        },
+        {
+          "id": "origin",
+          "left": "Woher kommen Sie?",
+          "right": "Ich komme aus Pakistan.",
+          "explanation": "Woher kommen Sie? asks where you come from."
+        },
+        {
+          "id": "city",
+          "left": "Wo wohnen Sie?",
+          "right": "Ich wohne in Berlin.",
+          "explanation": "Wo wohnen Sie? asks where you live."
+        },
+        {
+          "id": "phone",
+          "left": "Wie ist Ihre Telefonnummer?",
+          "right": "0176 345678.",
+          "explanation": "Telefonnummer asks for a phone number."
+        }
+      ],
+      "explanation": "A1 personal questions are often short and predictable."
+    },
+    {
+      "id": "q12-form-nationality",
+      "type": "single-choice",
+      "skill": "Form labels",
+      "title": "Choose nationality",
+      "context": "A form asks: Staatsangehörigkeit. The person is from Pakistan.",
+      "prompt": "Which answer fits the field?",
+      "options": [
+        {
+          "id": "a",
+          "text": "pakistanisch",
+          "feedback": "Correct. Staatsangehörigkeit asks for nationality."
+        },
+        {
+          "id": "b",
+          "text": "Berlin",
+          "feedback": "Berlin is a city, not a nationality."
+        },
+        {
+          "id": "c",
+          "text": "25 Jahre",
+          "feedback": "This gives age, not nationality."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "For Staatsangehörigkeit, a one-word nationality adjective such as pakistanisch can fit."
+    },
+    {
+      "id": "q13-exam-writing-form",
+      "type": "fill-blank",
+      "skill": "Goethe-style writing form",
+      "title": "Exam-style form field",
+      "context": "Goethe A1-style task: You read a short profile. Omar Hassan is from Cairo. He lives in München. His birth date is 03.11.1997.",
+      "prompt": "Form field: Geburtsdatum: ___",
+      "placeholder": "Type 03.11.1997",
+      "acceptedAnswers": ["03.11.1997", "3.11.1997", "03/11/1997", "3/11/1997"],
+      "explanation": "Geburtsdatum asks for date of birth. This is original Goethe-style practice, not copied from an exam paper."
+    },
+    {
+      "id": "q14-exam-speaking-intro",
+      "type": "single-choice",
+      "skill": "Goethe-style speaking",
+      "title": "Choose a short self-introduction",
+      "context": "Speaking Teil 1: You introduce yourself briefly.",
+      "prompt": "Which answer is clear and A1-friendly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Guten Tag. Ich heiße Omar. Ich komme aus Ägypten. Ich wohne in München.",
+          "feedback": "Correct. This gives name, origin, and city in clear short sentences."
+        },
+        {
+          "id": "b",
+          "text": "Guten Tag. Omar Ägypten München.",
+          "feedback": "This gives useful words, but the sentences are incomplete."
+        },
+        {
+          "id": "c",
+          "text": "Ich habe Omar und wohne aus München.",
+          "feedback": "This mixes the patterns. Use Ich heiße... and Ich wohne in..."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "In A1 speaking, short complete sentences are strong: Ich heiße..., Ich komme aus..., Ich wohne in..."
+    },
+    {
+      "id": "q15-exam-spelling-name",
+      "type": "single-choice",
+      "skill": "Goethe-style speaking",
+      "title": "Spell a family name",
+      "context": "The examiner asks: Können Sie Ihren Familiennamen buchstabieren? The family name is Meyer.",
+      "prompt": "Which answer fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "M-E-Y-E-R.",
+          "feedback": "Correct. This spells Meyer."
+        },
+        {
+          "id": "b",
+          "text": "Ich wohne in Meyer.",
+          "feedback": "This does not spell the family name."
+        },
+        {
+          "id": "c",
+          "text": "M-A-Y-E-R.",
+          "feedback": "That spells Mayer, not Meyer."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Speaking Teil 1 can include spelling a name, city, or similar personal word."
+    },
+    {
+      "id": "q16-exam-number",
+      "type": "single-choice",
+      "skill": "Goethe-style speaking",
+      "title": "Give a number",
+      "context": "The examiner asks: Wie ist Ihre Postleitzahl? Your postal code is 12045.",
+      "prompt": "Which answer fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12045.",
+          "feedback": "Correct. The question asks for the postal code."
+        },
+        {
+          "id": "b",
+          "text": "Ich bin 25 Jahre alt.",
+          "feedback": "This gives age, not postal code."
+        },
+        {
+          "id": "c",
+          "text": "Sonnenstraße 8.",
+          "feedback": "This gives a street address, not the postal code."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "In the speaking exam, a number may be a phone number, postal code, house number, or similar personal number."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh personal details and form examples with a new profile.",
+      "estimatedMinutes": 9,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-family-name",
+          "type": "single-choice",
+          "skill": "Names",
+          "title": "Find the family name",
+          "context": "Full name: Anna Schmidt",
+          "prompt": "What is the Familienname?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Schmidt",
+              "feedback": "Correct. Schmidt is the family name."
+            },
+            {
+              "id": "b",
+              "text": "Anna",
+              "feedback": "Anna is the first name."
+            },
+            {
+              "id": "c",
+              "text": "Anna Schmidt",
+              "feedback": "This is the full name, not only the family name."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Familienname means family name or surname."
+        },
+        {
+          "id": "v2-q02-match-form-labels",
+          "type": "matching",
+          "skill": "Form labels",
+          "title": "Match more form labels",
+          "context": "A course form asks for contact details.",
+          "prompt": "Match the label to the meaning.",
+          "pairs": [
+            {
+              "id": "strasse",
+              "left": "Straße",
+              "right": "street",
+              "explanation": "Straße means street."
+            },
+            {
+              "id": "hausnummer",
+              "left": "Hausnummer",
+              "right": "house number",
+              "explanation": "Hausnummer means house number."
+            },
+            {
+              "id": "telefonnummer",
+              "left": "Telefonnummer",
+              "right": "phone number",
+              "explanation": "Telefonnummer means phone number."
+            },
+            {
+              "id": "email",
+              "left": "E-Mail-Adresse",
+              "right": "email address",
+              "explanation": "E-Mail-Adresse means email address."
+            }
+          ],
+          "explanation": "Contact forms often ask for address, phone number, and email."
+        },
+        {
+          "id": "v2-q03-city-field",
+          "type": "fill-blank",
+          "skill": "Form filling",
+          "title": "Fill the city",
+          "context": "Profile: Anna Schmidt wohnt in Hamburg.",
+          "prompt": "Form field: Wohnort: ___",
+          "placeholder": "Type Hamburg",
+          "acceptedAnswers": ["Hamburg"],
+          "explanation": "Wohnort asks for the place where the person lives."
+        },
+        {
+          "id": "v2-q04-birth-place",
+          "type": "single-choice",
+          "skill": "Form filling",
+          "title": "Choose place of birth",
+          "context": "Profile: Anna ist in Köln geboren. Sie wohnt jetzt in Hamburg.",
+          "prompt": "What belongs in the Geburtsort field?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Köln",
+              "feedback": "Correct. Geburtsort is the place of birth."
+            },
+            {
+              "id": "b",
+              "text": "Hamburg",
+              "feedback": "Hamburg is where she lives now, not her place of birth."
+            },
+            {
+              "id": "c",
+              "text": "Anna",
+              "feedback": "Anna is the first name."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Geburtsort means place of birth."
+        },
+        {
+          "id": "v2-q05-polite-address-question",
+          "type": "single-choice",
+          "skill": "Personal questions",
+          "title": "Ask for address",
+          "context": "You are speaking politely and want the address.",
+          "prompt": "Which question fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wie ist Ihre Adresse?",
+              "feedback": "Correct. This politely asks for the address."
+            },
+            {
+              "id": "b",
+              "text": "Wie alt sind Sie?",
+              "feedback": "This asks for age."
+            },
+            {
+              "id": "c",
+              "text": "Woher kommen Sie?",
+              "feedback": "This asks where someone comes from."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Use Wie ist Ihre Adresse? in a polite/formal situation."
+        },
+        {
+          "id": "v2-q06-nationality",
+          "type": "fill-blank",
+          "skill": "Form filling",
+          "title": "Fill nationality",
+          "context": "Profile: Anna kommt aus Deutschland.",
+          "prompt": "Form field: Staatsangehörigkeit: ___",
+          "placeholder": "Type deutsch",
+          "acceptedAnswers": ["deutsch"],
+          "explanation": "Staatsangehörigkeit asks for nationality. Deutsch fits for German nationality in this beginner practice."
+        },
+        {
+          "id": "v2-q07-exam-speaking-spell-city",
+          "type": "single-choice",
+          "skill": "Goethe-style speaking",
+          "title": "Spell a city",
+          "context": "Speaking Teil 1: The examiner asks you to spell your city: Köln.",
+          "prompt": "Which answer fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "K-Ö-L-N.",
+              "feedback": "Correct. This spells Köln."
+            },
+            {
+              "id": "b",
+              "text": "K-O-L-N.",
+              "feedback": "This drops the umlaut. The city is Köln with Ö."
+            },
+            {
+              "id": "c",
+              "text": "Ich komme aus Köln.",
+              "feedback": "This is a good sentence, but it does not spell the city."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Exam speaking can ask you to spell a name, city, street, or similar word."
+        },
+        {
+          "id": "v2-q08-correct-personal-lines",
+          "type": "multi-choice",
+          "skill": "Personal details",
+          "title": "Choose correct personal-detail sentences",
+          "context": "Select all sentences that are correct and useful at A1.",
+          "prompt": "Which sentences are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ich heiße Anna Schmidt.",
+              "feedback": "Correct. This gives a name."
+            },
+            {
+              "id": "b",
+              "text": "Ich bin 31 Jahre alt.",
+              "feedback": "Correct. German uses sein for age."
+            },
+            {
+              "id": "c",
+              "text": "Ich wohne in Hamburg.",
+              "feedback": "Correct. This gives the city where you live."
+            },
+            {
+              "id": "d",
+              "text": "Ich habe 31 Jahre alt.",
+              "feedback": "This mixes habe with alt. Use Ich bin 31 Jahre alt."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "The strongest patterns are Ich heiße..., Ich bin ... Jahre alt, and Ich wohne in..."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Different form fields, contact details, and exam-style prompts.",
+      "estimatedMinutes": 9,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-course-form-phone",
+          "type": "fill-blank",
+          "skill": "Form filling",
+          "title": "Fill mobile number",
+          "context": "Profile: Mehmet Yilmaz hat die Handynummer 0152 987654.",
+          "prompt": "Form field: Handynummer: ___",
+          "placeholder": "Type the mobile number",
+          "acceptedAnswers": ["0152 987654", "0152987654", "0152-987654"],
+          "explanation": "Handynummer means mobile phone number."
+        },
+        {
+          "id": "v3-q02-email-choice",
+          "type": "single-choice",
+          "skill": "Form filling",
+          "title": "Find the email",
+          "context": "Profile: Mehmet wohnt in Bremen. Seine E-Mail-Adresse ist mehmet.yilmaz@beispiel.de.",
+          "prompt": "What belongs in the E-Mail-Adresse field?",
+          "options": [
+            {
+              "id": "a",
+              "text": "mehmet.yilmaz@beispiel.de",
+              "feedback": "Correct. This is the email address."
+            },
+            {
+              "id": "b",
+              "text": "Bremen",
+              "feedback": "Bremen is the Wohnort, not the email address."
+            },
+            {
+              "id": "c",
+              "text": "Yilmaz",
+              "feedback": "Yilmaz is the family name, not the email address."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "E-Mail-Adresse asks for the email address."
+        },
+        {
+          "id": "v3-q03-match-questions",
+          "type": "matching",
+          "skill": "Personal questions",
+          "title": "Match polite questions",
+          "context": "Match each question to the type of information requested.",
+          "prompt": "Choose the correct meaning.",
+          "pairs": [
+            {
+              "id": "age",
+              "left": "Wie alt sind Sie?",
+              "right": "age",
+              "explanation": "Wie alt sind Sie? asks how old someone is."
+            },
+            {
+              "id": "origin",
+              "left": "Woher kommen Sie?",
+              "right": "origin",
+              "explanation": "Woher kommen Sie? asks where someone comes from."
+            },
+            {
+              "id": "address",
+              "left": "Wie ist Ihre Adresse?",
+              "right": "address",
+              "explanation": "Wie ist Ihre Adresse? asks for the address."
+            },
+            {
+              "id": "email",
+              "left": "Wie ist Ihre E-Mail-Adresse?",
+              "right": "email address",
+              "explanation": "This asks for the email address."
+            }
+          ],
+          "explanation": "Recognizing the question word and key noun helps you answer quickly."
+        },
+        {
+          "id": "v3-q04-origin",
+          "type": "fill-blank",
+          "skill": "Origin",
+          "title": "Complete origin sentence",
+          "context": "You want to say: Mehmet comes from Turkey.",
+          "prompt": "Mehmet kommt ___ der Türkei.",
+          "placeholder": "Type aus",
+          "acceptedAnswers": ["aus"],
+          "explanation": "Kommt aus means comes from. Some country phrases include der, as in aus der Türkei."
+        },
+        {
+          "id": "v3-q05-exam-form-birthdate",
+          "type": "single-choice",
+          "skill": "Goethe-style writing form",
+          "title": "Choose the right form field",
+          "context": "Profile: Mehmet ist am 14.06.1995 geboren.",
+          "prompt": "Which field needs 14.06.1995?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Geburtsdatum",
+              "feedback": "Correct. Geburtsdatum asks for date of birth."
+            },
+            {
+              "id": "b",
+              "text": "Wohnort",
+              "feedback": "Wohnort asks for the city or town where someone lives."
+            },
+            {
+              "id": "c",
+              "text": "Beruf",
+              "feedback": "Beruf asks for job."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "In form tasks, match the field label to the exact information."
+        },
+        {
+          "id": "v3-q06-speaking-intro",
+          "type": "fill-blank",
+          "skill": "Goethe-style speaking",
+          "title": "Complete an introduction",
+          "context": "Speaking Teil 1: You want to say: I live in Bremen.",
+          "prompt": "Ich ___ in Bremen.",
+          "placeholder": "Type wohne",
+          "acceptedAnswers": ["wohne", "lebe"],
+          "explanation": "Ich wohne in Bremen is the standard A1 pattern. Ich lebe in Bremen is also understandable."
+        },
+        {
+          "id": "v3-q07-spell-family-name",
+          "type": "single-choice",
+          "skill": "Goethe-style speaking",
+          "title": "Spell Yilmaz",
+          "context": "The examiner asks you to spell the family name Yilmaz.",
+          "prompt": "Which answer fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Y-I-L-M-A-Z.",
+              "feedback": "Correct. This spells Yilmaz."
+            },
+            {
+              "id": "b",
+              "text": "J-I-L-M-A-Z.",
+              "feedback": "This starts with J, not Y."
+            },
+            {
+              "id": "c",
+              "text": "Ich heiße Yilmaz.",
+              "feedback": "This gives a name but does not spell it."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Spell slowly and clearly when the task asks for buchstabieren."
+        },
+        {
+          "id": "v3-q08-choose-form-answers",
+          "type": "multi-choice",
+          "skill": "Form filling",
+          "title": "Choose exact form answers",
+          "context": "A form asks for short fields, not full sentences.",
+          "prompt": "Which answers are short and suitable for form fields?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Vorname: Mehmet",
+              "feedback": "Correct. This is a clear form entry."
+            },
+            {
+              "id": "b",
+              "text": "Wohnort: Bremen",
+              "feedback": "Correct. This is a clear city entry."
+            },
+            {
+              "id": "c",
+              "text": "Staatsangehörigkeit: türkisch",
+              "feedback": "Correct. This is a concise nationality entry."
+            },
+            {
+              "id": "d",
+              "text": "PLZ: Ich wohne in Bremen.",
+              "feedback": "This is not a postal code. The PLZ field needs numbers."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Forms usually need short exact entries: name, city, nationality, number, or email."
+        }
+      ]
+    }
+  ]
+}

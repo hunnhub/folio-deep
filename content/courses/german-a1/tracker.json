@@ -411,12 +411,13 @@
           "id": "personal-details-and-forms",
           "title": "Personal details and forms",
           "description": "Give and understand basic information such as name, age, origin, address, phone number, and email.",
-          "status": "Planned.",
+          "href": "/learn/german-a1/19-personal-details-and-forms",
+          "status": "Lesson and exercise ready.",
           "objectives": [
-            "Introduce yourself with name, age, country, city, language, and job or study.",
-            "Fill simple A1 forms with personal information.",
-            "Ask for another person's address, phone number, and email.",
-            "Read short personal profiles and registration details."
+            "Introduce yourself with name, age, origin, city, language, and one simple hobby or job detail.",
+            "Read and fill simple A1 form labels such as Vorname, Familienname, Geburtsdatum, Adresse, PLZ, Telefonnummer, and E-Mail-Adresse.",
+            "Ask and answer polite personal-detail questions about address, phone number, email, age, and origin.",
+            "Practice original Goethe A1-style form fields, self-introduction, spelling, and number prompts."
           ]
         },
         {
