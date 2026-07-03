@@ -8,6 +8,7 @@ import { CourseTopicTracker } from "@/components/course-topic-tracker";
 import { JsonLd } from "@/components/json-ld";
 import { site, absoluteUrl } from "@/lib/site";
 import { isLearnOff } from "@/lib/learn-visibility";
+import { ArrowLeftIcon } from "@/components/learn-icons";
 
 export const dynamicParams = false;
 
@@ -75,7 +76,7 @@ export default async function CoursePage({ params }: Props) {
           href="/learn"
           className="label inline-flex items-center gap-1.5 transition-colors hover:text-ink"
         >
-          <span aria-hidden>←</span> Learn
+          <ArrowLeftIcon className="h-3.5 w-3.5" /> Learn
         </Link>
         <h1 className="mt-6 break-words text-balance font-display text-3xl font-medium leading-tight tracking-tight sm:text-5xl">
           {data.title}

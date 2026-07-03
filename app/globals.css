@@ -1467,3 +1467,68 @@ body:has(.learn-lesson-shell) > footer {
     overflow: hidden;
   }
 }
+
+/* Exercise feedback and celebration */
+.exercise-feedback-in {
+  animation: exercise-feedback-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes exercise-feedback-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.exercise-confetti {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.exercise-confetti span {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.18rem;
+  border-radius: 1px;
+  background-color: var(--color);
+  opacity: 0;
+  animation: exercise-confetti 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--delay);
+}
+
+.exercise-confetti span:nth-child(3n) {
+  width: 0.28rem;
+  height: 0.28rem;
+}
+
+@keyframes exercise-confetti {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.7) rotate(0);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(1) rotate(var(--r));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exercise-feedback-in {
+    animation: none;
+  }
+
+  .exercise-confetti span {
+    animation: none;
+  }
+}

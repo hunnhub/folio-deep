@@ -82,18 +82,36 @@ export function scoreExercise(
   return { earned, possible, percent, correctCount };
 }
 
-export function feedbackFor(
+export type FeedbackTone = "correct" | "close" | "incorrect" | "unanswered";
+
+export type QuestionFeedback = {
+  tone: FeedbackTone;
+  headline: string;
+  detail?: string;
+  explanation: string;
+};
+
+export function questionFeedback(
   question: ExerciseQuestion,
   answer: ExerciseAnswer | undefined
-): string {
+): QuestionFeedback {
+  if (!answerIsReady(question, answer)) {
+    const label = correctAnswerLabel(question);
+    return {
+      tone: "unanswered",
+      headline: "You left this one blank.",
+      detail: `The correct answer: ${label}${/[.!?]$/.test(label) ? "" : "."}`,
+      explanation: question.explanation,
+    };
+  }
   if (question.type === "single-choice") {
-    return choiceFeedback(question, answer);
+    return singleChoiceFeedback(question, answer);
   }
   if (question.type === "multi-choice") {
     return multiChoiceFeedback(question, answer);
   }
   if (question.type === "fill-blank") {
-    return fillFeedback(question, answer);
+    return fillBlankFeedback(question, answer);
   }
   return matchingFeedback(question, answer);
 }
@@ -128,7 +146,7 @@ export function answerLabel(
         const selected = question.pairs.find(
           (option) => option.id === answer.pairs[pair.id]
         );
-        return `${pair.left} -> ${selected?.right ?? "not chosen"}`;
+        return `${pair.left} → ${selected?.right ?? "not chosen"}`;
       })
       .join("; ");
   }
@@ -156,7 +174,7 @@ export function correctAnswerLabel(question: ExerciseQuestion): string {
   }
 
   return question.pairs
-    .map((pair) => `${pair.left} -> ${pair.right}`)
+    .map((pair) => `${pair.left} → ${pair.right}`)
     .join("; ");
 }
 
@@ -200,60 +218,216 @@ function normalizeText(value: string): string {
     .replace(/\s+/g, " ");
 }
 
-function choiceFeedback(
+function withoutCorrectPrefix(text?: string): string | undefined {
+  if (!text) return undefined;
+  const trimmed = text.replace(/^(correct|right|genau|richtig)[.!,]\s*/i, "").trim();
+  return trimmed || undefined;
+}
+
+function singleChoiceFeedback(
   question: SingleChoiceQuestion,
   answer: ExerciseAnswer | undefined
-): string {
-  if (answer?.type !== "single-choice" || !answer.optionId) {
-    return question.explanation;
+): QuestionFeedback {
+  const selectedId = answer?.type === "single-choice" ? answer.optionId : undefined;
+  const selected = question.options.find((option) => option.id === selectedId);
+  const correctOption = question.options.find(
+    (option) => option.id === question.correctOptionId
+  );
+
+  if (selected && selected.id === question.correctOptionId) {
+    return {
+      tone: "correct",
+      headline: `"${selected.text}" is right.`,
+      detail: withoutCorrectPrefix(selected.feedback),
+      explanation: question.explanation,
+    };
   }
 
-  const selected = question.options.find((option) => option.id === answer.optionId);
-  return selected?.feedback
-    ? `${selected.feedback} ${question.explanation}`
-    : question.explanation;
+  return {
+    tone: "incorrect",
+    headline: `The right answer is "${correctOption?.text ?? ""}", not "${selected?.text ?? ""}".`,
+    detail: selected?.feedback,
+    explanation: question.explanation,
+  };
 }
 
 function multiChoiceFeedback(
   question: MultiChoiceQuestion,
   answer: ExerciseAnswer | undefined
-): string {
-  if (answer?.type !== "multi-choice" || answer.optionIds.length === 0) {
-    return question.explanation;
+): QuestionFeedback {
+  const selectedIds =
+    answer?.type === "multi-choice" ? new Set(answer.optionIds) : new Set<string>();
+  const correctIds = new Set(question.correctOptionIds);
+  const missed = question.options.filter(
+    (option) => correctIds.has(option.id) && !selectedIds.has(option.id)
+  );
+  const wrongPicks = question.options.filter(
+    (option) => selectedIds.has(option.id) && !correctIds.has(option.id)
+  );
+  const rightPicks = question.options.filter(
+    (option) => selectedIds.has(option.id) && correctIds.has(option.id)
+  );
+
+  if (missed.length === 0 && wrongPicks.length === 0) {
+    const detail = rightPicks
+      .map((option) => withoutCorrectPrefix(option.feedback))
+      .filter(Boolean)
+      .join(" ");
+    return {
+      tone: "correct",
+      headline:
+        correctIds.size === 1
+          ? "You picked exactly the right answer."
+          : `You found all ${correctIds.size} right answers.`,
+      detail: detail || undefined,
+      explanation: question.explanation,
+    };
   }
 
-  const selectedFeedback = question.options
-    .filter((option) => answer.optionIds.includes(option.id))
-    .map((option) => option.feedback)
-    .filter(Boolean)
-    .join(" ");
+  const parts: string[] = [];
+  if (missed.length > 0) {
+    parts.push(
+      `You missed: ${missed.map((option) => `"${option.text}"`).join(", ")}.`
+    );
+  }
+  for (const option of wrongPicks) {
+    parts.push(option.feedback ?? `"${option.text}" does not belong here.`);
+  }
 
-  return selectedFeedback
-    ? `${selectedFeedback} ${question.explanation}`
-    : question.explanation;
+  return {
+    tone: rightPicks.length > 0 ? "close" : "incorrect",
+    headline: `You found ${rightPicks.length} of ${correctIds.size} right answers.`,
+    detail: parts.join(" "),
+    explanation: question.explanation,
+  };
 }
 
-function fillFeedback(
+function stripLetterVariants(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/ß/g, "ss");
+}
+
+function stripPunctuation(value: string): string {
+  return value.replace(/[.,!?;:'"„“”]/g, "").replace(/\s+/g, " ").trim();
+}
+
+function fillBlankFeedback(
   question: FillBlankQuestion,
   answer: ExerciseAnswer | undefined
-): string {
-  const accepted = question.acceptedAnswers.join(" / ");
-  if (answer?.type !== "fill-blank" || !answer.value.trim()) {
-    return `Accepted answer: ${accepted}. ${question.explanation}`;
+): QuestionFeedback {
+  const value = answer?.type === "fill-blank" ? answer.value.trim() : "";
+  const normalized = normalizeText(value);
+  const primary = question.acceptedAnswers[0] ?? "";
+  const others = question.acceptedAnswers.slice(1);
+
+  const exact = question.acceptedAnswers.find(
+    (accepted) => normalizeText(accepted) === normalized
+  );
+  if (exact) {
+    return {
+      tone: "correct",
+      headline: `"${value}" is right.`,
+      detail:
+        others.length > 0
+          ? `Also accepted: ${question.acceptedAnswers
+              .filter((accepted) => accepted !== exact)
+              .join(", ")}.`
+          : undefined,
+      explanation: question.explanation,
+    };
   }
-  return `Your answer: ${answer.value.trim()}. Accepted answer: ${accepted}. ${question.explanation}`;
+
+  const umlautMatch = question.acceptedAnswers.find(
+    (accepted) =>
+      stripLetterVariants(normalizeText(accepted)) === stripLetterVariants(normalized)
+  );
+  if (umlautMatch) {
+    return {
+      tone: "close",
+      headline: "So close. Check the special letters.",
+      detail: `You wrote "${value}", but the accepted spelling is "${umlautMatch}". Watch the umlauts (ä, ö, ü) and ß.`,
+      explanation: question.explanation,
+    };
+  }
+
+  const punctuationMatch = question.acceptedAnswers.find(
+    (accepted) =>
+      normalizeText(stripPunctuation(accepted)) === normalizeText(stripPunctuation(value))
+  );
+  if (punctuationMatch) {
+    return {
+      tone: "close",
+      headline: "Nearly there. Check the punctuation.",
+      detail: `You wrote "${value}". The accepted answer is "${punctuationMatch}".`,
+      explanation: question.explanation,
+    };
+  }
+
+  const extraWordsMatch = question.acceptedAnswers.find((accepted) => {
+    const acceptedNorm = normalizeText(accepted);
+    return acceptedNorm.length > 0 && normalized.includes(acceptedNorm);
+  });
+  if (extraWordsMatch) {
+    return {
+      tone: "close",
+      headline: "You wrote more than needed.",
+      detail: `"${extraWordsMatch}" on its own is the answer. You wrote "${value}".`,
+      explanation: question.explanation,
+    };
+  }
+
+  const partialMatch = question.acceptedAnswers.find((accepted) => {
+    const acceptedNorm = normalizeText(accepted);
+    return normalized.length > 1 && acceptedNorm.includes(normalized);
+  });
+  if (partialMatch) {
+    return {
+      tone: "close",
+      headline: "You have part of it.",
+      detail: `You wrote "${value}", but the full answer is "${partialMatch}".`,
+      explanation: question.explanation,
+    };
+  }
+
+  return {
+    tone: "incorrect",
+    headline: `The accepted answer is "${primary}".`,
+    detail: `You wrote "${value}".${
+      others.length > 0 ? ` Also accepted: ${others.join(", ")}.` : ""
+    }`,
+    explanation: question.explanation,
+  };
 }
 
 function matchingFeedback(
   question: MatchingQuestion,
   answer: ExerciseAnswer | undefined
-): string {
-  if (answer?.type !== "matching") return question.explanation;
+): QuestionFeedback {
+  const chosen = answer?.type === "matching" ? answer.pairs : {};
+  const wrong = question.pairs.filter((pair) => chosen[pair.id] !== pair.id);
 
-  const missed = question.pairs
-    .filter((pair) => answer.pairs[pair.id] !== pair.id)
-    .map((pair) => `${pair.left} -> ${pair.right}`);
+  if (wrong.length === 0) {
+    return {
+      tone: "correct",
+      headline: `All ${question.pairs.length} pairs matched.`,
+      explanation: question.explanation,
+    };
+  }
 
-  if (missed.length === 0) return question.explanation;
-  return `Review these pairs: ${missed.join(", ")}. ${question.explanation}`;
+  const corrections = wrong.map((pair) => {
+    const picked = question.pairs.find((option) => option.id === chosen[pair.id]);
+    const base = `"${pair.left}" goes with "${pair.right}"${
+      picked ? `, you chose "${picked.right}"` : ""
+    }.`;
+    return pair.explanation ? `${base} ${pair.explanation}` : base;
+  });
+
+  return {
+    tone: wrong.length < question.pairs.length ? "close" : "incorrect",
+    headline: `${question.pairs.length - wrong.length} of ${question.pairs.length} pairs are right.`,
+    detail: corrections.join(" "),
+    explanation: question.explanation,
+  };
 }

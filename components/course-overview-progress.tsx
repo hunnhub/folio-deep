@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCourseProgress } from "@/lib/use-course-progress";
+import { ArrowRightIcon } from "@/components/learn-icons";
 
 export function CourseOverviewProgress({
   courseSlug,
@@ -42,12 +43,10 @@ export function CourseOverviewProgress({
           className="group mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm text-paper transition-opacity hover:opacity-90"
         >
           {label}
-          <span
+          <ArrowRightIcon
             aria-hidden
-            className="transition-transform duration-200 group-hover:translate-x-1"
-          >
-            →
-          </span>
+            className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+          />
         </Link>
       )}
       {hydrated && done > 0 && !allDone && firstIncomplete && (

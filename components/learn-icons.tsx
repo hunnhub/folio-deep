@@ -126,3 +126,130 @@ export function PanelLeftOpenIcon(props: IconProps) {
     </IconBase>
   );
 }
+
+export function ClockIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </IconBase>
+  );
+}
+
+export function TimerIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M10 2h4" />
+      <circle cx="12" cy="14" r="7.5" />
+      <path d="M12 14v-4" />
+    </IconBase>
+  );
+}
+
+export function FlagIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M5 21V4" />
+      <path d="M5 4h12l-2.5 4L17 12H5" />
+    </IconBase>
+  );
+}
+
+export function TargetIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="12" r="1" />
+    </IconBase>
+  );
+}
+
+export function RotateCcwIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M3 12a9 9 0 1 0 2.64-6.36L3 8" />
+      <path d="M3 3v5h5" />
+    </IconBase>
+  );
+}
+
+export function HistoryIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M3 12a9 9 0 1 0 2.64-6.36L3 8" />
+      <path d="M3 3v5h5" />
+      <path d="M12 8v4l3 2" />
+    </IconBase>
+  );
+}
+
+export function XCircleIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m9 9 6 6" />
+      <path d="m15 9-6 6" />
+    </IconBase>
+  );
+}
+
+export function AlertCircleIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8v4.5" />
+      <path d="M12 16h.01" />
+    </IconBase>
+  );
+}
+
+export function InfoIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5" />
+      <path d="M12 8h.01" />
+    </IconBase>
+  );
+}
+
+export function PencilIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M17.5 3.5a2.12 2.12 0 0 1 3 3L8 19l-5 1.5L4.5 15Z" />
+      <path d="m14.5 6.5 3 3" />
+    </IconBase>
+  );
+}
+
+export function LayersIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="m12 3 8.5 4.7L12 12.4 3.5 7.7Z" />
+      <path d="m3.5 12.2 8.5 4.7 8.5-4.7" />
+      <path d="m3.5 16.6 8.5 4.7 8.5-4.7" />
+    </IconBase>
+  );
+}
+
+export function SparklesIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M12 3c.7 3.4 2.6 5.3 6 6-3.4.7-5.3 2.6-6 6-.7-3.4-2.6-5.3-6-6 3.4-.7 5.3-2.6 6-6Z" />
+      <path d="M19 14.5c.4 1.9 1.4 2.9 3.3 3.3-1.9.4-2.9 1.4-3.3 3.2-.4-1.8-1.4-2.8-3.3-3.2 1.9-.4 2.9-1.4 3.3-3.3Z" />
+    </IconBase>
+  );
+}
+
+export function KeyboardIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <rect x="3" y="6" width="18" height="12" rx="2" />
+      <path d="M7 10h.01" />
+      <path d="M11 10h.01" />
+      <path d="M15 10h.01" />
+      <path d="M8 14h8" />
+    </IconBase>
+  );
+}

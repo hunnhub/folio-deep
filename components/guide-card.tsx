@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Course } from "@/lib/courses";
+import { ArrowRightIcon } from "@/components/learn-icons";
 
 /**
  * A single guide, shown as a card with its cover plate on top. Used on the
@@ -62,12 +63,10 @@ export function GuideCard({
 
           <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
             <span className="label text-[0.58rem] text-faint">Open guide</span>
-            <span
+            <ArrowRightIcon
               aria-hidden
-              className="text-sm text-accent transition-transform duration-200 group-hover:translate-x-1"
-            >
-              -&gt;
-            </span>
+              className="h-4 w-4 text-accent transition-transform duration-200 group-hover:translate-x-1"
+            />
           </div>
         </div>
       </Link>

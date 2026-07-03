@@ -6,11 +6,19 @@ import type {
   ExerciseQuestion,
 } from "@/lib/exercise-types";
 import {
-  answerIsReady,
-  feedbackFor,
-  scoreQuestion,
-} from "./exercise-utils";
+  AlertCircleIcon,
+  CheckCircleIcon,
+  CheckIcon,
+  FlagIcon,
+  InfoIcon,
+  XCircleIcon,
+} from "@/components/learn-icons";
+import type { FeedbackTone, QuestionFeedback } from "./exercise-utils";
+import { questionFeedback } from "./exercise-utils";
 import { TextWithHints } from "./text-with-hints";
+
+const CORRECT_SURFACE =
+  "border-[#2f7e63] bg-[#edf7f1] text-[#225d49] dark:bg-[#153127] dark:text-[#9ed7be]";
 
 export function ExerciseQuestionCard({
   answer,
@@ -19,6 +27,7 @@ export function ExerciseQuestionCard({
   glossary,
   index,
   onAnswerChange,
+  onRequestCheck,
   onToggleFlag,
   question,
   showFeedback,
@@ -30,13 +39,13 @@ export function ExerciseQuestionCard({
   glossary?: ExerciseGlossaryTerm[];
   index: number;
   onAnswerChange: (answer: ExerciseAnswer) => void;
+  onRequestCheck?: () => void;
   onToggleFlag: () => void;
   question: ExerciseQuestion;
   showFeedback: boolean;
   total: number;
 }) {
-  const ready = answerIsReady(question, answer);
-  const score = ready ? scoreQuestion(question, answer) : null;
+  const feedback = showFeedback ? questionFeedback(question, answer) : null;
 
   return (
     <article
@@ -44,12 +53,16 @@ export function ExerciseQuestionCard({
         current ? "border-line-strong" : "border-line"
       }`}
     >
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="label text-[0.62rem]">
             Question {index + 1} of {total}
-            {question.skill ? ` · ${question.skill}` : ""}
           </p>
+          {question.skill && (
+            <span className="label mt-2 inline-block rounded-full border border-line bg-surface/55 px-2.5 py-1 text-[0.55rem] text-muted">
+              {question.skill}
+            </span>
+          )}
           {question.title && (
             <h2 className="mt-3 font-display text-2xl font-semibold leading-tight">
               {question.title}
@@ -61,13 +74,14 @@ export function ExerciseQuestionCard({
           type="button"
           onClick={onToggleFlag}
           aria-pressed={flagged}
-          className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
             flagged
               ? "border-accent bg-accent text-paper"
               : "border-line text-muted hover:border-line-strong hover:text-ink"
           }`}
         >
-          {flagged ? "Flagged" : "Flag"}
+          <FlagIcon className="h-3.5 w-3.5" />
+          {flagged ? "Flagged" : "Flag for later"}
         </button>
       </div>
 
@@ -87,26 +101,59 @@ export function ExerciseQuestionCard({
           answer,
           onAnswerChange,
           showFeedback,
-          glossary
+          glossary,
+          onRequestCheck
         )}
       </div>
 
-      {showFeedback && ready && score && (
-        <div
-          className={`mt-6 rounded-lg border p-4 ${
-            score.correct
-              ? "border-[#2f7e63] bg-[#edf7f1] text-[#225d49] dark:bg-[#153127] dark:text-[#9ed7be]"
-              : "border-accent bg-surface text-muted"
-          }`}
-        >
-          <p className="text-sm font-semibold text-ink">
-            {score.correct ? "Correct" : "Review this"}
-          </p>
-          <p className="mt-2 text-sm leading-relaxed">{feedbackFor(question, answer)}</p>
-        </div>
-      )}
+      {feedback && <FeedbackPanel feedback={feedback} />}
     </article>
   );
+}
+
+function FeedbackPanel({ feedback }: { feedback: QuestionFeedback }) {
+  const surface =
+    feedback.tone === "correct"
+      ? CORRECT_SURFACE
+      : feedback.tone === "unanswered"
+        ? "border-line-strong bg-surface/55 text-muted"
+        : "border-accent bg-surface/55 text-muted";
+
+  return (
+    <div
+      aria-live="polite"
+      className={`exercise-feedback-in mt-6 rounded-xl border p-4 sm:p-5 ${surface}`}
+    >
+      <div className="flex items-start gap-3">
+        {toneIcon(
+          feedback.tone,
+          `mt-0.5 h-5 w-5 shrink-0 ${
+            feedback.tone === "correct" ? "" : "text-accent"
+          }`
+        )}
+        <div className="min-w-0">
+          <p
+            className={`text-sm font-semibold ${
+              feedback.tone === "correct" ? "" : "text-ink"
+            }`}
+          >
+            {feedback.headline}
+          </p>
+          {feedback.detail && (
+            <p className="mt-1.5 text-sm leading-relaxed">{feedback.detail}</p>
+          )}
+          <p className="mt-2 text-sm leading-relaxed">{feedback.explanation}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function toneIcon(tone: FeedbackTone, className: string) {
+  if (tone === "correct") return <CheckCircleIcon className={className} />;
+  if (tone === "close") return <AlertCircleIcon className={className} />;
+  if (tone === "unanswered") return <InfoIcon className={className} />;
+  return <XCircleIcon className={className} />;
 }
 
 function renderQuestionControl(
@@ -114,14 +161,15 @@ function renderQuestionControl(
   answer: ExerciseAnswer | undefined,
   onAnswerChange: (answer: ExerciseAnswer) => void,
   showFeedback: boolean,
-  glossary?: ExerciseGlossaryTerm[]
+  glossary?: ExerciseGlossaryTerm[],
+  onRequestCheck?: () => void
 ) {
   if (question.type === "single-choice") {
     const selected =
       answer?.type === "single-choice" ? answer.optionId : undefined;
 
     return (
-      <div className="grid gap-3">
+      <div className="grid gap-3" role="radiogroup" aria-label="Answer options">
         {question.options.map((option) => {
           const active = selected === option.id;
           const correct = option.id === question.correctOptionId;
@@ -129,6 +177,8 @@ function renderQuestionControl(
             <button
               key={option.id}
               type="button"
+              role="radio"
+              aria-checked={active}
               onClick={() =>
                 onAnswerChange({ type: "single-choice", optionId: option.id })
               }
@@ -138,9 +188,15 @@ function renderQuestionControl(
                 {option.id.toUpperCase()}
               </span>
               <TextWithHints
+                className="min-w-0 flex-1"
                 glossary={glossary}
                 interactive={false}
                 text={option.text}
+              />
+              <OptionStateMark
+                active={active}
+                correct={correct}
+                showFeedback={showFeedback}
               />
             </button>
           );
@@ -160,10 +216,13 @@ function renderQuestionControl(
         {question.options.map((option) => {
           const active = selected.has(option.id);
           const correct = question.correctOptionIds.includes(option.id);
+          const missed = showFeedback && correct && !active;
           return (
             <label
               key={option.id}
-              className={optionClassName(active, showFeedback, correct)}
+              className={`${optionClassName(active, showFeedback, correct)} ${
+                missed ? "border-dashed" : ""
+              }`}
             >
               <input
                 type="checkbox"
@@ -177,72 +236,197 @@ function renderQuestionControl(
                     optionIds: [...next],
                   });
                 }}
-                className="mt-1 h-4 w-4 accent-[var(--accent)]"
+                className="peer sr-only"
               />
+              <span
+                aria-hidden
+                className={`grid h-6 w-6 shrink-0 place-items-center rounded-md border transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent ${
+                  active
+                    ? "border-current bg-current/10"
+                    : "border-line-strong bg-paper"
+                }`}
+              >
+                {active && <CheckIcon className="h-4 w-4" />}
+              </span>
               <TextWithHints
+                className="min-w-0 flex-1"
                 glossary={glossary}
                 interactive={false}
                 text={option.text}
               />
+              <OptionStateMark
+                active={active}
+                correct={correct}
+                showFeedback={showFeedback}
+              />
             </label>
           );
         })}
+        {!showFeedback && question.correctOptionIds.length > 1 && (
+          <p className="label text-[0.58rem] text-faint">
+            More than one answer is correct here.
+          </p>
+        )}
       </div>
     );
   }
 
   if (question.type === "fill-blank") {
     const value = answer?.type === "fill-blank" ? answer.value : "";
+    const feedback = showFeedback ? questionFeedback(question, answer) : null;
     return (
-      <label className="block">
-        <span className="label mb-2 block text-[0.62rem]">Your answer</span>
-        <input
-          value={value}
-          onChange={(event) =>
-            onAnswerChange({ type: "fill-blank", value: event.target.value })
-          }
-          placeholder={question.placeholder ?? "Type the missing article"}
-          className="h-12 w-full rounded-lg border border-line bg-paper px-4 text-lg text-ink outline-none transition-colors placeholder:text-faint focus:border-accent"
-        />
-      </label>
+      <div>
+        <label className="block">
+          <span className="label mb-2 block text-[0.62rem]">Your answer</span>
+          <span className="relative block">
+            <input
+              value={value}
+              onChange={(event) =>
+                onAnswerChange({ type: "fill-blank", value: event.target.value })
+              }
+              onKeyDown={(event) => {
+                if (event.key === "Enter" && onRequestCheck) {
+                  event.preventDefault();
+                  onRequestCheck();
+                }
+              }}
+              placeholder={question.placeholder ?? "Type your answer"}
+              className={`h-12 w-full rounded-lg border bg-paper px-4 text-lg text-ink outline-none transition-colors placeholder:text-faint focus:border-accent ${
+                feedback
+                  ? feedback.tone === "correct"
+                    ? "border-[#2f7e63] pr-11"
+                    : "border-accent pr-11"
+                  : "border-line"
+              }`}
+            />
+            {feedback && (
+              <span className="absolute right-3 top-1/2 -translate-y-1/2">
+                {feedback.tone === "correct" ? (
+                  <CheckCircleIcon className="h-5 w-5 text-[#2f7e63] dark:text-[#9ed7be]" />
+                ) : (
+                  <XCircleIcon className="h-5 w-5 text-accent" />
+                )}
+              </span>
+            )}
+          </span>
+        </label>
+        {!feedback && onRequestCheck && (
+          <p className="label mt-2 text-[0.58rem] text-faint">
+            Press Enter to check your answer.
+          </p>
+        )}
+        {feedback && feedback.tone !== "correct" && (
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <span className="label text-[0.58rem] text-faint">Accepted:</span>
+            {question.acceptedAnswers.map((accepted) => (
+              <span
+                key={accepted}
+                className="rounded-full border border-line bg-surface/55 px-2.5 py-1 text-xs font-medium text-ink"
+              >
+                {accepted}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
     );
   }
 
   const selected = answer?.type === "matching" ? answer.pairs : {};
   return (
     <div className="grid gap-3">
-      {question.pairs.map((pair) => (
-        <label
-          key={pair.id}
-          className="grid gap-2 rounded-lg border border-line bg-surface/45 p-3 sm:grid-cols-[1fr_13rem] sm:items-center"
-        >
-          <TextWithHints
-            className="font-medium text-ink"
-            glossary={glossary}
-            interactive={false}
-            text={pair.left}
-          />
-          <select
-            value={selected[pair.id] ?? ""}
-            onChange={(event) =>
-              onAnswerChange({
-                type: "matching",
-                pairs: { ...selected, [pair.id]: event.target.value },
-              })
-            }
-            className="h-11 cursor-pointer rounded-lg border border-line bg-paper px-3 text-sm text-ink outline-none transition-colors focus:border-accent"
+      {question.pairs.map((pair) => {
+        const chosenId = selected[pair.id] ?? "";
+        const pairCorrect = chosenId === pair.id;
+        const marked = showFeedback && Boolean(chosenId);
+        return (
+          <div
+            key={pair.id}
+            className={`rounded-lg border p-3 transition-colors ${
+              marked
+                ? pairCorrect
+                  ? CORRECT_SURFACE
+                  : "border-accent bg-surface/45"
+                : "border-line bg-surface/45"
+            }`}
           >
-            <option value="">Choose</option>
-            {question.pairs.map((option) => (
-              <option key={option.id} value={option.id}>
-                {option.right}
-              </option>
-            ))}
-          </select>
-        </label>
-      ))}
+            <label className="grid gap-2 sm:grid-cols-[1fr_13rem] sm:items-center">
+              <span className="flex min-w-0 items-center gap-2">
+                {marked &&
+                  (pairCorrect ? (
+                    <CheckCircleIcon className="h-4 w-4 shrink-0" />
+                  ) : (
+                    <XCircleIcon className="h-4 w-4 shrink-0 text-accent" />
+                  ))}
+                <TextWithHints
+                  className="font-medium text-ink"
+                  glossary={glossary}
+                  interactive={false}
+                  text={pair.left}
+                />
+              </span>
+              <select
+                value={chosenId}
+                onChange={(event) =>
+                  onAnswerChange({
+                    type: "matching",
+                    pairs: { ...selected, [pair.id]: event.target.value },
+                  })
+                }
+                className="h-11 cursor-pointer rounded-lg border border-line bg-paper px-3 text-sm text-ink outline-none transition-colors focus:border-accent"
+              >
+                <option value="">Choose a match</option>
+                {question.pairs.map((option) => (
+                  <option key={option.id} value={option.id}>
+                    {option.right}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {marked && !pairCorrect && (
+              <p className="mt-2 text-xs leading-relaxed">
+                The right match is <strong>{pair.right}</strong>.
+                {pair.explanation ? ` ${pair.explanation}` : ""}
+              </p>
+            )}
+          </div>
+        );
+      })}
     </div>
   );
+}
+
+function OptionStateMark({
+  active,
+  correct,
+  showFeedback,
+}: {
+  active: boolean;
+  correct: boolean;
+  showFeedback: boolean;
+}) {
+  if (!showFeedback) return null;
+
+  if (correct) {
+    return (
+      <span className="ml-auto flex shrink-0 items-center gap-1.5 self-center">
+        {!active && (
+          <span className="label text-[0.55rem]">
+            {`Right answer`}
+          </span>
+        )}
+        <CheckCircleIcon className="h-4.5 w-4.5" />
+      </span>
+    );
+  }
+
+  if (active) {
+    return (
+      <XCircleIcon className="ml-auto h-4.5 w-4.5 shrink-0 self-center text-accent" />
+    );
+  }
+
+  return null;
 }
 
 function optionClassName(
@@ -250,17 +434,24 @@ function optionClassName(
   showFeedback: boolean,
   correct: boolean
 ): string {
+  const base =
+    "flex w-full cursor-pointer items-start gap-3 rounded-lg border p-4 text-left transition-colors";
+
   if (showFeedback && correct) {
-    return "flex w-full cursor-pointer items-start gap-3 rounded-lg border border-[#2f7e63] bg-[#edf7f1] p-4 text-left text-[#225d49] dark:bg-[#153127] dark:text-[#9ed7be]";
+    return `${base} ${CORRECT_SURFACE}`;
   }
 
   if (showFeedback && active && !correct) {
-    return "flex w-full cursor-pointer items-start gap-3 rounded-lg border border-accent bg-surface p-4 text-left text-muted";
+    return `${base} border-accent bg-surface text-ink`;
+  }
+
+  if (showFeedback) {
+    return `${base} border-line bg-paper text-muted opacity-70`;
   }
 
   if (active) {
-    return "flex w-full cursor-pointer items-start gap-3 rounded-lg border border-accent bg-surface p-4 text-left text-ink";
+    return `${base} border-accent bg-surface text-ink`;
   }
 
-  return "flex w-full cursor-pointer items-start gap-3 rounded-lg border border-line bg-paper p-4 text-left text-muted transition-colors hover:border-line-strong hover:text-ink";
+  return `${base} border-line bg-paper text-muted hover:border-line-strong hover:text-ink`;
 }

@@ -7,17 +7,31 @@ import type {
   ExerciseAnswer,
   ExerciseAnswers,
   ExerciseMode,
-  ExerciseQuestion,
   ExerciseVariant,
   LessonExercise,
 } from "@/lib/exercise-types";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  CheckCircleIcon,
+  CheckIcon,
+  ClockIcon,
+  FlagIcon,
+  HistoryIcon,
+  InfoIcon,
+  KeyboardIcon,
+  LayersIcon,
+  ListIcon,
+  PencilIcon,
+  SparklesIcon,
+  TargetIcon,
+  TimerIcon,
+  XCircleIcon,
+} from "@/components/learn-icons";
 import { ExerciseQuestionCard } from "./exercise-question-card";
 import { ExerciseResults } from "./exercise-results";
 import {
   answerIsReady,
-  answerLabel,
-  correctAnswerLabel,
-  emptyAnswerFor,
   scoreExercise,
   scoreQuestion,
 } from "./exercise-utils";
@@ -35,6 +49,32 @@ type ActiveExercise = LessonExercise & {
   activeVariantId: string;
   activeVariantTitle: string;
 };
+
+const SET_NAMES = [
+  "First set",
+  "Second set",
+  "Third set",
+  "Fourth set",
+  "Fifth set",
+  "Sixth set",
+  "Seventh set",
+  "Eighth set",
+];
+
+function setNameFor(index: number): string {
+  return SET_NAMES[index] ?? `Set ${index + 1}`;
+}
+
+/** Turns legacy "Version N" titles (stored data and old attempts) into natural set names. */
+function naturalSetTitle(rawTitle: string, index: number): string {
+  return /^version\s*\d+$/i.test(rawTitle.trim()) ? setNameFor(index) : rawTitle;
+}
+
+function naturalAttemptTitle(rawTitle: string): string {
+  const match = rawTitle.trim().match(/^version\s*(\d+)$/i);
+  if (!match) return rawTitle;
+  return setNameFor(Number.parseInt(match[1], 10) - 1);
+}
 
 export function ExerciseRunner({
   backHref,
@@ -61,6 +101,7 @@ export function ExerciseRunner({
   );
   const [reviewing, setReviewing] = useState(false);
   const [startedAt, setStartedAt] = useState<number | null>(null);
+  const [elapsedSeconds, setElapsedSeconds] = useState<number | null>(null);
   const [attemptSaved, setAttemptSaved] = useState(false);
   const { attempts, hydrated, recordAttempt } = useExerciseAttempts(
     exercise.courseSlug,
@@ -105,10 +146,13 @@ export function ExerciseRunner({
         .filter((index) => index >= 0),
     [activeExercise.questions, answers]
   );
+  const unansweredCount = activeExercise.questions.length - answeredCount;
   const currentChecked = currentQuestion
     ? checkedQuestions.has(currentQuestion.id)
     : false;
   const showFeedback = reviewing || currentChecked || stage === "results";
+  const canCheckManually =
+    settings?.feedback === "manual" && !reviewing && Boolean(currentQuestion);
 
   const finish = useCallback(() => {
     if (attemptSaved || !settings) {
@@ -137,6 +181,7 @@ export function ExerciseRunner({
       flaggedCount: flagged.size,
     });
 
+    setElapsedSeconds(durationSeconds);
     setAttemptSaved(true);
     setReviewing(false);
     setStage("results");
@@ -186,9 +231,8 @@ export function ExerciseRunner({
     return () => window.clearInterval(id);
   }, [finish, reviewing, secondsLeft, settings?.timed, stage]);
 
-  function start(mode: ExerciseMode) {
+  function start(mode: ExerciseMode, variant: ExerciseVariant = selectedVariant) {
     const timed = mode === "timed";
-    const variant = selectedVariant;
     setActiveVariantId(variant.id);
     setSettings({
       mode,
@@ -201,9 +245,21 @@ export function ExerciseRunner({
     setCheckedQuestions(new Set());
     setReviewing(false);
     setAttemptSaved(false);
+    setElapsedSeconds(null);
     setStartedAt(Date.now());
-    setSecondsLeft(timed ? (variant.timeLimitMinutes ?? exercise.timeLimitMinutes ?? 10) * 60 : null);
+    setSecondsLeft(
+      timed
+        ? (variant.timeLimitMinutes ?? exercise.timeLimitMinutes ?? 10) * 60
+        : null
+    );
     setStage("active");
+    window.scrollTo({ top: 0 });
+  }
+
+  function retake() {
+    if (!settings) return;
+    setSelectedVariantId(activeVariant.id);
+    start(settings.mode, activeVariant);
   }
 
   function updateAnswer(questionId: string, answer: ExerciseAnswer) {
@@ -242,6 +298,7 @@ export function ExerciseRunner({
     setCurrentIndex(index);
     setReviewing(true);
     setStage("active");
+    window.scrollTo({ top: 0 });
   }
 
   function reviewNextMissed() {
@@ -249,6 +306,68 @@ export function ExerciseRunner({
       missedIndexes.find((index) => index > currentIndex) ?? missedIndexes[0];
     if (typeof next === "number") goTo(next);
   }
+
+  useEffect(() => {
+    if (stage !== "active") return;
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) {
+        return;
+      }
+      const target = event.target;
+      if (
+        target instanceof Element &&
+        target.closest("input, textarea, select, [contenteditable=true]")
+      ) {
+        return;
+      }
+
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goTo(currentIndex - 1);
+        return;
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        goTo(currentIndex + 1);
+        return;
+      }
+      if (event.key.toLowerCase() === "f" && currentQuestion) {
+        toggleFlag(currentQuestion.id);
+        return;
+      }
+      if (/^[1-9]$/.test(event.key) && currentQuestion) {
+        const optionIndex = Number.parseInt(event.key, 10) - 1;
+        if (currentQuestion.type === "single-choice") {
+          const option = currentQuestion.options[optionIndex];
+          if (option) {
+            updateAnswer(currentQuestion.id, {
+              type: "single-choice",
+              optionId: option.id,
+            });
+          }
+        } else if (currentQuestion.type === "multi-choice") {
+          const option = currentQuestion.options[optionIndex];
+          if (option) {
+            const selected =
+              currentAnswer?.type === "multi-choice"
+                ? new Set(currentAnswer.optionIds)
+                : new Set<string>();
+            if (selected.has(option.id)) selected.delete(option.id);
+            else selected.add(option.id);
+            updateAnswer(currentQuestion.id, {
+              type: "multi-choice",
+              optionIds: [...selected],
+            });
+          }
+        }
+      }
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage, currentIndex, currentQuestion, currentAnswer, settings, reviewing]);
 
   if (stage === "setup") {
     return (
@@ -264,9 +383,24 @@ export function ExerciseRunner({
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
               {exercise.description}
             </p>
-            <p className="label mt-6 text-faint">
-              {variants.length} tests · {exercise.passingScorePercent}% target
-            </p>
+
+            <div className="mt-6 flex flex-wrap gap-2">
+              <MetaChip icon={<ListIcon className="h-3.5 w-3.5" />}>
+                {selectedVariant.questions.length} questions
+              </MetaChip>
+              <MetaChip icon={<ClockIcon className="h-3.5 w-3.5" />}>
+                about {selectedVariant.estimatedMinutes ?? exercise.estimatedMinutes}{" "}
+                min
+              </MetaChip>
+              <MetaChip icon={<TargetIcon className="h-3.5 w-3.5" />}>
+                {exercise.passingScorePercent}% to pass
+              </MetaChip>
+              {variants.length > 1 && (
+                <MetaChip icon={<LayersIcon className="h-3.5 w-3.5" />}>
+                  {variants.length} question sets
+                </MetaChip>
+              )}
+            </div>
 
             <VariantPicker
               selectedVariantId={selectedVariantId}
@@ -276,7 +410,10 @@ export function ExerciseRunner({
 
             {exercise.sourceBasis && exercise.sourceBasis.length > 0 && (
               <div className="mt-8 rounded-xl border border-line bg-surface/45 p-5">
-                <p className="label text-[0.62rem]">Exam-style boundary</p>
+                <p className="label flex items-center gap-1.5 text-[0.62rem]">
+                  <InfoIcon className="h-3.5 w-3.5" />
+                  How this compares to the real exam
+                </p>
                 <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
                   {exercise.sourceBasis.map((item) => (
                     <li key={item}>{item}</li>
@@ -289,16 +426,19 @@ export function ExerciseRunner({
           </section>
 
           <aside className="grid gap-3 lg:sticky lg:top-8">
+            <p className="label text-[0.62rem]">How do you want to run it?</p>
             <ModeButton
-              description="Answer freely. Use Check answer when you want an explanation."
+              description={`Answer at your own pace and check each answer as you go. Starts the ${selectedVariant.title.toLowerCase()}.`}
+              icon={<PencilIcon className="h-4 w-4" />}
               label="Practice"
               meta="Untimed"
               onClick={() => start("practice")}
             />
             <ModeButton
-              description="Countdown on. Explanations wait until the results screen."
+              description="A countdown runs and all feedback waits for the results screen, like the real exam."
+              icon={<TimerIcon className="h-4 w-4" />}
               label="Timed test"
-              meta={`${selectedVariant.timeLimitMinutes ?? exercise.timeLimitMinutes ?? 10} min`}
+              meta={`${selectedVariant.timeLimitMinutes ?? exercise.timeLimitMinutes ?? 10} minutes`}
               onClick={() => start("timed")}
             />
           </aside>
@@ -311,14 +451,14 @@ export function ExerciseRunner({
     return (
       <ExerciseResults
         answers={answers}
+        durationSeconds={elapsedSeconds ?? undefined}
         exercise={activeExercise}
         flagged={flagged}
         mode={settings?.mode ?? "practice"}
         onRestart={() => setStage("setup")}
+        onRetake={retake}
         onReviewQuestion={reviewQuestion}
-        onReviewFirstMissed={() =>
-          reviewQuestion(missedIndexes[0] ?? 0)
-        }
+        onReviewFirstMissed={() => reviewQuestion(missedIndexes[0] ?? 0)}
         variantTitle={activeExercise.activeVariantTitle}
       />
     );
@@ -332,7 +472,14 @@ export function ExerciseRunner({
         rightSlot={
           <>
             {settings?.timed && secondsLeft !== null && !reviewing && (
-              <span className="rounded-full border border-line bg-paper px-3 py-1.5 text-sm font-medium text-ink">
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium tabular-nums ${
+                  secondsLeft <= 60
+                    ? "border-accent bg-surface text-accent motion-safe:animate-pulse"
+                    : "border-line bg-paper text-ink"
+                }`}
+              >
+                <ClockIcon className="h-4 w-4" />
                 {formatTime(secondsLeft)}
               </span>
             )}
@@ -354,7 +501,8 @@ export function ExerciseRunner({
           <div className="rounded-xl border border-line bg-paper p-4">
             <p className="label text-[0.58rem]">{lessonTitle}</p>
             <p className="mt-2 text-xs text-muted">
-              {activeExercise.activeVariantTitle}
+              {activeExercise.activeVariantTitle} ·{" "}
+              {settings?.timed ? "timed test" : "practice"}
             </p>
             <div className="mt-4 h-2 overflow-hidden rounded-full bg-line">
               <div
@@ -367,26 +515,34 @@ export function ExerciseRunner({
               />
             </div>
             <p className="mt-3 text-xs text-muted">
-              {answeredCount}/{activeExercise.questions.length} answered ·{" "}
-              {score.percent}%
+              {answeredCount} of {activeExercise.questions.length} answered
+              {flagged.size > 0 ? ` · ${flagged.size} flagged` : ""}
             </p>
 
             <div className="mt-5 grid grid-cols-5 gap-2 lg:grid-cols-4">
               {activeExercise.questions.map((question, index) => {
                 const answered = answerIsReady(question, answers[question.id]);
                 const active = index === currentIndex;
+                const correct = reviewing
+                  ? scoreQuestion(question, answers[question.id]).correct
+                  : null;
                 return (
                   <button
                     key={question.id}
                     type="button"
                     onClick={() => goTo(index)}
-                    aria-label={`Question ${index + 1}`}
+                    aria-label={`Go to question ${index + 1}`}
+                    aria-current={active ? "true" : undefined}
                     className={`relative grid h-9 cursor-pointer place-items-center rounded-md border text-xs font-medium transition-colors ${
                       active
                         ? "border-accent bg-accent text-paper"
-                        : answered
-                          ? "border-line-strong bg-surface text-ink"
-                          : "border-line text-muted hover:border-line-strong hover:text-ink"
+                        : correct === true
+                          ? "border-[#2f7e63] bg-[#edf7f1] text-[#225d49] dark:bg-[#153127] dark:text-[#9ed7be]"
+                          : correct === false
+                            ? "border-accent bg-surface text-accent"
+                            : answered
+                              ? "border-line-strong bg-surface text-ink"
+                              : "border-line text-muted hover:border-line-strong hover:text-ink"
                     }`}
                   >
                     {index + 1}
@@ -400,29 +556,36 @@ export function ExerciseRunner({
                 );
               })}
             </div>
+
+            <p className="label mt-4 flex items-center gap-1.5 text-[0.55rem] text-faint">
+              <FlagIcon className="h-3 w-3" />
+              Dot marks a flagged question
+            </p>
           </div>
         </aside>
 
         <section>
           {reviewing && currentQuestion && (
             <ReviewBanner
-              answer={currentAnswer}
+              correct={scoreQuestion(currentQuestion, currentAnswer).correct}
               missedCount={missedIndexes.length}
               onBack={() => setStage("results")}
               onNextMissed={reviewNextMissed}
-              question={currentQuestion}
             />
           )}
 
           {currentQuestion && (
             <ExerciseQuestionCard
-              answer={currentAnswer ?? emptyAnswerFor(currentQuestion)}
+              answer={currentAnswer}
               current
               flagged={flagged.has(currentQuestion.id)}
               glossary={exercise.glossary}
               index={currentIndex}
               onAnswerChange={(answer) =>
                 updateAnswer(currentQuestion.id, answer)
+              }
+              onRequestCheck={
+                canCheckManually && !currentChecked ? checkCurrentAnswer : undefined
               }
               onToggleFlag={() => toggleFlag(currentQuestion.id)}
               question={currentQuestion}
@@ -431,24 +594,50 @@ export function ExerciseRunner({
             />
           )}
 
+          {currentIndex === activeExercise.questions.length - 1 &&
+            unansweredCount > 0 &&
+            !reviewing && (
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface/45 px-4 py-3 text-sm text-muted">
+                <span>
+                  {unansweredCount === 1
+                    ? "One question is still unanswered."
+                    : `${unansweredCount} questions are still unanswered.`}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const first = activeExercise.questions.findIndex(
+                      (question) => !answerIsReady(question, answers[question.id])
+                    );
+                    if (first >= 0) goTo(first);
+                  }}
+                  className="cursor-pointer rounded-full border border-line-strong px-3 py-1.5 text-xs text-ink transition-colors hover:border-accent hover:text-accent"
+                >
+                  Jump to it
+                </button>
+              </div>
+            )}
+
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <button
               type="button"
               onClick={() => goTo(currentIndex - 1)}
               disabled={currentIndex === 0}
-              className="rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors enabled:cursor-pointer enabled:hover:border-line-strong enabled:hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors enabled:cursor-pointer enabled:hover:border-line-strong enabled:hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
             >
+              <ArrowLeftIcon className="h-3.5 w-3.5" />
               Previous
             </button>
 
             <div className="flex flex-wrap gap-3 sm:justify-end">
-              {settings?.feedback === "manual" && !reviewing && currentQuestion && (
+              {canCheckManually && currentQuestion && (
                 <button
                   type="button"
                   onClick={checkCurrentAnswer}
                   disabled={!answerIsReady(currentQuestion, currentAnswer)}
-                  className="rounded-full border border-line-strong px-5 py-2 text-sm font-medium text-ink transition-colors enabled:cursor-pointer enabled:hover:border-accent enabled:hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-5 py-2 text-sm font-medium text-ink transition-colors enabled:cursor-pointer enabled:hover:border-accent enabled:hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
                 >
+                  <CheckIcon className="h-4 w-4" />
                   {currentChecked ? "Checked" : "Check answer"}
                 </button>
               )}
@@ -457,17 +646,19 @@ export function ExerciseRunner({
                 <button
                   type="button"
                   onClick={() => goTo(currentIndex + 1)}
-                  className="cursor-pointer rounded-full bg-ink px-5 py-2 text-sm font-medium text-paper transition-opacity hover:opacity-90"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-ink px-5 py-2 text-sm font-medium text-paper transition-opacity hover:opacity-90"
                 >
                   Next
+                  <ArrowRightIcon className="h-3.5 w-3.5" />
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={finish}
-                  className="cursor-pointer rounded-full bg-ink px-5 py-2 text-sm font-medium text-paper transition-opacity hover:opacity-90"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-ink px-5 py-2 text-sm font-medium text-paper transition-opacity hover:opacity-90"
                 >
-                  Submit
+                  <CheckCircleIcon className="h-4 w-4" />
+                  See my results
                 </button>
               )}
               {currentIndex < activeExercise.questions.length - 1 && !reviewing && (
@@ -476,11 +667,17 @@ export function ExerciseRunner({
                   onClick={finish}
                   className="cursor-pointer rounded-full border border-line-strong px-5 py-2 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
                 >
-                  Finish now
+                  Finish early
                 </button>
               )}
             </div>
           </div>
+
+          <p className="label mt-6 hidden items-center gap-1.5 text-[0.58rem] text-faint lg:flex">
+            <KeyboardIcon className="h-3.5 w-3.5" />
+            Shortcuts: arrow keys move between questions, 1 to 9 pick an answer,
+            F flags the question
+          </p>
         </section>
       </main>
     </div>
@@ -490,17 +687,37 @@ export function ExerciseRunner({
 function exerciseVariants(
   exercise: LessonExercise
 ): [ExerciseVariant, ...ExerciseVariant[]] {
+  const extras = (exercise.variants ?? []).map((variant, index) => ({
+    ...variant,
+    title: naturalSetTitle(variant.title, index + 1),
+  }));
+
   return [
     {
       id: "version-1",
-      title: "Version 1",
-      description: "Original mixed practice from this lesson.",
+      title: setNameFor(0),
+      description: "The original mix of questions from this lesson.",
       estimatedMinutes: exercise.estimatedMinutes,
       timeLimitMinutes: exercise.timeLimitMinutes,
       questions: exercise.questions,
     },
-    ...(exercise.variants ?? []),
+    ...extras,
   ];
+}
+
+function MetaChip({
+  children,
+  icon,
+}: {
+  children: ReactNode;
+  icon: ReactNode;
+}) {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-medium text-muted">
+      <span className="text-faint">{icon}</span>
+      {children}
+    </span>
+  );
 }
 
 function ExerciseTopBar({
@@ -518,7 +735,7 @@ function ExerciseTopBar({
         href={backHref}
         className="label inline-flex items-center gap-1.5 transition-colors hover:text-ink"
       >
-        <span aria-hidden>&lt;-</span> {courseTitle}
+        <ArrowLeftIcon className="h-3.5 w-3.5" /> {courseTitle}
       </Link>
       <div className="flex items-center gap-2">{rightSlot}</div>
     </header>
@@ -534,9 +751,11 @@ function VariantPicker({
   selectedVariantId: string;
   variants: ExerciseVariant[];
 }) {
+  if (variants.length <= 1) return null;
+
   return (
     <section className="mt-8">
-      <p className="label mb-3 text-[0.62rem]">Choose a version</p>
+      <p className="label mb-3 text-[0.62rem]">Pick a question set</p>
       <div className="grid gap-3 sm:grid-cols-2">
         {variants.map((variant) => {
           const active = selectedVariantId === variant.id;
@@ -546,20 +765,23 @@ function VariantPicker({
               type="button"
               onClick={() => onSelect(variant.id)}
               aria-pressed={active}
-              className={`cursor-pointer rounded-xl border p-4 text-left transition-colors ${
+              className={`relative cursor-pointer rounded-xl border p-4 text-left transition-colors ${
                 active
                   ? "border-accent bg-surface text-ink"
                   : "border-line bg-paper text-muted hover:border-line-strong hover:text-ink"
               }`}
             >
-              <span className="font-display text-lg font-semibold">
+              {active && (
+                <CheckCircleIcon className="absolute right-4 top-4 h-4.5 w-4.5 text-accent" />
+              )}
+              <span className="block pr-7 font-display text-lg font-semibold">
                 {variant.title}
               </span>
               <span className="mt-1 block text-xs leading-relaxed">
-                {variant.description ?? "A fresh set of article questions."}
+                {variant.description ?? "A fresh set of questions on the same topic."}
               </span>
               <span className="label mt-3 block text-[0.55rem] text-faint">
-                {variant.questions.length} questions ·{" "}
+                {variant.questions.length} questions · about{" "}
                 {variant.estimatedMinutes ?? 10} min
               </span>
             </button>
@@ -578,19 +800,32 @@ function AttemptHistory({
   hydrated: boolean;
 }) {
   const recent = attempts.slice(0, 4);
+  const best = attempts.reduce(
+    (max, attempt) => Math.max(max, attempt.scorePercent),
+    0
+  );
 
   return (
     <section className="mt-8 rounded-xl border border-line bg-paper p-5">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="label text-[0.62rem]">Attempt history</p>
+          <p className="label flex items-center gap-1.5 text-[0.62rem]">
+            <HistoryIcon className="h-3.5 w-3.5" />
+            Your attempts
+          </p>
           <p className="mt-1 text-sm text-muted">
             Saved privately in this browser.
           </p>
         </div>
-        <span className="label rounded-full border border-line px-2 py-1 text-[0.55rem] text-faint">
-          {hydrated ? `${attempts.length} saved` : "Loading"}
-        </span>
+        {hydrated && attempts.length > 0 && (
+          <span className="label inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-[0.55rem] text-faint">
+            {attempts.some((attempt) => attempt.passed) && (
+              <SparklesIcon className="h-3 w-3 text-accent" />
+            )}
+            best {best}% · {attempts.length}{" "}
+            {attempts.length === 1 ? "attempt" : "attempts"}
+          </span>
+        )}
       </div>
 
       {hydrated && recent.length > 0 ? (
@@ -602,20 +837,34 @@ function AttemptHistory({
             >
               <div>
                 <p className="text-sm font-medium text-ink">
-                  {attempt.variantTitle} · {attempt.mode}
+                  {naturalAttemptTitle(attempt.variantTitle)} ·{" "}
+                  {attempt.mode === "timed" ? "timed test" : "practice"}
                 </p>
-                <p className="mt-1 text-xs text-muted">
-                  {new Date(attempt.completedAt).toLocaleString()} ·{" "}
-                  {formatDuration(attempt.durationSeconds)}
+                <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+                  {new Date(attempt.completedAt).toLocaleString(undefined, {
+                    month: "short",
+                    day: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
+                  <span className="inline-flex items-center gap-1">
+                    <ClockIcon className="h-3 w-3" />
+                    {formatDuration(attempt.durationSeconds)}
+                  </span>
                 </p>
               </div>
               <span
-                className={`rounded-full border px-3 py-1 text-xs font-medium ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${
                   attempt.passed
                     ? "border-[#2f7e63] bg-[#edf7f1] text-[#225d49] dark:bg-[#153127] dark:text-[#9ed7be]"
                     : "border-accent bg-paper text-muted"
                 }`}
               >
+                {attempt.passed ? (
+                  <CheckCircleIcon className="h-3.5 w-3.5" />
+                ) : (
+                  <XCircleIcon className="h-3.5 w-3.5" />
+                )}
                 {attempt.scorePercent}%
               </span>
             </li>
@@ -623,7 +872,7 @@ function AttemptHistory({
         </ol>
       ) : (
         <p className="mt-4 rounded-lg border border-line bg-surface/45 p-3 text-sm text-muted">
-          No attempts yet. Your completed tests will appear here.
+          No attempts yet. Finish a set and it will show up here.
         </p>
       )}
     </section>
@@ -631,57 +880,46 @@ function AttemptHistory({
 }
 
 function ReviewBanner({
-  answer,
+  correct,
   missedCount,
   onBack,
   onNextMissed,
-  question,
 }: {
-  answer: ExerciseAnswer | undefined;
+  correct: boolean;
   missedCount: number;
   onBack: () => void;
   onNextMissed: () => void;
-  question: ExerciseQuestion;
 }) {
-  const score = scoreQuestion(question, answer);
-
   return (
-    <section className="mb-5 rounded-xl border border-line-strong bg-surface/45 p-5">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <p className="label text-[0.62rem]">Detailed review</p>
-          <h2 className="mt-2 font-display text-2xl font-semibold leading-tight">
-            {score.correct ? "This answer is correct" : "This answer needs review"}
-          </h2>
-          <div className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
-            <div className="rounded-lg border border-line bg-paper p-3">
-              <p className="label text-[0.55rem] text-faint">Your answer</p>
-              <p className="mt-1 text-muted">{answerLabel(question, answer)}</p>
-            </div>
-            <div className="rounded-lg border border-line bg-paper p-3">
-              <p className="label text-[0.55rem] text-faint">Correct answer</p>
-              <p className="mt-1 text-ink">{correctAnswerLabel(question)}</p>
-            </div>
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-2 sm:justify-end">
-          {missedCount > 0 && (
-            <button
-              type="button"
-              onClick={onNextMissed}
-              className="cursor-pointer rounded-full border border-line-strong px-3 py-1.5 text-xs text-ink transition-colors hover:border-accent hover:text-accent"
-            >
-              Next review item
-            </button>
-          )}
+    <section className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line-strong bg-surface/45 px-4 py-3">
+      <p className="flex items-center gap-2 text-sm font-medium text-ink">
+        {correct ? (
+          <CheckCircleIcon className="h-4.5 w-4.5 text-[#2f7e63] dark:text-[#9ed7be]" />
+        ) : (
+          <XCircleIcon className="h-4.5 w-4.5 text-accent" />
+        )}
+        {correct
+          ? "You got this one right."
+          : "This is one to review."}
+      </p>
+      <div className="flex flex-wrap gap-2">
+        {missedCount > 0 && (
           <button
             type="button"
-            onClick={onBack}
-            className="cursor-pointer rounded-full bg-ink px-3 py-1.5 text-xs text-paper transition-opacity hover:opacity-90"
+            onClick={onNextMissed}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line-strong px-3 py-1.5 text-xs text-ink transition-colors hover:border-accent hover:text-accent"
           >
-            Results
+            Next missed question
+            <ArrowRightIcon className="h-3 w-3" />
           </button>
-        </div>
+        )}
+        <button
+          type="button"
+          onClick={onBack}
+          className="cursor-pointer rounded-full bg-ink px-3 py-1.5 text-xs text-paper transition-opacity hover:opacity-90"
+        >
+          Back to results
+        </button>
       </div>
     </section>
   );
@@ -689,11 +927,13 @@ function ReviewBanner({
 
 function ModeButton({
   description,
+  icon,
   label,
   meta,
   onClick,
 }: {
   description: string;
+  icon: ReactNode;
   label: string;
   meta: string;
   onClick: () => void;
@@ -704,19 +944,22 @@ function ModeButton({
       onClick={onClick}
       className="group cursor-pointer rounded-xl border border-line bg-paper p-5 text-left transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[0_18px_45px_rgba(31,30,27,0.07)]"
     >
-      <span className="label text-[0.58rem] text-faint">{meta}</span>
-      <span className="mt-2 block font-display text-2xl font-semibold text-ink">
+      <span className="flex items-center justify-between">
+        <span className="grid h-9 w-9 place-items-center rounded-full border border-line bg-surface/55 text-accent">
+          {icon}
+        </span>
+        <span className="label text-[0.58rem] text-faint">{meta}</span>
+      </span>
+      <span className="mt-3 block font-display text-2xl font-semibold text-ink">
         {label}
       </span>
       <span className="mt-2 block text-sm leading-relaxed text-muted">
         {description}
       </span>
-      <span
+      <ArrowRightIcon
         aria-hidden
-        className="mt-4 block text-accent transition-transform duration-200 group-hover:translate-x-1"
-      >
-        -&gt;
-      </span>
+        className="mt-4 h-4 w-4 text-accent transition-transform duration-200 group-hover:translate-x-1"
+      />
     </button>
   );
 }
