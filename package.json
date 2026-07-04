@@ -25,6 +25,7 @@
     "remark-rehype": "^11.1.2",
     "remark-smartypants": "^3.0.2",
     "shiki": "^4.2.0",
+    "ts-fsrs": "^5.4.1",
     "unified": "^11.0.5",
     "unist-util-visit": "^5.1.0",
     "web-highlighter": "^0.7.4"
