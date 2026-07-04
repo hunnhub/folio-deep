@@ -287,7 +287,7 @@ export function ArticleHighlighter({ storageKey }: { storageKey: string }) {
       )}
 
       {items.length > 0 && (
-        <div className="fixed bottom-5 right-5 z-40 print:hidden">
+        <div className="hl-dock fixed bottom-5 right-5 z-40 print:hidden">
           {panelOpen && (
             <div className="mb-3 max-h-[60vh] w-72 overflow-y-auto rounded-xl border border-line bg-paper p-4 shadow-xl">
               <div className="mb-3 flex items-center justify-between">

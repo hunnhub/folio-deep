@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   getAllCourseLessonParams,
@@ -12,6 +11,7 @@ import { CourseSidebar } from "@/components/course-sidebar";
 import { CourseNavDrawer } from "@/components/course-nav-drawer";
 import { CourseLessonShell } from "@/components/course-lesson-shell";
 import { LessonComplete } from "@/components/lesson-complete";
+import { LessonPager } from "@/components/lesson-pager";
 import { ExerciseLaunchCard } from "@/components/exercises/exercise-launch-card";
 import { CodeCopyEnhancer } from "@/components/code-copy";
 import { MermaidDiagrams } from "@/components/mermaid-diagrams";
@@ -20,7 +20,6 @@ import { ArticleHighlighter } from "@/components/article-highlighter";
 import { RecallRevealEnhancer } from "@/components/recall-reveal";
 import { LessonCheckEnhancer } from "@/components/lesson-check";
 import { PronunciationPracticeEnhancer } from "@/components/pronunciation-practice";
-import { ArrowLeftIcon } from "@/components/learn-icons";
 
 export const dynamicParams = false;
 
@@ -138,23 +137,22 @@ export default async function LessonPage({ params }: Props) {
 
             {exercise && <ExerciseLaunchCard exercise={exercise} />}
 
-            <LessonComplete
+            <LessonComplete courseSlug={data.slug} lessonSlug={current.slug} />
+
+            <LessonPager
               courseSlug={data.slug}
               lessonSlug={current.slug}
-              nextHref={next ? `/learn/${course}/${next.slug}` : undefined}
-              nextTitle={next?.title}
+              prev={
+                prev
+                  ? { href: `/learn/${course}/${prev.slug}`, title: prev.title }
+                  : null
+              }
+              next={
+                next
+                  ? { href: `/learn/${course}/${next.slug}`, title: next.title }
+                  : null
+              }
             />
-
-            {prev && (
-              <div className="mt-8">
-                <Link
-                  href={`/learn/${course}/${prev.slug}`}
-                  className="label inline-flex items-center gap-1.5 transition-colors hover:text-ink"
-                >
-                  <ArrowLeftIcon className="h-3.5 w-3.5" /> {prev.title}
-                </Link>
-              </div>
-            )}
         </article>
       </CourseLessonShell>
     </>

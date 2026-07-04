@@ -1,4 +1,5 @@
 import { NavLinks } from "./nav-links";
+import { SearchLauncher } from "./search/search-launcher";
 import { ThemeToggle } from "./theme-toggle";
 import { Wordmark } from "./wordmark";
 import { getPrimaryNav } from "@/lib/navigation";
@@ -25,6 +26,7 @@ export function SiteHeader() {
           className="flex items-center gap-1 sm:gap-4"
         >
           <NavLinks items={nav} readingRoutes={readingRoutes} />
+          <SearchLauncher />
           <ThemeToggle />
         </nav>
       </div>

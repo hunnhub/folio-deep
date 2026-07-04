@@ -207,6 +207,21 @@ export function getLessonWithContext(courseSlug: string, lessonSlug: string) {
   };
 }
 
+/**
+ * Every lesson across every course with its Markdown body attached. For
+ * build-time consumers (the search index) that need to look inside lessons;
+ * page rendering should keep using the lighter meta shapes above.
+ */
+export function getAllLessonsWithContent(): Lesson[] {
+  if (!fs.existsSync(COURSES_DIR)) return [];
+  return fs
+    .readdirSync(COURSES_DIR, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .flatMap((entry) =>
+      readLessons(path.join(COURSES_DIR, entry.name), entry.name)
+    );
+}
+
 export function getAllCourseLessonParams(): {
   course: string;
   lesson: string;
