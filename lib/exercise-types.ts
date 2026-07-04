@@ -39,6 +39,14 @@ export type FillBlankQuestion = ExerciseQuestionBase & {
   type: "fill-blank";
   acceptedAnswers: string[];
   placeholder?: string;
+  /**
+   * German text spoken aloud when this blank is run as dictation (Diktat).
+   * Optional authoring override; the drill layer can also derive it from a
+   * gap sentence. See lib/exercise-drills.ts.
+   */
+  speech?: string;
+  /** Marks this blank as a listen-and-type dictation prompt. */
+  dictation?: boolean;
 };
 
 export type MatchingPair = {

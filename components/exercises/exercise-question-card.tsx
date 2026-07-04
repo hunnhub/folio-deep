@@ -1,9 +1,11 @@
 "use client";
 
+import { useRef, useState } from "react";
 import type {
   ExerciseAnswer,
   ExerciseGlossaryTerm,
   ExerciseQuestion,
+  FillBlankQuestion,
 } from "@/lib/exercise-types";
 import {
   AlertCircleIcon,
@@ -11,10 +13,13 @@ import {
   CheckIcon,
   FlagIcon,
   InfoIcon,
+  SpeakerIcon,
   XCircleIcon,
 } from "@/components/learn-icons";
+import { canUseSpeechSynthesis, speakGermanText } from "@/lib/german-speech";
 import type { FeedbackTone, QuestionFeedback } from "./exercise-utils";
-import { questionFeedback } from "./exercise-utils";
+import { distinctAcceptedAnswers, questionFeedback } from "./exercise-utils";
+import { GermanCharPad } from "./german-char-pad";
 import { TextWithHints } from "./text-with-hints";
 
 const CORRECT_SURFACE =
@@ -24,6 +29,7 @@ export function ExerciseQuestionCard({
   answer,
   current,
   flagged,
+  german = false,
   glossary,
   index,
   onAnswerChange,
@@ -36,6 +42,7 @@ export function ExerciseQuestionCard({
   answer: ExerciseAnswer | undefined;
   current: boolean;
   flagged: boolean;
+  german?: boolean;
   glossary?: ExerciseGlossaryTerm[];
   index: number;
   onAnswerChange: (answer: ExerciseAnswer) => void;
@@ -101,6 +108,7 @@ export function ExerciseQuestionCard({
           answer,
           onAnswerChange,
           showFeedback,
+          german,
           glossary,
           onRequestCheck
         )}
@@ -161,6 +169,7 @@ function renderQuestionControl(
   answer: ExerciseAnswer | undefined,
   onAnswerChange: (answer: ExerciseAnswer) => void,
   showFeedback: boolean,
+  german: boolean,
   glossary?: ExerciseGlossaryTerm[],
   onRequestCheck?: () => void
 ) {
@@ -272,63 +281,15 @@ function renderQuestionControl(
   }
 
   if (question.type === "fill-blank") {
-    const value = answer?.type === "fill-blank" ? answer.value : "";
-    const feedback = showFeedback ? questionFeedback(question, answer) : null;
     return (
-      <div>
-        <label className="block">
-          <span className="label mb-2 block text-[0.62rem]">Your answer</span>
-          <span className="relative block">
-            <input
-              value={value}
-              onChange={(event) =>
-                onAnswerChange({ type: "fill-blank", value: event.target.value })
-              }
-              onKeyDown={(event) => {
-                if (event.key === "Enter" && onRequestCheck) {
-                  event.preventDefault();
-                  onRequestCheck();
-                }
-              }}
-              placeholder={question.placeholder ?? "Type your answer"}
-              className={`h-12 w-full rounded-lg border bg-paper px-4 text-lg text-ink outline-none transition-colors placeholder:text-faint focus:border-accent ${
-                feedback
-                  ? feedback.tone === "correct"
-                    ? "border-[#2f7e63] pr-11"
-                    : "border-accent pr-11"
-                  : "border-line"
-              }`}
-            />
-            {feedback && (
-              <span className="absolute right-3 top-1/2 -translate-y-1/2">
-                {feedback.tone === "correct" ? (
-                  <CheckCircleIcon className="h-5 w-5 text-[#2f7e63] dark:text-[#9ed7be]" />
-                ) : (
-                  <XCircleIcon className="h-5 w-5 text-accent" />
-                )}
-              </span>
-            )}
-          </span>
-        </label>
-        {!feedback && onRequestCheck && (
-          <p className="label mt-2 text-[0.58rem] text-faint">
-            Press Enter to check your answer.
-          </p>
-        )}
-        {feedback && feedback.tone !== "correct" && (
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="label text-[0.58rem] text-faint">Accepted:</span>
-            {question.acceptedAnswers.map((accepted) => (
-              <span
-                key={accepted}
-                className="rounded-full border border-line bg-surface/55 px-2.5 py-1 text-xs font-medium text-ink"
-              >
-                {accepted}
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
+      <FillBlankControl
+        answer={answer}
+        german={german}
+        onAnswerChange={onAnswerChange}
+        onRequestCheck={onRequestCheck}
+        question={question}
+        showFeedback={showFeedback}
+      />
     );
   }
 
@@ -454,4 +415,148 @@ function optionClassName(
   }
 
   return `${base} border-line bg-paper text-muted hover:border-line-strong hover:text-ink`;
+}
+
+function FillBlankControl({
+  answer,
+  german,
+  onAnswerChange,
+  onRequestCheck,
+  question,
+  showFeedback,
+}: {
+  answer: ExerciseAnswer | undefined;
+  german: boolean;
+  onAnswerChange: (answer: ExerciseAnswer) => void;
+  onRequestCheck?: () => void;
+  question: FillBlankQuestion;
+  showFeedback: boolean;
+}) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const value = answer?.type === "fill-blank" ? answer.value : "";
+  const feedback = showFeedback ? questionFeedback(question, answer) : null;
+  const setValue = (next: string) =>
+    onAnswerChange({ type: "fill-blank", value: next });
+
+  return (
+    <div>
+      {question.dictation && question.speech && (
+        <DictationPlayer text={question.speech} />
+      )}
+
+      <label className="block">
+        <span className="label mb-2 block text-[0.62rem]">Your answer</span>
+        <span className="relative block">
+          <input
+            ref={inputRef}
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && onRequestCheck) {
+                event.preventDefault();
+                onRequestCheck();
+              }
+            }}
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+            placeholder={question.placeholder ?? "Type your answer"}
+            className={`h-12 w-full rounded-lg border bg-paper px-4 text-lg text-ink outline-none transition-colors placeholder:text-faint focus:border-accent ${
+              feedback
+                ? feedback.tone === "correct"
+                  ? "border-[#2f7e63] pr-11"
+                  : "border-accent pr-11"
+                : "border-line"
+            }`}
+          />
+          {feedback && (
+            <span className="absolute right-3 top-1/2 -translate-y-1/2">
+              {feedback.tone === "correct" ? (
+                <CheckCircleIcon className="h-5 w-5 text-[#2f7e63] dark:text-[#9ed7be]" />
+              ) : (
+                <XCircleIcon className="h-5 w-5 text-accent" />
+              )}
+            </span>
+          )}
+        </span>
+      </label>
+
+      {german && !showFeedback && (
+        <GermanCharPad inputRef={inputRef} value={value} onChange={setValue} />
+      )}
+
+      {!feedback && onRequestCheck && (
+        <p className="label mt-2 text-[0.58rem] text-faint">
+          Press Enter to check your answer.
+        </p>
+      )}
+
+      {feedback && feedback.tone !== "correct" && (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="label text-[0.58rem] text-faint">Accepted:</span>
+          {distinctAcceptedAnswers(question.acceptedAnswers).map((accepted) => (
+            <span
+              key={accepted}
+              className="rounded-full border border-line bg-surface/55 px-2.5 py-1 text-xs font-medium text-ink"
+            >
+              {accepted}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * The stimulus for a dictation blank: a German sentence spoken aloud, at normal
+ * or slow speed. The sentence text is never shown here, so the ear does the
+ * work; the accepted answer is revealed only after the learner checks.
+ */
+function DictationPlayer({ text }: { text: string }) {
+  const [speaking, setSpeaking] = useState(false);
+
+  if (!canUseSpeechSynthesis()) {
+    return (
+      <p className="mb-5 rounded-lg border border-line bg-surface/55 p-3 text-sm leading-relaxed text-muted">
+        This browser cannot play audio, so there is no sound to type from. You
+        can still read the sentence once you check your answer.
+      </p>
+    );
+  }
+
+  const play = (rate: number) => {
+    const controller = speakGermanText(text, {
+      rate,
+      onEnd: () => setSpeaking(false),
+      onError: () => setSpeaking(false),
+    });
+    if (controller) setSpeaking(true);
+  };
+
+  return (
+    <div className="mb-5">
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => play(0.9)}
+          aria-pressed={speaking}
+          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-90"
+        >
+          <SpeakerIcon className="h-4 w-4" />
+          {speaking ? "Playing..." : "Play audio"}
+        </button>
+        <button
+          type="button"
+          onClick={() => play(0.55)}
+          className="cursor-pointer rounded-full border border-line px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:text-ink"
+        >
+          Slower
+        </button>
+      </div>
+      <p className="label mt-2 text-[0.58rem] text-faint">
+        Listen, then type what you hear. Umlauts count.
+      </p>
+    </div>
+  );
 }

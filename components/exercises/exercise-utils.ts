@@ -178,6 +178,23 @@ export function correctAnswerLabel(question: ExerciseQuestion): string {
     .join("; ");
 }
 
+/**
+ * Accepted spellings for display, collapsing entries that differ only by
+ * trailing punctuation. Dictation blanks keep a with-stop and without-stop pair
+ * so a missing full stop still counts, but a reader should see one spelling.
+ */
+export function distinctAcceptedAnswers(answers: string[]): string[] {
+  const seen = new Set<string>();
+  const distinct: string[] = [];
+  for (const answer of answers) {
+    const key = stripPunctuation(normalizeText(answer));
+    if (seen.has(key)) continue;
+    seen.add(key);
+    distinct.push(answer);
+  }
+  return distinct;
+}
+
 function isCorrect(
   question: ExerciseQuestion,
   answer: ExerciseAnswer | undefined
@@ -320,20 +337,28 @@ function fillBlankFeedback(
   const value = answer?.type === "fill-blank" ? answer.value.trim() : "";
   const normalized = normalizeText(value);
   const primary = question.acceptedAnswers[0] ?? "";
-  const others = question.acceptedAnswers.slice(1);
+  const primaryKey = stripPunctuation(normalizeText(primary));
+  // Other accepted spellings worth naming, dropping ones that differ from the
+  // primary only by trailing punctuation (a dictation blank keeps such a pair
+  // for grading, but they read as the same spelling).
+  const others = question.acceptedAnswers
+    .slice(1)
+    .filter((accepted) => stripPunctuation(normalizeText(accepted)) !== primaryKey);
 
   const exact = question.acceptedAnswers.find(
     (accepted) => normalizeText(accepted) === normalized
   );
   if (exact) {
+    const typedKey = stripPunctuation(normalized);
+    const alsoText = question.acceptedAnswers
+      .filter((accepted) => stripPunctuation(normalizeText(accepted)) !== typedKey)
+      .join(", ");
     return {
       tone: "correct",
       headline: `"${value}" is right.`,
       detail:
-        others.length > 0
-          ? `Also accepted: ${question.acceptedAnswers
-              .filter((accepted) => accepted !== exact)
-              .join(", ")}.`
+        alsoText.length > 0
+          ? `Also accepted: ${alsoText}${/[.!?]$/.test(alsoText) ? "" : "."}`
           : undefined,
       explanation: question.explanation,
     };

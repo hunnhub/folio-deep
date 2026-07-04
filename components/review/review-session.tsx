@@ -33,6 +33,7 @@ import {
   SparklesIcon,
   TargetIcon,
 } from "@/components/learn-icons";
+import { GermanCharPad } from "@/components/exercises/german-char-pad";
 
 type Stage = "intro" | "active" | "done";
 
@@ -439,6 +440,7 @@ function ReviewCardView({
               aria-label={`Type the German for ${card.meaning}`}
               className="w-full rounded-xl border border-line-strong bg-surface/40 px-4 py-3 text-lg text-ink outline-none transition-colors placeholder:text-faint focus:border-accent"
             />
+            <GermanCharPad inputRef={inputRef} value={value} onChange={setValue} />
             <div className="mt-4 flex flex-wrap gap-3">
               <button
                 type="submit"

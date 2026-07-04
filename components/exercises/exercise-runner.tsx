@@ -11,12 +11,18 @@ import type {
   LessonExercise,
 } from "@/lib/exercise-types";
 import {
+  buildDrillQuestions,
+  countDrillQuestions,
+  type ExerciseDrill,
+} from "@/lib/exercise-drills";
+import {
   ArrowLeftIcon,
   ArrowRightIcon,
   CheckCircleIcon,
   CheckIcon,
   ClockIcon,
   FlagIcon,
+  HeadphonesIcon,
   HistoryIcon,
   InfoIcon,
   KeyboardIcon,
@@ -43,6 +49,7 @@ type RunnerSettings = {
   mode: ExerciseMode;
   feedback: "manual" | "after-submit";
   timed: boolean;
+  drill: ExerciseDrill;
 };
 
 type ActiveExercise = LessonExercise & {
@@ -92,6 +99,7 @@ export function ExerciseRunner({
   const [settings, setSettings] = useState<RunnerSettings | null>(null);
   const [selectedVariantId, setSelectedVariantId] = useState(variants[0].id);
   const [activeVariantId, setActiveVariantId] = useState(variants[0].id);
+  const [activeDrill, setActiveDrill] = useState<ExerciseDrill>("choose");
   const [answers, setAnswers] = useState<ExerciseAnswers>({});
   const [currentIndex, setCurrentIndex] = useState(0);
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
@@ -115,14 +123,25 @@ export function ExerciseRunner({
   const activeExercise = useMemo<ActiveExercise>(
     () => ({
       ...exercise,
-      questions: activeVariant.questions,
+      questions: buildDrillQuestions(activeVariant.questions, activeDrill),
       estimatedMinutes: activeVariant.estimatedMinutes ?? exercise.estimatedMinutes,
       timeLimitMinutes:
         activeVariant.timeLimitMinutes ?? exercise.timeLimitMinutes,
       activeVariantId: activeVariant.id,
       activeVariantTitle: activeVariant.title,
     }),
-    [activeVariant, exercise]
+    [activeDrill, activeVariant, exercise]
+  );
+  // Typed drills only make sense for a language course; the counts also gate the
+  // buttons so a set with nothing to type or hear never offers an empty run.
+  const german = exercise.courseSlug.startsWith("german");
+  const typedCount = useMemo(
+    () => countDrillQuestions(selectedVariant.questions, "type"),
+    [selectedVariant]
+  );
+  const dictationCount = useMemo(
+    () => countDrillQuestions(selectedVariant.questions, "dictation"),
+    [selectedVariant]
   );
   const currentQuestion = activeExercise.questions[currentIndex];
   const currentAnswer = currentQuestion ? answers[currentQuestion.id] : undefined;
@@ -231,13 +250,19 @@ export function ExerciseRunner({
     return () => window.clearInterval(id);
   }, [finish, reviewing, secondsLeft, settings?.timed, stage]);
 
-  function start(mode: ExerciseMode, variant: ExerciseVariant = selectedVariant) {
+  function start(
+    mode: ExerciseMode,
+    variant: ExerciseVariant = selectedVariant,
+    drill: ExerciseDrill = "choose"
+  ) {
     const timed = mode === "timed";
     setActiveVariantId(variant.id);
+    setActiveDrill(drill);
     setSettings({
       mode,
       timed,
       feedback: timed ? "after-submit" : "manual",
+      drill,
     });
     setAnswers({});
     setCurrentIndex(0);
@@ -259,7 +284,7 @@ export function ExerciseRunner({
   function retake() {
     if (!settings) return;
     setSelectedVariantId(activeVariant.id);
-    start(settings.mode, activeVariant);
+    start(settings.mode, activeVariant, settings.drill);
   }
 
   function updateAnswer(questionId: string, answer: ExerciseAnswer) {
@@ -441,6 +466,30 @@ export function ExerciseRunner({
               meta={`${selectedVariant.timeLimitMinutes ?? exercise.timeLimitMinutes ?? 10} minutes`}
               onClick={() => start("timed")}
             />
+
+            {german && (typedCount > 0 || dictationCount > 0) && (
+              <p className="label mt-2 text-[0.62rem] text-faint">
+                Or type your answers
+              </p>
+            )}
+            {german && typedCount > 0 && (
+              <ModeButton
+                description="Type the missing word in each sentence instead of choosing it. Same checker as the blanks, with a helper for the umlauts."
+                icon={<KeyboardIcon className="h-4 w-4" />}
+                label="Type it"
+                meta={`${typedCount} to type`}
+                onClick={() => start("practice", selectedVariant, "type")}
+              />
+            )}
+            {german && dictationCount > 0 && (
+              <ModeButton
+                description="Hear a sentence, then type what you heard. Trains listening and spelling at once (Diktat)."
+                icon={<HeadphonesIcon className="h-4 w-4" />}
+                label="Listen and type"
+                meta={`${dictationCount} to hear`}
+                onClick={() => start("practice", selectedVariant, "dictation")}
+              />
+            )}
           </aside>
         </main>
       </div>
@@ -579,6 +628,7 @@ export function ExerciseRunner({
               answer={currentAnswer}
               current
               flagged={flagged.has(currentQuestion.id)}
+              german={german}
               glossary={exercise.glossary}
               index={currentIndex}
               onAnswerChange={(answer) =>

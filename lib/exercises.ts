@@ -172,11 +172,14 @@ function normalizeQuestion(value: unknown): ExerciseQuestion | null {
   if (type === "fill-blank") {
     const acceptedAnswers = asStringArray(raw.acceptedAnswers);
     if (acceptedAnswers.length === 0) return null;
+    const speech = asString(raw.speech);
     return {
       ...base,
       type,
       acceptedAnswers,
       placeholder: asString(raw.placeholder),
+      ...(speech ? { speech } : {}),
+      ...(raw.dictation === true ? { dictation: true } : {}),
     } satisfies FillBlankQuestion;
   }
 
