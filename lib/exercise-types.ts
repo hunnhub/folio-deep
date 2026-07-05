@@ -14,7 +14,7 @@ export type ExerciseGlossaryTerm = {
 
 export type ExerciseQuestionBase = {
   id: string;
-  type: "single-choice" | "multi-choice" | "fill-blank" | "matching";
+  type: "single-choice" | "multi-choice" | "fill-blank" | "matching" | "sort";
   title?: string;
   prompt: string;
   context?: string;
@@ -47,6 +47,14 @@ export type FillBlankQuestion = ExerciseQuestionBase & {
   speech?: string;
   /** Marks this blank as a listen-and-type dictation prompt. */
   dictation?: boolean;
+  /**
+   * Marks this blank as a sentence builder: the learner arranges the words in
+   * `tokens` into the sentence instead of typing it. The assembled sentence is
+   * still graded against `acceptedAnswers`. See lib/exercise-drills.ts.
+   */
+  builder?: boolean;
+  /** The word tiles offered for a builder blank, already shuffled. */
+  tokens?: string[];
 };
 
 export type MatchingPair = {
@@ -61,11 +69,36 @@ export type MatchingQuestion = ExerciseQuestionBase & {
   pairs: MatchingPair[];
 };
 
+export type SortBucket = {
+  id: string;
+  label: string;
+};
+
+export type SortItem = {
+  id: string;
+  text: string;
+  /** The id of the bucket this item belongs in. */
+  bucketId: string;
+  note?: string;
+};
+
+/**
+ * Sort each item into its correct bucket (e.g. nouns into der / die / das).
+ * Unlike matching, several items can share a bucket, so it needs its own
+ * many-to-one grader rather than the bijective matching one.
+ */
+export type SortQuestion = ExerciseQuestionBase & {
+  type: "sort";
+  buckets: SortBucket[];
+  items: SortItem[];
+};
+
 export type ExerciseQuestion =
   | SingleChoiceQuestion
   | MultiChoiceQuestion
   | FillBlankQuestion
-  | MatchingQuestion;
+  | MatchingQuestion
+  | SortQuestion;
 
 export type LessonExercise = {
   courseSlug: string;
@@ -101,6 +134,7 @@ export type ExerciseAnswer =
   | { type: "single-choice"; optionId?: string }
   | { type: "multi-choice"; optionIds: string[] }
   | { type: "fill-blank"; value: string }
-  | { type: "matching"; pairs: Record<string, string> };
+  | { type: "matching"; pairs: Record<string, string> }
+  | { type: "sort"; placements: Record<string, string> };
 
 export type ExerciseAnswers = Record<string, ExerciseAnswer>;

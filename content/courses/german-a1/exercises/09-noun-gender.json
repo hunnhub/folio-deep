@@ -470,6 +470,36 @@
       ],
       "correctOptionId": "a",
       "explanation": "Learn the noun as die Schule."
+    },
+    {
+      "id": "q17-sort-articles",
+      "type": "sort",
+      "skill": "Article memory",
+      "title": "Sort the nouns by gender",
+      "context": "These are all nouns from this lesson. Sort each one under its article.",
+      "prompt": "Put each noun under der, die, or das.",
+      "buckets": [
+        { "id": "der", "label": "der" },
+        { "id": "die", "label": "die" },
+        { "id": "das", "label": "das" }
+      ],
+      "items": [
+        { "id": "tisch", "text": "Tisch", "bucketId": "der" },
+        { "id": "apfel", "text": "Apfel", "bucketId": "der" },
+        { "id": "schluessel", "text": "Schlüssel", "bucketId": "der" },
+        { "id": "tasche", "text": "Tasche", "bucketId": "die" },
+        { "id": "lampe", "text": "Lampe", "bucketId": "die" },
+        {
+          "id": "wohnung",
+          "text": "Wohnung",
+          "bucketId": "die",
+          "note": "The ending -ung is a strong feminine clue."
+        },
+        { "id": "buch", "text": "Buch", "bucketId": "das" },
+        { "id": "haus", "text": "Haus", "bucketId": "das" },
+        { "id": "fenster", "text": "Fenster", "bucketId": "das" }
+      ],
+      "explanation": "Learn each noun with its article: der Tisch, der Apfel, der Schlüssel, die Tasche, die Lampe, die Wohnung, das Buch, das Haus, das Fenster."
     }
   ],
   "variants": [

@@ -6,6 +6,7 @@ import type {
   ExerciseGlossaryTerm,
   ExerciseQuestion,
   FillBlankQuestion,
+  SortQuestion,
 } from "@/lib/exercise-types";
 import {
   AlertCircleIcon,
@@ -293,6 +294,18 @@ function renderQuestionControl(
     );
   }
 
+  if (question.type === "sort") {
+    return (
+      <SortControl
+        key={question.id}
+        answer={answer}
+        onAnswerChange={onAnswerChange}
+        question={question}
+        showFeedback={showFeedback}
+      />
+    );
+  }
+
   const selected = answer?.type === "matching" ? answer.pairs : {};
   return (
     <div className="grid gap-3">
@@ -437,55 +450,67 @@ function FillBlankControl({
   const feedback = showFeedback ? questionFeedback(question, answer) : null;
   const setValue = (next: string) =>
     onAnswerChange({ type: "fill-blank", value: next });
+  const isBuilder = Boolean(
+    question.builder && question.tokens && question.tokens.length > 0
+  );
 
   return (
     <div>
-      {question.dictation && question.speech && (
+      {(question.dictation || question.builder) && question.speech && (
         <DictationPlayer text={question.speech} />
       )}
 
-      <label className="block">
-        <span className="label mb-2 block text-[0.62rem]">Your answer</span>
-        <span className="relative block">
-          <input
-            ref={inputRef}
-            value={value}
-            onChange={(event) => setValue(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" && onRequestCheck) {
-                event.preventDefault();
-                onRequestCheck();
-              }
-            }}
-            autoCapitalize="off"
-            autoCorrect="off"
-            spellCheck={false}
-            placeholder={question.placeholder ?? "Type your answer"}
-            className={`h-12 w-full rounded-lg border bg-paper px-4 text-lg text-ink outline-none transition-colors placeholder:text-faint focus:border-accent ${
-              feedback
-                ? feedback.tone === "correct"
-                  ? "border-[#2f7e63] pr-11"
-                  : "border-accent pr-11"
-                : "border-line"
-            }`}
-          />
-          {feedback && (
-            <span className="absolute right-3 top-1/2 -translate-y-1/2">
-              {feedback.tone === "correct" ? (
-                <CheckCircleIcon className="h-5 w-5 text-[#2f7e63] dark:text-[#9ed7be]" />
-              ) : (
-                <XCircleIcon className="h-5 w-5 text-accent" />
-              )}
-            </span>
-          )}
-        </span>
-      </label>
+      {isBuilder ? (
+        <WordOrderControl
+          disabled={showFeedback}
+          onChange={setValue}
+          tokens={question.tokens ?? []}
+          value={value}
+        />
+      ) : (
+        <label className="block">
+          <span className="label mb-2 block text-[0.62rem]">Your answer</span>
+          <span className="relative block">
+            <input
+              ref={inputRef}
+              value={value}
+              onChange={(event) => setValue(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" && onRequestCheck) {
+                  event.preventDefault();
+                  onRequestCheck();
+                }
+              }}
+              autoCapitalize="off"
+              autoCorrect="off"
+              spellCheck={false}
+              placeholder={question.placeholder ?? "Type your answer"}
+              className={`h-12 w-full rounded-lg border bg-paper px-4 text-lg text-ink outline-none transition-colors placeholder:text-faint focus:border-accent ${
+                feedback
+                  ? feedback.tone === "correct"
+                    ? "border-[#2f7e63] pr-11"
+                    : "border-accent pr-11"
+                  : "border-line"
+              }`}
+            />
+            {feedback && (
+              <span className="absolute right-3 top-1/2 -translate-y-1/2">
+                {feedback.tone === "correct" ? (
+                  <CheckCircleIcon className="h-5 w-5 text-[#2f7e63] dark:text-[#9ed7be]" />
+                ) : (
+                  <XCircleIcon className="h-5 w-5 text-accent" />
+                )}
+              </span>
+            )}
+          </span>
+        </label>
+      )}
 
-      {german && !showFeedback && (
+      {german && !isBuilder && !showFeedback && (
         <GermanCharPad inputRef={inputRef} value={value} onChange={setValue} />
       )}
 
-      {!feedback && onRequestCheck && (
+      {!feedback && onRequestCheck && !isBuilder && (
         <p className="label mt-2 text-[0.58rem] text-faint">
           Press Enter to check your answer.
         </p>
@@ -557,6 +582,250 @@ function DictationPlayer({ text }: { text: string }) {
       <p className="label mt-2 text-[0.58rem] text-faint">
         Listen, then type what you hear. Umlauts count.
       </p>
+    </div>
+  );
+}
+
+/**
+ * A sentence builder: the words arrive as tiles and the learner taps them into
+ * order. The arrangement is derived entirely from the assembled string (the
+ * fill-blank value), so there is no separate state to fall out of sync when the
+ * question changes, and duplicate words are handled by consuming one tile per
+ * placed word in the fixed shuffle order.
+ */
+function WordOrderControl({
+  disabled,
+  onChange,
+  tokens,
+  value,
+}: {
+  disabled: boolean;
+  onChange: (next: string) => void;
+  tokens: string[];
+  value: string;
+}) {
+  const placed = value.trim().length > 0 ? value.trim().split(/\s+/) : [];
+
+  const remaining = new Map<string, number>();
+  for (const word of placed) {
+    remaining.set(word, (remaining.get(word) ?? 0) + 1);
+  }
+  const bank = tokens
+    .map((token, index) => ({ token, index }))
+    .filter(({ token }) => {
+      const count = remaining.get(token) ?? 0;
+      if (count > 0) {
+        remaining.set(token, count - 1);
+        return false;
+      }
+      return true;
+    });
+
+  return (
+    <div>
+      <span className="label mb-2 block text-[0.62rem]">Your sentence</span>
+      <div className="flex min-h-[3.25rem] flex-wrap items-center gap-2 rounded-lg border border-line bg-surface/40 p-3">
+        {placed.length === 0 ? (
+          <span className="text-sm text-faint">
+            Tap the words below to build the sentence.
+          </span>
+        ) : (
+          placed.map((word, position) => (
+            <button
+              key={`${word}-${position}`}
+              type="button"
+              disabled={disabled}
+              aria-label={`Remove ${word}`}
+              onClick={() =>
+                onChange(placed.filter((_, index) => index !== position).join(" "))
+              }
+              className="cursor-pointer rounded-md border border-line-strong bg-paper px-3 py-1.5 text-base text-ink transition-colors enabled:hover:border-accent enabled:hover:text-accent disabled:cursor-default"
+            >
+              {word}
+            </button>
+          ))
+        )}
+      </div>
+
+      {!disabled && (
+        <div className="mt-3">
+          <div className="flex flex-wrap gap-2">
+            {bank.length === 0 ? (
+              <span className="text-sm text-faint">
+                Every word is placed. Check your answer, or tap a word above to move it.
+              </span>
+            ) : (
+              bank.map(({ token, index }) => (
+                <button
+                  key={`${token}-${index}`}
+                  type="button"
+                  aria-label={`Add ${token}`}
+                  onClick={() => onChange([...placed, token].join(" "))}
+                  className="cursor-pointer rounded-md border border-line bg-paper px-3 py-1.5 text-base text-muted transition-colors hover:border-line-strong hover:text-ink"
+                >
+                  {token}
+                </button>
+              ))
+            )}
+          </div>
+          {placed.length > 0 && (
+            <button
+              type="button"
+              onClick={() => onChange("")}
+              className="label mt-3 cursor-pointer text-[0.58rem] text-faint transition-colors hover:text-ink"
+            >
+              Clear and start over
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * A gender sorter (or any bucket sort): tap a word to pick it up, tap a column
+ * to drop it in. Picking up a word already in a column returns it so it can be
+ * moved straight to another. Placements live in the answer; only the transient
+ * "held" highlight is local, and the control is keyed by question id so it never
+ * carries a held word across to another question.
+ */
+function SortControl({
+  answer,
+  onAnswerChange,
+  question,
+  showFeedback,
+}: {
+  answer: ExerciseAnswer | undefined;
+  onAnswerChange: (answer: ExerciseAnswer) => void;
+  question: SortQuestion;
+  showFeedback: boolean;
+}) {
+  const [heldId, setHeldId] = useState<string | null>(null);
+  const placements = answer?.type === "sort" ? answer.placements : {};
+
+  const setPlacements = (next: Record<string, string>) =>
+    onAnswerChange({ type: "sort", placements: next });
+
+  const unplaced = question.items.filter((item) => !placements[item.id]);
+
+  function holdItem(itemId: string) {
+    if (showFeedback) return;
+    if (placements[itemId]) {
+      const next = { ...placements };
+      delete next[itemId];
+      setPlacements(next);
+      setHeldId(itemId);
+      return;
+    }
+    setHeldId((current) => (current === itemId ? null : itemId));
+  }
+
+  function dropInBucket(bucketId: string) {
+    if (showFeedback || !heldId) return;
+    setPlacements({ ...placements, [heldId]: bucketId });
+    setHeldId(null);
+  }
+
+  return (
+    <div>
+      <span className="label mb-2 block text-[0.62rem]">Words to sort</span>
+      <div className="flex min-h-[3.25rem] flex-wrap items-center gap-2 rounded-lg border border-line bg-surface/40 p-3">
+        {unplaced.length === 0 ? (
+          <span className="text-sm text-faint">Every word is sorted.</span>
+        ) : (
+          unplaced.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              disabled={showFeedback}
+              aria-pressed={heldId === item.id}
+              onClick={() => holdItem(item.id)}
+              className={`cursor-pointer rounded-md border px-3 py-1.5 text-base transition-colors disabled:cursor-default ${
+                heldId === item.id
+                  ? "border-accent bg-surface text-ink ring-2 ring-accent/40"
+                  : "border-line-strong bg-paper text-ink hover:border-accent hover:text-accent"
+              }`}
+            >
+              {item.text}
+            </button>
+          ))
+        )}
+      </div>
+
+      <div
+        className={`mt-3 grid gap-3 ${
+          question.buckets.length <= 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"
+        }`}
+      >
+        {question.buckets.map((bucket) => {
+          const inBucket = question.items.filter(
+            (item) => placements[item.id] === bucket.id
+          );
+          const armed = Boolean(heldId) && !showFeedback;
+          return (
+            <div
+              key={bucket.id}
+              className="rounded-xl border border-line bg-surface/45 p-3"
+            >
+              <button
+                type="button"
+                disabled={!armed}
+                onClick={() => dropInBucket(bucket.id)}
+                className={`w-full rounded-lg border px-3 py-2 text-center font-display text-lg font-semibold transition-colors ${
+                  armed
+                    ? "cursor-pointer border-accent bg-paper text-accent hover:bg-accent hover:text-paper"
+                    : "border-line bg-paper/60 text-ink"
+                }`}
+              >
+                {bucket.label}
+              </button>
+
+              <div className="mt-2 grid gap-2">
+                {inBucket.length === 0 ? (
+                  <p className="px-1 py-2 text-center text-xs text-faint">
+                    {armed ? "Tap to drop here" : "Empty"}
+                  </p>
+                ) : (
+                  inBucket.map((item) => {
+                    const correct = item.bucketId === bucket.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        disabled={showFeedback}
+                        aria-label={`Move ${item.text}`}
+                        onClick={() => holdItem(item.id)}
+                        className={`flex items-center justify-center gap-1.5 rounded-md border px-3 py-1.5 text-base transition-colors disabled:cursor-default ${
+                          showFeedback
+                            ? correct
+                              ? CORRECT_SURFACE
+                              : "border-accent bg-surface text-ink"
+                            : "cursor-pointer border-line-strong bg-paper text-ink hover:border-accent hover:text-accent"
+                        }`}
+                      >
+                        {showFeedback &&
+                          (correct ? (
+                            <CheckCircleIcon className="h-4 w-4 shrink-0" />
+                          ) : (
+                            <XCircleIcon className="h-4 w-4 shrink-0 text-accent" />
+                          ))}
+                        {item.text}
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {!showFeedback && (
+        <p className="label mt-3 text-[0.58rem] text-faint">
+          Tap a word, then tap a column. Tap a sorted word to move it.
+        </p>
+      )}
     </div>
   );
 }

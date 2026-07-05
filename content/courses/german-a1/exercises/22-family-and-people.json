@@ -459,6 +459,40 @@
       ],
       "correctOptionId": "a",
       "explanation": "In speaking card tasks, make a simple question from the topic and card word."
+    },
+    {
+      "id": "q17-sort-family-gender",
+      "type": "sort",
+      "skill": "Noun gender",
+      "title": "Sort the family words by gender",
+      "context": "These family and people words come from this lesson. Sort each one under its article.",
+      "prompt": "Put each noun under der, die, or das.",
+      "buckets": [
+        { "id": "der", "label": "der" },
+        { "id": "die", "label": "die" },
+        { "id": "das", "label": "das" }
+      ],
+      "items": [
+        { "id": "vater", "text": "Vater", "bucketId": "der" },
+        { "id": "bruder", "text": "Bruder", "bucketId": "der" },
+        { "id": "sohn", "text": "Sohn", "bucketId": "der" },
+        { "id": "mutter", "text": "Mutter", "bucketId": "die" },
+        { "id": "schwester", "text": "Schwester", "bucketId": "die" },
+        { "id": "tochter", "text": "Tochter", "bucketId": "die" },
+        {
+          "id": "kind",
+          "text": "Kind",
+          "bucketId": "das",
+          "note": "Kind is neuter: das Kind, unser Kind."
+        },
+        {
+          "id": "maedchen",
+          "text": "Mädchen",
+          "bucketId": "das",
+          "note": "German grammar makes Mädchen neuter, even though it means girl."
+        }
+      ],
+      "explanation": "Most family words follow natural gender (der Vater, die Mutter), but das Kind and das Mädchen are neuter. Learn each noun with its article."
     }
   ],
   "variants": [

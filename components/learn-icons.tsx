@@ -282,3 +282,13 @@ export function HeadphonesIcon(props: IconProps) {
     </IconBase>
   );
 }
+
+export function TilesIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <rect x="3" y="8" width="5.5" height="8" rx="1.3" />
+      <rect x="9.25" y="8" width="5.5" height="8" rx="1.3" />
+      <rect x="15.5" y="8" width="5.5" height="8" rx="1.3" />
+    </IconBase>
+  );
+}

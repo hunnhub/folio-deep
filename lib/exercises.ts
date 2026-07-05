@@ -12,6 +12,9 @@ import type {
   MatchingQuestion,
   MultiChoiceQuestion,
   SingleChoiceQuestion,
+  SortBucket,
+  SortItem,
+  SortQuestion,
 } from "./exercise-types";
 
 const COURSES_DIR = path.join(process.cwd(), "content", "courses");
@@ -69,6 +72,40 @@ function normalizePairs(value: unknown): MatchingPair[] {
         : { id, left, right };
     })
     .filter((pair): pair is MatchingPair => pair !== null);
+}
+
+function normalizeBuckets(value: unknown): SortBucket[] {
+  if (!Array.isArray(value)) return [];
+
+  return value
+    .map((bucket) => {
+      if (!bucket || typeof bucket !== "object") return null;
+      const raw = bucket as Record<string, unknown>;
+      const id = asString(raw.id);
+      const label = asString(raw.label);
+      if (!id || !label) return null;
+      return { id, label };
+    })
+    .filter((bucket): bucket is SortBucket => bucket !== null);
+}
+
+function normalizeItems(value: unknown, bucketIds: Set<string>): SortItem[] {
+  if (!Array.isArray(value)) return [];
+
+  return value
+    .map((item) => {
+      if (!item || typeof item !== "object") return null;
+      const raw = item as Record<string, unknown>;
+      const id = asString(raw.id);
+      const text = asString(raw.text);
+      const bucketId = asString(raw.bucketId);
+      // An item pointing at a missing bucket is a data error, so drop it rather
+      // than let it grade as always wrong.
+      if (!id || !text || !bucketId || !bucketIds.has(bucketId)) return null;
+      const note = asString(raw.note);
+      return note ? { id, text, bucketId, note } : { id, text, bucketId };
+    })
+    .filter((item): item is SortItem => item !== null);
 }
 
 function normalizeGlossary(value: unknown): ExerciseGlossaryTerm[] {
@@ -173,6 +210,7 @@ function normalizeQuestion(value: unknown): ExerciseQuestion | null {
     const acceptedAnswers = asStringArray(raw.acceptedAnswers);
     if (acceptedAnswers.length === 0) return null;
     const speech = asString(raw.speech);
+    const tokens = asStringArray(raw.tokens);
     return {
       ...base,
       type,
@@ -180,6 +218,8 @@ function normalizeQuestion(value: unknown): ExerciseQuestion | null {
       placeholder: asString(raw.placeholder),
       ...(speech ? { speech } : {}),
       ...(raw.dictation === true ? { dictation: true } : {}),
+      ...(raw.builder === true ? { builder: true } : {}),
+      ...(tokens.length > 0 ? { tokens } : {}),
     } satisfies FillBlankQuestion;
   }
 
@@ -191,6 +231,22 @@ function normalizeQuestion(value: unknown): ExerciseQuestion | null {
       type,
       pairs,
     } satisfies MatchingQuestion;
+  }
+
+  if (type === "sort") {
+    const buckets = normalizeBuckets(raw.buckets);
+    if (buckets.length < 2) return null;
+    const items = normalizeItems(
+      raw.items,
+      new Set(buckets.map((bucket) => bucket.id))
+    );
+    if (items.length < 2) return null;
+    return {
+      ...base,
+      type,
+      buckets,
+      items,
+    } satisfies SortQuestion;
   }
 
   return null;

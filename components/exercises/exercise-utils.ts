@@ -7,6 +7,7 @@ import type {
   MatchingQuestion,
   MultiChoiceQuestion,
   SingleChoiceQuestion,
+  SortQuestion,
 } from "@/lib/exercise-types";
 
 export type QuestionScore = {
@@ -36,7 +37,10 @@ export function emptyAnswerFor(question: ExerciseQuestion): ExerciseAnswer {
   if (question.type === "fill-blank") {
     return { type: "fill-blank", value: "" };
   }
-  return { type: "matching", pairs: {} };
+  if (question.type === "matching") {
+    return { type: "matching", pairs: {} };
+  }
+  return { type: "sort", placements: {} };
 }
 
 export function answerIsReady(
@@ -51,10 +55,20 @@ export function answerIsReady(
     return answer.optionIds.length > 0;
   }
   if (question.type === "fill-blank" && answer.type === "fill-blank") {
-    return answer.value.trim().length > 0;
+    const typed = answer.value.trim();
+    // A builder is only ready once every tile has been placed, not after the
+    // first one, so the learner is not told to check a half-built sentence.
+    if (question.builder && question.tokens) {
+      const placed = typed ? typed.split(/\s+/).filter(Boolean).length : 0;
+      return placed === question.tokens.length;
+    }
+    return typed.length > 0;
   }
   if (question.type === "matching" && answer.type === "matching") {
     return question.pairs.every((pair) => Boolean(answer.pairs[pair.id]));
+  }
+  if (question.type === "sort" && answer.type === "sort") {
+    return question.items.every((item) => Boolean(answer.placements[item.id]));
   }
   return false;
 }
@@ -113,7 +127,10 @@ export function questionFeedback(
   if (question.type === "fill-blank") {
     return fillBlankFeedback(question, answer);
   }
-  return matchingFeedback(question, answer);
+  if (question.type === "matching") {
+    return matchingFeedback(question, answer);
+  }
+  return sortFeedback(question, answer);
 }
 
 export function answerLabel(
@@ -151,6 +168,17 @@ export function answerLabel(
       .join("; ");
   }
 
+  if (question.type === "sort" && answer?.type === "sort") {
+    return question.items
+      .map((item) => {
+        const bucket = question.buckets.find(
+          (option) => option.id === answer.placements[item.id]
+        );
+        return `${item.text} → ${bucket?.label ?? "not sorted"}`;
+      })
+      .join("; ");
+  }
+
   return "Not answered";
 }
 
@@ -170,11 +198,24 @@ export function correctAnswerLabel(question: ExerciseQuestion): string {
   }
 
   if (question.type === "fill-blank") {
-    return question.acceptedAnswers.join(" / ");
+    // Collapse the with-stop / without-stop pair a dictation or builder blank
+    // keeps for grading, so the reader sees one spelling.
+    return distinctAcceptedAnswers(question.acceptedAnswers).join(" / ");
   }
 
-  return question.pairs
-    .map((pair) => `${pair.left} → ${pair.right}`)
+  if (question.type === "matching") {
+    return question.pairs
+      .map((pair) => `${pair.left} → ${pair.right}`)
+      .join("; ");
+  }
+
+  return question.items
+    .map((item) => {
+      const bucket = question.buckets.find(
+        (option) => option.id === item.bucketId
+      );
+      return `${item.text} → ${bucket?.label ?? item.bucketId}`;
+    })
     .join("; ");
 }
 
@@ -224,8 +265,15 @@ function isCorrect(
     );
   }
 
-  if (answer?.type !== "matching") return false;
-  return question.pairs.every((pair) => answer.pairs[pair.id] === pair.id);
+  if (question.type === "matching") {
+    if (answer?.type !== "matching") return false;
+    return question.pairs.every((pair) => answer.pairs[pair.id] === pair.id);
+  }
+
+  if (answer?.type !== "sort") return false;
+  return question.items.every(
+    (item) => answer.placements[item.id] === item.bucketId
+  );
 }
 
 function normalizeText(value: string): string {
@@ -452,6 +500,44 @@ function matchingFeedback(
   return {
     tone: wrong.length < question.pairs.length ? "close" : "incorrect",
     headline: `${question.pairs.length - wrong.length} of ${question.pairs.length} pairs are right.`,
+    detail: corrections.join(" "),
+    explanation: question.explanation,
+  };
+}
+
+function sortFeedback(
+  question: SortQuestion,
+  answer: ExerciseAnswer | undefined
+): QuestionFeedback {
+  const placements = answer?.type === "sort" ? answer.placements : {};
+  const wrong = question.items.filter(
+    (item) => placements[item.id] !== item.bucketId
+  );
+  const total = question.items.length;
+
+  if (wrong.length === 0) {
+    return {
+      tone: "correct",
+      headline: `All ${total} words are in the right place.`,
+      explanation: question.explanation,
+    };
+  }
+
+  const labelFor = (bucketId: string | undefined) =>
+    question.buckets.find((bucket) => bucket.id === bucketId)?.label;
+
+  const corrections = wrong.map((item) => {
+    const chosen = labelFor(placements[item.id]);
+    const right = labelFor(item.bucketId) ?? item.bucketId;
+    const base = chosen
+      ? `"${item.text}" goes under ${right}, not ${chosen}.`
+      : `"${item.text}" goes under ${right}.`;
+    return item.note ? `${base} ${item.note}` : base;
+  });
+
+  return {
+    tone: wrong.length < total ? "close" : "incorrect",
+    headline: `${total - wrong.length} of ${total} words are in the right place.`,
     detail: corrections.join(" "),
     explanation: question.explanation,
   };

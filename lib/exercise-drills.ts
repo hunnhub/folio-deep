@@ -13,13 +13,16 @@ import { isLikelyGermanText } from "./german-speech";
  *   missing word instead of choosing it (cloze in context).
  * - "dictation" hides the sentence and speaks it aloud; the learner types what
  *   they hear (Diktat).
+ * - "order" speaks the sentence and offers its words as tiles to arrange: a
+ *   sentence builder anchored by the audio, so the target word order is never
+ *   ambiguous.
  *
- * Both typed drills are built from the SAME hand-authored questions, so no
- * German is ever machine generated. The dictation source is guarded with
+ * Every drill is built from the SAME hand-authored questions, so no German is
+ * ever machine generated. The spoken drills (dictation, order) are guarded with
  * isLikelyGermanText so a non-German prompt is never read aloud in a German
  * voice.
  */
-export type ExerciseDrill = "choose" | "type" | "dictation";
+export type ExerciseDrill = "choose" | "type" | "dictation" | "order";
 
 /** A blank is written as a run of underscores, e.g. "Ich ___ Deutsch." */
 const GAP = /_{2,}/;
@@ -102,26 +105,34 @@ export function toTypedQuestion(
 }
 
 /**
+ * Recover the full German sentence behind a question: an authored `speech`
+ * override, a gap sentence with its answer dropped in, or a single-choice gap
+ * with its correct option. Returns undefined when there is no whole sentence to
+ * speak. Callers still guard with isLikelyGermanText before speaking it.
+ */
+function recoverSentence(question: ExerciseQuestion): string | undefined {
+  if (question.type === "fill-blank") {
+    if (question.speech) return question.speech;
+    if (hasGap(question.prompt) && question.acceptedAnswers[0]) {
+      return fillGap(question.prompt, question.acceptedAnswers[0]);
+    }
+    return undefined;
+  }
+  if (question.type === "single-choice" && hasGap(question.prompt)) {
+    const answer = correctOptionText(question);
+    if (answer && isFillerWord(answer)) return fillGap(question.prompt, answer);
+  }
+  return undefined;
+}
+
+/**
  * The dictation (Diktat) form of a question: hear a German sentence, type what
  * you heard. Returns null unless a full German sentence can be recovered.
  */
 export function toDictationQuestion(
   question: ExerciseQuestion
 ): FillBlankQuestion | null {
-  let sentence: string | undefined;
-
-  if (question.type === "fill-blank") {
-    if (question.speech) {
-      sentence = question.speech;
-    } else if (hasGap(question.prompt) && question.acceptedAnswers[0]) {
-      sentence = fillGap(question.prompt, question.acceptedAnswers[0]);
-    }
-  } else if (question.type === "single-choice" && hasGap(question.prompt)) {
-    const answer = correctOptionText(question);
-    if (answer && isFillerWord(answer)) {
-      sentence = fillGap(question.prompt, answer);
-    }
-  }
+  const sentence = recoverSentence(question);
 
   // Never speak text we cannot confirm is German.
   if (!sentence || !isLikelyGermanText(sentence)) return null;
@@ -138,6 +149,59 @@ export function toDictationQuestion(
   };
 }
 
+// A builder needs enough words to be worth ordering, but a very long sentence
+// turns into a tedious tile puzzle rather than word-order practice.
+const MIN_BUILDER_WORDS = 3;
+const MAX_BUILDER_WORDS = 9;
+
+/** Shuffle the tiles, retrying so the puzzle never starts already solved. */
+function shuffleWords(words: string[]): string[] {
+  if (words.length < 2) return [...words];
+  const original = words.join("");
+
+  for (let attempt = 0; attempt < 6; attempt += 1) {
+    const shuffled = [...words];
+    for (let index = shuffled.length - 1; index > 0; index -= 1) {
+      const swap = Math.floor(Math.random() * (index + 1));
+      [shuffled[index], shuffled[swap]] = [shuffled[swap], shuffled[index]];
+    }
+    if (shuffled.join("") !== original) return shuffled;
+  }
+
+  return [...words].reverse();
+}
+
+/**
+ * The sentence-builder form of a question: hear a German sentence, then arrange
+ * its words into the order you heard. The audio anchors the target order, so a
+ * different (even valid) ordering is genuinely "not what was said", and the
+ * assembled sentence grades through the same fill-blank checker. Returns null
+ * unless a short German sentence can be recovered.
+ */
+export function toBuilderQuestion(
+  question: ExerciseQuestion
+): FillBlankQuestion | null {
+  const sentence = recoverSentence(question);
+  if (!sentence || !isLikelyGermanText(sentence)) return null;
+
+  const words = sentence.trim().split(/\s+/).filter(Boolean);
+  if (words.length < MIN_BUILDER_WORDS || words.length > MAX_BUILDER_WORDS) {
+    return null;
+  }
+
+  return {
+    ...carryOver(question),
+    type: "fill-blank",
+    title: "Build the sentence",
+    prompt: "Put the words in the order you hear.",
+    acceptedAnswers: sentenceAnswers(sentence),
+    placeholder: "Tap the words in order",
+    speech: sentence,
+    builder: true,
+    tokens: shuffleWords(words),
+  };
+}
+
 /** Present a set of questions in the given drill, dropping any that do not fit. */
 export function buildDrillQuestions(
   questions: ExerciseQuestion[],
@@ -145,7 +209,12 @@ export function buildDrillQuestions(
 ): ExerciseQuestion[] {
   if (drill === "choose") return questions;
 
-  const transform = drill === "type" ? toTypedQuestion : toDictationQuestion;
+  const transform =
+    drill === "type"
+      ? toTypedQuestion
+      : drill === "dictation"
+        ? toDictationQuestion
+        : toBuilderQuestion;
   return questions
     .map((question) => transform(question))
     .filter((question): question is FillBlankQuestion => question !== null);

@@ -31,6 +31,7 @@ import {
   PencilIcon,
   SparklesIcon,
   TargetIcon,
+  TilesIcon,
   TimerIcon,
   XCircleIcon,
 } from "@/components/learn-icons";
@@ -141,6 +142,10 @@ export function ExerciseRunner({
   );
   const dictationCount = useMemo(
     () => countDrillQuestions(selectedVariant.questions, "dictation"),
+    [selectedVariant]
+  );
+  const orderCount = useMemo(
+    () => countDrillQuestions(selectedVariant.questions, "order"),
     [selectedVariant]
   );
   const currentQuestion = activeExercise.questions[currentIndex];
@@ -467,9 +472,9 @@ export function ExerciseRunner({
               onClick={() => start("timed")}
             />
 
-            {german && (typedCount > 0 || dictationCount > 0) && (
+            {german && (typedCount > 0 || dictationCount > 0 || orderCount > 0) && (
               <p className="label mt-2 text-[0.62rem] text-faint">
-                Or type your answers
+                More ways to practice
               </p>
             )}
             {german && typedCount > 0 && (
@@ -479,6 +484,15 @@ export function ExerciseRunner({
                 label="Type it"
                 meta={`${typedCount} to type`}
                 onClick={() => start("practice", selectedVariant, "type")}
+              />
+            )}
+            {german && orderCount > 0 && (
+              <ModeButton
+                description="Hear a sentence, then tap its words into the right order. Trains word order with no typing (Satzbau)."
+                icon={<TilesIcon className="h-4 w-4" />}
+                label="Build the sentence"
+                meta={`${orderCount} to build`}
+                onClick={() => start("practice", selectedVariant, "order")}
               />
             )}
             {german && dictationCount > 0 && (
