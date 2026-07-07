@@ -195,7 +195,7 @@
       "explanation": "The nominative definite plural article is always die."
     },
     {
-      "id": "q08-match-definite",
+      "id": "q08-sort-definite",
       "type": "sort",
       "skill": "Definite article groups",
       "title": "Sort by article",

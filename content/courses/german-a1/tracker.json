@@ -478,12 +478,13 @@
           "id": "home-and-living",
           "title": "Home and living",
           "description": "Talk about rooms, furniture, address, rent, and simple living situations.",
-          "status": "Planned.",
+          "href": "/learn/german-a1/23-home-and-living",
+          "status": "Lesson and exercise ready.",
           "objectives": [
             "Name common rooms and household objects with articles.",
             "Describe where you live using simple location phrases.",
             "Read short housing ads and address details.",
-            "Ask and answer basic questions about an apartment or room."
+            "Ask and answer basic questions about an apartment, room, address, balcony, and rent."
           ]
         },
         {

@@ -1,0 +1,922 @@
+{
+  "title": "Home and Living Practice",
+  "description": "A focused A1 exercise for rooms, furniture, where you live, short housing ads, address details, rent, and original Goethe A1-style home questions.",
+  "level": "A1",
+  "estimatedMinutes": 15,
+  "timeLimitMinutes": 12,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level practice for home vocabulary, rooms, furniture, address, rent, short housing ads, messages, forms, and speaking prompts.",
+    "Exam-style scope is informed by the official Goethe-Institut German examinations page and official A1 Start Deutsch 1 regulations: the adult A1 exam checks listening, reading, writing, and speaking through elementary everyday communication.",
+    "The living-topic tasks here are original and use transcript-style listening prompts, short ads, simple forms, and speaking-card questions without copying official exam or textbook questions."
+  ],
+  "glossary": [
+    { "term": "Wohnung", "meaning": "apartment; flat" },
+    { "term": "Haus", "meaning": "house" },
+    { "term": "Zimmer", "meaning": "room" },
+    { "term": "Küche", "meaning": "kitchen" },
+    { "term": "Bad", "meaning": "bathroom" },
+    { "term": "Schlafzimmer", "meaning": "bedroom" },
+    { "term": "Wohnzimmer", "meaning": "living room" },
+    { "term": "Flur", "meaning": "hallway" },
+    { "term": "Balkon", "meaning": "balcony" },
+    { "term": "Garten", "meaning": "garden" },
+    { "term": "Adresse", "meaning": "address" },
+    { "term": "Straße", "meaning": "street" },
+    { "term": "Miete", "meaning": "rent" },
+    { "term": "frei", "meaning": "available; free" },
+    { "term": "allein", "meaning": "alone" },
+    { "term": "hell", "meaning": "bright" },
+    { "term": "dunkel", "meaning": "dark" },
+    { "term": "ruhig", "meaning": "quiet" },
+    { "term": "teuer", "meaning": "expensive" },
+    { "term": "billig", "meaning": "cheap" },
+    { "term": "Tisch", "meaning": "table" },
+    { "term": "Stuhl", "meaning": "chair" },
+    { "term": "Schrank", "meaning": "cupboard; wardrobe" },
+    { "term": "Bett", "meaning": "bed" },
+    { "term": "Sofa", "meaning": "sofa" },
+    { "term": "Regal", "meaning": "shelf" },
+    { "term": "Lampe", "meaning": "lamp" },
+    { "term": "Dusche", "meaning": "shower" },
+    { "term": "Heizung", "meaning": "heating" }
+  ],
+  "questions": [
+    {
+      "id": "q01-match-rooms",
+      "type": "matching",
+      "skill": "Room vocabulary",
+      "title": "Match rooms in a home",
+      "context": "You read a short apartment description.",
+      "prompt": "Match each German room word to its meaning.",
+      "pairs": [
+        {
+          "id": "kueche",
+          "left": "die Küche",
+          "right": "kitchen",
+          "explanation": "Die Küche means kitchen."
+        },
+        {
+          "id": "bad",
+          "left": "das Bad",
+          "right": "bathroom",
+          "explanation": "Das Bad means bathroom."
+        },
+        {
+          "id": "schlafzimmer",
+          "left": "das Schlafzimmer",
+          "right": "bedroom",
+          "explanation": "Das Schlafzimmer means bedroom."
+        },
+        {
+          "id": "wohnzimmer",
+          "left": "das Wohnzimmer",
+          "right": "living room",
+          "explanation": "Das Wohnzimmer means living room."
+        }
+      ],
+      "explanation": "Room words are useful for reading ads and describing where you live."
+    },
+    {
+      "id": "q02-match-furniture",
+      "type": "matching",
+      "skill": "Furniture vocabulary",
+      "title": "Match furniture words",
+      "context": "A room description lists basic objects.",
+      "prompt": "Match each German word to English.",
+      "pairs": [
+        {
+          "id": "tisch",
+          "left": "der Tisch",
+          "right": "table",
+          "explanation": "Der Tisch means table."
+        },
+        {
+          "id": "stuhl",
+          "left": "der Stuhl",
+          "right": "chair",
+          "explanation": "Der Stuhl means chair."
+        },
+        {
+          "id": "bett",
+          "left": "das Bett",
+          "right": "bed",
+          "explanation": "Das Bett means bed."
+        },
+        {
+          "id": "lampe",
+          "left": "die Lampe",
+          "right": "lamp",
+          "explanation": "Die Lampe means lamp."
+        }
+      ],
+      "explanation": "Furniture words help you understand simple room descriptions."
+    },
+    {
+      "id": "q03-sort-home-gender",
+      "type": "sort",
+      "skill": "Noun gender",
+      "title": "Sort home words by article",
+      "context": "These home words come from the lesson. Sort each one under its article.",
+      "prompt": "Put each noun under der, die, or das.",
+      "buckets": [
+        { "id": "der", "label": "der" },
+        { "id": "die", "label": "die" },
+        { "id": "das", "label": "das" }
+      ],
+      "items": [
+        { "id": "balkon", "text": "Balkon", "bucketId": "der" },
+        { "id": "tisch", "text": "Tisch", "bucketId": "der" },
+        { "id": "garten", "text": "Garten", "bucketId": "der" },
+        {
+          "id": "wohnung",
+          "text": "Wohnung",
+          "bucketId": "die",
+          "note": "The ending -ung is a strong feminine clue."
+        },
+        { "id": "kueche", "text": "Küche", "bucketId": "die" },
+        { "id": "miete", "text": "Miete", "bucketId": "die" },
+        { "id": "haus", "text": "Haus", "bucketId": "das" },
+        { "id": "zimmer", "text": "Zimmer", "bucketId": "das" },
+        { "id": "bett", "text": "Bett", "bucketId": "das" }
+      ],
+      "explanation": "Learn home nouns with their articles: der Balkon, die Wohnung, das Zimmer."
+    },
+    {
+      "id": "q04-in-einer-wohnung",
+      "type": "fill-blank",
+      "skill": "Living place phrases",
+      "title": "Use the apartment phrase",
+      "context": "You want to say: I live in an apartment.",
+      "prompt": "Ich wohne in ___ Wohnung.",
+      "placeholder": "Type einer",
+      "acceptedAnswers": ["einer"],
+      "explanation": "Learn this as a fixed phrase for now: Ich wohne in einer Wohnung."
+    },
+    {
+      "id": "q05-einen-balkon",
+      "type": "single-choice",
+      "skill": "Apartment features",
+      "title": "Choose a balcony phrase",
+      "context": "You want to say: My apartment has a balcony.",
+      "prompt": "Meine Wohnung hat ___ Balkon.",
+      "options": [
+        {
+          "id": "a",
+          "text": "einen",
+          "feedback": "Correct. Balkon is masculine and receives the action after hat."
+        },
+        {
+          "id": "b",
+          "text": "eine",
+          "feedback": "Eine is for feminine nouns such as eine Küche."
+        },
+        {
+          "id": "c",
+          "text": "ein",
+          "feedback": "Ein fits neuter nouns such as ein Bad, not der Balkon."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Der Balkon becomes einen Balkon after hat because it is a direct object."
+    },
+    {
+      "id": "q06-ein-bad",
+      "type": "single-choice",
+      "skill": "Apartment features",
+      "title": "Choose a bathroom phrase",
+      "context": "You want to say: The apartment has a bathroom.",
+      "prompt": "Die Wohnung hat ___ Bad.",
+      "options": [
+        {
+          "id": "a",
+          "text": "einen",
+          "feedback": "Einen fits masculine direct objects, but Bad is neuter."
+        },
+        {
+          "id": "b",
+          "text": "eine",
+          "feedback": "Eine fits feminine nouns, but Bad is neuter."
+        },
+        {
+          "id": "c",
+          "text": "ein",
+          "feedback": "Correct. Bad is neuter: ein Bad."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Das Bad uses ein in this direct-object phrase: Die Wohnung hat ein Bad."
+    },
+    {
+      "id": "q07-miete-euro",
+      "type": "fill-blank",
+      "skill": "Rent details",
+      "title": "Complete a rent sentence",
+      "context": "A housing ad gives the rent.",
+      "prompt": "Die Miete ist 650 ___.",
+      "placeholder": "Type Euro",
+      "acceptedAnswers": ["Euro", "euro"],
+      "explanation": "German often uses Euro unchanged after a number: 650 Euro."
+    },
+    {
+      "id": "q08-wo-wohnen-sie",
+      "type": "single-choice",
+      "skill": "Housing questions",
+      "title": "Answer where you live",
+      "context": "Question: Wo wohnen Sie?",
+      "prompt": "Which answer fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich wohne in Hamburg.",
+          "feedback": "Correct. Wo wohnen Sie? asks where you live."
+        },
+        {
+          "id": "b",
+          "text": "Die Miete ist 700 Euro.",
+          "feedback": "This answers a rent question, not where you live."
+        },
+        {
+          "id": "c",
+          "text": "Das Zimmer ist hell.",
+          "feedback": "This describes a room, not where you live."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Answer Wo wohnen Sie? with Ich wohne in... plus a city or address."
+    },
+    {
+      "id": "q09-wie-viele-zimmer",
+      "type": "single-choice",
+      "skill": "Housing questions",
+      "title": "Answer about rooms",
+      "context": "Question: Wie viele Zimmer hat Ihre Wohnung?",
+      "prompt": "Which answer is clear and A1-friendly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sie hat zwei Zimmer.",
+          "feedback": "Correct. This answers with a number of rooms."
+        },
+        {
+          "id": "b",
+          "text": "Ich wohne in Köln.",
+          "feedback": "This answers where you live, not how many rooms."
+        },
+        {
+          "id": "c",
+          "text": "Ja, ich wohne allein.",
+          "feedback": "This answers whether you live alone."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Wie viele asks for a number: zwei Zimmer, drei Zimmer, ein Zimmer."
+    },
+    {
+      "id": "q10-read-apartment-ad",
+      "type": "multi-choice",
+      "skill": "Reading a housing ad",
+      "title": "Read a short apartment ad",
+      "context": "Anzeige: Wohnung frei: 2 Zimmer, Küche, Bad. Balkon: ja. Miete: 650 Euro. Adresse: Marktstraße 5.",
+      "prompt": "Which statements are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The apartment has two rooms.",
+          "feedback": "Correct. The ad says 2 Zimmer."
+        },
+        {
+          "id": "b",
+          "text": "The apartment has a balcony.",
+          "feedback": "Correct. Balkon: ja means balcony: yes."
+        },
+        {
+          "id": "c",
+          "text": "The rent is 450 euros.",
+          "feedback": "The ad says 650 Euro, not 450."
+        },
+        {
+          "id": "d",
+          "text": "The address is Marktstraße 5.",
+          "feedback": "Correct. Adresse: Marktstraße 5."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "d"],
+      "explanation": "In ads, scan for rooms, balcony, rent, and address."
+    },
+    {
+      "id": "q11-hoeren-style-rent",
+      "type": "single-choice",
+      "skill": "Goethe-style Hören",
+      "title": "Hören-style room message",
+      "context": "You hear a message: Hallo Mira, das Zimmer ist frei ab Montag. Es ist klein, aber hell. Die Miete ist 430 Euro.",
+      "prompt": "How much is the rent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "340 euros",
+          "feedback": "Listen carefully: the message says 430, not 340."
+        },
+        {
+          "id": "b",
+          "text": "430 euros",
+          "feedback": "Correct. Die Miete ist 430 Euro."
+        },
+        {
+          "id": "c",
+          "text": "Monday",
+          "feedback": "Monday is the start day, not the rent."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "This original Hören-style item tests key information: rent amount."
+    },
+    {
+      "id": "q12-lese-style-right-ad",
+      "type": "single-choice",
+      "skill": "Goethe-style Lesen",
+      "title": "Choose the right housing ad",
+      "context": "You need one room with a balcony. Your budget is 500 Euro.",
+      "prompt": "Which ad fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Zimmer frei: Balkon ja. Miete 480 Euro.",
+          "feedback": "Correct. It has a balcony and costs under 500 Euro."
+        },
+        {
+          "id": "b",
+          "text": "Zimmer frei: Balkon nein. Miete 430 Euro.",
+          "feedback": "The rent is okay, but there is no balcony."
+        },
+        {
+          "id": "c",
+          "text": "Zimmer frei: Balkon ja. Miete 620 Euro.",
+          "feedback": "It has a balcony, but it is over the 500 Euro budget."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "For ad tasks, check every requirement: room, balcony, and price."
+    },
+    {
+      "id": "q13-form-address",
+      "type": "fill-blank",
+      "skill": "Goethe-style Schreiben form",
+      "title": "Fill an address form field",
+      "context": "Situation: Ihre Adresse ist Gartenstraße 8.",
+      "prompt": "Form field: Adresse: ___",
+      "placeholder": "Type Gartenstraße 8",
+      "acceptedAnswers": ["Gartenstraße 8", "Gartenstrasse 8", "gartenstraße 8", "gartenstrasse 8"],
+      "explanation": "The form asks for the street and house number: Gartenstraße 8."
+    },
+    {
+      "id": "q14-match-questions-answers",
+      "type": "matching",
+      "skill": "Housing questions",
+      "title": "Match home questions and answers",
+      "context": "A speaking examiner asks short home questions.",
+      "prompt": "Match each question to the best answer.",
+      "pairs": [
+        {
+          "id": "wo",
+          "left": "Wo wohnen Sie?",
+          "right": "Ich wohne in Berlin.",
+          "explanation": "Wo wohnen Sie? asks where you live."
+        },
+        {
+          "id": "adresse",
+          "left": "Wie ist Ihre Adresse?",
+          "right": "Meine Adresse ist Marktstraße 5.",
+          "explanation": "Wie ist Ihre Adresse? asks for street and number."
+        },
+        {
+          "id": "zimmer",
+          "left": "Wie viele Zimmer hat Ihre Wohnung?",
+          "right": "Sie hat zwei Zimmer.",
+          "explanation": "Wie viele asks for a number."
+        },
+        {
+          "id": "miete",
+          "left": "Wie hoch ist die Miete?",
+          "right": "Die Miete ist 650 Euro.",
+          "explanation": "Miete asks for the rent amount."
+        }
+      ],
+      "explanation": "The key noun in the question tells you the answer type."
+    },
+    {
+      "id": "q15-speaking-card-zimmer",
+      "type": "single-choice",
+      "skill": "Goethe-style Sprechen",
+      "title": "Ask a room question",
+      "context": "Speaking card: Thema Wohnen, Karte Zimmer. You need to ask another person a question.",
+      "prompt": "Which question fits the card?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wie viele Zimmer hat Ihre Wohnung?",
+          "feedback": "Correct. This asks a simple question about rooms."
+        },
+        {
+          "id": "b",
+          "text": "Wie alt ist Ihre Mutter?",
+          "feedback": "This is a family question, not a housing question."
+        },
+        {
+          "id": "c",
+          "text": "Wann fährt der Bus?",
+          "feedback": "This is a transport question, not a room question."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "For a speaking card, make a short question from the topic word."
+    },
+    {
+      "id": "q16-speaking-answer-alone",
+      "type": "single-choice",
+      "skill": "Goethe-style Sprechen",
+      "title": "Answer about living alone",
+      "context": "Speaking: The examiner asks, Wohnen Sie allein?",
+      "prompt": "Which answer fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ja, ich wohne allein.",
+          "feedback": "Correct. This answers whether you live alone."
+        },
+        {
+          "id": "b",
+          "text": "Meine Miete ist 700 Euro.",
+          "feedback": "This answers a rent question."
+        },
+        {
+          "id": "c",
+          "text": "Das Bad ist neu.",
+          "feedback": "This describes the bathroom, not whether you live alone."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Wohnen Sie allein? can be answered with Ja/Nein plus ich wohne..."
+    },
+    {
+      "id": "q17-correct-wohnen-sentence",
+      "type": "single-choice",
+      "skill": "Common mistake",
+      "title": "Choose the correct wohnen sentence",
+      "context": "You want to say: I live in a house.",
+      "prompt": "Which sentence is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich wohne in einem Haus.",
+          "feedback": "Correct. Learn in einem Haus as a fixed phrase."
+        },
+        {
+          "id": "b",
+          "text": "Ich bin wohne in einem Haus.",
+          "feedback": "Do not add bin before wohne."
+        },
+        {
+          "id": "c",
+          "text": "Ich wohnen in einem Haus.",
+          "feedback": "Ich needs wohne, not wohnen."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Use one conjugated verb: Ich wohne in einem Haus."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh rooms, furniture, address details, ads, and speaking prompts.",
+      "estimatedMinutes": 9,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-in-einem-haus",
+          "type": "fill-blank",
+          "skill": "Living place phrases",
+          "title": "Use the house phrase",
+          "context": "You want to say: I live in a house.",
+          "prompt": "Ich wohne in ___ Haus.",
+          "placeholder": "Type einem",
+          "acceptedAnswers": ["einem"],
+          "explanation": "Learn this as a fixed phrase: Ich wohne in einem Haus."
+        },
+        {
+          "id": "v2-q02-eine-kueche",
+          "type": "single-choice",
+          "skill": "Apartment features",
+          "title": "Choose a kitchen phrase",
+          "context": "You want to say: The room has a small kitchen.",
+          "prompt": "Das Zimmer hat ___ kleine Küche.",
+          "options": [
+            {
+              "id": "a",
+              "text": "einen",
+              "feedback": "Einen fits masculine direct objects, but Küche is feminine."
+            },
+            {
+              "id": "b",
+              "text": "eine",
+              "feedback": "Correct. Küche is feminine: eine kleine Küche."
+            },
+            {
+              "id": "c",
+              "text": "ein",
+              "feedback": "Ein fits neuter nouns, not Küche."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Die Küche becomes eine Küche in this phrase."
+        },
+        {
+          "id": "v2-q03-match-ad-words",
+          "type": "matching",
+          "skill": "Housing ad words",
+          "title": "Match ad details",
+          "context": "A small ad uses common housing words.",
+          "prompt": "Match each German word to English.",
+          "pairs": [
+            {
+              "id": "frei",
+              "left": "frei",
+              "right": "available",
+              "explanation": "Zimmer frei means room available."
+            },
+            {
+              "id": "miete",
+              "left": "die Miete",
+              "right": "rent",
+              "explanation": "Die Miete is the rent."
+            },
+            {
+              "id": "adresse",
+              "left": "die Adresse",
+              "right": "address",
+              "explanation": "Die Adresse is the address."
+            },
+            {
+              "id": "telefon",
+              "left": "das Telefon",
+              "right": "telephone",
+              "explanation": "Das Telefon or Telefon gives the phone contact."
+            }
+          ],
+          "explanation": "Ads are easier when you can spot the detail labels."
+        },
+        {
+          "id": "v2-q04-read-room-ad",
+          "type": "single-choice",
+          "skill": "Reading a housing ad",
+          "title": "Find the move-in date",
+          "context": "Anzeige: Zimmer frei ab 1. Mai. Miete: 390 Euro. Adresse: Lindenstraße 4.",
+          "prompt": "When is the room available?",
+          "options": [
+            {
+              "id": "a",
+              "text": "from May 1",
+              "feedback": "Correct. Ab 1. Mai means from May 1."
+            },
+            {
+              "id": "b",
+              "text": "at Lindenstraße 4",
+              "feedback": "That is the address, not the date."
+            },
+            {
+              "id": "c",
+              "text": "for 390 euros",
+              "feedback": "That is the rent, not the date."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "In ads, ab plus a date tells you when something starts."
+        },
+        {
+          "id": "v2-q05-hoeren-style-address",
+          "type": "single-choice",
+          "skill": "Goethe-style Hören",
+          "title": "Hören-style address detail",
+          "context": "You hear: Hallo, die Wohnung ist in der Parkstraße 9. Sie hat ein Zimmer und eine Küche.",
+          "prompt": "What is the address?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Parkstraße 9",
+              "feedback": "Correct. The message says in der Parkstraße 9."
+            },
+            {
+              "id": "b",
+              "text": "one room",
+              "feedback": "That is the room count, not the address."
+            },
+            {
+              "id": "c",
+              "text": "the kitchen",
+              "feedback": "The kitchen is a room detail, not the address."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Listen for Straße and the number when the task asks for an address."
+        },
+        {
+          "id": "v2-q06-form-room-count",
+          "type": "fill-blank",
+          "skill": "Goethe-style Schreiben form",
+          "title": "Fill a room-count field",
+          "context": "Situation: Ihre Wohnung hat drei Zimmer.",
+          "prompt": "Form field: Zimmer: ___",
+          "placeholder": "Type 3",
+          "acceptedAnswers": ["3", "drei"],
+          "explanation": "The form asks for the number of rooms, so 3 or drei fits."
+        },
+        {
+          "id": "v2-q07-speaking-card-adresse",
+          "type": "single-choice",
+          "skill": "Goethe-style Sprechen",
+          "title": "Ask about an address",
+          "context": "Speaking card: Thema Wohnen, Karte Adresse.",
+          "prompt": "Which question fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wie ist Ihre Adresse?",
+              "feedback": "Correct. This asks for an address."
+            },
+            {
+              "id": "b",
+              "text": "Wie alt ist Ihre Adresse?",
+              "feedback": "Addresses do not have age in this question pattern."
+            },
+            {
+              "id": "c",
+              "text": "Was kostet Ihr Name?",
+              "feedback": "This mixes a price question and a name."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "A simple address question is A1-safe for a home topic card."
+        },
+        {
+          "id": "v2-q08-match-descriptions",
+          "type": "matching",
+          "skill": "Room descriptions",
+          "title": "Match room descriptions",
+          "context": "You describe a room with small adjectives.",
+          "prompt": "Match each German phrase to English.",
+          "pairs": [
+            {
+              "id": "hell",
+              "left": "Das Zimmer ist hell.",
+              "right": "The room is bright.",
+              "explanation": "Hell means bright."
+            },
+            {
+              "id": "ruhig",
+              "left": "Das Haus ist ruhig.",
+              "right": "The house is quiet.",
+              "explanation": "Ruhig means quiet."
+            },
+            {
+              "id": "teuer",
+              "left": "Die Miete ist teuer.",
+              "right": "The rent is expensive.",
+              "explanation": "Teuer means expensive."
+            },
+            {
+              "id": "neu",
+              "left": "Das Bad ist neu.",
+              "right": "The bathroom is new.",
+              "explanation": "Neu means new."
+            }
+          ],
+          "explanation": "Short adjective sentences are enough for simple home descriptions."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Different apartment features, messages, forms, and exam-style choices.",
+      "estimatedMinutes": 9,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-allein-answer",
+          "type": "single-choice",
+          "skill": "Housing questions",
+          "title": "Answer about living alone",
+          "context": "Question: Wohnen Sie allein?",
+          "prompt": "Which answer fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nein, ich wohne mit meiner Familie.",
+              "feedback": "Correct. This answers whether you live alone."
+            },
+            {
+              "id": "b",
+              "text": "Die Miete ist 500 Euro.",
+              "feedback": "This answers a rent question."
+            },
+            {
+              "id": "c",
+              "text": "Meine Telefonnummer ist 0176 44 22.",
+              "feedback": "This gives a phone number, not your living situation."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Wohnen Sie allein? asks whether you live by yourself."
+        },
+        {
+          "id": "v3-q02-einen-tisch",
+          "type": "fill-blank",
+          "skill": "Furniture phrases",
+          "title": "Use a table phrase",
+          "context": "You want to say: My room has a table.",
+          "prompt": "Mein Zimmer hat ___ Tisch.",
+          "placeholder": "Type einen",
+          "acceptedAnswers": ["einen"],
+          "explanation": "Der Tisch becomes einen Tisch after hat because it is masculine direct object."
+        },
+        {
+          "id": "v3-q03-read-shared-flat-message",
+          "type": "multi-choice",
+          "skill": "Reading a home message",
+          "title": "Read a room message",
+          "context": "Nachricht: Hallo Ali, mein Zimmer ist frei. Es hat ein Bett, einen Tisch und eine Lampe. Die Miete ist 410 Euro.",
+          "prompt": "Which statements are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The room is available.",
+              "feedback": "Correct. Mein Zimmer ist frei."
+            },
+            {
+              "id": "b",
+              "text": "The room has a bed.",
+              "feedback": "Correct. Es hat ein Bett."
+            },
+            {
+              "id": "c",
+              "text": "The rent is 410 euros.",
+              "feedback": "Correct. Die Miete ist 410 Euro."
+            },
+            {
+              "id": "d",
+              "text": "The room has a balcony.",
+              "feedback": "A balcony is not mentioned."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Short messages often list available, objects, and rent."
+        },
+        {
+          "id": "v3-q04-match-home-objects",
+          "type": "matching",
+          "skill": "Household objects",
+          "title": "Match household objects",
+          "context": "A small room has a few things.",
+          "prompt": "Match each German word to English.",
+          "pairs": [
+            {
+              "id": "sofa",
+              "left": "das Sofa",
+              "right": "sofa",
+              "explanation": "Das Sofa means sofa."
+            },
+            {
+              "id": "regal",
+              "left": "das Regal",
+              "right": "shelf",
+              "explanation": "Das Regal means shelf."
+            },
+            {
+              "id": "schrank",
+              "left": "der Schrank",
+              "right": "wardrobe",
+              "explanation": "Der Schrank can mean cupboard or wardrobe."
+            },
+            {
+              "id": "dusche",
+              "left": "die Dusche",
+              "right": "shower",
+              "explanation": "Die Dusche means shower."
+            }
+          ],
+          "explanation": "These objects are common in beginner room descriptions."
+        },
+        {
+          "id": "v3-q05-lese-style-budget",
+          "type": "single-choice",
+          "skill": "Goethe-style Lesen",
+          "title": "Choose an apartment by budget",
+          "context": "You need an apartment with two rooms. The rent should be under 600 Euro.",
+          "prompt": "Which ad fits best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wohnung: 2 Zimmer. Miete 580 Euro.",
+              "feedback": "Correct. Two rooms and under 600 Euro."
+            },
+            {
+              "id": "b",
+              "text": "Wohnung: 1 Zimmer. Miete 500 Euro.",
+              "feedback": "The rent is okay, but there is only one room."
+            },
+            {
+              "id": "c",
+              "text": "Wohnung: 2 Zimmer. Miete 700 Euro.",
+              "feedback": "There are two rooms, but the rent is too high."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Check both requirements: room count and rent."
+        },
+        {
+          "id": "v3-q06-hoeren-balcony",
+          "type": "single-choice",
+          "skill": "Goethe-style Hören",
+          "title": "Hören-style balcony detail",
+          "context": "You hear: Die Wohnung ist klein. Sie hat eine Küche, ein Bad und einen Balkon.",
+          "prompt": "What does the apartment have?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a balcony",
+              "feedback": "Correct. Einen Balkon is mentioned."
+            },
+            {
+              "id": "b",
+              "text": "a garden",
+              "feedback": "A garden is not mentioned."
+            },
+            {
+              "id": "c",
+              "text": "three bedrooms",
+              "feedback": "Bedrooms are not mentioned."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "For listening-style tasks, catch the key home object."
+        },
+        {
+          "id": "v3-q07-writing-message",
+          "type": "single-choice",
+          "skill": "Goethe-style Schreiben message",
+          "title": "Choose a short home message",
+          "context": "Writing task: Tell a friend that your apartment is small but bright.",
+          "prompt": "Which sentence is clear and A1-friendly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Meine Wohnung ist klein, aber hell.",
+              "feedback": "Correct. This is short and clear."
+            },
+            {
+              "id": "b",
+              "text": "Meine Wohnung bin klein hell.",
+              "feedback": "Wohnung needs ist, and aber helps connect the adjectives."
+            },
+            {
+              "id": "c",
+              "text": "Ich klein in Wohnung hell.",
+              "feedback": "This is not a clear German sentence."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "A1 writing can use one clear sentence with ist."
+        },
+        {
+          "id": "v3-q08-speaking-answer-address",
+          "type": "single-choice",
+          "skill": "Goethe-style Sprechen",
+          "title": "Answer an address question",
+          "context": "Speaking: The examiner asks, Wie ist Ihre Adresse?",
+          "prompt": "Which answer fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Meine Adresse ist Bahnhofstraße 12.",
+              "feedback": "Correct. This gives a street and number."
+            },
+            {
+              "id": "b",
+              "text": "Ich habe ein Sofa.",
+              "feedback": "This gives a household object, not an address."
+            },
+            {
+              "id": "c",
+              "text": "Die Miete ist teuer.",
+              "feedback": "This describes rent, not the address."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Wie ist Ihre Adresse? asks for street and house number."
+        }
+      ]
+    }
+  ]
+}
