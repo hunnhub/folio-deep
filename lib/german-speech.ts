@@ -15,7 +15,9 @@ export type SpeakGermanOptions = {
   onEnd?: () => void;
   onError?: () => void;
   onStart?: () => void;
+  pitch?: number;
   rate?: number;
+  volume?: number;
 };
 
 const SPACE_RE = /\s+/g;
@@ -71,11 +73,17 @@ const GERMAN_NUMBER_WORDS = new Map<number, string>([
 ]);
 
 const GERMAN_VOICE_HINTS = [
+  "natural",
+  "neural",
+  "premium",
+  "online",
   "google deutsch",
   "google german",
+  "microsoft hedda",
   "microsoft katja",
   "microsoft conrad",
   "microsoft amalie",
+  "microsoft stefan",
   "marlene",
   "anna",
   "markus",
@@ -142,6 +150,31 @@ export function canUseSpeechSynthesis() {
   );
 }
 
+export function loadGermanSpeechVoices(timeoutMs = 1400) {
+  if (!canUseSpeechSynthesis()) return Promise.resolve([]);
+
+  const synth = window.speechSynthesis;
+  const current = synth.getVoices();
+  if (current.length > 0) return Promise.resolve(current);
+
+  return new Promise<SpeechSynthesisVoice[]>((resolve) => {
+    let settled = false;
+    let timeout: number | null = null;
+
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      if (timeout !== null) window.clearTimeout(timeout);
+      synth.removeEventListener("voiceschanged", finish);
+      resolve(synth.getVoices());
+    };
+
+    synth.addEventListener("voiceschanged", finish);
+    timeout = window.setTimeout(finish, timeoutMs);
+    synth.getVoices();
+  });
+}
+
 export function speakGermanText(
   text: string,
   options: SpeakGermanOptions = {}
@@ -156,8 +189,8 @@ export function speakGermanText(
   const utterance = new SpeechSynthesisUtterance(trimmed);
   utterance.lang = options.lang ?? "de-DE";
   utterance.rate = options.rate ?? 0.88;
-  utterance.pitch = 1;
-  utterance.volume = 1;
+  utterance.pitch = options.pitch ?? 0.98;
+  utterance.volume = options.volume ?? 1;
 
   const voice = chooseGermanVoice(window.speechSynthesis.getVoices());
   if (voice) utterance.voice = voice;
@@ -276,7 +309,7 @@ function chooseGermanVoice(voices: SpeechSynthesisVoice[]) {
 
   return germanVoices
     .map((voice) => ({ voice, score: voiceScore(voice) }))
-    .sort((a, b) => b.score - a.score)[0].voice;
+    .sort((a, b) => b.score - a.score || a.voice.name.localeCompare(b.voice.name))[0].voice;
 }
 
 function compactSpeechSimilarity(targetCompact: string, heardCompact: string) {
@@ -398,12 +431,15 @@ function voiceScore(voice: SpeechSynthesisVoice) {
   const name = voice.name.toLowerCase();
   const lang = voice.lang.toLowerCase();
   const hinted = GERMAN_VOICE_HINTS.some((hint) => name.includes(hint));
+  const exactLocale = lang === "de-de";
+  const regionalGerman = /^de[-_]/.test(lang);
 
   return (
-    (lang === "de-de" ? 40 : 0) +
-    (hinted ? 20 : 0) +
-    (voice.localService ? 8 : 0) +
-    (voice.default ? 5 : 0)
+    (exactLocale ? 60 : 0) +
+    (regionalGerman && !exactLocale ? 34 : 0) +
+    (hinted ? 42 : 0) +
+    (voice.default ? 4 : 0) +
+    (voice.localService ? 1 : 0)
   );
 }
 

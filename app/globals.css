@@ -721,7 +721,7 @@
   display: grid;
   grid-template-columns: 2.75rem minmax(0, 1fr);
   gap: 1rem;
-  overflow: hidden;
+  overflow: visible;
   margin: 2em 0;
   border: 1px solid var(--line-strong);
   border-radius: 8px;
@@ -758,6 +758,11 @@
     color-mix(in srgb, var(--voice-gold) 46%, transparent);
 }
 
+.prose .voice-practice[data-voice-state="loading"] {
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--voice-blue) 30%, transparent);
+}
+
 .prose .voice-practice__meter {
   display: flex;
   min-height: 100%;
@@ -780,6 +785,7 @@
 
 .prose
   .voice-practice:is(
+    [data-voice-state="loading"],
     [data-voice-state="speaking"],
     [data-voice-state="listening"]
   )
@@ -866,11 +872,31 @@
   overflow-wrap: anywhere;
 }
 
+.prose .voice-practice__term {
+  position: relative;
+  display: inline-block;
+}
+
 .prose .voice-practice__word {
+  appearance: none;
+  border: 0;
+  border-bottom: 1px dotted color-mix(in srgb, var(--accent) 72%, var(--line));
   border-radius: 5px;
+  background-color: transparent;
+  color: inherit;
+  cursor: help;
+  font: inherit;
+  line-height: inherit;
   padding: 0 0.05em;
+  text-align: inherit;
   transition: background-color 0.18s ease, color 0.18s ease,
-    box-shadow 0.18s ease;
+    border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.prose .voice-practice__word:hover,
+.prose .voice-practice__word[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent-strong);
 }
 
 .prose .voice-practice__word[data-voice-spoken="true"] {
@@ -883,6 +909,98 @@
   color: var(--ink);
   box-shadow: 0 0 0 2px
     color-mix(in srgb, var(--voice-gold) 28%, transparent);
+}
+
+.prose .voice-practice__term-popover {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  z-index: 5;
+  display: grid;
+  width: max-content;
+  max-width: min(16rem, calc(100vw - 2rem));
+  min-width: 10rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 0.6rem;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background-color: var(--ink);
+  color: var(--paper);
+  padding: 0.65rem 0.7rem;
+  box-shadow: 0 16px 36px color-mix(in srgb, var(--ink) 22%, transparent);
+  transform: translateX(-50%);
+}
+
+.prose .voice-practice__term-popover::after {
+  content: "";
+  position: absolute;
+  bottom: -0.36rem;
+  left: 50%;
+  width: 0.68rem;
+  height: 0.68rem;
+  border-right: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  background-color: var(--ink);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.prose .voice-practice__term-label,
+.prose .voice-practice__term-meaning,
+.prose .voice-practice__term-note {
+  min-width: 0;
+}
+
+.prose .voice-practice__term-label {
+  grid-column: 1;
+  color: color-mix(in srgb, var(--paper) 72%, transparent);
+  font-size: 0.68rem;
+  font-weight: 760;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.prose .voice-practice__term-meaning {
+  grid-column: 1;
+  font-size: 0.88rem;
+  font-weight: 650;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.prose .voice-practice__term-note {
+  grid-column: 1;
+  color: color-mix(in srgb, var(--paper) 70%, transparent);
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.prose .voice-practice__term-speak {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--paper) 28%, transparent);
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--paper) 9%, transparent);
+  color: var(--paper);
+  padding: 0;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.prose .voice-practice__term-speak:hover {
+  border-color: color-mix(in srgb, var(--paper) 70%, transparent);
+  background-color: color-mix(in srgb, var(--paper) 16%, transparent);
+  transform: translateY(-1px);
+}
+
+.prose .voice-practice__term-speak-icon {
+  width: 1rem;
+  height: 1rem;
 }
 
 .prose .voice-practice__meaning,

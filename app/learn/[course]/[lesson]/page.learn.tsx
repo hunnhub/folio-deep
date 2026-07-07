@@ -132,7 +132,7 @@ export default async function LessonPage({ params }: Props) {
             <MermaidDiagrams />
             <RecallRevealEnhancer />
             <LessonCheckEnhancer />
-            <PronunciationPracticeEnhancer />
+            <PronunciationPracticeEnhancer glossary={exercise?.glossary ?? []} />
             <ArticleHighlighter storageKey={`learn/${course}/${lesson}`} />
 
             {exercise && <ExerciseLaunchCard exercise={exercise} />}
