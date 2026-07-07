@@ -196,38 +196,34 @@
     },
     {
       "id": "q08-match-definite",
-      "type": "matching",
-      "skill": "Definite article",
-      "title": "Match noun and article",
-      "context": "Match each noun to its full definite form.",
-      "prompt": "Choose the correct article phrase for each noun.",
-      "pairs": [
-        {
-          "id": "mann",
-          "left": "Mann",
-          "right": "der Mann",
-          "explanation": "Mann is masculine."
-        },
-        {
-          "id": "lampe",
-          "left": "Lampe",
-          "right": "die Lampe",
-          "explanation": "Lampe is feminine."
-        },
-        {
-          "id": "haus",
-          "left": "Haus",
-          "right": "das Haus",
-          "explanation": "Haus is neuter."
-        },
-        {
-          "id": "kinder",
-          "left": "Kinder",
-          "right": "die Kinder",
-          "explanation": "Kinder is plural."
-        }
+      "type": "sort",
+      "skill": "Definite article groups",
+      "title": "Sort by article",
+      "context": "Sort familiar nouns into the nominative definite article groups.",
+      "prompt": "Put each noun under der, die singular, das, or die plural.",
+      "buckets": [
+        { "id": "der", "label": "der" },
+        { "id": "die-singular", "label": "die singular" },
+        { "id": "das", "label": "das" },
+        { "id": "die-plural", "label": "die plural" }
       ],
-      "explanation": "In nominative definite forms, use der for masculine, die for feminine, das for neuter, and die for plural."
+      "items": [
+        { "id": "mann", "text": "Mann", "bucketId": "der" },
+        { "id": "tisch", "text": "Tisch", "bucketId": "der" },
+        { "id": "frau", "text": "Frau", "bucketId": "die-singular" },
+        { "id": "tasche", "text": "Tasche", "bucketId": "die-singular" },
+        { "id": "kind", "text": "Kind", "bucketId": "das" },
+        { "id": "buch", "text": "Buch", "bucketId": "das" },
+        {
+          "id": "maedchen",
+          "text": "Mädchen",
+          "bucketId": "das",
+          "note": "Mädchen is grammatically neuter in German."
+        },
+        { "id": "buecher", "text": "Bücher", "bucketId": "die-plural" },
+        { "id": "stuehle", "text": "Stühle", "bucketId": "die-plural" }
+      ],
+      "explanation": "Sorting trains the article groups: der for masculine, die for feminine singular, das for neuter, and die again for plural."
     },
     {
       "id": "q09-match-indefinite",

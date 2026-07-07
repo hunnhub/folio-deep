@@ -2,8 +2,8 @@
   "title": "Nominative Personal Pronouns Practice",
   "description": "A focused A1 exercise for ich, du, er, sie, es, wir, ihr, sie, and Sie as subject pronouns.",
   "level": "A1",
-  "estimatedMinutes": 12,
-  "timeLimitMinutes": 10,
+  "estimatedMinutes": 13,
+  "timeLimitMinutes": 11,
   "passingScorePercent": 75,
   "sourceBasis": [
     "Original A1 practice using everyday classroom, family, and introduction sentences.",
@@ -25,6 +25,7 @@
     { "term": "seid", "meaning": "are, with ihr" },
     { "term": "hier", "meaning": "here" },
     { "term": "nett", "meaning": "nice" },
+    { "term": "neu", "meaning": "new" },
     { "term": "sehr", "meaning": "very" },
     { "term": "zu Hause", "meaning": "at home" },
     { "term": "heute", "meaning": "today" },
@@ -486,6 +487,47 @@
         }
       ],
       "explanation": "These are nominative subject pronouns."
+    },
+    {
+      "id": "q17-sort-pronoun-jobs",
+      "type": "sort",
+      "skill": "Pronoun function",
+      "title": "Sort pronouns by job",
+      "context": "Group the pronouns by how they are used in this lesson.",
+      "prompt": "Put each pronoun or pronoun meaning into the best group.",
+      "buckets": [
+        { "id": "speaker", "label": "I / we" },
+        { "id": "you", "label": "you forms" },
+        { "id": "third-singular", "label": "he / she / it" },
+        { "id": "they", "label": "they" }
+      ],
+      "items": [
+        { "id": "ich", "text": "ich", "bucketId": "speaker" },
+        { "id": "wir", "text": "wir", "bucketId": "speaker" },
+        { "id": "du", "text": "du", "bucketId": "you" },
+        { "id": "ihr", "text": "ihr", "bucketId": "you" },
+        {
+          "id": "formal-sie",
+          "text": "Sie (formal you)",
+          "bucketId": "you",
+          "note": "Capital Sie is the polite or formal you."
+        },
+        { "id": "er", "text": "er", "bucketId": "third-singular" },
+        {
+          "id": "sie-she",
+          "text": "sie (she / feminine it)",
+          "bucketId": "third-singular",
+          "note": "Die Frau and die Lampe can both become sie."
+        },
+        { "id": "es", "text": "es", "bucketId": "third-singular" },
+        {
+          "id": "sie-they",
+          "text": "sie (they)",
+          "bucketId": "they",
+          "note": "Use the verb and context to tell they-sie from she-sie."
+        }
+      ],
+      "explanation": "Pronouns have jobs: ich and wir include the speaker, du/ihr/Sie speak to someone, er/sie/es replace one person or thing, and sie can also mean they."
     }
   ],
   "variants": [

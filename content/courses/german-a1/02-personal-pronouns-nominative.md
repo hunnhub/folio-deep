@@ -48,6 +48,20 @@ When the pronoun is the **subject** of the sentence, use the **nominative person
 
 Do not worry about all verb endings yet. For this lesson, focus on choosing the correct pronoun.
 
+```voice-practice
+{
+  "id": "pronoun-sein-rhythm",
+  "title": "Say the subject rhythm",
+  "text": "Ich bin hier. Du bist hier. Wir sind hier.",
+  "meaning": "I am here. You are here. We are here.",
+  "tip": "Let the pronoun and the small verb travel together: ich bin, du bist, wir sind.",
+  "accepted": [
+    "ich bin hier du bist hier wir sind hier",
+    "ich bin hier. du bist hier. wir sind hier"
+  ]
+}
+```
+
 ## Replacing nouns with er, sie, es
 
 German often chooses **er**, **sie**, or **es** from the noun's article.
@@ -75,6 +89,34 @@ For things, German can surprise English speakers.
 | das Buch | es | it |
 
 English uses **it** for all three things. German follows the grammar of the noun.
+
+```lesson-check
+{
+  "id": "thing-pronoun-article",
+  "label": "Mini check",
+  "question": "Which pronoun replaces der Tisch?",
+  "options": [
+    {
+      "id": "a",
+      "text": "er",
+      "feedback": "Correct. Der Tisch is masculine, so German uses er for it."
+    },
+    {
+      "id": "b",
+      "text": "sie",
+      "feedback": "Sie replaces feminine nouns like die Lampe, not der Tisch."
+    },
+    {
+      "id": "c",
+      "text": "es",
+      "feedback": "Es replaces neuter nouns like das Buch, not der Tisch."
+    }
+  ],
+  "correctOptionId": "a",
+  "success": "Right. Der Tisch becomes er, even when English says it.",
+  "explanation": "For things, German follows the article pattern: der -> er, die -> sie, das -> es."
+}
+```
 
 So:
 
@@ -108,6 +150,48 @@ At the start of a sentence, every German word starts with a capital letter, so t
 | Sie ist hier. | She is here. | **ist** is singular. |
 | Sie sind hier. | They are here. / You are here. | **sind** fits they and formal you. |
 | Herr Becker, Sie sind hier. | Mr. Becker, you are here. | A name plus comma shows direct speech. |
+
+```lesson-check
+{
+  "id": "formal-sie-context",
+  "label": "Mini check",
+  "question": "Which pronoun fits when you speak politely to Herr Becker?",
+  "options": [
+    {
+      "id": "a",
+      "text": "du",
+      "feedback": "Du is familiar. Use it with one friend or someone who invites du."
+    },
+    {
+      "id": "b",
+      "text": "ihr",
+      "feedback": "Ihr is for two or more familiar people."
+    },
+    {
+      "id": "c",
+      "text": "Sie",
+      "feedback": "Correct. Capital Sie is the formal you."
+    }
+  ],
+  "correctOptionId": "c",
+  "success": "Good. Herr Becker, Sie sind hier uses polite formal you.",
+  "explanation": "Use capital Sie when you speak formally or politely to someone."
+}
+```
+
+```voice-practice
+{
+  "id": "formal-you-sentence",
+  "title": "Say the polite sentence",
+  "text": "Herr Becker, Sie sind hier.",
+  "meaning": "Mr. Becker, you are here.",
+  "tip": "Pause lightly after the name, then keep Sie sind together.",
+  "accepted": [
+    "herr becker sie sind hier",
+    "herr becker, sie sind hier"
+  ]
+}
+```
 
 ## A small verb clue: sein
 
@@ -192,10 +276,10 @@ Replace the bold subject with a pronoun.
 
 | Sentence | Pronoun sentence |
 | --- | --- |
-| **Der Mann** ist hier. | **Er** ist hier. |
+| **Der Mann** ist hier. | **[Er](recall:replace-der-mann-er)** ist hier. |
 | **Die Frau** lernt Deutsch. | **Sie** lernt Deutsch. |
-| **Das Buch** ist neu. | **Es** ist neu. |
-| **Die Kinder** sind hier. | **Sie** sind hier. |
+| **Das Buch** ist neu. | **[Es](recall:replace-das-buch-es)** ist neu. |
+| **Die Kinder** sind hier. | **[Sie](recall:replace-die-kinder-sie)** sind hier. |
 | **Meine Mutter und ich** sind zu Hause. | **Wir** sind zu Hause. |
 
 Choose the right **you**:
@@ -203,8 +287,8 @@ Choose the right **you**:
 | Situation | Pronoun |
 | --- | --- |
 | one friend | du |
-| two friends | ihr |
-| a teacher or stranger | Sie |
+| two friends | [ihr](recall:you-form-two-friends) |
+| a teacher or stranger | [Sie](recall:you-form-formal) |
 
 ## Quick memory box
 

@@ -68,6 +68,34 @@ Important: **die** can mean feminine singular or plural.
 
 You know the difference from the noun and the sentence.
 
+```lesson-check
+{
+  "id": "die-singular-or-plural",
+  "label": "Mini check",
+  "question": "Which phrase is plural?",
+  "options": [
+    {
+      "id": "a",
+      "text": "die Frau",
+      "feedback": "Die can be feminine singular. Frau means one woman."
+    },
+    {
+      "id": "b",
+      "text": "die Frauen",
+      "feedback": "Correct. Frauen is plural, and plural definite nouns use die."
+    },
+    {
+      "id": "c",
+      "text": "das Kind",
+      "feedback": "Das Kind is one neuter noun, not plural."
+    }
+  ],
+  "correctOptionId": "b",
+  "success": "Right. Die can be singular feminine or plural, so look at the noun.",
+  "explanation": "The article die alone is not enough. Frau is singular, but Frauen is plural."
+}
+```
+
 ## Unbestimmter Artikel: the indefinite article
 
 **Unbestimmter Artikel** means **indefinite article**.
@@ -124,6 +152,34 @@ For now, remember this simple rule:
 
 > There is no normal plural form of **ein**. For plural indefinite nouns, German often uses no article.
 
+```lesson-check
+{
+  "id": "no-indefinite-plural-ein",
+  "label": "Mini check",
+  "question": "Which sentence means some books are new?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Ein Bücher sind neu.",
+      "feedback": "Ein is singular. It does not go with plural Bücher."
+    },
+    {
+      "id": "b",
+      "text": "Eine Bücher sind neu.",
+      "feedback": "Eine is feminine singular. It does not go with plural Bücher."
+    },
+    {
+      "id": "c",
+      "text": "Bücher sind neu.",
+      "feedback": "Correct. For an indefinite plural, German often uses no article."
+    }
+  ],
+  "correctOptionId": "c",
+  "success": "Exactly. No ein-word is needed before an indefinite plural.",
+  "explanation": "Ein, eine, and ein are singular. For plural indefinite nouns, leave the article out."
+}
+```
+
 ## Use articles after Das ist
 
 At A1, you will often say **Das ist...**.
@@ -144,6 +200,19 @@ After **Das ist**, use the nominative article:
 Use **ein**, **eine**, **ein** when the thing is new or not specific.
 
 Use **der**, **die**, **das** when the thing is known or specific.
+
+```voice-practice
+{
+  "id": "das-ist-eine-tasche",
+  "title": "Say a Das ist sentence",
+  "text": "Das ist eine Tasche.",
+  "meaning": "This is a bag.",
+  "tip": "Say Das ist as a smooth chunk, then make eine clear.",
+  "accepted": [
+    "das ist eine tasche"
+  ]
+}
+```
 
 ## Learn the article with the noun
 
@@ -171,6 +240,14 @@ Example:
 
 **Mädchen** means **girl**, but the German article is **das**. This is normal. Learn it as **das Mädchen**.
 
+## Common mistakes
+
+| Mistake | Better | Why |
+| --- | --- | --- |
+| die Kind | das Kind | Kind is neuter. |
+| ein Bücher | Bücher | Ein is singular; plural indefinite nouns usually use no article. |
+| Das ist ein Tasche. | Das ist eine Tasche. | Tasche is feminine. |
+
 ## Mini practice
 
 Choose the correct definite article: **der**, **die**, **das**, or **die**.
@@ -178,17 +255,17 @@ Choose the correct definite article: **der**, **die**, **das**, or **die**.
 | Noun | Correct article |
 | --- | --- |
 | Mann | der Mann |
-| Frau | die Frau |
-| Kind | das Kind |
-| Bücher | die Bücher |
+| Frau | [die Frau](recall:feminine-definite) |
+| Kind | [das Kind](recall:neuter-definite) |
+| Bücher | [die Bücher](recall:plural-definite) |
 
 Now change the singular nouns to indefinite articles:
 
 | Definite | Indefinite |
 | --- | --- |
 | der Mann | ein Mann |
-| die Frau | eine Frau |
-| das Kind | ein Kind |
+| die Frau | [eine Frau](recall:feminine-indefinite) |
+| das Kind | [ein Kind](recall:neuter-indefinite) |
 
 There is no **ein Bücher**. Say only:
 
