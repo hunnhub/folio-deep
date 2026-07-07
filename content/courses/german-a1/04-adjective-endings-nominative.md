@@ -82,6 +82,29 @@ Plural is different:
 
 With plural **die**, the adjective usually ends in **-en**.
 
+```lesson-check
+{
+  "id": "definite-singular-vs-plural-die",
+  "label": "Mini check",
+  "question": "Which phrase means the good books?",
+  "options": [
+    {
+      "id": "a",
+      "text": "die gute Bücher",
+      "feedback": "That uses the singular -e ending. With plural die, use -en."
+    },
+    {
+      "id": "b",
+      "text": "die guten Bücher",
+      "feedback": "Correct. Plural die takes -en on the adjective."
+    }
+  ],
+  "correctOptionId": "b",
+  "success": "Yes. Singular der, die, das use -e; plural die uses -en.",
+  "explanation": "Check whether die means one feminine noun or plural nouns. For plural books, use die guten Bücher."
+}
+```
+
 ## With ein, eine, ein: the adjective helps more
 
 The words **ein** and **eine** mean **a** or **an**.
@@ -113,6 +136,34 @@ For feminine, **eine** already has **-e**, and the adjective also uses **-e**:
 
 - **eine gute Frau**
 - **eine kleine Tasche**
+
+```lesson-check
+{
+  "id": "ein-neuter-missing-signal",
+  "label": "Mini check",
+  "question": "You point to one new book for the first time. Which phrase fits?",
+  "options": [
+    {
+      "id": "a",
+      "text": "ein neue Buch",
+      "feedback": "Neue is too weak here. Buch is neuter, and ein does not show that by itself."
+    },
+    {
+      "id": "b",
+      "text": "ein neues Buch",
+      "feedback": "Correct. After ein with a neuter noun, the adjective carries -es."
+    },
+    {
+      "id": "c",
+      "text": "eine neue Buch",
+      "feedback": "Eine is feminine. Buch is neuter, so use ein."
+    }
+  ],
+  "correctOptionId": "b",
+  "success": "Good. With ein + neuter, use -es: ein neues Buch.",
+  "explanation": "The adjective helps show the missing neuter signal after ein: ein neues Buch."
+}
+```
 
 ## What about plural with no ein?
 
@@ -152,6 +203,19 @@ Notice the difference:
 | ein neuer Tisch | der neue Tisch |
 | eine neue Tasche | die neue Tasche |
 | ein neues Buch | das neue Buch |
+
+```voice-practice
+{
+  "id": "das-ist-ein-neues-buch",
+  "title": "Say the noun phrase",
+  "text": "Das ist ein neues Buch.",
+  "meaning": "This is a new book.",
+  "tip": "Say ein neues as one smooth chunk before Buch.",
+  "accepted": [
+    "das ist ein neues buch"
+  ]
+}
+```
 
 ## Common mistakes
 
@@ -217,19 +281,19 @@ First use **der**, **die**, **das**, or plural **die**:
 
 | Noun | Correct phrase |
 | --- | --- |
-| der Tisch | der alte Tisch |
+| der Tisch | [der alte Tisch](recall:definite-old-table) |
 | die Tasche | die neue Tasche |
 | das Kind | das kleine Kind |
-| die Bücher | die guten Bücher |
+| die Bücher | [die guten Bücher](recall:definite-good-books) |
 
 Now use **ein**, **eine**, or no article for plural:
 
 | Noun | Correct phrase |
 | --- | --- |
-| der Tisch | ein alter Tisch |
+| der Tisch | [ein alter Tisch](recall:indefinite-old-table) |
 | die Tasche | eine neue Tasche |
-| das Kind | ein kleines Kind |
-| die Bücher | gute Bücher |
+| das Kind | [ein kleines Kind](recall:indefinite-small-child) |
+| die Bücher | [gute Bücher](recall:no-article-good-books) |
 
 ## Quick memory box
 

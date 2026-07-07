@@ -491,12 +491,14 @@
           "id": "food-shopping-prices",
           "title": "Food, shopping, and prices",
           "description": "Use A1 words for food, shops, quantities, prices, and polite buying phrases.",
-          "status": "Planned.",
+          "href": "/learn/german-a1/24-food-shopping-prices",
+          "status": "Lesson and exercise ready.",
           "objectives": [
             "Name common food, drink, shops, and shopping objects.",
             "Ask for a price and understand simple euro amounts.",
             "Use ich möchte, bitte, danke, and numbers in buying situations.",
-            "Read short signs, offers, and shopping notes."
+            "Use basic quantities such as ein Kilo, 100 Gramm, eine Flasche, and eine Packung.",
+            "Read short signs, offers, receipts, and shopping notes."
           ]
         },
         {

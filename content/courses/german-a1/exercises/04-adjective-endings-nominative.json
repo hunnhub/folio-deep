@@ -2,8 +2,8 @@
   "title": "Adjective Endings in the Nominative Practice",
   "description": "A focused A1 exercise for simple adjective endings before nominative nouns with der, die, das, ein, eine, and plural noun phrases.",
   "level": "A1",
-  "estimatedMinutes": 14,
-  "timeLimitMinutes": 12,
+  "estimatedMinutes": 15,
+  "timeLimitMinutes": 13,
   "passingScorePercent": 75,
   "sourceBasis": [
     "Original A1-level grammar practice for adjective endings before nominative nouns.",
@@ -401,6 +401,59 @@
       "placeholder": "Type the ending",
       "acceptedAnswers": ["e", "-e"],
       "explanation": "Wohnung is feminine. After eine, the adjective ends in -e: eine schöne Wohnung."
+    },
+    {
+      "id": "q15-sort-ending-groups",
+      "type": "sort",
+      "skill": "Ending groups",
+      "title": "Sort the endings",
+      "context": "Sort each noun phrase by the adjective ending it needs.",
+      "prompt": "Put each phrase under the missing ending.",
+      "buckets": [
+        { "id": "e", "label": "-e" },
+        { "id": "en", "label": "-en" },
+        { "id": "er", "label": "-er" },
+        { "id": "es", "label": "-es" }
+      ],
+      "items": [
+        {
+          "id": "der-alte-tisch",
+          "text": "der alt___ Tisch",
+          "bucketId": "e",
+          "note": "After der in singular, use -e: der alte Tisch."
+        },
+        {
+          "id": "die-neue-tasche",
+          "text": "die neu___ Tasche",
+          "bucketId": "e",
+          "note": "Feminine singular die also uses -e."
+        },
+        {
+          "id": "die-guten-buecher",
+          "text": "die gut___ Bücher",
+          "bucketId": "en",
+          "note": "Plural die uses -en: die guten Bücher."
+        },
+        {
+          "id": "ein-guter-mann",
+          "text": "ein gut___ Mann",
+          "bucketId": "er",
+          "note": "After ein + masculine, use -er."
+        },
+        {
+          "id": "ein-neues-buch",
+          "text": "ein neu___ Buch",
+          "bucketId": "es",
+          "note": "After ein + neuter, use -es."
+        },
+        {
+          "id": "gute-buecher",
+          "text": "gut___ Bücher",
+          "bucketId": "e",
+          "note": "No-article plural uses -e in this simple nominative pattern."
+        }
+      ],
+      "explanation": "The ending depends on the article and noun group: definite singular -e, definite plural -en, ein + masculine -er, ein + neuter -es, and no-article plural -e."
     },
     {
       "id": "q16-final-memory",
