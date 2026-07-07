@@ -2,8 +2,8 @@
   "title": "Possessive Pronouns in the Nominative Practice",
   "description": "A focused A1 exercise for mein, meine, dein, deine, sein, seine, ihr, ihre, unser, unsere, euer, eure, Ihr, and Ihre in nominative sentences.",
   "level": "A1",
-  "estimatedMinutes": 14,
-  "timeLimitMinutes": 12,
+  "estimatedMinutes": 15,
+  "timeLimitMinutes": 13,
   "passingScorePercent": 75,
   "sourceBasis": [
     "Original A1-level grammar practice for possessive words before nouns in nominative sentences.",
@@ -429,6 +429,57 @@
       "placeholder": "Type mein or meine",
       "acceptedAnswers": ["meine"],
       "explanation": "Eltern is plural, so use the -e form: meine Eltern."
+    },
+    {
+      "id": "q17-sort-possessive-endings",
+      "type": "sort",
+      "skill": "Short form vs -e form",
+      "title": "Sort the possessive phrases",
+      "context": "Look at the noun after the possessive word.",
+      "prompt": "Sort each phrase by whether the possessive word is short or ends in -e.",
+      "buckets": [
+        { "id": "short", "label": "short form: no -e" },
+        { "id": "e-form", "label": "-e form" }
+      ],
+      "items": [
+        {
+          "id": "mein-vater",
+          "text": "mein Vater",
+          "bucketId": "short",
+          "note": "Vater is masculine."
+        },
+        {
+          "id": "dein-buch",
+          "text": "dein Buch",
+          "bucketId": "short",
+          "note": "Buch is neuter."
+        },
+        {
+          "id": "ihr-zimmer",
+          "text": "ihr Zimmer",
+          "bucketId": "short",
+          "note": "Zimmer is neuter."
+        },
+        {
+          "id": "meine-mutter",
+          "text": "meine Mutter",
+          "bucketId": "e-form",
+          "note": "Mutter is feminine."
+        },
+        {
+          "id": "unsere-freunde",
+          "text": "unsere Freunde",
+          "bucketId": "e-form",
+          "note": "Freunde is plural."
+        },
+        {
+          "id": "eure-klasse",
+          "text": "eure Klasse",
+          "bucketId": "e-form",
+          "note": "Klasse is feminine."
+        }
+      ],
+      "explanation": "The owner gives the base word. The noun gives the ending: masculine and neuter stay short; feminine and plural use -e."
     }
   ],
   "variants": [

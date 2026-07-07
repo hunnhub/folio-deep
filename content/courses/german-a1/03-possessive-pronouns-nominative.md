@@ -55,6 +55,19 @@ You also use the nominative after **Das ist...**
 | Das ist deine Tasche. | This is your bag. |
 | Das ist unser Buch. | This is our book. |
 
+```voice-practice
+{
+  "id": "das-ist-mein-buch",
+  "title": "Say the possessive phrase",
+  "text": "Das ist mein Buch.",
+  "meaning": "This is my book.",
+  "tip": "Keep mein short before Buch because Buch is neuter.",
+  "accepted": [
+    "das ist mein buch"
+  ]
+}
+```
+
 ## The easiest pattern
 
 Possessive words in the nominative work like **ein**, **eine**, **ein**.
@@ -78,6 +91,34 @@ So:
 - **meine Mutter**
 - **mein Kind**
 - **meine Freunde**
+
+```lesson-check
+{
+  "id": "mein-meine-noun-ending",
+  "label": "Mini check",
+  "question": "Which phrase means my bag?",
+  "options": [
+    {
+      "id": "a",
+      "text": "mein Tasche",
+      "feedback": "Tasche is feminine, so the possessive word needs -e."
+    },
+    {
+      "id": "b",
+      "text": "meine Tasche",
+      "feedback": "Correct. Tasche is feminine, so use meine."
+    },
+    {
+      "id": "c",
+      "text": "deine Tasche",
+      "feedback": "Deine Tasche means your bag, not my bag."
+    }
+  ],
+  "correctOptionId": "b",
+  "success": "Good. Feminine nouns use the -e form: meine Tasche.",
+  "explanation": "Use the short form for masculine and neuter singular nouns, and add -e for feminine or plural nouns."
+}
+```
 
 ## The main possessive words
 
@@ -135,6 +176,34 @@ The noun gives you the ending:
 
 - no **-e** for masculine and neuter singular
 - **-e** for feminine and plural
+
+```lesson-check
+{
+  "id": "owner-vs-noun-ending",
+  "label": "Mini check",
+  "question": "Mia has a father. Which phrase means her father?",
+  "options": [
+    {
+      "id": "a",
+      "text": "ihr Vater",
+      "feedback": "Correct. The owner is her, but Vater is masculine, so use the short form ihr."
+    },
+    {
+      "id": "b",
+      "text": "ihre Vater",
+      "feedback": "Vater is masculine. Do not add -e just because the owner is female."
+    },
+    {
+      "id": "c",
+      "text": "sein Vater",
+      "feedback": "Sein Vater means his father, not her father."
+    }
+  ],
+  "correctOptionId": "a",
+  "success": "Right. The owner gives ihr; the noun Vater keeps it short.",
+  "explanation": "First choose the owner. Then choose the ending from the noun after the possessive word."
+}
+```
 
 ## sein, ihr, and Ihr
 
@@ -215,19 +284,19 @@ Choose **mein** or **meine**:
 
 | Noun | Correct phrase |
 | --- | --- |
-| der Vater | mein Vater |
-| die Mutter | meine Mutter |
-| das Buch | mein Buch |
-| die Freunde | meine Freunde |
+| der Vater | [mein Vater](recall:possessive-my-father) |
+| die Mutter | [meine Mutter](recall:possessive-my-mother) |
+| das Buch | [mein Buch](recall:possessive-my-book) |
+| die Freunde | [meine Freunde](recall:possessive-my-friends) |
 
 Now choose **dein** or **deine**:
 
 | Noun | Correct phrase |
 | --- | --- |
 | der Tisch | dein Tisch |
-| die Tasche | deine Tasche |
+| die Tasche | [deine Tasche](recall:possessive-your-bag) |
 | das Heft | dein Heft |
-| die Bücher | deine Bücher |
+| die Bücher | [deine Bücher](recall:possessive-your-books) |
 
 ## Quick memory box
 
