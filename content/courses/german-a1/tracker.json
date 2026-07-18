@@ -220,19 +220,6 @@
       "accent": "#5f6f1f",
       "topics": [
         {
-          "id": "family-and-people",
-          "title": "Family and people",
-          "description": "Describe family members, friends, age, marital status, and simple personal relationships.",
-          "href": "/learn/german-a1/22-family-and-people",
-          "status": "Lesson and exercise ready.",
-          "objectives": [
-            "Name close family members and common people words with their articles.",
-            "Use simple possessive phrases for my mother, his brother, her son, and our children.",
-            "Describe people with A1 details such as age, city, marital status, and simple adjectives.",
-            "Answer and ask original Goethe A1-style family questions in short spoken or written sentences."
-          ]
-        },
-        {
           "id": "possessive-pronouns-nominative",
           "title": "Possessive pronouns in nominative",
           "description": "Use mein, meine, dein, deine, sein, seine, ihr, ihre, unser, unsere, euer, eure, Ihr, and Ihre before nominative nouns.",
@@ -255,6 +242,19 @@
             "Use colors and simple appearance words in short descriptions.",
             "Place an adjective after sein without adding an ending.",
             "Compare a simple description after sein with an adjective placed before a noun."
+          ]
+        },
+        {
+          "id": "family-and-people",
+          "title": "Family and people",
+          "description": "Describe family members, friends, age, marital status, and simple personal relationships.",
+          "href": "/learn/german-a1/22-family-and-people",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Name close family members and common people words with their articles.",
+            "Use simple possessive phrases for my mother, his brother, her son, and our children.",
+            "Describe people with A1 details such as age, city, marital status, and simple adjectives.",
+            "Answer and ask original Goethe A1-style family questions in short spoken or written sentences."
           ]
         },
         {
