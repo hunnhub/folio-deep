@@ -1,8 +1,10 @@
 import { NavLinks } from "./nav-links";
+import { MobileNav } from "./mobile-nav";
 import { SearchLauncher } from "./search/search-launcher";
 import { ThemeToggle } from "./theme-toggle";
 import { Wordmark } from "./wordmark";
 import { getPrimaryNav } from "@/lib/navigation";
+import { site } from "@/lib/site";
 
 export function SiteHeader() {
   const nav = getPrimaryNav();
@@ -16,11 +18,18 @@ export function SiteHeader() {
         </div>
         <nav
           aria-label="Primary"
-          className="flex items-center gap-1 sm:gap-4"
+          className="flex items-center gap-1.5 sm:gap-4"
         >
-          <NavLinks items={nav} readingRoutes={readingRoutes} />
+          <div className="hidden items-center sm:flex sm:gap-4">
+            <NavLinks items={nav} readingRoutes={readingRoutes} />
+          </div>
           <SearchLauncher />
           <ThemeToggle />
+          <MobileNav
+            heading="Menu"
+            items={[{ href: "/", label: "Home" }, ...nav]}
+            secondary={{ label: "Connect", items: [...site.social] }}
+          />
         </nav>
       </div>
     </header>

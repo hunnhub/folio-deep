@@ -103,6 +103,16 @@ export function CloseIcon(props: IconProps) {
   );
 }
 
+export function MenuIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M4 7h16" />
+      <path d="M4 12h16" />
+      <path d="M4 17h10" />
+    </IconBase>
+  );
+}
+
 export function ListIcon(props: IconProps) {
   return (
     <IconBase {...props}>
