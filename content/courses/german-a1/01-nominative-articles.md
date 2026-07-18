@@ -1,8 +1,8 @@
 ---
 title: "Nominative Articles: der, die, das and ein, eine"
 description: "A plain-English first lesson on German nominative articles: bestimmter Artikel and unbestimmter Artikel, with easy A1 examples."
-section: "Nominative"
-order: 1
+section: "First Sentences"
+order: 13
 ---
 
 German nouns usually need an article. In English, the article is often simple:

@@ -1,8 +1,8 @@
 ---
 title: "Alphabet and Spelling: A, B, C and Buchstabieren"
 description: "Learn German letter names, umlauts, spelling questions, and simple email spelling."
-section: "Vocabulary and Daily German"
-order: 18
+section: "Start Here"
+order: 2
 ---
 
 After this lesson, you will understand:

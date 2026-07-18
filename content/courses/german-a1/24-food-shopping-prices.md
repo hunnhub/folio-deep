@@ -1,8 +1,8 @@
 ---
 title: "Food, Shopping, and Prices: Essen, Einkaufen, Preise"
 description: "Name common food, ask prices, use quantities, and buy simple things politely."
-section: "Vocabulary and Daily German"
-order: 24
+section: "Objects and Time"
+order: 53
 ---
 
 After this lesson, you will understand:

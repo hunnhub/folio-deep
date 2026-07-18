@@ -1,8 +1,8 @@
 ---
 title: "Adjective Endings in the Accusative: den guten Mann, einen guten Mann"
 description: "Learn simple A1 adjective endings before accusative direct-object nouns with den, die, das, einen, eine, and ein."
-section: "Accusative"
-order: 12
+section: "Expanding A1 Grammar"
+order: 82
 ---
 
 Adjectives describe nouns.

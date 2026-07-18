@@ -1,8 +1,8 @@
 ---
 title: "Noun Gender: der, die, das"
 description: "Learn how German noun gender works and how to remember der, die, and das with beginner vocabulary."
-section: "Nominative"
-order: 6
+section: "First Sentences"
+order: 12
 ---
 
 German nouns have **gender**.

@@ -1,8 +1,8 @@
 ---
 title: "The Verb Sein: ich bin, du bist, er ist"
 description: "Learn the present-tense forms of sein, the German verb for to be, in simple A1 sentences."
-section: "Verbs and Sentence Basics"
-order: 8
+section: "First Sentences"
+order: 11
 ---
 
 The verb **sein** means **to be**.

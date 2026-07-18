@@ -1,8 +1,8 @@
 ---
 title: "Accusative Articles: den, die, das and einen, eine, ein"
 description: "Learn how German articles change for direct objects, especially der to den and ein to einen."
-section: "Accusative"
-order: 10
+section: "Objects and Time"
+order: 50
 ---
 
 After this lesson, you will understand:

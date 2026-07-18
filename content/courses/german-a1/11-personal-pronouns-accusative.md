@@ -1,8 +1,8 @@
 ---
 title: "Personal Pronouns in Accusative: mich, dich, ihn"
 description: "Learn German object pronouns for me, you, him, her, it, us, you all, them, and formal you."
-section: "Accusative"
-order: 11
+section: "Objects and Time"
+order: 51
 ---
 
 After this lesson, you will understand:

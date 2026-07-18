@@ -1,8 +1,8 @@
 ---
 title: "Possessive Words with Adjective Endings in the Nominative"
 description: "Learn how to say my new book, your small bag, and our good friends with nominative adjective endings."
-section: "Nominative"
-order: 5
+section: "Expanding A1 Grammar"
+order: 81
 ---
 
 German often puts an adjective between a possessive word and a noun.

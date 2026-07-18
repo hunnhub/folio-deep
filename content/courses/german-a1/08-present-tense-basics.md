@@ -1,8 +1,8 @@
 ---
 title: "Present Tense Basics: ich lerne, du lernst, er lernt"
 description: "Learn the regular German present-tense pattern for simple A1 sentences."
-section: "Verbs and Sentence Basics"
-order: 9
+section: "First Sentences"
+order: 14
 ---
 
 Most simple German sentences use the **present tense**.

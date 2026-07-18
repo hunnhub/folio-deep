@@ -1,8 +1,8 @@
 ---
 title: "Haben Verb Conjugation: ich habe, du hast, er hat"
 description: "Learn the present-tense forms of haben for simple A1 statements and questions."
-section: "Verbs and Sentence Basics"
-order: 7
+section: "First Sentences"
+order: 15
 ---
 
 After this lesson, you will understand:

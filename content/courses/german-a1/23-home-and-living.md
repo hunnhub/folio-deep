@@ -1,8 +1,8 @@
 ---
 title: "Home and Living: Zuhause und Wohnen"
 description: "Name rooms and furniture, describe where you live, and answer simple A1 housing questions."
-section: "Vocabulary and Daily German"
-order: 23
+section: "People and Everyday Life"
+order: 32
 ---
 
 After this lesson, you will understand:

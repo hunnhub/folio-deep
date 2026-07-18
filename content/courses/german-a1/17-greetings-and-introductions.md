@@ -1,8 +1,8 @@
 ---
 title: "Greetings and Introductions: Hallo, ich heiße..."
 description: "Learn simple German greetings, names, polite questions, and short introductions."
-section: "Vocabulary and Daily German"
-order: 17
+section: "Start Here"
+order: 1
 ---
 
 After this lesson, you will understand:

@@ -1,8 +1,8 @@
 ---
 title: "Possessive Pronouns and Adjectives in the Accusative"
 description: "Learn how to build direct-object phrases like meinen kleinen Bruder, deine neue Tasche, and mein neues Buch."
-section: "Accusative"
-order: 14
+section: "Expanding A1 Grammar"
+order: 83
 ---
 
 German often puts an adjective between a possessive word and a noun.

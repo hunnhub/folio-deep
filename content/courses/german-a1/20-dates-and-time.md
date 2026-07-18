@@ -1,8 +1,8 @@
 ---
 title: "Dates and Time: Uhrzeit, Datum, Termine"
 description: "Say simple times and dates, read appointments, and answer A1 exam-style schedule questions."
-section: "Vocabulary and Daily German"
-order: 20
+section: "Objects and Time"
+order: 60
 ---
 
 After this lesson, you will understand:

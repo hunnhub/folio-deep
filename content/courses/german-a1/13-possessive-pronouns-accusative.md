@@ -1,8 +1,8 @@
 ---
 title: "Possessive Pronouns in the Accusative: meinen, deine, mein"
 description: "Learn how to say my, your, his, her, our, and their when the noun is a direct object."
-section: "Accusative"
-order: 13
+section: "Objects and Time"
+order: 52
 ---
 
 Possessive words show who something belongs to or is connected to.

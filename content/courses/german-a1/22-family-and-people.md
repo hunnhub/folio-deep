@@ -1,8 +1,8 @@
 ---
 title: "Family and People: Familie und Personen"
 description: "Name family members and describe people with simple A1 sentences and exam-style questions."
-section: "Vocabulary and Daily German"
-order: 22
+section: "People and Everyday Life"
+order: 31
 ---
 
 After this lesson, you will understand:

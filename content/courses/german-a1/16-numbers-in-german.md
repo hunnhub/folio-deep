@@ -1,8 +1,8 @@
 ---
 title: "Numbers in German: 0 to 100 and Beyond"
 description: "Learn German numbers from zero to one hundred, including the patterns for building numbers like einundzwanzig and siebenundsechzig."
-section: "Vocabulary and Daily German"
-order: 16
+section: "Start Here"
+order: 3
 ---
 
 Numbers are everywhere in beginner German.

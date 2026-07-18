@@ -1,8 +1,8 @@
 ---
 title: "Personal Details and Forms: Name, Adresse, Telefonnummer"
 description: "Give basic personal information and fill simple German A1 forms."
-section: "Vocabulary and Daily German"
-order: 19
+section: "First Sentences"
+order: 20
 ---
 
 After this lesson, you will understand:

@@ -1,8 +1,8 @@
 ---
 title: "Accusative Prepositions: für, ohne, durch, gegen, um"
 description: "Learn the common German prepositions that always use the accusative in simple A1 phrases."
-section: "Accusative"
-order: 15
+section: "Objects and Time"
+order: 54
 ---
 
 After this lesson, you will understand:

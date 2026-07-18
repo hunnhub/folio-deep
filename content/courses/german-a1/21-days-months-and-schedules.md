@@ -1,8 +1,8 @@
 ---
 title: "Days, Months, and Schedules: Kalender und Pläne"
 description: "Use weekdays, months, and simple schedule words to read A1 plans and exam tasks."
-section: "Vocabulary and Daily German"
-order: 21
+section: "Objects and Time"
+order: 61
 ---
 
 After this lesson, you will understand:

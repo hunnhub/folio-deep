@@ -1,8 +1,8 @@
 ---
 title: "Adjective Endings in the Nominative: der gute Mann, ein guter Mann"
 description: "Learn the simplest A1 pattern for adjective endings before nominative nouns with der, die, das, ein, eine, and ein."
-section: "Nominative"
-order: 4
+section: "Expanding A1 Grammar"
+order: 80
 ---
 
 Adjectives describe nouns.
