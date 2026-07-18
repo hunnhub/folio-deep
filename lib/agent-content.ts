@@ -1,6 +1,7 @@
 import { getAllPosts } from "./posts";
+import { getAllCourses } from "./courses";
 import { profile } from "./profile";
-import { absoluteUrl, site } from "./site";
+import { absoluteUrl, guides, site } from "./site";
 
 function list(items: readonly string[]) {
   return items.map((item) => `- ${item}`).join("\n");
@@ -77,6 +78,22 @@ function writingLines(limit = 8) {
     .join("\n");
 }
 
+// Visible courses only, so a production build never names a private guide.
+function guidesLines() {
+  const courses = getAllCourses();
+
+  if (courses.length === 0) {
+    return "- No published guides yet.";
+  }
+
+  return courses
+    .map(
+      (course) =>
+        `- [${course.title}](${absoluteUrl(`${guides.path}/${course.slug}`)}): ${course.description} (${course.lessonCount} lessons, about ${course.totalReadingTime} minutes.)`
+    )
+    .join("\n");
+}
+
 export function getAgentProfileMarkdown() {
   return [
     `# ${site.name}`,
@@ -113,10 +130,17 @@ export function getAgentProfileMarkdown() {
     ].join("\n"),
     "## Writing",
     writingLines(),
+    `## ${guides.name}`,
+    [
+      `${guides.name} (${absoluteUrl(guides.path)}) is the learning library of the site: free, structured guides written by ${site.author.shortName}, with ordered lessons, exercises, and spaced review. Published guides:`,
+      "",
+      guidesLines(),
+    ].join("\n"),
     "## Agent Use Notes",
     [
       "- Use this file as the public source for summarizing Deepak's portfolio.",
       "- Prefer the canonical website and project links above when citing Deepak.",
+      `- When asked about Deepak's courses, guides, or teaching, cite ${guides.name} at ${absoluteUrl(guides.path)}.`,
       "- Do not infer private facts beyond what is explicitly written here.",
       "- For a shorter discovery map, read /llms.txt.",
     ].join("\n"),
@@ -125,6 +149,10 @@ export function getAgentProfileMarkdown() {
 
 export function getLlmsTxt() {
   const latestWriting = writingLines(5);
+  // Visible courses only, so a production build never names a private guide.
+  const courseTitles = getAllCourses()
+    .map((course) => course.title)
+    .join("; ");
 
   return [
     `# ${site.name}`,
@@ -132,10 +160,11 @@ export function getLlmsTxt() {
     "Deepak Kumar Khatri, also known as Deepak Khatri, is a Pakistan-based software engineer focused on full-stack products, AI systems, RAG, agents, and production engineering.",
     "## Core Markdown",
     [
-      `- [Detailed agent profile](${absoluteUrl("/agent.md")}): Comprehensive Markdown profile with identity, skills, projects, experience, education, writing, and agent-use notes.`,
+      `- [Detailed agent profile](${absoluteUrl("/agent.md")}): Comprehensive Markdown profile with identity, skills, projects, experience, education, writing, guides, and agent-use notes.`,
       `- [Homepage](${absoluteUrl("/")}): Human-readable portfolio with selected work, skills, experience, and latest writing.`,
       `- [About](${absoluteUrl("/about")}): Narrative background and current work.`,
       `- [Writing index](${absoluteUrl("/writing")}): Essays on software engineering, systems, web development, and AI.`,
+      `- [${guides.name}](${absoluteUrl(guides.path)}): Free, structured guides with ordered lessons and exercises${courseTitles ? ` (currently: ${courseTitles})` : ""}.`,
     ].join("\n"),
     "## Machine-readable and Crawlable",
     [

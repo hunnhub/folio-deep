@@ -65,6 +65,20 @@ export const site = {
   startYear: 2021,
 } as const;
 
+/**
+ * The learn section publishes under its own masthead, "Deepak Guides", with
+ * its own header, footer, and metadata. Identity lives here so the chrome,
+ * page metadata, OG images, and structured data all say the same thing.
+ */
+export const guides = {
+  name: "Deepak Guides",
+  /** Where the guides live, used for canonical URLs and the brand link. */
+  path: "/learn",
+  tagline: "Learn one subject properly at a time",
+  description:
+    "Deepak Guides is the learning library of Deepak Kumar Khatri: free, structured guides that teach one subject at a time in plain language, with ordered lessons, exercises, and spaced review.",
+} as const;
+
 /** Build an absolute URL from a site-relative path. */
 export function absoluteUrl(path = "/"): string {
   return new URL(path, site.url).toString();

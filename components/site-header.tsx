@@ -3,17 +3,10 @@ import { SearchLauncher } from "./search/search-launcher";
 import { ThemeToggle } from "./theme-toggle";
 import { Wordmark } from "./wordmark";
 import { getPrimaryNav } from "@/lib/navigation";
-import { areLearnRoutesEnabled } from "@/lib/learn-visibility";
 
 export function SiteHeader() {
   const nav = getPrimaryNav();
-  const includeLearn = areLearnRoutesEnabled();
-  const readingRoutes = includeLearn
-    ? [
-        { segment: "writing", depth: 2 },
-        { segment: "learn", depth: 3 },
-      ]
-    : [{ segment: "writing", depth: 2 }];
+  const readingRoutes = [{ segment: "writing", depth: 2 }];
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper">

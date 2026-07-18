@@ -7,13 +7,35 @@ import { learnAssetDataUri } from "./course-assets";
 /**
  * Courses are structured, ordered learning paths. Drop a folder in
  * `content/courses/<slug>/` with an optional `meta.json` ({ title, description,
- * sections: [...] }) and Markdown lessons. Each lesson's frontmatter carries
- * `title`, `section`, `order`, and optional `description`. Lessons are sorted by
- * `order` and grouped into sections so readers can follow them top to bottom.
+ * status, sections: [...] }) and Markdown lessons. Each lesson's frontmatter
+ * carries `title`, `section`, `order`, and optional `description`. Lessons are
+ * sorted by `order` and grouped into sections so readers can follow them top
+ * to bottom.
+ *
+ * Releasing a course is a metadata edit: `status` in meta.json is either
+ * "public" (ships everywhere) or "private" (the default). Private courses are
+ * fully visible in development so they can be written and reworked freely, but
+ * in production they are left out of listings, params, the sitemap, and the
+ * search index, so their routes 404. Flip the status to "public" and redeploy
+ * to release. Set LEARN_SHOW_PRIVATE_COURSES=1 to preview private courses in a
+ * production build.
  */
 
 const COURSES_DIR = path.join(process.cwd(), "content", "courses");
 const isProduction = process.env.NODE_ENV === "production";
+
+export type CourseStatus = "public" | "private";
+
+function includesPrivateCourses(): boolean {
+  if (!isProduction) return true;
+  const flag =
+    process.env.LEARN_SHOW_PRIVATE_COURSES?.trim().toLowerCase() ?? "";
+  return ["1", "true", "on", "yes"].includes(flag);
+}
+
+function courseIsVisible(status: CourseStatus): boolean {
+  return status === "public" || includesPrivateCourses();
+}
 
 export type LessonMeta = {
   courseSlug: string;
@@ -33,6 +55,8 @@ export type Course = {
   slug: string;
   title: string;
   description: string;
+  /** "public" ships to production; "private" (default) is development-only. */
+  status: CourseStatus;
   /** Optional cover art for the guide card, a path under `public/`. */
   cover?: string;
   lessons: LessonMeta[];
@@ -55,6 +79,7 @@ function readMeta(
 ): {
   title: string;
   description: string;
+  status: CourseStatus;
   cover?: string;
   sectionsOrder: string[];
 } {
@@ -64,12 +89,14 @@ function readMeta(
       const m = JSON.parse(fs.readFileSync(metaPath, "utf8")) as {
         title?: unknown;
         description?: unknown;
+        status?: unknown;
         cover?: unknown;
         sections?: unknown;
       };
       return {
         title: typeof m.title === "string" ? m.title : titleCase(slug),
         description: typeof m.description === "string" ? m.description : "",
+        status: m.status === "public" ? "public" : "private",
         cover:
           typeof m.cover === "string" && m.cover.trim()
             ? learnAssetDataUri(m.cover.trim()) ?? m.cover.trim()
@@ -82,7 +109,12 @@ function readMeta(
       /* fall through to defaults on malformed meta */
     }
   }
-  return { title: titleCase(slug), description: "", sectionsOrder: [] };
+  return {
+    title: titleCase(slug),
+    description: "",
+    status: "private",
+    sectionsOrder: [],
+  };
 }
 
 function parseLesson(dir: string, courseSlug: string, file: string): Lesson {
@@ -160,6 +192,7 @@ function buildCourse(slug: string): Course {
     slug,
     title: meta.title,
     description: meta.description,
+    status: meta.status,
     cover: meta.cover,
     lessons,
     sections,
@@ -168,13 +201,23 @@ function buildCourse(slug: string): Course {
   };
 }
 
+/**
+ * Whether a course may be shown in the current environment. The one gate every
+ * course consumer (listings, params, sitemap, search, exercises) goes through.
+ */
+export function isCourseVisible(slug: string): boolean {
+  const dir = path.join(COURSES_DIR, slug);
+  if (!fs.existsSync(dir)) return false;
+  return courseIsVisible(readMeta(dir, slug).status);
+}
+
 export function getAllCourses(): Course[] {
   if (!fs.existsSync(COURSES_DIR)) return [];
   return fs
     .readdirSync(COURSES_DIR, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => buildCourse(entry.name))
-    .filter((course) => course.lessonCount > 0)
+    .filter((course) => courseIsVisible(course.status) && course.lessonCount > 0)
     .sort((a, b) => a.title.localeCompare(b.title));
 }
 
@@ -182,7 +225,9 @@ export function getCourse(slug: string): Course | null {
   const dir = path.join(COURSES_DIR, slug);
   if (!fs.existsSync(dir)) return null;
   const course = buildCourse(slug);
-  return course.lessonCount > 0 ? course : null;
+  return courseIsVisible(course.status) && course.lessonCount > 0
+    ? course
+    : null;
 }
 
 export function getLessonWithContext(courseSlug: string, lessonSlug: string) {
@@ -216,7 +261,7 @@ export function getAllLessonsWithContent(): Lesson[] {
   if (!fs.existsSync(COURSES_DIR)) return [];
   return fs
     .readdirSync(COURSES_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
+    .filter((entry) => entry.isDirectory() && isCourseVisible(entry.name))
     .flatMap((entry) =>
       readLessons(path.join(COURSES_DIR, entry.name), entry.name)
     );

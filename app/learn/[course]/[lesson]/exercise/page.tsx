@@ -7,7 +7,7 @@ import {
   getAllExerciseParams,
   getLessonExercise,
 } from "@/lib/exercises";
-import { isLearnOff } from "@/lib/learn-visibility";
+import { guides } from "@/lib/site";
 import { ExerciseFocusChrome } from "@/components/exercises/exercise-focus-chrome";
 import { ExerciseRunner } from "@/components/exercises/exercise-runner";
 
@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: exerciseHref(course, lesson) },
     openGraph: {
       type: "article",
+      siteName: guides.name,
       title: `${exercise.title} · Exercise`,
       description: exercise.description,
       url: exerciseHref(course, lesson),
@@ -39,8 +40,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ExercisePage({ params }: Props) {
-  if (isLearnOff()) notFound();
-
   const { course, lesson } = await params;
   const ctx = getLessonWithContext(course, lesson);
   const exercise = getLessonExercise(course, lesson);

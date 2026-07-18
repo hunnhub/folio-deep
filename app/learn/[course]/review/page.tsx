@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCourse } from "@/lib/courses";
 import { getReviewDeck, getReviewableCourseSlugs } from "@/lib/review-deck";
-import { isLearnOff } from "@/lib/learn-visibility";
 import { ExerciseFocusChrome } from "@/components/exercises/exercise-focus-chrome";
 import { ReviewSession } from "@/components/review/review-session";
 
@@ -30,8 +29,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ReviewPage({ params }: Props) {
-  if (isLearnOff()) notFound();
-
   const { course } = await params;
   const data = getCourse(course);
   const deck = getReviewDeck(course);

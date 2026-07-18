@@ -8,8 +8,12 @@ import { CourseOverviewProgress } from "@/components/course-overview-progress";
 import { CourseTopicTracker } from "@/components/course-topic-tracker";
 import { ReviewEntry } from "@/components/review/review-entry";
 import { JsonLd } from "@/components/json-ld";
-import { site, absoluteUrl } from "@/lib/site";
-import { isLearnOff } from "@/lib/learn-visibility";
+import { guides } from "@/lib/site";
+import {
+  breadcrumbSchema,
+  courseSchema,
+  graph,
+} from "@/lib/structured-data";
 import { ArrowLeftIcon } from "@/components/learn-icons";
 
 export const dynamicParams = false;
@@ -30,7 +34,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: `/learn/${course}` },
     openGraph: {
       type: "website",
-      title: `${data.title} · ${site.name}`,
+      siteName: guides.name,
+      title: `${data.title} · ${guides.name}`,
       description: data.description,
       url: `/learn/${course}`,
     },
@@ -38,8 +43,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CoursePage({ params }: Props) {
-  if (isLearnOff()) notFound();
-
   const { course } = await params;
   const data = getCourse(course);
   if (!data) notFound();
@@ -48,31 +51,21 @@ export default async function CoursePage({ params }: Props) {
 
   let counter = 0;
 
-  const courseSchema = {
-    "@context": "https://schema.org",
-    "@type": "Course",
-    name: data.title,
-    description: data.description,
-    url: absoluteUrl(`/learn/${course}`),
-    provider: {
-      "@type": "Person",
-      name: site.author.name,
-      url: site.url,
-    },
-    hasCourseInstance: {
-      "@type": "CourseInstance",
-      courseMode: "online",
-      courseWorkload: `PT${data.totalReadingTime}M`,
-    },
-  };
-
   return (
     <div
       className={`mx-auto w-full px-4 sm:px-6 ${
         tracker ? "max-w-6xl" : "max-w-4xl"
       }`}
     >
-      <JsonLd data={courseSchema} />
+      <JsonLd
+        data={graph(
+          courseSchema(data),
+          breadcrumbSchema([
+            { name: guides.name, path: guides.path },
+            { name: data.title, path: `/learn/${course}` },
+          ])
+        )}
+      />
 
       <header className="grid gap-8 border-b border-line py-12 sm:py-20 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-12">
         <div className="min-w-0">
@@ -80,7 +73,7 @@ export default async function CoursePage({ params }: Props) {
             href="/learn"
             className="label inline-flex items-center gap-1.5 transition-colors hover:text-ink"
           >
-            <ArrowLeftIcon className="h-3.5 w-3.5" /> Learn
+            <ArrowLeftIcon className="h-3.5 w-3.5" /> All guides
           </Link>
           <h1 className="mt-6 break-words text-balance font-display text-3xl font-medium leading-tight tracking-tight sm:text-5xl">
             {data.title}

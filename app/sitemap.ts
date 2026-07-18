@@ -1,13 +1,12 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts, getAllTags, tagSlug } from "@/lib/posts";
 import { getAllCourses } from "@/lib/courses";
-import { isLearnDiscoverable } from "@/lib/learn-visibility";
 import { absoluteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
-  const includeLearn = isLearnDiscoverable();
-  const courses = includeLearn ? getAllCourses() : [];
+  // Already scoped to visible courses, so private guides never leak in here.
+  const courses = getAllCourses();
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -18,16 +17,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    ...(includeLearn
-      ? [
-          {
-            url: absoluteUrl("/learn"),
-            lastModified: now,
-            changeFrequency: "weekly" as const,
-            priority: 0.9,
-          },
-        ]
-      : []),
+    {
+      url: absoluteUrl("/learn"),
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
     { url: absoluteUrl("/about"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
   ];
 

@@ -4,7 +4,6 @@ import { getAllPosts } from "@/lib/posts";
 import { getAllCourses } from "@/lib/courses";
 import { site } from "@/lib/site";
 import { profile } from "@/lib/profile";
-import { isLearnDiscoverable } from "@/lib/learn-visibility";
 import { PostList } from "@/components/post-list";
 import { GuideCard } from "@/components/guide-card";
 import { TechBadge } from "@/components/tech-badge";
@@ -129,7 +128,7 @@ function ComsatsLogo() {
 export default function HomePage() {
   const posts = getAllPosts();
   const latest = posts.slice(0, 4);
-  const courses = isLearnDiscoverable() ? getAllCourses() : [];
+  const courses = getAllCourses();
 
   return (
     <>

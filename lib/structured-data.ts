@@ -1,6 +1,7 @@
-import { site, absoluteUrl } from "./site";
+import { site, guides, absoluteUrl } from "./site";
 import { profile } from "./profile";
 import type { Post } from "./posts";
+import type { Course, LessonMeta } from "./courses";
 import { toISODate } from "./format";
 
 /**
@@ -103,6 +104,13 @@ export function websiteSchema() {
     hasPart: [
       { "@id": `${absoluteUrl("/agent.md")}#document` },
       { "@id": `${absoluteUrl("/llms.txt")}#document` },
+      {
+        "@type": "CollectionPage",
+        "@id": `${absoluteUrl(guides.path)}#collection`,
+        url: absoluteUrl(guides.path),
+        name: guides.name,
+        description: guides.description,
+      },
     ],
   };
 }
@@ -202,6 +210,100 @@ export function blogPostingSchema(post: Post) {
     author: { "@id": personId },
     publisher: { "@id": personId },
     isPartOf: { "@id": websiteId },
+    mainEntityOfPage: url,
+  };
+}
+
+/**
+ * The Deepak Guides shelf as a CollectionPage holding an ItemList of Course
+ * entries. Built from whatever courses are visible, so production structured
+ * data only ever names published guides.
+ */
+export function guidesCollectionSchema(courses: Course[]) {
+  return {
+    "@type": "CollectionPage",
+    "@id": `${absoluteUrl(guides.path)}#collection`,
+    url: absoluteUrl(guides.path),
+    name: guides.name,
+    description: guides.description,
+    inLanguage: site.lang,
+    isPartOf: { "@id": websiteId },
+    publisher: { "@id": personId },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: courses.map((course, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "Course",
+          "@id": `${absoluteUrl(`${guides.path}/${course.slug}`)}#course`,
+          name: course.title,
+          description: course.description,
+          url: absoluteUrl(`${guides.path}/${course.slug}`),
+          provider: { "@id": personId },
+        },
+      })),
+    },
+  };
+}
+
+function courseId(slug: string) {
+  return `${absoluteUrl(`${guides.path}/${slug}`)}#course`;
+}
+
+/**
+ * One guide as a schema.org Course. The @id matches the ItemList entries in
+ * `guidesCollectionSchema`, so the shelf and the course page describe the same
+ * node. Guides are free and self-paced; the offer and course instance say so
+ * in the vocabulary Google's course markup expects.
+ */
+export function courseSchema(course: Course) {
+  const url = absoluteUrl(`${guides.path}/${course.slug}`);
+  return {
+    "@type": "Course",
+    "@id": courseId(course.slug),
+    name: course.title,
+    description: course.description,
+    url,
+    inLanguage: site.lang,
+    provider: { "@id": personId },
+    publisher: { "@id": personId },
+    isPartOf: { "@id": websiteId },
+    offers: { "@type": "Offer", category: "Free", price: 0, priceCurrency: "USD" },
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "online",
+      courseWorkload: `PT${course.totalReadingTime}M`,
+    },
+    mainEntityOfPage: url,
+  };
+}
+
+/**
+ * One lesson as an Article that is also a LearningResource, tied to its
+ * Course by @id so crawlers see the lessons as parts of one learning path.
+ */
+export function lessonSchema(
+  course: Course,
+  lesson: LessonMeta,
+  position: { index: number; total: number }
+) {
+  const url = absoluteUrl(`${guides.path}/${course.slug}/${lesson.slug}`);
+  return {
+    "@type": ["Article", "LearningResource"],
+    "@id": `${url}#lesson`,
+    headline: lesson.title,
+    name: lesson.title,
+    description:
+      lesson.description ??
+      `${lesson.title}, lesson ${position.index + 1} of ${position.total} in the ${course.title} guide.`,
+    url,
+    position: position.index + 1,
+    timeRequired: `PT${lesson.readingTime}M`,
+    inLanguage: site.lang,
+    author: { "@id": personId },
+    publisher: { "@id": personId },
+    isPartOf: { "@id": courseId(course.slug) },
     mainEntityOfPage: url,
   };
 }

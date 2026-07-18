@@ -2,7 +2,6 @@ import { getAllPosts, getAllTags, tagSlug } from "./posts";
 import { getAllCourses, getAllLessonsWithContent } from "./courses";
 import { collectHeadings } from "./markdown";
 import { profile } from "./profile";
-import { isLearnDiscoverable } from "./learn-visibility";
 
 /**
  * The site-wide search index: one flat list of small documents covering
@@ -11,9 +10,8 @@ import { isLearnDiscoverable } from "./learn-visibility";
  * `/search-index.json`; all matching happens in the browser so results cost
  * nothing but a lookup.
  *
- * Learn content is included only while the learn section is discoverable,
- * the same rule the primary nav follows, so a private build never lists
- * lesson titles in a public file.
+ * The course helpers only return visible guides, so a production build never
+ * lists a private course's lesson titles in a public file.
  */
 
 export type SearchDocType =
@@ -109,43 +107,41 @@ export function buildSearchIndex(): SearchDoc[] {
     });
   }
 
-  if (isLearnDiscoverable()) {
-    const courses = getAllCourses();
+  const courses = getAllCourses();
 
+  docs.push({
+    id: "page:learn",
+    type: "page",
+    title: "Deepak Guides",
+    href: "/learn",
+    context: "Guides: step-by-step paths through whole subjects",
+    keywords: "courses guides study lessons learning learn",
+  });
+
+  for (const course of courses) {
     docs.push({
-      id: "page:learn",
-      type: "page",
-      title: "Learn",
-      href: "/learn",
-      context: "Guides: step-by-step paths through whole subjects",
-      keywords: "courses guides study lessons learning",
+      id: `guide:${course.slug}`,
+      type: "guide",
+      title: course.title,
+      href: `/learn/${course.slug}`,
+      context: clip(course.description, 90),
+      keywords: `guide course ${course.lessonCount} lessons`,
     });
+  }
 
-    for (const course of courses) {
-      docs.push({
-        id: `guide:${course.slug}`,
-        type: "guide",
-        title: course.title,
-        href: `/learn/${course.slug}`,
-        context: clip(course.description, 90),
-        keywords: `guide course ${course.lessonCount} lessons`,
-      });
-    }
-
-    const courseTitles = new Map(courses.map((c) => [c.slug, c.title]));
-    for (const lesson of getAllLessonsWithContent()) {
-      const headingText = collectHeadings(lesson.content)
-        .map((h) => h.text)
-        .join(" ");
-      docs.push({
-        id: `lesson:${lesson.courseSlug}/${lesson.slug}`,
-        type: "lesson",
-        title: lesson.title,
-        href: `/learn/${lesson.courseSlug}/${lesson.slug}`,
-        context: `${courseTitles.get(lesson.courseSlug) ?? lesson.courseSlug} · ${lesson.section}`,
-        keywords: [lesson.description ?? "", headingText].join(" ").trim(),
-      });
-    }
+  const courseTitles = new Map(courses.map((c) => [c.slug, c.title]));
+  for (const lesson of getAllLessonsWithContent()) {
+    const headingText = collectHeadings(lesson.content)
+      .map((h) => h.text)
+      .join(" ");
+    docs.push({
+      id: `lesson:${lesson.courseSlug}/${lesson.slug}`,
+      type: "lesson",
+      title: lesson.title,
+      href: `/learn/${lesson.courseSlug}/${lesson.slug}`,
+      context: `${courseTitles.get(lesson.courseSlug) ?? lesson.courseSlug} · ${lesson.section}`,
+      keywords: [lesson.description ?? "", headingText].join(" ").trim(),
+    });
   }
 
   for (const project of profile.projects) {

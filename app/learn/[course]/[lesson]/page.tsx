@@ -6,7 +6,13 @@ import {
 } from "@/lib/courses";
 import { renderMarkdown, collectHeadings } from "@/lib/markdown";
 import { exerciseHref, getLessonExerciseSummary } from "@/lib/exercises";
-import { isLearnOff } from "@/lib/learn-visibility";
+import { guides } from "@/lib/site";
+import {
+  breadcrumbSchema,
+  graph,
+  lessonSchema,
+} from "@/lib/structured-data";
+import { JsonLd } from "@/components/json-ld";
 import { CourseSidebar } from "@/components/course-sidebar";
 import { CourseNavDrawer } from "@/components/course-nav-drawer";
 import { CourseLessonShell } from "@/components/course-lesson-shell";
@@ -43,6 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: url },
     openGraph: {
       type: "article",
+      siteName: guides.name,
       title: `${ctx.lesson.title} · ${ctx.course.title}`,
       description,
       url,
@@ -51,8 +58,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function LessonPage({ params }: Props) {
-  if (isLearnOff()) notFound();
-
   const { course, lesson } = await params;
   const ctx = getLessonWithContext(course, lesson);
   if (!ctx) notFound();
@@ -89,6 +94,16 @@ export default async function LessonPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={graph(
+          lessonSchema(data, current, { index, total }),
+          breadcrumbSchema([
+            { name: guides.name, path: guides.path },
+            { name: data.title, path: `/learn/${course}` },
+            { name: current.title, path: `/learn/${course}/${lesson}` },
+          ])
+        )}
+      />
       <ReadingProgress />
 
       <CourseNavDrawer position={{ index, total }}>

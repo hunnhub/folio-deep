@@ -1,4 +1,3 @@
-import { isLearnDiscoverable } from "./learn-visibility";
 import { site } from "./site";
 
 export type NavItem = {
@@ -7,9 +6,5 @@ export type NavItem = {
 };
 
 export function getPrimaryNav(): NavItem[] {
-  const nav: NavItem[] = [...site.nav];
-
-  return isLearnDiscoverable()
-    ? [{ href: "/learn", label: "Learn" }, ...nav]
-    : nav;
+  return [{ href: "/learn", label: "Learn" }, ...site.nav];
 }

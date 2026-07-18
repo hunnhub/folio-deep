@@ -7,7 +7,19 @@ import { ArrowRightIcon } from "@/components/learn-icons";
  * Learn index and the home page. Course covers can be private data URLs, so a
  * plain <img> is the right tool here. When a guide has no cover, a quiet
  * placeholder stands in.
+ *
+ * Private courses only render in environments that show them (development, or
+ * a production build with LEARN_SHOW_PRIVATE_COURSES set), so the status chip
+ * doubles as a reminder of what a deploy would leave out.
  */
+function PrivateChip() {
+  return (
+    <span className="label absolute left-3 top-3 z-10 rounded-full border border-line-strong bg-paper/90 px-2.5 py-1 text-[0.6rem] text-ink">
+      Private
+    </span>
+  );
+}
+
 export function GuideCard({
   course,
   headingLevel = "h2",
@@ -26,7 +38,8 @@ export function GuideCard({
         className="group grid overflow-hidden rounded-xl border border-line bg-paper transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:bg-surface/20 hover:shadow-[0_14px_34px_rgba(31,30,27,0.07)]"
       >
         <div className="p-3 pb-0">
-          <div className="aspect-[2.05/1] w-full overflow-hidden rounded-lg border border-line bg-surface">
+          <div className="relative aspect-[2.05/1] w-full overflow-hidden rounded-lg border border-line bg-surface">
+            {course.status === "private" && <PrivateChip />}
             {course.cover ? (
               // eslint-disable-next-line @next/next/no-img-element -- static SVG plate; next/image blocks SVG and offers no benefit here
               <img
@@ -78,7 +91,8 @@ export function GuideCard({
       href={`/learn/${course.slug}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-line transition-colors hover:border-line-strong"
     >
-      <div className="aspect-[16/9] w-full overflow-hidden border-b border-line bg-surface">
+      <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-line bg-surface">
+        {course.status === "private" && <PrivateChip />}
         {course.cover ? (
           // eslint-disable-next-line @next/next/no-img-element -- static SVG plate; next/image blocks SVG and offers no benefit here
           <img

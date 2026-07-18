@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { isCourseVisible } from "./courses";
 import type {
   ExerciseOption,
   ExerciseGlossaryTerm,
@@ -336,7 +337,12 @@ export function getAllExerciseParams(): {
 
   return fs
     .readdirSync(COURSES_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && isSafeSlug(entry.name))
+    .filter(
+      (entry) =>
+        entry.isDirectory() &&
+        isSafeSlug(entry.name) &&
+        isCourseVisible(entry.name)
+    )
     .flatMap((entry) => {
       const exercisesDir = path.join(COURSES_DIR, entry.name, "exercises");
       if (!fs.existsSync(exercisesDir)) return [];
