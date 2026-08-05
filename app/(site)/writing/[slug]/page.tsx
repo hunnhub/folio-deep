@@ -14,6 +14,7 @@ import { TableOfContents } from "@/components/table-of-contents";
 import { ReadingProgress } from "@/components/reading-progress";
 import { CodeCopyEnhancer } from "@/components/code-copy";
 import { MermaidDiagrams } from "@/components/mermaid-diagrams";
+import { ArticleMediaViewer } from "@/components/article-media-viewer";
 import { ArticleHighlighter } from "@/components/article-highlighter";
 import { JsonLd } from "@/components/json-ld";
 import {
@@ -137,6 +138,7 @@ export default async function PostPage({ params }: Props) {
             />
             <CodeCopyEnhancer />
             <MermaidDiagrams />
+            <ArticleMediaViewer />
             <ArticleHighlighter storageKey={`writing/${slug}`} />
 
             {/* Sign-off */}

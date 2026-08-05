@@ -51,6 +51,8 @@ const EXCEPT = [
   ".lesson-check",
   ".voice-practice",
   ".lesson-figure",
+  ".article-media-frame",
+  ".article-media-open",
 ];
 
 function canSpeakSelection(text: string) {

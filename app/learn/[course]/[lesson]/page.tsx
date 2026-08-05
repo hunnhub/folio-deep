@@ -21,6 +21,7 @@ import { LessonPager } from "@/components/lesson-pager";
 import { ExerciseLaunchCard } from "@/components/exercises/exercise-launch-card";
 import { CodeCopyEnhancer } from "@/components/code-copy";
 import { MermaidDiagrams } from "@/components/mermaid-diagrams";
+import { ArticleMediaViewer } from "@/components/article-media-viewer";
 import { ReadingProgress } from "@/components/reading-progress";
 import { ArticleHighlighter } from "@/components/article-highlighter";
 import { RecallRevealEnhancer } from "@/components/recall-reveal";
@@ -145,6 +146,7 @@ export default async function LessonPage({ params }: Props) {
             />
             <CodeCopyEnhancer />
             <MermaidDiagrams />
+            <ArticleMediaViewer />
             <RecallRevealEnhancer />
             <LessonCheckEnhancer />
             <PronunciationPracticeEnhancer glossary={exercise?.glossary ?? []} />
