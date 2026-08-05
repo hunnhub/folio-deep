@@ -1770,7 +1770,7 @@ figure[data-rehype-pretty-code-figure]:hover .code-copy,
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: 100%;
+  max-height: min(calc(92dvh - 10.75rem), 49.25rem);
   object-fit: contain;
   border: 0;
   border-radius: 8px;
@@ -1822,6 +1822,10 @@ figure[data-rehype-pretty-code-figure]:hover .code-copy,
 
   .article-media-viewer__stage {
     padding-inline: max(0.65rem, env(safe-area-inset-left));
+  }
+
+  .article-media-viewer__image {
+    max-height: calc(100dvh - 9rem);
   }
 }
 
