@@ -95,6 +95,15 @@ type VoicePracticeBlock = {
   accepted: string[];
 };
 
+type LessonFigureBlock = {
+  src: string;
+  alt: string;
+  caption?: string;
+  width: number;
+  height: number;
+  tone: "brick" | "gold" | "green" | "blue";
+};
+
 function text(value: string): ElementContent {
   return { type: "text", value };
 }
@@ -109,6 +118,90 @@ function element(
 
 function stringValue(value: unknown): string | null {
   return typeof value === "string" && value.trim() ? value.trim() : null;
+}
+
+function figureDimension(value: unknown): number | null {
+  if (typeof value !== "number" || !Number.isInteger(value)) return null;
+  return value >= 1 && value <= 4096 ? value : null;
+}
+
+function lessonFigureFromSource(source: string, count: number): Element | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(source);
+  } catch {
+    return null;
+  }
+
+  if (!parsed || typeof parsed !== "object") return null;
+
+  const record = parsed as Record<string, unknown>;
+  const src = stringValue(record.src);
+  const alt = stringValue(record.alt);
+  const width = figureDimension(record.width);
+  const height = figureDimension(record.height);
+
+  // Lesson figures are trusted project assets, never remote or data URLs.
+  if (
+    !src ||
+    !src.startsWith("/learn-assets/") ||
+    !/^\/[a-z0-9/_-]+\.(?:avif|jpe?g|png|webp)$/i.test(src) ||
+    !alt ||
+    !width ||
+    !height
+  ) {
+    return null;
+  }
+
+  const caption = stringValue(record.caption) ?? undefined;
+  const toneValue = stringValue(record.tone);
+  const tone: LessonFigureBlock["tone"] =
+    toneValue === "gold" ||
+    toneValue === "green" ||
+    toneValue === "blue"
+      ? toneValue
+      : "brick";
+  const captionId = caption ? `lesson-figure-caption-${count}` : undefined;
+  const figure: LessonFigureBlock = {
+    src,
+    alt,
+    caption,
+    width,
+    height,
+    tone,
+  };
+
+  return element(
+    "figure",
+    {
+      className: ["lesson-figure", `lesson-figure--${figure.tone}`],
+    },
+    [
+      element(
+        "img",
+        {
+          className: ["lesson-figure__image"],
+          src: figure.src,
+          alt: figure.alt,
+          width: figure.width,
+          height: figure.height,
+          loading: "lazy",
+          decoding: "async",
+          ...(captionId ? { "aria-describedby": captionId } : {}),
+        },
+        []
+      ),
+      ...(figure.caption
+        ? [
+            element(
+              "figcaption",
+              { id: captionId, className: ["lesson-figure__caption"] },
+              [text(figure.caption)]
+            ),
+          ]
+        : []),
+    ]
+  );
 }
 
 function normalizeLessonCheckOption(
@@ -565,6 +658,40 @@ function rehypeVoicePractices() {
   };
 }
 
+/**
+ * Turn ```lesson-figure fences into accessible, layout-stable lesson art.
+ * Images stay as versioned static assets so the browser can cache and lazy-load
+ * them instead of receiving large image data inside the lesson HTML.
+ */
+function rehypeLessonFigures() {
+  return (tree: HastRoot) => {
+    let count = 0;
+
+    visit(tree, "element", (node: Element, index, parent) => {
+      if (node.tagName !== "pre" || !parent || typeof index !== "number") return;
+
+      const code = node.children.find(
+        (child): child is Element =>
+          child.type === "element" && child.tagName === "code"
+      );
+      if (!code) return;
+
+      const className = code.properties?.className;
+      const classes = Array.isArray(className) ? className.map(String) : [];
+      if (!classes.includes("language-lesson-figure")) return;
+
+      const source = code.children
+        .map((child) => (child.type === "text" ? child.value : ""))
+        .join("");
+      const figure = lessonFigureFromSource(source, count);
+      if (!figure) return;
+
+      count += 1;
+      parent.children[index] = figure;
+    });
+  };
+}
+
 function rehypeInlineLearnAssets() {
   return (tree: HastRoot) => {
     visit(tree, "element", (node: Element) => {
@@ -708,6 +835,7 @@ const processor = unified()
   .use(rehypeMermaid)
   .use(rehypeLessonChecks)
   .use(rehypeVoicePractices)
+  .use(rehypeLessonFigures)
   .use(rehypeInlineLearnAssets)
   .use(rehypeRecallReveals)
   .use(rehypeWrapTables)

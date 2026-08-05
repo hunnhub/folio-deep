@@ -50,6 +50,7 @@ const EXCEPT = [
   ".recall-reveal",
   ".lesson-check",
   ".voice-practice",
+  ".lesson-figure",
 ];
 
 function canSpeakSelection(text: string) {

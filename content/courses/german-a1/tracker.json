@@ -557,14 +557,17 @@
         },
         {
           "id": "past-time-war-hatte-perfect",
-          "title": "Talking about the past: war, hatte, and basic Perfekt",
-          "description": "Say a few useful things about yesterday and completed everyday actions without moving beyond A1 scope.",
-          "status": "Planned.",
+          "title": "Perfekt: talking about the past",
+          "description": "Talk about yesterday and completed everyday events with haben or sein, a useful past participle, war, and hatte.",
+          "href": "/learn/german-a1/26-perfekt-past-tense",
+          "status": "Lesson and exercise ready.",
           "objectives": [
-            "Use war and hatte in short personal statements.",
-            "Build basic Perfekt sentences with haben or sein and a high-frequency past participle.",
-            "Put the past participle at the end of a simple main clause.",
-            "Ask and answer short questions about yesterday, a trip, or a completed activity."
+            "Build a complete Perfekt sentence with a conjugated form of haben or sein and a past participle.",
+            "Form regular participles and recognize common irregular, -ieren, inseparable-prefix, and separable-verb patterns.",
+            "Choose haben for most activities and sein for frequent movement, change-of-state, bleiben, and sein verbs.",
+            "Keep the helper in position 2 and the past participle at the end of a simple statement.",
+            "Ask and answer short questions about yesterday, study, food, travel, and completed everyday activities.",
+            "Use war and hatte in short personal past descriptions."
           ]
         }
       ]

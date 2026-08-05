@@ -392,6 +392,64 @@
   word-break: break-word;
 }
 
+/* Reusable, optimized teaching art emitted from ```lesson-figure blocks. */
+.prose .lesson-figure {
+  --lesson-figure-accent: var(--accent);
+  overflow: hidden;
+  margin: 2em 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--surface) 62%, var(--paper));
+  box-shadow: 0 16px 40px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.prose .lesson-figure--gold {
+  --lesson-figure-accent: #b37a16;
+}
+
+.prose .lesson-figure--green {
+  --lesson-figure-accent: #397454;
+}
+
+.prose .lesson-figure--blue {
+  --lesson-figure-accent: #376f8d;
+}
+
+.prose .lesson-figure__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  background-color: #f4eddd;
+}
+
+.prose .lesson-figure__caption {
+  margin: 0;
+  border-top: 3px solid var(--lesson-figure-accent);
+  padding: 0.82rem 1rem 0.9rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+@media (max-width: 540px) {
+  .prose .lesson-figure {
+    border-radius: 9px;
+  }
+
+  .prose .lesson-figure__caption {
+    padding-inline: 0.82rem;
+  }
+}
+
+@media print {
+  .prose .lesson-figure {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}
+
 /* Recall reveals for lesson answers that should be tried from memory first. */
 .prose .recall-reveal {
   display: inline-flex;
