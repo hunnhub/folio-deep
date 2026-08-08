@@ -1,0 +1,680 @@
+{
+  "title": "Dative Case and Articles Practice",
+  "description": "A focused A1 practice set for dative receivers, definite and indefinite articles, plural -n, common verbs, prepositions, contractions, and simple place phrases.",
+  "level": "A1",
+  "estimatedMinutes": 18,
+  "timeLimitMinutes": 15,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original beginner practice based on the lesson's A1 dative patterns; no exam or textbook questions were copied."
+  ],
+  "glossary": [
+    { "term": "Dativ", "meaning": "dative case; often marks a receiver or follows certain verbs and prepositions" },
+    { "term": "Wem?", "meaning": "to whom?; the question used for a dative person or thing" },
+    { "term": "schenken", "meaning": "to give as a gift" },
+    { "term": "zeigen", "meaning": "to show" },
+    { "term": "schicken", "meaning": "to send" },
+    { "term": "helfen", "meaning": "to help; this verb uses the dative" },
+    { "term": "danken", "meaning": "to thank; this verb uses the dative" },
+    { "term": "gehören", "meaning": "to belong to; the owner is dative" },
+    { "term": "Nachricht", "meaning": "message" },
+    { "term": "Nachbar", "meaning": "male neighbor" },
+    { "term": "Nachbarn", "meaning": "neighbors, or the changed singular form of Nachbar in some cases" },
+    { "term": "Ärztin", "meaning": "female doctor" },
+    { "term": "Apotheke", "meaning": "pharmacy" },
+    { "term": "Bahnhof", "meaning": "train station" }
+  ],
+  "questions": [
+    {
+      "id": "q01-find-receiver",
+      "type": "single-choice",
+      "skill": "Case roles",
+      "title": "Find the dative receiver",
+      "context": "Die Frau gibt dem Kind einen Apfel.",
+      "prompt": "Which phrase names the receiver?",
+      "options": [
+        {
+          "id": "a",
+          "text": "die Frau",
+          "feedback": "Die Frau does the giving, so it is the nominative subject."
+        },
+        {
+          "id": "b",
+          "text": "dem Kind",
+          "feedback": "Correct. The child receives the apple, so dem Kind is dative."
+        },
+        {
+          "id": "c",
+          "text": "einen Apfel",
+          "feedback": "Einen Apfel is the thing given, so it is the accusative direct object."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Ask Wem? — to whom? The answer is dem Kind, the dative receiver."
+    },
+    {
+      "id": "q02-sort-definite-articles",
+      "type": "sort",
+      "skill": "Definite dative articles",
+      "title": "Sort the dative noun phrases",
+      "context": "Use each noun's gender and number.",
+      "prompt": "Put each noun under its dative definite article.",
+      "buckets": [
+        { "id": "dem", "label": "dem" },
+        { "id": "der", "label": "der" },
+        { "id": "den", "label": "den + plural" }
+      ],
+      "items": [
+        { "id": "mann", "text": "Mann", "bucketId": "dem", "note": "der Mann is masculine." },
+        { "id": "freund", "text": "Freund", "bucketId": "dem", "note": "der Freund is masculine." },
+        { "id": "frau", "text": "Frau", "bucketId": "der", "note": "die Frau is feminine." },
+        { "id": "lehrerin", "text": "Lehrerin", "bucketId": "der", "note": "die Lehrerin is feminine." },
+        { "id": "kind", "text": "Kind", "bucketId": "dem", "note": "das Kind is neuter." },
+        { "id": "auto", "text": "Auto", "bucketId": "dem", "note": "das Auto is neuter." },
+        { "id": "kinder", "text": "Kindern", "bucketId": "den", "note": "Dative plural Kinder adds -n." },
+        { "id": "freunde", "text": "Freunden", "bucketId": "den", "note": "Dative plural Freunde adds -n." }
+      ],
+      "explanation": "Definite dative uses dem for masculine and neuter, der for feminine, and den for plural."
+    },
+    {
+      "id": "q03-dem-mann",
+      "type": "single-choice",
+      "skill": "Masculine dative",
+      "title": "Show the man the photo",
+      "context": "The man receives the information.",
+      "prompt": "Ich zeige ___ Mann das Foto.",
+      "options": [
+        {
+          "id": "a",
+          "text": "der",
+          "feedback": "Der is masculine nominative. The man is the receiver here."
+        },
+        {
+          "id": "b",
+          "text": "den",
+          "feedback": "Den is masculine accusative or dative plural, not masculine singular dative."
+        },
+        {
+          "id": "c",
+          "text": "dem",
+          "feedback": "Correct. Masculine singular dative uses dem."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Der Mann becomes dem Mann when he is the dative receiver."
+    },
+    {
+      "id": "q04-der-frau",
+      "type": "fill-blank",
+      "skill": "Feminine dative",
+      "title": "Help the woman",
+      "context": "Helfen requires a dative person.",
+      "prompt": "Wir helfen ___ Frau.",
+      "placeholder": "article",
+      "acceptedAnswers": ["der"],
+      "explanation": "Die Frau becomes der Frau in the dative."
+    },
+    {
+      "id": "q05-dem-kind",
+      "type": "single-choice",
+      "skill": "Neuter dative",
+      "title": "Give the child water",
+      "context": "Das Kind receives the water.",
+      "prompt": "Sie gibt ___ Kind Wasser.",
+      "options": [
+        {
+          "id": "a",
+          "text": "das",
+          "feedback": "Das is nominative or accusative neuter. The child is dative here."
+        },
+        {
+          "id": "b",
+          "text": "dem",
+          "feedback": "Correct. Neuter singular dative uses dem."
+        },
+        {
+          "id": "c",
+          "text": "der",
+          "feedback": "Der is feminine dative, but Kind is neuter."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Das Kind changes to dem Kind as the dative receiver."
+    },
+    {
+      "id": "q06-plural-kindern",
+      "type": "fill-blank",
+      "skill": "Dative plural -n",
+      "title": "Add the plural ending",
+      "context": "The teacher is speaking with the children.",
+      "prompt": "Die Lehrerin spricht mit den ___.",
+      "placeholder": "Kinder in dative plural",
+      "acceptedAnswers": ["Kindern"],
+      "explanation": "Dative plural uses den Kindern: Kinder adds -n."
+    },
+    {
+      "id": "q07-plural-forms",
+      "type": "multi-choice",
+      "skill": "Dative plural forms",
+      "title": "Choose the correct plural phrases",
+      "context": "Some plural nouns add -n; forms already ending in -n, -en, or -s do not add another ending.",
+      "prompt": "Select every correct dative plural phrase.",
+      "options": [
+        {
+          "id": "a",
+          "text": "mit den Freunden",
+          "feedback": "Correct. Freunde adds -n in the dative plural."
+        },
+        {
+          "id": "b",
+          "text": "bei den Frauen",
+          "feedback": "Correct. Frauen already ends in -en, so it needs no extra ending."
+        },
+        {
+          "id": "c",
+          "text": "mit den Autos",
+          "feedback": "Correct. Plurals ending in -s normally keep that ending."
+        },
+        {
+          "id": "d",
+          "text": "von den Lehrer",
+          "feedback": "Lehrer needs -n in dative plural: von den Lehrern."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Use den plus the dative plural noun: Freunden, Frauen, Autos, but Lehrern."
+    },
+    {
+      "id": "q08-match-indefinite",
+      "type": "matching",
+      "skill": "Indefinite dative articles",
+      "title": "Match a receiver to the article",
+      "context": "Use einem for masculine and neuter, and einer for feminine.",
+      "prompt": "Match each starting phrase to its dative form.",
+      "pairs": [
+        { "id": "p1", "left": "ein Mann", "right": "einem Mann", "feedback": "Masculine dative uses einem." },
+        { "id": "p2", "left": "eine Frau", "right": "einer Frau", "feedback": "Feminine dative uses einer." },
+        { "id": "p3", "left": "ein Kind", "right": "einem Kind", "feedback": "Neuter dative uses einem." },
+        { "id": "p4", "left": "eine Freundin", "right": "einer Freundin", "feedback": "Freundin is feminine, so use einer." }
+      ],
+      "explanation": "The dative indefinite set is einem, einer, einem."
+    },
+    {
+      "id": "q09-possessive-friend",
+      "type": "single-choice",
+      "skill": "Dative ein-word endings",
+      "title": "Help my friend",
+      "context": "Mein follows the same dative endings as ein.",
+      "prompt": "Ich helfe ___ Freundin.",
+      "options": [
+        {
+          "id": "a",
+          "text": "meine",
+          "feedback": "Meine is feminine nominative or accusative. Helfen requires dative."
+        },
+        {
+          "id": "b",
+          "text": "meiner",
+          "feedback": "Correct. Feminine dative ein-words end in -er."
+        },
+        {
+          "id": "c",
+          "text": "meinem",
+          "feedback": "Meinem is masculine or neuter dative, but Freundin is feminine."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Die Freundin is feminine, so my friend in dative is meiner Freundin."
+    },
+    {
+      "id": "q10-match-case-jobs",
+      "type": "matching",
+      "skill": "Nominative, accusative, and dative",
+      "title": "Match each phrase to its job",
+      "context": "Der Vater gibt dem Kind den Ball.",
+      "prompt": "Match the phrase to its role in the sentence.",
+      "pairs": [
+        { "id": "p1", "left": "der Vater", "right": "doer — nominative", "feedback": "The father does the giving." },
+        { "id": "p2", "left": "dem Kind", "right": "receiver — dative", "feedback": "The child receives the ball." },
+        { "id": "p3", "left": "den Ball", "right": "thing given — accusative", "feedback": "The ball is the thing transferred." }
+      ],
+      "explanation": "A giving sentence can show all three cases: doer, receiver, and thing given."
+    },
+    {
+      "id": "q11-verb-case-contrast",
+      "type": "multi-choice",
+      "skill": "Dative and accusative verbs",
+      "title": "Choose the correct case after each verb",
+      "context": "Sehen and fragen take an accusative person; helfen and danken take a dative person.",
+      "prompt": "Select every grammatically correct sentence.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich sehe den Mann.",
+          "feedback": "Correct. Sehen takes an accusative direct object."
+        },
+        {
+          "id": "b",
+          "text": "Ich helfe dem Mann.",
+          "feedback": "Correct. Helfen requires dative."
+        },
+        {
+          "id": "c",
+          "text": "Wir danken der Lehrerin.",
+          "feedback": "Correct. Danken requires dative, and Lehrerin is feminine."
+        },
+        {
+          "id": "d",
+          "text": "Wir fragen dem Lehrer.",
+          "feedback": "Fragen takes accusative: Wir fragen den Lehrer."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Learn common verbs with their case: jemanden sehen/fragen, but jemandem helfen/danken."
+    },
+    {
+      "id": "q12-dative-prepositions",
+      "type": "multi-choice",
+      "skill": "Dative prepositions",
+      "title": "Find the correct everyday chunks",
+      "context": "Mit, bei, von, and zu require dative.",
+      "prompt": "Select every correct phrase.",
+      "options": [
+        {
+          "id": "a",
+          "text": "mit dem Bus",
+          "feedback": "Correct. Mit requires dative, and Bus is masculine."
+        },
+        {
+          "id": "b",
+          "text": "bei der Ärztin",
+          "feedback": "Correct. Bei requires dative, and Ärztin is feminine."
+        },
+        {
+          "id": "c",
+          "text": "von einem Freund",
+          "feedback": "Correct. Von requires dative, and Freund is masculine."
+        },
+        {
+          "id": "d",
+          "text": "zu eine Party",
+          "feedback": "Zu requires dative. Feminine eine becomes einer: zu einer Party."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "After dative prepositions, choose the dative article: dem, der, einem, or einer."
+    },
+    {
+      "id": "q13-match-contractions",
+      "type": "matching",
+      "skill": "Dative contractions",
+      "title": "Open the contractions",
+      "context": "A preposition and dative article often join into one word.",
+      "prompt": "Match each common contraction to its full form.",
+      "pairs": [
+        { "id": "p1", "left": "zum", "right": "zu dem", "feedback": "Zum contains masculine or neuter dem." },
+        { "id": "p2", "left": "zur", "right": "zu der", "feedback": "Zur contains feminine der." },
+        { "id": "p3", "left": "beim", "right": "bei dem", "feedback": "Beim contains dem." },
+        { "id": "p4", "left": "im", "right": "in dem", "feedback": "Im contains dem." }
+      ],
+      "explanation": "These contractions still contain a dative article: zum, zur, beim, and im."
+    },
+    {
+      "id": "q14-location-wo",
+      "type": "single-choice",
+      "skill": "Dative location",
+      "title": "Say where the book is",
+      "context": "Wo? asks for a location, not a destination.",
+      "prompt": "Das Buch liegt ___ Tisch.",
+      "options": [
+        {
+          "id": "a",
+          "text": "auf dem",
+          "feedback": "Correct. A location with auf uses dative: auf dem Tisch."
+        },
+        {
+          "id": "b",
+          "text": "auf den",
+          "feedback": "Auf den Tisch normally answers Wohin? with movement toward the table."
+        },
+        {
+          "id": "c",
+          "text": "mit dem",
+          "feedback": "Mit dem Tisch means with the table, not on the table."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The book is already at a location, so use auf dem Tisch."
+    },
+    {
+      "id": "q15-dative-adjective",
+      "type": "single-choice",
+      "skill": "Adjectives in dative phrases",
+      "title": "Add the adjective ending",
+      "context": "After a dative article, the beginner adjective pattern is -en.",
+      "prompt": "Ich spreche mit dem ___ Nachbarn.",
+      "options": [
+        {
+          "id": "a",
+          "text": "nett",
+          "feedback": "An adjective before the noun needs an ending here."
+        },
+        {
+          "id": "b",
+          "text": "nette",
+          "feedback": "After the dative article dem, use the adjective ending -en."
+        },
+        {
+          "id": "c",
+          "text": "netten",
+          "feedback": "Correct. The phrase is mit dem netten Nachbarn."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "A common dative phrase with an article uses adjective ending -en: dem netten Nachbarn."
+    },
+    {
+      "id": "q16-wem-answer",
+      "type": "single-choice",
+      "skill": "Wem questions",
+      "title": "Answer the dative question",
+      "context": "Wem gibst du die Karte?",
+      "prompt": "Which short answer fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Einer Freundin.",
+          "feedback": "Correct. Wem asks for dative, and Freundin is feminine: einer Freundin."
+        },
+        {
+          "id": "b",
+          "text": "Eine Freundin.",
+          "feedback": "Eine Freundin is nominative or accusative. The question Wem? needs dative."
+        },
+        {
+          "id": "c",
+          "text": "Einen Freund.",
+          "feedback": "Einen Freund is masculine accusative. A masculine dative answer would be einem Freund."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Wem? is answered with a dative phrase: einer Freundin."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2: Family and classroom",
+      "description": "Fresh receiver, article, plural, and case-choice practice with family and school vocabulary.",
+      "questions": [
+        {
+          "id": "v2-q01-receiver",
+          "type": "single-choice",
+          "skill": "Case roles",
+          "title": "Find who receives the book",
+          "context": "Der Lehrer gibt der Schülerin ein Buch.",
+          "prompt": "Which phrase is dative?",
+          "options": [
+            { "id": "a", "text": "der Lehrer", "feedback": "The teacher does the giving, so this is nominative." },
+            { "id": "b", "text": "der Schülerin", "feedback": "Correct. The student receives the book." },
+            { "id": "c", "text": "ein Buch", "feedback": "The book is the thing given, so it is accusative." }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Wem gibt der Lehrer ein Buch? Der Schülerin."
+        },
+        {
+          "id": "v2-q02-father",
+          "type": "fill-blank",
+          "skill": "Possessive dative",
+          "title": "Write to my father",
+          "context": "Mein follows the ein-word dative endings.",
+          "prompt": "Ich schreibe ___ Vater eine E-Mail.",
+          "placeholder": "mein in dative",
+          "acceptedAnswers": ["meinem"],
+          "explanation": "Vater is masculine, so dative my is meinem Vater."
+        },
+        {
+          "id": "v2-q03-grandmother",
+          "type": "single-choice",
+          "skill": "Feminine dative",
+          "title": "Bring Grandma tea",
+          "context": "Die Oma receives the tea.",
+          "prompt": "Wir bringen ___ Oma Tee.",
+          "options": [
+            { "id": "a", "text": "die", "feedback": "Die is nominative or accusative feminine, not dative." },
+            { "id": "b", "text": "der", "feedback": "Correct. Feminine dative uses der." },
+            { "id": "c", "text": "dem", "feedback": "Dem is masculine or neuter dative." }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Die Oma becomes der Oma as the receiver."
+        },
+        {
+          "id": "v2-q04-students-plural",
+          "type": "fill-blank",
+          "skill": "Dative plural -n",
+          "title": "Thank the students",
+          "context": "Die Schüler is plural.",
+          "prompt": "Die Lehrerin dankt den ___.",
+          "placeholder": "Schüler in dative plural",
+          "acceptedAnswers": ["Schülern"],
+          "explanation": "Schüler adds -n in the dative plural: den Schülern."
+        },
+        {
+          "id": "v2-q05-match-articles",
+          "type": "matching",
+          "skill": "Dative article changes",
+          "title": "Match the article change",
+          "context": "Move each definite article into dative.",
+          "prompt": "Match the starting phrase to its dative phrase.",
+          "pairs": [
+            { "id": "p1", "left": "der Bruder", "right": "dem Bruder", "feedback": "Masculine dative uses dem." },
+            { "id": "p2", "left": "die Mutter", "right": "der Mutter", "feedback": "Feminine dative uses der." },
+            { "id": "p3", "left": "das Baby", "right": "dem Baby", "feedback": "Neuter dative uses dem." },
+            { "id": "p4", "left": "die Eltern", "right": "den Eltern", "feedback": "Plural dative uses den; Eltern already ends in -n." }
+          ],
+          "explanation": "The definite dative pattern is dem, der, dem, den."
+        },
+        {
+          "id": "v2-q06-case-verbs",
+          "type": "multi-choice",
+          "skill": "Verb case",
+          "title": "Choose correct family sentences",
+          "context": "Helfen and danken use dative; sehen uses accusative.",
+          "prompt": "Select every correct sentence.",
+          "options": [
+            { "id": "a", "text": "Ich helfe meiner Mutter.", "feedback": "Correct. Helfen uses dative; feminine mein becomes meiner." },
+            { "id": "b", "text": "Wir sehen unserem Bruder.", "feedback": "Sehen takes accusative: unseren Bruder." },
+            { "id": "c", "text": "Sie dankt ihrem Vater.", "feedback": "Correct. Danken uses dative; masculine ihr becomes ihrem." },
+            { "id": "d", "text": "Er fragt seinem Sohn.", "feedback": "Fragen takes accusative: seinen Sohn." }
+          ],
+          "correctOptionIds": ["a", "c"],
+          "explanation": "Choose dative after helfen and danken, but accusative after sehen and fragen."
+        },
+        {
+          "id": "v2-q07-preposition",
+          "type": "single-choice",
+          "skill": "Dative prepositions",
+          "title": "Travel with the children",
+          "context": "Mit always requires dative.",
+          "prompt": "Wir fahren mit ___ Kindern.",
+          "options": [
+            { "id": "a", "text": "die", "feedback": "Die is nominative or accusative plural." },
+            { "id": "b", "text": "den", "feedback": "Correct. Plural dative uses den Kindern." },
+            { "id": "c", "text": "der", "feedback": "Der is feminine singular dative, not plural." }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Mit den Kindern is dative plural."
+        },
+        {
+          "id": "v2-q08-location",
+          "type": "single-choice",
+          "skill": "Dative location",
+          "title": "Say where the class is",
+          "context": "The class is already inside the room.",
+          "prompt": "Die Klasse ist ___ Zimmer.",
+          "options": [
+            { "id": "a", "text": "im", "feedback": "Correct. Im means in dem and marks a location." },
+            { "id": "b", "text": "in das", "feedback": "In das points toward a destination, not an existing location." },
+            { "id": "c", "text": "zum", "feedback": "Zum means to the, not in the." }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Wo ist die Klasse? Im Zimmer — in dem Zimmer."
+        },
+        {
+          "id": "v2-q09-adjective",
+          "type": "single-choice",
+          "skill": "Adjectives in dative phrases",
+          "title": "Speak with the new teacher",
+          "context": "After der in a dative phrase, the adjective uses -en.",
+          "prompt": "Wir sprechen mit der ___ Lehrerin.",
+          "options": [
+            { "id": "a", "text": "neue", "feedback": "After dative der, use the adjective ending -en." },
+            { "id": "b", "text": "neuen", "feedback": "Correct. The phrase is mit der neuen Lehrerin." },
+            { "id": "c", "text": "neuer", "feedback": "Neuer is not the adjective form after dative der." }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Dative article plus adjective uses -en here: der neuen Lehrerin."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3: Home, town, and messages",
+      "description": "Fresh dative practice with home objects, transport, neighbors, destinations, and short messages.",
+      "questions": [
+        {
+          "id": "v3-q01-neighbor-receiver",
+          "type": "single-choice",
+          "skill": "Case roles",
+          "title": "Give the neighbor the key",
+          "context": "Ich gebe dem Nachbarn den Schlüssel.",
+          "prompt": "What is the accusative thing given?",
+          "options": [
+            { "id": "a", "text": "ich", "feedback": "Ich is the nominative subject." },
+            { "id": "b", "text": "dem Nachbarn", "feedback": "The neighbor is the dative receiver." },
+            { "id": "c", "text": "den Schlüssel", "feedback": "Correct. The key is the thing directly transferred." }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Dem Nachbarn is the receiver; den Schlüssel is the accusative thing."
+        },
+        {
+          "id": "v3-q02-indefinite-neighbor",
+          "type": "fill-blank",
+          "skill": "Indefinite dative",
+          "title": "Speak with a neighbor",
+          "context": "Mit requires dative, and Nachbar is masculine.",
+          "prompt": "Ich spreche mit ___ Nachbarn.",
+          "placeholder": "ein in dative",
+          "acceptedAnswers": ["einem"],
+          "explanation": "Masculine dative ein becomes einem: mit einem Nachbarn."
+        },
+        {
+          "id": "v3-q03-pharmacy",
+          "type": "single-choice",
+          "skill": "Dative contractions",
+          "title": "Go to the pharmacy",
+          "context": "Zu der often contracts to zur.",
+          "prompt": "Mia geht ___ Apotheke.",
+          "options": [
+            { "id": "a", "text": "zur", "feedback": "Correct. Zur means zu der, and Apotheke is feminine." },
+            { "id": "b", "text": "zum", "feedback": "Zum means zu dem and fits masculine or neuter nouns." },
+            { "id": "c", "text": "im", "feedback": "Im means in dem and describes being inside, not going to." }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Die Apotheke is feminine: zu der Apotheke becomes zur Apotheke."
+        },
+        {
+          "id": "v3-q04-bus",
+          "type": "single-choice",
+          "skill": "Dative prepositions",
+          "title": "Travel by bus",
+          "context": "Mit requires dative.",
+          "prompt": "Er fährt mit ___ Bus.",
+          "options": [
+            { "id": "a", "text": "der", "feedback": "Der is nominative masculine, not dative." },
+            { "id": "b", "text": "den", "feedback": "Den is masculine accusative or dative plural." },
+            { "id": "c", "text": "dem", "feedback": "Correct. Der Bus becomes dem Bus after mit." }
+          ],
+          "correctOptionId": "c",
+          "explanation": "The fixed A1 chunk is mit dem Bus."
+        },
+        {
+          "id": "v3-q05-plural-books",
+          "type": "fill-blank",
+          "skill": "Dative plural -n",
+          "title": "Find it in the books",
+          "context": "Bücher is plural and normally adds -n in dative.",
+          "prompt": "Die Antwort steht in den ___.",
+          "placeholder": "Bücher in dative plural",
+          "acceptedAnswers": ["Büchern"],
+          "explanation": "Dative plural is in den Büchern."
+        },
+        {
+          "id": "v3-q06-sort-ein-words",
+          "type": "sort",
+          "skill": "Dative ein-word endings",
+          "title": "Sort the possessive forms",
+          "context": "Use -em for masculine/neuter, -er for feminine, and -en for plural.",
+          "prompt": "Put each phrase under its dative ending.",
+          "buckets": [
+            { "id": "em", "label": "-em" },
+            { "id": "er", "label": "-er" },
+            { "id": "en", "label": "-en plural" }
+          ],
+          "items": [
+            { "id": "my-father", "text": "meinem Vater", "bucketId": "em", "note": "Vater is masculine." },
+            { "id": "our-car", "text": "unserem Auto", "bucketId": "em", "note": "Auto is neuter." },
+            { "id": "your-mother", "text": "deiner Mutter", "bucketId": "er", "note": "Mutter is feminine." },
+            { "id": "his-friends", "text": "seinen Freunden", "bucketId": "en", "note": "Freunde is plural and adds -n." }
+          ],
+          "explanation": "Dative ein-word endings are -em, -er, -em, and -en for plural."
+        },
+        {
+          "id": "v3-q07-location-direction",
+          "type": "matching",
+          "skill": "Wo and Wohin",
+          "title": "Match place and direction",
+          "context": "Wo? often uses dative; Wohin? often uses accusative with two-way prepositions.",
+          "prompt": "Match each question idea to the correct phrase.",
+          "pairs": [
+            { "id": "p1", "left": "Wo liegt das Handy?", "right": "auf dem Tisch", "feedback": "A fixed location uses dative." },
+            { "id": "p2", "left": "Wohin legst du das Handy?", "right": "auf den Tisch", "feedback": "Movement toward the table uses accusative." },
+            { "id": "p3", "left": "Wo bist du?", "right": "in der Küche", "feedback": "Being inside is a location and uses dative." }
+          ],
+          "explanation": "Location answers Wo? with dative; direction answers Wohin? with accusative in these examples."
+        },
+        {
+          "id": "v3-q08-correct-messages",
+          "type": "multi-choice",
+          "skill": "Mixed dative patterns",
+          "title": "Choose the correct messages",
+          "context": "Check the verb, preposition, gender, and number.",
+          "prompt": "Select every correct sentence.",
+          "options": [
+            { "id": "a", "text": "Ich schicke meiner Freundin eine Nachricht.", "feedback": "Correct. Freundin is the feminine dative receiver." },
+            { "id": "b", "text": "Wir helfen den Nachbarn.", "feedback": "Correct. Den Nachbarn is dative plural; the plural already ends in -n." },
+            { "id": "c", "text": "Er fährt mit den Auto.", "feedback": "Auto is neuter singular, so use mit dem Auto." },
+            { "id": "d", "text": "Das Geschenk gehört der Frau.", "feedback": "Correct. Gehören takes a dative owner, and Frau is feminine." }
+          ],
+          "correctOptionIds": ["a", "b", "d"],
+          "explanation": "Dative appears with receivers, helfen, gehören, and prepositions such as mit."
+        },
+        {
+          "id": "v3-q09-wem",
+          "type": "single-choice",
+          "skill": "Wem questions",
+          "title": "Answer who owns it",
+          "context": "Wem gehört das Fahrrad?",
+          "prompt": "Which answer is correct?",
+          "options": [
+            { "id": "a", "text": "Der Nachbar.", "feedback": "Der Nachbar is nominative. Wem requires dative." },
+            { "id": "b", "text": "Dem Nachbarn.", "feedback": "Correct. Gehören takes a dative owner; Nachbar also changes to Nachbarn here." },
+            { "id": "c", "text": "Den Nachbar.", "feedback": "Den Nachbar is not the correct dative singular form. Use dem Nachbarn." }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Wem gehört es? Dem Nachbarn. Masculine weak noun Nachbar appears as Nachbarn here."
+        }
+      ]
+    }
+  ]
+}

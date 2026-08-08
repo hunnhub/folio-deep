@@ -593,14 +593,17 @@
         },
         {
           "id": "dative-articles",
-          "title": "Dative articles",
-          "description": "Use dem, der, dem, den and einem, einer, einem for the indirect object.",
-          "status": "Planned.",
+          "title": "Dative case overview and articles",
+          "description": "Understand dative receivers and use dem, der, dem, den plus einem, einer, einem in useful A1 patterns.",
+          "href": "/learn/german-a1/27-dative-case-overview",
+          "status": "Lesson and exercise ready.",
           "objectives": [
-            "Understand what dative means in beginner German.",
-            "Use dem for masculine and neuter nouns that receive something.",
-            "Use der for feminine nouns in the dative.",
-            "Add -n to plural nouns in the dative where needed."
+            "Identify the doer, thing, and receiver in short nominative, accusative, and dative sentences.",
+            "Use dem for masculine and neuter, der for feminine, and den for plural dative nouns.",
+            "Use einem, einer, einem and matching kein or possessive-word endings before dative nouns.",
+            "Add -n to dative plural nouns where needed and recognize the main no-extra-n patterns.",
+            "Recognize common dative verbs, prepositions, contractions, and Wo location phrases.",
+            "Ask Wem? and build simple receiver-first sentences such as Ich gebe dem Kind den Ball."
           ]
         },
         {
