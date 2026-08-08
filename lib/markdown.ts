@@ -104,6 +104,26 @@ type LessonFigureBlock = {
   tone: "brick" | "gold" | "green" | "blue";
 };
 
+type AgentSystemKind = "chatbot" | "workflow" | "agent";
+
+type AgentSystemMapItem = {
+  kind: AgentSystemKind;
+  title: string;
+  summary: string;
+  description: string;
+  signal: string;
+  route: string[];
+};
+
+type AgentLoopPhase = "perceive" | "decide" | "act" | "observe" | "finish";
+
+type AgentLoopStep = {
+  phase: AgentLoopPhase;
+  title: string;
+  body: string;
+  detail?: string;
+};
+
 function text(value: string): ElementContent {
   return { type: "text", value };
 }
@@ -200,6 +220,349 @@ function lessonFigureFromSource(source: string, count: number): Element | null {
             ),
           ]
         : []),
+    ]
+  );
+}
+
+function agentSystemKind(value: unknown): AgentSystemKind | null {
+  return value === "chatbot" || value === "workflow" || value === "agent"
+    ? value
+    : null;
+}
+
+function normalizeAgentSystemItem(raw: unknown): AgentSystemMapItem | null {
+  if (!raw || typeof raw !== "object") return null;
+
+  const record = raw as Record<string, unknown>;
+  const kind = agentSystemKind(record.kind);
+  const title = stringValue(record.title);
+  const summary = stringValue(record.summary);
+  const description = stringValue(record.description);
+  const signal = stringValue(record.signal);
+  const route = stringArrayValue(record.route).slice(0, 6);
+
+  if (
+    !kind ||
+    !title ||
+    !summary ||
+    !description ||
+    !signal ||
+    route.length < 2
+  ) {
+    return null;
+  }
+
+  return { kind, title, summary, description, signal, route };
+}
+
+function agentRouteChildren(route: string[]): ElementContent[] {
+  const children: ElementContent[] = [];
+
+  route.forEach((step, index) => {
+    if (index > 0) {
+      children.push(
+        element(
+          "span",
+          { className: ["agent-system-map__arrow"], "aria-hidden": "true" },
+          [text(index === route.length - 1 ? "→" : "›")]
+        )
+      );
+    }
+    children.push(
+      element(
+        "span",
+        { className: ["agent-system-map__route-step"], role: "listitem" },
+        [text(step)]
+      )
+    );
+  });
+
+  return children;
+}
+
+function agentSystemMapFromSource(source: string, count: number): Element | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(source);
+  } catch {
+    return null;
+  }
+
+  if (!parsed || typeof parsed !== "object") return null;
+
+  const record = parsed as Record<string, unknown>;
+  const items = Array.isArray(record.items)
+    ? record.items
+        .map(normalizeAgentSystemItem)
+        .filter((item): item is AgentSystemMapItem => Boolean(item))
+        .slice(0, 4)
+    : [];
+  if (items.length < 2) return null;
+
+  const label = stringValue(record.label) ?? "Control flow, side by side";
+  const title = stringValue(record.title) ?? "Who chooses the next step?";
+  const instruction =
+    stringValue(record.instruction) ?? "Choose a system to inspect its path.";
+  const blockId = `agent-system-map-${count}`;
+
+  return element(
+    "section",
+    {
+      className: ["agent-system-map", "agent-concept-lab"],
+      "data-agent-system-map": "true",
+      "data-active-system": "0",
+      "aria-label": title,
+    },
+    [
+      element("div", { className: ["agent-system-map__header"] }, [
+        element("p", { className: ["agent-system-map__label"] }, [text(label)]),
+        element("p", { className: ["agent-system-map__title"] }, [text(title)]),
+        element("p", { className: ["agent-system-map__instruction"] }, [
+          text(instruction),
+        ]),
+      ]),
+      element(
+        "div",
+        {
+          className: ["agent-system-map__choices"],
+          role: "group",
+          "aria-label": "Systems to compare",
+        },
+        items.map((item, index) =>
+          element(
+            "button",
+            {
+              type: "button",
+              className: ["agent-system-map__choice"],
+              "data-agent-system-choice": String(index),
+              "data-kind": item.kind,
+              "aria-pressed": String(index === 0),
+              "aria-controls": `${blockId}-panel-${index}`,
+            },
+            [
+              element(
+                "span",
+                { className: ["agent-system-map__choice-number"], "aria-hidden": "true" },
+                [text(String(index + 1).padStart(2, "0"))]
+              ),
+              element("span", { className: ["agent-system-map__choice-copy"] }, [
+                element("span", { className: ["agent-system-map__choice-title"] }, [
+                  text(item.title),
+                ]),
+                element("span", { className: ["agent-system-map__choice-summary"] }, [
+                  text(item.summary),
+                ]),
+              ]),
+            ]
+          )
+        )
+      ),
+      element(
+        "div",
+        { className: ["agent-system-map__panels"] },
+        items.map((item, index) =>
+          element(
+            "div",
+            {
+              id: `${blockId}-panel-${index}`,
+              className: ["agent-system-map__panel"],
+              "data-agent-system-panel": String(index),
+              "data-kind": item.kind,
+              hidden: index !== 0,
+            },
+            [
+              element("p", { className: ["agent-system-map__description"] }, [
+                text(item.description),
+              ]),
+              element(
+                "div",
+                {
+                  className: ["agent-system-map__route"],
+                  role: "list",
+                  "aria-label": `${item.title} control path`,
+                },
+                agentRouteChildren(item.route)
+              ),
+              element("p", { className: ["agent-system-map__signal"] }, [
+                element("strong", {}, [text("The tell:")]),
+                text(` ${item.signal}`),
+              ]),
+            ]
+          )
+        )
+      ),
+    ]
+  );
+}
+
+function agentLoopPhase(value: unknown): AgentLoopPhase | null {
+  return value === "perceive" ||
+    value === "decide" ||
+    value === "act" ||
+    value === "observe" ||
+    value === "finish"
+    ? value
+    : null;
+}
+
+function normalizeAgentLoopStep(raw: unknown): AgentLoopStep | null {
+  if (!raw || typeof raw !== "object") return null;
+
+  const record = raw as Record<string, unknown>;
+  const phase = agentLoopPhase(record.phase);
+  const title = stringValue(record.title);
+  const body = stringValue(record.body);
+  if (!phase || !title || !body) return null;
+
+  return {
+    phase,
+    title,
+    body,
+    detail: stringValue(record.detail) ?? undefined,
+  };
+}
+
+function agentLoopFromSource(source: string, count: number): Element | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(source);
+  } catch {
+    return null;
+  }
+
+  if (!parsed || typeof parsed !== "object") return null;
+
+  const record = parsed as Record<string, unknown>;
+  const goal = stringValue(record.goal);
+  const steps = Array.isArray(record.steps)
+    ? record.steps
+        .map(normalizeAgentLoopStep)
+        .filter((step): step is AgentLoopStep => Boolean(step))
+        .slice(0, 10)
+    : [];
+  if (!goal || steps.length < 3) return null;
+
+  const label = stringValue(record.label) ?? "Interactive execution trace";
+  const title = stringValue(record.title) ?? "Walk through the loop";
+  const blockId = `agent-loop-${count}`;
+
+  return element(
+    "section",
+    {
+      className: ["agent-loop", "agent-concept-lab"],
+      "data-agent-loop": "true",
+      "data-active-step": "0",
+      "data-active-phase": steps[0].phase,
+      "data-step-count": String(steps.length),
+      "aria-label": title,
+    },
+    [
+      element("div", { className: ["agent-loop__header"] }, [
+        element("p", { className: ["agent-loop__label"] }, [text(label)]),
+        element("p", { className: ["agent-loop__title"] }, [text(title)]),
+        element("p", { className: ["agent-loop__goal"] }, [
+          element("span", { className: ["agent-loop__goal-label"] }, [
+            text("Goal"),
+          ]),
+          text(` ${goal}`),
+        ]),
+      ]),
+      element(
+        "ol",
+        { className: ["agent-loop__rail"], "aria-label": "Execution steps" },
+        steps.map((step, index) =>
+          element("li", { className: ["agent-loop__rail-item"] }, [
+            element(
+              "button",
+              {
+                id: `${blockId}-step-${index}`,
+                type: "button",
+                className: ["agent-loop__step"],
+                "data-agent-loop-step": String(index),
+                "data-phase": step.phase,
+                "aria-current": index === 0 ? "step" : undefined,
+                "aria-controls": `${blockId}-panel-${index}`,
+                "aria-label": `Step ${index + 1}: ${step.phase}, ${step.title}`,
+              },
+              [
+                element(
+                  "span",
+                  { className: ["agent-loop__step-number"], "aria-hidden": "true" },
+                  [text(String(index + 1).padStart(2, "0"))]
+                ),
+                element("span", { className: ["agent-loop__step-phase"] }, [
+                  text(step.phase),
+                ]),
+              ]
+            ),
+          ])
+        )
+      ),
+      element(
+        "div",
+        { className: ["agent-loop__panels"], "aria-live": "polite" },
+        steps.map((step, index) =>
+          element(
+            "div",
+            {
+              id: `${blockId}-panel-${index}`,
+              className: ["agent-loop__panel"],
+              "data-agent-loop-panel": String(index),
+              "data-phase": step.phase,
+              "aria-labelledby": `${blockId}-step-${index}`,
+              hidden: index !== 0,
+            },
+            [
+              element("div", { className: ["agent-loop__panel-marker"], "aria-hidden": "true" }, [
+                text(String(index + 1).padStart(2, "0")),
+              ]),
+              element("div", { className: ["agent-loop__panel-copy"] }, [
+                element("p", { className: ["agent-loop__panel-phase"] }, [
+                  text(step.phase),
+                ]),
+                element("p", { className: ["agent-loop__panel-title"] }, [
+                  text(step.title),
+                ]),
+                element("p", { className: ["agent-loop__panel-body"] }, [
+                  text(step.body),
+                ]),
+                ...(step.detail
+                  ? [
+                      element("p", { className: ["agent-loop__panel-detail"] }, [
+                        text(step.detail),
+                      ]),
+                    ]
+                  : []),
+              ]),
+            ]
+          )
+        )
+      ),
+      element("div", { className: ["agent-loop__footer"] }, [
+        element("p", { className: ["agent-loop__status"], role: "status" }, [
+          text(`Step 1 of ${steps.length}: ${steps[0].phase}`),
+        ]),
+        element("div", { className: ["agent-loop__controls"] }, [
+          element(
+            "button",
+            {
+              type: "button",
+              className: ["agent-loop__control", "agent-loop__control--quiet"],
+              "data-agent-loop-action": "reset",
+            },
+            [text("Reset")]
+          ),
+          element(
+            "button",
+            {
+              type: "button",
+              className: ["agent-loop__control", "agent-loop__control--next"],
+              "data-agent-loop-action": "next",
+            },
+            [text("Next step")]
+          ),
+        ]),
+      ]),
     ]
   );
 }
@@ -626,6 +989,46 @@ function rehypeLessonChecks() {
 }
 
 /**
+ * Turn the AI-agent lesson's data fences into semantic, server-rendered
+ * teaching visuals. A tiny client enhancer only switches the already-rendered
+ * panels, so the lesson remains readable before hydration and in print.
+ */
+function rehypeAgentConceptLabs() {
+  return (tree: HastRoot) => {
+    let systemMapCount = 0;
+    let loopCount = 0;
+
+    visit(tree, "element", (node: Element, index, parent) => {
+      if (node.tagName !== "pre" || !parent || typeof index !== "number") return;
+
+      const code = node.children.find(
+        (child): child is Element =>
+          child.type === "element" && child.tagName === "code"
+      );
+      if (!code) return;
+
+      const className = code.properties?.className;
+      const classes = Array.isArray(className) ? className.map(String) : [];
+      const isSystemMap = classes.includes("language-agent-system-map");
+      const isAgentLoop = classes.includes("language-agent-loop");
+      if (!isSystemMap && !isAgentLoop) return;
+
+      const source = code.children
+        .map((child) => (child.type === "text" ? child.value : ""))
+        .join("");
+      const block = isSystemMap
+        ? agentSystemMapFromSource(source, systemMapCount)
+        : agentLoopFromSource(source, loopCount);
+      if (!block) return;
+
+      if (isSystemMap) systemMapCount += 1;
+      else loopCount += 1;
+      parent.children[index] = block;
+    });
+  };
+}
+
+/**
  * Turn ```voice-practice fences into reusable pronunciation and dictation
  * cards. The browser-only speech work stays in a tiny client enhancer.
  */
@@ -833,6 +1236,7 @@ const processor = unified()
     content: [],
   })
   .use(rehypeMermaid)
+  .use(rehypeAgentConceptLabs)
   .use(rehypeLessonChecks)
   .use(rehypeVoicePractices)
   .use(rehypeLessonFigures)

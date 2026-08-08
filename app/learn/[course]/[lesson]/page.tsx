@@ -27,6 +27,7 @@ import { ArticleHighlighter } from "@/components/article-highlighter";
 import { RecallRevealEnhancer } from "@/components/recall-reveal";
 import { LessonCheckEnhancer } from "@/components/lesson-check";
 import { PronunciationPracticeEnhancer } from "@/components/pronunciation-practice";
+import { AgentConceptLabEnhancer } from "@/components/agent-concept-lab";
 
 export const dynamicParams = false;
 
@@ -74,6 +75,9 @@ export default async function LessonPage({ params }: Props) {
       }
     : null;
   const html = await renderMarkdown(current.content);
+  const hasAgentConceptLab =
+    current.content.includes("```agent-system-map") ||
+    current.content.includes("```agent-loop");
 
   const lessonMeta = {
     index,
@@ -149,6 +153,7 @@ export default async function LessonPage({ params }: Props) {
             <ArticleMediaViewer />
             <RecallRevealEnhancer />
             <LessonCheckEnhancer />
+            {hasAgentConceptLab ? <AgentConceptLabEnhancer /> : null}
             <PronunciationPracticeEnhancer glossary={exercise?.glossary ?? []} />
             <ArticleHighlighter storageKey={`learn/${course}/${lesson}`} />
 

@@ -51,6 +51,7 @@ const EXCEPT = [
   ".lesson-check",
   ".voice-practice",
   ".lesson-figure",
+  ".agent-concept-lab",
   ".article-media-frame",
   ".article-media-open",
 ];
