@@ -123,7 +123,8 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${hanken.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="flex min-h-dvh flex-col">
+      {/* Browser extensions such as Grammarly may add body attributes before React hydrates. */}
+      <body suppressHydrationWarning className="flex min-h-dvh flex-col">
         <ThemeScript />
         <a
           href="#main"
