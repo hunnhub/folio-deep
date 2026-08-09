@@ -1,4 +1,5 @@
 import { getAllExerciseParams, getLessonExercise } from "./exercises";
+import type { CourseVisibilityOptions } from "./courses";
 
 /**
  * The review deck is a spaced-repetition vocabulary set built from the glossary
@@ -30,8 +31,11 @@ export type ReviewCard = {
  * for courses without glossary-bearing exercises (system-design, aif-c01), which
  * is how callers decide whether a course has a review deck at all.
  */
-export function getReviewDeck(courseSlug: string): ReviewCard[] {
-  const lessonSlugs = getAllExerciseParams()
+export function getReviewDeck(
+  courseSlug: string,
+  options: CourseVisibilityOptions = {}
+): ReviewCard[] {
+  const lessonSlugs = getAllExerciseParams(options)
     .filter((param) => param.course === courseSlug)
     .map((param) => param.lesson)
     // Lesson files are zero-padded (01..22), so a lexical sort is curriculum order.
@@ -71,7 +75,13 @@ export function getReviewDeck(courseSlug: string): ReviewCard[] {
 }
 
 /** Course slugs that actually have a review deck, for static generation. */
-export function getReviewableCourseSlugs(): string[] {
-  const slugs = new Set(getAllExerciseParams().map((param) => param.course));
-  return [...slugs].filter((slug) => getReviewDeck(slug).length > 0).sort();
+export function getReviewableCourseSlugs(
+  options: CourseVisibilityOptions = {}
+): string[] {
+  const slugs = new Set(
+    getAllExerciseParams(options).map((param) => param.course)
+  );
+  return [...slugs]
+    .filter((slug) => getReviewDeck(slug, options).length > 0)
+    .sort();
 }

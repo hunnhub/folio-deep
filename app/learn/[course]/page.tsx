@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getAllCourses, getCourse } from "@/lib/courses";
 import { getCourseTracker } from "@/lib/course-tracker";
 import { getReviewDeck } from "@/lib/review-deck";
 import { CourseOverviewProgress } from "@/components/course-overview-progress";
@@ -15,18 +14,13 @@ import {
   graph,
 } from "@/lib/structured-data";
 import { ArrowLeftIcon } from "@/components/learn-icons";
-
-export const dynamicParams = false;
+import { getAccessibleCourse } from "@/lib/learn-access";
 
 type Props = { params: Promise<{ course: string }> };
 
-export function generateStaticParams() {
-  return getAllCourses().map((course) => ({ course: course.slug }));
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { course } = await params;
-  const data = getCourse(course);
+  const data = await getAccessibleCourse(course);
   if (!data) return {};
   return {
     title: data.title,
@@ -39,15 +33,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: data.description,
       url: `/learn/${course}`,
     },
+    ...(data.status === "private"
+      ? { robots: { index: false, follow: false } }
+      : {}),
   };
 }
 
 export default async function CoursePage({ params }: Props) {
   const { course } = await params;
-  const data = getCourse(course);
+  const data = await getAccessibleCourse(course);
   if (!data) notFound();
   const tracker = getCourseTracker(course);
-  const reviewDeck = getReviewDeck(course);
+  const reviewDeck = getReviewDeck(course, {
+    includePrivate: data.status === "private",
+  });
 
   let counter = 0;
 

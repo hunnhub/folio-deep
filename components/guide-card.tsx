@@ -8,9 +8,8 @@ import { ArrowRightIcon } from "@/components/learn-icons";
  * plain <img> is the right tool here. When a guide has no cover, a quiet
  * placeholder stands in.
  *
- * Private courses only render in environments that show them (development, or
- * a production build with LEARN_SHOW_PRIVATE_COURSES set), so the status chip
- * doubles as a reminder of what a deploy would leave out.
+ * Private courses render in development or for an authorized production
+ * request, so the status chip is also a reminder that the guide is unreleased.
  */
 function PrivateChip() {
   return (

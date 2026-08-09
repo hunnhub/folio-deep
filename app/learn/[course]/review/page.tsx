@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCourse } from "@/lib/courses";
-import { getReviewDeck, getReviewableCourseSlugs } from "@/lib/review-deck";
+import { getReviewDeck } from "@/lib/review-deck";
 import { ExerciseFocusChrome } from "@/components/exercises/exercise-focus-chrome";
 import { ReviewSession } from "@/components/review/review-session";
-
-export const dynamicParams = false;
+import { getAccessibleCourse } from "@/lib/learn-access";
 
 type Props = { params: Promise<{ course: string }> };
 
-export function generateStaticParams() {
-  return getReviewableCourseSlugs().map((course) => ({ course }));
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { course } = await params;
-  const data = getCourse(course);
+  const data = await getAccessibleCourse(course);
   if (!data) return {};
 
   return {
@@ -30,8 +24,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ReviewPage({ params }: Props) {
   const { course } = await params;
-  const data = getCourse(course);
-  const deck = getReviewDeck(course);
+  const data = await getAccessibleCourse(course);
+  const deck = getReviewDeck(course, {
+    includePrivate: data?.status === "private",
+  });
   if (!data || deck.length === 0) notFound();
 
   const backHref = `/learn/${course}`;

@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getAllCourses } from "@/lib/courses";
 import { GuideCard } from "@/components/guide-card";
 import { JsonLd } from "@/components/json-ld";
 import { guides } from "@/lib/site";
 import { graph, guidesCollectionSchema } from "@/lib/structured-data";
+import { canViewPrivateCourses } from "@/lib/learn-access";
+import { isLearnAccessConfigured } from "@/lib/learn-access-core";
 
 // Description and OG identity come from the Deepak Guides layout. The title
 // is pinned as absolute so the root layout's "%s · Deepak Kumar Khatri"
@@ -14,12 +17,15 @@ export const metadata: Metadata = {
   alternates: { canonical: guides.path },
 };
 
-export default function LearnPage() {
-  const courses = getAllCourses();
+export default async function LearnPage() {
+  const includePrivate = await canViewPrivateCourses();
+  const courses = getAllCourses({ includePrivate });
+  const publicCourses = courses.filter((course) => course.status === "public");
+  const showingPrivate = courses.length > publicCourses.length;
 
   return (
     <div className="mx-auto max-w-5xl px-5 sm:px-6">
-      <JsonLd data={graph(guidesCollectionSchema(courses))} />
+      <JsonLd data={graph(guidesCollectionSchema(publicCourses))} />
 
       <header className="border-b border-line py-16 sm:py-20">
         <p className="label mb-5">The shelf</p>
@@ -32,6 +38,20 @@ export default function LearnPage() {
           first principles to something you can reason about on your own. Work
           through one in order; your place is saved privately on this device.
         </p>
+        {showingPrivate ? (
+          <div className="mt-7 flex flex-wrap items-center gap-3 rounded-lg border border-line bg-surface/45 px-4 py-3 text-sm text-muted">
+            <span>Private guides are unlocked in this browser.</span>
+            <form action="/learn/lock" method="post" className="sm:ml-auto">
+              <button type="submit" className="link text-ink">
+                Lock them
+              </button>
+            </form>
+          </div>
+        ) : isLearnAccessConfigured() ? (
+          <Link href="/learn/unlock" className="link mt-6 inline-block text-sm text-muted">
+            Open a private preview
+          </Link>
+        ) : null}
       </header>
 
       <div className="grid gap-6 py-12 sm:grid-cols-2">

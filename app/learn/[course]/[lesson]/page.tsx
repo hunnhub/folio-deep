@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  getAllCourseLessonParams,
-  getLessonWithContext,
-} from "@/lib/courses";
 import { renderMarkdown, collectHeadings } from "@/lib/markdown";
 import { exerciseHref, getLessonExerciseSummary } from "@/lib/exercises";
 import { guides } from "@/lib/site";
@@ -28,18 +24,13 @@ import { RecallRevealEnhancer } from "@/components/recall-reveal";
 import { LessonCheckEnhancer } from "@/components/lesson-check";
 import { PronunciationPracticeEnhancer } from "@/components/pronunciation-practice";
 import { AgentConceptLabEnhancer } from "@/components/agent-concept-lab";
-
-export const dynamicParams = false;
+import { getAccessibleLessonWithContext } from "@/lib/learn-access";
 
 type Props = { params: Promise<{ course: string; lesson: string }> };
 
-export function generateStaticParams() {
-  return getAllCourseLessonParams();
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { course, lesson } = await params;
-  const ctx = getLessonWithContext(course, lesson);
+  const ctx = await getAccessibleLessonWithContext(course, lesson);
   if (!ctx) return {};
   const url = `/learn/${course}/${lesson}`;
   const description =
@@ -56,12 +47,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       url,
     },
+    ...(ctx.course.status === "private"
+      ? { robots: { index: false, follow: false } }
+      : {}),
   };
 }
 
 export default async function LessonPage({ params }: Props) {
   const { course, lesson } = await params;
-  const ctx = getLessonWithContext(course, lesson);
+  const ctx = await getAccessibleLessonWithContext(course, lesson);
   if (!ctx) notFound();
 
   const { course: data, lesson: current, prev, next, index, total } = ctx;

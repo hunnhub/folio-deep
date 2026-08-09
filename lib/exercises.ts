@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { isCourseVisible } from "./courses";
+import { isCourseVisible, type CourseVisibilityOptions } from "./courses";
 import type {
   ExerciseOption,
   ExerciseGlossaryTerm,
@@ -329,7 +329,9 @@ export function getLessonExerciseSummary(
   };
 }
 
-export function getAllExerciseParams(): {
+export function getAllExerciseParams(
+  options: CourseVisibilityOptions = {}
+): {
   course: string;
   lesson: string;
 }[] {
@@ -341,7 +343,7 @@ export function getAllExerciseParams(): {
       (entry) =>
         entry.isDirectory() &&
         isSafeSlug(entry.name) &&
-        isCourseVisible(entry.name)
+        isCourseVisible(entry.name, options)
     )
     .flatMap((entry) => {
       const exercisesDir = path.join(COURSES_DIR, entry.name, "exercises");
