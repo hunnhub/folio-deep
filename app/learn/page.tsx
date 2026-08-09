@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getAllCourses } from "@/lib/courses";
 import { GuideCard } from "@/components/guide-card";
 import { JsonLd } from "@/components/json-ld";
 import { guides } from "@/lib/site";
 import { graph, guidesCollectionSchema } from "@/lib/structured-data";
 import { canViewPrivateCourses } from "@/lib/learn-access";
-import { isLearnAccessConfigured } from "@/lib/learn-access-core";
 
 // Description and OG identity come from the Deepak Guides layout. The title
 // is pinned as absolute so the root layout's "%s · Deepak Kumar Khatri"
@@ -47,10 +45,6 @@ export default async function LearnPage() {
               </button>
             </form>
           </div>
-        ) : isLearnAccessConfigured() ? (
-          <Link href="/learn/unlock" className="link mt-6 inline-block text-sm text-muted">
-            Open a private preview
-          </Link>
         ) : null}
       </header>
 
