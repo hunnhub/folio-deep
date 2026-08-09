@@ -124,6 +124,34 @@ type AgentLoopStep = {
   detail?: string;
 };
 
+type AgentCoreKind = "llm" | "tools" | "loop";
+
+type AgentCoreItem = {
+  kind: AgentCoreKind;
+  title: string;
+  metaphor: string;
+  job: string;
+  receives: string;
+  produces: string;
+  doesNot: string;
+  responsibilities: string[];
+};
+
+type AgentModelMetric = {
+  label: string;
+  value: number;
+};
+
+type AgentModelScenario = {
+  id: string;
+  title: string;
+  task: string;
+  priority: string;
+  profile: string;
+  explanation: string;
+  metrics: AgentModelMetric[];
+};
+
 function text(value: string): ElementContent {
   return { type: "text", value };
 }
@@ -220,6 +248,477 @@ function lessonFigureFromSource(source: string, count: number): Element | null {
             ),
           ]
         : []),
+    ]
+  );
+}
+
+function agentCoreKind(value: unknown): AgentCoreKind | null {
+  return value === "llm" || value === "tools" || value === "loop"
+    ? value
+    : null;
+}
+
+function agentCoreIcon(kind: AgentCoreKind): Element {
+  const paths: Record<AgentCoreKind, string[]> = {
+    llm: [
+      "M8 7.5A2.5 2.5 0 1 1 5.5 5 2.5 2.5 0 0 1 8 7.5Z",
+      "M18.5 7.5A2.5 2.5 0 1 1 16 5a2.5 2.5 0 0 1 2.5 2.5Z",
+      "M8 16.5A2.5 2.5 0 1 1 5.5 14 2.5 2.5 0 0 1 8 16.5Z",
+      "M18.5 16.5A2.5 2.5 0 1 1 16 14a2.5 2.5 0 0 1 2.5 2.5Z",
+      "M8 7.5h8M8 16.5h8M8 7.5v9M16 7.5v9M8 12h8",
+    ],
+    tools: [
+      "M14.7 6.2a4 4 0 0 0-5.1 5.1L4 16.9 7.1 20l5.6-5.6a4 4 0 0 0 5.1-5.1l-2.5 2.5-3.1-3.1 2.5-2.5Z",
+      "M5.5 15.5 8.5 18.5",
+    ],
+    loop: [
+      "M19.2 8A7.5 7.5 0 0 0 6.4 5.8L4.5 8",
+      "M4.5 4.5V8H8",
+      "M4.8 16A7.5 7.5 0 0 0 17.6 18.2l1.9-2.2",
+      "M19.5 19.5V16H16",
+    ],
+  };
+
+  return element(
+    "svg",
+    {
+      className: ["agent-core-map__icon"],
+      viewBox: "0 0 24 24",
+      fill: "none",
+      "aria-hidden": "true",
+    },
+    paths[kind].map((d) =>
+      element("path", {
+        d,
+        stroke: "currentColor",
+        strokeWidth: 1.6,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+      })
+    )
+  );
+}
+
+function normalizeAgentCoreItem(raw: unknown): AgentCoreItem | null {
+  if (!raw || typeof raw !== "object") return null;
+
+  const record = raw as Record<string, unknown>;
+  const kind = agentCoreKind(record.kind);
+  const title = stringValue(record.title);
+  const metaphor = stringValue(record.metaphor);
+  const job = stringValue(record.job);
+  const receives = stringValue(record.receives);
+  const produces = stringValue(record.produces);
+  const doesNot = stringValue(record.doesNot);
+  const responsibilities = stringArrayValue(record.responsibilities).slice(0, 5);
+
+  if (
+    !kind ||
+    !title ||
+    !metaphor ||
+    !job ||
+    !receives ||
+    !produces ||
+    !doesNot ||
+    responsibilities.length < 2
+  ) {
+    return null;
+  }
+
+  return {
+    kind,
+    title,
+    metaphor,
+    job,
+    receives,
+    produces,
+    doesNot,
+    responsibilities,
+  };
+}
+
+function agentCoreChoice(
+  item: AgentCoreItem,
+  index: number,
+  blockId: string,
+  className: string
+): Element {
+  return element(
+    "button",
+    {
+      type: "button",
+      className: [className],
+      "data-agent-core-choice": String(index),
+      "data-kind": item.kind,
+      "aria-pressed": String(index === 0),
+      "aria-controls": `${blockId}-panel-${index}`,
+    },
+    [
+      element("span", { className: ["agent-core-map__choice-icon"] }, [
+        agentCoreIcon(item.kind),
+      ]),
+      element("span", { className: ["agent-core-map__choice-copy"] }, [
+        element("span", { className: ["agent-core-map__choice-kicker"] }, [
+          text(item.metaphor),
+        ]),
+        element("span", { className: ["agent-core-map__choice-title"] }, [
+          text(item.title),
+        ]),
+      ]),
+    ]
+  );
+}
+
+function agentCoreMapFromSource(source: string, count: number): Element | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(source);
+  } catch {
+    return null;
+  }
+
+  if (!parsed || typeof parsed !== "object") return null;
+
+  const record = parsed as Record<string, unknown>;
+  const items = Array.isArray(record.items)
+    ? record.items
+        .map(normalizeAgentCoreItem)
+        .filter((item): item is AgentCoreItem => Boolean(item))
+    : [];
+  if (
+    items.length !== 3 ||
+    !["llm", "tools", "loop"].every((kind) =>
+      items.some((item) => item.kind === kind)
+    )
+  ) {
+    return null;
+  }
+
+  const label = stringValue(record.label) ?? "Agent anatomy";
+  const title = stringValue(record.title) ?? "Three parts, one working system";
+  const instruction =
+    stringValue(record.instruction) ?? "Select a component to inspect its contract.";
+  const goal = stringValue(record.goal) ?? "A user gives the system a goal";
+  const result = stringValue(record.result) ?? "The system returns a result";
+  const state =
+    stringValue(record.state) ??
+    "The loop carries task state and observations between model calls.";
+  const blockId = `agent-core-map-${count}`;
+  const llmIndex = items.findIndex((item) => item.kind === "llm");
+  const toolsIndex = items.findIndex((item) => item.kind === "tools");
+  const loopIndex = items.findIndex((item) => item.kind === "loop");
+
+  return element(
+    "section",
+    {
+      className: ["agent-core-map", "agent-concept-lab"],
+      "data-agent-core-map": "true",
+      "data-active-core": "0",
+      "aria-label": title,
+    },
+    [
+      element("div", { className: ["agent-core-map__header"] }, [
+        element("p", { className: ["agent-core-map__label"] }, [text(label)]),
+        element("p", { className: ["agent-core-map__title"] }, [text(title)]),
+        element("p", { className: ["agent-core-map__instruction"] }, [
+          text(instruction),
+        ]),
+      ]),
+      element("div", { className: ["agent-core-map__canvas"] }, [
+        element("div", { className: ["agent-core-map__edge", "agent-core-map__edge--in"] }, [
+          element("span", { className: ["agent-core-map__edge-label"] }, [text("Goal")]),
+          element("span", { className: ["agent-core-map__edge-copy"] }, [text(goal)]),
+        ]),
+        element("span", { className: ["agent-core-map__outer-arrow"], "aria-hidden": "true" }, [
+          text("↓"),
+        ]),
+        element("div", { className: ["agent-core-map__shell"] }, [
+          agentCoreChoice(
+            items[loopIndex],
+            loopIndex,
+            blockId,
+            "agent-core-map__loop-choice"
+          ),
+          element("div", { className: ["agent-core-map__flow"] }, [
+            agentCoreChoice(
+              items[llmIndex],
+              llmIndex,
+              blockId,
+              "agent-core-map__node"
+            ),
+            element("div", { className: ["agent-core-map__exchange"], "aria-hidden": "true" }, [
+              element("span", { className: ["agent-core-map__exchange-label"] }, [
+                text("tool request  →"),
+              ]),
+              element("span", { className: ["agent-core-map__exchange-line"] }),
+              element("span", { className: ["agent-core-map__exchange-label"] }, [
+                text("←  observation"),
+              ]),
+            ]),
+            agentCoreChoice(
+              items[toolsIndex],
+              toolsIndex,
+              blockId,
+              "agent-core-map__node"
+            ),
+          ]),
+          element("p", { className: ["agent-core-map__state"] }, [
+            element("strong", {}, [text("Working state")]),
+            text(` ${state}`),
+          ]),
+        ]),
+        element("span", { className: ["agent-core-map__outer-arrow"], "aria-hidden": "true" }, [
+          text("↓"),
+        ]),
+        element("div", { className: ["agent-core-map__edge", "agent-core-map__edge--out"] }, [
+          element("span", { className: ["agent-core-map__edge-label"] }, [text("Result")]),
+          element("span", { className: ["agent-core-map__edge-copy"] }, [text(result)]),
+        ]),
+      ]),
+      element(
+        "div",
+        { className: ["agent-core-map__panels"], "aria-live": "polite" },
+        items.map((item, index) =>
+          element(
+            "div",
+            {
+              id: `${blockId}-panel-${index}`,
+              className: ["agent-core-map__panel"],
+              "data-agent-core-panel": String(index),
+              "data-kind": item.kind,
+              hidden: index !== 0,
+            },
+            [
+              element("div", { className: ["agent-core-map__panel-heading"] }, [
+                element("span", { className: ["agent-core-map__panel-icon"] }, [
+                  agentCoreIcon(item.kind),
+                ]),
+                element("div", {}, [
+                  element("p", { className: ["agent-core-map__panel-kicker"] }, [
+                    text(item.metaphor),
+                  ]),
+                  element("p", { className: ["agent-core-map__panel-title"] }, [
+                    text(item.title),
+                  ]),
+                ]),
+              ]),
+              element("p", { className: ["agent-core-map__panel-job"] }, [text(item.job)]),
+              element("div", { className: ["agent-core-map__contract"] }, [
+                element("div", { className: ["agent-core-map__contract-item"] }, [
+                  element("span", { className: ["agent-core-map__contract-label"] }, [
+                    text("Receives"),
+                  ]),
+                  element("span", { className: ["agent-core-map__contract-copy"] }, [
+                    text(item.receives),
+                  ]),
+                ]),
+                element("div", { className: ["agent-core-map__contract-item"] }, [
+                  element("span", { className: ["agent-core-map__contract-label"] }, [
+                    text("Produces"),
+                  ]),
+                  element("span", { className: ["agent-core-map__contract-copy"] }, [
+                    text(item.produces),
+                  ]),
+                ]),
+              ]),
+              element(
+                "ul",
+                { className: ["agent-core-map__responsibilities"], role: "list" },
+                item.responsibilities.map((responsibility) =>
+                  element("li", {}, [text(responsibility)])
+                )
+              ),
+              element("p", { className: ["agent-core-map__boundary"] }, [
+                element("strong", {}, [text("Important boundary:")]),
+                text(` ${item.doesNot}`),
+              ]),
+            ]
+          )
+        )
+      ),
+    ]
+  );
+}
+
+function modelScore(value: unknown): number | null {
+  return typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 5
+    ? value
+    : null;
+}
+
+function normalizeAgentModelMetric(raw: unknown): AgentModelMetric | null {
+  if (!raw || typeof raw !== "object") return null;
+  const record = raw as Record<string, unknown>;
+  const label = stringValue(record.label);
+  const value = modelScore(record.value);
+  return label && value ? { label, value } : null;
+}
+
+function normalizeAgentModelScenario(
+  raw: unknown,
+  index: number
+): AgentModelScenario | null {
+  if (!raw || typeof raw !== "object") return null;
+  const record = raw as Record<string, unknown>;
+  const title = stringValue(record.title);
+  const task = stringValue(record.task);
+  const priority = stringValue(record.priority);
+  const profile = stringValue(record.profile);
+  const explanation = stringValue(record.explanation);
+  const metrics = Array.isArray(record.metrics)
+    ? record.metrics
+        .map(normalizeAgentModelMetric)
+        .filter((metric): metric is AgentModelMetric => Boolean(metric))
+        .slice(0, 5)
+    : [];
+
+  if (!title || !task || !priority || !profile || !explanation || metrics.length < 3) {
+    return null;
+  }
+
+  return {
+    id: stringValue(record.id) ?? `scenario-${index}`,
+    title,
+    task,
+    priority,
+    profile,
+    explanation,
+    metrics,
+  };
+}
+
+function agentModelLabFromSource(source: string, count: number): Element | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(source);
+  } catch {
+    return null;
+  }
+
+  if (!parsed || typeof parsed !== "object") return null;
+  const record = parsed as Record<string, unknown>;
+  const scenarios = Array.isArray(record.scenarios)
+    ? record.scenarios
+        .map(normalizeAgentModelScenario)
+        .filter((scenario): scenario is AgentModelScenario => Boolean(scenario))
+        .slice(0, 4)
+    : [];
+  if (scenarios.length < 2) return null;
+
+  const label = stringValue(record.label) ?? "Model selection lab";
+  const title = stringValue(record.title) ?? "Fit the model to the job";
+  const instruction =
+    stringValue(record.instruction) ?? "Switch tasks and watch the useful model profile change.";
+  const blockId = `agent-model-lab-${count}`;
+
+  return element(
+    "section",
+    {
+      className: ["agent-model-lab", "agent-concept-lab"],
+      "data-agent-model-lab": "true",
+      "data-active-scenario": "0",
+      "aria-label": title,
+    },
+    [
+      element("div", { className: ["agent-model-lab__header"] }, [
+        element("p", { className: ["agent-model-lab__label"] }, [text(label)]),
+        element("p", { className: ["agent-model-lab__title"] }, [text(title)]),
+        element("p", { className: ["agent-model-lab__instruction"] }, [
+          text(instruction),
+        ]),
+      ]),
+      element(
+        "div",
+        {
+          className: ["agent-model-lab__choices"],
+          role: "group",
+          "aria-label": "Tasks to compare",
+        },
+        scenarios.map((scenario, index) =>
+          element(
+            "button",
+            {
+              type: "button",
+              className: ["agent-model-lab__choice"],
+              "data-agent-model-choice": String(index),
+              "aria-pressed": String(index === 0),
+              "aria-controls": `${blockId}-panel-${index}`,
+            },
+            [
+              element("span", { className: ["agent-model-lab__choice-number"] }, [
+                text(String(index + 1).padStart(2, "0")),
+              ]),
+              element("span", { className: ["agent-model-lab__choice-title"] }, [
+                text(scenario.title),
+              ]),
+            ]
+          )
+        )
+      ),
+      element(
+        "div",
+        { className: ["agent-model-lab__panels"], "aria-live": "polite" },
+        scenarios.map((scenario, index) =>
+          element(
+            "div",
+            {
+              id: `${blockId}-panel-${index}`,
+              className: ["agent-model-lab__panel"],
+              "data-agent-model-panel": String(index),
+              hidden: index !== 0,
+            },
+            [
+              element("div", { className: ["agent-model-lab__copy"] }, [
+                element("p", { className: ["agent-model-lab__task-label"] }, [text("Task")]),
+                element("p", { className: ["agent-model-lab__task"] }, [text(scenario.task)]),
+                element("p", { className: ["agent-model-lab__priority"] }, [
+                  element("strong", {}, [text("Optimize for:")]),
+                  text(` ${scenario.priority}`),
+                ]),
+                element("p", { className: ["agent-model-lab__profile-label"] }, [
+                  text("Useful model profile"),
+                ]),
+                element("p", { className: ["agent-model-lab__profile"] }, [
+                  text(scenario.profile),
+                ]),
+                element("p", { className: ["agent-model-lab__explanation"] }, [
+                  text(scenario.explanation),
+                ]),
+              ]),
+              element("div", { className: ["agent-model-lab__scorecard"] }, [
+                ...scenario.metrics.map((metric) =>
+                  element("div", { className: ["agent-model-lab__metric"] }, [
+                    element("div", { className: ["agent-model-lab__metric-heading"] }, [
+                      element("span", {}, [text(metric.label)]),
+                      element("span", {}, [text(`${metric.value}/5`)]),
+                    ]),
+                    element(
+                      "div",
+                      {
+                        className: ["agent-model-lab__meter"],
+                        "aria-label": `${metric.label}: ${metric.value} out of 5`,
+                      },
+                      [1, 2, 3, 4, 5].map((segment) =>
+                        element("span", {
+                          className: [
+                            "agent-model-lab__meter-segment",
+                            ...(segment <= metric.value
+                              ? ["agent-model-lab__meter-segment--filled"]
+                              : []),
+                          ],
+                        })
+                      )
+                    ),
+                  ])
+                ),
+                element("p", { className: ["agent-model-lab__note"] }, [
+                  text("Illustrative priorities, not benchmark scores."),
+                ]),
+              ]),
+            ]
+          )
+        )
+      ),
     ]
   );
 }
@@ -997,6 +1496,8 @@ function rehypeAgentConceptLabs() {
   return (tree: HastRoot) => {
     let systemMapCount = 0;
     let loopCount = 0;
+    let coreMapCount = 0;
+    let modelLabCount = 0;
 
     visit(tree, "element", (node: Element, index, parent) => {
       if (node.tagName !== "pre" || !parent || typeof index !== "number") return;
@@ -1011,18 +1512,26 @@ function rehypeAgentConceptLabs() {
       const classes = Array.isArray(className) ? className.map(String) : [];
       const isSystemMap = classes.includes("language-agent-system-map");
       const isAgentLoop = classes.includes("language-agent-loop");
-      if (!isSystemMap && !isAgentLoop) return;
+      const isCoreMap = classes.includes("language-agent-core-map");
+      const isModelLab = classes.includes("language-agent-model-lab");
+      if (!isSystemMap && !isAgentLoop && !isCoreMap && !isModelLab) return;
 
       const source = code.children
         .map((child) => (child.type === "text" ? child.value : ""))
         .join("");
       const block = isSystemMap
         ? agentSystemMapFromSource(source, systemMapCount)
-        : agentLoopFromSource(source, loopCount);
+        : isAgentLoop
+          ? agentLoopFromSource(source, loopCount)
+          : isCoreMap
+            ? agentCoreMapFromSource(source, coreMapCount)
+            : agentModelLabFromSource(source, modelLabCount);
       if (!block) return;
 
       if (isSystemMap) systemMapCount += 1;
-      else loopCount += 1;
+      else if (isAgentLoop) loopCount += 1;
+      else if (isCoreMap) coreMapCount += 1;
+      else modelLabCount += 1;
       parent.children[index] = block;
     });
   };

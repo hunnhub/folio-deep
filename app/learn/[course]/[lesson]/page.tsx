@@ -71,7 +71,9 @@ export default async function LessonPage({ params }: Props) {
   const html = await renderMarkdown(current.content);
   const hasAgentConceptLab =
     current.content.includes("```agent-system-map") ||
-    current.content.includes("```agent-loop");
+    current.content.includes("```agent-loop") ||
+    current.content.includes("```agent-core-map") ||
+    current.content.includes("```agent-model-lab");
 
   const lessonMeta = {
     index,

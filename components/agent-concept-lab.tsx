@@ -26,6 +26,51 @@ function showSystem(map: HTMLElement, index: number) {
   });
 }
 
+function showCore(map: HTMLElement, index: number) {
+  const choices = Array.from(
+    map.querySelectorAll<HTMLButtonElement>("[data-agent-core-choice]")
+  );
+  const panels = Array.from(
+    map.querySelectorAll<HTMLElement>("[data-agent-core-panel]")
+  );
+  const hasChoice = choices.some(
+    (choice) => parsedIndex(choice.dataset.agentCoreChoice) === index
+  );
+  const hasPanel = panels.some(
+    (panel) => parsedIndex(panel.dataset.agentCorePanel) === index
+  );
+  if (!hasChoice || !hasPanel) return;
+
+  map.dataset.activeCore = String(index);
+  choices.forEach((choice) => {
+    choice.setAttribute(
+      "aria-pressed",
+      String(parsedIndex(choice.dataset.agentCoreChoice) === index)
+    );
+  });
+  panels.forEach((panel) => {
+    panel.hidden = parsedIndex(panel.dataset.agentCorePanel) !== index;
+  });
+}
+
+function showModelScenario(lab: HTMLElement, index: number) {
+  const choices = Array.from(
+    lab.querySelectorAll<HTMLButtonElement>("[data-agent-model-choice]")
+  );
+  const panels = Array.from(
+    lab.querySelectorAll<HTMLElement>("[data-agent-model-panel]")
+  );
+  if (!choices[index] || !panels[index]) return;
+
+  lab.dataset.activeScenario = String(index);
+  choices.forEach((choice, choiceIndex) => {
+    choice.setAttribute("aria-pressed", String(choiceIndex === index));
+  });
+  panels.forEach((panel, panelIndex) => {
+    panel.hidden = panelIndex !== index;
+  });
+}
+
 function showLoopStep(loop: HTMLElement, index: number) {
   const steps = Array.from(
     loop.querySelectorAll<HTMLButtonElement>("[data-agent-loop-step]")
@@ -87,7 +132,20 @@ export function AgentConceptLabEnhancer() {
     const loops = Array.from(
       root.querySelectorAll<HTMLElement>("[data-agent-loop]")
     );
-    if (maps.length === 0 && loops.length === 0) return;
+    const coreMaps = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-agent-core-map]")
+    );
+    const modelLabs = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-agent-model-lab]")
+    );
+    if (
+      maps.length === 0 &&
+      loops.length === 0 &&
+      coreMaps.length === 0 &&
+      modelLabs.length === 0
+    ) {
+      return;
+    }
 
     maps.forEach((map) => {
       showSystem(map, parsedIndex(map.dataset.activeSystem) ?? 0);
@@ -96,6 +154,14 @@ export function AgentConceptLabEnhancer() {
     loops.forEach((loop) => {
       showLoopStep(loop, parsedIndex(loop.dataset.activeStep) ?? 0);
       loop.dataset.enhanced = "true";
+    });
+    coreMaps.forEach((map) => {
+      showCore(map, parsedIndex(map.dataset.activeCore) ?? 0);
+      map.dataset.enhanced = "true";
+    });
+    modelLabs.forEach((lab) => {
+      showModelScenario(lab, parsedIndex(lab.dataset.activeScenario) ?? 0);
+      lab.dataset.enhanced = "true";
     });
 
     const onClick = (event: MouseEvent) => {
@@ -109,6 +175,26 @@ export function AgentConceptLabEnhancer() {
         const map = systemChoice.closest<HTMLElement>("[data-agent-system-map]");
         const index = parsedIndex(systemChoice.dataset.agentSystemChoice);
         if (map && index !== null) showSystem(map, index);
+        return;
+      }
+
+      const coreChoice = target.closest<HTMLButtonElement>(
+        "[data-agent-core-choice]"
+      );
+      if (coreChoice && root.contains(coreChoice)) {
+        const map = coreChoice.closest<HTMLElement>("[data-agent-core-map]");
+        const index = parsedIndex(coreChoice.dataset.agentCoreChoice);
+        if (map && index !== null) showCore(map, index);
+        return;
+      }
+
+      const modelChoice = target.closest<HTMLButtonElement>(
+        "[data-agent-model-choice]"
+      );
+      if (modelChoice && root.contains(modelChoice)) {
+        const lab = modelChoice.closest<HTMLElement>("[data-agent-model-lab]");
+        const index = parsedIndex(modelChoice.dataset.agentModelChoice);
+        if (lab && index !== null) showModelScenario(lab, index);
         return;
       }
 
