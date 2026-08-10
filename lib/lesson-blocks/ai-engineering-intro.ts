@@ -3,6 +3,7 @@ import type { Element, ElementContent, Root as HastRoot } from "hast";
 import {
   boundedInteger,
   element,
+  fenceSource,
   stringValue,
   text,
 } from "./hast";
@@ -475,24 +476,6 @@ function nextTokenLabFromSource(source: string, count: number): Element | null {
       ),
     ]
   );
-}
-
-function fenceSource(node: Element): { classes: string[]; source: string } | null {
-  if (node.tagName !== "pre") return null;
-
-  const code = node.children.find(
-    (child): child is Element =>
-      child.type === "element" && child.tagName === "code"
-  );
-  if (!code) return null;
-
-  const className = code.properties?.className;
-  const classes = Array.isArray(className) ? className.map(String) : [];
-  const source = code.children
-    .map((child) => (child.type === "text" ? child.value : ""))
-    .join("");
-
-  return { classes, source };
 }
 
 /**

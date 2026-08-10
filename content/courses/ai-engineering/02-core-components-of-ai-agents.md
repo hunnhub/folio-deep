@@ -2,7 +2,7 @@
 title: "The Three Core Components of an AI Agent"
 description: "Open the hood of an AI agent and see how the LLM, tools, and orchestration loop work together, one model call and tool result at a time."
 section: "AI Agents"
-order: 2
+order: 3
 ---
 
 An agent can feel mysterious from the outside. You give it a goal, a few seconds pass, and somehow it searches, calculates, reads, writes, or updates something for you.

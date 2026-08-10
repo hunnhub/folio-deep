@@ -649,7 +649,7 @@ When you build a first AI feature, keep the product narrow enough to inspect.
 
 Notice what is absent from that sequence: "start by training a giant model." Training may become the right choice later. It is not the default first move for an application team that can test the problem with a suitable pretrained model.
 
-Also notice that not every AI-powered application is an agent. The bicycle intake assistant can be a single model call inside a fixed workflow. The next lesson will distinguish chatbots, workflows, and agents by asking who controls the next step.
+Before we distinguish chatbots, workflows, and agents, the next lesson opens one boundary inside the model call: why text becomes tokens instead of remaining whole words or individual characters.
 
 ## Keep this mental model
 
