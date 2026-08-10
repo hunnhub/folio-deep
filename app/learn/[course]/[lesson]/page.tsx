@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import "../../ai-engineering-intro-labs.css";
 import { renderMarkdown, collectHeadings } from "@/lib/markdown";
 import { exerciseHref, getLessonExerciseSummary } from "@/lib/exercises";
 import { guides } from "@/lib/site";
@@ -24,6 +25,7 @@ import { RecallRevealEnhancer } from "@/components/recall-reveal";
 import { LessonCheckEnhancer } from "@/components/lesson-check";
 import { PronunciationPracticeEnhancer } from "@/components/pronunciation-practice";
 import { AgentConceptLabEnhancer } from "@/components/agent-concept-lab";
+import { AiEngineeringIntroLabsEnhancer } from "@/components/ai-engineering-intro-labs";
 import { getAccessibleLessonWithContext } from "@/lib/learn-access";
 
 type Props = { params: Promise<{ course: string; lesson: string }> };
@@ -74,6 +76,9 @@ export default async function LessonPage({ params }: Props) {
     current.content.includes("```agent-loop") ||
     current.content.includes("```agent-core-map") ||
     current.content.includes("```agent-model-lab");
+  const hasAiEngineeringIntroLab =
+    current.content.includes("```ai-system-map") ||
+    current.content.includes("```next-token-lab");
 
   const lessonMeta = {
     index,
@@ -149,6 +154,9 @@ export default async function LessonPage({ params }: Props) {
             <ArticleMediaViewer />
             <RecallRevealEnhancer />
             <LessonCheckEnhancer />
+            {hasAiEngineeringIntroLab ? (
+              <AiEngineeringIntroLabsEnhancer />
+            ) : null}
             {hasAgentConceptLab ? <AgentConceptLabEnhancer /> : null}
             <PronunciationPracticeEnhancer glossary={exercise?.glossary ?? []} />
             <ArticleHighlighter storageKey={`learn/${course}/${lesson}`} />

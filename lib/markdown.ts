@@ -13,6 +13,14 @@ import GithubSlugger from "github-slugger";
 import type { Root } from "mdast";
 import type { Root as HastRoot, Element, ElementContent } from "hast";
 import { learnAssetDataUri } from "./course-assets";
+import {
+  boundedInteger,
+  element,
+  stringArrayValue,
+  stringValue,
+  text,
+} from "./lesson-blocks/hast";
+import { rehypeAiEngineeringIntroLabs } from "./lesson-blocks/ai-engineering-intro";
 
 export type Heading = {
   depth: 2 | 3;
@@ -152,25 +160,8 @@ type AgentModelScenario = {
   metrics: AgentModelMetric[];
 };
 
-function text(value: string): ElementContent {
-  return { type: "text", value };
-}
-
-function element(
-  tagName: string,
-  properties: Element["properties"],
-  children: ElementContent[] = []
-): Element {
-  return { type: "element", tagName, properties, children };
-}
-
-function stringValue(value: unknown): string | null {
-  return typeof value === "string" && value.trim() ? value.trim() : null;
-}
-
 function figureDimension(value: unknown): number | null {
-  if (typeof value !== "number" || !Number.isInteger(value)) return null;
-  return value >= 1 && value <= 4096 ? value : null;
+  return boundedInteger(value, 1, 4096);
 }
 
 function lessonFigureFromSource(source: string, count: number): Element | null {
@@ -1182,14 +1173,6 @@ function lessonCheckFromSource(source: string, count: number): Element | null {
   );
 }
 
-function stringArrayValue(value: unknown): string[] {
-  if (!Array.isArray(value)) return [];
-
-  return value
-    .map((item) => stringValue(item))
-    .filter((item): item is string => Boolean(item));
-}
-
 function voiceIcon(kind: "play" | "slow" | "mic" | "hide" | "show"): Element {
   const paths: Record<typeof kind, string[]> = {
     play: [
@@ -1745,6 +1728,7 @@ const processor = unified()
     content: [],
   })
   .use(rehypeMermaid)
+  .use(rehypeAiEngineeringIntroLabs)
   .use(rehypeAgentConceptLabs)
   .use(rehypeLessonChecks)
   .use(rehypeVoicePractices)
