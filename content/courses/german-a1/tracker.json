@@ -609,13 +609,15 @@
         {
           "id": "dative-pronouns",
           "title": "Personal pronouns in dative",
-          "description": "Use mir, dir, ihm, ihr, ihm, uns, euch, and ihnen as indirect objects.",
-          "status": "Planned.",
+          "description": "Use mir, dir, ihm, ihr, uns, euch, ihnen, and polite Ihnen for receivers, experiences, and useful A1 dative phrases.",
+          "href": "/learn/german-a1/28-personal-pronouns-dative",
+          "status": "Lesson and exercise ready.",
           "objectives": [
-            "Replace indirect object nouns with dative pronouns.",
-            "Use mir and dir for to me and to you.",
-            "Use ihm and ihr for to him and to her.",
-            "Use the dative after verbs like geben and helfen."
+            "Use the complete dative-pronoun set: mir, dir, ihm, ihr, uns, euch, ihnen, and Ihnen.",
+            "Replace dative noun phrases such as dem Mann, der Frau, dem Kind, and den Kindern with the correct pronoun.",
+            "Ask Wem? and use dative people with geben, helfen, danken, gehören, gefallen, and es geht.",
+            "Distinguish familiar dir and euch, lowercase ihnen for to them, and capital Ihnen for polite to you.",
+            "Compare nominative, accusative, and dative pronouns and use safe A1 object order such as Ich gebe dir das Buch and Ich gebe es ihm."
           ]
         },
         {

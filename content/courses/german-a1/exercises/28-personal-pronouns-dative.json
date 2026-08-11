@@ -1,0 +1,1193 @@
+{
+  "title": "Personal Pronouns in Dative Practice",
+  "description": "Practice mir, dir, ihm, ihr, uns, euch, ihnen, and polite Ihnen with receiver sentences, everyday dative verbs, and short A1 dialogues.",
+  "level": "A1",
+  "estimatedMinutes": 18,
+  "timeLimitMinutes": 16,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1 practice written for this course; no exam or textbook questions are copied.",
+    "The personal-pronoun forms and short dialogue scope are informed by the Leibniz Institute for the German Language (IDS) Grammis A1 personal-pronoun reference.",
+    "The Goethe-Zertifikat A1 Start Deutsch 1 inventory informed the focus on dative pronouns with geben, helfen, danken, gehören, and es geht."
+  ],
+  "glossary": [
+    {
+      "term": "helfen",
+      "meaning": "to help"
+    },
+    {
+      "term": "danken",
+      "meaning": "to thank"
+    },
+    {
+      "term": "gehören",
+      "meaning": "to belong to"
+    },
+    {
+      "term": "gefallen",
+      "meaning": "to be pleasing to; to like"
+    },
+    {
+      "term": "schmecken",
+      "meaning": "to taste good to someone"
+    },
+    {
+      "term": "zeigen",
+      "meaning": "to show"
+    },
+    {
+      "term": "schicken",
+      "meaning": "to send"
+    },
+    {
+      "term": "erklären",
+      "meaning": "to explain"
+    },
+    {
+      "term": "der Schlüssel",
+      "meaning": "the key"
+    },
+    {
+      "term": "die Nachricht",
+      "meaning": "the message"
+    },
+    {
+      "term": "die Aufgabe",
+      "meaning": "the task or exercise"
+    },
+    {
+      "term": "der Nachbar",
+      "meaning": "the male neighbor"
+    },
+    {
+      "term": "die Hausaufgaben",
+      "meaning": "the homework"
+    },
+    {
+      "term": "der Pullover",
+      "meaning": "the sweater"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01-mir",
+      "type": "fill-blank",
+      "skill": "mir",
+      "title": "Help me",
+      "context": "You ask one friend for help.",
+      "prompt": "Kannst du ___ helfen?",
+      "placeholder": "Type the dative pronoun",
+      "acceptedAnswers": [
+        "mir"
+      ],
+      "explanation": "Ich becomes mir as the dative person. The verb helfen requires dative: Kannst du mir helfen?"
+    },
+    {
+      "id": "q02-dir-not-dich",
+      "type": "single-choice",
+      "skill": "dir versus dich",
+      "title": "I help you",
+      "context": "You are speaking to one familiar friend.",
+      "prompt": "Ich helfe ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "du",
+          "feedback": "Du is the nominative subject form. The person after helfen needs dative."
+        },
+        {
+          "id": "b",
+          "text": "dich",
+          "feedback": "Dich is accusative. Helfen requires the dative form dir."
+        },
+        {
+          "id": "c",
+          "text": "dir",
+          "feedback": "Correct. Dir means to you / for you in a familiar singular situation."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Learn the verb pattern jemandem helfen. One familiar you is dir: Ich helfe dir."
+    },
+    {
+      "id": "q03-match-forms",
+      "type": "matching",
+      "skill": "Dative-pronoun forms",
+      "title": "Match every dative form",
+      "context": "Match the English meaning to the German dative pronoun.",
+      "prompt": "Build the complete dative-pronoun family.",
+      "pairs": [
+        {
+          "id": "me",
+          "left": "to me",
+          "right": "mir",
+          "explanation": "Ich becomes mir in dative."
+        },
+        {
+          "id": "you-one",
+          "left": "to you, one familiar person",
+          "right": "dir",
+          "explanation": "Du becomes dir in dative."
+        },
+        {
+          "id": "him-it",
+          "left": "to him / to it (masculine or neuter)",
+          "right": "ihm",
+          "explanation": "Er and es both become ihm in dative."
+        },
+        {
+          "id": "her",
+          "left": "to her",
+          "right": "ihr",
+          "explanation": "Feminine sie becomes ihr in dative."
+        },
+        {
+          "id": "us",
+          "left": "to us",
+          "right": "uns",
+          "explanation": "Wir becomes uns."
+        },
+        {
+          "id": "you-all",
+          "left": "to you all, familiar",
+          "right": "euch",
+          "explanation": "Ihr becomes euch."
+        },
+        {
+          "id": "them",
+          "left": "to them",
+          "right": "ihnen",
+          "explanation": "Plural sie becomes lowercase ihnen."
+        },
+        {
+          "id": "you-polite",
+          "left": "to you, polite",
+          "right": "Ihnen",
+          "explanation": "Polite Sie becomes capital Ihnen."
+        }
+      ],
+      "explanation": "The full row is mir, dir, ihm, ihr, ihm, uns, euch, ihnen, Ihnen. Him and neuter it share ihm."
+    },
+    {
+      "id": "q04-sort-noun-replacements",
+      "type": "sort",
+      "skill": "Replacing noun phrases",
+      "title": "Replace each recipient",
+      "context": "Each full phrase is already dative.",
+      "prompt": "Sort the phrases under the pronoun that can replace them.",
+      "buckets": [
+        {
+          "id": "ihm",
+          "label": "ihm"
+        },
+        {
+          "id": "ihr",
+          "label": "ihr"
+        },
+        {
+          "id": "ihnen",
+          "label": "ihnen"
+        }
+      ],
+      "items": [
+        {
+          "id": "mann",
+          "text": "dem Mann",
+          "bucketId": "ihm",
+          "note": "Mann is masculine singular."
+        },
+        {
+          "id": "vater",
+          "text": "meinem Vater",
+          "bucketId": "ihm",
+          "note": "Vater is masculine singular."
+        },
+        {
+          "id": "kind",
+          "text": "dem Kind",
+          "bucketId": "ihm",
+          "note": "Kind is neuter singular, and neuter also uses ihm."
+        },
+        {
+          "id": "frau",
+          "text": "der Frau",
+          "bucketId": "ihr",
+          "note": "Frau is feminine singular."
+        },
+        {
+          "id": "mutter",
+          "text": "meiner Mutter",
+          "bucketId": "ihr",
+          "note": "Mutter is feminine singular."
+        },
+        {
+          "id": "kinder",
+          "text": "den Kindern",
+          "bucketId": "ihnen",
+          "note": "Kinder is plural."
+        },
+        {
+          "id": "eltern",
+          "text": "meinen Eltern",
+          "bucketId": "ihnen",
+          "note": "Eltern is plural."
+        },
+        {
+          "id": "freunde",
+          "text": "den Freunden",
+          "bucketId": "ihnen",
+          "note": "Freunde is plural."
+        }
+      ],
+      "explanation": "Masculine and neuter singular phrases become ihm, feminine singular becomes ihr, and plural becomes ihnen."
+    },
+    {
+      "id": "q05-wem",
+      "type": "single-choice",
+      "skill": "Wem?",
+      "title": "Ask for the receiver",
+      "context": "Mia gives you a cup of tea: Mia gibt dir eine Tasse Tee.",
+      "prompt": "Which question asks for dir?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wer gibt eine Tasse Tee?",
+          "feedback": "Wer asks for the nominative doer, Mia."
+        },
+        {
+          "id": "b",
+          "text": "Was gibt Mia?",
+          "feedback": "Was asks for the thing given, eine Tasse Tee."
+        },
+        {
+          "id": "c",
+          "text": "Wem gibt Mia eine Tasse Tee?",
+          "feedback": "Correct. Wem asks for the dative receiver dir."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Use Wem? to ask to whom or for whom: Wem gibt Mia Tee? — Dir."
+    },
+    {
+      "id": "q06-receiver-and-thing",
+      "type": "single-choice",
+      "skill": "Receiver plus thing",
+      "title": "Give the child a key",
+      "context": "Replace dem Kind in: Der Vater gibt dem Kind den Schlüssel.",
+      "prompt": "Der Vater gibt ___ den Schlüssel.",
+      "options": [
+        {
+          "id": "a",
+          "text": "es",
+          "feedback": "Es is nominative or accusative. The child is the dative receiver."
+        },
+        {
+          "id": "b",
+          "text": "ihm",
+          "feedback": "Correct. Dem Kind becomes ihm."
+        },
+        {
+          "id": "c",
+          "text": "ihn",
+          "feedback": "Ihn is masculine accusative. Kind is neuter and dative here."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Das Kind is neuter. Dem Kind becomes ihm as the receiver: Der Vater gibt ihm den Schlüssel."
+    },
+    {
+      "id": "q07-formal-ihnen",
+      "type": "single-choice",
+      "skill": "Polite Ihnen",
+      "title": "Help a customer politely",
+      "context": "A shop assistant speaks politely to Frau Roth.",
+      "prompt": "Frau Roth, kann ich ___ helfen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "dir",
+          "feedback": "Dir is familiar singular, but this customer conversation is polite."
+        },
+        {
+          "id": "b",
+          "text": "ihnen",
+          "feedback": "Lowercase ihnen means to them. Polite you begins with a capital letter."
+        },
+        {
+          "id": "c",
+          "text": "Ihnen",
+          "feedback": "Correct. Capital Ihnen is polite dative you."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Polite Sie changes to Ihnen in dative: Kann ich Ihnen helfen?"
+    },
+    {
+      "id": "q08-ihnen-ihnen",
+      "type": "multi-choice",
+      "skill": "ihnen versus Ihnen",
+      "title": "Lowercase or polite capital",
+      "context": "Read each situation carefully.",
+      "prompt": "Which sentences use the correct pronoun for their context?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Frau Koch, ich antworte Ihnen morgen.",
+          "feedback": "Correct. The speaker politely addresses Frau Koch."
+        },
+        {
+          "id": "b",
+          "text": "Die Gäste sind da. Wir bringen ihnen Wasser.",
+          "feedback": "Correct. Lowercase ihnen refers to the guests: to them."
+        },
+        {
+          "id": "c",
+          "text": "Meine Freunde Tom und Mia sind hier. Ich helfe Ihnen.",
+          "feedback": "The context identifies familiar friends, so to them is lowercase ihnen."
+        },
+        {
+          "id": "d",
+          "text": "Die Kinder spielen. Der Ball gehört ihnen.",
+          "feedback": "Correct. The ball belongs to the children, so use lowercase ihnen."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "Lowercase ihnen means to them. Capital Ihnen means to you in polite address."
+    },
+    {
+      "id": "q09-gefallen",
+      "type": "single-choice",
+      "skill": "gefallen",
+      "title": "I like the jacket",
+      "context": "German says that the jacket is pleasing to me.",
+      "prompt": "Which sentence means ‘I like the jacket’ naturally?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Die Jacke gefällt mir.",
+          "feedback": "Correct. Die Jacke is the subject and mir is the person who likes it."
+        },
+        {
+          "id": "b",
+          "text": "Ich gefällt die Jacke.",
+          "feedback": "Gefallen does not copy English word order. The jacket is the subject."
+        },
+        {
+          "id": "c",
+          "text": "Die Jacke gefällt mich.",
+          "feedback": "The person after gefallen needs dative mir, not accusative mich."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Use etwas gefällt jemandem: Die Jacke gefällt mir."
+    },
+    {
+      "id": "q10-gehoeren",
+      "type": "single-choice",
+      "skill": "gehören",
+      "title": "Maria owns the phone",
+      "context": "The phone belongs to Maria.",
+      "prompt": "Das Handy gehört ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "sie",
+          "feedback": "Sie is nominative or accusative. Gehören requires a dative owner."
+        },
+        {
+          "id": "b",
+          "text": "ihr",
+          "feedback": "Correct. Maria is feminine, and gehören uses dative ihr."
+        },
+        {
+          "id": "c",
+          "text": "ihm",
+          "feedback": "Ihm is for a masculine or neuter singular owner, not Maria."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Wem gehört das Handy? — Maria. Das Handy gehört ihr."
+    },
+    {
+      "id": "q11-match-prepositions",
+      "type": "matching",
+      "skill": "Pronouns after prepositions",
+      "title": "Everyday dative phrases",
+      "context": "These prepositions use a dative pronoun in the phrase.",
+      "prompt": "Match each meaning to the German phrase.",
+      "pairs": [
+        {
+          "id": "with-me",
+          "left": "with me",
+          "right": "mit mir",
+          "explanation": "Mit takes dative, and ich becomes mir."
+        },
+        {
+          "id": "at-you",
+          "left": "at your place, one familiar person",
+          "right": "bei dir",
+          "explanation": "Bei takes dative, and du becomes dir."
+        },
+        {
+          "id": "from-him",
+          "left": "from him",
+          "right": "von ihm",
+          "explanation": "Von takes dative, and er becomes ihm."
+        },
+        {
+          "id": "to-her",
+          "left": "to her",
+          "right": "zu ihr",
+          "explanation": "Zu takes dative, and feminine sie becomes ihr."
+        },
+        {
+          "id": "with-us",
+          "left": "with us",
+          "right": "mit uns",
+          "explanation": "Wir becomes uns."
+        },
+        {
+          "id": "at-you-all",
+          "left": "at your place, familiar group",
+          "right": "bei euch",
+          "explanation": "Ihr becomes euch."
+        },
+        {
+          "id": "from-them",
+          "left": "from them",
+          "right": "von ihnen",
+          "explanation": "Plural sie becomes lowercase ihnen."
+        },
+        {
+          "id": "to-you-polite",
+          "left": "to you, polite",
+          "right": "zu Ihnen",
+          "explanation": "Polite Sie becomes capital Ihnen."
+        }
+      ],
+      "explanation": "A personal pronoun replaces the full noun phrase: mit dem Mann becomes mit ihm, not mit dem ihm."
+    },
+    {
+      "id": "q12-two-pronouns",
+      "type": "single-choice",
+      "skill": "Two-pronoun word order",
+      "title": "Give it to him",
+      "context": "Replace das Buch with es and dem Mann with ihm.",
+      "prompt": "Ich gebe dem Mann das Buch. → ___",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich gebe ihm es.",
+          "feedback": "With two object pronouns, this is not the neutral beginner order. Put es before ihm."
+        },
+        {
+          "id": "b",
+          "text": "Ich gebe es ihm.",
+          "feedback": "Correct. The accusative thing pronoun es comes before the dative person pronoun ihm."
+        },
+        {
+          "id": "c",
+          "text": "Ich gebe er es.",
+          "feedback": "Er is nominative. The receiver needs dative ihm."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "When both objects are pronouns, use the common neutral order accusative then dative: es ihm."
+    },
+    {
+      "id": "q13-sort-cases",
+      "type": "sort",
+      "skill": "Nominative, accusative, or dative",
+      "title": "Read the pronoun's job",
+      "context": "Sort each sentence by the case of the highlighted pronoun named in parentheses.",
+      "prompt": "Is that pronoun a doer, a direct object, or a dative person?",
+      "buckets": [
+        {
+          "id": "nominative",
+          "label": "Nominative"
+        },
+        {
+          "id": "accusative",
+          "label": "Accusative"
+        },
+        {
+          "id": "dative",
+          "label": "Dative"
+        }
+      ],
+      "items": [
+        {
+          "id": "er-hilft",
+          "text": "Er hilft Anna. (er)",
+          "bucketId": "nominative",
+          "note": "Er does the helping."
+        },
+        {
+          "id": "sieht-ihn",
+          "text": "Anna sieht ihn. (ihn)",
+          "bucketId": "accusative",
+          "note": "Ihn is the person directly seen."
+        },
+        {
+          "id": "hilft-ihm",
+          "text": "Anna hilft ihm. (ihm)",
+          "bucketId": "dative",
+          "note": "Helfen requires dative."
+        },
+        {
+          "id": "kennt-mich",
+          "text": "Du kennst mich. (mich)",
+          "bucketId": "accusative",
+          "note": "Mich is the direct object of kennen."
+        },
+        {
+          "id": "antwortet-mir",
+          "text": "Du antwortest mir. (mir)",
+          "bucketId": "dative",
+          "note": "Antworten uses a dative person."
+        },
+        {
+          "id": "ihr-lernt",
+          "text": "Heute lernt ihr Deutsch. (ihr)",
+          "bucketId": "nominative",
+          "note": "Ihr is the familiar plural subject."
+        },
+        {
+          "id": "sehe-euch",
+          "text": "Ich sehe euch. (euch)",
+          "bucketId": "accusative",
+          "note": "Sehen takes a direct object."
+        },
+        {
+          "id": "schreibe-euch",
+          "text": "Ich schreibe euch. (euch)",
+          "bucketId": "dative",
+          "note": "The form euch can be accusative or dative; schreiben to someone uses dative here."
+        }
+      ],
+      "explanation": "The same person can have different forms, and uns/euch can even look identical in accusative and dative. The sentence job and verb reveal the case."
+    },
+    {
+      "id": "q14-feeling",
+      "type": "fill-blank",
+      "skill": "Everyday dative phrases",
+      "title": "I am cold",
+      "context": "German uses a dative person in this fixed phrase.",
+      "prompt": "___ ist kalt.",
+      "placeholder": "Type the pronoun for me",
+      "acceptedAnswers": [
+        "Mir"
+      ],
+      "explanation": "Mir ist kalt is the natural German phrase for I am cold."
+    },
+    {
+      "id": "q15-fix-helfen",
+      "type": "single-choice",
+      "skill": "Error correction",
+      "title": "Fix the case",
+      "context": "A learner writes: Ich helfe dich.",
+      "prompt": "Which correction is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich helfe dir.",
+          "feedback": "Correct. Helfen requires dative dir."
+        },
+        {
+          "id": "b",
+          "text": "Ich helfe du.",
+          "feedback": "Du is nominative and cannot be the object after helfen."
+        },
+        {
+          "id": "c",
+          "text": "Mich helfe dir.",
+          "feedback": "The subject should be ich: Ich helfe dir."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Learn helfen with dative: Ich helfe dir, sie hilft mir, wir helfen ihnen."
+    },
+    {
+      "id": "q16-correct-sentences",
+      "type": "multi-choice",
+      "skill": "Mixed dative pronouns",
+      "title": "Find the correct sentences",
+      "context": "Choose every sentence that uses its dative pronoun correctly.",
+      "prompt": "Which sentences are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kannst du mir helfen?",
+          "feedback": "Correct. Helfen uses dative mir."
+        },
+        {
+          "id": "b",
+          "text": "Das Buch gehört ihm.",
+          "feedback": "Correct. Gehören uses a dative owner."
+        },
+        {
+          "id": "c",
+          "text": "Wir danken sie.",
+          "feedback": "Danken requires dative. For one woman, use ihr; for several people, use ihnen."
+        },
+        {
+          "id": "d",
+          "text": "Die Musik gefällt uns.",
+          "feedback": "Correct. Uns is the dative experiencer after gefallen."
+        },
+        {
+          "id": "e",
+          "text": "Ich gebe ihm das Buch.",
+          "feedback": "Correct. Ihm is the receiver and das Buch is the thing given."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "Helfen, gehören, danken, and gefallen use a dative person. A dative receiver can also come before an accusative noun thing."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh dative-pronoun practice with family, school, messages, and shopping.",
+      "estimatedMinutes": 10,
+      "timeLimitMinutes": 9,
+      "questions": [
+        {
+          "id": "v2-q01-vater",
+          "type": "single-choice",
+          "skill": "Noun replacement",
+          "title": "Replace meinem Vater",
+          "context": "Ich helfe meinem Vater.",
+          "prompt": "Ich helfe ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "ihn",
+              "feedback": "Ihn is masculine accusative. Helfen needs dative."
+            },
+            {
+              "id": "b",
+              "text": "ihm",
+              "feedback": "Correct. Meinem Vater becomes ihm."
+            },
+            {
+              "id": "c",
+              "text": "er",
+              "feedback": "Er is the nominative subject form."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "A masculine dative phrase such as meinem Vater becomes ihm."
+        },
+        {
+          "id": "v2-q02-schwester",
+          "type": "fill-blank",
+          "skill": "ihr",
+          "title": "Write to my sister",
+          "context": "Replace meiner Schwester.",
+          "prompt": "Ich schreibe ___.",
+          "placeholder": "Type the dative pronoun",
+          "acceptedAnswers": [
+            "ihr"
+          ],
+          "explanation": "Meiner Schwester is feminine dative, so it becomes ihr."
+        },
+        {
+          "id": "v2-q03-nachbarn",
+          "type": "single-choice",
+          "skill": "ihnen",
+          "title": "Thank the neighbors",
+          "context": "Replace den Nachbarn.",
+          "prompt": "Wir danken ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "ihnen",
+              "feedback": "Correct. Den Nachbarn is plural and becomes ihnen."
+            },
+            {
+              "id": "b",
+              "text": "ihr",
+              "feedback": "Ihr means to her, not to several neighbors."
+            },
+            {
+              "id": "c",
+              "text": "ihm",
+              "feedback": "Ihm is singular masculine or neuter."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Plural dative noun phrases become ihnen: den Nachbarn → ihnen."
+        },
+        {
+          "id": "v2-q04-euch",
+          "type": "single-choice",
+          "skill": "euch",
+          "title": "Show the room",
+          "context": "You speak directly to two familiar friends.",
+          "prompt": "Wir zeigen ___ das Zimmer.",
+          "options": [
+            {
+              "id": "a",
+              "text": "euch",
+              "feedback": "Correct. Euch is familiar plural dative you."
+            },
+            {
+              "id": "b",
+              "text": "uns",
+              "feedback": "Uns means to us."
+            },
+            {
+              "id": "c",
+              "text": "ihnen",
+              "feedback": "Ihnen means to them, but the friends are being addressed directly as you all."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "When speaking to a familiar group, ihr becomes euch in dative."
+        },
+        {
+          "id": "v2-q05-match-dialogues",
+          "type": "matching",
+          "skill": "Everyday chunks",
+          "title": "Complete four mini dialogues",
+          "context": "Choose the pronoun that makes each response natural.",
+          "prompt": "Match the sentence beginning and ending.",
+          "pairs": [
+            {
+              "id": "help-me",
+              "left": "Kannst du ...",
+              "right": "mir helfen?",
+              "explanation": "The speaker asks for help for me: mir."
+            },
+            {
+              "id": "give-you",
+              "left": "Ich gebe ...",
+              "right": "dir das Heft.",
+              "explanation": "Dir is one familiar receiver."
+            },
+            {
+              "id": "like-her",
+              "left": "Die Schuhe gefallen ...",
+              "right": "ihr.",
+              "explanation": "Ihr is the feminine dative experiencer."
+            },
+            {
+              "id": "polite-thanks",
+              "left": "Wir danken ...",
+              "right": "Ihnen.",
+              "explanation": "Capital Ihnen is polite dative you."
+            }
+          ],
+          "explanation": "Short chunks make the forms easier to retrieve in real conversation."
+        },
+        {
+          "id": "v2-q06-teacher-formal",
+          "type": "single-choice",
+          "skill": "Polite address",
+          "title": "Thank a teacher politely",
+          "context": "You use polite Sie with Herr Weber.",
+          "prompt": "Herr Weber, ich danke ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sie",
+              "feedback": "Sie is nominative or accusative. Danken needs dative."
+            },
+            {
+              "id": "b",
+              "text": "Ihnen",
+              "feedback": "Correct. Polite Sie becomes Ihnen after danken."
+            },
+            {
+              "id": "c",
+              "text": "ihm",
+              "feedback": "Ihm would talk about him, not politely address Herr Weber as you."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Ich danke Ihnen is the polite pattern."
+        },
+        {
+          "id": "v2-q07-gefaellt-dir",
+          "type": "fill-blank",
+          "skill": "gefallen",
+          "title": "Do you like the jacket?",
+          "context": "You ask one familiar friend.",
+          "prompt": "Gefällt ___ die Jacke?",
+          "placeholder": "Type the dative pronoun",
+          "acceptedAnswers": [
+            "dir"
+          ],
+          "explanation": "One familiar person is dir: Gefällt dir die Jacke?"
+        },
+        {
+          "id": "v2-q08-message-order",
+          "type": "single-choice",
+          "skill": "Two-pronoun word order",
+          "title": "Send it to her",
+          "context": "Eine Nachricht is feminine, so its pronoun is sie.",
+          "prompt": "Ich schicke der Lehrerin die Nachricht. → ___",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ich schicke ihr sie.",
+              "feedback": "With two object pronouns, put the accusative thing sie before dative ihr."
+            },
+            {
+              "id": "b",
+              "text": "Ich schicke sie ihr.",
+              "feedback": "Correct. The thing pronoun sie comes before the receiver pronoun ihr."
+            },
+            {
+              "id": "c",
+              "text": "Ich schicke sie sie.",
+              "feedback": "The feminine dative receiver is ihr, not sie."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "With two object pronouns, the neutral order is accusative then dative: sie ihr."
+        },
+        {
+          "id": "v2-q09-correct",
+          "type": "multi-choice",
+          "skill": "Mixed review",
+          "title": "Choose correct school sentences",
+          "context": "More than one sentence is correct.",
+          "prompt": "Which sentences use the dative pronoun correctly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Die Lehrerin erklärt uns die Aufgabe.",
+              "feedback": "Correct. Uns is the group receiving the explanation."
+            },
+            {
+              "id": "b",
+              "text": "Wir antworten sie.",
+              "feedback": "Antworten requires dative: ihr for one woman or ihnen for several people."
+            },
+            {
+              "id": "c",
+              "text": "Der Stift gehört ihm.",
+              "feedback": "Correct. Ihm is a dative owner after gehören."
+            },
+            {
+              "id": "d",
+              "text": "Ich sehe ihr.",
+              "feedback": "Sehen requires accusative. One woman would be sie."
+            },
+            {
+              "id": "e",
+              "text": "Die Hausaufgaben gefallen euch.",
+              "feedback": "Correct. Euch is the familiar group experiencing the opinion."
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "c",
+            "e"
+          ],
+          "explanation": "The verb decides the case: erklären to someone, gehören, and gefallen use a dative person."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "A fresh contrast set for cases, groups, feelings, ownership, and dative preposition phrases.",
+      "estimatedMinutes": 10,
+      "timeLimitMinutes": 9,
+      "questions": [
+        {
+          "id": "v3-q01-ihn-ihm",
+          "type": "single-choice",
+          "skill": "Accusative versus dative",
+          "title": "See him or help him",
+          "context": "Choose the correct pair of pronouns.",
+          "prompt": "Ich sehe ___. Danach helfe ich ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "ihn / ihm",
+              "feedback": "Correct. Sehen takes accusative ihn; helfen takes dative ihm."
+            },
+            {
+              "id": "b",
+              "text": "ihm / ihn",
+              "feedback": "The cases are reversed. See him is ihn; help him is ihm."
+            },
+            {
+              "id": "c",
+              "text": "er / ihm",
+              "feedback": "Er is nominative and cannot be the direct object of sehen."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Compare the verb patterns: jemanden sehen uses accusative; jemandem helfen uses dative."
+        },
+        {
+          "id": "v3-q02-uns-case",
+          "type": "multi-choice",
+          "skill": "Reading uns",
+          "title": "When is uns dative?",
+          "context": "Uns looks the same in accusative and dative.",
+          "prompt": "In which sentences is uns dative?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tom hilft uns.",
+              "feedback": "Correct. Helfen requires dative."
+            },
+            {
+              "id": "b",
+              "text": "Tom sieht uns.",
+              "feedback": "Sehen takes an accusative direct object, so uns is accusative here."
+            },
+            {
+              "id": "c",
+              "text": "Mia schreibt uns.",
+              "feedback": "Correct. Writing to someone uses a dative person."
+            },
+            {
+              "id": "d",
+              "text": "Mia besucht uns.",
+              "feedback": "Besuchen takes an accusative direct object, so uns is accusative here."
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "c"
+          ],
+          "explanation": "The form uns does not reveal the case by itself. Helfen and schreiben to someone make it dative."
+        },
+        {
+          "id": "v3-q03-sort-you",
+          "type": "sort",
+          "skill": "Familiar and polite you",
+          "title": "Who is being addressed?",
+          "context": "Sort each sentence by the type of you it uses.",
+          "prompt": "Is the speaker addressing one friend, a familiar group, or someone politely?",
+          "buckets": [
+            {
+              "id": "dir",
+              "label": "One familiar person: dir"
+            },
+            {
+              "id": "euch",
+              "label": "Familiar group: euch"
+            },
+            {
+              "id": "Ihnen",
+              "label": "Polite: Ihnen"
+            }
+          ],
+          "items": [
+            {
+              "id": "friend-help",
+              "text": "Lena, ich helfe dir.",
+              "bucketId": "dir",
+              "note": "Lena is one familiar person."
+            },
+            {
+              "id": "brother-show",
+              "text": "Paul, ich zeige dir das Foto.",
+              "bucketId": "dir",
+              "note": "Paul is addressed as one familiar person."
+            },
+            {
+              "id": "friends-message",
+              "text": "Freunde, ich schreibe euch.",
+              "bucketId": "euch",
+              "note": "Freunde is a familiar group addressed directly."
+            },
+            {
+              "id": "children-story",
+              "text": "Kinder, ich erzähle euch eine Geschichte.",
+              "bucketId": "euch",
+              "note": "The speaker addresses several children familiarly."
+            },
+            {
+              "id": "doctor-thanks",
+              "text": "Frau Doktor, ich danke Ihnen.",
+              "bucketId": "Ihnen",
+              "note": "The doctor is addressed politely."
+            },
+            {
+              "id": "customer-help",
+              "text": "Herr Klein, kann ich Ihnen helfen?",
+              "bucketId": "Ihnen",
+              "note": "A customer is addressed politely."
+            }
+          ],
+          "explanation": "Use dir for one familiar person, euch for a familiar group, and capital Ihnen for polite address."
+        },
+        {
+          "id": "v3-q04-wie-gehts",
+          "type": "fill-blank",
+          "skill": "es geht",
+          "title": "We are well",
+          "context": "Someone asks: Wie geht es euch?",
+          "prompt": "___ geht es gut.",
+          "placeholder": "Type the pronoun for us",
+          "acceptedAnswers": [
+            "Uns"
+          ],
+          "explanation": "Wir becomes uns in the fixed expression Uns geht es gut."
+        },
+        {
+          "id": "v3-q05-head-hurts",
+          "type": "single-choice",
+          "skill": "Everyday feeling phrase",
+          "title": "My head hurts",
+          "context": "German uses a dative person with weh tun.",
+          "prompt": "Der Kopf tut ___ weh.",
+          "options": [
+            {
+              "id": "a",
+              "text": "mich",
+              "feedback": "Mich is accusative. This fixed phrase uses dative mir."
+            },
+            {
+              "id": "b",
+              "text": "mir",
+              "feedback": "Correct. Der Kopf tut mir weh means my head hurts."
+            },
+            {
+              "id": "c",
+              "text": "ich",
+              "feedback": "Ich is nominative; der Kopf is already the subject."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Learn the complete chunk: Der Kopf tut mir weh."
+        },
+        {
+          "id": "v3-q06-with-them",
+          "type": "single-choice",
+          "skill": "Dative after mit",
+          "title": "Learn with them",
+          "context": "Tom and Mia are another group, not the people addressed.",
+          "prompt": "Ich lerne mit ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "sie",
+              "feedback": "Mit requires dative. Plural sie becomes ihnen."
+            },
+            {
+              "id": "b",
+              "text": "ihnen",
+              "feedback": "Correct. Mit ihnen means with them."
+            },
+            {
+              "id": "c",
+              "text": "Ihnen",
+              "feedback": "Capital Ihnen means polite you, but the sentence refers to them."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Mit takes dative, and plural sie becomes lowercase ihnen."
+        },
+        {
+          "id": "v3-q07-to-her",
+          "type": "single-choice",
+          "skill": "Dative after zu",
+          "title": "Go to the friend",
+          "context": "Replace zu meiner Freundin.",
+          "prompt": "Ich gehe zu ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "sie",
+              "feedback": "Zu requires dative. Feminine sie becomes ihr."
+            },
+            {
+              "id": "b",
+              "text": "ihr",
+              "feedback": "Correct. Zu meiner Freundin becomes zu ihr."
+            },
+            {
+              "id": "c",
+              "text": "ihm",
+              "feedback": "Ihm would replace a masculine or neuter phrase, not Freundin."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "A personal pronoun replaces the whole phrase: zu meiner Freundin → zu ihr."
+        },
+        {
+          "id": "v3-q08-match-groups",
+          "type": "matching",
+          "skill": "Plural viewpoints",
+          "title": "Match the group viewpoint",
+          "context": "Who belongs to each dative pronoun?",
+          "prompt": "Match the description to the form.",
+          "pairs": [
+            {
+              "id": "speaker-group",
+              "left": "the speaker's own group",
+              "right": "uns",
+              "explanation": "Uns includes the speaker: to us."
+            },
+            {
+              "id": "addressed-group",
+              "left": "a familiar group spoken to directly",
+              "right": "euch",
+              "explanation": "Euch means to you all."
+            },
+            {
+              "id": "other-group",
+              "left": "another group spoken about",
+              "right": "ihnen",
+              "explanation": "Lowercase ihnen means to them."
+            },
+            {
+              "id": "polite-address",
+              "left": "one or more people addressed politely",
+              "right": "Ihnen",
+              "explanation": "Capital Ihnen is polite to you."
+            }
+          ],
+          "explanation": "Uns, euch, ihnen, and Ihnen mark four different speaking viewpoints."
+        },
+        {
+          "id": "v3-q09-fix-gefallen",
+          "type": "single-choice",
+          "skill": "Error correction",
+          "title": "Fix gefallen",
+          "context": "A learner writes: Das gefällt mich.",
+          "prompt": "Which correction is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Das gefällt mir.",
+              "feedback": "Correct. Gefallen uses a dative experiencer: mir."
+            },
+            {
+              "id": "b",
+              "text": "Ich gefällt das.",
+              "feedback": "The thing liked is the subject: Das gefällt mir."
+            },
+            {
+              "id": "c",
+              "text": "Das gefalle ich.",
+              "feedback": "This changes both the verb form and meaning. Use Das gefällt mir."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Use etwas gefällt jemandem: Das gefällt mir."
+        }
+      ]
+    }
+  ]
+}
