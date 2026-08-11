@@ -648,13 +648,17 @@
         {
           "id": "dative-everyday-verbs",
           "title": "Dative verbs in everyday sentences",
-          "description": "Use common A1 verbs and phrases that need a dative person, such as helfen, danken, gefallen, and es geht mir.",
-          "status": "Planned.",
+          "description": "Use common A1 verb patterns with dative people, including actions, reactions, ownership, wishes, and fixed everyday expressions.",
+          "href": "/learn/german-a1/30-dative-everyday-verbs",
+          "status": "Lesson and exercise ready.",
           "objectives": [
-            "Use mir, dir, ihm, ihr, uns, euch, and Ihnen with selected beginner verbs.",
-            "Say how someone is doing with Mir geht es gut and Wie geht es dir?",
-            "Build short sentences such as Ich helfe dir and Das gefaellt mir.",
-            "Avoid treating every English object as accusative in German."
+            "Recognize when a verb pattern selects a dative person and ask Wem? to identify that person.",
+            "Change definite, indefinite, possessive, and plural noun phrases into the dative forms required by the verb.",
+            "Use mir, dir, ihm, ihr, uns, euch, ihnen, and polite Ihnen with helfen, danken, antworten, glauben, gratulieren, folgen, and zuhören.",
+            "Build viewpoint sentences with gefallen, schmecken, passen, stehen, gehören, fehlen, and passieren, keeping the thing or event as the subject.",
+            "Use fixed expressions such as Wie geht es dir?, Es tut mir leid, and Mein Kopf tut mir weh.",
+            "Use jemandem etwas wünschen and other receiver-plus-thing patterns with a dative person and an accusative thing.",
+            "Contrast dative verbs with accusative patterns such as jemanden fragen and jemanden willkommen heißen."
           ]
         },
         {
