@@ -621,6 +621,20 @@
           ]
         },
         {
+          "id": "possessive-pronouns-dative",
+          "title": "Possessive pronouns in dative",
+          "description": "Use meinem, meiner, meinem, meinen and the matching possessive forms before dative nouns in clear A1 sentences.",
+          "href": "/learn/german-a1/29-possessive-pronouns-dative",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Choose the owner first, then use -em, -er, or -en from the dative noun group.",
+            "Use the full dative possessive set for my, your, his, her, its, our, their, and polite your.",
+            "Build masculine, feminine, neuter, and plural phrases such as meinem Vater, meiner Mutter, meinem Kind, and meinen Freunden.",
+            "Handle euer forms, ihr versus Ihr, and the extra -n on many dative plural nouns.",
+            "Compare possessive phrases across nominative, accusative, and dative and use them in short receiver, verb, and preposition sentences."
+          ]
+        },
+        {
           "id": "dative-prepositions",
           "title": "Dative prepositions",
           "description": "Use aus, bei, mit, nach, seit, von, and zu with the dative case.",
