@@ -40,7 +40,7 @@ The dative person is not always a receiver of an object. With **helfen**, there 
 {
   "src": "/learn-assets/german-a1/dative-verbs/help-thank-answer-v1.webp",
   "alt": "Three warm pencil-and-watercolor scenes show a woman helping an older man with groceries, a learner thanking a teacher, and a station employee answering a traveler.",
-  "caption": "Die Frau hilft dem Mann. Der Schüler dankt der Lehrerin. Die Mitarbeiterin antwortet dem Reisenden. Each person named after the verb answers Wem? and uses the dative.",
+  "caption": "Die Frau hilft dem Mann. Der Schüler dankt der Lehrerin. Die Mitarbeiterin antwortet dem Mann. Each person named after the verb answers Wem? and uses the dative.",
   "width": 1280,
   "height": 720,
   "tone": "brick"
@@ -53,7 +53,7 @@ Grammar lists often write:
 
 > helfen + **jemandem**
 
-**Jemandem** means “to someone / for someone” in the dative. It is a placeholder. Replace it with a real dative person:
+**Jemandem** means “someone in the dative.” It is a grammar placeholder, not a word you must add to every sentence. English may say “someone,” “to someone,” or “for someone,” depending on the verb. Replace the placeholder with a real dative person:
 
 - jemandem helfen → **dem Kind** helfen
 - jemandem helfen → **meiner Mutter** helfen
@@ -106,7 +106,7 @@ When the person is already known, replace the whole noun phrase with a dative pr
 | you, one friend | du | dich | **dir** | Ich antworte **dir**. |
 | he / him | er | ihn | **ihm** | Wir danken **ihm**. |
 | she / her | sie | sie | **ihr** | Das gefällt **ihr**. |
-| it | es | es | **ihm** | Das fehlt **ihm**. |
+| it, for a neuter noun | es | es | **ihm** | Das Baby? Ich helfe **ihm**. |
 | we / us | wir | uns | **uns** | Die Suppe schmeckt **uns**. |
 | you all | ihr | euch | **euch** | Ich gratuliere **euch**. |
 | they / them | sie | sie | **ihnen** | Das gehört **ihnen**. |
@@ -129,7 +129,7 @@ Dative plural normally has two signals:
 | die Frauen | den **Frauen** | Frauen already ends in **-en**. |
 | die Autos | den **Autos** | A plural ending in **-s** keeps **-s**. |
 
-> Use **den** for dative plural, then add **-n** if the plural does not already end in **-n**, **-en**, or **-s**.
+> With the definite article, use **den** for dative plural; then add **-n** if the plural does not already end in **-n**, **-en**, or **-s**.
 
 ### Names may hide the dative
 
@@ -150,6 +150,7 @@ A few common masculine nouns add an ending outside the plural rule:
 - der Junge → dem **Jungen**
 - der Student → dem **Studenten**
 - der Herr → dem **Herrn**
+- der Nachbar → dem **Nachbarn**
 
 At A1, learn these frequent forms as complete chunks.
 
@@ -233,14 +234,14 @@ Pattern:
 
 Examples:
 
-- Ich antworte **dir** heute. — I answer you today.
-- Der Schüler antwortet **der Lehrerin**. — The learner answers the teacher.
+- Ich antworte **dir** heute. — I will reply to you today.
+- Der Schüler antwortet **der Lehrerin**. — The student answers the teacher.
 - Bitte antworten Sie **mir**. — Please answer me.
 - Warum antwortest du **ihm** nicht? — Why do you not answer him?
 
 The person receiving the answer is dative. If you also name the question or message, German often uses **auf + accusative**:
 
-> Ich antworte **dir** auf **die Frage**. — I answer you about the question.
+> Ich antworte **dir** auf **deine Frage**. — I answer your question.
 
 Compare three different patterns:
 
@@ -302,7 +303,7 @@ To name the occasion, use **zu + dative**:
 
 > Ich gratuliere **dir** **zum Geburtstag**.
 
-**Zum** is the contraction of **zu dem**. There are two dative reasons in this sentence:
+**Zum** is the contraction of **zu dem**. There are two dative phrases in this sentence, each with its own trigger:
 
 - **dir** is dative because **gratulieren** selects a dative person;
 - **zum Geburtstag** is dative because **zu** requires dative.
@@ -409,11 +410,11 @@ Pattern:
 
 > etwas schmeckt jemandem
 
-- Die Suppe schmeckt **dem Kind**. — The child likes the soup's taste.
-- Schmeckt **euch** der Kuchen? — Do you all like the cake?
-- Mir schmeckt **der Kaffee**. — I like the coffee's taste.
-- Mir schmecken **die Äpfel**. — I like the taste of the apples.
-- Das Essen schmeckt **uns** nicht. — We do not like the food's taste.
+- Die Suppe schmeckt **dem Kind**. — The soup tastes good to the child.
+- Schmeckt **euch** der Kuchen? — Does the cake taste good to you all?
+- Mir schmeckt **der Kaffee**. — The coffee tastes good to me.
+- Mir schmecken **die Äpfel**. — The apples taste good to me.
+- Das Essen schmeckt **uns** nicht. — The food does not taste good to us.
 
 Use **schmecken** for taste. For general liking, **mögen** is often more natural:
 
@@ -427,7 +428,7 @@ These three sentences answer three different questions:
 | Sentence | Meaning |
 | --- | --- |
 | Das Kleid **gefällt mir**. | I like the dress. |
-| Das Kleid **passt mir**. | The dress fits my size. |
+| Das Kleid **passt mir**. | The dress fits me. |
 | Das Kleid **steht mir gut**. | The dress suits me / looks good on me. |
 
 More examples:
@@ -579,7 +580,7 @@ Do not change **mir** to *mich*.
 
 The body part is the subject; the person feeling the pain is dative:
 
-- Mein Kopf tut **mir** weh. — My head hurts.
+- Der Kopf tut **mir** weh. — My head hurts.
 - Der Fuß tut **ihm** weh. — His foot hurts.
 - Die Füße tun **mir** weh. — My feet hurt.
 - Tut **dir** der Rücken weh? — Does your back hurt?
@@ -681,7 +682,7 @@ Keep each phrase's reason separate:
 | --- | --- | --- |
 | jemandem **danken** | **für + accusative** reason | Ich danke **dir** für **den Kaffee**. |
 | jemandem **gratulieren** | **zu + dative** occasion | Ich gratuliere **dir** **zum Geburtstag**. |
-| jemandem **antworten** | **auf + accusative** question | Ich antworte **dir** auf **die Frage**. |
+| jemandem **antworten** | **auf + accusative** question | Ich antworte **dir** auf **deine Frage**. |
 | jemandem **helfen** | **bei + dative** activity | Ich helfe **dir** bei **den Hausaufgaben**. |
 
 Do not try to give one case to the whole sentence. Each noun phrase has its own trigger.
@@ -850,9 +851,9 @@ English meaning alone cannot tell you the German case. The German verb pattern c
 ### 1. In class
 
 > **Lehrerin:** Brauchst du Hilfe?  
-> **Lernender:** Ja. Können Sie **mir** helfen?  
+> **Schüler:** Ja. Können Sie **mir** helfen?  
 > **Lehrerin:** Ja. Hör **mir** bitte zu.  
-> **Lernender:** Danke. Ich antworte **Ihnen** gleich.
+> **Schüler:** Ja, ich höre **Ihnen** zu. Danke.
 
 ### 2. At a birthday
 
@@ -921,7 +922,7 @@ Try to say each German answer before revealing it.
 | I like the shoes. | [Die Schuhe gefallen mir.](recall:dative-like-shoes) |
 | The soup tastes good to us. | [Die Suppe schmeckt uns.](recall:dative-taste-us) |
 | Who owns the key? | [Wem gehört der Schlüssel?](recall:dative-own-key) |
-| I am missing one euro. | [Mir fehlt ein Euro.](recall:dative-missing-euro) |
+| I am one euro short. | [Mir fehlt ein Euro.](recall:dative-missing-euro) |
 | What happened to you? | [Was ist dir passiert?](recall:dative-happened-you) |
 | I wish you good luck. | [Ich wünsche dir viel Glück.](recall:dative-wish-luck) |
 | We welcome you. | [Wir heißen dich willkommen.](recall:welcome-accusative) |

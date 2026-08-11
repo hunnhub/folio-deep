@@ -13,12 +13,12 @@
   ],
   "glossary": [
     {
-      "term": "Wem?",
-      "meaning": "to whom?; the question used for a dative person"
+      "term": "Wem",
+      "meaning": "who or whom in the dative; English may or may not use to or for"
     },
     {
       "term": "jemandem",
-      "meaning": "to someone or for someone; the dative placeholder"
+      "meaning": "someone in the dative; a grammar placeholder"
     },
     {
       "term": "jemanden",
@@ -83,6 +83,10 @@
     {
       "term": "willkommen heißen",
       "meaning": "to welcome someone; the person is accusative, not dative"
+    },
+    {
+      "term": "Nachbar",
+      "meaning": "male neighbor"
     },
     {
       "term": "Nachbarin",
@@ -200,7 +204,7 @@
       "skill": "Dative articles",
       "title": "Choose dem, der, or den",
       "context": "Every sentence already has a dative-verb trigger.",
-      "prompt": "Sort each missing noun phrase under its correct dative article.",
+      "prompt": "Sort each sentence under the dative article that correctly fills its blank.",
       "buckets": [
         {
           "id": "dem",
@@ -361,14 +365,14 @@
         {
           "id": "taste",
           "left": "Die Suppe schmeckt mir.",
-          "right": "I like the soup's taste.",
+          "right": "The soup tastes good to me.",
           "explanation": "Die Suppe is the subject; mir is the dative taster."
         },
         {
           "id": "fit",
           "left": "Der Pullover passt ihm.",
           "right": "The sweater fits him.",
-          "explanation": "Der Pullover is the subject; ihm is the person wearing it."
+          "explanation": "Der Pullover is the subject; ihm is the dative person the sweater fits."
         },
         {
           "id": "belong",
@@ -504,7 +508,7 @@
       "type": "single-choice",
       "skill": "Passieren with a dative person",
       "title": "Ask what happened",
-      "context": "You are speaking to one familiar person about a past event.",
+      "context": "Passieren means 'to happen.' You are speaking to one familiar person about a past event.",
       "prompt": "Which question is natural German?",
       "options": [
         {
@@ -606,12 +610,12 @@
         {
           "id": "a",
           "text": "Der Pullover passt mir.",
-          "feedback": "Correct. The sweater is the subject; mir is the dative wearer."
+          "feedback": "Correct. The sweater is the subject; mir is the dative person it fits."
         },
         {
           "id": "b",
           "text": "Der Pullover passt mich.",
-          "feedback": "The sweater can be the subject, but the wearer must be dative mir."
+          "feedback": "The sweater can be the subject, but the person it fits must be dative mir."
         },
         {
           "id": "c",
@@ -712,7 +716,7 @@
             {
               "id": "c",
               "text": "der",
-              "feedback": "Der is feminine dative in this table. Kind is neuter."
+              "feedback": "Der is feminine dative here. Kind is neuter."
             }
           ],
           "correctOptionId": "b",
@@ -742,14 +746,14 @@
             {
               "id": "salad",
               "left": "Der Salat schmeckt uns.",
-              "right": "We like the salad's taste.",
+              "right": "The salad tastes good to us.",
               "explanation": "Der Salat is the subject; uns is the dative experiencer."
             },
             {
               "id": "jacket",
               "left": "Die Jacke passt dir.",
               "right": "The jacket fits you.",
-              "explanation": "Dir is the dative person wearing the jacket."
+              "explanation": "Dir is the dative person the jacket fits."
             },
             {
               "id": "book",
@@ -760,7 +764,7 @@
             {
               "id": "grandma",
               "left": "Mia fehlt ihrer Oma.",
-              "right": "Mia's grandma misses her.",
+              "right": "Mia's grandma misses Mia.",
               "explanation": "Mia is the missed subject; ihrer Oma is the dative experiencer."
             },
             {
@@ -770,7 +774,7 @@
               "explanation": "Mir is the dative person affected by the event."
             }
           ],
-          "explanation": "The subject or event comes first in German; the connected person appears in dative."
+          "explanation": "In these examples, the subject or event comes first; the connected person is dative. German can also begin with the dative person."
         },
         {
           "id": "v2-q04-correct-cases",
@@ -858,7 +862,7 @@
           "type": "sort",
           "skill": "Two dative-verb viewpoints",
           "title": "Who or what is the subject?",
-          "context": "Some verbs start from a person acting; others start from a thing or situation.",
+          "context": "Some verbs have an acting person as subject; with others, what is liked, tasted, owned, or missing is the subject.",
           "prompt": "Sort the verbs by their beginner sentence pattern.",
           "buckets": [
             {
@@ -867,7 +871,7 @@
             },
             {
               "id": "thing-subject",
-              "label": "A thing is subject; a person is dative"
+              "label": "What is liked, tasted, owned, or missing is the subject; the connected person is dative"
             }
           ],
           "items": [
@@ -920,7 +924,7 @@
               "note": "Der Schlüssel fehlt mir."
             }
           ],
-          "explanation": "Both groups use a dative person, but only the second group makes the thing the nominative subject."
+          "explanation": "Both groups use a dative person. In the second group, what is liked, tasted, owned, or missing is nominative; the experiencer or owner is dative."
         },
         {
           "id": "v2-q08-welcome-pronoun",
@@ -1031,30 +1035,30 @@
           "skill": "Dative people with extra phrases",
           "title": "Match four complete patterns",
           "context": "The person is dative, while the extra thing or phrase follows its own rule.",
-          "prompt": "Match the pattern to its example.",
+          "prompt": "Match each German example to its pattern.",
           "pairs": [
             {
               "id": "help",
-              "left": "help someone",
-              "right": "Kann ich dir helfen?",
+              "left": "Kann ich dir helfen?",
+              "right": "help someone",
               "explanation": "Dir is the dative person receiving help."
             },
             {
               "id": "congratulate",
-              "left": "congratulate someone on something",
-              "right": "Wir gratulieren ihr zum Geburtstag.",
+              "left": "Wir gratulieren ihr zum Geburtstag.",
+              "right": "congratulate someone on something",
               "explanation": "Ihr is dative because of gratulieren; zum is zu dem."
             },
             {
               "id": "thank",
-              "left": "thank someone for something",
-              "right": "Ich danke ihm für das Geschenk.",
+              "left": "Ich danke ihm für das Geschenk.",
+              "right": "thank someone for something",
               "explanation": "Ihm is dative; für das Geschenk is accusative."
             },
             {
               "id": "wish",
-              "left": "wish someone something",
-              "right": "Ich wünsche euch eine gute Reise.",
+              "left": "Ich wünsche euch eine gute Reise.",
+              "right": "wish someone something",
               "explanation": "Euch is the dative receiver; eine gute Reise is the accusative wish."
             }
           ],
@@ -1065,7 +1069,7 @@
           "type": "multi-choice",
           "skill": "Reaction and ownership verbs",
           "title": "Find the correct reactions",
-          "context": "The thing is the subject in every option.",
+          "context": "The noun phrase at the start is the nominative subject in every option.",
           "prompt": "Select all grammatically correct sentences.",
           "options": [
             {
@@ -1099,7 +1103,7 @@
             "b",
             "d"
           ],
-          "explanation": "Schmecken, passen, gehören, fehlen, and gefallen connect a nominative thing to a dative person."
+          "explanation": "Schmecken, passen, gehören, fehlen, and gefallen connect a nominative subject to a dative person."
         },
         {
           "id": "v3-q05-sort-case",
