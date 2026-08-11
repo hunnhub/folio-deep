@@ -46,6 +46,7 @@ const EXCEPT = [
   "pre",
   "code",
   ".mermaid",
+  ".agent-memory-map",
   ".heading-anchor",
   ".recall-reveal",
   ".lesson-check",

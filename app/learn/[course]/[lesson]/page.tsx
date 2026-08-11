@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../../ai-engineering-intro-labs.css";
+import "../../agent-memory-map.css";
 import "../../agent-memory-lab.css";
 import "../../token-unit-lab.css";
 import { renderMarkdown, collectHeadings } from "@/lib/markdown";

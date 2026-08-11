@@ -103,29 +103,82 @@ Long-context research has also shown that placing information inside the nominal
 
 Current frameworks expose this separation in different language. [LangGraph distinguishes thread-scoped state persisted by a checkpointer from cross-thread data kept in a long-term store](https://docs.langchain.com/oss/python/concepts/memory). [Google’s Agent Development Kit distinguishes the working context, a session event log, long-lived searchable memory, and large versioned artifacts](https://developers.googleblog.com/en/architecting-efficient-context-aware-multi-agent-framework-for-production/). The names differ, but both designs keep the durable source separate from the smaller view compiled for one model call.
 
-```mermaid
-flowchart LR
-    subgraph Sources["Durable application state"]
-        T["Thread events and checkpoints"]
-        M["Scoped memory records"]
-        A["Artifacts and systems of record"]
-    end
-
-    G["Goal plus actor identity"] --> Q["Memory query"]
-    M --> Q
-    Q --> F["Filter by tenant, subject, status, and time"]
-    F --> R["Retrieve and rank candidates"]
-    T --> C["Compile working context"]
-    A --> C
-    R --> C
-    C --> L["LLM invocation"]
-    L --> O["Response or tool request"]
-    O --> W["Validated state or memory write"]
-    W --> T
-    W --> M
+```agent-memory-map
+{
+  "label": "Agent memory architecture",
+  "title": "Continuity forms around a fresh model call",
+  "instruction": "Follow the numbered route. The teal read path assembles evidence for one inference; the rust return path begins only after runtime validation.",
+  "sources": [
+    {
+      "kind": "thread",
+      "title": "Thread events + checkpoints",
+      "description": "Recent messages and recoverable task state.",
+      "readRoute": "Feeds current task state into context.",
+      "writeRoute": "Accepts validated event or checkpoint updates."
+    },
+    {
+      "kind": "memory",
+      "title": "Scoped memory records",
+      "description": "Durable claims with provenance, validity, version, and permissions.",
+      "readRoute": "Feeds the query, scope gate, and ranking stages.",
+      "writeRoute": "Accepts authorized insert, supersede, quarantine, or delete operations."
+    },
+    {
+      "kind": "artifacts",
+      "title": "Artifacts + systems of record",
+      "description": "Files and authoritative live data such as seed inventory.",
+      "readRoute": "Feeds fresh evidence into compiled context.",
+      "writeRoute": "Domain tools own changes; this memory path does not."
+    }
+  ],
+  "stages": [
+    {
+      "kind": "goal",
+      "title": "Goal + actor identity",
+      "detail": "The current task enters with authenticated scope."
+    },
+    {
+      "kind": "query",
+      "title": "Form a memory query",
+      "detail": "Ask only for records relevant to this goal."
+    },
+    {
+      "kind": "gate",
+      "title": "Scope + time gate",
+      "detail": "Filter tenant, subject, status, purpose, and validity."
+    },
+    {
+      "kind": "retrieve",
+      "title": "Retrieve + rank",
+      "detail": "Order only the candidates the caller may use."
+    },
+    {
+      "kind": "context",
+      "title": "Compile working context",
+      "detail": "Join selected memory with thread state and live evidence."
+    },
+    {
+      "kind": "model",
+      "title": "Fresh LLM invocation",
+      "detail": "The model sees this packet, not the stores themselves."
+    },
+    {
+      "kind": "output",
+      "title": "Response or tool request",
+      "detail": "An answer or proposal exists. Nothing is durable yet."
+    },
+    {
+      "kind": "write",
+      "title": "Validated state or memory write",
+      "detail": "Runtime policy checks permission, schema, trust, freshness, and side effects."
+    }
+  ],
+  "returnNote": "Authorized updates return to thread events and scoped memory records, never directly to model weights.",
+  "caption": "Read path: durable state becomes a small context packet for one fresh inference. Write path: only a validated outcome is allowed to change future state."
+}
 ```
 
-The diagram has two loops. The upper path reads selected state into a call. The lower path turns some outcomes into future state. Without the write path, nothing new is learned by the application. Without the read path, stored records remain inert.
+The map has two paths. Steps 1 through 6 read selected state into a call. Steps 7 and 8 turn some outcomes into future state. Without the write path, nothing new is learned by the application. Without the read path, stored records remain inert.
 
 ### Six nearby concepts that are not interchangeable
 
