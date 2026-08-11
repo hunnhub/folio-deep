@@ -21,6 +21,7 @@ import {
   text,
 } from "./lesson-blocks/hast";
 import { rehypeAiEngineeringIntroLabs } from "./lesson-blocks/ai-engineering-intro";
+import { rehypeAgentMemoryLabs } from "./lesson-blocks/agent-memory";
 import { rehypeTokenUnitLabs } from "./lesson-blocks/token-units";
 
 export type Heading = {
@@ -1730,6 +1731,7 @@ const processor = unified()
   })
   .use(rehypeMermaid)
   .use(rehypeAiEngineeringIntroLabs)
+  .use(rehypeAgentMemoryLabs)
   .use(rehypeTokenUnitLabs)
   .use(rehypeAgentConceptLabs)
   .use(rehypeLessonChecks)
