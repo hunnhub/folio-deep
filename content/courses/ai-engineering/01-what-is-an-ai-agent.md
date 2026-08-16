@@ -2,7 +2,7 @@
 title: "What Is an AI Agent?"
 description: "Learn the difference between a chatbot, a fixed workflow, and an AI agent, then walk through an agent loop one decision at a time."
 section: "AI Agents"
-order: 2
+order: 3
 ---
 
 A chatbot writes a polite reply. A workflow moves an invoice through five known steps. An agent looks at a goal, checks what happened, and chooses what to do next.

@@ -2,7 +2,7 @@
 title: "Safety and Guardrails in AI Agents"
 description: "Threat-model an AI agent, trace common attack paths, and build layered guardrails that constrain data, tools, outputs, memory, and execution by risk."
 section: "AI Agents"
-order: 5
+order: 6
 ---
 
 The previous lesson showed how a reasoning pattern turns evidence into the next decision. That ability makes an agent useful, but it also creates a new engineering problem: some of the evidence may be wrong, malicious, stale, or outside the user's authority.

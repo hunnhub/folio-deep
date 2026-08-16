@@ -21,6 +21,8 @@ import {
   text,
 } from "./lesson-blocks/hast";
 import { rehypeAiEngineeringIntroLabs } from "./lesson-blocks/ai-engineering-intro";
+import { rehypeAiHistoryLabs } from "./lesson-blocks/ai-history";
+import { rehypeAiRequestFlows } from "./lesson-blocks/ai-request-flow";
 import { rehypeAgentMemoryLabs } from "./lesson-blocks/agent-memory";
 import { rehypeAgentMemoryMaps } from "./lesson-blocks/agent-memory-map";
 import { rehypeTokenUnitLabs } from "./lesson-blocks/token-units";
@@ -1731,6 +1733,8 @@ const processor = unified()
     content: [],
   })
   .use(rehypeMermaid)
+  .use(rehypeAiHistoryLabs)
+  .use(rehypeAiRequestFlows)
   .use(rehypeAiEngineeringIntroLabs)
   .use(rehypeAgentMemoryMaps)
   .use(rehypeAgentMemoryLabs)

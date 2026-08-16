@@ -2,7 +2,7 @@
 title: "Reasoning Patterns in AI Agents"
 description: "Learn how Chain-of-Thought, ReAct, and Tree-of-Thoughts shape an agent's next decision, then choose the smallest pattern that fits the task."
 section: "AI Agents"
-order: 4
+order: 5
 ---
 
 The previous lesson opened the agent and separated three responsibilities: the LLM chooses, tools act, and the orchestration loop carries state from one step to the next. That tells us **which component owns a decision**, but it does not tell us **how the decision should be made**.

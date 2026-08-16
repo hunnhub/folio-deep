@@ -2,7 +2,7 @@
 title: "What Is AI Engineering?"
 description: "Learn how AI engineers turn pretrained foundation models into useful products by combining model behavior with data, application code, evaluation, safeguards, and operations."
 section: "Introduction"
-order: 0
+order: 1
 ---
 
 A customer writes, "My bicycle's front wheel clicks when I stand on the pedals." A capable language model can turn that sentence into a tidy repair ticket in seconds. That is an impressive model call. It is not yet a dependable product.

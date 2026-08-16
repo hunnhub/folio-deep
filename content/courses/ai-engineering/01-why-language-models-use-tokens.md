@@ -2,7 +2,7 @@
 title: "Why Language Models Use Tokens Instead of Words or Characters"
 description: "Compare character, word, byte, and subword representations, then see why many language models use variable-size token pieces as a practical engineering tradeoff."
 section: "Introduction"
-order: 1
+order: 2
 ---
 
 The previous lesson followed text into a language model as token IDs. That description leaves an important design question unanswered. Why introduce tokens at all? A computer could assign an ID to every character. It could also assign an ID to every word.

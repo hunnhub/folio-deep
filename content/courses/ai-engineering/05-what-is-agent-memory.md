@@ -2,7 +2,7 @@
 title: "What Is Agent Memory?"
 description: "Build a first-principles model of agent memory, from context and checkpoints to durable records, retrieval, revision, security, and evaluation."
 section: "AI Agents"
-order: 6
+order: 7
 ---
 
 A neighborhood seed exchange has an assistant called Pip. On Monday, Mara tells Pip that her balcony receives four hours of afternoon sun, she grows only in containers, and she would like edible plants. Pip recommends two herbs from the live seed inventory.

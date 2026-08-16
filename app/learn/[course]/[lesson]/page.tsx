@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../../ai-engineering-intro-labs.css";
+import "../../ai-history-lab.css";
+import "../../ai-request-flow.css";
 import "../../agent-memory-map.css";
 import "../../agent-memory-lab.css";
 import "../../token-unit-lab.css";
@@ -29,6 +31,7 @@ import { LessonCheckEnhancer } from "@/components/lesson-check";
 import { PronunciationPracticeEnhancer } from "@/components/pronunciation-practice";
 import { AgentConceptLabEnhancer } from "@/components/agent-concept-lab";
 import { AiEngineeringIntroLabsEnhancer } from "@/components/ai-engineering-intro-labs";
+import { AiHistoryLabEnhancer } from "@/components/ai-history-lab";
 import { AgentMemoryLabEnhancer } from "@/components/agent-memory-lab";
 import { TokenUnitLabEnhancer } from "@/components/token-unit-lab";
 import { getAccessibleLessonWithContext } from "@/lib/learn-access";
@@ -84,6 +87,7 @@ export default async function LessonPage({ params }: Props) {
   const hasAiEngineeringIntroLab =
     current.content.includes("```ai-system-map") ||
     current.content.includes("```next-token-lab");
+  const hasAiHistoryLab = current.content.includes("ai-history-lab");
   const hasAgentMemoryLab = current.content.includes("```agent-memory-lab");
   const hasTokenUnitLab = current.content.includes("```token-unit-lab");
 
@@ -161,6 +165,7 @@ export default async function LessonPage({ params }: Props) {
             <ArticleMediaViewer />
             <RecallRevealEnhancer />
             <LessonCheckEnhancer />
+            {hasAiHistoryLab ? <AiHistoryLabEnhancer /> : null}
             {hasAiEngineeringIntroLab ? (
               <AiEngineeringIntroLabsEnhancer />
             ) : null}
