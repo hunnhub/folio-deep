@@ -6,6 +6,7 @@ import "../../ai-request-flow.css";
 import "../../agent-memory-map.css";
 import "../../agent-memory-lab.css";
 import "../../token-unit-lab.css";
+import "../../tokenizer-anatomy.css";
 import { renderMarkdown, collectHeadings } from "@/lib/markdown";
 import { exerciseHref, getLessonExerciseSummary } from "@/lib/exercises";
 import { guides } from "@/lib/site";
@@ -34,6 +35,7 @@ import { AiEngineeringIntroLabsEnhancer } from "@/components/ai-engineering-intr
 import { AiHistoryLabEnhancer } from "@/components/ai-history-lab";
 import { AgentMemoryLabEnhancer } from "@/components/agent-memory-lab";
 import { TokenUnitLabEnhancer } from "@/components/token-unit-lab";
+import { TokenizerAnatomyLabsEnhancer } from "@/components/tokenizer-anatomy-labs";
 import { getAccessibleLessonWithContext } from "@/lib/learn-access";
 
 type Props = { params: Promise<{ course: string; lesson: string }> };
@@ -90,6 +92,10 @@ export default async function LessonPage({ params }: Props) {
   const hasAiHistoryLab = current.content.includes("ai-history-lab");
   const hasAgentMemoryLab = current.content.includes("```agent-memory-lab");
   const hasTokenUnitLab = current.content.includes("```token-unit-lab");
+  const hasTokenizerAnatomyLab =
+    current.content.includes("```tokenizer-pipeline") ||
+    current.content.includes("```normalization-lab") ||
+    current.content.includes("```token-boundary-lab");
 
   const lessonMeta = {
     index,
@@ -171,6 +177,7 @@ export default async function LessonPage({ params }: Props) {
             ) : null}
             {hasAgentMemoryLab ? <AgentMemoryLabEnhancer /> : null}
             {hasTokenUnitLab ? <TokenUnitLabEnhancer /> : null}
+            {hasTokenizerAnatomyLab ? <TokenizerAnatomyLabsEnhancer /> : null}
             {hasAgentConceptLab ? <AgentConceptLabEnhancer /> : null}
             <PronunciationPracticeEnhancer glossary={exercise?.glossary ?? []} />
             <ArticleHighlighter storageKey={`learn/${course}/${lesson}`} />

@@ -26,6 +26,7 @@ import { rehypeAiRequestFlows } from "./lesson-blocks/ai-request-flow";
 import { rehypeAgentMemoryLabs } from "./lesson-blocks/agent-memory";
 import { rehypeAgentMemoryMaps } from "./lesson-blocks/agent-memory-map";
 import { rehypeTokenUnitLabs } from "./lesson-blocks/token-units";
+import { rehypeTokenizerAnatomyLabs } from "./lesson-blocks/tokenizer-anatomy";
 
 export type Heading = {
   depth: 2 | 3;
@@ -1739,6 +1740,7 @@ const processor = unified()
   .use(rehypeAgentMemoryMaps)
   .use(rehypeAgentMemoryLabs)
   .use(rehypeTokenUnitLabs)
+  .use(rehypeTokenizerAnatomyLabs)
   .use(rehypeAgentConceptLabs)
   .use(rehypeLessonChecks)
   .use(rehypeVoicePractices)
