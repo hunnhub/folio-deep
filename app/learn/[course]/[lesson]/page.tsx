@@ -7,6 +7,7 @@ import "../../agent-memory-map.css";
 import "../../agent-memory-lab.css";
 import "../../token-unit-lab.css";
 import "../../tokenizer-anatomy.css";
+import "../../bpe-lab.css";
 import { renderMarkdown, collectHeadings } from "@/lib/markdown";
 import { exerciseHref, getLessonExerciseSummary } from "@/lib/exercises";
 import { guides } from "@/lib/site";
@@ -36,6 +37,7 @@ import { AiHistoryLabEnhancer } from "@/components/ai-history-lab";
 import { AgentMemoryLabEnhancer } from "@/components/agent-memory-lab";
 import { TokenUnitLabEnhancer } from "@/components/token-unit-lab";
 import { TokenizerAnatomyLabsEnhancer } from "@/components/tokenizer-anatomy-labs";
+import { BpeLabsEnhancer } from "@/components/bpe-labs";
 import { getAccessibleLessonWithContext } from "@/lib/learn-access";
 
 type Props = { params: Promise<{ course: string; lesson: string }> };
@@ -96,6 +98,10 @@ export default async function LessonPage({ params }: Props) {
     current.content.includes("```tokenizer-pipeline") ||
     current.content.includes("```normalization-lab") ||
     current.content.includes("```token-boundary-lab");
+  const hasBpeLab =
+    current.content.includes("```bpe-trainer") ||
+    current.content.includes("```bpe-encoder") ||
+    current.content.includes("```bpe-bytes");
 
   const lessonMeta = {
     index,
@@ -178,6 +184,7 @@ export default async function LessonPage({ params }: Props) {
             {hasAgentMemoryLab ? <AgentMemoryLabEnhancer /> : null}
             {hasTokenUnitLab ? <TokenUnitLabEnhancer /> : null}
             {hasTokenizerAnatomyLab ? <TokenizerAnatomyLabsEnhancer /> : null}
+            {hasBpeLab ? <BpeLabsEnhancer /> : null}
             {hasAgentConceptLab ? <AgentConceptLabEnhancer /> : null}
             <PronunciationPracticeEnhancer glossary={exercise?.glossary ?? []} />
             <ArticleHighlighter storageKey={`learn/${course}/${lesson}`} />

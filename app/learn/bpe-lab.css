@@ -1,0 +1,853 @@
+/*
+ * Byte Pair Encoding labs: the trainer, the encoder trace, and the byte-level
+ * breakdown.
+ *
+ * This file extends the shared `.tok-lab` shell defined in
+ * `tokenizer-anatomy.css`, so the two Tokenizers lessons look like one thing.
+ * The colour contract is inherited and extended by exactly one idea: gold marks
+ * whatever the current step is deciding.
+ *
+ *   steel  a symbol that was already there, or a one-byte character
+ *   green  a quantity being counted, or a merge that has already happened
+ *   gold   the pair being merged right now, or the symbol it just produced
+ *   rust   a symbol the vocabulary cannot represent, or the costliest character
+ *
+ * Nothing else in these labs is tinted.
+ */
+
+/* ------------------------------------------------------------ token tiles */
+
+.prose .bpe-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.3rem;
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.prose .bpe-piece {
+  --tok-family: var(--tok-string);
+  min-width: 1.55rem;
+}
+
+/* The symbol this merge just created is the only thing worth looking at. */
+.prose .bpe-piece[data-piece-state="fresh"] {
+  --tok-family: var(--tok-frame);
+  border-width: 1.5px;
+  font-weight: 700;
+}
+
+/* A symbol with no row in the vocabulary. The information is already gone. */
+.prose .bpe-piece[data-piece-state="lost"] {
+  --tok-family: var(--tok-loss);
+  border-style: dashed;
+}
+
+.prose .bpe-piece[data-piece-state="lost"] .tok-piece__label {
+  color: var(--tok-loss);
+}
+
+/* ------------------------------------------------------------- fact lists */
+
+.prose .bpe-fact {
+  display: grid;
+  gap: 0.16rem;
+}
+
+.prose .bpe-fact dt {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.prose .bpe-fact dd {
+  margin-left: 0;
+  color: var(--ink);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+/* -------------------------------------------------------------- merge rule */
+
+.prose .bpe-rule {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.prose .bpe-rule code {
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 0.14rem 0.36rem;
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: pre;
+}
+
+.prose .bpe-rule__plus,
+.prose .bpe-rule__arrow {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.prose .bpe-rule__result {
+  border-color: color-mix(in srgb, var(--tok-frame) 55%, var(--line)) !important;
+  background-color: color-mix(
+    in srgb,
+    var(--tok-frame) 12%,
+    var(--paper)
+  ) !important;
+}
+
+.prose .bpe-rule--applied {
+  flex-shrink: 0;
+  align-self: start;
+  border: 1px dashed color-mix(in srgb, var(--tok-frame) 45%, var(--line));
+  border-radius: 10px;
+  padding: 0.4rem 0.55rem;
+  background-color: color-mix(in srgb, var(--tok-frame) 6%, transparent);
+}
+
+/* ============================================================ 1. trainer */
+
+.prose .bpe-train__controls {
+  padding: 1rem 1.5rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  background-color: color-mix(in srgb, var(--surface) 34%, transparent);
+}
+
+.prose .bpe-train__rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.prose .bpe-train__rail-button {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.5rem 0.55rem 0.55rem;
+}
+
+.prose .bpe-train__rail-dot {
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--line-strong);
+  transition: background-color 150ms ease;
+}
+
+.prose .bpe-train__rail-name {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.prose .bpe-train__rail-rule {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A step already walked keeps its evidence colour; the current one is gold. */
+.prose .bpe-train__rail-button[data-state="done"] .bpe-train__rail-dot {
+  background-color: color-mix(in srgb, var(--tok-split) 60%, transparent);
+}
+
+.prose .bpe-train__rail-button[data-state="active"] {
+  border-color: color-mix(in srgb, var(--tok-frame) 55%, var(--line-strong));
+  background-color: color-mix(in srgb, var(--tok-frame) 8%, var(--paper));
+}
+
+.prose .bpe-train__rail-button[data-state="active"] .bpe-train__rail-dot {
+  background-color: var(--tok-frame);
+}
+
+.prose .bpe-train__rail-button[data-state="active"] .bpe-train__rail-name {
+  color: var(--ink);
+}
+
+.prose .bpe-train__rail-button[data-state="active"] .bpe-train__rail-rule {
+  color: var(--tok-frame);
+}
+
+.prose .bpe-train__nav-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.prose .bpe-train__nav {
+  padding: 0.42rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.prose .bpe-train__nav[data-direction="next"] {
+  margin-left: auto;
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line-strong));
+  color: var(--accent);
+}
+
+.prose .bpe-train__panel {
+  padding: 1.25rem 1.5rem 1.35rem;
+}
+
+.prose .bpe-train__panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.prose .bpe-train__headline {
+  margin-top: 0.28rem;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.prose .bpe-train__detail {
+  max-width: 46rem;
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.62;
+}
+
+.prose .bpe-train__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1.4rem;
+  margin-top: 1.15rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line);
+}
+
+.prose .bpe-train__column {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------- corpus splits */
+
+.prose .bpe-train__splits {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.prose .bpe-split {
+  display: grid;
+  grid-template-columns: 5.4rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.prose .bpe-split__word {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.prose .bpe-split__word code {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: pre;
+}
+
+.prose .bpe-split__freq {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+
+/* ----------------------------------------------------------- pair counts */
+
+.prose .bpe-train__pairs {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0;
+}
+
+.prose .bpe-pair {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr) 2.1rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 6px;
+  padding: 0.16rem 0.3rem;
+}
+
+.prose .bpe-pair__name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.1rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  white-space: pre;
+}
+
+.prose .bpe-pair__name code {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.prose .bpe-pair__track {
+  display: block;
+  height: 0.5rem;
+  border-radius: 3px;
+  background-color: color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.prose .bpe-pair__fill {
+  display: block;
+  width: var(--pair-share, 0%);
+  height: 100%;
+  border-radius: 3px;
+  background-color: color-mix(in srgb, var(--tok-split) 55%, transparent);
+  transition: width 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.prose .bpe-pair__count {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* The pair that wins the next round is the one piece of news on this panel. */
+.prose .bpe-pair[data-winner="true"] {
+  background-color: color-mix(in srgb, var(--tok-frame) 10%, transparent);
+}
+
+.prose .bpe-pair[data-winner="true"] .bpe-pair__fill {
+  background-color: var(--tok-frame);
+}
+
+.prose .bpe-pair[data-winner="true"] .bpe-pair__count,
+.prose .bpe-pair[data-winner="true"] .bpe-pair__name code {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.prose .bpe-train__verdict {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.prose .bpe-train__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.8rem 1.2rem;
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ============================================================ 2. encoder */
+
+.prose .bpe-run__rules {
+  padding: 0.95rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background-color: color-mix(in srgb, var(--surface) 34%, transparent);
+}
+
+.prose .bpe-run__rule-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.7rem;
+  margin: 0.5rem 0 0;
+}
+
+.prose .bpe-run__rule-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.prose .bpe-run__rule-rank {
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--ink) 9%, transparent);
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+.prose .bpe-run__controls {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose .bpe-run__choices,
+.prose .bpe-bytes__choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+.prose .bpe-run__choice,
+.prose .bpe-bytes__choice {
+  display: grid;
+  gap: 0.22rem;
+  padding: 0.5rem 0.6rem 0.55rem;
+}
+
+.prose .bpe-run__choice-literal,
+.prose .bpe-bytes__choice-literal {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: pre;
+}
+
+.prose .bpe-run__choice-title,
+.prose .bpe-bytes__choice-title {
+  color: var(--faint);
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+
+.prose .bpe-run__choice[aria-pressed="true"],
+.prose .bpe-bytes__choice[aria-pressed="true"] {
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 7%, var(--paper));
+}
+
+.prose .bpe-run__choice[aria-pressed="true"] .bpe-run__choice-title,
+.prose .bpe-bytes__choice[aria-pressed="true"] .bpe-bytes__choice-title {
+  color: var(--muted);
+}
+
+.prose .bpe-run__panel,
+.prose .bpe-bytes__panel {
+  padding: 1.25rem 1.5rem 1.35rem;
+}
+
+.prose .bpe-run__panel-head,
+.prose .bpe-bytes__panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.prose .bpe-run__spoken,
+.prose .bpe-bytes__verdict {
+  margin-top: 0.28rem;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.prose .bpe-run__seen,
+.prose .bpe-bytes__tally {
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.24rem 0.6rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.prose .bpe-bytes__tally strong {
+  color: var(--ink);
+}
+
+.prose .bpe-run__start {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.95rem;
+}
+
+.prose .bpe-run__trace {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.9rem 0 0;
+}
+
+.prose .bpe-run__row {
+  display: grid;
+  grid-template-columns: 4rem 7.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  border-left: 2px solid color-mix(in srgb, var(--tok-split) 45%, transparent);
+  border-radius: 0 7px 7px 0;
+  padding: 0.42rem 0.55rem;
+  background-color: color-mix(in srgb, var(--surface) 42%, transparent);
+}
+
+/* A rule that finds nothing is still part of the trace, just quieter. */
+.prose .bpe-run__row[data-fired="false"] {
+  border-left-style: dashed;
+  border-left-color: var(--line-strong);
+  background-color: transparent;
+  opacity: 0.62;
+}
+
+.prose .bpe-run__rank {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.prose .bpe-run__verdict {
+  color: var(--tok-split);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.prose .bpe-run__row[data-fired="false"] .bpe-run__verdict {
+  color: var(--faint);
+}
+
+.prose .bpe-run__note {
+  margin-top: 0.12rem;
+  color: var(--faint);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.prose .bpe-run__unchanged {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1.4;
+}
+
+.prose .bpe-run__result {
+  margin-top: 1.05rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.prose .bpe-run__result-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose .bpe-run__count {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.prose .bpe-run__count strong {
+  color: var(--tok-frame);
+  font-size: 0.8rem;
+}
+
+.prose .bpe-run__lesson {
+  max-width: 46rem;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.62;
+}
+
+/* ============================================================== 3. bytes */
+
+.prose .bpe-bytes__controls {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose .bpe-bytes__spoken {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.prose .bpe-bytes__strip {
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.85rem 0.9rem 0.95rem;
+  background-color: color-mix(in srgb, var(--surface) 38%, transparent);
+}
+
+.prose .bpe-bytes__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin-bottom: 0.7rem;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.prose .bpe-bytes__chars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.4rem;
+}
+
+/*
+ * A character is as wide as it is expensive. One byte is a narrow steel column,
+ * four bytes is a wide rust one, and the difference is the point of the lab.
+ */
+.prose .bpe-bytes__char {
+  --byte-hue: var(--tok-string);
+  display: grid;
+  flex: 1 1 calc(var(--byte-span, 1) * 3.1rem);
+  align-content: start;
+  gap: 0.28rem;
+  border: 1px solid color-mix(in srgb, var(--byte-hue) 34%, var(--line));
+  border-radius: 9px;
+  padding: 0.45rem 0.45rem 0.5rem;
+  background-color: color-mix(in srgb, var(--byte-hue) 6%, var(--paper));
+}
+
+.prose .bpe-bytes__char[data-width="2"] {
+  --byte-hue: var(--tok-split);
+}
+
+.prose .bpe-bytes__char[data-width="3"] {
+  --byte-hue: var(--tok-frame);
+}
+
+.prose .bpe-bytes__char[data-width="4"] {
+  --byte-hue: var(--tok-loss);
+}
+
+.prose .bpe-bytes__glyph code {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: pre;
+}
+
+.prose .bpe-bytes__code {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+.prose .bpe-bytes__octets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.24rem;
+  margin: 0.1rem 0 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.prose .bpe-bytes__octet {
+  display: grid;
+  flex: 1 1 2.3rem;
+  gap: 0.08rem;
+  justify-items: center;
+  border: 1px solid color-mix(in srgb, var(--byte-hue) 30%, var(--line));
+  border-radius: 5px;
+  padding: 0.2rem 0.24rem 0.24rem;
+  background-color: var(--paper);
+}
+
+.prose .bpe-bytes__octet code {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.prose .bpe-bytes__symbol {
+  color: var(--byte-hue);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: pre;
+}
+
+.prose .bpe-bytes__merged {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.prose .bpe-bytes__merged-value {
+  display: block;
+  border: 1px solid color-mix(in srgb, var(--tok-frame) 40%, var(--line));
+  border-radius: 9px;
+  padding: 0.6rem 0.75rem;
+  background-color: color-mix(in srgb, var(--tok-frame) 7%, var(--paper));
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.prose .bpe-bytes__cost {
+  max-width: 46rem;
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.62;
+}
+
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 900px) {
+  .prose .bpe-train__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
+  }
+
+  .prose .bpe-run__row {
+    grid-template-columns: 3.6rem 6.5rem minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .prose .bpe-train__rail {
+    grid-auto-columns: minmax(7.5rem, 1fr);
+    grid-template-columns: none;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    scrollbar-width: thin;
+  }
+
+  .prose .bpe-run__panel-head,
+  .prose .bpe-bytes__panel-head,
+  .prose .bpe-train__panel-head {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .prose .bpe-run__seen,
+  .prose .bpe-bytes__tally,
+  .prose .bpe-rule--applied {
+    align-self: flex-start;
+  }
+
+  .prose .bpe-run__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+
+  .prose .bpe-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .prose .bpe-train__controls,
+  .prose .bpe-train__panel,
+  .prose .bpe-run__rules,
+  .prose .bpe-run__controls,
+  .prose .bpe-run__panel,
+  .prose .bpe-bytes__controls,
+  .prose .bpe-bytes__panel {
+    padding-right: 1.05rem;
+    padding-left: 1.05rem;
+  }
+
+  .prose .bpe-run__choices,
+  .prose .bpe-bytes__choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .prose .bpe-bytes__char {
+    flex-basis: calc(var(--byte-span, 1) * 2.6rem);
+  }
+}
+
+/* ----------------------------------------------------------------- print */
+
+@media print {
+  .prose :where(
+      .bpe-train__controls,
+      .bpe-run__controls,
+      .bpe-bytes__controls
+    ) {
+    display: none;
+  }
+
+  .prose :where(.bpe-train__panel, .bpe-run__panel, .bpe-bytes__panel)[hidden] {
+    display: block;
+  }
+
+  .prose :where(.bpe-train__panel, .bpe-run__panel, .bpe-bytes__panel)
+    + :where(.bpe-train__panel, .bpe-run__panel, .bpe-bytes__panel) {
+    margin-top: 1.1rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .prose .bpe-run__row[data-fired="false"] {
+    opacity: 1;
+  }
+}
