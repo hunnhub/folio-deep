@@ -863,4 +863,4 @@ Which brings back the prototype and the model swap. The word that went from one 
 
 ## Next in this section
 
-- **Choosing, extending, and evaluating a tokenizer** for a real application: measuring tokens per character on your own traffic, adding domain vocabulary to a model that has already been trained, and what it costs when you do.
+- [How to Choose and Evaluate a Tokenizer](/learn/ai-engineering/09-choosing-and-evaluating-a-tokenizer), the last lesson in this section: five shipped tokenizers measured on the same six inputs, what a bigger vocabulary really buys, and the four things you can do when the one you were given does not fit your text.

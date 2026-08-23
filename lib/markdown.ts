@@ -29,6 +29,7 @@ import { rehypeTokenUnitLabs } from "./lesson-blocks/token-units";
 import { rehypeTokenizerAnatomyLabs } from "./lesson-blocks/tokenizer-anatomy";
 import { rehypeBpeLabs } from "./lesson-blocks/bpe";
 import { rehypeSubwordAlgorithmLabs } from "./lesson-blocks/subword-algorithms";
+import { rehypeTokenizerEvaluationLabs } from "./lesson-blocks/tokenizer-evaluation";
 
 export type Heading = {
   depth: 2 | 3;
@@ -1745,6 +1746,7 @@ const processor = unified()
   .use(rehypeTokenizerAnatomyLabs)
   .use(rehypeBpeLabs)
   .use(rehypeSubwordAlgorithmLabs)
+  .use(rehypeTokenizerEvaluationLabs)
   .use(rehypeAgentConceptLabs)
   .use(rehypeLessonChecks)
   .use(rehypeVoicePractices)

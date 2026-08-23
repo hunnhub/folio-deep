@@ -9,6 +9,7 @@ import "../../token-unit-lab.css";
 import "../../tokenizer-anatomy.css";
 import "../../bpe-lab.css";
 import "../../subword-algorithms.css";
+import "../../tokenizer-evaluation.css";
 import { renderMarkdown, collectHeadings } from "@/lib/markdown";
 import { exerciseHref, getLessonExerciseSummary } from "@/lib/exercises";
 import { guides } from "@/lib/site";
@@ -40,6 +41,7 @@ import { TokenUnitLabEnhancer } from "@/components/token-unit-lab";
 import { TokenizerAnatomyLabsEnhancer } from "@/components/tokenizer-anatomy-labs";
 import { BpeLabsEnhancer } from "@/components/bpe-labs";
 import { SubwordAlgorithmLabsEnhancer } from "@/components/subword-algorithm-labs";
+import { TokenizerEvaluationLabsEnhancer } from "@/components/tokenizer-evaluation-labs";
 import { getAccessibleLessonWithContext } from "@/lib/learn-access";
 
 type Props = { params: Promise<{ course: string; lesson: string }> };
@@ -108,6 +110,10 @@ export default async function LessonPage({ params }: Props) {
     current.content.includes("```tokenizer-showdown") ||
     current.content.includes("```merge-scoring") ||
     current.content.includes("```segmentation-search");
+  const hasTokenizerEvaluationLab =
+    current.content.includes("```tokenizer-bench") ||
+    current.content.includes("```vocab-curve") ||
+    current.content.includes("```vocab-surgery");
 
   const lessonMeta = {
     index,
@@ -192,6 +198,9 @@ export default async function LessonPage({ params }: Props) {
             {hasTokenizerAnatomyLab ? <TokenizerAnatomyLabsEnhancer /> : null}
             {hasBpeLab ? <BpeLabsEnhancer /> : null}
             {hasSubwordAlgorithmLab ? <SubwordAlgorithmLabsEnhancer /> : null}
+            {hasTokenizerEvaluationLab ? (
+              <TokenizerEvaluationLabsEnhancer />
+            ) : null}
             {hasAgentConceptLab ? <AgentConceptLabEnhancer /> : null}
             <PronunciationPracticeEnhancer glossary={exercise?.glossary ?? []} />
             <ArticleHighlighter storageKey={`learn/${course}/${lesson}`} />
