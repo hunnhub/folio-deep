@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getCourseChecklist } from "@/lib/course-checklist";
 import { getCourseTracker } from "@/lib/course-tracker";
 import { getReviewDeck } from "@/lib/review-deck";
 import { CourseOverviewProgress } from "@/components/course-overview-progress";
 import { CourseTopicTracker } from "@/components/course-topic-tracker";
+import { GuideChecklist } from "@/components/guide-checklist";
 import { ReviewEntry } from "@/components/review/review-entry";
 import { JsonLd } from "@/components/json-ld";
 import { guides } from "@/lib/site";
@@ -43,6 +45,7 @@ export default async function CoursePage({ params }: Props) {
   const { course } = await params;
   const data = await getAccessibleCourse(course);
   if (!data) notFound();
+  const checklist = getCourseChecklist(course);
   const tracker = getCourseTracker(course);
   const reviewDeck = getReviewDeck(course, {
     includePrivate: data.status === "private",
@@ -53,7 +56,7 @@ export default async function CoursePage({ params }: Props) {
   return (
     <div
       className={`mx-auto w-full px-4 sm:px-6 ${
-        tracker ? "max-w-6xl" : "max-w-4xl"
+        tracker || checklist ? "max-w-6xl" : "max-w-4xl"
       }`}
     >
       <JsonLd
@@ -100,6 +103,8 @@ export default async function CoursePage({ params }: Props) {
           )}
         </div>
       </header>
+
+      {checklist && <GuideChecklist checklist={checklist} />}
 
       {tracker && <CourseTopicTracker courseSlug={data.slug} tracker={tracker} />}
 

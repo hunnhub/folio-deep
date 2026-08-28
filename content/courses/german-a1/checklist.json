@@ -1,0 +1,951 @@
+{
+  "title": "Goethe A1 exam syllabus",
+  "description": "Everything the Goethe-Institut actually lists for Goethe-Zertifikat A1: Start Deutsch 1 — the four exam parts, the full grammar inventory, and the official topic, function and vocabulary lists. Nothing added, nothing invented.",
+  "storageKey": "guide-checklist:german-a1",
+  "source": {
+    "label": "Goethe-Institut · Prüfungsziele, Testbeschreibung (4th ed., 2022) and the official Modellsatz",
+    "href": "https://www.goethe.de/pro/relaunch/prf/en/Pruefungsziele_Testbeschreibung_A1_SD1.pdf"
+  },
+  "parts": [
+    {
+      "id": "format",
+      "title": "The exam itself",
+      "summary": "Four parts, 25 points each, ca. 80 minutes. Know the task type before you meet it — half the difficulty at A1 is the format, not the German.",
+      "sections": [
+        {
+          "id": "fmt-hoeren",
+          "title": "Hören",
+          "meta": "ca. 20 min · 15 items · 25 points",
+          "summary": "Three parts, played from audio. Dictionaries are not allowed; you get about 3 extra minutes to copy answers onto the Antwortbogen.",
+          "items": [
+            {
+              "id": "fmt-hoeren-t1",
+              "title": "Teil 1 · Kurze Alltagsgespräche",
+              "detail": "Six short conversations between two people, on the street or at home, school or work. Choose a, b or c — the three options are pictures with a written label.",
+              "meta": "Items 1–6 · played twice",
+              "covers": [
+                "dreigliedrige Mehrfachwahl",
+                "bildunterstützt",
+                "Zeitpunkt, Ort, Preis heraushören"
+              ]
+            },
+            {
+              "id": "fmt-hoeren-t2",
+              "title": "Teil 2 · Öffentliche Lautsprecherdurchsagen",
+              "detail": "Announcements of the kind you hear at an airport, supermarket or U-Bahn station. Decide Richtig or Falsch. This is the only part played once.",
+              "meta": "Items 7–10 · played once",
+              "covers": [
+                "Richtig / Falsch",
+                "Handlungsanweisung global verstehen"
+              ]
+            },
+            {
+              "id": "fmt-hoeren-t3",
+              "title": "Teil 3 · Telefonansagen",
+              "detail": "Answering-machine messages, some private and some official — a doctor's practice, a company. Choose a, b or c; the options are text, not pictures.",
+              "meta": "Items 11–15 · played twice",
+              "covers": ["dreigliedrige Mehrfachwahl", "Nummern, Uhrzeiten, Treffpunkte"]
+            }
+          ]
+        },
+        {
+          "id": "fmt-lesen",
+          "title": "Lesen",
+          "meta": "25 min · 15 items · 25 points",
+          "summary": "Three parts, all everyday texts. Each part opens with a worked example. No dictionaries.",
+          "items": [
+            {
+              "id": "fmt-lesen-t1",
+              "title": "Teil 1 · Kurznotizen",
+              "detail": "Two short notes or e-mails from private or working life — a message, an instruction, an invitation. Decide Richtig or Falsch for each statement.",
+              "meta": "Items 1–5 · Richtig / Falsch",
+              "covers": ["Mitteilungen", "Handlungsanweisungen", "Einladungen"]
+            },
+            {
+              "id": "fmt-lesen-t2",
+              "title": "Teil 2 · Kleinanzeigen",
+              "detail": "Five everyday situations, each paired with two small ads. Decide whether ad a or ad b fits the situation.",
+              "meta": "Items 6–10 · a or b",
+              "covers": ["zehn Anzeigen", "fünf Situationen", "paarweise zuordnen"]
+            },
+            {
+              "id": "fmt-lesen-t3",
+              "title": "Teil 3 · Hinweisschilder und Aushänge",
+              "detail": "Five very short public notices — opening hours, signs, posted information. Decide Richtig or Falsch.",
+              "meta": "Items 11–15 · Richtig / Falsch",
+              "covers": ["Öffnungszeiten", "Verbote und Hinweise", "Zeit- und Ortsangaben"]
+            }
+          ]
+        },
+        {
+          "id": "fmt-schreiben",
+          "title": "Schreiben",
+          "meta": "20 min · 25 points",
+          "summary": "Two tasks. Only what stands on the Antwortbogen is marked. Spelling costs points only when it blocks understanding.",
+          "items": [
+            {
+              "id": "fmt-schreiben-t1",
+              "title": "Teil 1 · Formular ausfüllen",
+              "detail": "A registration or order form with five gaps. Every piece of information you need is in the short situation text above it.",
+              "meta": "5 fields · 1 point each",
+              "href": "/learn/german-a1/19-personal-details-and-forms",
+              "covers": ["Anmeldung", "Bestellung", "Anzahl, PLZ, Zahlungsweise, Termin"]
+            },
+            {
+              "id": "fmt-schreiben-t2",
+              "title": "Teil 2 · Kurzmitteilung",
+              "detail": "A short note or e-mail of about 30 words covering three given Leitpunkte. Each point is worth up to 3 points; a fitting Anrede and Gruß is worth 1 more.",
+              "meta": "~30 words · 10 points",
+              "covers": [
+                "drei Inhaltspunkte",
+                "Anrede und Grußformel",
+                "Entschuldigung, Bitte, Frage"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fmt-sprechen",
+          "title": "Sprechen",
+          "meta": "ca. 15 min · 25 points",
+          "summary": "A group exam with up to four candidates and two examiners. There is no preparation time and the exam is conducted entirely in German.",
+          "items": [
+            {
+              "id": "fmt-sprechen-t1",
+              "title": "Teil 1 · Sich vorstellen",
+              "detail": "Introduce yourself from a visible keyword sheet. The examiner then asks you to spell something — a name or your street — and to give a number.",
+              "meta": "3 points · monologue",
+              "href": "/learn/german-a1/17-greetings-and-introductions",
+              "covers": [
+                "Name, Alter, Land, Wohnort",
+                "Sprachen, Beruf, Hobby",
+                "buchstabieren",
+                "Telefon-, Haus- oder Postleitzahl"
+              ]
+            },
+            {
+              "id": "fmt-sprechen-t2",
+              "title": "Teil 2 · Um Informationen bitten und geben",
+              "detail": "You draw a card with a keyword and ask another candidate a question on the given theme, then answer theirs. Two themes, one round each.",
+              "meta": "6 points · 2 Themen",
+              "covers": [
+                "Handlungskarten mit Stichwort",
+                "z. B. Einkaufen, Essen und Trinken, Familie, Wochenende",
+                "fragen und antworten"
+              ]
+            },
+            {
+              "id": "fmt-sprechen-t3",
+              "title": "Teil 3 · Bitten formulieren und darauf reagieren",
+              "detail": "You draw two picture cards showing an everyday object and make a request about it, then react to your partner's request.",
+              "meta": "6 points · 2 Karten",
+              "covers": ["Bitte oder Frage", "angemessen reagieren", "z. B. Ein Glas Wasser, bitte!"]
+            }
+          ]
+        },
+        {
+          "id": "fmt-bestehen",
+          "title": "Bestehen und Bedingungen",
+          "meta": "60 of 100 points",
+          "summary": "The rules that decide the result — worth reading once, well before exam day.",
+          "items": [
+            {
+              "id": "fmt-bestehen-punkte",
+              "title": "Punkte und Bestehensgrenze",
+              "detail": "Each of the four parts is worth 25 points. You pass at 60 of 100 overall, with no minimum per part — a weak part can be carried by a strong one. The exam can only be repeated as a whole.",
+              "meta": "Official",
+              "covers": [
+                "90–100 sehr gut",
+                "80–89 gut",
+                "70–79 befriedigend",
+                "60–69 ausreichend",
+                "0–59 nicht bestanden"
+              ]
+            },
+            {
+              "id": "fmt-bestehen-regeln",
+              "title": "Prüfungsbedingungen",
+              "detail": "No dictionaries in any written part. Hören answers are transferred to the Antwortbogen in about 3 minutes at the end. Under 35 of 75 written points makes the oral exam pointless — 60 is then unreachable.",
+              "meta": "Official",
+              "covers": [
+                "keine Hilfsmittel",
+                "Antwortbogen zählt",
+                "Mindestalter 16",
+                "schriftlich und mündlich meist innerhalb von 14 Tagen"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grammatik",
+      "title": "Grammar inventory",
+      "summary": "The complete Grammatik-Inventar from the official Testbeschreibung — the outer limit of what may appear in a listening or reading text. For speaking and writing, being understood counts for more than being correct.",
+      "sections": [
+        {
+          "id": "gr-verb",
+          "title": "Verb",
+          "meta": "Tempus · Modus · Modalverben · trennbare Verben",
+          "summary": "Tense is deliberately narrow at A1: one full tense, one nearly-full one, and two survivals.",
+          "items": [
+            {
+              "id": "gr-verb-praesens",
+              "title": "Präsens",
+              "detail": "The present tense of every verb in the Wortliste, including the irregular vowel changes (fahren → du fährst, lesen → er liest).",
+              "href": "/learn/german-a1/08-present-tense-basics",
+              "covers": ["regelmäßige Verben", "Vokalwechsel", "haben", "sein"]
+            },
+            {
+              "id": "gr-verb-perfekt",
+              "title": "Perfekt",
+              "detail": "Required for a named set of fifteen verbs only, plus selected participles used on their own as signs and labels.",
+              "href": "/learn/german-a1/26-perfekt-past-tense",
+              "covers": [
+                "arbeiten, bleiben, essen, fahren, fragen",
+                "glauben, haben, lesen, lernen, machen",
+                "schlafen, sehen, passieren, trinken, verstehen",
+                "Heute geöffnet. Bis Donnerstag geschlossen."
+              ]
+            },
+            {
+              "id": "gr-verb-praeteritum",
+              "title": "Präteritum",
+              "detail": "Only one selected form: the 1st and 3rd person of haben and sein. Everything else past goes through the Perfekt.",
+              "href": "/learn/german-a1/07-sein-verb-conjugation",
+              "covers": ["ich/er war", "ich/sie hatte", "Sie/ich hatte keine Zeit."]
+            },
+            {
+              "id": "gr-verb-modalverben",
+              "title": "Modalverben im Präsens",
+              "detail": "All six modals in the present, each with its own everyday job — ability, will, obligation, permission, instruction, polite wish.",
+              "covers": ["können", "wollen", "müssen", "dürfen", "sollen", "möchten"]
+            },
+            {
+              "id": "gr-verb-konjunktiv",
+              "title": "Konjunktiv II als feste Wendung",
+              "detail": "möchte and würde gern are on the A1 list because polite requests are unavoidable in Germany — but they are learned as vocabulary, not as a system.",
+              "meta": "lexikalisch, nicht systematisch",
+              "covers": [
+                "Ich möchte mehr Deutsch lernen.",
+                "Ich würde gerne ins Kino gehen.",
+                "mögen",
+                "werden"
+              ]
+            },
+            {
+              "id": "gr-verb-imperativ",
+              "title": "Imperativ",
+              "detail": "The command form in all three address forms, which is how instructions in the exam paper itself are written.",
+              "covers": [
+                "du-Form: Geh bitte nach Hause!",
+                "ihr-Form: Kommt bitte alle mit!",
+                "Sie-Form: Kommen Sie bitte mit!"
+              ]
+            },
+            {
+              "id": "gr-verb-trennbar",
+              "title": "Verben mit trennbarem Präfix",
+              "detail": "The prefix detaches and moves to the end of the sentence. Common in announcements and timetables, so it shows up in Hören constantly.",
+              "covers": [
+                "Kommst du mit?",
+                "Wann fängt der Kurs an?",
+                "Wo kaufst du gerne ein?",
+                "Mach bitte das Fenster zu!"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gr-nomen",
+          "title": "Nomen",
+          "meta": "Genus · Numerus · Kasus",
+          "summary": "Gender, plural and case for the nouns on the official word list — no more.",
+          "items": [
+            {
+              "id": "gr-nomen-genus",
+              "title": "Genus",
+              "detail": "der, die or das for every noun in the Wortliste. Learn the article with the noun; there is no shortcut at this level.",
+              "href": "/learn/german-a1/09-noun-gender",
+              "covers": ["der Apfel", "die Sonne", "das Kind"]
+            },
+            {
+              "id": "gr-nomen-numerus",
+              "title": "Numerus",
+              "detail": "Singular and plural exactly as the Wortliste gives them, including the umlaut plurals it marks.",
+              "covers": ["Drei Fahrkarten nach Berlin", "eine Fahrkarte nach Karlsruhe"]
+            },
+            {
+              "id": "gr-nomen-kasus",
+              "title": "Kasus: Nominativ, Akkusativ, Dativ",
+              "detail": "Three cases across all Wortliste nouns. The dative arrives mainly through prepositions and a small set of verbs.",
+              "href": "/learn/german-a1/27-dative-case-overview",
+              "covers": ["der Mann", "den Mann", "dem Mann"]
+            },
+            {
+              "id": "gr-nomen-genitiv",
+              "title": "Genitiv",
+              "detail": "Productive only as the s on names. The full genitive is receptive — you should recognise it in a text, never build it.",
+              "meta": "teils nur rezeptiv",
+              "covers": ["Karls Freunde kommen heute Nachmittag.", "die Nummer des Wagens (rezeptiv)"]
+            }
+          ]
+        },
+        {
+          "id": "gr-artikel",
+          "title": "Artikelwörter und Pronomen",
+          "meta": "Artikel · Pronomen",
+          "summary": "The largest single block of the inventory, and the one the exam leans on hardest.",
+          "items": [
+            {
+              "id": "gr-art-definit",
+              "title": "Definiter, indefiniter und Nullartikel",
+              "detail": "der/die/das/die, ein/eine/ein, and the bare noun with no article at all.",
+              "href": "/learn/german-a1/01-nominative-articles",
+              "covers": [
+                "der Tisch, die Lampe, das Bett, die Sachen",
+                "ein Tisch, eine Lampe, ein Bett",
+                "Ich esse gern Fleisch."
+              ]
+            },
+            {
+              "id": "gr-art-demonstrativ",
+              "title": "Demonstrativartikel",
+              "detail": "dieser and its forms, used to point at something specific in front of you.",
+              "covers": ["dieser Tisch", "diese Lampe", "dieses Bett", "diese Sachen"]
+            },
+            {
+              "id": "gr-art-possessiv",
+              "title": "Possessivartikel",
+              "detail": "Ownership words in all persons, including the two the list names separately, unser and euer.",
+              "href": "/learn/german-a1/03-possessive-pronouns-nominative",
+              "covers": [
+                "mein, dein, sein, ihr, Ihr",
+                "unser Lehrer / uns(e)re Lehrerin",
+                "unser/euer Haus"
+              ]
+            },
+            {
+              "id": "gr-art-kein",
+              "title": "Negativartikel kein",
+              "detail": "Negating a noun, as opposed to negating a verb or a whole statement with nicht.",
+              "href": "/learn/german-a1/25-negation-nicht-kein",
+              "covers": ["Er ist kein Lehrer.", "Sie ist keine Ärztin.", "kein Kind mehr"]
+            },
+            {
+              "id": "gr-pro-indefinit",
+              "title": "Indefinitpronomen",
+              "detail": "A named handful, no more — but they carry a lot of everyday weight, especially man in public notices.",
+              "covers": ["man", "etwas", "nichts", "mehr", "alles", "welch-"]
+            },
+            {
+              "id": "gr-pro-nominativ",
+              "title": "Personalpronomen im Nominativ",
+              "detail": "The subject pronouns, including the du / Sie distinction that the speaking exam tests directly.",
+              "href": "/learn/german-a1/02-personal-pronouns-nominative",
+              "covers": ["ich, du, er, sie, es", "wir, ihr, sie, Sie"]
+            },
+            {
+              "id": "gr-pro-akkusativ",
+              "title": "Personalpronomen im Akkusativ",
+              "detail": "The object pronouns the list names explicitly.",
+              "href": "/learn/german-a1/11-personal-pronouns-accusative",
+              "covers": ["mich, dich, ihn, sie, es", "Ich liebe dich."]
+            },
+            {
+              "id": "gr-pro-dativ",
+              "title": "Personalpronomen im Dativ",
+              "detail": "Restricted to four verbs and the es geht construction. That narrow scope is exactly what makes it learnable.",
+              "href": "/learn/german-a1/28-personal-pronouns-dative",
+              "covers": [
+                "danken, gehören, helfen, es geht",
+                "mir, dir, euch, Ihnen",
+                "Es geht mir gut.",
+                "Kann ich dir helfen?"
+              ]
+            },
+            {
+              "id": "gr-pro-reziprok",
+              "title": "Reziprokpronomen",
+              "detail": "Two forms only, for things people do to each other.",
+              "covers": ["sich", "uns", "Wir sehen uns morgen."]
+            },
+            {
+              "id": "gr-pro-frage",
+              "title": "Fragepronomen",
+              "detail": "Who and what across the three cases. Wem? matters for the dative verbs above.",
+              "covers": [
+                "Nominativ: Wer? Was?",
+                "Akkusativ: Wen? Was?",
+                "Dativ: Wem? — Wem gehört die Jacke?"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gr-adjektiv",
+          "title": "Adjektiv und Zahlwörter",
+          "meta": "Adjektiv",
+          "summary": "The detailed inventory specifies only the two easiest uses. The rest is listed in the overview and worth knowing receptively.",
+          "items": [
+            {
+              "id": "gr-adj-praedikativ",
+              "title": "Prädikativ",
+              "detail": "The adjective after sein, with no ending at all — the workhorse pattern for describing anything at A1.",
+              "covers": ["Das Haus ist modern.", "Der Film ist langweilig."]
+            },
+            {
+              "id": "gr-adj-adverbial",
+              "title": "Adverbial",
+              "detail": "The adjective describing how something is done, again with no ending.",
+              "covers": ["Ich lese gern.", "Er spricht langsam."]
+            },
+            {
+              "id": "gr-adj-attributiv",
+              "title": "Attributiv",
+              "detail": "Endings on an adjective standing before a noun. Named in the inventory overview but not spelled out in the detailed table — recognise it, do not chase perfection in production.",
+              "meta": "Overview only",
+              "href": "/learn/german-a1/04-adjective-endings-nominative",
+              "covers": ["ein kleines Zimmer", "die neue Wohnung"]
+            },
+            {
+              "id": "gr-adj-komparation",
+              "title": "Komparation",
+              "detail": "Comparison, likewise listed in the overview only. At A1 it appears almost entirely as fixed pairs.",
+              "meta": "Overview only",
+              "covers": ["gern / lieber", "gut / besser", "viel / mehr"]
+            },
+            {
+              "id": "gr-adj-zahlwoerter",
+              "title": "Zahlwörter",
+              "detail": "Cardinal and ordinal numbers as adjectives — prices, floors, dates and room numbers all depend on them.",
+              "href": "/learn/german-a1/16-numbers-in-german",
+              "covers": ["eins, zwei, drei …", "der erste, zweite, dritte", "in den 2. Stock"]
+            }
+          ]
+        },
+        {
+          "id": "gr-praeposition",
+          "title": "Präposition",
+          "meta": "temporal · lokal · modal",
+          "summary": "The list is closed: these prepositions and these cases, nothing beyond them.",
+          "items": [
+            {
+              "id": "gr-prep-temporal",
+              "title": "Temporal",
+              "detail": "Time prepositions with the case each takes. These decide half of the Hören answers — opening hours, departure times, appointments.",
+              "href": "/learn/german-a1/20-dates-and-time",
+              "covers": [
+                "an + Dativ: am Morgen, am Dienstag",
+                "ab + Akkusativ: ab Februar",
+                "für + Akkusativ: für die nächsten drei Wochen",
+                "in + Dativ: im Sommer, im Februar",
+                "nach + Dativ: nach dem Essen",
+                "über: über 20 Minuten",
+                "um + Akkusativ: um halb sieben",
+                "von … bis: von Dienstag bis Donnerstag",
+                "vor + Dativ: vor dem Konzert"
+              ]
+            },
+            {
+              "id": "gr-prep-lokal",
+              "title": "Lokal",
+              "detail": "Place prepositions, including the two-way ones where dative means position and accusative means movement.",
+              "href": "/learn/german-a1/15-accusative-prepositions",
+              "covers": [
+                "an + Dativ/Akkusativ: am Meer, an den See",
+                "auf + Dativ: auf dem Marktplatz",
+                "aus + Dativ: aus Italien",
+                "bei + Dativ: bei Familie Müller",
+                "in + Dativ/Akkusativ: im Park, in die Stadt",
+                "nach + Dativ: nach Deutschland",
+                "von … nach: von Hamburg nach Bremen",
+                "unter + Dativ: unter der Nummer",
+                "zu + Dativ: zur Schule"
+              ]
+            },
+            {
+              "id": "gr-prep-modal",
+              "title": "Modal",
+              "detail": "How, with what, and without what — four prepositions covering material, recipient, means and absence.",
+              "covers": [
+                "aus + Dativ: aus Plastik",
+                "für + Akkusativ: für meinen Freund, für dich",
+                "mit + Dativ: mit dem Auto",
+                "ohne + Akkusativ: ohne Hilfe, ohne dich"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gr-syntax",
+          "title": "Syntax",
+          "meta": "Satzbau",
+          "summary": "Word order is where A1 German is won: the verb's position is fixed even when everything around it moves.",
+          "items": [
+            {
+              "id": "gr-syn-verbzweit",
+              "title": "Verbzweitstellung",
+              "detail": "The conjugated verb sits in second position no matter what comes first — a time phrase in front simply pushes the subject behind the verb.",
+              "covers": ["Morgen fahre ich nach Stuttgart.", "Ich fahre morgen nach Paris."]
+            },
+            {
+              "id": "gr-syn-ergaenzung",
+              "title": "Verbergänzungen",
+              "detail": "The five complement types the inventory names — what a verb needs around it to make a complete sentence.",
+              "href": "/learn/german-a1/30-dative-everyday-verbs",
+              "covers": [
+                "Nominativergänzung: Er heißt Heinz Bartels.",
+                "Akkusativergänzung: Ich nehme eine Coca Cola.",
+                "Dativergänzung bei danken, gehören, geben, helfen",
+                "Lokalergänzung: Wir wohnen in der Heinestraße 7.",
+                "Qualitativergänzung: Der Film ist langweilig."
+              ]
+            },
+            {
+              "id": "gr-syn-satzklammer",
+              "title": "Satzklammer",
+              "detail": "The bracket: a modal, a perfect auxiliary or a separable prefix opens the sentence and the second verb part closes it at the end.",
+              "covers": [
+                "Der Unterricht fängt um 9 Uhr an.",
+                "Ich will meine Tante besuchen.",
+                "Ich habe schon gegessen."
+              ]
+            },
+            {
+              "id": "gr-syn-negation",
+              "title": "Negation",
+              "detail": "Two words do all the negating: nicht for verbs and whole statements, kein for nouns.",
+              "href": "/learn/german-a1/25-negation-nicht-kein",
+              "covers": ["Leider verstehe ich dich nicht.", "Wir haben jetzt keine Zeit."]
+            },
+            {
+              "id": "gr-syn-fragesatz",
+              "title": "Fragesatz",
+              "detail": "Both question types. The speaking exam requires you to produce them, not just understand them.",
+              "covers": [
+                "Entscheidungsfrage: Kaufst du heute ein?",
+                "Ergänzungsfrage: Wo ist Peter?"
+              ]
+            },
+            {
+              "id": "gr-syn-verbindungen",
+              "title": "Satzverbindungen",
+              "detail": "Six connectors, five of which leave word order alone. wenn is marked in the inventory as the exception and is treated lightly at A1.",
+              "covers": [
+                "und",
+                "oder",
+                "aber",
+                "denn",
+                "dann",
+                "wenn (eingeschränkt)"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gr-wortbildung",
+          "title": "Wortbildung",
+          "meta": "Nomen · Adjektive",
+          "summary": "Words built from other words are deliberately left off the Wortliste — the exam expects you to work them out.",
+          "items": [
+            {
+              "id": "gr-wb-nomen",
+              "title": "Nomen",
+              "detail": "Noun-building patterns: agent nouns, action nouns, feminine forms, compounds and participles used as nouns.",
+              "covers": [
+                "-er: Ausländer, Arbeiter, Teilnehmer",
+                "-ung: Wohnung, Lösung, Mitteilung",
+                "-in: Nachbarin, Kollegin, Kundin",
+                "Komposita: Reisegruppe, Zahnarzt, Postkarte, Familienfoto",
+                "Partizipien: Reisender"
+              ]
+            },
+            {
+              "id": "gr-wb-adjektiv",
+              "title": "Adjektive",
+              "detail": "One prefix, two suffixes and colour compounds — enough to decode a lot of unfamiliar words on sight.",
+              "covers": [
+                "un-: unbekannt",
+                "-los: arbeitslos",
+                "-bar: erreichbar",
+                "Komposita: hellblau, dunkelblau"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inhalte",
+      "title": "Content inventories",
+      "summary": "What the exam talks about, what it asks you to do with language, and which words it may use. These lists set the boundary of every text you will meet.",
+      "sections": [
+        {
+          "id": "in-themen",
+          "title": "Themen",
+          "meta": "10 Themenbereiche",
+          "summary": "The ten subject areas every listening, reading, writing and speaking task is drawn from.",
+          "items": [
+            {
+              "id": "in-themen-person",
+              "title": "Person",
+              "detail": "Your own details and other people's — the single most tested area, because it drives Schreiben Teil 1 and Sprechen Teil 1 outright.",
+              "href": "/learn/german-a1/22-family-and-people",
+              "covers": [
+                "Name",
+                "Adresse",
+                "Telefon",
+                "Geburtsdatum",
+                "Geburtsort",
+                "Alter",
+                "Geschlecht",
+                "Familienstand/Familie",
+                "Persönliche Beziehungen",
+                "Staatsangehörigkeit/Nationalität/Herkunft",
+                "Aussehen",
+                "Gewohnheiten/Tagesablauf"
+              ]
+            },
+            {
+              "id": "in-themen-wohnen",
+              "title": "Wohnen",
+              "detail": "Flats, rooms and furniture, plus the paperwork side of renting and moving.",
+              "href": "/learn/german-a1/23-home-and-living",
+              "covers": [
+                "Wohnung",
+                "Räume",
+                "Einrichtung/Möbel",
+                "Haushalt/technische Einrichtungen",
+                "Miete/Mietverhältnis",
+                "Wohnungswechsel"
+              ]
+            },
+            {
+              "id": "in-themen-umwelt",
+              "title": "Umwelt",
+              "detail": "The small environment vocabulary — mostly weather, which turns up in announcements and small talk.",
+              "covers": ["Pflanzen", "Tiere", "Klima/Wetter"]
+            },
+            {
+              "id": "in-themen-reisen",
+              "title": "Reisen und Verkehr",
+              "detail": "Getting around and staying somewhere. Station and airport announcements are the whole of Hören Teil 2.",
+              "covers": [
+                "privater und öffentlicher Verkehr",
+                "Reisen",
+                "Unterkunft",
+                "Gepäck"
+              ]
+            },
+            {
+              "id": "in-themen-essen",
+              "title": "Essen und Trinken",
+              "detail": "Food, meals and ordering in a café or restaurant — a standard Sprechen Teil 2 theme.",
+              "href": "/learn/german-a1/24-food-shopping-prices",
+              "covers": [
+                "Nahrungsmittel",
+                "Mahlzeiten",
+                "Speisen",
+                "Getränke",
+                "Lokale (Restaurant, Café)"
+              ]
+            },
+            {
+              "id": "in-themen-einkaufen",
+              "title": "Einkaufen und Gebrauchsartikel",
+              "detail": "Shops, prices and paying. Prices and quantities are a favourite Hören target.",
+              "covers": ["Geschäfte", "Preis/Bezahlen", "Lebensmittel", "Kleidung"]
+            },
+            {
+              "id": "in-themen-dienstleistungen",
+              "title": "Dienstleistungen",
+              "detail": "The four public services named in the list — the settings for a lot of official announcements.",
+              "covers": ["Post", "Telekommunikation", "Banken", "Polizei"]
+            },
+            {
+              "id": "in-themen-ausbildung",
+              "title": "Erziehung, Ausbildung, Lernen",
+              "detail": "Childcare, school and language learning — including talking about your own German course.",
+              "covers": ["Kinderbetreuung", "Schule", "Sprachen lernen"]
+            },
+            {
+              "id": "in-themen-arbeit",
+              "title": "Arbeit und Beruf",
+              "detail": "Deliberately narrow at A1: the workplace itself and time off.",
+              "covers": ["Arbeitsplatz", "Urlaub"]
+            },
+            {
+              "id": "in-themen-freizeit",
+              "title": "Freizeit und Unterhaltung",
+              "detail": "Interests and free time — the natural material for introducing yourself and asking questions.",
+              "covers": [
+                "Interessen",
+                "Sport treiben",
+                "Radio/Fernsehen",
+                "Internet",
+                "Lektüre/Presse"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "in-sprachhandlungen",
+          "title": "Sprachhandlungen",
+          "meta": "5 Bereiche",
+          "summary": "What you must be able to do with the language, grouped as the official inventory groups them. The exam is action-oriented — these matter more than grammatical accuracy.",
+          "items": [
+            {
+              "id": "in-sh-information",
+              "title": "Informationsaustausch",
+              "detail": "Exchanging plain information: naming a thing, describing it, saying what happened, announcing what you will do.",
+              "covers": [
+                "benennen/definieren/identifizieren",
+                "beschreiben",
+                "erklären",
+                "berichten",
+                "Mitteilung/Ankündigung",
+                "Nachfrage",
+                "Zweck und Bestimmung angeben",
+                "Wissen/Unwissen"
+              ]
+            },
+            {
+              "id": "in-sh-bewertung",
+              "title": "Bewertung und Kommentar",
+              "detail": "Having a view: liking, agreeing, refusing, complaining, giving a reason.",
+              "covers": [
+                "Meinung/Ansicht",
+                "Zufriedenheit/Unzufriedenheit",
+                "Gefallen/Missfallen",
+                "Interesse/Desinteresse",
+                "Billigung/Missbilligung",
+                "Zustimmung/Ablehnung",
+                "Wunsch",
+                "Vorlieben",
+                "Wichtigkeit",
+                "verneinen/Widerspruch",
+                "Beschwerde",
+                "Rechtfertigung/Begründung"
+              ]
+            },
+            {
+              "id": "in-sh-gefuehl",
+              "title": "Gefühlsausdruck",
+              "detail": "Reacting with feeling — pleasure, regret, surprise, worry, sympathy.",
+              "covers": [
+                "Freude/Bedauern",
+                "Neigung/Abneigung",
+                "Gelassenheit/Gleichgültigkeit",
+                "Mitgefühl",
+                "Erstaunen/Überraschung",
+                "Hoffnung",
+                "Sorge/Befürchtung",
+                "Enttäuschung"
+              ]
+            },
+            {
+              "id": "in-sh-handlung",
+              "title": "Handlungsregulierung",
+              "detail": "Getting things to happen: asking, offering, ordering, advising, permitting, arranging. This is the material of Sprechen Teil 3.",
+              "covers": [
+                "Bitte/Aufforderung",
+                "Bestätigung",
+                "Hilfe anbieten/annehmen und ablehnen",
+                "Bestellung/Wunsch",
+                "Rat/Empfehlung/Warnung",
+                "Erlaubnis/Genehmigung",
+                "Vorschlag",
+                "Versprechung",
+                "Einladung",
+                "Verabredung"
+              ]
+            },
+            {
+              "id": "in-sh-sozial",
+              "title": "Soziale Konventionen",
+              "detail": "The politeness layer: greeting, introducing, thanking, apologising, wishing well, saying goodbye. Directly rewarded in Schreiben Teil 2 and Sprechen Teil 1.",
+              "href": "/learn/german-a1/17-greetings-and-introductions",
+              "covers": [
+                "Kontaktaufnahme: ansprechen",
+                "grüßen",
+                "sich/jemanden vorstellen",
+                "über das Befinden sprechen",
+                "gute Wünsche",
+                "Gratulation",
+                "eine Anerkennung aussprechen/ein Kompliment machen",
+                "Dank",
+                "Entschuldigung",
+                "Verabschiedung"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "in-strategien",
+          "title": "Strategien",
+          "meta": "2 Bereiche",
+          "summary": "Officially listed alongside the language functions. At A1 the repair strategies carry more weight than the discourse ones.",
+          "items": [
+            {
+              "id": "in-str-verstaendnis",
+              "title": "Verständnissicherung",
+              "detail": "Keeping a conversation alive when you have not understood. The inventory gives these special weight at A1 and A2 — and an examiner who repeats a question is testing exactly this.",
+              "covers": [
+                "um Verständnishilfen bitten",
+                "Verständnishilfen anbieten",
+                "Kompensation"
+              ]
+            },
+            {
+              "id": "in-str-redeorganisation",
+              "title": "Redeorganisation",
+              "detail": "Opening, holding and closing a turn — the small phrases that frame what you say.",
+              "covers": [
+                "eine Äußerung einleiten",
+                "eine Äußerung abschließen",
+                "um das Wort bitten",
+                "Zuhören signalisieren",
+                "zum Sprechen auffordern",
+                "gemeinsames Wissen andeuten",
+                "Beispiele geben",
+                "das Thema wechseln",
+                "etwas hervorheben",
+                "Vermeidung",
+                "Höflichkeit",
+                "Abschwächung"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "in-wortschatz",
+          "title": "Wortschatz",
+          "meta": "Wortgruppenliste + ca. 650 Einträge",
+          "summary": "Two official lists: thirteen grouped categories, then an alphabetical list of about 650 entries. Roughly half should be active vocabulary.",
+          "items": [
+            {
+              "id": "in-ws-alphabetisch",
+              "title": "Alphabetische Wortliste",
+              "detail": "About 650 head entries, each illustrated by an example sentence. Derived forms and compounds are left out on purpose — you are expected to decode those from the word-formation rules.",
+              "meta": "~650 Einträge · Hälfte aktiv",
+              "covers": [
+                "privater Bereich",
+                "beruflicher Bereich",
+                "Ausbildung und Bildung",
+                "öffentlicher Bereich"
+              ]
+            },
+            {
+              "id": "in-ws-zahlen",
+              "title": "Zahlen",
+              "detail": "Cardinals up to a billion and ordinals. The reversed teens-and-tens pattern is what trips people up under time pressure.",
+              "href": "/learn/german-a1/16-numbers-in-german",
+              "covers": [
+                "eins bis zwanzig",
+                "einundzwanzig, dreißig, vierzig …",
+                "hunderteins, zweihundert, tausend",
+                "eine Million, eine Milliarde",
+                "der/die/das erste, zweite, dritte"
+              ]
+            },
+            {
+              "id": "in-ws-datum",
+              "title": "Datum",
+              "detail": "Saying and writing dates, including years and the spoken ordinal form used for months.",
+              "covers": [
+                "heute ist der 1. März = der erste März / der erste Dritte",
+                "Berlin, 12. April 2002 = zwölfter Vierter zweitausendzwei",
+                "1999 = neunzehnhundertneunundneunzig",
+                "2014 = zweitausendvierzehn"
+              ]
+            },
+            {
+              "id": "in-ws-uhrzeit",
+              "title": "Uhrzeit",
+              "detail": "Both clocks: the official 24-hour form used in announcements, and the informal form used when people talk.",
+              "href": "/learn/german-a1/20-dates-and-time",
+              "covers": [
+                "offiziell: 13.17 Uhr = dreizehn Uhr siebzehn",
+                "informell: Viertel vor/nach zwei",
+                "halb drei",
+                "fünf Minuten vor/nach eins",
+                "ein halb, ein Viertel"
+              ]
+            },
+            {
+              "id": "in-ws-zeitangaben",
+              "title": "Zeitmaße und Wochentage",
+              "detail": "Units of time and the days of the week, including the two names for Saturday.",
+              "href": "/learn/german-a1/21-days-months-and-schedules",
+              "covers": [
+                "Sekunde, Minute, Stunde, Tag, Woche, Jahr",
+                "Montag bis Freitag",
+                "Samstag/Sonnabend, Sonntag",
+                "das Wochenende, am Wochenende"
+              ]
+            },
+            {
+              "id": "in-ws-tageszeiten",
+              "title": "Tageszeiten, Monate, Jahreszeiten",
+              "detail": "Parts of the day, the twelve months and the four seasons — the frame for every appointment in the exam.",
+              "covers": [
+                "Morgen, Vormittag, Mittag, Nachmittag, Abend, Nacht",
+                "Januar bis Dezember",
+                "Frühling/Frühjahr, Sommer, Herbst, Winter"
+              ]
+            },
+            {
+              "id": "in-ws-masse",
+              "title": "Währungen, Maße und Gewichte",
+              "detail": "Money, measurements and temperature, all of which appear as answer options in listening tasks.",
+              "covers": [
+                "1 Euro = 100 Cent",
+                "Meter, Zentimeter, Kilometer, Quadratmeter",
+                "ein Grad unter Null / minus ein Grad",
+                "Prozent, Liter",
+                "Gramm, Pfund (500 g), Kilo(gramm)"
+              ]
+            },
+            {
+              "id": "in-ws-laender",
+              "title": "Länder, Nationalitäten und Sprachen",
+              "detail": "The country / inhabitant / nationality pattern, plus your own origin. Learn the three forms for your own country as a set.",
+              "covers": [
+                "Deutschland, der/die Deutsche, deutsch",
+                "Europa, Europäer, europäisch",
+                "Türkei, Türke/Türkin, türkisch",
+                "Finnland, Finne/Finnin, finnisch",
+                "Mexiko, Mexikaner/-in, mexikanisch"
+              ]
+            },
+            {
+              "id": "in-ws-farben",
+              "title": "Farben und Himmelsrichtungen",
+              "detail": "Eight colours and four compass directions — needed for describing objects in Sprechen Teil 3 and reading signs.",
+              "covers": [
+                "schwarz, weiß, grau, rot",
+                "blau, gelb, grün, braun",
+                "der Norden, der Süden, der Westen, der Osten"
+              ]
+            },
+            {
+              "id": "in-ws-pruefung",
+              "title": "Prüfungswortschatz",
+              "detail": "The words the exam paper uses to tell you what to do. They are on the official list precisely because you cannot pass without them.",
+              "meta": "Instructions",
+              "covers": [
+                "ankreuzen",
+                "ergänzen",
+                "zuordnen",
+                "der Antwortbogen",
+                "die Lösung",
+                "hören, lesen, schreiben, sprechen"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -142,6 +142,22 @@ export function useTopicProgress(storageKey: string) {
     [setStatus]
   );
 
+  // Bulk edits must commit in one write: calling setStatus in a loop would
+  // rebuild each update from the same stale snapshot and only the last would
+  // survive. Checklists toggle whole sections at once, so they need this.
+  const setManyComplete = useCallback(
+    (ids: string[], value: boolean) => {
+      if (ids.length === 0) return;
+      const next = { ...statuses };
+      for (const id of ids) {
+        if (value) next[id] = "done";
+        else delete next[id];
+      }
+      persist(next);
+    },
+    [persist, statuses]
+  );
+
   const toggle = useCallback(
     (id: string) => setStatus(id, nextStatus(getStatus(id))),
     [getStatus, setStatus]
@@ -155,6 +171,7 @@ export function useTopicProgress(storageKey: string) {
     isInProgress,
     getStatus,
     setComplete,
+    setManyComplete,
     setStatus,
     statuses,
     toggle,

@@ -1,0 +1,155 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const COURSES_DIR = path.join(process.cwd(), "content", "courses");
+
+// A checklist is the syllabus a guide is measured against: an external,
+// authoritative list of requirements. That makes it a different thing from
+// tracker.json, which is the guide's own teaching order. Any guide can add a
+// checklist.json and get the same UI.
+
+export type ChecklistItem = {
+  id: string;
+  title: string;
+  detail: string;
+  /** Short qualifier shown beside the title, e.g. "Items 1-6 - played twice". */
+  meta?: string;
+  /** Optional lesson in this guide that covers the requirement. */
+  href?: string;
+  /** Official sub-points the requirement spells out. */
+  covers: string[];
+};
+
+export type ChecklistSection = {
+  id: string;
+  title: string;
+  summary?: string;
+  meta?: string;
+  items: ChecklistItem[];
+};
+
+export type ChecklistPart = {
+  id: string;
+  title: string;
+  summary?: string;
+  sections: ChecklistSection[];
+};
+
+export type ChecklistSource = {
+  label: string;
+  href?: string;
+};
+
+export type GuideChecklist = {
+  title: string;
+  description: string;
+  storageKey: string;
+  source?: ChecklistSource;
+  parts: ChecklistPart[];
+};
+
+function asString(value: unknown): string | undefined {
+  return typeof value === "string" && value.trim() ? value.trim() : undefined;
+}
+
+function asStringArray(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value.map((item) => String(item).trim()).filter(Boolean)
+    : [];
+}
+
+function present<T>(value: T | null): value is T {
+  return value !== null;
+}
+
+function normalizeItem(value: unknown): ChecklistItem | null {
+  if (!value || typeof value !== "object") return null;
+  const raw = value as Record<string, unknown>;
+  const id = asString(raw.id);
+  const title = asString(raw.title);
+  const detail = asString(raw.detail);
+  if (!id || !title || !detail) return null;
+
+  return {
+    id,
+    title,
+    detail,
+    meta: asString(raw.meta),
+    href: asString(raw.href),
+    covers: asStringArray(raw.covers),
+  };
+}
+
+function normalizeSection(value: unknown): ChecklistSection | null {
+  if (!value || typeof value !== "object") return null;
+  const raw = value as Record<string, unknown>;
+  const id = asString(raw.id);
+  const title = asString(raw.title);
+  if (!id || !title || !Array.isArray(raw.items)) return null;
+
+  const items = raw.items.map(normalizeItem).filter(present);
+  return items.length > 0
+    ? {
+        id,
+        title,
+        summary: asString(raw.summary),
+        meta: asString(raw.meta),
+        items,
+      }
+    : null;
+}
+
+function normalizePart(value: unknown): ChecklistPart | null {
+  if (!value || typeof value !== "object") return null;
+  const raw = value as Record<string, unknown>;
+  const id = asString(raw.id);
+  const title = asString(raw.title);
+  if (!id || !title || !Array.isArray(raw.sections)) return null;
+
+  const sections = raw.sections.map(normalizeSection).filter(present);
+  return sections.length > 0
+    ? { id, title, summary: asString(raw.summary), sections }
+    : null;
+}
+
+function normalizeSource(value: unknown): ChecklistSource | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const raw = value as Record<string, unknown>;
+  const label = asString(raw.label);
+  return label ? { label, href: asString(raw.href) } : undefined;
+}
+
+function normalizeChecklist(value: unknown): GuideChecklist | null {
+  if (!value || typeof value !== "object") return null;
+  const raw = value as Record<string, unknown>;
+  const title = asString(raw.title);
+  const description = asString(raw.description);
+  const storageKey = asString(raw.storageKey);
+  if (!title || !description || !storageKey || !Array.isArray(raw.parts)) {
+    return null;
+  }
+
+  const parts = raw.parts.map(normalizePart).filter(present);
+  return parts.length > 0
+    ? {
+        title,
+        description,
+        storageKey,
+        source: normalizeSource(raw.source),
+        parts,
+      }
+    : null;
+}
+
+export function getCourseChecklist(courseSlug: string): GuideChecklist | null {
+  if (!/^[a-z0-9][a-z0-9-]*$/i.test(courseSlug)) return null;
+
+  const file = path.join(COURSES_DIR, courseSlug, "checklist.json");
+  if (!fs.existsSync(file)) return null;
+
+  try {
+    return normalizeChecklist(JSON.parse(fs.readFileSync(file, "utf8")));
+  } catch {
+    return null;
+  }
+}
