@@ -105,6 +105,9 @@ export function GuideChecklist({ checklist }: { checklist: GuideChecklist }) {
   const { hydrated, isComplete, setComplete, setManyComplete } =
     useTopicProgress(checklist.storageKey);
 
+  const itemNoun = checklist.itemNoun ?? "requirement";
+  const completeLabel = checklist.completeLabel ?? "Whole syllabus covered.";
+
   const [filter, setFilter] = useState<Filter>("all");
   const [openParts, setOpenParts] = useState<Set<string>>(
     () => new Set(checklist.parts.map((part) => part.id))
@@ -233,7 +236,7 @@ export function GuideChecklist({ checklist }: { checklist: GuideChecklist }) {
     <section aria-labelledby="guide-checklist" className="py-10">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <p className="label">Exam syllabus</p>
+          <p className="label">{checklist.eyebrow ?? "Exam syllabus"}</p>
           <h2
             id="guide-checklist"
             className="mt-2.5 break-words font-display text-2xl font-semibold leading-tight sm:text-[1.7rem]"
@@ -277,9 +280,9 @@ export function GuideChecklist({ checklist }: { checklist: GuideChecklist }) {
           <p className="mt-2 font-mono text-[0.66rem] text-faint">
             {hydrated
               ? done === total
-                ? "Whole syllabus covered."
+                ? completeLabel
                 : `${total - done} left to cover`
-              : `${total} requirements`}
+              : `${total} ${itemNoun}s`}
           </p>
         </div>
       </div>
@@ -339,7 +342,7 @@ export function GuideChecklist({ checklist }: { checklist: GuideChecklist }) {
 
       {parts.length === 0 ? (
         <p role="status" className="mt-8 text-sm text-muted">
-          Nothing here yet — switch back to{" "}
+          Nothing here yet. Switch back to{" "}
           <button
             type="button"
             onClick={() => setFilter("all")}
@@ -347,7 +350,7 @@ export function GuideChecklist({ checklist }: { checklist: GuideChecklist }) {
           >
             All
           </button>{" "}
-          to see the full syllabus.
+          to see the full list.
         </p>
       ) : (
         <ol className="mt-6 border-t border-line">

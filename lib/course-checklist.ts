@@ -44,6 +44,12 @@ export type GuideChecklist = {
   title: string;
   description: string;
   storageKey: string;
+  /** Kicker above the heading. Defaults to "Exam syllabus". */
+  eyebrow?: string;
+  /** Singular word for one line of the list. Defaults to "requirement". */
+  itemNoun?: string;
+  /** Line shown once everything is ticked. Defaults to "Whole syllabus covered." */
+  completeLabel?: string;
   source?: ChecklistSource;
   parts: ChecklistPart[];
 };
@@ -135,6 +141,9 @@ function normalizeChecklist(value: unknown): GuideChecklist | null {
         title,
         description,
         storageKey,
+        eyebrow: asString(raw.eyebrow),
+        itemNoun: asString(raw.itemNoun),
+        completeLabel: asString(raw.completeLabel),
         source: normalizeSource(raw.source),
         parts,
       }
