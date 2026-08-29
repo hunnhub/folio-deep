@@ -1,11 +1,52 @@
 "use client";
 
 import Link from "next/link";
+import { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CloseIcon, MenuIcon } from "./learn-icons";
+import { NavPending } from "./nav-pending";
 
 export type MobileNavItem = { href: string; label: string };
+
+const isExternal = (href: string) => /^[a-z][a-z0-9+.-]*:/.test(href);
+
+/**
+ * The headline of a drawer link. Carries the same two states as the desktop
+ * nav: `active` for where the reader is, `pending` for where they are headed.
+ */
+function PrimaryLabel({ label, active }: { label: string; active: boolean }) {
+  const { pending } = useLinkStatus();
+  const lit = active || pending;
+
+  return (
+    <span
+      className={`font-display text-[1.35rem] font-medium leading-snug transition-colors group-hover:text-accent ${
+        lit ? "text-ink" : "text-muted"
+      }`}
+    >
+      <span
+        className={`inline-block border-b pb-0.5 ${
+          lit ? "border-accent" : "border-transparent"
+        }`}
+      >
+        {label}
+      </span>
+      <NavPending />
+    </span>
+  );
+}
+
+/** The same, quieter, for the secondary list. */
+function SecondaryLabel({ label }: { label: string }) {
+  const { pending } = useLinkStatus();
+  return (
+    <>
+      <span className={pending ? "text-ink" : undefined}>{label}</span>
+      <NavPending />
+    </>
+  );
+}
 
 /**
  * The small-screen menu shared by the site and Deepak Guides headers: a round
@@ -45,12 +86,20 @@ export function MobileNav({
     };
   }, [open]);
 
-  // Leaving the page through history (back/forward) dismisses the menu.
-  useEffect(() => {
-    const close = () => setOpen(false);
-    window.addEventListener("popstate", close);
-    return () => window.removeEventListener("popstate", close);
-  }, []);
+  // The drawer dismisses when the new route actually commits, not on the tap.
+  // Guides are rendered per request, so closing on tap used to drop the reader
+  // back on the page they were already looking at with nothing to show for it;
+  // holding the drawer open keeps the tapped link on screen, pending, until
+  // its page is ready. This also covers back/forward, which changes pathname.
+  //
+  // Adjusted during render rather than in an effect: React re-runs this pass
+  // before committing, so the drawer is already gone in the same paint that
+  // brings in the new page, with no flash of the two together.
+  const [settledPath, setSettledPath] = useState(pathname);
+  if (settledPath !== pathname) {
+    setSettledPath(pathname);
+    setOpen(false);
+  }
 
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
@@ -60,7 +109,7 @@ export function MobileNav({
     className: string,
     children: React.ReactNode
   ) =>
-    /^[a-z][a-z0-9+.-]*:/.test(item.href) ? (
+    isExternal(item.href) ? (
       <a
         href={item.href}
         onClick={() => setOpen(false)}
@@ -72,7 +121,11 @@ export function MobileNav({
     ) : (
       <Link
         href={item.href}
-        onClick={() => setOpen(false)}
+        // Tapping the page you are already on changes no route, so nothing
+        // would come along later to close the drawer.
+        onClick={() => {
+          if (pathname === item.href) setOpen(false);
+        }}
         aria-current={isActive(item.href) ? "page" : undefined}
         className={className}
       >
@@ -93,7 +146,9 @@ export function MobileNav({
         <MenuIcon className="h-4 w-4" />
       </button>
 
-      <div className="sm:hidden" aria-hidden={!open}>
+      {/* `contents`: see the note in course-nav-drawer. Both children are
+          position:fixed, so this wrapper should never take part in layout. */}
+      <div className="contents sm:hidden" aria-hidden={!open}>
         {/* Backdrop */}
         <div
           onClick={() => setOpen(false)}
@@ -135,21 +190,10 @@ export function MobileNav({
                         <span className="label text-[0.6rem] text-faint">
                           {String(index + 1).padStart(2, "0")}
                         </span>
-                        <span
-                          className={`font-display text-[1.35rem] font-medium leading-snug transition-colors group-hover:text-accent ${
-                            isActive(item.href) ? "text-ink" : "text-muted"
-                          }`}
-                        >
-                          <span
-                            className={`inline-block border-b pb-0.5 ${
-                              isActive(item.href)
-                                ? "border-accent"
-                                : "border-transparent"
-                            }`}
-                          >
-                            {item.label}
-                          </span>
-                        </span>
+                        <PrimaryLabel
+                          label={item.label}
+                          active={isActive(item.href)}
+                        />
                       </>
                     )}
                   </li>
@@ -168,7 +212,11 @@ export function MobileNav({
                         `block py-2.5 text-sm leading-snug transition-colors hover:text-ink ${
                           isActive(item.href) ? "text-ink" : "text-muted"
                         }`,
-                        item.label
+                        isExternal(item.href) ? (
+                          item.label
+                        ) : (
+                          <SecondaryLabel label={item.label} />
+                        )
                       )}
                     </li>
                   ))}

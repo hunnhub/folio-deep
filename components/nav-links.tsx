@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
+import { NavPending } from "./nav-pending";
 
 type NavItem = {
   href: string;
@@ -12,6 +14,32 @@ type ReadingRoute = {
   segment: string;
   depth: number;
 };
+
+/**
+ * The label of a nav link, plus its two states. `active` is where the reader
+ * is; `pending` is where they are going and have not arrived yet. Both draw
+ * the same accent rule under the word, so a click reads as "this one is
+ * yours now" the moment it lands, rather than after the server replies.
+ *
+ * `useLinkStatus` only reports for the <Link> above it, so this has to be its
+ * own component rather than logic inside NavLinks.
+ */
+function NavLinkLabel({ label, active }: { label: string; active: boolean }) {
+  const { pending } = useLinkStatus();
+
+  return (
+    <>
+      <span
+        className={`inline-block border-b pb-0.5 transition-colors ${
+          active || pending ? "border-accent" : "border-transparent"
+        }`}
+      >
+        {label}
+      </span>
+      <NavPending />
+    </>
+  );
+}
 
 export function NavLinks({
   items,
@@ -46,13 +74,7 @@ export function NavLinks({
                   active ? "!text-ink" : ""
                 }`}
               >
-                <span
-                  className={`inline-block border-b pb-0.5 ${
-                    active ? "border-accent" : "border-transparent"
-                  }`}
-                >
-                  {item.label}
-                </span>
+                <NavLinkLabel label={item.label} active={active} />
               </Link>
             </li>
           );

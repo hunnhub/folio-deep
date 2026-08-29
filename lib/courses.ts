@@ -125,7 +125,11 @@ function readMeta(
   };
 }
 
-function parseLesson(dir: string, courseSlug: string, file: string): Lesson {
+function readLessonFile(
+  dir: string,
+  courseSlug: string,
+  file: string
+): { lesson: Lesson; draft: boolean } {
   const slug = file.replace(/\.md$/, "");
   const raw = fs.readFileSync(path.join(dir, file), "utf8");
   const { data, content } = matter(raw);
@@ -140,33 +144,40 @@ function parseLesson(dir: string, courseSlug: string, file: string): Lesson {
       : Number.parseInt(slug, 10) || 9999;
 
   return {
-    courseSlug,
-    slug,
-    title: data.title.trim(),
-    description:
-      typeof data.description === "string" ? data.description.trim() : undefined,
-    section:
-      typeof data.section === "string" && data.section.trim()
-        ? data.section.trim()
-        : "Lessons",
-    order,
-    readingTime: readingTime(content),
-    content,
+    draft: data.draft === true,
+    lesson: {
+      courseSlug,
+      slug,
+      title: data.title.trim(),
+      description:
+        typeof data.description === "string"
+          ? data.description.trim()
+          : undefined,
+      section:
+        typeof data.section === "string" && data.section.trim()
+          ? data.section.trim()
+          : "Lessons",
+      order,
+      readingTime: readingTime(content),
+      content,
+    },
   };
 }
 
+function parseLesson(dir: string, courseSlug: string, file: string): Lesson {
+  return readLessonFile(dir, courseSlug, file).lesson;
+}
+
+// One read and one frontmatter parse per lesson: the draft flag rides along
+// with the parse instead of costing a second pass over every file on disk.
 function readLessons(dir: string, courseSlug: string): Lesson[] {
   return fs
     .readdirSync(dir)
     .filter((file) => file.endsWith(".md"))
-    .map((file) => parseLesson(dir, courseSlug, file))
-    .filter((lesson) => !isProduction || lessonIsPublished(dir, lesson))
+    .map((file) => readLessonFile(dir, courseSlug, file))
+    .filter(({ draft }) => !isProduction || !draft)
+    .map(({ lesson }) => lesson)
     .sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
-}
-
-function lessonIsPublished(dir: string, lesson: Lesson): boolean {
-  const raw = fs.readFileSync(path.join(dir, `${lesson.slug}.md`), "utf8");
-  return matter(raw).data.draft !== true;
 }
 
 function stripContent(lesson: Lesson): LessonMeta {
@@ -175,7 +186,26 @@ function stripContent(lesson: Lesson): LessonMeta {
   return meta;
 }
 
+/**
+ * Course content is baked into the deployment, so in production a course only
+ * needs reading and parsing once per server process. Everything under /learn
+ * renders per request (the private-access cookie), which previously meant
+ * every one of those navigations re-read and re-parsed all 52 lessons and
+ * re-encoded every cover image. Development stays uncached so editing a
+ * Markdown file still shows up on reload.
+ */
+const courseCache = new Map<string, Course>();
+
 function buildCourse(slug: string): Course {
+  if (!isProduction) return buildCourseUncached(slug);
+  const cached = courseCache.get(slug);
+  if (cached) return cached;
+  const course = buildCourseUncached(slug);
+  courseCache.set(slug, course);
+  return course;
+}
+
+function buildCourseUncached(slug: string): Course {
   const dir = path.join(COURSES_DIR, slug);
   const meta = readMeta(dir, slug);
   const lessons = readLessons(dir, slug).map(stripContent);

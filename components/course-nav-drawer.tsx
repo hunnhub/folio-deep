@@ -60,7 +60,14 @@ export function CourseNavDrawer({
         </div>
       </div>
 
-      <div className="lg:hidden" aria-hidden={!open}>
+      {/* `contents` keeps this wrapper out of layout entirely. Both children
+          are position:fixed, so it only ever was a zero-height box in normal
+          flow — but that box is what Next.js picked as the scroll anchor when
+          a lesson opened, and scrolling it into view left the reader partway
+          down the page. Skipped now, the anchor falls through to the lesson
+          itself. `display: contents` (unlike `position: fixed`) starts no
+          stacking context, so the z-60/z-61 layering below is unchanged. */}
+      <div className="contents lg:hidden" aria-hidden={!open}>
         {/* Backdrop */}
         <div
           onClick={() => setOpen(false)}
