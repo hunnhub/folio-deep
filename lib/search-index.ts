@@ -1,5 +1,6 @@
 import { getAllPosts, getAllTags, tagSlug } from "./posts";
 import { getAllCourses, getAllLessonsWithContent } from "./courses";
+import { countChecklistItems, getCourseChecklist } from "./course-checklist";
 import { collectHeadings } from "./markdown";
 import { profile } from "./profile";
 
@@ -127,6 +128,18 @@ export function buildSearchIndex(): SearchDoc[] {
       context: clip(course.description, 90),
       keywords: `guide course ${course.lessonCount} lessons`,
     });
+
+    const checklist = getCourseChecklist(course.slug);
+    if (checklist) {
+      docs.push({
+        id: `guide:${course.slug}/topics`,
+        type: "guide",
+        title: `Topics · ${course.title}`,
+        href: `/learn/${course.slug}/topics`,
+        context: clip(checklist.title, 90),
+        keywords: `checklist syllabus topics ${countChecklistItems(checklist)} ${clip(checklist.description, 160)}`,
+      });
+    }
   }
 
   const courseTitles = new Map(courses.map((c) => [c.slug, c.title]));

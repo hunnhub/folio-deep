@@ -19,6 +19,7 @@ import {
   lessonSchema,
 } from "@/lib/structured-data";
 import { JsonLd } from "@/components/json-ld";
+import { getCourseChecklist } from "@/lib/course-checklist";
 import { CourseSidebar } from "@/components/course-sidebar";
 import { CourseNavDrawer } from "@/components/course-nav-drawer";
 import { CourseLessonShell } from "@/components/course-lesson-shell";
@@ -121,6 +122,10 @@ export default async function LessonPage({ params }: Props) {
     readingTime: current.readingTime,
   };
 
+  const topicsHref = getCourseChecklist(course)
+    ? `/learn/${course}/topics`
+    : null;
+
   const sidebar = (
     <CourseSidebar
       courseSlug={data.slug}
@@ -129,6 +134,7 @@ export default async function LessonPage({ params }: Props) {
       lessonCount={data.lessonCount}
       headings={headings}
       exercise={sidebarExercise}
+      topicsHref={topicsHref}
       current={lessonMeta}
     />
   );
@@ -154,6 +160,7 @@ export default async function LessonPage({ params }: Props) {
           sections={data.sections}
           lessonCount={data.lessonCount}
           exercise={sidebarExercise}
+          topicsHref={topicsHref}
           current={lessonMeta}
           variant="drawer"
         />

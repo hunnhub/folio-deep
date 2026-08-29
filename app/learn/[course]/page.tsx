@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCourseChecklist } from "@/lib/course-checklist";
+import {
+  countChecklistItems,
+  getCourseChecklist,
+} from "@/lib/course-checklist";
 import { getCourseTracker } from "@/lib/course-tracker";
 import { getReviewDeck } from "@/lib/review-deck";
 import { CourseOverviewProgress } from "@/components/course-overview-progress";
 import { CourseTopicTracker } from "@/components/course-topic-tracker";
-import { GuideChecklist } from "@/components/guide-checklist";
+import { GuideTopicsRow } from "@/components/guide-topics-row";
 import { ReviewEntry } from "@/components/review/review-entry";
 import { JsonLd } from "@/components/json-ld";
 import { guides } from "@/lib/site";
@@ -56,7 +59,7 @@ export default async function CoursePage({ params }: Props) {
   return (
     <div
       className={`mx-auto w-full px-4 sm:px-6 ${
-        tracker || checklist ? "max-w-6xl" : "max-w-4xl"
+        tracker ? "max-w-6xl" : "max-w-4xl"
       }`}
     >
       <JsonLd
@@ -104,7 +107,26 @@ export default async function CoursePage({ params }: Props) {
         </div>
       </header>
 
-      {checklist && <GuideChecklist checklist={checklist} />}
+      {/* Pinned first, above the tracker and every lesson: the syllabus comes
+          before the teaching, and it must not move between guides. */}
+      {checklist && (
+        <section aria-labelledby="guide-topics" className="max-w-4xl py-10">
+          <h2 id="guide-topics" className="label mb-3">
+            Topics
+          </h2>
+          <ol className="border-t border-line">
+            <li className="border-b border-line">
+              <GuideTopicsRow
+                href={`/learn/${course}/topics`}
+                title={checklist.title}
+                description={checklist.description}
+                storageKey={checklist.storageKey}
+                total={countChecklistItems(checklist)}
+              />
+            </li>
+          </ol>
+        </section>
+      )}
 
       {tracker && <CourseTopicTracker courseSlug={data.slug} tracker={tracker} />}
 

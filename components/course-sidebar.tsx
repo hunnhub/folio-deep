@@ -11,6 +11,7 @@ import {
   CheckIcon,
   CircleIcon,
   ClipboardCheckIcon,
+  ListIcon,
 } from "@/components/learn-icons";
 
 type SidebarExercise = {
@@ -108,6 +109,7 @@ export function CourseSidebar({
   variant = "rail",
   headings = [],
   exercise = null,
+  topicsHref = null,
   current,
 }: {
   courseSlug: string;
@@ -120,6 +122,8 @@ export function CourseSidebar({
   headings?: Heading[];
   /** Practice exercise for the current lesson, if one exists. */
   exercise?: SidebarExercise | null;
+  /** Checklist page for this guide, pinned above the lessons when it exists. */
+  topicsHref?: string | null;
   /** Position + length of the current lesson, for the header meta. */
   current?: { index: number; total: number; readingTime: number };
 }) {
@@ -233,6 +237,49 @@ export function CourseSidebar({
       <nav aria-label="Guide contents" className="mt-8">
         <p className="label mb-3 text-[0.58rem] text-faint">In this guide</p>
         <div className="space-y-5">
+          {/* Pinned first: the syllabus outranks any one lesson. */}
+          {topicsHref && (
+            <ul className="-mx-2">
+              <li>
+                <Link
+                  href={topicsHref}
+                  aria-current={pathname === topicsHref ? "page" : undefined}
+                  className={`group relative flex items-start gap-2.5 rounded-md leading-snug transition-colors ${
+                    drawer
+                      ? "px-2.5 py-2.5 text-[0.9rem]"
+                      : "px-2 py-1.5 text-[0.8rem]"
+                  } ${
+                    pathname === topicsHref
+                      ? "bg-surface text-ink"
+                      : "text-muted hover:bg-surface/60 hover:text-ink"
+                  }`}
+                >
+                  {pathname === topicsHref && (
+                    <span
+                      aria-hidden
+                      className={`absolute left-0 w-0.5 rounded-full bg-accent ${
+                        drawer ? "inset-y-2" : "inset-y-1.5"
+                      }`}
+                    />
+                  )}
+                  <span
+                    aria-hidden
+                    className="grid w-5 shrink-0 place-items-center text-faint"
+                  >
+                    <ListIcon className="h-3.5 w-3.5" />
+                  </span>
+                  <span
+                    className={
+                      pathname === topicsHref ? "font-medium" : undefined
+                    }
+                  >
+                    Topics
+                  </span>
+                </Link>
+              </li>
+            </ul>
+          )}
+
           {sections.map((section) => (
             <div key={section.name}>
               <p className="mb-1.5 px-2 text-[0.62rem] font-medium uppercase tracking-wider text-faint/80">

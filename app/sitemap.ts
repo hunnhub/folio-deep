@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts, getAllTags, tagSlug } from "@/lib/posts";
 import { getAllCourses } from "@/lib/courses";
+import { getCourseChecklist } from "@/lib/course-checklist";
 import { absoluteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -48,6 +49,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     },
+    ...(getCourseChecklist(course.slug)
+      ? [
+          {
+            url: absoluteUrl(`/learn/${course.slug}/topics`),
+            lastModified: now,
+            changeFrequency: "monthly" as const,
+            priority: 0.6,
+          },
+        ]
+      : []),
     ...course.lessons.map((lesson) => ({
       url: absoluteUrl(`/learn/${course.slug}/${lesson.slug}`),
       lastModified: now,

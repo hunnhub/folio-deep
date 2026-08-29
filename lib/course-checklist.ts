@@ -150,6 +150,16 @@ function normalizeChecklist(value: unknown): GuideChecklist | null {
     : null;
 }
 
+/** Total number of tickable lines, for row summaries and progress meters. */
+export function countChecklistItems(checklist: GuideChecklist): number {
+  return checklist.parts.reduce(
+    (total, part) =>
+      total +
+      part.sections.reduce((sum, section) => sum + section.items.length, 0),
+    0
+  );
+}
+
 export function getCourseChecklist(courseSlug: string): GuideChecklist | null {
   if (!/^[a-z0-9][a-z0-9-]*$/i.test(courseSlug)) return null;
 
