@@ -3146,7 +3146,7 @@ body:has(.learn-lesson-shell) > footer {
 
 /* ── Navigation feedback ──────────────────────────────────────────────────
    Two layers, in the order a reader meets them. `.skeleton` is the route-level
-   fallback painted by loading.tsx the instant a link commits. `.nav-pending`
+   fallback painted by loading.tsx the instant a link commits. `.link-pending`
    is the safety net for the moment before that: a hint on the clicked link
    itself, for when the destination has not finished prefetching. Both stay
    quiet — a slow breath on the paper tones, no spinners.
@@ -3173,7 +3173,7 @@ body:has(.learn-lesson-shell) > footer {
   navigation has been pending for 120ms, so transitions that resolve quickly
   (a prefetched route) never flash it and nothing shifts on the line.
 */
-.nav-pending {
+.link-pending {
   display: inline-block;
   width: 0.34em;
   height: 0.34em;
@@ -3185,10 +3185,10 @@ body:has(.learn-lesson-shell) > footer {
   vertical-align: 0.12em;
 }
 
-.nav-pending[data-pending="true"] {
+.link-pending[data-pending="true"] {
   visibility: visible;
   background: var(--accent);
-  animation-name: nav-pending-in, nav-pending-pulse;
+  animation-name: link-pending-in, link-pending-pulse;
   animation-duration: 180ms, 1.1s;
   animation-delay: 120ms, 120ms;
   animation-timing-function: ease, ease-in-out;
@@ -3196,13 +3196,13 @@ body:has(.learn-lesson-shell) > footer {
   animation-fill-mode: forwards, none;
 }
 
-@keyframes nav-pending-in {
+@keyframes link-pending-in {
   to {
     opacity: 1;
   }
 }
 
-@keyframes nav-pending-pulse {
+@keyframes link-pending-pulse {
   50% {
     opacity: 0.25;
   }
@@ -3215,7 +3215,7 @@ body:has(.learn-lesson-shell) > footer {
   }
 
   /* Still confirm the click, just without the pulse. */
-  .nav-pending[data-pending="true"] {
+  .link-pending[data-pending="true"] {
     visibility: visible;
     opacity: 1;
     animation: none;

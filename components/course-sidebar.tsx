@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PendingDot } from "@/components/link-pending";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { CourseSection } from "@/lib/courses";
@@ -225,6 +226,7 @@ export function CourseSidebar({
             <span className="flex items-center gap-2 text-[0.82rem] font-medium text-ink transition-colors group-hover:text-accent">
               <ClipboardCheckIcon className="h-3.5 w-3.5 shrink-0" />
               <span>Attempt exercise</span>
+              <PendingDot />
             </span>
             <span className="mt-1.5 block font-mono text-[0.58rem] text-faint">
               {exercise.questionCount} questions · {exercise.estimatedMinutes}{" "}
@@ -328,6 +330,7 @@ export function CourseSidebar({
                         </span>
                         <span className={active ? "font-medium" : undefined}>
                           {lesson.title}
+                          <PendingDot />
                         </span>
                       </Link>
                     </li>

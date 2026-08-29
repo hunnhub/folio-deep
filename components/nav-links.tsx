@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
-import { NavPending } from "./nav-pending";
+import { PendingDot } from "./link-pending";
 
 type NavItem = {
   href: string;
@@ -36,7 +36,7 @@ function NavLinkLabel({ label, active }: { label: string; active: boolean }) {
       >
         {label}
       </span>
-      <NavPending />
+      <PendingDot />
     </>
   );
 }

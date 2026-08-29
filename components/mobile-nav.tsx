@@ -5,7 +5,7 @@ import { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CloseIcon, MenuIcon } from "./learn-icons";
-import { NavPending } from "./nav-pending";
+import { PendingDot } from "./link-pending";
 
 export type MobileNavItem = { href: string; label: string };
 
@@ -32,7 +32,7 @@ function PrimaryLabel({ label, active }: { label: string; active: boolean }) {
       >
         {label}
       </span>
-      <NavPending />
+      <PendingDot />
     </span>
   );
 }
@@ -43,7 +43,7 @@ function SecondaryLabel({ label }: { label: string }) {
   return (
     <>
       <span className={pending ? "text-ink" : undefined}>{label}</span>
-      <NavPending />
+      <PendingDot />
     </>
   );
 }

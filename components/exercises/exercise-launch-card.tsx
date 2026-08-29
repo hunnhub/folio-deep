@@ -8,6 +8,7 @@ import {
   ListIcon,
   TimerIcon,
 } from "@/components/learn-icons";
+import { PendingDot } from "@/components/link-pending";
 
 export function ExerciseLaunchCard({
   exercise,
@@ -54,6 +55,7 @@ export function ExerciseLaunchCard({
           className="group inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-opacity hover:opacity-90"
         >
           Start the exercise
+          <PendingDot />
           <ArrowRightIcon
             aria-hidden
             className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"

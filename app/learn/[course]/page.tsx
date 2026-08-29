@@ -10,6 +10,7 @@ import { getReviewDeck } from "@/lib/review-deck";
 import { CourseOverviewProgress } from "@/components/course-overview-progress";
 import { CourseTopicTracker } from "@/components/course-topic-tracker";
 import { GuideTopicsRow } from "@/components/guide-topics-row";
+import { PendingTitle } from "@/components/link-pending";
 import { ReviewEntry } from "@/components/review/review-entry";
 import { JsonLd } from "@/components/json-ld";
 import { guides } from "@/lib/site";
@@ -141,23 +142,23 @@ export default async function CoursePage({ params }: Props) {
                   <li key={lesson.slug} className="border-b border-line">
                     <Link
                       href={`/learn/${course}/${lesson.slug}`}
-                      className="group grid gap-2 py-4 sm:grid-cols-[2rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-4"
+                      className="group grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline gap-x-3 py-4 sm:grid-cols-[2rem_minmax(0,1fr)_auto] sm:gap-x-4"
                     >
-                      <span className="label flex items-center justify-between text-faint sm:block sm:w-6">
+                      <span className="label text-faint sm:w-6">
                         {String(number).padStart(2, "0")}
-                        <span className="sm:hidden">
-                          {lesson.readingTime} min
-                        </span>
                       </span>
                       <span className="min-w-0">
-                        <span className="block break-words font-display text-lg leading-snug text-ink transition-colors group-hover:text-accent">
+                        <PendingTitle className="block break-words font-display text-lg leading-snug text-ink transition-colors group-hover:text-accent">
                           {lesson.title}
-                        </span>
+                        </PendingTitle>
                         {lesson.description && (
-                          <span className="mt-0.5 block break-words text-sm leading-relaxed text-muted">
+                          <span className="mt-1 line-clamp-2 break-words text-sm leading-relaxed text-muted sm:line-clamp-none">
                             {lesson.description}
                           </span>
                         )}
+                        <span className="label mt-2 block text-faint sm:hidden">
+                          {lesson.readingTime} min
+                        </span>
                       </span>
                       <span className="label hidden shrink-0 text-faint sm:block">
                         {lesson.readingTime} min

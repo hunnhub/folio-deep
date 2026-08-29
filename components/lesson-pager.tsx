@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useCourseProgress } from "@/lib/use-course-progress";
 import { ArrowLeftIcon, ArrowRightIcon } from "@/components/learn-icons";
+import { PendingDot } from "@/components/link-pending";
 
 type PagerStop = { href: string; title: string };
 
@@ -68,6 +69,7 @@ export function LessonPager({
             </span>
             <span className="break-words font-display text-[0.95rem] font-medium leading-snug text-ink transition-colors group-hover:text-accent">
               {prev.title}
+              <PendingDot />
             </span>
           </Link>
         )}
@@ -84,6 +86,7 @@ export function LessonPager({
             </span>
             <span className="break-words font-display text-[0.95rem] font-medium leading-snug text-ink transition-colors group-hover:text-accent">
               {next.title}
+              <PendingDot />
             </span>
           </Link>
         )}
