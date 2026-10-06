@@ -67,7 +67,21 @@ const BILINGUAL_ROUTES = [
   /^\/writing$/,
   /^\/writing\/[^/]+$/,
   /^\/tags\/[^/]+$/,
+  /^\/imprint$/,
+  /^\/privacy$/,
 ];
+
+/**
+ * German pages whose slug is not the English one. The legal pages go by the
+ * names German readers look for: /de/impressum and /de/datenschutz.
+ */
+const GERMAN_SLUGS: Record<string, string> = {
+  "/imprint": "/impressum",
+  "/privacy": "/datenschutz",
+};
+const ENGLISH_SLUGS: Record<string, string> = Object.fromEntries(
+  Object.entries(GERMAN_SLUGS).map(([en, de]) => [de, en])
+);
 
 /** Whether an English path (no query or hash) has a German twin. */
 export function hasGermanVersion(path: string): boolean {
@@ -81,7 +95,8 @@ export function hasGermanVersion(path: string): boolean {
 export function splitLocale(pathname: string): { locale: Locale; path: string } {
   if (pathname === "/de") return { locale: "de", path: "/" };
   if (pathname.startsWith("/de/")) {
-    return { locale: "de", path: pathname.slice(3) };
+    const path = pathname.slice(3);
+    return { locale: "de", path: ENGLISH_SLUGS[path] ?? path };
   }
   return { locale: "en", path: pathname || "/" };
 }
@@ -89,7 +104,7 @@ export function splitLocale(pathname: string): { locale: Locale; path: string } 
 /** The inverse of `splitLocale`: ("/about", "de") gives "/de/about". */
 export function localizePath(path: string, locale: Locale): string {
   if (locale === "en") return path;
-  return path === "/" ? "/de" : `/de${path}`;
+  return path === "/" ? "/de" : `/de${GERMAN_SLUGS[path] ?? path}`;
 }
 
 /**

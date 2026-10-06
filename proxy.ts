@@ -180,6 +180,8 @@ export const config = {
   matcher: [
     "/",
     "/about",
+    "/imprint",
+    "/privacy",
     "/writing/:path*",
     "/tags/:path*",
     "/de/:path*",

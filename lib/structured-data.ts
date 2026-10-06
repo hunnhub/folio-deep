@@ -48,10 +48,6 @@ export function personSchema() {
       description: profile.focus,
       skills: skillNames.join(", "),
     },
-    worksFor: {
-      "@type": "Organization",
-      name: profile.experience[0].company,
-    },
     alumniOf: {
       "@type": "CollegeOrUniversity",
       name: "COMSATS University Islamabad",

@@ -54,7 +54,8 @@ export const profileDe: ProfileTranslation = {
   locationLong: "Siegen, Nordrhein-Westfalen, Deutschland",
   region: "Nordrhein-Westfalen",
   yearsExperience: "2+ Jahre",
-  current: "Software Engineer II bei Zendev Studios Pvt Ltd",
+  current:
+    "Masterstudent M.Sc. Computer Science (Complex and Intelligent Software Systems) an der Universität Siegen",
 
   intro: [
     "Ich bin Deepak Kumar Khatri, Softwareentwickler in Siegen. Ich entwickle Full-Stack-Produkte und die KI-Systeme dahinter und vertiefe genau das im M.Sc. Computer Science an der Universität Siegen, mit dem Schwerpunkt Complex and Intelligent Software Systems. In den letzten Jahren habe ich SaaS-Plattformen ausgeliefert, die Zehntausende Menschen nutzen, von Echtzeit-Trading-Terminals bis zu Enterprise-ERPs, jeweils von der Architektur bis zum Deployment in eigener Verantwortung.",
@@ -96,7 +97,7 @@ export const profileDe: ProfileTranslation = {
             "Zusammenarbeit mit Produkt- und Business-Teams, um Ideen in praxistaugliche Features zu übersetzen, oft mit frühem Einfluss auf den technischen Ansatz.",
             "Kontinuierliche Verbesserung bestehender Systeme durch Refactoring zentraler Bereiche, Abbau technischer Schulden und eine Codebasis, mit der sich leichter arbeiten lässt.",
             "Entwurf und Pflege von APIs und Datenflüssen für stark frequentierte Anwendungen mit über 500.000 Nutzern pro Monat, mit Fokus auf Performance und Zuverlässigkeit.",
-            "Mitarbeit an Systemen, die jährlich über 1 Mio. US-Dollar Umsatz erwirtschaften, und Verantwortung dafür, dass sie stabil und skalierbar bleiben.",
+            "Mitarbeit an Systemen mit über 1 Mio. US-Dollar Jahresumsatz und Verantwortung dafür, dass sie stabil und skalierbar blieben.",
             "Festlegung von Entwicklungsstandards und Einsatz für saubereren, einheitlicheren Code im gesamten Team.",
             "Behebung von Produktionsproblemen im laufenden Betrieb, vom Debugging bis zur Lösung, ohne das Geschäft auszubremsen.",
           ],

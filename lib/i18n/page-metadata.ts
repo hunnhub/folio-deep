@@ -152,3 +152,27 @@ export function tagMetadata(slug: string, locale: Locale): Metadata {
     },
   };
 }
+
+/**
+ * The Impressum and privacy policy. Reachable from every page but kept out
+ * of search results, so the postal address is not indexed.
+ */
+export function legalMetadata(
+  page: "/imprint" | "/privacy",
+  locale: Locale
+): Metadata {
+  const titles = {
+    "/imprint": { en: "Imprint", de: "Impressum" },
+    "/privacy": { en: "Privacy policy", de: "Datenschutzerklärung" },
+  } as const;
+  const title = titles[page][locale];
+  return {
+    title,
+    description:
+      locale === "de"
+        ? `${title} von ${site.name}.`
+        : `${title} of ${site.name}.`,
+    alternates: bilingualAlternates(page, locale),
+    robots: { index: false, follow: true },
+  };
+}

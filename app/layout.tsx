@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { absoluteUrl, site } from "@/lib/site";
 import { ThemeScript } from "@/components/theme-script";
+import { AnalyticsConsent } from "@/components/consent/analytics-consent";
+import { legal } from "@/lib/legal";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { JsonLd } from "@/components/json-ld";
 import {
@@ -157,19 +158,8 @@ export default function RootLayout({
             llmsTxtSchema()
           )}
         />
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-4RCDBFYZDB"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'G-4RCDBFYZDB');
-          `}
-        </Script>
+        {/* Google Analytics loads only after the reader opts in. */}
+        <AnalyticsConsent measurementId={legal.analytics.measurementId} />
       </body>
     </html>
   );

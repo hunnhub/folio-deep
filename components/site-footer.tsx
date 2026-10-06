@@ -5,6 +5,7 @@ import { localizePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { getProfile } from "@/lib/i18n/profile";
 import { GermanFlag } from "./german-flag";
+import { ConsentSettingsButton } from "./consent/consent-settings-button";
 import { Monogram } from "./monogram";
 
 export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
@@ -106,11 +107,39 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-line py-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            &copy; {years} {site.name}. {t.footer.rights}
-          </p>
-          <p>{t.footer.colophon}</p>
+        <div className="flex flex-col gap-4 border-t border-line py-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <p>
+              &copy; {years} {site.name}. {t.footer.rights}
+            </p>
+            <p>{t.footer.colophon}</p>
+          </div>
+          <nav aria-label={t.footer.legal}>
+            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-muted">
+              <li>
+                <Link
+                  href={localizePath("/imprint", locale)}
+                  className="transition-colors hover:text-ink"
+                >
+                  {t.footer.imprint}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={localizePath("/privacy", locale)}
+                  className="transition-colors hover:text-ink"
+                >
+                  {t.footer.privacy}
+                </Link>
+              </li>
+              <li>
+                <ConsentSettingsButton
+                  label={t.footer.privacySettings}
+                  className="cursor-pointer transition-colors hover:text-ink"
+                />
+              </li>
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>

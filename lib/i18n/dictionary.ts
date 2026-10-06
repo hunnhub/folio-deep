@@ -62,6 +62,10 @@ const en = {
     email: "Email",
     agentMarkdown: "Agent Markdown",
     rights: "All rights reserved.",
+    legal: "Legal",
+    imprint: "Imprint",
+    privacy: "Privacy",
+    privacySettings: "Privacy settings",
     colophon: "Next.js, Markdown, and a stubborn preference for fast pages.",
   },
   home: {
@@ -73,6 +77,8 @@ const en = {
     email: "Email",
     stack: "What I work with",
     work: "Selected work",
+    project: "project",
+    projects: "projects",
     experience: "Experience",
     experienceLead:
       "Product engineering across SaaS, AI workflows, and production systems.",
@@ -230,6 +236,10 @@ const de: Dictionary = {
     email: "E-Mail",
     agentMarkdown: "Agent-Markdown",
     rights: "Alle Rechte vorbehalten.",
+    legal: "Rechtliches",
+    imprint: "Impressum",
+    privacy: "Datenschutz",
+    privacySettings: "Datenschutz-Einstellungen",
     colophon:
       "Next.js, Markdown und eine hartnäckige Vorliebe für schnelle Seiten.",
   },
@@ -243,6 +253,8 @@ const de: Dictionary = {
     email: "E-Mail",
     stack: "Womit ich arbeite",
     work: "Ausgewählte Projekte",
+    project: "Projekt",
+    projects: "Projekte",
     experience: "Berufserfahrung",
     experienceLead:
       "Produktentwicklung für SaaS, KI-Workflows und Systeme im Produktivbetrieb.",

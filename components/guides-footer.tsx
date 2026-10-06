@@ -2,6 +2,7 @@ import Link from "next/link";
 import { guides, site } from "@/lib/site";
 import { getAllCourses } from "@/lib/courses";
 import { Monogram } from "./monogram";
+import { ConsentSettingsButton } from "./consent/consent-settings-button";
 
 /**
  * The Deepak Guides footer: the guide shelf itself, a way back to the main
@@ -94,17 +95,39 @@ export function GuidesFooter() {
           </nav>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-line py-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            &copy; {years} {site.name}. All rights reserved.
-          </p>
-          <p>
-            {guides.name} is part of{" "}
-            <Link href="/" className="transition-colors hover:text-ink">
-              {site.name}&apos;s site
-            </Link>
-            .
-          </p>
+        <div className="flex flex-col gap-4 border-t border-line py-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <p>
+              &copy; {years} {site.name}. All rights reserved.
+            </p>
+            <p>
+              {guides.name} is part of{" "}
+              <Link href="/" className="transition-colors hover:text-ink">
+                {site.name}&apos;s site
+              </Link>
+              .
+            </p>
+          </div>
+          <nav aria-label="Legal">
+            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-muted">
+              <li>
+                <Link href="/imprint" className="transition-colors hover:text-ink">
+                  Imprint
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="transition-colors hover:text-ink">
+                  Privacy
+                </Link>
+              </li>
+              <li>
+                <ConsentSettingsButton
+                  label="Privacy settings"
+                  className="cursor-pointer transition-colors hover:text-ink"
+                />
+              </li>
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>

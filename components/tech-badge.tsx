@@ -4,26 +4,14 @@ import { useState } from "react";
 
 type TechBadgeProps = {
   name: string;
+  /** A logo served by this site (see lib/tech-icons.ts); never a third-party URL. */
   src?: string;
-  slug?: string;
-  color?: string;
   fallback: string;
 };
 
-export function TechBadge({
-  name,
-  src,
-  slug,
-  color = "111111",
-  fallback,
-}: TechBadgeProps) {
+export function TechBadge({ name, src, fallback }: TechBadgeProps) {
   const [failed, setFailed] = useState(false);
-  const iconUrl = !failed
-    ? src ??
-      (slug
-        ? `https://cdn.simpleicons.org/${slug}/${color.replace("#", "")}`
-        : null)
-    : null;
+  const iconUrl = !failed ? src ?? null : null;
 
   return (
     <span className="inline-flex min-h-10 items-center gap-2 rounded-md border border-line bg-paper px-2.5 py-1.5 text-sm text-muted transition-colors hover:border-line-strong hover:text-ink">

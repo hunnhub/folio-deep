@@ -70,7 +70,7 @@ export type Profile = {
   region: string;
   countryCode: string;
   yearsExperience: string;
-  /** Shown as the small "currently" line beside the selected work. */
+  /** What Deepak is doing now, one line (agent profile, structured data). */
   current: string;
   availableForWork: boolean;
   intro: string[];
@@ -89,7 +89,8 @@ export const profile: Profile = {
   region: "North Rhine-Westphalia",
   countryCode: "DE",
   yearsExperience: "2+ years",
-  current: "Software Engineer II at Zendev Studios Pvt Ltd",
+  current:
+    "M.Sc. Computer Science student (Complex and Intelligent Software Systems) at the University of Siegen",
   availableForWork: true,
 
   /** Two short paragraphs for the hero. Plain-spoken, specific, no fluff. */
@@ -159,22 +160,22 @@ export const profile: Profile = {
       company: "Zendev Studios Pvt Ltd",
       employmentType: "Full-time",
       start: "2025-01",
-      end: null,
+      end: "2026-09",
       roles: [
         {
           role: "Software Engineer II",
           start: "2026-04",
-          end: null,
+          end: "2026-09",
           bullets: [
-            "Leading the design and development of scalable systems for prop firm platforms and CRM products, adapting to increasing user load and evolving business needs.",
-            "Making architecture decisions, from structuring backend services and databases to keeping frontend systems maintainable as they grow.",
-            "Working closely with junior engineers on a daily basis, reviewing code, guiding implementations, and helping them improve how they think about problems.",
-            "Collaborating with product and business teams to turn ideas into practical features, often shaping the technical approach early on.",
-            "Continuously improving existing systems by refactoring key areas, reducing technical debt, and making the codebase easier to work with.",
-            "Designing and maintaining APIs and data flows for high-traffic applications with 500k+ monthly users, with focus on performance and reliability.",
-            "Contributing to systems actively generating over $1M annually, keeping them stable and scalable.",
-            "Setting development standards and pushing for cleaner, more consistent code across the team.",
-            "Handling production issues as they come up, debugging and resolving problems without slowing down the business.",
+            "Led the design and development of scalable systems for prop firm platforms and CRM products, adapting to increasing user load and evolving business needs.",
+            "Made architecture decisions, from structuring backend services and databases to keeping frontend systems maintainable as they grew.",
+            "Worked closely with junior engineers every day, reviewing code, guiding implementations, and helping them improve how they think about problems.",
+            "Collaborated with product and business teams to turn ideas into practical features, often shaping the technical approach early on.",
+            "Continuously improved existing systems by refactoring key areas, reducing technical debt, and making the codebase easier to work with.",
+            "Designed and maintained APIs and data flows for high-traffic applications with 500k+ monthly users, with a focus on performance and reliability.",
+            "Contributed to systems generating over $1M annually, keeping them stable and scalable.",
+            "Set development standards and pushed for cleaner, more consistent code across the team.",
+            "Handled production issues as they came up, debugging and resolving problems without slowing down the business.",
           ],
         },
         {

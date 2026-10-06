@@ -3,6 +3,7 @@ import { site } from "@/lib/site";
 import { localizePath, type Locale } from "@/lib/i18n/config";
 import { getProfile } from "@/lib/i18n/profile";
 import { GermanFlag } from "@/components/german-flag";
+import { ConsentSettingsButton } from "@/components/consent/consent-settings-button";
 import { JsonLd } from "@/components/json-ld";
 import {
   breadcrumbSchema,
@@ -140,11 +141,11 @@ function English() {
 
         <h2 className={h2}>What I&rsquo;m doing now</h2>
         <p>
-          I&rsquo;m a {job.roles[0].role} at {job.company}, leading scalable
+          The master&rsquo;s in Siegen has my full attention. Until September
+          2026 I was a {job.roles[0].role} at {job.company}, leading scalable
           systems for prop firm platforms and CRM products used by
-          high-traffic businesses, alongside the master&rsquo;s in Siegen.
-          Before that I led an AI engineering team for US clients, designing
-          retrieval pipelines and fine-tuned models.
+          high-traffic businesses. Before that I led an AI engineering team
+          for US clients, designing retrieval pipelines and fine-tuned models.
         </p>
 
         <h2 className={h2}>What you&rsquo;ll find here</h2>
@@ -172,7 +173,13 @@ function English() {
           written in plain Markdown rendered at build time. Set in{" "}
           <span className="text-ink">Hanken Grotesk</span> for headings and
           reading, and <span className="text-ink">JetBrains Mono</span> for
-          code. No analytics follow you here.
+          code. Google Analytics runs only if you agree to it, and you can
+          change that at any time in the{" "}
+          <ConsentSettingsButton
+            label="privacy settings"
+            className="link cursor-pointer text-ink"
+          />
+          .
         </p>
 
         <ReadTheWriting locale="en" label="Read the writing" />
@@ -245,14 +252,15 @@ function German() {
           Theorie, die darunter liegt.
         </p>
 
-        <h2 className={h2}>Woran ich gerade arbeite</h2>
+        <h2 className={h2}>Was ich gerade mache</h2>
         <p>
-          Ich bin {job.roles[0].role} bei {job.company} und verantworte
-          skalierbare Systeme für Prop-Firm-Plattformen und CRM-Produkte, die
-          von stark frequentierten Unternehmen genutzt werden, parallel zum
-          Master in Siegen. Davor habe ich ein KI-Engineering-Team für Kunden
-          in den USA geleitet und Retrieval-Pipelines sowie feinabgestimmte
-          Modelle entworfen.
+          Meine volle Aufmerksamkeit gilt dem Master in Siegen. Bis September
+          2026 war ich {job.roles[0].role} bei {job.company} und habe
+          skalierbare Systeme für Prop-Firm-Plattformen und CRM-Produkte
+          verantwortet, die von stark frequentierten Unternehmen genutzt
+          werden. Davor habe ich ein KI-Engineering-Team für Kunden in den USA
+          geleitet und Retrieval-Pipelines sowie feinabgestimmte Modelle
+          entworfen.
         </p>
 
         <h2 className={h2}>Was Sie hier finden</h2>
@@ -282,8 +290,14 @@ function German() {
           schlichtem Markdown geschrieben, das beim Build gerendert wird.
           Gesetzt in <span className="text-ink">Hanken Grotesk</span> für
           Überschriften und Fließtext und in{" "}
-          <span className="text-ink">JetBrains Mono</span> für Code. Keine
-          Analytics verfolgen Sie hier.
+          <span className="text-ink">JetBrains Mono</span> für Code. Google
+          Analytics läuft nur mit Ihrer Zustimmung, und die lässt sich
+          jederzeit in den{" "}
+          <ConsentSettingsButton
+            label="Datenschutz-Einstellungen"
+            className="link cursor-pointer text-ink"
+          />{" "}
+          ändern.
         </p>
 
         <ReadTheWriting locale="de" label="Zu den Texten" />

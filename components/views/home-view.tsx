@@ -11,6 +11,7 @@ import { getProfile } from "@/lib/i18n/profile";
 import { PostList } from "@/components/post-list";
 import { GuideCard } from "@/components/guide-card";
 import { TechBadge } from "@/components/tech-badge";
+import { techIcon } from "@/lib/tech-icons";
 import { GermanFlag } from "@/components/german-flag";
 import { JsonLd } from "@/components/json-ld";
 import {
@@ -18,43 +19,6 @@ import {
   portfolioItemListSchema,
   profilePageSchema,
 } from "@/lib/structured-data";
-
-type TechLogo = { src?: string; slug?: string; color?: string; fallback: string };
-
-const techLogos = {
-  React: { slug: "react", color: "61DAFB", fallback: "R" },
-  "Next.js": { slug: "nextdotjs", color: "111111", fallback: "N" },
-  TypeScript: { slug: "typescript", color: "3178C6", fallback: "TS" },
-  "Redux Toolkit": { slug: "redux", color: "764ABC", fallback: "RT" },
-  "Tailwind CSS": { slug: "tailwindcss", color: "06B6D4", fallback: "TW" },
-  "Node.js": { slug: "nodedotjs", color: "5FA04E", fallback: "JS" },
-  Express: { slug: "express", color: "111111", fallback: "EX" },
-  FastAPI: { slug: "fastapi", color: "009688", fallback: "FA" },
-  "Java / Spring Boot": { slug: "springboot", color: "6DB33F", fallback: "SB" },
-  "REST APIs": { fallback: "API" },
-  PostgreSQL: { slug: "postgresql", color: "4169E1", fallback: "PG" },
-  MongoDB: { slug: "mongodb", color: "47A248", fallback: "DB" },
-  MySQL: { slug: "mysql", color: "4479A1", fallback: "SQL" },
-  Redis: { slug: "redis", color: "FF4438", fallback: "R" },
-  Prisma: { slug: "prisma", color: "2D3748", fallback: "P" },
-  "GPT-4": {
-    src: "https://upload.wikimedia.org/wikipedia/commons/4/4d/OpenAI_Logo.svg",
-    fallback: "AI",
-  },
-  Claude: { slug: "anthropic", color: "191919", fallback: "C" },
-  Gemini: { slug: "googlegemini", color: "8E75B2", fallback: "G" },
-  LangChain: { slug: "langchain", color: "1C3C3C", fallback: "LC" },
-  RAG: { fallback: "RAG" },
-  "Fine-tuning": { fallback: "FT" },
-  AWS: {
-    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
-    fallback: "AWS",
-  },
-  Docker: { slug: "docker", color: "2496ED", fallback: "D" },
-  Nginx: { slug: "nginx", color: "009639", fallback: "NX" },
-  "GitHub Actions": { slug: "githubactions", color: "2088FF", fallback: "GA" },
-  "CI/CD": { fallback: "CI" },
-} satisfies Record<string, TechLogo>;
 
 const companyLogos = {
   "Zendev Studios Pvt Ltd": {
@@ -408,21 +372,9 @@ export function HomeView({ locale }: { locale: Locale }) {
                 {group.group}
               </dt>
               <dd className="flex flex-wrap gap-2">
-                {group.items.map((item) => {
-                  const logo: TechLogo | undefined =
-                    techLogos[item as keyof typeof techLogos];
-
-                  return (
-                    <TechBadge
-                      key={item}
-                      name={item}
-                      src={logo?.src}
-                      slug={logo?.slug}
-                      color={logo?.color}
-                      fallback={logo?.fallback ?? initials(item)}
-                    />
-                  );
-                })}
+                {group.items.map((item) => (
+                  <TechBadge key={item} name={item} {...techIcon(item)} />
+                ))}
               </dd>
             </div>
           ))}
@@ -433,7 +385,10 @@ export function HomeView({ locale }: { locale: Locale }) {
       <section id="work" className="scroll-mt-20 border-b border-line py-12 sm:py-16">
         <div className="mb-4 flex items-baseline justify-between">
           <h2 className="label">{t.home.work}</h2>
-          <span className="label text-faint">{profile.current}</span>
+          <span className="label text-faint">
+            {profile.projects.length}{" "}
+            {profile.projects.length === 1 ? t.home.project : t.home.projects}
+          </span>
         </div>
         <ul className="border-t border-line">
           {profile.projects.map((project) => {

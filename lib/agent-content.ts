@@ -133,7 +133,7 @@ export function getAgentProfileMarkdown() {
       `- Location: ${profile.locationLong}`,
       `- Origin: Pakistan`,
       `- Site languages: English (${absoluteUrl("/")}) and German (${absoluteUrl("/de")})`,
-      `- Current work: ${profile.current}`,
+      `- Currently: ${profile.current}`,
       `- Experience: ${profile.yearsExperience}`,
       `- Available for select work: ${profile.availableForWork ? "yes" : "no"}`,
       `- Website: ${site.url}`,
