@@ -3,7 +3,13 @@
 import { useEffect, useState } from "react";
 import type { Heading } from "@/lib/markdown";
 
-export function TableOfContents({ headings }: { headings: Heading[] }) {
+export function TableOfContents({
+  headings,
+  labels = { title: "On this page", nav: "Table of contents" },
+}: {
+  headings: Heading[];
+  labels?: { title: string; nav: string };
+}) {
   const [activeId, setActiveId] = useState<string>("");
 
   useEffect(() => {
@@ -32,8 +38,8 @@ export function TableOfContents({ headings }: { headings: Heading[] }) {
   if (headings.length < 2) return null;
 
   return (
-    <nav aria-label="Table of contents" className="text-[0.8rem]">
-      <p className="label mb-3 text-[0.62rem]">On this page</p>
+    <nav aria-label={labels.nav} className="text-[0.8rem]">
+      <p className="label mb-3 text-[0.62rem]">{labels.title}</p>
       <ul className="space-y-px border-l border-line">
         {headings.map((heading) => {
           const active = activeId === heading.id;

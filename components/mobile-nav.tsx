@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CloseIcon, MenuIcon } from "./learn-icons";
 import { PendingDot } from "./link-pending";
+import { splitLocale } from "@/lib/i18n/config";
 
 export type MobileNavItem = { href: string; label: string };
 
@@ -61,12 +62,15 @@ export function MobileNav({
   heading,
   items,
   secondary,
+  labels = { open: "Open menu", close: "Close menu" },
 }: {
   /** Label shown at the top of the panel, e.g. "Menu" or "Deepak Guides". */
   heading: string;
   items: readonly MobileNavItem[];
   /** An optional quieter list under the primary links. */
   secondary?: { label: string; items: readonly MobileNavItem[] };
+  /** Accessible names for the open and close buttons. */
+  labels?: { open: string; close: string };
 }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -101,8 +105,17 @@ export function MobileNav({
     setOpen(false);
   }
 
-  const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`);
+  // Compared without the /de prefix, so a language's home link ("/de") is
+  // active on its home page only, exactly like "/" is for English.
+  const isActive = (href: string) => {
+    if (isExternal(href)) return false;
+    const current = splitLocale(pathname).path;
+    const target = splitLocale(href).path;
+    return (
+      current === target ||
+      (target !== "/" && current.startsWith(`${target}/`))
+    );
+  };
 
   const renderLink = (
     item: MobileNavItem,
@@ -140,7 +153,7 @@ export function MobileNav({
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label="Open menu"
+        aria-label={labels.open}
         className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:text-ink sm:hidden"
       >
         <MenuIcon className="h-4 w-4" />
@@ -171,7 +184,7 @@ export function MobileNav({
             <button
               type="button"
               onClick={() => setOpen(false)}
-              aria-label="Close menu"
+              aria-label={labels.close}
               className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-ink"
             >
               <CloseIcon className="h-4 w-4" />

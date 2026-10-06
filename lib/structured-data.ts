@@ -3,6 +3,8 @@ import { profile } from "./profile";
 import type { Post } from "./posts";
 import type { Course, LessonMeta } from "./courses";
 import { toISODate } from "./format";
+import { localizePath, locales, type Locale } from "./i18n/config";
+import { getDictionary } from "./i18n/dictionary";
 
 /**
  * Schema.org JSON-LD builders. These give search engines an explicit,
@@ -35,7 +37,7 @@ export function personSchema() {
     alternateName: site.aliases,
     description: site.description,
     disambiguatingDescription:
-      "Deepak Kumar Khatri, also known as Deepak Khatri, is a Pakistan-based full-stack and AI systems software engineer educated at COMSATS University Islamabad.",
+      "Deepak Kumar Khatri, also known as Deepak Khatri, is a full-stack and AI systems software engineer in Siegen, Germany, originally from Pakistan. He is an M.Sc. Computer Science student at the University of Siegen and a BS Computer Science graduate of COMSATS University Islamabad.",
     url: site.url,
     image: absoluteUrl("/deepak-kumar.jpg"),
     email: site.author.email,
@@ -53,21 +55,58 @@ export function personSchema() {
     alumniOf: {
       "@type": "CollegeOrUniversity",
       name: "COMSATS University Islamabad",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Islamabad",
+        addressCountry: "PK",
+      },
     },
+    affiliation: {
+      "@type": "CollegeOrUniversity",
+      name: "University of Siegen",
+      alternateName: "Universität Siegen",
+      url: "https://www.uni-siegen.de/",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Siegen",
+        addressRegion: "North Rhine-Westphalia",
+        addressCountry: "DE",
+      },
+    },
+    hasCredential: profile.education
+      .filter((entry) => entry.end !== null)
+      .map((entry) => ({
+        "@type": "EducationalOccupationalCredential",
+        name: entry.degree,
+        credentialCategory: "degree",
+        recognizedBy: { "@type": "CollegeOrUniversity", name: entry.school },
+      })),
     nationality: {
       "@type": "Country",
       name: "Pakistan",
     },
+    homeLocation: {
+      "@type": "Place",
+      name: profile.locationLong,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: profile.city,
+        addressRegion: profile.region,
+        addressCountry: profile.countryCode,
+      },
+    },
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Karachi",
-      addressCountry: "PK",
+      addressLocality: profile.city,
+      addressRegion: profile.region,
+      addressCountry: profile.countryCode,
     },
     knowsAbout: [
       "Full-stack software engineering",
       "AI systems",
       "Retrieval augmented generation",
       "System design",
+      "Complex and Intelligent Software Systems",
       ...skillNames,
     ],
     sameAs: [`https://github.com/${site.author.github}`],
@@ -99,7 +138,7 @@ export function websiteSchema() {
     name: site.name,
     alternateName: site.aliases,
     description: site.description,
-    inLanguage: site.lang,
+    inLanguage: [...locales],
     publisher: { "@id": personId },
     hasPart: [
       { "@id": `${absoluteUrl("/agent.md")}#document` },
@@ -142,16 +181,23 @@ export function portfolioItemListSchema() {
   };
 }
 
-export function profilePageSchema(path = "/") {
-  const url = absoluteUrl(path);
+/**
+ * The profile page in one language. `path` is the English path; the German
+ * twin lives under /de and describes the same Person.
+ */
+export function profilePageSchema(path = "/", locale: Locale = "en") {
+  const url = absoluteUrl(localizePath(path, locale));
 
   return {
     "@type": "ProfilePage",
     "@id": `${url}#profile-page`,
     url,
-    name: `${site.name} software engineering profile`,
-    description: site.description,
-    inLanguage: site.lang,
+    name:
+      locale === "de"
+        ? `${site.name}, Software-Engineering-Profil`
+        : `${site.name} software engineering profile`,
+    description: getDictionary(locale).meta.description,
+    inLanguage: locale,
     isPartOf: { "@id": websiteId },
     about: { "@id": personId },
     mainEntity: { "@id": personId },

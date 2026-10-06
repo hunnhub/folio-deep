@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Course } from "@/lib/courses";
 import { ArrowRightIcon } from "@/components/learn-icons";
+import type { Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionary";
 
 /**
  * A single guide, shown as a card with its cover plate on top. Used on the
@@ -11,10 +13,10 @@ import { ArrowRightIcon } from "@/components/learn-icons";
  * Private courses render in development or for an authorized production
  * request, so the status chip is also a reminder that the guide is unreleased.
  */
-function PrivateChip() {
+function PrivateChip({ label }: { label: string }) {
   return (
     <span className="label absolute left-3 top-3 z-10 rounded-full border border-line-strong bg-paper/90 px-2.5 py-1 text-[0.6rem] text-ink">
-      Private
+      {label}
     </span>
   );
 }
@@ -23,12 +25,18 @@ export function GuideCard({
   course,
   headingLevel = "h2",
   compact = false,
+  locale = "en",
 }: {
   course: Course;
   headingLevel?: "h2" | "h3";
   compact?: boolean;
+  /** Language of the card's labels; the guide itself is always English. */
+  locale?: Locale;
 }) {
   const Heading = headingLevel;
+  const t = getDictionary(locale).guides;
+  const lessons = course.lessonCount === 1 ? t.lesson : t.lessons;
+  const contentLang = locale === "en" ? undefined : "en";
 
   if (compact) {
     return (
@@ -38,7 +46,7 @@ export function GuideCard({
       >
         <div className="p-3 pb-0">
           <div className="relative aspect-[2.05/1] w-full overflow-hidden rounded-lg border border-line bg-surface">
-            {course.status === "private" && <PrivateChip />}
+            {course.status === "private" && <PrivateChip label={t.private} />}
             {course.cover ? (
               // eslint-disable-next-line @next/next/no-img-element -- static SVG plate; next/image blocks SVG and offers no benefit here
               <img
@@ -59,22 +67,28 @@ export function GuideCard({
         <div className="flex min-h-0 flex-col px-5 pb-5 pt-4">
           <div className="mb-3 flex items-center justify-between gap-3">
             <span className="label text-[0.58rem] text-faint">
-              {course.lessonCount} lessons
+              {course.lessonCount} {lessons}
             </span>
             <span className="label rounded-full border border-line bg-surface/45 px-2 py-1 text-[0.56rem] text-faint">
-              {course.totalReadingTime} min
+              {course.totalReadingTime} {t.min}
             </span>
           </div>
 
-          <Heading className="font-display text-[1.28rem] font-semibold leading-tight text-ink transition-colors group-hover:text-accent">
+          <Heading
+            lang={contentLang}
+            className="font-display text-[1.28rem] font-semibold leading-tight text-ink transition-colors group-hover:text-accent"
+          >
             {course.title}
           </Heading>
-          <p className="mt-2 overflow-hidden text-sm leading-6 text-muted [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:3]">
+          <p
+            lang={contentLang}
+            className="mt-2 overflow-hidden text-sm leading-6 text-muted [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:3]"
+          >
             {course.description}
           </p>
 
           <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
-            <span className="label text-[0.58rem] text-faint">Open guide</span>
+            <span className="label text-[0.58rem] text-faint">{t.open}</span>
             <ArrowRightIcon
               aria-hidden
               className="h-4 w-4 text-accent transition-transform duration-200 group-hover:translate-x-1"
@@ -91,7 +105,7 @@ export function GuideCard({
       className="group flex flex-col overflow-hidden rounded-2xl border border-line transition-colors hover:border-line-strong"
     >
       <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-line bg-surface">
-        {course.status === "private" && <PrivateChip />}
+        {course.status === "private" && <PrivateChip label={t.private} />}
         {course.cover ? (
           // eslint-disable-next-line @next/next/no-img-element -- static SVG plate; next/image blocks SVG and offers no benefit here
           <img
@@ -124,9 +138,9 @@ export function GuideCard({
           {course.description}
         </p>
         <p className="label mt-6 text-faint">
-          {course.lessonCount} lessons
-          {!compact && ` · ${course.sections.length} sections`} ·{" "}
-          {course.totalReadingTime} min
+          {course.lessonCount} {lessons}
+          {!compact && ` · ${course.sections.length} ${t.sections}`} ·{" "}
+          {course.totalReadingTime} {t.min}
         </p>
       </div>
     </Link>

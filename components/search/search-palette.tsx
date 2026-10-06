@@ -6,7 +6,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { MarkedText } from "@/components/marked-text";
 import { scoreQuery, tokenize } from "@/lib/search-text";
 import type { SearchDocType } from "@/lib/search-index";
+import { localizeHref, type Locale } from "@/lib/i18n/config";
 import { saveRecent } from "./recent-searches";
+import type { SearchStrings } from "./search-strings";
 import { SearchIcon, TypeGlyph } from "./search-icons";
 import { useSearchIndex, type PreparedDoc } from "./use-search-index";
 
@@ -20,26 +22,6 @@ import { useSearchIndex, type PreparedDoc } from "./use-search-index";
  * that is re-keyed per open, so each summon starts with a clean query
  * without a single state-syncing effect.
  */
-
-const TYPE_LABEL: Record<SearchDocType, string> = {
-  page: "Pages",
-  post: "Writing",
-  guide: "Guides",
-  lesson: "Lessons",
-  project: "Projects",
-  tag: "Tags",
-  section: "Inside the essays",
-};
-
-const TYPE_BADGE: Record<SearchDocType, string> = {
-  page: "Page",
-  post: "Essay",
-  guide: "Guide",
-  lesson: "Lesson",
-  project: "Project",
-  tag: "Tag",
-  section: "Section",
-};
 
 /** Keeps any one kind of result from crowding out the rest. */
 const MAX_PER_TYPE: Record<SearchDocType, number> = {
@@ -55,7 +37,11 @@ const MAX_TOTAL = 18;
 
 type Group = { label: string; items: PreparedDoc[] };
 
-function searchGroups(docs: PreparedDoc[], tokens: string[]): Group[] {
+function searchGroups(
+  docs: PreparedDoc[],
+  tokens: string[],
+  strings: SearchStrings
+): Group[] {
   const scored: { doc: PreparedDoc; score: number }[] = [];
   for (const doc of docs) {
     const score = scoreQuery(doc.folded, tokens);
@@ -82,36 +68,40 @@ function searchGroups(docs: PreparedDoc[], tokens: string[]): Group[] {
   return [...buckets.entries()]
     .sort((a, b) => b[1].best - a[1].best)
     .map(([type, bucket]) => ({
-      label: TYPE_LABEL[type],
+      label: strings.typeLabel[type],
       items: bucket.items,
     }));
 }
 
 /** What the palette offers before a single key is typed. */
-function defaultGroups(docs: PreparedDoc[], recentIds: string[]): Group[] {
+function defaultGroups(
+  docs: PreparedDoc[],
+  recentIds: string[],
+  strings: SearchStrings
+): Group[] {
   const byId = new Map(docs.map((doc) => [doc.id, doc]));
   const groups: Group[] = [];
 
   const recents = recentIds
     .map((id) => byId.get(id))
     .filter((doc): doc is PreparedDoc => Boolean(doc));
-  if (recents.length > 0) groups.push({ label: "Recent", items: recents });
+  if (recents.length > 0) groups.push({ label: strings.groups.recent, items: recents });
   const seen = new Set(recents.map((doc) => doc.id));
 
   const pages = docs.filter(
     (doc) => doc.type === "page" && doc.id !== "page:home" && !seen.has(doc.id)
   );
-  if (pages.length > 0) groups.push({ label: "Go to", items: pages });
+  if (pages.length > 0) groups.push({ label: strings.groups.goTo, items: pages });
 
   const posts = docs
     .filter((doc) => doc.type === "post" && !seen.has(doc.id))
     .slice(0, 3);
-  if (posts.length > 0) groups.push({ label: "Latest writing", items: posts });
+  if (posts.length > 0) groups.push({ label: strings.groups.latestWriting, items: posts });
 
   const guides = docs.filter(
     (doc) => doc.type === "guide" && !seen.has(doc.id)
   );
-  if (guides.length > 0) groups.push({ label: "Guides", items: guides });
+  if (guides.length > 0) groups.push({ label: strings.groups.guides, items: guides });
 
   return groups;
 }
@@ -121,12 +111,16 @@ export function SearchPalette({
   session,
   recentIds,
   onClose,
+  locale,
+  strings,
 }: {
   open: boolean;
   /** Bumped by the launcher on each open; keys the session state. */
   session: number;
   recentIds: string[];
   onClose: () => void;
+  locale: Locale;
+  strings: SearchStrings;
 }) {
   const docs = useSearchIndex(open);
 
@@ -177,7 +171,7 @@ export function SearchPalette({
         data-state={state}
         role="dialog"
         aria-modal="true"
-        aria-label="Search this site"
+        aria-label={strings.buttonLabel}
         className="palette-panel absolute inset-x-4 top-[max(3.5rem,10vh)] mx-auto max-w-xl"
       >
         <PaletteSession
@@ -185,6 +179,8 @@ export function SearchPalette({
           docs={docs}
           recentIds={recentIds}
           onClose={onClose}
+          locale={locale}
+          strings={strings}
         />
       </div>
     </div>
@@ -195,10 +191,14 @@ function PaletteSession({
   docs,
   recentIds,
   onClose,
+  locale,
+  strings,
 }: {
   docs: PreparedDoc[] | null;
   recentIds: string[];
   onClose: () => void;
+  locale: Locale;
+  strings: SearchStrings;
 }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -216,15 +216,15 @@ function PaletteSession({
     if (!docs) return { groups: [] as { label: string; items: { doc: PreparedDoc; index: number }[] }[], flat: [] as PreparedDoc[] };
     const plain =
       tokens.length > 0
-        ? searchGroups(docs, tokens)
-        : defaultGroups(docs, recentIds);
+        ? searchGroups(docs, tokens, strings)
+        : defaultGroups(docs, recentIds, strings);
     let running = 0;
     const indexed = plain.map((group) => ({
       label: group.label,
       items: group.items.map((doc) => ({ doc, index: running++ })),
     }));
     return { groups: indexed, flat: plain.flatMap((group) => group.items) };
-  }, [docs, tokens, recentIds]);
+  }, [docs, tokens, recentIds, strings]);
 
   const active =
     flat.length === 0
@@ -253,7 +253,7 @@ function PaletteSession({
   function select(doc: PreparedDoc) {
     saveRecent(doc.id);
     onClose();
-    router.push(doc.href);
+    router.push(localizeHref(doc.href, locale));
   }
 
   function onInputKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
@@ -299,7 +299,7 @@ function PaletteSession({
           autoComplete="off"
           autoCorrect="off"
           spellCheck={false}
-          placeholder="Search essays, guides, lessons, projects"
+          placeholder={strings.placeholder}
           className="h-[3.25rem] min-w-0 flex-1 bg-transparent text-[0.95rem] text-ink outline-none placeholder:text-faint"
         />
         {query && (
@@ -309,7 +309,7 @@ function PaletteSession({
               setQuery("");
               inputRef.current?.focus();
             }}
-            aria-label="Clear search"
+            aria-label={strings.clear}
             className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-faint transition-colors hover:bg-surface hover:text-ink"
           >
             <svg
@@ -329,7 +329,7 @@ function PaletteSession({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close search"
+          aria-label={strings.close}
           className="kbd hidden shrink-0 sm:block"
         >
           esc
@@ -340,22 +340,22 @@ function PaletteSession({
         ref={listRef}
         id="site-search-results"
         role="listbox"
-        aria-label="Search results"
+        aria-label={strings.results}
         className="scrollbar-slim max-h-[min(26rem,62vh)] overflow-y-auto overscroll-contain p-2"
       >
         {!docs && (
           <p className="px-3 py-10 text-center text-sm text-muted">
-            Warming up&hellip;
+            {strings.warming}
           </p>
         )}
 
         {nothingFound && (
           <div className="px-3 py-10 text-center">
             <p className="text-sm text-ink">
-              Nothing for &ldquo;{query.trim()}&rdquo;.
+              {strings.nothingFor} &ldquo;{query.trim()}&rdquo;.
             </p>
             <p className="mt-1.5 text-xs text-muted">
-              Try the name of an essay, guide, lesson, project, or tag.
+              {strings.nothingHint}
             </p>
           </div>
         )}
@@ -373,7 +373,7 @@ function PaletteSession({
               return (
                 <Link
                   key={doc.id}
-                  href={doc.href}
+                  href={localizeHref(doc.href, locale)}
                   id={`search-option-${index}`}
                   data-index={index}
                   role="option"
@@ -416,7 +416,7 @@ function PaletteSession({
                       isActive ? "text-muted" : "text-faint"
                     }`}
                   >
-                    {TYPE_BADGE[doc.type]}
+                    {strings.typeBadge[doc.type]}
                   </span>
                 </Link>
               );
@@ -429,20 +429,20 @@ function PaletteSession({
         <p className="flex items-center gap-3 text-[0.66rem] text-faint">
           <span className="flex items-center gap-1">
             <kbd className="kbd">&uarr;</kbd>
-            <kbd className="kbd">&darr;</kbd> move
+            <kbd className="kbd">&darr;</kbd> {strings.move}
           </span>
           <span className="flex items-center gap-1">
-            <kbd className="kbd">&crarr;</kbd> open
+            <kbd className="kbd">&crarr;</kbd> {strings.open}
           </span>
           <span className="hidden items-center gap-1 sm:flex">
-            <kbd className="kbd">esc</kbd> close
+            <kbd className="kbd">esc</kbd> {strings.closeHint}
           </span>
         </p>
         {docs && tokens.length > 0 && (
           <p className="font-mono text-[0.62rem] text-faint">
             {flat.length === 0
-              ? "no matches"
-              : `${flat.length} ${flat.length === 1 ? "match" : "matches"}`}
+              ? strings.noMatches
+              : `${flat.length} ${flat.length === 1 ? strings.match : strings.matches}`}
           </p>
         )}
       </div>

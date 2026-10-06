@@ -50,7 +50,8 @@ export function buildSearchIndex(): SearchDoc[] {
       title: "Home",
       href: "/",
       context: "Introduction, current work, selected projects",
-      keywords: "deepak kumar khatri portfolio start overview",
+      keywords:
+        "deepak kumar khatri portfolio start overview siegen germany deutschland startseite",
     },
     {
       id: "page:writing",
@@ -58,7 +59,7 @@ export function buildSearchIndex(): SearchDoc[] {
       title: "Writing",
       href: "/writing",
       context: "Essays and notes, newest first",
-      keywords: "blog posts articles essays notes index",
+      keywords: "blog posts articles essays notes index texte",
     },
     {
       id: "page:projects",
@@ -74,7 +75,8 @@ export function buildSearchIndex(): SearchDoc[] {
       title: "About",
       href: "/about",
       context: "Background, experience, and how to reach me",
-      keywords: "cv resume bio experience education skills contact email",
+      keywords:
+        "cv resume bio experience education skills contact email siegen university of siegen universität masters m.sc studium über mich lebenslauf",
     }
   );
 

@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // The root layout is static and says lang="en"; this tells crawlers
+        // and browsers the German portfolio is German before any script runs.
+        source: "/de/:path*",
+        headers: [{ key: "Content-Language", value: "de" }],
+      },
+      {
         source: "/learn-assets/:path*",
         headers: [
           {

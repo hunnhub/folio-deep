@@ -1,0 +1,319 @@
+import { site } from "../site";
+import {
+  searchStringsEn,
+  type SearchStrings,
+} from "@/components/search/search-strings";
+import type { Locale } from "./config";
+
+/**
+ * Interface strings for the portfolio chrome and pages, one object per
+ * language. Long-form prose with inline links (the About page, the hero's
+ * "also known as" line) is written per language in the views instead, where
+ * the markup can carry it; facts come from the profile.
+ *
+ * German uses the formal register where it has to address the reader, and
+ * avoids addressing them where it can.
+ */
+
+const en = {
+  meta: {
+    title: "Software Engineer in Siegen, Germany",
+    tagline: site.tagline as string,
+    description: site.description as string,
+    aboutDescription:
+      "About Deepak Kumar Khatri, also known as Deepak Khatri: a software engineer in Siegen, Germany, M.Sc. Computer Science student at the University of Siegen, and COMSATS University Islamabad CS graduate.",
+    aboutOgDescription:
+      "About Deepak Kumar Khatri, software engineer in Siegen, Germany, studying at the University of Siegen.",
+    writingDescription:
+      "Every essay by Deepak Kumar Khatri on software engineering, systems, AI, and the craft of building things that last.",
+    writingOgDescription: "Every essay by Deepak Kumar Khatri, newest first.",
+  },
+  nav: {
+    home: "Home",
+    learn: "Learn",
+    writing: "Writing",
+    about: "About",
+    primary: "Primary",
+    menu: "Menu",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    connect: "Connect",
+    homeLink: "home",
+  },
+  theme: {
+    toDark: "Switch to dark theme",
+    toLight: "Switch to light theme",
+    toggle: "Toggle theme",
+  },
+  language: {
+    group: "Language",
+    switchTo: "Read in English",
+  },
+  search: searchStringsEn,
+  footer: {
+    available: "Available for select work",
+    pitch:
+      "Building a product, AI workflow, or engineering system that needs a careful pair of hands?",
+    cta: "Start a conversation",
+    based: "Based in",
+    basedRest: "Working across full-stack products, AI systems, and production delivery.",
+    explore: "Explore",
+    connect: "Connect",
+    email: "Email",
+    agentMarkdown: "Agent Markdown",
+    rights: "All rights reserved.",
+    colophon: "Next.js, Markdown, and a stubborn preference for fast pages.",
+  },
+  home: {
+    available: "Available for select work",
+    seeWork: "See my work",
+    agent: "Are you agent?",
+    agentLabel: "Are you agent? Open the agent-readable Markdown profile.",
+    github: "GitHub",
+    email: "Email",
+    stack: "What I work with",
+    work: "Selected work",
+    experience: "Experience",
+    experienceLead:
+      "Product engineering across SaaS, AI workflows, and production systems.",
+    education: "Education",
+    educationLead:
+      "Computer science in two countries: the foundation in Islamabad, the master's in Siegen.",
+    specialization: "Specialization",
+    expected: "Expected",
+    current: "Current",
+    guides: "Guides",
+    allGuides: "All guides",
+    latestWriting: "Latest writing",
+    allWriting: "All writing",
+    inEnglish: "",
+    empty: "The first essays are being written. Check back soon.",
+    portrait: "Portrait of",
+  },
+  writing: {
+    title: "Writing",
+    intro:
+      "newest first. Long-form notes on systems, the web stack, AI, and the craft of building software that lasts. Meant to be read, not skimmed.",
+    inEnglish: "",
+    empty: "The first essays are being written. Check back soon.",
+    allWriting: "All writing",
+    onSubject: "on this subject.",
+    taggedTitle: "Writing tagged",
+    taggedDescription: "Essays by Deepak Kumar Khatri tagged",
+  },
+  post: {
+    back: "Writing",
+    by: "By",
+    minRead: "min read",
+    updated: "Updated",
+    inEnglish: "",
+    thanks: "Thanks for reading. Written by",
+    thanksMore: "If this was useful, you can find more in the",
+    archive: "archive",
+    reachMe: "or reach me by",
+    email: "email",
+    more: "More essays",
+    newer: "Newer",
+    older: "Older",
+    onThisPage: "On this page",
+    contents: "Table of contents",
+  },
+  guides: {
+    lessons: "lessons",
+    lesson: "lesson",
+    sections: "sections",
+    min: "min",
+    open: "Open guide",
+    private: "Private",
+  },
+  notFound: {
+    code: "Error 404",
+    title: "This page wandered off the path.",
+    body: "The link may be broken, or the page may have been moved. Nothing here is lost for long. Try the writing, or head back to the start.",
+    home: "Back home",
+    writing: "Browse the writing",
+  },
+};
+
+export type Dictionary = Omit<typeof en, "search"> & { search: SearchStrings };
+
+const de: Dictionary = {
+  meta: {
+    title: "Softwareentwickler in Siegen",
+    tagline:
+      "Software Engineer in Siegen. Ich entwickle Full-Stack-Produkte und KI-Systeme.",
+    description:
+      "Deepak Kumar Khatri (Deepak Khatri) ist Softwareentwickler in Siegen, NRW, mit Fokus auf Full-Stack-Web und KI-Systeme. M.Sc. Computer Science an der Universität Siegen.",
+    aboutDescription:
+      "Über Deepak Kumar Khatri, auch bekannt als Deepak Khatri: Software Engineer in Siegen, Masterstudent der Informatik (M.Sc. Computer Science) an der Universität Siegen und Informatik-Absolvent der COMSATS University Islamabad.",
+    aboutOgDescription:
+      "Über Deepak Kumar Khatri, Software Engineer in Siegen und Masterstudent an der Universität Siegen.",
+    writingDescription:
+      "Alle Essays von Deepak Kumar Khatri über Software Engineering, Systeme, KI und das Handwerk, Software zu bauen, die bleibt. Die Texte erscheinen auf Englisch.",
+    writingOgDescription:
+      "Alle Essays von Deepak Kumar Khatri, die neuesten zuerst.",
+  },
+  nav: {
+    home: "Start",
+    learn: "Lernen",
+    writing: "Texte",
+    about: "Über mich",
+    primary: "Hauptnavigation",
+    menu: "Menü",
+    openMenu: "Menü öffnen",
+    closeMenu: "Menü schließen",
+    connect: "Kontakt",
+    homeLink: "Startseite",
+  },
+  theme: {
+    toDark: "Zum dunklen Design wechseln",
+    toLight: "Zum hellen Design wechseln",
+    toggle: "Design umschalten",
+  },
+  language: {
+    group: "Sprache",
+    switchTo: "Auf Deutsch lesen",
+  },
+  search: {
+    button: "Suche",
+    buttonLabel: "Diese Website durchsuchen",
+    ctrl: "Strg",
+    placeholder: "Essays, Guides, Lektionen und Projekte durchsuchen",
+    clear: "Suche leeren",
+    close: "Suche schließen",
+    results: "Suchergebnisse",
+    warming: "Wird geladen…",
+    nothingFor: "Keine Treffer für",
+    nothingHint:
+      "Versuchen Sie den Namen eines Essays, Guides, einer Lektion, eines Projekts oder Tags.",
+    move: "wählen",
+    open: "öffnen",
+    closeHint: "schließen",
+    noMatches: "keine Treffer",
+    match: "Treffer",
+    matches: "Treffer",
+    groups: {
+      recent: "Zuletzt gesucht",
+      goTo: "Seiten",
+      latestWriting: "Neueste Texte",
+      guides: "Guides",
+    },
+    typeLabel: {
+      page: "Seiten",
+      post: "Texte",
+      guide: "Guides",
+      lesson: "Lektionen",
+      project: "Projekte",
+      tag: "Tags",
+      section: "In den Essays",
+    },
+    typeBadge: {
+      page: "Seite",
+      post: "Essay",
+      guide: "Guide",
+      lesson: "Lektion",
+      project: "Projekt",
+      tag: "Tag",
+      section: "Abschnitt",
+    },
+  },
+  footer: {
+    available: "Offen für ausgewählte Projekte",
+    pitch:
+      "Ein Produkt, ein KI-Workflow oder ein System, das mit Sorgfalt gebaut werden soll?",
+    cta: "Kontakt aufnehmen",
+    based: "Ansässig in",
+    basedRest:
+      "Schwerpunkte: Full-Stack-Produkte, KI-Systeme und verlässliche Auslieferung.",
+    explore: "Entdecken",
+    connect: "Kontakt",
+    email: "E-Mail",
+    agentMarkdown: "Agent-Markdown",
+    rights: "Alle Rechte vorbehalten.",
+    colophon:
+      "Next.js, Markdown und eine hartnäckige Vorliebe für schnelle Seiten.",
+  },
+  home: {
+    available: "Offen für ausgewählte Projekte",
+    seeWork: "Meine Arbeit ansehen",
+    agent: "Sind Sie ein KI-Agent?",
+    agentLabel:
+      "Sind Sie ein KI-Agent? Das maschinenlesbare Markdown-Profil öffnen.",
+    github: "GitHub",
+    email: "E-Mail",
+    stack: "Womit ich arbeite",
+    work: "Ausgewählte Projekte",
+    experience: "Berufserfahrung",
+    experienceLead:
+      "Produktentwicklung für SaaS, KI-Workflows und Systeme im Produktivbetrieb.",
+    education: "Studium",
+    educationLead:
+      "Informatik in zwei Ländern: das Fundament in Islamabad, der Master in Siegen.",
+    specialization: "Vertiefung",
+    expected: "Voraussichtlich",
+    current: "Aktuell",
+    guides: "Guides",
+    allGuides: "Alle Guides",
+    latestWriting: "Neueste Texte",
+    allWriting: "Alle Texte",
+    inEnglish: "Auf Englisch",
+    empty: "Die ersten Essays entstehen gerade. Schauen Sie bald wieder vorbei.",
+    portrait: "Porträt von",
+  },
+  writing: {
+    title: "Texte",
+    intro:
+      "die neuesten zuerst. Ausführliche Notizen zu Systemen, zum Web-Stack, zu KI und zum Handwerk, Software zu bauen, die bleibt. Zum Lesen gedacht, nicht zum Überfliegen.",
+    inEnglish:
+      "Die Essays selbst erscheinen auf Englisch; Navigation und Übersicht sind auf Deutsch.",
+    empty: "Die ersten Essays entstehen gerade. Schauen Sie bald wieder vorbei.",
+    allWriting: "Alle Texte",
+    onSubject: "zu diesem Thema.",
+    taggedTitle: "Texte zum Thema",
+    taggedDescription: "Essays von Deepak Kumar Khatri zum Thema",
+  },
+  post: {
+    back: "Texte",
+    by: "Von",
+    minRead: "Min. Lesezeit",
+    updated: "Aktualisiert am",
+    inEnglish: "Dieser Essay ist auf Englisch erschienen.",
+    thanks: "Danke fürs Lesen. Geschrieben von",
+    thanksMore: "Wenn das hilfreich war, finden Sie mehr im",
+    archive: "Archiv",
+    reachMe: "oder erreichen mich per",
+    email: "E-Mail",
+    more: "Weitere Essays",
+    newer: "Neuer",
+    older: "Älter",
+    onThisPage: "Auf dieser Seite",
+    contents: "Inhaltsverzeichnis",
+  },
+  guides: {
+    lessons: "Lektionen",
+    lesson: "Lektion",
+    sections: "Abschnitte",
+    min: "Min.",
+    open: "Guide öffnen",
+    private: "Privat",
+  },
+  notFound: {
+    code: "Fehler 404",
+    title: "Diese Seite ist vom Weg abgekommen.",
+    body: "Vielleicht ist der Link fehlerhaft, oder die Seite ist umgezogen. Verloren ist hier nichts für lange. Versuchen Sie es bei den Texten oder fangen Sie auf der Startseite neu an.",
+    home: "Zur Startseite",
+    writing: "Zu den Texten",
+  },
+};
+
+const dictionaries: Record<Locale, Dictionary> = { en, de };
+
+export function getDictionary(locale: Locale): Dictionary {
+  return dictionaries[locale];
+}
+
+/** "1 essay", "3 essays"; in German "1 Essay", "3 Essays". */
+export function countEssays(count: number, locale: Locale): string {
+  const word = count === 1 ? "essay" : "essays";
+  return `${count} ${locale === "de" ? `E${word.slice(1)}` : word}`;
+}

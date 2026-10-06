@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import { absoluteUrl, site } from "@/lib/site";
 import { ThemeScript } from "@/components/theme-script";
+import { getDictionary } from "@/lib/i18n/dictionary";
 import { JsonLd } from "@/components/json-ld";
 import {
   agentMarkdownSchema,
@@ -27,10 +28,12 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains",
 });
 
+const defaultTitle = `${site.name} · ${getDictionary("en").meta.title}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · Software Engineer from Pakistan`,
+    default: defaultTitle,
     template: `%s · ${site.name}`,
   },
   description: site.description,
@@ -44,10 +47,21 @@ export const metadata: Metadata = {
     "Deepak Khatri software engineer",
     "Deepak Kumar Khatri portfolio",
     "Deepak Kumar Khatri COMSATS",
+    "Deepak Kumar Khatri Siegen",
+    "Deepak Khatri Germany",
+    "Deepak Khatri University of Siegen",
     "Deepak Khatri Pakistan",
     "Deepak COMSATS Islamabad",
     "COMSATS University Islamabad",
     "COMSATS ISB",
+    "University of Siegen",
+    "Universität Siegen",
+    "software engineer Siegen",
+    "software engineer Germany",
+    "software engineer NRW",
+    "full-stack developer Germany",
+    "AI engineer Germany",
+    "Softwareentwickler Siegen",
     "Pakistan software engineer",
     "Islamabad software engineer",
     "software engineer",
@@ -59,8 +73,10 @@ export const metadata: Metadata = {
     "LangChain",
     "RAG",
     "system design",
+    "Siegen",
+    "North Rhine-Westphalia",
+    "Germany",
     "Islamabad",
-    "Karachi",
     "Pakistan",
   ],
   category: "technology",
@@ -79,7 +95,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} · Software Engineer from Pakistan`,
+    title: defaultTitle,
     description: site.description,
     url: site.url,
     locale: site.locale,

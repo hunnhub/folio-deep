@@ -1,17 +1,27 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { profile } from "@/lib/profile";
 import { getPrimaryNav } from "@/lib/navigation";
+import { localizePath, type Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionary";
+import { getProfile } from "@/lib/i18n/profile";
+import { GermanFlag } from "./german-flag";
 import { Monogram } from "./monogram";
 
-export function SiteFooter() {
+export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
+  const t = getDictionary(locale);
+  const profile = getProfile(locale);
   const now = new Date().getUTCFullYear();
   const years = now > site.startYear ? `${site.startYear}-${now}` : `${now}`;
 
-  const navigate = [{ href: "/", label: "Home" }, ...getPrimaryNav()];
+  const navigate = [
+    { href: localizePath("/", locale), label: t.nav.home },
+    ...getPrimaryNav(locale),
+  ];
   const elsewhere = [
-    ...site.social,
-    { href: "/agent.md", label: "Agent Markdown" },
+    ...site.social.map((item) =>
+      item.label === "Email" ? { ...item, label: t.footer.email } : item
+    ),
+    { href: "/agent.md", label: t.footer.agentMarkdown },
     { href: "/llms.txt", label: "llms.txt" },
     { href: "/feed.xml", label: "RSS" },
   ];
@@ -21,10 +31,9 @@ export function SiteFooter() {
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
         <div className="grid gap-8 border-b border-line py-12 sm:grid-cols-[1.35fr_0.9fr] sm:items-center sm:py-16">
           <div>
-            <p className="label mb-3">Available for select work</p>
+            <p className="label mb-3">{t.footer.available}</p>
             <h2 className="max-w-2xl text-balance font-display text-3xl font-medium leading-tight tracking-tight text-ink sm:text-4xl">
-              Building a product, AI workflow, or engineering system that needs
-              a careful pair of hands?
+              {t.footer.pitch}
             </h2>
           </div>
           <div className="space-y-4 sm:justify-self-end">
@@ -32,14 +41,17 @@ export function SiteFooter() {
               href={`mailto:${site.author.email}`}
               className="inline-flex w-full items-center justify-between gap-4 rounded-md border border-line-strong bg-paper px-4 py-3 font-display text-ink transition-colors hover:border-accent sm:w-72"
             >
-              <span>Start a conversation</span>
+              <span>{t.footer.cta}</span>
               <span aria-hidden className="text-accent">
                 -&gt;
               </span>
             </a>
             <p className="max-w-xs text-sm leading-relaxed text-muted">
-              Based in {profile.location}. Working across full-stack products,
-              AI systems, and production delivery.
+              <span className="inline-flex items-center gap-1.5 text-ink">
+                <GermanFlag className="w-3.5" />
+                {t.footer.based} {profile.location}.
+              </span>{" "}
+              {t.footer.basedRest}
             </p>
           </div>
         </div>
@@ -56,12 +68,12 @@ export function SiteFooter() {
               </div>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-muted">
-              {site.tagline}
+              {t.meta.tagline}
             </p>
           </div>
 
-          <nav aria-label="Footer">
-            <p className="label mb-4">Explore</p>
+          <nav aria-label={t.footer.explore}>
+            <p className="label mb-4">{t.footer.explore}</p>
             <ul className="grid grid-cols-2 gap-x-5 gap-y-2.5 text-sm text-muted sm:grid-cols-1">
               {navigate.map((item) => (
                 <li key={item.href}>
@@ -77,7 +89,7 @@ export function SiteFooter() {
           </nav>
 
           <div>
-            <p className="label mb-4">Connect</p>
+            <p className="label mb-4">{t.footer.connect}</p>
             <ul className="grid grid-cols-2 gap-x-5 gap-y-2.5 text-sm text-muted sm:grid-cols-1">
               {elsewhere.map((item) => (
                 <li key={item.href}>
@@ -96,9 +108,9 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-2 border-t border-line py-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
           <p>
-            &copy; {years} {site.name}. All rights reserved.
+            &copy; {years} {site.name}. {t.footer.rights}
           </p>
-          <p>Next.js, Markdown, and a stubborn preference for fast pages.</p>
+          <p>{t.footer.colophon}</p>
         </div>
       </div>
     </footer>

@@ -1,0 +1,644 @@
+import Link from "next/link";
+import Image from "next/image";
+import { getAllPosts } from "@/lib/posts";
+import { getAllCourses } from "@/lib/courses";
+import { site } from "@/lib/site";
+import type { Education } from "@/lib/profile";
+import { formatDuration, formatPeriod } from "@/lib/format";
+import { localizePath, type Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionary";
+import { getProfile } from "@/lib/i18n/profile";
+import { PostList } from "@/components/post-list";
+import { GuideCard } from "@/components/guide-card";
+import { TechBadge } from "@/components/tech-badge";
+import { GermanFlag } from "@/components/german-flag";
+import { JsonLd } from "@/components/json-ld";
+import {
+  graph,
+  portfolioItemListSchema,
+  profilePageSchema,
+} from "@/lib/structured-data";
+
+type TechLogo = { src?: string; slug?: string; color?: string; fallback: string };
+
+const techLogos = {
+  React: { slug: "react", color: "61DAFB", fallback: "R" },
+  "Next.js": { slug: "nextdotjs", color: "111111", fallback: "N" },
+  TypeScript: { slug: "typescript", color: "3178C6", fallback: "TS" },
+  "Redux Toolkit": { slug: "redux", color: "764ABC", fallback: "RT" },
+  "Tailwind CSS": { slug: "tailwindcss", color: "06B6D4", fallback: "TW" },
+  "Node.js": { slug: "nodedotjs", color: "5FA04E", fallback: "JS" },
+  Express: { slug: "express", color: "111111", fallback: "EX" },
+  FastAPI: { slug: "fastapi", color: "009688", fallback: "FA" },
+  "Java / Spring Boot": { slug: "springboot", color: "6DB33F", fallback: "SB" },
+  "REST APIs": { fallback: "API" },
+  PostgreSQL: { slug: "postgresql", color: "4169E1", fallback: "PG" },
+  MongoDB: { slug: "mongodb", color: "47A248", fallback: "DB" },
+  MySQL: { slug: "mysql", color: "4479A1", fallback: "SQL" },
+  Redis: { slug: "redis", color: "FF4438", fallback: "R" },
+  Prisma: { slug: "prisma", color: "2D3748", fallback: "P" },
+  "GPT-4": {
+    src: "https://upload.wikimedia.org/wikipedia/commons/4/4d/OpenAI_Logo.svg",
+    fallback: "AI",
+  },
+  Claude: { slug: "anthropic", color: "191919", fallback: "C" },
+  Gemini: { slug: "googlegemini", color: "8E75B2", fallback: "G" },
+  LangChain: { slug: "langchain", color: "1C3C3C", fallback: "LC" },
+  RAG: { fallback: "RAG" },
+  "Fine-tuning": { fallback: "FT" },
+  AWS: {
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+    fallback: "AWS",
+  },
+  Docker: { slug: "docker", color: "2496ED", fallback: "D" },
+  Nginx: { slug: "nginx", color: "009639", fallback: "NX" },
+  "GitHub Actions": { slug: "githubactions", color: "2088FF", fallback: "GA" },
+  "CI/CD": { fallback: "CI" },
+} satisfies Record<string, TechLogo>;
+
+const companyLogos = {
+  "Zendev Studios Pvt Ltd": {
+    src: "/zendev.webp",
+    alt: "Zendev Studios logo",
+    frameClassName: "h-20 w-36 bg-black p-3",
+    imageClassName: "h-full w-auto object-contain",
+  },
+  "Enfusionize AI": {
+    src: "/enfusionize.gif",
+    alt: "Enfusionize AI logo",
+    frameClassName: "h-20 w-36 bg-black px-3",
+    imageClassName: "h-auto w-full object-contain",
+  },
+  "enfusionize™ | AI Launch and Revenue Systems": {
+    src: "/enfusionize.gif",
+    alt: "enfusionize AI Launch and Revenue Systems logo",
+    frameClassName: "h-20 w-36 bg-black px-3",
+    imageClassName: "h-auto w-full object-contain",
+  },
+} satisfies Record<
+  string,
+  { src: string; alt: string; frameClassName: string; imageClassName: string }
+>;
+
+function initials(name: string) {
+  return name
+    .split(/[\s./+-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+}
+
+function CompanyLogo({ company }: { company: string }) {
+  const logo = companyLogos[company as keyof typeof companyLogos];
+
+  return (
+    <div
+      className={`flex shrink-0 items-center justify-center rounded-lg border border-line shadow-[0_1px_0_rgba(31,30,27,0.08)] ${
+        logo?.frameClassName ?? "h-20 w-20 bg-paper"
+      }`}
+    >
+      {logo ? (
+        <Image
+          src={logo.src}
+          alt={logo.alt}
+          width={176}
+          height={80}
+          className={logo.imageClassName}
+          unoptimized={logo.src.endsWith(".gif")}
+        />
+      ) : (
+        <span className="font-display text-base font-semibold text-faint">
+          {initials(company)}
+        </span>
+      )}
+    </div>
+  );
+}
+
+function ComsatsLogo() {
+  return (
+    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-line bg-white p-1 shadow-[0_1px_0_rgba(31,30,27,0.08)]">
+      <Image
+        src="/comsats.jpeg"
+        alt="COMSATS University Islamabad logo"
+        width={80}
+        height={80}
+        className="h-full w-full rounded-full object-cover"
+      />
+    </div>
+  );
+}
+
+/** The university's wordmark is wide, so it sits in the company-logo frame. */
+function SiegenLogo() {
+  return (
+    <div className="flex h-20 w-36 shrink-0 items-center justify-center rounded-lg border border-line bg-white px-3 shadow-[0_1px_0_rgba(31,30,27,0.08)]">
+      <Image
+        src="/university-siegen-logo.png"
+        alt="Universität Siegen logo"
+        width={708}
+        height={282}
+        className="h-auto w-full object-contain"
+      />
+    </div>
+  );
+}
+
+const schoolMarks: Record<string, () => React.ReactElement> = {
+  "comsats-bs": ComsatsLogo,
+  "siegen-msc": SiegenLogo,
+};
+
+function EducationEntry({
+  entry,
+  locale,
+}: {
+  entry: Education;
+  locale: Locale;
+}) {
+  const t = getDictionary(locale).home;
+  const Mark = schoolMarks[entry.id];
+  const running = entry.end === null;
+  // Show the school's own name beside the English one ("University of
+  // Siegen" next to "Universität Siegen"); in German they are the same.
+  const localName =
+    entry.localName && entry.localName !== entry.school
+      ? entry.localName
+      : null;
+
+  return (
+    <article className="grid gap-6 py-8 sm:grid-cols-[10rem_1fr] sm:gap-10">
+      <div className="flex items-start justify-between gap-4 sm:block">
+        {Mark ? (
+          <Mark />
+        ) : (
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-line bg-paper font-display text-base font-semibold text-faint">
+            {initials(entry.school)}
+          </div>
+        )}
+        <div className="mt-1 text-right sm:mt-4 sm:text-left">
+          <p className="label text-faint">
+            {formatPeriod(entry.start, entry.end, locale)}
+          </p>
+          {running && entry.expectedEnd && (
+            <p className="label mt-1 text-faint">
+              {t.expected} {entry.expectedEnd}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="min-w-0 pt-0.5">
+        <div className="flex flex-col gap-1">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h3 className="font-display text-2xl font-medium leading-tight text-ink">
+              {entry.degree}
+            </h3>
+            {running && (
+              <span className="label inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/60 px-2.5 py-1 text-[0.6rem] text-ink">
+                <span
+                  aria-hidden
+                  className="h-1.5 w-1.5 rounded-full bg-accent"
+                />
+                {t.current}
+              </span>
+            )}
+          </div>
+          <p className="text-base font-medium text-muted">
+            {entry.url ? (
+              <a
+                href={entry.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link"
+              >
+                {entry.school}
+              </a>
+            ) : (
+              entry.school
+            )}
+            {localName && (
+              <span lang="de" className="text-faint">
+                {" "}
+                · {localName}
+              </span>
+            )}
+          </p>
+          <p className="mt-0.5 inline-flex items-center gap-2 text-sm text-faint">
+            {entry.countryCode === "DE" && <GermanFlag className="w-4" />}
+            {entry.location}
+          </p>
+        </div>
+
+        {(entry.specialization || entry.department) && (
+          <div className="mt-5 space-y-1.5 border-l border-line pl-5">
+            {entry.specialization && (
+              <p className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
+                <span className="label shrink-0 text-faint">
+                  {t.specialization}
+                </span>
+                <span className="font-display text-lg font-medium leading-snug text-ink">
+                  {entry.specialization}
+                </span>
+              </p>
+            )}
+            {entry.department && (
+              <p className="text-sm text-muted">{entry.department}</p>
+            )}
+          </div>
+        )}
+
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted">
+          {entry.summary}
+        </p>
+
+        {entry.focus && entry.focus.length > 0 && (
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {entry.focus.map((topic) => (
+              <li
+                key={topic}
+                className="rounded-full border border-line bg-paper px-3 py-1 text-[0.8rem] text-muted"
+              >
+                {topic}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </article>
+  );
+}
+
+/** The "also known as" line under the name, written per language. */
+function Identity({ locale }: { locale: Locale }) {
+  const ink = (text: string) => <span className="text-ink">{text}</span>;
+
+  if (locale === "de") {
+    return (
+      <>
+        Auch bekannt als {ink("Deepak Khatri")}. Wohnhaft in {ink("Siegen")},
+        M.Sc. Computer Science an der {ink("Universität Siegen")}. Ursprünglich
+        aus Pakistan, Bachelor in Informatik an der{" "}
+        {ink("COMSATS University Islamabad")}.
+      </>
+    );
+  }
+
+  return (
+    <>
+      Also known as {ink("Deepak Khatri")}. Based in{" "}
+      {ink("Siegen, Germany")}, M.Sc. Computer Science at the{" "}
+      {ink("University of Siegen")}. Originally from Pakistan, with a BS in
+      Computer Science from {ink("COMSATS University Islamabad")}.
+    </>
+  );
+}
+
+export function HomeView({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
+  const profile = getProfile(locale);
+  const posts = getAllPosts();
+  const latest = posts.slice(0, 4);
+  const courses = getAllCourses();
+
+  return (
+    <>
+      <JsonLd
+        data={graph(
+          profilePageSchema("/", locale),
+          portfolioItemListSchema()
+        )}
+      />
+      <div className="mx-auto max-w-5xl px-5 sm:px-6">
+      {/* Hero */}
+      <section className="grid items-center gap-10 border-b border-line py-12 sm:py-16 lg:grid-cols-[1.55fr_1fr] lg:gap-14 lg:py-20">
+        <div className="order-1 mx-auto w-full max-w-[240px] sm:max-w-[260px] lg:order-2 lg:max-w-none">
+          <div className="portrait aspect-[4/5] rounded-2xl">
+            <Image
+              src="/deepak-kumar.jpg"
+              alt={`${t.home.portrait} ${site.name}`}
+              fill
+              priority
+              sizes="(min-width: 1024px) 360px, 260px"
+            />
+          </div>
+        </div>
+
+        <div className="order-2 lg:order-1">
+          <div className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <p className="label inline-flex items-center gap-2.5 text-ink">
+              <GermanFlag className="w-[1.15rem]" />
+              {profile.location}
+            </p>
+            {profile.availableForWork && (
+              <p className="label inline-flex items-center gap-2.5">
+                <span
+                  aria-hidden
+                  className="h-2 w-2 rounded-full bg-accent ring-4 ring-accent/15"
+                />
+                {t.home.available}
+              </p>
+            )}
+          </div>
+
+          <h1 className="font-display text-[2.7rem] font-medium leading-[1.02] tracking-tight sm:text-[3.5rem]">
+            {site.name}
+          </h1>
+          <p className="label mt-3 text-[0.78rem]">
+            {/* Wrap between the two halves, never inside "KI-Systeme". */}
+            <span className="whitespace-nowrap">{profile.role}</span> ·{" "}
+            <span className="whitespace-nowrap">{profile.focus}</span>
+          </p>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+            <Identity locale={locale} />
+          </p>
+
+          <div className="mt-6 space-y-4 font-serif text-lg leading-relaxed text-muted">
+            {profile.intro.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <Link
+              href="#work"
+              className="group inline-flex items-center gap-2 font-display text-lg text-ink"
+            >
+              <span className="border-b border-accent pb-0.5">
+                {t.home.seeWork}
+              </span>
+              <span
+                aria-hidden
+                className="text-accent transition-transform duration-200 group-hover:translate-y-0.5"
+              >
+                ↓
+              </span>
+            </Link>
+            <Link
+              href="/agent.md"
+              rel="alternate"
+              type="text/markdown"
+              aria-label={t.home.agentLabel}
+              className="inline-flex items-center justify-center rounded-md border border-line-strong bg-paper px-3.5 py-2 font-display text-sm text-ink transition-colors hover:border-accent hover:text-accent"
+            >
+              {t.home.agent}
+            </Link>
+            <a
+              href={`https://github.com/${site.author.github}`}
+              className="link text-muted"
+              rel="noopener noreferrer"
+            >
+              {t.home.github}
+            </a>
+            <a href={`mailto:${site.author.email}`} className="link text-muted">
+              {t.home.email}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Stack */}
+      <section className="border-b border-line py-12 sm:py-16">
+        <h2 className="label mb-8">{t.home.stack}</h2>
+        <dl className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+          {profile.skills.map((group) => (
+            <div key={group.group}>
+              <dt className="mb-3 font-display text-lg text-ink">
+                {group.group}
+              </dt>
+              <dd className="flex flex-wrap gap-2">
+                {group.items.map((item) => {
+                  const logo: TechLogo | undefined =
+                    techLogos[item as keyof typeof techLogos];
+
+                  return (
+                    <TechBadge
+                      key={item}
+                      name={item}
+                      src={logo?.src}
+                      slug={logo?.slug}
+                      color={logo?.color}
+                      fallback={logo?.fallback ?? initials(item)}
+                    />
+                  );
+                })}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Selected work */}
+      <section id="work" className="scroll-mt-20 border-b border-line py-12 sm:py-16">
+        <div className="mb-4 flex items-baseline justify-between">
+          <h2 className="label">{t.home.work}</h2>
+          <span className="label text-faint">{profile.current}</span>
+        </div>
+        <ul className="border-t border-line">
+          {profile.projects.map((project) => {
+            const body = (
+              <div className="space-y-2.5 py-7">
+                <div className="flex items-baseline gap-2.5">
+                  <h3 className="font-display text-xl font-medium text-ink transition-colors group-hover:text-accent">
+                    {project.name}
+                  </h3>
+                  <span className="label text-faint">{project.kind}</span>
+                  {project.url && (
+                    <span
+                      aria-hidden
+                      className="text-accent opacity-0 transition-opacity group-hover:opacity-100"
+                    >
+                      ↗
+                    </span>
+                  )}
+                </div>
+                <p className="max-w-2xl leading-relaxed text-muted">
+                  {project.description}
+                </p>
+                <p className="label pt-1 text-faint">
+                  {project.stack.join("  ·  ")}
+                </p>
+              </div>
+            );
+            return (
+              <li key={project.name} className="border-b border-line">
+                {project.url ? (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block"
+                  >
+                    {body}
+                  </a>
+                ) : (
+                  <div className="group">{body}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* Experience */}
+      <section className="border-b border-line py-12 sm:py-16">
+        <div className="mb-9 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 className="label">{t.home.experience}</h2>
+            <p className="mt-3 max-w-2xl font-display text-2xl font-medium leading-tight text-ink">
+              {t.home.experienceLead}
+            </p>
+          </div>
+          <p className="label text-faint">{profile.yearsExperience}</p>
+        </div>
+        <div className="divide-y divide-line border-y border-line">
+          {profile.experience.map((job) => {
+            const duration = formatDuration(job.start, job.end, locale);
+            return (
+              <article
+                key={job.company}
+                className="grid gap-6 py-8 sm:grid-cols-[10rem_1fr] sm:gap-10"
+              >
+                <div className="flex items-start justify-between gap-4 sm:block">
+                  <CompanyLogo company={job.company} />
+                  <div className="mt-1 text-right sm:mt-4 sm:text-left">
+                    <p className="label text-faint">{job.employmentType}</p>
+                    <p className="label mt-1 text-faint">{duration}</p>
+                  </div>
+                </div>
+                <div className="min-w-0">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+                    <div>
+                      <h3 className="font-display text-2xl font-medium leading-tight text-ink">
+                        {job.company}
+                      </h3>
+                      <p className="mt-1 text-sm font-medium text-muted">
+                        {job.employmentType} / {duration}
+                      </p>
+                      {job.location && (
+                        <p className="mt-1 text-sm text-faint">
+                          {job.location}
+                        </p>
+                      )}
+                    </div>
+                    <p className="label text-faint">
+                      {formatPeriod(job.start, job.end, locale)}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 space-y-8">
+                    {job.roles.map((role) => (
+                      <section
+                        key={`${job.company}-${role.role}`}
+                        className="border-l border-line pl-5"
+                      >
+                        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                          <h4 className="font-display text-xl font-medium leading-tight text-ink">
+                            {role.role}
+                          </h4>
+                          <p className="label text-faint">
+                            {formatPeriod(role.start, role.end, locale)} /{" "}
+                            {formatDuration(role.start, role.end, locale)}
+                          </p>
+                        </div>
+                        <ul className="mt-4 grid gap-2 text-sm leading-6 text-muted lg:grid-cols-2">
+                          {role.bullets.map((bullet) => (
+                            <li key={bullet} className="flex gap-2">
+                              <span
+                                aria-hidden
+                                className="mt-[0.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent/70"
+                              />
+                              <span>{bullet}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Education */}
+      <section
+        id="education"
+        className="scroll-mt-20 border-b border-line py-12 sm:py-16"
+      >
+        <div className="mb-9">
+          <h2 className="label">{t.home.education}</h2>
+          <p className="mt-3 max-w-2xl font-display text-2xl font-medium leading-tight text-ink">
+            {t.home.educationLead}
+          </p>
+        </div>
+        <div className="divide-y divide-line border-y border-line">
+          {profile.education.map((entry) => (
+            <EducationEntry key={entry.id} entry={entry} locale={locale} />
+          ))}
+        </div>
+      </section>
+
+      {/* Guides */}
+      {courses.length > 0 && (
+        <section className="border-b border-line py-12 sm:py-16">
+          <div className="mb-6 flex items-baseline justify-between">
+            <h2 className="label">
+              {t.home.guides}
+              {t.home.inEnglish && (
+                <span className="text-faint"> · {t.home.inEnglish}</span>
+              )}
+            </h2>
+            <Link
+              href="/learn"
+              className="label transition-colors hover:text-ink"
+            >
+              {t.home.allGuides} →
+            </Link>
+          </div>
+          <div className="grid max-w-[58rem] gap-4 sm:grid-cols-2">
+            {courses.slice(0, 2).map((course) => (
+              <GuideCard
+                key={course.slug}
+                course={course}
+                headingLevel="h3"
+                compact
+                locale={locale}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Latest writing */}
+      <section className="py-12 sm:py-16">
+        <div className="mb-1 flex items-baseline justify-between">
+          <h2 className="label">
+            {t.home.latestWriting}
+            {t.home.inEnglish && (
+              <span className="text-faint"> · {t.home.inEnglish}</span>
+            )}
+          </h2>
+          {posts.length > latest.length && (
+            <Link
+              href={localizePath("/writing", locale)}
+              className="label transition-colors hover:text-ink"
+            >
+              {t.home.allWriting} →
+            </Link>
+          )}
+        </div>
+        {latest.length > 0 ? (
+          <PostList posts={latest} locale={locale} />
+        ) : (
+          <p className="border-t border-line py-10 text-muted">
+            {t.home.empty}
+          </p>
+        )}
+      </section>
+      </div>
+    </>
+  );
+}

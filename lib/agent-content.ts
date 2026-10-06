@@ -2,6 +2,7 @@ import { getAllPosts } from "./posts";
 import { getAllCourses } from "./courses";
 import { profile } from "./profile";
 import { absoluteUrl, guides, site } from "./site";
+import { formatDuration, formatPeriod } from "./format";
 
 function list(items: readonly string[]) {
   return items.map((item) => `- ${item}`).join("\n");
@@ -38,11 +39,11 @@ function experienceLines() {
       const lines = [
         `### ${job.company}`,
         `- Employment type: ${job.employmentType}`,
-        `- Period: ${job.period}`,
-        `- Duration: ${job.duration}`,
+        `- Period: ${formatPeriod(job.start, job.end)}`,
+        `- Duration: ${formatDuration(job.start, job.end)}`,
       ];
 
-      if ("location" in job && job.location) {
+      if (job.location) {
         lines.push(`- Location: ${job.location}`);
       }
 
@@ -50,8 +51,8 @@ function experienceLines() {
         .map((role) =>
           [
             `#### ${role.role}`,
-            `- Period: ${role.period}`,
-            `- Duration: ${role.duration}`,
+            `- Period: ${formatPeriod(role.start, role.end)}`,
+            `- Duration: ${formatDuration(role.start, role.end)}`,
             "",
             list(role.bullets),
           ].join("\n")
@@ -59,6 +60,29 @@ function experienceLines() {
         .join("\n\n");
 
       return `${lines.join("\n")}\n\n${roles}`;
+    })
+    .join("\n\n");
+}
+
+function educationLines() {
+  return profile.education
+    .map((entry) => {
+      const lines = [
+        `### ${entry.degree}, ${entry.school}`,
+        `- Period: ${formatPeriod(entry.start, entry.end)}${
+          entry.end === null && entry.expectedEnd
+            ? ` (expected completion ${entry.expectedEnd})`
+            : ""
+        }`,
+        `- Location: ${entry.location}`,
+      ];
+      if (entry.localName) lines.push(`- Local name: ${entry.localName}`);
+      if (entry.specialization) {
+        lines.push(`- Specialization: ${entry.specialization}`);
+      }
+      if (entry.department) lines.push(`- Department: ${entry.department}`);
+      lines.push(`- Summary: ${entry.summary}`);
+      return lines.join("\n");
     })
     .join("\n\n");
 }
@@ -106,7 +130,9 @@ export function getAgentProfileMarkdown() {
       `- Aliases: ${site.aliases.join(", ")}`,
       `- Role: ${profile.role}`,
       `- Focus: ${profile.focus}`,
-      `- Location: ${profile.location}`,
+      `- Location: ${profile.locationLong}`,
+      `- Origin: Pakistan`,
+      `- Site languages: English (${absoluteUrl("/")}) and German (${absoluteUrl("/de")})`,
       `- Current work: ${profile.current}`,
       `- Experience: ${profile.yearsExperience}`,
       `- Available for select work: ${profile.availableForWork ? "yes" : "no"}`,
@@ -123,11 +149,7 @@ export function getAgentProfileMarkdown() {
     "## Experience",
     experienceLines(),
     "## Education",
-    [
-      `- Degree: ${profile.education.degree}`,
-      `- School: ${profile.education.school}`,
-      `- Period: ${profile.education.period}`,
-    ].join("\n"),
+    educationLines(),
     "## Writing",
     writingLines(),
     `## ${guides.name}`,
@@ -157,12 +179,13 @@ export function getLlmsTxt() {
   return [
     `# ${site.name}`,
     `> ${site.tagline}`,
-    "Deepak Kumar Khatri, also known as Deepak Khatri, is a Pakistan-based software engineer focused on full-stack products, AI systems, RAG, agents, and production engineering.",
+    "Deepak Kumar Khatri, also known as Deepak Khatri, is a software engineer in Siegen, Germany, focused on full-stack products, AI systems, RAG, agents, and production engineering. He studies for an M.Sc. in Computer Science (Complex and Intelligent Software Systems) at the University of Siegen and is originally from Pakistan.",
     "## Core Markdown",
     [
       `- [Detailed agent profile](${absoluteUrl("/agent.md")}): Comprehensive Markdown profile with identity, skills, projects, experience, education, writing, guides, and agent-use notes.`,
       `- [Homepage](${absoluteUrl("/")}): Human-readable portfolio with selected work, skills, experience, and latest writing.`,
-      `- [About](${absoluteUrl("/about")}): Narrative background and current work.`,
+      `- [About](${absoluteUrl("/about")}): Narrative background, studies in Siegen, and current work.`,
+      `- [Startseite auf Deutsch](${absoluteUrl("/de")}): The portfolio in German, with a German About page at ${absoluteUrl("/de/about")}.`,
       `- [Writing index](${absoluteUrl("/writing")}): Essays on software engineering, systems, web development, and AI.`,
       `- [${guides.name}](${absoluteUrl(guides.path)}): Free, structured guides with ordered lessons and exercises${courseTitles ? ` (currently: ${courseTitles})` : ""}.`,
     ].join("\n"),

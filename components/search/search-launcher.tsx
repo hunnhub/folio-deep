@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import type { Locale } from "@/lib/i18n/config";
 import { readRecents } from "./recent-searches";
 import { SearchIcon } from "./search-icons";
 import { SearchPalette } from "./search-palette";
+import { searchStringsEn, type SearchStrings } from "./search-strings";
 import { preloadSearchIndex } from "./use-search-index";
 
 const subscribeToNothing = () => () => {};
@@ -16,13 +18,20 @@ const isMacOnServer = () => false;
  * palette: Ctrl K (or Cmd K on a Mac) anywhere, and a bare "/" whenever the
  * reader is not already typing somewhere.
  */
-export function SearchLauncher() {
+export function SearchLauncher({
+  locale = "en",
+  strings = searchStringsEn,
+}: {
+  /** Results that have a page in this language open in it. */
+  locale?: Locale;
+  strings?: SearchStrings;
+}) {
   const [open, setOpen] = useState(false);
   // Counts opens; keys the palette session so each summon starts clean.
   const [session, setSession] = useState(0);
   const [recentIds, setRecentIds] = useState<string[]>([]);
   const mac = useSyncExternalStore(subscribeToNothing, isMacLike, isMacOnServer);
-  const shortcut = mac ? "⌘ K" : "Ctrl K";
+  const shortcut = mac ? "⌘ K" : `${strings.ctrl} K`;
 
   function openPalette() {
     setRecentIds(readRecents());
@@ -87,13 +96,15 @@ export function SearchLauncher() {
         onClick={openPalette}
         onPointerEnter={preloadSearchIndex}
         onFocus={preloadSearchIndex}
-        aria-label="Search this site"
+        aria-label={strings.buttonLabel}
         aria-keyshortcuts="Control+K Meta+K"
-        title={`Search (${shortcut})`}
+        title={`${strings.button} (${shortcut})`}
         className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:text-ink sm:w-auto sm:gap-2 sm:px-3.5"
       >
         <SearchIcon className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
-        <span className="hidden text-[0.78rem] sm:block">Search</span>
+        <span className="hidden text-[0.78rem] sm:block">
+          {strings.button}
+        </span>
         <kbd className="kbd hidden sm:block">{shortcut}</kbd>
       </button>
 
@@ -102,6 +113,8 @@ export function SearchLauncher() {
         session={session}
         recentIds={recentIds}
         onClose={() => setOpen(false)}
+        locale={locale}
+        strings={strings}
       />
     </>
   );

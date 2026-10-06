@@ -2,20 +2,99 @@
  * Portfolio data, drawn from Deepak's CV. Kept separate from `site` (which is
  * pure identity/SEO) so the home and about pages can stay data-driven and the
  * facts live in exactly one place.
+ *
+ * This file is the English original and the source of truth for everything
+ * that is not prose: dates, stacks, links, order. The German text lives in
+ * `profile.de.ts`, keyed to the entries here, and `getProfile` in
+ * `lib/i18n/profile.ts` merges the two. A new entry with no German text yet
+ * simply shows its English text on the German pages.
  */
 
-export const profile = {
+import type { CvDate } from "./format";
+
+export type Project = {
+  name: string;
+  kind: string;
+  description: string;
+  stack: string[];
+  url: string | null;
+};
+
+export type Role = {
+  role: string;
+  start: CvDate;
+  /** `null` while the role is running. */
+  end: CvDate | null;
+  bullets: string[];
+};
+
+export type Job = {
+  company: string;
+  employmentType: string;
+  start: CvDate;
+  end: CvDate | null;
+  location?: string;
+  roles: Role[];
+};
+
+export type Education = {
+  /** Stable key that the German text is matched against. */
+  id: string;
+  degree: string;
+  school: string;
+  /** The school's own name when it differs, e.g. "Universität Siegen". */
+  localName?: string;
+  location: string;
+  /** ISO 3166-1 alpha-2, used for flags and structured data. */
+  countryCode: string;
+  start: CvDate;
+  end: CvDate | null;
+  /** Shown while the degree is running, e.g. "2028". */
+  expectedEnd?: string;
+  specialization?: string;
+  department?: string;
+  summary: string;
+  /** Topics the programme centres on, shown as quiet chips. */
+  focus?: string[];
+  url?: string;
+};
+
+export type Profile = {
+  role: string;
+  focus: string;
+  /** City and country, the short form used in running text. */
+  location: string;
+  /** City, state, and country, for places with room for it. */
+  locationLong: string;
+  city: string;
+  region: string;
+  countryCode: string;
+  yearsExperience: string;
+  /** Shown as the small "currently" line beside the selected work. */
+  current: string;
+  availableForWork: boolean;
+  intro: string[];
+  skills: { group: string; items: string[] }[];
+  projects: Project[];
+  experience: Job[];
+  education: Education[];
+};
+
+export const profile: Profile = {
   role: "Software Engineer",
   focus: "Full-Stack & AI Systems",
-  location: "Karachi, Pakistan",
+  location: "Siegen, Germany",
+  locationLong: "Siegen, North Rhine-Westphalia, Germany",
+  city: "Siegen",
+  region: "North Rhine-Westphalia",
+  countryCode: "DE",
   yearsExperience: "2+ years",
-  /** Shown as the small "currently" line and in the availability pill. */
   current: "Software Engineer II at Zendev Studios Pvt Ltd",
   availableForWork: true,
 
   /** Two short paragraphs for the hero. Plain-spoken, specific, no fluff. */
   intro: [
-    "I'm Deepak Kumar Khatri, a Pakistan-based software engineer and COMSATS University Islamabad CS graduate who builds full-stack products and the AI systems behind them. Over the last couple of years I've shipped SaaS platforms used by tens of thousands of people, from real-time trading terminals to enterprise ERPs, owning them end to end from architecture to deployment.",
+    "I'm Deepak Kumar Khatri, a software engineer in Siegen, Germany. I build full-stack products and the AI systems behind them, and I'm taking that further with an M.Sc. in Computer Science at the University of Siegen, specializing in Complex and Intelligent Software Systems. Over the last couple of years I've shipped SaaS platforms used by tens of thousands of people, from real-time trading terminals to enterprise ERPs, owning them end to end from architecture to deployment.",
     "I'm equally at home on both sides of the stack: React and Next.js up front, Node, FastAPI and Spring on the back, and increasingly the LLM layer in between. Off the clock I'm usually reading, new tooling, systems internals, and a steady diet of AI research papers, which is most of what this notebook is about.",
   ],
 
@@ -79,13 +158,13 @@ export const profile = {
     {
       company: "Zendev Studios Pvt Ltd",
       employmentType: "Full-time",
-      period: "Jan 2025 - Present",
-      duration: "1 yr 6 mos",
+      start: "2025-01",
+      end: null,
       roles: [
         {
           role: "Software Engineer II",
-          period: "Apr 2026 - Present",
-          duration: "3 mos",
+          start: "2026-04",
+          end: null,
           bullets: [
             "Leading the design and development of scalable systems for prop firm platforms and CRM products, adapting to increasing user load and evolving business needs.",
             "Making architecture decisions, from structuring backend services and databases to keeping frontend systems maintainable as they grow.",
@@ -100,8 +179,8 @@ export const profile = {
         },
         {
           role: "Software Engineer I",
-          period: "Jan 2025 - Apr 2026",
-          duration: "1 yr 4 mos",
+          start: "2025-01",
+          end: "2026-04",
           bullets: [
             "Worked across the full MERN stack and Next.js, building and maintaining prop firm platforms and internal CRM systems used in daily operations.",
             "Took ownership of frontend development for multiple products, building interfaces from scratch and stepping into existing codebases to clean things up and improve performance.",
@@ -116,16 +195,16 @@ export const profile = {
       ],
     },
     {
-      company: "enfusionize\u2122 | AI Launch and Revenue Systems",
+      company: "enfusionize™ | AI Launch and Revenue Systems",
       employmentType: "Contract",
-      period: "Jan 2025 - Jan 2026",
-      duration: "1 yr 1 mo",
+      start: "2025-01",
+      end: "2026-01",
       location: "PO Box 502, San Diego, CA 92029, US / Remote",
       roles: [
         {
           role: "Artificial Intelligence Engineer",
-          period: "Jan 2025 - Jan 2026",
-          duration: "1 yr 1 mo",
+          start: "2025-01",
+          end: "2026-01",
           bullets: [
             "Led R&D and production implementation of Post Gen, a GenAI SaaS tool leveraging Anthropic Claude for text generation and Stable Diffusion 3.5 Ultra for social media post image generation.",
             "Built a prompt-chaining pipeline for multimodal content creation across text and image, supporting user-configurable tone, themes, and hashtags.",
@@ -137,9 +216,40 @@ export const profile = {
     },
   ],
 
-  education: {
-    degree: "BS Computer Science",
-    school: "COMSATS University Islamabad",
-    period: "2021 - 2025",
-  },
-} as const;
+  /** Newest first. */
+  education: [
+    {
+      id: "siegen-msc",
+      degree: "M.Sc. Computer Science",
+      school: "University of Siegen",
+      localName: "Universität Siegen",
+      location: "Siegen, Germany",
+      countryCode: "DE",
+      start: "2026-10",
+      end: null,
+      expectedEnd: "2028",
+      specialization: "Complex and Intelligent Software Systems (CISS)",
+      department: "Department of Electrical Engineering and Computer Science",
+      summary:
+        "An English-taught master's built around two questions: how large software systems are designed, assured and kept healthy as they evolve, and how machine learning is engineered into them. It is the formal side of the work I already ship, studied a level deeper.",
+      focus: [
+        "Software engineering",
+        "Machine learning",
+        "Software quality",
+        "Maintenance and evolution",
+      ],
+      url: "https://www.uni-siegen.de/",
+    },
+    {
+      id: "comsats-bs",
+      degree: "BS Computer Science",
+      school: "COMSATS University Islamabad",
+      location: "Islamabad, Pakistan",
+      countryCode: "PK",
+      start: "2021",
+      end: "2025",
+      summary:
+        "Computer Science foundation from COMSATS University Islamabad, with the portfolio work focused on full-stack systems, AI products, and production engineering.",
+    },
+  ],
+};

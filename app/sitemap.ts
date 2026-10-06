@@ -3,6 +3,18 @@ import { getAllPosts, getAllTags, tagSlug } from "@/lib/posts";
 import { getAllCourses } from "@/lib/courses";
 import { getCourseChecklist } from "@/lib/course-checklist";
 import { absoluteUrl } from "@/lib/site";
+import { localizePath } from "@/lib/i18n/config";
+
+/** hreflang alternates for a page that exists in English and German. */
+function languages(path: string) {
+  return {
+    languages: {
+      en: absoluteUrl(path),
+      de: absoluteUrl(localizePath(path, "de")),
+      "x-default": absoluteUrl(path),
+    },
+  };
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
@@ -10,21 +22,39 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const courses = getAllCourses();
   const now = new Date();
 
+  const writingModified = posts[0] ? new Date(posts[0].date) : now;
+
+  // The portfolio pages that exist in both languages, each listed once per
+  // language with the full set of alternates, as Google asks for.
+  const bilingualRoutes: MetadataRoute.Sitemap = (
+    [
+      { path: "/", changeFrequency: "weekly", priority: 1, lastModified: now },
+      {
+        path: "/writing",
+        changeFrequency: "weekly",
+        priority: 0.9,
+        lastModified: writingModified,
+      },
+      { path: "/about", changeFrequency: "monthly", priority: 0.6, lastModified: now },
+    ] as const
+  ).flatMap(({ path, changeFrequency, priority, lastModified }) =>
+    (["en", "de"] as const).map((locale) => ({
+      url: absoluteUrl(localizePath(path, locale)),
+      lastModified,
+      changeFrequency,
+      priority,
+      alternates: languages(path),
+    }))
+  );
+
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: absoluteUrl("/"), lastModified: now, changeFrequency: "weekly", priority: 1 },
-    {
-      url: absoluteUrl("/writing"),
-      lastModified: posts[0] ? new Date(posts[0].date) : now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
+    ...bilingualRoutes,
     {
       url: absoluteUrl("/learn"),
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    { url: absoluteUrl("/about"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
   ];
 
   const agentRoutes: MetadataRoute.Sitemap = [

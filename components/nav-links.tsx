@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { PendingDot } from "./link-pending";
+import { splitLocale } from "@/lib/i18n/config";
 
 type NavItem = {
   href: string;
@@ -53,7 +54,10 @@ export function NavLinks({
   // On a focused reading page (a single essay or a course lesson) the primary
   // nav is hidden so nothing pulls the reader away mid-article. The wordmark
   // (home) and the in-page back links are enough to get out.
-  const segments = pathname.split("/").filter(Boolean);
+  // The language prefix is not part of the route: /de/writing/x reads like
+  // /writing/x.
+  const path = splitLocale(pathname).path;
+  const segments = path.split("/").filter(Boolean);
   const isReading = readingRoutes.some(
     (route) => segments[0] === route.segment && segments.length === route.depth
   );
@@ -63,8 +67,10 @@ export function NavLinks({
     <>
       <ul className="flex items-center gap-1 sm:gap-4">
         {items.map((item) => {
+          const target = splitLocale(item.href).path;
           const active =
-            pathname === item.href || pathname.startsWith(`${item.href}/`);
+            path === target ||
+            (target !== "/" && path.startsWith(`${target}/`));
           return (
             <li key={item.href}>
               <Link

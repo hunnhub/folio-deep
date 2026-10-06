@@ -4,7 +4,17 @@ import { useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
 
-export function ThemeToggle() {
+const defaultLabels = {
+  toDark: "Switch to dark theme",
+  toLight: "Switch to light theme",
+  toggle: "Toggle theme",
+};
+
+export function ThemeToggle({
+  labels = defaultLabels,
+}: {
+  labels?: typeof defaultLabels;
+}) {
   const theme = useSyncExternalStore(
     subscribeTheme,
     getThemeSnapshot,
@@ -27,10 +37,10 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
+      aria-label={isDark ? labels.toLight : labels.toDark}
       className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:text-ink"
     >
-      <span className="sr-only">Toggle theme</span>
+      <span className="sr-only">{labels.toggle}</span>
       <svg
         width="16"
         height="16"

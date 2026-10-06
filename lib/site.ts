@@ -25,17 +25,19 @@ export const site = {
     "Deepak from Pakistan",
     "Deepak from COMSATS Islamabad",
     "Deepak from COMSATS ISB",
+    "Deepak from Siegen",
+    "Deepak from Universität Siegen",
   ],
 
   /** A short, specific line that sits under the name. Not marketing copy. */
   tagline:
-    "Software engineer from Pakistan building full-stack products and AI systems.",
+    "Software engineer in Siegen, Germany, building full-stack products and AI systems.",
 
   /** Used for meta descriptions and the home intro. Written, not generated-sounding. */
   description:
-    "Deepak Kumar Khatri, also known as Deepak Khatri, is a software engineer from Pakistan and COMSATS University Islamabad CS graduate focused on full-stack web and AI systems.",
+    "Deepak Kumar Khatri (Deepak Khatri) is a software engineer in Siegen, Germany, building full-stack web and AI systems. M.Sc. Computer Science at the University of Siegen.",
 
-  /** Default social card language. */
+  /** Default social card language. German pages use `de_DE`; see lib/i18n. */
   locale: "en_US",
   lang: "en",
 
