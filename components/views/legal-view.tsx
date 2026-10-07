@@ -80,7 +80,7 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
   );
 }
 
-/** Name and postal address, as § 5 DDG requires. */
+/** Name and postal address, as § 5 DDG requires. Used by the Impressum only. */
 function Operator({ locale }: { locale: Locale }) {
   const address = requireLegalAddress();
 
@@ -120,15 +120,6 @@ function ContactLines({ locale }: { locale: Locale }) {
       <a href={`mailto:${legal.email}`} className="link text-ink">
         {legal.email}
       </a>
-      {legal.phone && (
-        <>
-          <br />
-          {locale === "de" ? "Telefon" : "Phone"}:{" "}
-          <a href={`tel:${legal.phone.replace(/[^\d+]/g, "")}`} className="link text-ink">
-            {legal.phone}
-          </a>
-        </>
-      )}
     </p>
   );
 }
@@ -326,8 +317,15 @@ export function PrivacyView({ locale }: { locale: Locale }) {
         </Section>
 
         <Section title="Verantwortlicher">
-          <Operator locale="de" />
+          <p className="text-ink">{legal.name}</p>
           <ContactLines locale="de" />
+          <p>
+            Die Postanschrift steht im{" "}
+            <Link href={localizePath("/imprint", "de")} className="link text-ink">
+              Impressum
+            </Link>
+            .
+          </p>
           <p>
             Ich betreibe diese Website als Privatperson. Einen
             Datenschutzbeauftragten habe ich nicht benannt; dazu bin ich nicht
@@ -573,8 +571,15 @@ export function PrivacyView({ locale }: { locale: Locale }) {
       </Section>
 
       <Section title="Controller">
-        <Operator locale="en" />
+        <p className="text-ink">{legal.name}</p>
         <ContactLines locale="en" />
+        <p>
+          The postal address is given in the{" "}
+          <Link href="/imprint" className="link text-ink">
+            imprint
+          </Link>
+          .
+        </p>
         <p>
           I run this site as a private individual. I have not appointed a data
           protection officer and am not required to.

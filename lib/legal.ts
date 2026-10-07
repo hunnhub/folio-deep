@@ -4,14 +4,16 @@ import { site } from "./site";
  * Everything the legal pages (Impressum and privacy policy) state about the
  * site's operator, in one place.
  *
- * German law (§ 5 DDG, § 18 Abs. 2 MStV) requires a full postal address at
- * which legal documents can be served: street and house number, postcode,
- * city. A P.O. box does not count. A paid "c/o" Impressum address service is
- * a legitimate alternative to a home address.
+ * German law (§ 5 DDG, § 18 MStV) requires a postal address at which legal
+ * documents can be served: street and house number, postcode, city. A P.O.
+ * box does not count; a "c/o" address service does. The address appears in
+ * the Impressum only. The privacy policy names the operator by email and
+ * points to the Impressum, and no phone number is published anywhere.
  *
- * While `address` is null, the Impressum shows a warning in development and
- * on preview deployments, and a Vercel production build fails on purpose
- * (see `requireLegalAddress`), so an incomplete Impressum never goes live.
+ * If `address` is ever emptied, the Impressum shows a warning in
+ * development and on previews, and a Vercel production build fails on
+ * purpose (see `requireLegalAddress`), so an incomplete Impressum never goes
+ * live.
  */
 
 export type PostalAddress = {
@@ -26,13 +28,13 @@ export type PostalAddress = {
 
 export const legal = {
   name: site.author.name,
-  address: null as PostalAddress | null,
+  address: {
+    street: "Glückaufstraße 54",
+    postalCode: "57076",
+    city: "Siegen",
+    country: { en: "Germany", de: "Deutschland" },
+  } as PostalAddress | null,
   email: site.author.email,
-  /**
-   * Optional but recommended. The Impressum needs a second fast way to reach
-   * the operator besides email; a phone number is the usual one.
-   */
-  phone: null as string | null,
 
   /** Date the legal texts were last revised (ISO). */
   updated: "2026-10-07",
