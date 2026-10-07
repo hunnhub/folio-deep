@@ -16,6 +16,21 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Content-Language", value: "de" }],
       },
       {
+        source: "/tech-icons/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=86400",
+          },
+          // Served from our origin, so an SVG must never be able to run script.
+          {
+            key: "Content-Security-Policy",
+            value: "default-src 'none'; style-src 'unsafe-inline'",
+          },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+        ],
+      },
+      {
         source: "/learn-assets/:path*",
         headers: [
           {

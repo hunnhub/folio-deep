@@ -23,6 +23,11 @@ export function TechBadge({ name, src, fallback }: TechBadgeProps) {
             alt=""
             aria-hidden="true"
             className="h-[18px] w-[18px] object-contain"
+            // An image that failed before hydration never fires onError, so
+            // check once it is attached as well.
+            ref={(img) => {
+              if (img?.complete && img.naturalWidth === 0) setFailed(true);
+            }}
             onError={() => setFailed(true)}
           />
         ) : (
