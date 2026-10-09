@@ -10,6 +10,7 @@ import "../../tokenizer-anatomy.css";
 import "../../bpe-lab.css";
 import "../../subword-algorithms.css";
 import "../../tokenizer-evaluation.css";
+import "../../visual-kit.css";
 import { renderMarkdown, collectHeadings } from "@/lib/markdown";
 import { exerciseHref, getLessonExerciseSummary } from "@/lib/exercises";
 import { guides } from "@/lib/site";
@@ -43,6 +44,8 @@ import { TokenizerAnatomyLabsEnhancer } from "@/components/tokenizer-anatomy-lab
 import { BpeLabsEnhancer } from "@/components/bpe-labs";
 import { SubwordAlgorithmLabsEnhancer } from "@/components/subword-algorithm-labs";
 import { TokenizerEvaluationLabsEnhancer } from "@/components/tokenizer-evaluation-labs";
+import { VisualKitEnhancer } from "@/components/visual-kit";
+import { usesVisualKit } from "@/lib/lesson-blocks/visual-kit";
 import { getAccessibleLessonWithContext } from "@/lib/learn-access";
 
 type Props = { params: Promise<{ course: string; lesson: string }> };
@@ -115,6 +118,8 @@ export default async function LessonPage({ params }: Props) {
     current.content.includes("```tokenizer-bench") ||
     current.content.includes("```vocab-curve") ||
     current.content.includes("```vocab-surgery");
+
+  const hasVisualKit = usesVisualKit(current.content);
 
   const lessonMeta = {
     index,
@@ -209,6 +214,7 @@ export default async function LessonPage({ params }: Props) {
               <TokenizerEvaluationLabsEnhancer />
             ) : null}
             {hasAgentConceptLab ? <AgentConceptLabEnhancer /> : null}
+            {hasVisualKit ? <VisualKitEnhancer /> : null}
             <PronunciationPracticeEnhancer glossary={exercise?.glossary ?? []} />
             <ArticleHighlighter storageKey={`learn/${course}/${lesson}`} />
 

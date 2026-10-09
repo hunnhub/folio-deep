@@ -30,6 +30,7 @@ import { rehypeTokenizerAnatomyLabs } from "./lesson-blocks/tokenizer-anatomy";
 import { rehypeBpeLabs } from "./lesson-blocks/bpe";
 import { rehypeSubwordAlgorithmLabs } from "./lesson-blocks/subword-algorithms";
 import { rehypeTokenizerEvaluationLabs } from "./lesson-blocks/tokenizer-evaluation";
+import { rehypeVisualKit } from "./lesson-blocks/visual-kit";
 
 export type Heading = {
   depth: 2 | 3;
@@ -1737,6 +1738,9 @@ const processor = unified()
     content: [],
   })
   .use(rehypeMermaid)
+  // The OOP guide's visual kit. Its blocks emit Java <pre> elements that
+  // rehype-pretty-code highlights further down, so it must run before it.
+  .use(rehypeVisualKit)
   .use(rehypeAiHistoryLabs)
   .use(rehypeAiRequestFlows)
   .use(rehypeAiEngineeringIntroLabs)

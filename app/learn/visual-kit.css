@@ -1,0 +1,1885 @@
+/*
+ * The visual kit: every diagram in the OOP guide is one of nine block types
+ * (lib/lesson-blocks/visual-kit). One stylesheet, one legend, and colour only
+ * where it carries meaning. Nothing else is tinted:
+ *
+ *   steel   a class or an object
+ *   teal    an interface
+ *   gold    what the current step just changed
+ *   green   compiles, reachable, correct
+ *   rust    an error, garbage, something broken
+ *
+ * Motion explains a change of state and nothing else: an object appears, a
+ * reference redraws, a value changes, an object becomes unreachable. Hidden
+ * step panels restart their animations when shown, so each step plays only
+ * its own change. Reduced motion shows end states with no movement.
+ */
+
+.prose :where(.vk) {
+  --vk-object: #3a6b8a;
+  --vk-interface: #2f7a6e;
+  --vk-change: #9a8638;
+  --vk-ok: #2f7e63;
+  --vk-bad: #9c3b27;
+  --vk-panel: #f7f5ef;
+  --vk-card: #fdfcfa;
+  --vk-frame: #e4dfd4;
+  --vk-frame-strong: #d3cdc0;
+  --vk-wire: color-mix(in srgb, var(--ink) 72%, transparent);
+  --vk-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Layout at class specificity: `.prose figure` sets margins too. */
+.prose .vk {
+  container-type: inline-size;
+  position: relative;
+  width: min(58rem, calc(100vw - 2rem));
+  max-width: none;
+  margin: 2.4rem 50%;
+  overflow: hidden;
+  border: 1px solid var(--vk-frame);
+  border-radius: 14px;
+  background-color: var(--vk-panel);
+  transform: translateX(-50%);
+}
+
+[data-theme="dark"] .prose :where(.vk) {
+  --vk-object: #83b7d2;
+  --vk-interface: #7cc3b4;
+  --vk-change: #d1bb6d;
+  --vk-ok: #8fc3a5;
+  --vk-bad: #e0875c;
+  --vk-panel: #1f1e1b;
+  --vk-card: #262522;
+  --vk-frame: #33312c;
+  --vk-frame-strong: #45423b;
+}
+
+.prose .vk.vk--column {
+  width: auto;
+  margin: 2rem 0;
+  transform: none;
+}
+
+.prose .vk :where(p, ol, ul, li, dl, dd, dt, figure, pre) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.prose .vk :where(ol, ul) {
+  padding-left: 0;
+  list-style: none;
+}
+
+.prose .vk :where(li) {
+  padding-left: 0;
+}
+
+.prose .vk :where(li)::marker {
+  content: none;
+}
+
+/* == and = must look different in a lesson about ==, so no ligatures. */
+.prose .vk :where(pre, code, svg, [class*="__expr"], [class*="__sig"], [class*="__code"], [class*="__text"]) {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+
+/* Inner grids never grow to fit a long code line; code scrolls instead. */
+.prose :where(
+    .vk-heap,
+    .vk-heap__step,
+    .vk-dt__step,
+    .vk-dt__lane,
+    .vk-cd,
+    .vk-cmp,
+    .vk-cmp__pane,
+    .vk-pr__body,
+    .vk-pr__answer,
+    .vk-hb__step
+  ) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.prose .vk-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ head */
+
+.prose .vk__head {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0;
+  padding: 1rem 1.25rem 0.95rem;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  letter-spacing: normal;
+  text-align: left;
+  border-bottom: 1px solid var(--vk-frame);
+}
+
+.prose .vk__kind {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.prose .vk__title {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.prose .vk__intro {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------- captions */
+
+.prose .vk__caption {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  color: var(--ink);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.prose .vk__step-no {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  border: 1px solid var(--vk-frame-strong);
+  border-radius: 999px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  transform: translateY(-0.05rem);
+}
+
+.prose .vk__lead {
+  flex: none;
+  color: var(--vk-change);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------- controls */
+
+.prose .vk__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  border-top: 1px solid var(--vk-frame);
+  background-color: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+
+.prose .vk__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.36rem 0.8rem;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    opacity 150ms ease;
+}
+
+.prose .vk__nav:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.prose .vk__nav:disabled {
+  opacity: 0.38;
+}
+
+.prose .vk__nav--next {
+  order: 4;
+  margin-left: auto;
+  border-color: var(--ink);
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.prose .vk__nav--next:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--ink) 86%, var(--paper));
+}
+
+.prose .vk__nav-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.prose .vk__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.prose .vk__dot {
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.6rem;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+
+.prose .vk__dot::after {
+  content: "";
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background-color: var(--vk-frame-strong);
+  transition:
+    width 200ms var(--vk-ease),
+    background-color 200ms ease;
+}
+
+.prose .vk__dot:hover::after {
+  background-color: var(--muted);
+}
+
+.prose .vk__dot[aria-pressed="true"]::after {
+  width: 1rem;
+  background-color: var(--ink);
+}
+
+.prose .vk__count {
+  display: none;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.prose .vk__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@container (max-width: 30rem) {
+  .prose .vk__dots {
+    display: none;
+  }
+
+  .prose .vk__count {
+    display: inline;
+  }
+}
+
+/* -------------------------------------------------------------- heap view */
+
+.prose .vk-heap {
+  display: grid;
+}
+
+.prose .vk-heap__code {
+  min-width: 0;
+  padding: 1rem 1rem 0;
+}
+
+.prose .vk-heap__code figure[data-rehype-pretty-code-figure] {
+  margin: 0;
+}
+
+.prose .vk-heap__code pre {
+  border-color: var(--vk-frame);
+  background-color: var(--vk-card);
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.prose .vk pre code [data-line][data-vk-current] {
+  border-left-color: var(--vk-change);
+  background-color: color-mix(in srgb, var(--vk-change) 15%, transparent);
+}
+
+.prose .vk-heap__steps {
+  min-width: 0;
+  padding: 1rem 1.1rem 1.05rem;
+}
+
+.prose .vk-heap__step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.prose .vk-heap__diagram {
+  overflow-x: auto;
+  padding: 0.2rem 0 0.1rem;
+}
+
+@container (min-width: 50rem) {
+  .prose .vk-heap {
+    grid-template-columns: fit-content(29rem) minmax(0, 1fr);
+  }
+
+  .prose .vk-heap__code {
+    padding: 1rem 0 1rem 1rem;
+  }
+}
+
+/* Wide diagrams ship a narrow twin; the enhancer picks the one that fits
+   (components/visual-kit.tsx). Without script the container width decides. */
+.prose [data-vk-fit] [data-vk-variant="narrow"] {
+  display: none;
+}
+
+@container (max-width: 34rem) {
+  .prose [data-vk-fit]:not([data-vk-layout]) [data-vk-variant="wide"] {
+    display: none;
+  }
+
+  .prose [data-vk-fit]:not([data-vk-layout]) [data-vk-variant="narrow"] {
+    display: block;
+  }
+}
+
+.prose [data-vk-fit][data-vk-layout="narrow"] [data-vk-variant="wide"] {
+  display: none;
+}
+
+.prose [data-vk-fit][data-vk-layout="narrow"] [data-vk-variant="narrow"] {
+  display: block;
+}
+
+/* ---------------------------------------------------------- memory diagram */
+
+.prose .vk-mem {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-mono);
+}
+
+.prose .vk-mem text {
+  fill: var(--ink);
+  font-size: 13px;
+}
+
+.prose .vk-mem .vk-mem__label {
+  fill: var(--faint);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.prose .vk-mem__box {
+  fill: var(--vk-card);
+  stroke: var(--vk-frame-strong);
+  stroke-width: 1;
+}
+
+.prose .vk-mem__rule {
+  stroke: var(--vk-frame);
+  stroke-width: 1;
+}
+
+.prose .vk-mem .vk-mem__title {
+  font-weight: 700;
+}
+
+.prose .vk-mem .vk-mem__name {
+  fill: var(--muted);
+}
+
+.prose .vk-mem .vk-mem__null {
+  fill: var(--faint);
+}
+
+.prose .vk-mem__dot {
+  fill: var(--ink);
+}
+
+.prose .vk-mem__frame[data-vk-running] .vk-mem__box {
+  stroke: color-mix(in srgb, var(--ink) 45%, var(--vk-frame-strong));
+  stroke-width: 1.3;
+}
+
+.prose .vk-mem__obj .vk-mem__box {
+  fill: color-mix(in srgb, var(--vk-object) 5%, var(--vk-card));
+  stroke: color-mix(in srgb, var(--vk-object) 48%, var(--vk-frame));
+}
+
+.prose .vk-mem__obj .vk-mem__rule {
+  stroke: color-mix(in srgb, var(--vk-object) 24%, var(--vk-frame));
+}
+
+.prose .vk-mem .vk-mem__obj .vk-mem__title {
+  fill: var(--vk-object);
+}
+
+.prose .vk-mem__static .vk-mem__box {
+  fill: color-mix(in srgb, var(--surface) 60%, var(--vk-card));
+}
+
+.prose .vk-mem__pool {
+  fill: none;
+  stroke: var(--vk-frame-strong);
+  stroke-dasharray: 4 4;
+}
+
+.prose .vk-mem__line {
+  fill: none;
+  stroke: var(--vk-wire);
+  stroke-width: 1.6;
+}
+
+.prose .vk-mem__head {
+  fill: var(--vk-wire);
+}
+
+.prose .vk-mem__flash {
+  fill: color-mix(in srgb, var(--vk-change) 17%, transparent);
+}
+
+.prose .vk-mem__ref[data-vk-change="new"] .vk-mem__line {
+  stroke: var(--vk-change);
+  stroke-width: 1.8;
+}
+
+.prose .vk-mem__ref[data-vk-change="new"] .vk-mem__head {
+  fill: var(--vk-change);
+}
+
+/* Change animations run only on the panel being stepped to (data-vk-play),
+   so they replay on every visit and never run on page load. */
+.prose [data-vk-play] .vk-mem__ref[data-vk-change="new"] .vk-mem__line {
+  stroke-dasharray: 1;
+  animation: vk-draw 360ms 80ms var(--vk-ease) both;
+}
+
+.prose [data-vk-play] .vk-mem__ref[data-vk-change="new"] .vk-mem__head {
+  animation: vk-fade 140ms 400ms ease-out both;
+}
+
+/* Nothing reaches it any more: it is still on the heap, waiting for GC. */
+.prose .vk-mem [data-vk-reach] {
+  opacity: 0.5;
+}
+
+.prose .vk-mem [data-vk-reach] .vk-mem__box {
+  fill: transparent;
+  stroke: var(--faint);
+  stroke-dasharray: 4 3;
+}
+
+.prose .vk-mem [data-vk-reach] .vk-mem__title {
+  fill: var(--muted);
+}
+
+.prose .vk-mem .vk-mem__tag {
+  fill: var(--vk-bad);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.prose [data-vk-play] .vk-mem [data-vk-reach="lost-now"] {
+  animation: vk-lose 520ms 120ms ease-out both;
+}
+
+.prose [data-vk-play] .vk-mem [data-vk-change="new"]:is(.vk-mem__obj, .vk-mem__frame, .vk-mem__static) {
+  animation: vk-appear 280ms var(--vk-ease) both;
+  transform-box: fill-box;
+}
+
+.prose [data-vk-play] .vk-mem__row[data-vk-change="changed"] .vk-mem__flash {
+  animation: vk-flash 700ms ease-out both;
+}
+
+/* ---------------------------------------------------------------- console */
+
+.prose .vk-console {
+  display: grid;
+  gap: 0.3rem;
+  border: 1px solid var(--vk-frame);
+  border-radius: 9px;
+  padding: 0.55rem 0.8rem 0.6rem;
+  background-color: var(--vk-card);
+}
+
+.prose .vk-console__label {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.prose .vk-console__out {
+  display: grid;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.prose .vk-console__out--empty {
+  color: var(--faint);
+  font-style: italic;
+}
+
+.prose .vk-console__line[data-vk-change="new"] {
+  color: var(--ink);
+}
+
+.prose [data-vk-play] .vk-console__line[data-vk-change="new"] {
+  animation: vk-fade 260ms ease-out both;
+}
+
+.prose .vk-console__line--error,
+.prose .vk-console__line--error[data-vk-change="new"] {
+  color: var(--vk-bad);
+}
+
+/* ------------------------------------------------- single-diagram steps */
+
+/* Visuals that keep one drawing and change state on it: elements arrive from
+   a step (data-vk-from) and light up on the steps that talk about them. */
+.prose .vk [data-vk-state="future"] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.prose .vk[data-vk-touched] [data-vk-state="current"] {
+  animation: vk-fade 320ms ease-out both;
+}
+
+.prose .vk__captions {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.95rem 0 0;
+}
+
+/* Every step sits in the same grid cell and inactive ones are only made
+   invisible, so a visual is always as tall as its tallest step and the
+   Back and Next buttons never move while the reader clicks through. */
+.prose .vk__stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.prose .vk__stack > [data-vk-panel] {
+  grid-area: 1 / 1;
+}
+
+.prose .vk [data-vk-panel][data-vk-off] {
+  visibility: hidden;
+}
+
+/* The caption sits at the foot of the cell, so it stays put too. */
+.prose .vk__stack > [data-vk-panel] > .vk__caption {
+  margin-top: auto;
+}
+
+.prose .vk-scroll {
+  overflow-x: auto;
+  padding-bottom: 0.15rem;
+}
+
+/* Drawings that would shrink past legibility scroll instead. */
+.prose .vk-scroll > svg {
+  display: block;
+  min-width: calc(var(--vk-w) * 0.78px);
+  max-width: 100%;
+  height: auto;
+}
+
+/* --------------------------------------------------------- dispatch trace */
+
+.prose .vk-dt__code {
+  padding: 1rem 1.1rem 0;
+}
+
+.prose .vk-dt__code figure[data-rehype-pretty-code-figure],
+.prose .vk-pr__code figure[data-rehype-pretty-code-figure],
+.prose .vk-cmp__code figure[data-rehype-pretty-code-figure] {
+  margin: 0;
+}
+
+.prose .vk-dt__code pre,
+.prose .vk-pr__code pre,
+.prose .vk-cmp__code pre {
+  border-color: var(--vk-frame);
+  background-color: var(--vk-card);
+  font-size: 0.8rem;
+}
+
+.prose .vk-dt {
+  padding: 1rem 1.1rem 1.05rem;
+}
+
+.prose .vk-dt__step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.prose .vk-dt__call {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.prose .vk-dt__call-label,
+.prose .vk-dt__lane-title {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.prose .vk-dt__expr {
+  font-family: var(--font-mono);
+  border: 1px solid var(--vk-frame-strong);
+  border-radius: 6px;
+  padding: 0.18rem 0.5rem;
+  background-color: var(--vk-card);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.prose .vk-dt__lanes {
+  display: grid;
+  gap: 1rem;
+}
+
+@container (min-width: 40rem) {
+  .prose .vk-dt__lanes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+}
+
+.prose .vk-dt__lane {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  min-width: 0;
+  border-radius: 11px;
+  padding: 0.75rem;
+  transition: opacity 200ms ease;
+}
+
+.prose .vk-dt__lane[data-vk-active-lane] {
+  background-color: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+
+.prose .vk-dt__lane:not([data-vk-active-lane]) {
+  opacity: 0.5;
+}
+
+/* On a phone the idle stage folds to its heading, so the stage that is
+   working stays next to the caption and the controls. */
+@container (max-width: 40rem) {
+  .prose .vk-dt__lane:not([data-vk-active-lane]) {
+    padding-block: 0.5rem;
+  }
+
+  .prose .vk-dt__lane:not([data-vk-active-lane]) .vk-dt__chain {
+    display: none;
+  }
+}
+
+.prose .vk-dt__lane-head {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.prose .vk-dt__lane-rule {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.prose .vk-dt__chain {
+  display: grid;
+}
+
+/* The generalization arrow between a class and its parent, as in UML. */
+.prose .vk-dt__link {
+  position: relative;
+  height: 1.15rem;
+}
+
+.prose .vk-dt__link::before {
+  content: "";
+  position: absolute;
+  top: 0.45rem;
+  bottom: 0;
+  left: 1.4rem;
+  border-left: 1.3px solid var(--vk-frame-strong);
+}
+
+.prose .vk-dt__link::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(1.4rem - 0.36rem);
+  border-right: 0.36rem solid transparent;
+  border-bottom: 0.5rem solid var(--vk-frame-strong);
+  border-left: 0.36rem solid transparent;
+}
+
+.prose .vk-dt__class {
+  border: 1px solid var(--vk-frame-strong);
+  border-radius: 9px;
+  background-color: var(--vk-card);
+}
+
+.prose .vk-dt__class-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.42rem 0.7rem;
+  border-bottom: 1px solid var(--vk-frame);
+}
+
+.prose .vk-dt__name {
+  color: var(--vk-object);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.prose .vk-dt__badge {
+  border: 1px solid var(--vk-frame-strong);
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+.prose .vk-dt__members {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.35rem 0.4rem 0.45rem;
+}
+
+.prose .vk-dt__member {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 6px;
+  padding: 0.16rem 0.32rem;
+}
+
+.prose .vk-dt__tag {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+}
+
+.prose .vk-dt__sig {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.prose .vk-dt__result {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.prose .vk-dt__empty {
+  padding: 0.5rem 0.75rem;
+  color: var(--faint);
+  font-size: 0.78rem;
+  font-style: italic;
+}
+
+.prose .vk-dt__class[data-vk-here] {
+  border-color: var(--vk-change);
+  box-shadow: 0 0 0 1px var(--vk-change);
+}
+
+.prose .vk-dt__class[data-vk-here="missing"] {
+  border-color: var(--vk-bad);
+  box-shadow: 0 0 0 1px var(--vk-bad);
+}
+
+.prose .vk-dt__class[data-vk-visited] {
+  border-style: dashed;
+}
+
+.prose .vk-dt__member:is([data-vk-mark="found"], [data-vk-mark="runs"], [data-vk-mark="bound"]) {
+  background-color: color-mix(in srgb, var(--vk-ok) 11%, transparent);
+}
+
+.prose .vk-dt__member:is([data-vk-mark="found"], [data-vk-mark="runs"], [data-vk-mark="bound"]) .vk-dt__result {
+  color: var(--vk-ok);
+}
+
+.prose .vk-dt__member[data-vk-mark="missing"] {
+  background-color: color-mix(in srgb, var(--vk-bad) 10%, transparent);
+}
+
+.prose .vk-dt__member[data-vk-mark="missing"] .vk-dt__result {
+  color: var(--vk-bad);
+}
+
+.prose .vk-dt__member[data-vk-mark="not-here"] .vk-dt__result,
+.prose .vk-dt__member--absent .vk-dt__sig {
+  color: var(--faint);
+}
+
+.prose .vk-dt__member--absent .vk-dt__sig {
+  text-decoration: line-through;
+}
+
+.prose .vk-dt__member[data-vk-mark="candidate"] {
+  outline: 1px dashed var(--vk-change);
+  outline-offset: -1px;
+}
+
+.prose .vk-dt__member[data-vk-mark="candidate"] .vk-dt__result {
+  color: var(--vk-change);
+}
+
+.prose [data-vk-play] .vk-dt__class[data-vk-here] .vk-dt__member[data-vk-mark] {
+  animation: vk-fade 260ms ease-out both;
+}
+
+/* ---------------------------------------------------------- class diagram */
+
+.prose .vk-cd {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1.1rem 1.1rem 1.05rem;
+}
+
+.prose .vk-cd__canvas {
+  overflow-x: auto;
+}
+
+.prose .vk-cd svg {
+  display: block;
+  width: 100%;
+  max-width: max-content;
+  height: auto;
+  margin: 0 auto;
+  font-family: var(--font-mono);
+}
+
+.prose .vk-cd__box {
+  fill: var(--vk-card);
+  stroke: color-mix(in srgb, var(--vk-object) 50%, var(--vk-frame));
+  stroke-width: 1.1;
+}
+
+.prose .vk-cd__rule {
+  stroke: color-mix(in srgb, var(--vk-object) 28%, var(--vk-frame));
+}
+
+.prose .vk-cd .vk-cd__name {
+  fill: var(--vk-object);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.prose .vk-cd .vk-cd__stereo {
+  fill: var(--faint);
+  font-size: 10.5px;
+}
+
+.prose .vk-cd .vk-cd__member {
+  fill: var(--ink);
+  font-size: 12px;
+}
+
+.prose .vk-cd__type[data-vk-kind="interface"] .vk-cd__box {
+  stroke: color-mix(in srgb, var(--vk-interface) 55%, var(--vk-frame));
+}
+
+.prose .vk-cd__type[data-vk-kind="interface"] .vk-cd__rule {
+  stroke: color-mix(in srgb, var(--vk-interface) 28%, var(--vk-frame));
+}
+
+.prose .vk-cd .vk-cd__type[data-vk-kind="interface"] .vk-cd__name {
+  fill: var(--vk-interface);
+}
+
+.prose .vk-cd .vk-cd__type[data-vk-kind="abstract"] .vk-cd__name {
+  font-style: italic;
+}
+
+.prose .vk-cd__line {
+  fill: none;
+  stroke: var(--vk-wire);
+  stroke-width: 1.3;
+}
+
+.prose .vk-cd__line--dashed {
+  stroke-dasharray: 5 4;
+}
+
+.prose .vk-cd__hollow {
+  fill: var(--vk-card);
+  stroke: var(--vk-wire);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+.prose .vk-cd__filled {
+  fill: var(--vk-wire);
+  stroke: var(--vk-wire);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+.prose .vk-cd__open {
+  fill: none;
+  stroke: var(--vk-wire);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.prose .vk-cd :is(.vk-cd__label, .vk-cd__mult) {
+  fill: var(--muted);
+  font-size: 11px;
+  paint-order: stroke;
+  stroke: var(--vk-panel);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.prose .vk-cd__package-frame {
+  fill: color-mix(in srgb, var(--surface) 35%, transparent);
+  stroke: var(--vk-frame-strong);
+  stroke-dasharray: 5 4;
+}
+
+.prose .vk-cd .vk-cd__package-name {
+  fill: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.prose .vk-cd__type[data-vk-lit] .vk-cd__box {
+  fill: color-mix(in srgb, var(--vk-change) 9%, var(--vk-card));
+  stroke: var(--vk-change);
+  stroke-width: 2;
+}
+
+.prose .vk-cd__edge[data-vk-lit] :is(.vk-cd__line, .vk-cd__hollow, .vk-cd__open) {
+  stroke: var(--vk-change);
+  stroke-width: 2;
+}
+
+.prose .vk-cd__edge[data-vk-lit] .vk-cd__filled {
+  fill: var(--vk-change);
+  stroke: var(--vk-change);
+}
+
+.prose .vk-cd__members {
+  margin-top: 0.85rem;
+  border-top: 1px solid var(--vk-frame);
+  padding-top: 0.75rem;
+}
+
+.prose .vk-cd__members summary {
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.prose .vk-cd__list {
+  display: grid;
+  gap: 0.15rem 0.9rem;
+  margin-top: 0.4rem;
+}
+
+.prose .vk-cd__list dt {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+}
+
+.prose .vk-cd__list-name {
+  color: var(--vk-object);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.prose .vk-cd__list-kind {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+}
+
+.prose .vk-cd__list dd {
+  display: grid;
+  margin: 0;
+}
+
+.prose .vk-cd__list-member {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+/* ------------------------------------------------------------ code compare */
+
+.prose .vk-cmp {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.prose .vk-cmp__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.prose .vk-cmp__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.32rem 0.8rem;
+  background-color: var(--paper);
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.prose .vk-cmp__tab::before,
+.prose .vk-cmp__label::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background-color: var(--vk-object);
+}
+
+.prose :is(.vk-cmp__tab, .vk-cmp__label)[data-vk-tone="bad"]::before {
+  background-color: var(--vk-bad);
+}
+
+.prose :is(.vk-cmp__tab, .vk-cmp__label)[data-vk-tone="good"]::before {
+  background-color: var(--vk-ok);
+}
+
+.prose .vk-cmp__tab[aria-selected="true"] {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* As tabs, the versions share one grid cell so switching never changes the
+   height; side by side, they get a column each. */
+.prose .vk-cmp__panes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.prose .vk-cmp__pane {
+  display: grid;
+  grid-area: 1 / 1;
+  align-content: start;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.prose .vk-cmp__pane:not([data-vk-shown]) {
+  visibility: hidden;
+}
+
+@container (min-width: 52rem) {
+  .prose .vk-cmp[data-vk-panes="2"] .vk-cmp__tabs {
+    display: none;
+  }
+
+  .prose .vk-cmp[data-vk-panes="2"] .vk-cmp__panes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .prose .vk-cmp[data-vk-panes="2"] .vk-cmp__pane {
+    grid-area: auto;
+    visibility: visible;
+  }
+}
+
+.prose .vk-cmp__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.prose .vk-cmp__code pre code [data-highlighted-line] {
+  position: relative;
+  border-left-color: var(--vk-object);
+  background-color: color-mix(in srgb, var(--vk-object) 9%, transparent);
+}
+
+.prose .vk-cmp__pane[data-vk-tone="bad"] pre code [data-highlighted-line] {
+  border-left-color: var(--vk-bad);
+  background-color: color-mix(in srgb, var(--vk-bad) 8%, transparent);
+}
+
+.prose .vk-cmp__pane[data-vk-tone="good"] pre code [data-highlighted-line] {
+  border-left-color: var(--vk-ok);
+  background-color: color-mix(in srgb, var(--vk-ok) 9%, transparent);
+}
+
+/* The pin number sits in the line's left gutter. */
+.prose .vk-cmp__code pre code [data-highlighted-line-id]::before {
+  content: attr(data-highlighted-line-id);
+  position: absolute;
+  top: 50%;
+  left: 0.12rem;
+  display: grid;
+  place-items: center;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 999px;
+  background-color: var(--vk-object);
+  color: var(--vk-card);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  transform: translateY(-50%);
+}
+
+.prose .vk-cmp__pane[data-vk-tone="bad"] pre code [data-highlighted-line-id]::before,
+.prose .vk-cmp__pane[data-vk-tone="bad"] .vk-cmp__pin {
+  background-color: var(--vk-bad);
+}
+
+.prose .vk-cmp__pane[data-vk-tone="good"] pre code [data-highlighted-line-id]::before,
+.prose .vk-cmp__pane[data-vk-tone="good"] .vk-cmp__pin {
+  background-color: var(--vk-ok);
+}
+
+.prose .vk-cmp__notes {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.prose .vk-cmp__notes li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  color: var(--ink);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.prose .vk-cmp__pin {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 999px;
+  background-color: var(--vk-object);
+  color: var(--vk-card);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  transform: translateY(-0.05rem);
+}
+
+.prose .vk-cmp__verdict {
+  padding: 0.85rem 1.25rem 1rem;
+  border-top: 1px solid var(--vk-frame);
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------- predict output */
+
+.prose .vk-pr__body {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.prose .vk-pr__question {
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.prose .vk-pr__options {
+  display: grid;
+  gap: 0.45rem;
+}
+
+@container (min-width: 30rem) {
+  .prose .vk-pr__options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.prose .vk-pr__option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 0.5rem 0.7rem;
+  background-color: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    opacity 150ms ease;
+}
+
+.prose .vk-pr__option:hover {
+  border-color: var(--ink);
+}
+
+.prose .vk-pr__text {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.prose .vk-pr__letter {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 1px solid var(--vk-frame-strong);
+  border-radius: 999px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.prose [data-vk-answered] .vk-pr__option {
+  pointer-events: none;
+}
+
+.prose [data-vk-answered] .vk-pr__option:not([data-vk-mark]) {
+  opacity: 0.55;
+}
+
+.prose .vk-pr__option[data-vk-mark="answer"] {
+  border-color: var(--vk-ok);
+  background-color: color-mix(in srgb, var(--vk-ok) 10%, var(--paper));
+}
+
+.prose .vk-pr__option[data-vk-mark="answer"] .vk-pr__letter {
+  border-color: var(--vk-ok);
+  background-color: var(--vk-ok);
+  color: var(--paper);
+}
+
+.prose .vk-pr__option[data-vk-mark="chosen"] {
+  border-color: var(--vk-bad);
+  background-color: color-mix(in srgb, var(--vk-bad) 8%, var(--paper));
+}
+
+.prose .vk-pr__option[data-vk-mark="chosen"] .vk-pr__letter {
+  border-color: var(--vk-bad);
+  color: var(--vk-bad);
+}
+
+.prose .vk-pr__reveal summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  list-style: none;
+}
+
+.prose .vk-pr__reveal summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose .vk-pr__reveal summary::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 150ms ease;
+}
+
+.prose .vk-pr__reveal[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.prose .vk-pr__reveal summary:hover {
+  color: var(--ink);
+}
+
+.prose [data-vk-answered] .vk-pr__summary-text,
+.prose [data-vk-answered] .vk-pr__reveal summary::after {
+  display: none;
+}
+
+.prose .vk-pr__verdict:empty {
+  display: none;
+}
+
+.prose .vk-pr__verdict {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.prose [data-vk-result="right"] .vk-pr__verdict {
+  color: var(--vk-ok);
+}
+
+.prose [data-vk-result="wrong"] .vk-pr__verdict {
+  color: var(--vk-bad);
+}
+
+.prose .vk-pr__answer {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.7rem;
+  animation: vk-fade 240ms ease-out both;
+}
+
+.prose .vk-pr__why {
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+/* ------------------------------------------- sequence view, state machine */
+
+.prose .vk-seq,
+.prose .vk-sm {
+  padding: 1.1rem 1.1rem 1.05rem;
+}
+
+.prose :is(.vk-seq, .vk-sm) svg {
+  margin: 0 auto;
+  font-family: var(--font-mono);
+}
+
+.prose .vk-seq__head {
+  fill: color-mix(in srgb, var(--vk-object) 6%, var(--vk-card));
+  stroke: color-mix(in srgb, var(--vk-object) 50%, var(--vk-frame));
+}
+
+.prose .vk-seq .vk-seq__name {
+  fill: var(--vk-object);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.prose .vk-seq__life {
+  stroke: var(--vk-frame-strong);
+  stroke-dasharray: 3 4;
+}
+
+.prose .vk-seq__line {
+  fill: none;
+  stroke: var(--vk-wire);
+  stroke-width: 1.4;
+}
+
+.prose .vk-seq__line--dashed {
+  stroke-dasharray: 5 4;
+}
+
+.prose .vk-seq__tip {
+  fill: var(--vk-wire);
+}
+
+.prose .vk-seq__open {
+  fill: none;
+  stroke: var(--vk-wire);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.prose :is(.vk-seq .vk-seq__label, .vk-sm .vk-sm__label) {
+  font-size: 12px;
+  paint-order: stroke;
+  stroke: var(--vk-panel);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.prose .vk-seq .vk-seq__label {
+  fill: var(--ink);
+}
+
+.prose .vk-seq__msg[data-vk-state="current"] :is(.vk-seq__line, .vk-seq__open) {
+  stroke: var(--vk-change);
+  stroke-width: 2;
+}
+
+.prose .vk-seq__msg[data-vk-state="current"] .vk-seq__tip {
+  fill: var(--vk-change);
+}
+
+.prose .vk[data-vk-touched] .vk-seq__msg[data-vk-state="current"] .vk-seq__line:not(.vk-seq__line--dashed) {
+  stroke-dasharray: 1;
+  animation: vk-draw 360ms var(--vk-ease) both;
+}
+
+.prose .vk-sm__box {
+  fill: var(--vk-card);
+  stroke: var(--vk-frame-strong);
+  stroke-width: 1.2;
+  transition:
+    fill 200ms ease,
+    stroke 200ms ease;
+}
+
+.prose .vk-sm .vk-sm__name {
+  fill: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.prose .vk-sm__line {
+  fill: none;
+  stroke: var(--vk-wire);
+  stroke-width: 1.3;
+}
+
+.prose .vk-sm__tip,
+.prose .vk-sm__dot {
+  fill: var(--vk-wire);
+}
+
+.prose .vk-sm .vk-sm__label {
+  fill: var(--muted);
+}
+
+.prose .vk-sm__state[data-vk-lit] .vk-sm__box {
+  fill: color-mix(in srgb, var(--vk-change) 14%, var(--vk-card));
+  stroke: var(--vk-change);
+  stroke-width: 2;
+}
+
+.prose .vk-sm__edge[data-vk-lit] .vk-sm__line {
+  stroke: var(--vk-change);
+  stroke-width: 2;
+}
+
+.prose .vk-sm__edge[data-vk-lit] .vk-sm__tip {
+  fill: var(--vk-change);
+}
+
+.prose .vk-sm .vk-sm__edge[data-vk-lit] .vk-sm__label {
+  fill: var(--ink);
+  font-weight: 700;
+}
+
+/* ----------------------------------------------------------- hash buckets */
+
+.prose .vk-hb {
+  padding: 1rem 1.1rem 1.05rem;
+}
+
+.prose .vk-hb__step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.prose .vk-hb__op {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.7rem;
+}
+
+.prose .vk-hb__expr {
+  font-family: var(--font-mono);
+  border: 1px solid var(--vk-frame-strong);
+  border-radius: 6px;
+  padding: 0.18rem 0.5rem;
+  background-color: var(--vk-card);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.prose .vk-hb__hash {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.prose .vk-hb__table {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--vk-frame);
+  border-radius: 9px;
+  background-color: var(--vk-card);
+}
+
+.prose .vk-hb__bucket {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  align-items: center;
+  min-height: 2.15rem;
+  border-top: 1px solid var(--vk-frame);
+}
+
+.prose .vk-hb__bucket:first-child {
+  border-top: 0;
+}
+
+.prose .vk-hb__bucket[data-vk-probed] {
+  background-color: color-mix(in srgb, var(--vk-change) 9%, transparent);
+}
+
+.prose .vk-hb__index {
+  display: grid;
+  align-self: stretch;
+  place-items: center;
+  border-right: 1px solid var(--vk-frame);
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.prose .vk-hb__bucket[data-vk-probed] .vk-hb__index {
+  color: var(--vk-change);
+  font-weight: 700;
+}
+
+.prose .vk-hb__chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem;
+}
+
+.prose .vk-hb__entry {
+  border: 1px solid color-mix(in srgb, var(--vk-object) 45%, var(--vk-frame));
+  border-radius: 6px;
+  padding: 0.1rem 0.45rem;
+  background-color: color-mix(in srgb, var(--vk-object) 6%, var(--vk-card));
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.prose .vk-hb__entry[data-vk-change="new"] {
+  border-color: var(--vk-change);
+}
+
+.prose [data-vk-play] .vk-hb__entry[data-vk-change="new"] {
+  animation: vk-appear 260ms var(--vk-ease) both;
+}
+
+.prose .vk-hb__entry[data-vk-compared] {
+  outline: 2px solid var(--vk-change);
+  outline-offset: 1px;
+}
+
+.prose .vk-hb__entry[data-vk-stranded] {
+  border-style: dashed;
+  border-color: var(--vk-bad);
+  color: var(--vk-bad);
+}
+
+.prose .vk-hb__link,
+.prose .vk-hb__empty {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.prose .vk-hb__result {
+  margin-left: auto;
+  border-radius: 999px;
+  padding: 0.08rem 0.5rem;
+  background-color: var(--vk-ok);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+}
+
+.prose .vk-hb__result[data-vk-result="missing"] {
+  background-color: var(--vk-bad);
+}
+
+/* -------------------------------------------------------- thread timeline */
+
+.prose .vk-tt {
+  padding: 1rem 1.1rem 1.05rem;
+}
+
+.prose .vk-tt__grid {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--vk-frame);
+  border-radius: 9px;
+  background-color: var(--vk-card);
+}
+
+.prose .vk-tt__row {
+  display: grid;
+  grid-template-columns: 1.9rem repeat(var(--vk-cols), minmax(0, 1fr));
+  align-items: stretch;
+  border-top: 1px solid var(--vk-frame);
+}
+
+.prose .vk-tt__row--head {
+  border-top: 0;
+  background-color: color-mix(in srgb, var(--surface) 60%, transparent);
+}
+
+.prose .vk-tt__row[data-vk-state="current"] {
+  background-color: color-mix(in srgb, var(--vk-change) 8%, transparent);
+}
+
+.prose .vk-tt__time {
+  display: grid;
+  place-items: center;
+  border-right: 1px solid var(--vk-frame);
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.prose .vk-tt__head {
+  padding: 0.45rem 0.6rem;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.prose .vk-tt__head--shared,
+.prose .vk-tt__cell--shared {
+  border-left: 1px solid var(--vk-frame);
+}
+
+.prose .vk-tt__cell {
+  min-width: 0;
+  padding: 0.4rem 0.5rem;
+}
+
+.prose .vk-tt__action {
+  display: grid;
+  gap: 0.15rem;
+  border-left: 2px solid var(--vk-object);
+  padding: 0.1rem 0 0.1rem 0.45rem;
+}
+
+.prose .vk-tt__code {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  overflow-wrap: anywhere;
+}
+
+.prose .vk-tt__note {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.prose .vk-tt__action[data-vk-mark="bad"] {
+  border-left-color: var(--vk-bad);
+}
+
+.prose .vk-tt__action[data-vk-mark="bad"] .vk-tt__note {
+  color: var(--vk-bad);
+}
+
+.prose .vk-tt__action[data-vk-mark="ok"] {
+  border-left-color: var(--vk-ok);
+}
+
+.prose .vk-tt__action[data-vk-mark="wait"] {
+  border-left-style: dashed;
+  border-left-color: var(--faint);
+  opacity: 0.75;
+}
+
+.prose .vk-tt__cell--shared[data-vk-changed] .vk-tt__code {
+  color: var(--vk-change);
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------- keyframes */
+
+@keyframes vk-appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+
+@keyframes vk-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vk-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes vk-flash {
+  from {
+    fill: color-mix(in srgb, var(--vk-change) 45%, transparent);
+  }
+}
+
+@keyframes vk-lose {
+  from {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prose .vk *,
+  .prose .vk *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Without script, and on paper, every step is shown in order: stacked
+   panels flow one after another, staged elements appear, tabs become a
+   stack, and nothing is lit. */
+@media (scripting: none) {
+  .prose .vk__stack > [data-vk-panel],
+  .prose .vk-cmp__pane {
+    grid-area: auto;
+  }
+
+  .prose .vk [data-vk-panel][data-vk-off],
+  .prose .vk-cmp__pane:not([data-vk-shown]),
+  .prose .vk [data-vk-state="future"] {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .prose .vk__controls,
+  .prose .vk-cmp__tabs {
+    display: none;
+  }
+
+  .prose .vk-cmp__pane + .vk-cmp__pane {
+    margin-top: 1rem;
+  }
+
+  .prose .vk__panel + .vk__panel {
+    margin-top: 1.4rem;
+    padding-top: 1.2rem;
+    border-top: 1px dashed var(--vk-frame-strong);
+  }
+}
+
+@media print {
+  .prose .vk__stack > [data-vk-panel],
+  .prose .vk-cmp__pane {
+    grid-area: auto;
+  }
+
+  .prose .vk [data-vk-panel][data-vk-off],
+  .prose .vk-cmp__pane:not([data-vk-shown]),
+  .prose .vk [data-vk-state="future"] {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .prose .vk__controls,
+  .prose .vk-cmp__tabs {
+    display: none;
+  }
+
+  .prose .vk *,
+  .prose .vk *::after {
+    animation: none !important;
+  }
+}
