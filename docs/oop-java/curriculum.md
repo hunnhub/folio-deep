@@ -75,7 +75,7 @@ A reader who finishes lesson 3 already knows where everything sits in lesson 50.
 | 7 | **In the interview** | the question as interviewers ask it, a model answer, the follow-up they ask next | answer ≤ 80 words |
 | 8 | **Check yourself** | quick lesson checks | 3 |
 
-Hard limits, enforced by a lint before any lesson merges:
+Hard limits, enforced by the lesson gate before any lesson merges (the full contract, with the exact skeleton, is [authoring.md](authoring.md)):
 
 - Prose is capped at 900 words per lesson (1,400 for case studies). Code and visual data don't count toward it.
 - Paragraphs run at most 4 sentences. Headings are plain statements.
@@ -753,11 +753,11 @@ Each of these is its own guide, and here it is touched only where OOP design nee
 
 1. **Lock this curriculum.** Deepak reviews it, and changes land here before anything is written.
 2. **Build the visual kit once.** Done (2026-10-10). The nine visuals, their strict validators (a bad block fails the build, nothing is silently dropped), the authoring reference [visual-kit.md](visual-kit.md), the showcase page, and the lesson gate `scripts/check-oop-lessons.mjs`.
-3. **Write three pilot lessons to set the bar:** 03 References (heap view), 19 Static vs dynamic type (dispatch trace), 40 Open/Closed (code compare). Deepak approves them before anything fans out.
-4. **Fan out, one agent per lesson.** Each agent gets its brief from this file, the authoring contract, the three pilots and the cast. Slugs are fixed here, so agents can link forward to lessons that don't exist yet. No lesson merges until it passes these gates:
-   - every `java` block compiles and its printed output matches the lesson (JDK 25 with `--release 21`, and `--release 25` for snippets flagged Java 25). This machine has JDK 17 today, so the gate needs JDK 25 installed;
-   - every visual fence validates with zero dropped items;
-   - word budget and banned-phrase lint;
+3. **Write three pilot lessons to set the bar.** Done (2026-10-10): 03 References (heap view), 19 Static vs dynamic type (dispatch trace), 40 Open/Closed (code compare). With them came the authoring contract, [authoring.md](authoring.md), which holds the lesson skeleton, the Java rules, the brief each lesson agent receives and the reviewer's checklist.
+4. **Fan out, one agent per lesson.** Each agent gets the brief in [authoring.md](authoring.md#brief-for-a-lesson-agent), its lesson brief from this file, the three pilots and the cast. Slugs are fixed here, so agents can link forward to lessons that don't exist yet. No lesson merges until it passes these gates:
+   - every Java program, predict card, heap view and code compare compiles and runs, and its printed output matches the lesson. The lesson gate does this (`scripts/oop-java-runner.mjs`) with `--release 21` on any JDK 21 or newer; this machine has JDK 22 in `~/.jdks`. Snippets flagged `java25` are skipped with a warning until JDK 25 is installed;
+   - every visual fence validates with zero dropped items, and code lines fit their box without scrolling;
+   - the lesson shape, lesson checks, links, word budget and banned-phrase lint;
    - a reviewer agent checks the lesson against its brief and verifies the interview answer;
    - screenshots at 375 px and 1280 px, in light and dark.
 5. **Course chrome:** `tracker.json` generated from this map, a `checklist.json` interview checklist (one tickable line per Asked as), a practice set per part in the existing exercise runner, then flip `status` to public.

@@ -65,6 +65,33 @@ function rehypeWrapTables() {
 }
 
 /**
+ * Mark code blocks titled "Output" (```text title="Output") so CSS can wrap
+ * their lines. A program's output is read, not scanned like code: the end of
+ * an exception message is usually the part that matters. Runs after
+ * rehype-pretty-code, which builds the titled figure.
+ */
+function rehypeOutputBlocks() {
+  return (tree: HastRoot) => {
+    visit(tree, "element", (node: Element) => {
+      // rehype-pretty-code writes its attributes with dashed names.
+      if (node.tagName !== "figure") return;
+      if (!("data-rehype-pretty-code-figure" in (node.properties ?? {}))) return;
+      const title = node.children.find(
+        (child): child is Element =>
+          child.type === "element" &&
+          "data-rehype-pretty-code-title" in (child.properties ?? {})
+      );
+      if (!title) return;
+      const label = title.children
+        .map((child) => (child.type === "text" ? child.value : ""))
+        .join("")
+        .trim();
+      if (label === "Output") node.properties["data-code-output"] = "";
+    });
+  };
+}
+
+/**
  * Turn ```mermaid fences into `<div class="mermaid">` carrying the raw source,
  * so the syntax highlighter leaves them alone and the client can render them as
  * real diagrams after hydration. Runs before rehype-pretty-code.
@@ -1759,6 +1786,7 @@ const processor = unified()
   .use(rehypeRecallReveals)
   .use(rehypeWrapTables)
   .use(rehypePrettyCode, prettyCodeOptions)
+  .use(rehypeOutputBlocks)
   .use(rehypeStringify);
 
 /** Render trusted Markdown (our own content files) to an HTML string. */

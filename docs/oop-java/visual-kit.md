@@ -24,11 +24,12 @@ See every block working at `/learn/oop-java/visual-kit` (a private page: in dev,
 - `title` at most 80 characters. Captions at most **25 words**. At most **8 steps**. If you need more, it is two visuals.
 - One change per step. The caption says what changed and why it matters, not what the reader can already see.
 - No em-dashes anywhere, including code and captions.
-- Code is given as an array of lines (preferred) or one string with `\n`. Indent with spaces. Every snippet must compile and every output shown must be the real output.
+- Code is given as an array of lines (preferred) or one string with `\n`. Indent with spaces. Every snippet must compile and every output shown must be the real output: the lesson gate compiles and runs the code in every `heap-view`, `predict-output` and `code-compare` block (how, and what it borrows from the lesson's programs: [authoring.md](authoring.md#java)).
+- Code lines must fit without scrolling: 48 characters in a `heap-view`, 50 in a two-pane `code-compare`, 84 everywhere else. The gate checks.
 - Colour is automatic and means the same thing everywhere: steel = class or object, teal = interface, gold = what this step changed, green = compiles / reachable / correct, rust = error / garbage / broken. You never choose colours.
 - Use the guide's cast (`Dog`/`Animal`, `Account`, `Point`, `Shape`, `Order`/`Payment`) unless the lesson's brief names others.
 
-Check a lesson before handing it in:
+Check a lesson before handing it in (the full contract is [authoring.md](authoring.md)):
 
 ```bash
 node --import ./scripts/ts-loader.mjs scripts/check-oop-lessons.mjs content/courses/oop-java/06-pass-by-value.md

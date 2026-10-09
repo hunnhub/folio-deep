@@ -2652,6 +2652,15 @@ figure[data-rehype-pretty-code-figure]:hover .code-copy,
   border-radius: 0 0 8px 8px;
 }
 
+/* Program output (```text title="Output") wraps instead of scrolling, with a
+   hanging indent so a wrapped line reads as one line. */
+.prose [data-code-output] pre code [data-line] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-left: calc(1.15rem + 2ch);
+  text-indent: -2ch;
+}
+
 .prose pre {
   background-color: var(--code-bg);
   border: 1px solid var(--code-line);

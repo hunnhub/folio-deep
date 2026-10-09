@@ -1,0 +1,517 @@
+// Runs the Java in OOP guide lessons and checks that every output a lesson
+// shows is what the JDK really prints. Used by check-oop-lessons.mjs.
+//
+// What runs, and how:
+//   ```java title="Name.java"   a program, run exactly as a reader runs it:
+//   ```text title="Output"      `java --source 21 Name.java`. Its output (stdout,
+//                               then stderr) must equal the Output block that
+//                               follows it. Stack-trace "at" lines are compared
+//                               only as far as the block shows them.
+//   predict-output, heap-view   their code is compiled with -g, as an IDE does,
+//                               so NullPointerException messages name variables,
+//                               then run: output / out must equal stdout, and
+//                               every error must appear in what the JDK printed
+//                               (compiler errors included).
+//   code-compare panes          run when they show output; otherwise compiled
+//                               when they are whole classes. A pane may fail to
+//                               compile only if its label or notes say so.
+//
+// Code in a visual may be a whole program, class members plus statements, or
+// bare statements. Bare code gets wrapped in a class and a main method, with
+// java.util.* and java.util.function.* imported, and may use any type the
+// lesson's programs declare; those are added to the file automatically.
+//
+// A program fence may carry the token `java25` in its meta: it is compiled at
+// release 25, or skipped with a warning when the JDK is older.
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { execFile } from "node:child_process";
+
+const BASELINE = 21;
+const TIMEOUT_MS = 15000;
+const POOL = Math.max(2, Math.min(6, os.cpus().length - 1));
+
+/* ---------------------------------------------------------------- the JDK */
+
+/** [major, minor, patch] from the JDK's release file, or null. */
+function versionOf(home) {
+  try {
+    const release = fs.readFileSync(path.join(home, "release"), "utf8");
+    const match = /JAVA_VERSION="(\d+)(?:\.(\d+))?(?:\.(\d+))?/.exec(release);
+    return match ? [Number(match[1]), Number(match[2] ?? 0), Number(match[3] ?? 0)] : null;
+  } catch {
+    return null;
+  }
+}
+
+function newer(a, b) {
+  for (let i = 0; i < 3; i += 1) if (a[i] !== b[i]) return a[i] > b[i];
+  return false;
+}
+
+function childDirs(dir) {
+  try {
+    return fs
+      .readdirSync(dir, { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => path.join(dir, d.name));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * The JDK to use: OOP_JDK if set, otherwise the newest JDK found in the usual
+ * places (JAVA_HOME, IntelliJ's ~/.jdks, the standard install folders).
+ */
+export function findJdk() {
+  if (process.env.OOP_JDK) {
+    const home = process.env.OOP_JDK;
+    return { home, version: versionOf(home)?.[0] ?? 0 };
+  }
+  const roots = [
+    path.join(os.homedir(), ".jdks"),
+    "C:/Program Files/Java",
+    "C:/Program Files/Microsoft",
+    "C:/Program Files/Eclipse Adoptium",
+    "C:/Program Files/Amazon Corretto",
+    "C:/Program Files/Zulu",
+    "/usr/lib/jvm",
+    "/Library/Java/JavaVirtualMachines",
+  ];
+  const homes = [
+    process.env.JAVA_HOME,
+    ...roots.flatMap(childDirs),
+    ...childDirs("/Library/Java/JavaVirtualMachines").map((d) => path.join(d, "Contents", "Home")),
+  ].filter(Boolean);
+  let best = null;
+  for (const home of homes) {
+    const full = versionOf(home);
+    if (full && (!best || newer(full, best.full))) best = { home, full };
+  }
+  return best && { home: best.home, version: best.full[0] };
+}
+
+function tool(jdk, name) {
+  return path.join(jdk.home, "bin", process.platform === "win32" ? `${name}.exe` : name);
+}
+
+function exec(file, args, cwd) {
+  return new Promise((resolve) => {
+    execFile(
+      file,
+      args,
+      { cwd, timeout: TIMEOUT_MS, maxBuffer: 4 * 1024 * 1024, windowsHide: true, encoding: "utf8" },
+      (error, stdout, stderr) => {
+        resolve({
+          code: error ? (typeof error.code === "number" ? error.code : 1) : 0,
+          timedOut: Boolean(error && error.killed),
+          stdout: stdout ?? "",
+          stderr: stderr ?? "",
+        });
+      }
+    );
+  });
+}
+
+const ENCODING = ["-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8"];
+
+/* ------------------------------------------------------- reading lessons */
+
+function fencesOf(raw) {
+  const lines = raw.split("\n");
+  const fences = [];
+  for (let i = 0; i < lines.length; i += 1) {
+    const open = /^```(\S*)[ \t]*(.*)$/.exec(lines[i]);
+    if (!open) continue;
+    let j = i + 1;
+    while (j < lines.length && !/^```[ \t]*$/.test(lines[j])) j += 1;
+    fences.push({
+      lang: open[1],
+      meta: open[2],
+      body: lines.slice(i + 1, j).join("\n"),
+      line: i + 1,
+      end: j + 1,
+      gapAfter: (next) => lines.slice(j + 1, next.line - 1).every((l) => !l.trim()),
+    });
+    i = j;
+  }
+  return fences;
+}
+
+function titleOf(fence) {
+  return /title="([^"]+)"/.exec(fence.meta)?.[1];
+}
+
+const TYPE_START =
+  /^(?:(?:public|abstract|final|sealed|non-sealed|strictfp)\s+)*(?:class|interface|enum|record|@interface)\s+([A-Z]\w*)/;
+const MEMBER_START = /^(?:public|private|protected|static|abstract|synchronized|native|default)\b/;
+const METHOD_HEADER =
+  /^(?!(?:new|return|if|for|while|switch|try|catch|else|do|throw|synchronized|yield|case)\b)[\w<>[\],.? ]+\s+\w+\s*\([^;]*\)\s*(?:throws\s+[\w.,\s]+)?\{\s*$/;
+const IMPORT = /^import\s+(?:static\s+)?[\w.]+(?:\.\*)?\s*;\s*$/;
+
+function braceDepth(line) {
+  const stripped = line.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\/.*$/g, "");
+  let depth = 0;
+  for (const ch of stripped) {
+    if (ch === "{") depth += 1;
+    else if (ch === "}") depth -= 1;
+  }
+  return depth;
+}
+
+/** Consume a block that starts at `i`: one line if it balances, else up to a lone `}` at column 0. */
+function blockEnd(lines, i) {
+  if (braceDepth(lines[i]) <= 0 && !/\{\s*$/.test(lines[i])) return i;
+  let j = i + 1;
+  while (j < lines.length && lines[j] !== "}") j += 1;
+  return Math.min(j, lines.length - 1);
+}
+
+/**
+ * Split Java code into imports, top-level types, class members and loose
+ * statements, so a fragment can be wrapped into something that compiles.
+ */
+function shape(code) {
+  const lines = code.replace(/\r\n?/g, "\n").split("\n");
+  const imports = [];
+  const types = [];
+  const members = [];
+  const statements = [];
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+    if (!line.trim()) continue;
+    if (IMPORT.test(line)) {
+      imports.push(line.trim());
+      continue;
+    }
+    const type = TYPE_START.exec(line);
+    if (type) {
+      const end = blockEnd(lines, i);
+      const source = lines.slice(i, end + 1).join("\n");
+      types.push({ name: type[1], source, hasMain: /\bstatic\s+void\s+main\s*\(/.test(source), isPublic: /^public\s/.test(line) });
+      i = end;
+      continue;
+    }
+    if (/^\S/.test(line) && (MEMBER_START.test(line) || METHOD_HEADER.test(line))) {
+      const end = /;\s*$/.test(line) ? i : blockEnd(lines, i);
+      members.push(lines.slice(i, end + 1).join("\n"));
+      i = end;
+      continue;
+    }
+    statements.push(line);
+  }
+  return { imports, types, members, statements };
+}
+
+function indent(text, by) {
+  return text
+    .split("\n")
+    .map((l) => (l.trim() ? " ".repeat(by) + l : l))
+    .join("\n");
+}
+
+/** Types the lesson's programs declare, for fragments to borrow. */
+function lessonTypesOf(programs) {
+  const types = new Map();
+  const imports = new Set();
+  for (const program of programs) {
+    const parts = shape(program.body);
+    parts.imports.forEach((i) => imports.add(i));
+    for (const type of parts.types) {
+      const source = type.source.replace(/^public\s+/, "");
+      const known = types.get(type.name);
+      if (!known) types.set(type.name, { source, ambiguous: false });
+      else if (known.source !== source) known.ambiguous = true;
+    }
+  }
+  return { types, imports };
+}
+
+/** Code with string literals and comments blanked, for spotting type names. */
+function codeOnly(text) {
+  return text
+    .replace(/\/\*[\s\S]*?\*\//g, " ")
+    .replace(/"""[\s\S]*?"""/g, '""')
+    .replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g, '""')
+    .replace(/\/\/.*$/gm, " ");
+}
+
+function borrow(text, declared, lesson) {
+  const picked = new Map();
+  let haystack = codeOnly(text);
+  for (let changed = true; changed; ) {
+    changed = false;
+    for (const [name, def] of lesson.types) {
+      if (declared.has(name) || picked.has(name)) continue;
+      if (!new RegExp(`\\b${name}\\b`).test(haystack)) continue;
+      if (def.ambiguous) {
+        return { error: `uses ${name}, which this lesson's programs declare in two different ways. Make this block a whole program.` };
+      }
+      picked.set(name, def.source);
+      haystack += `\n${codeOnly(def.source)}`;
+      changed = true;
+    }
+  }
+  return { sources: [...picked.values()] };
+}
+
+/**
+ * Turn the code of a visual into a compilable file. Returns the file name,
+ * its source and the class to run (null when there is no main to run).
+ */
+function compilationUnit(code, lesson) {
+  const parts = shape(code);
+  if (parts.types.length > 0) {
+    if (parts.members.length > 0 || parts.statements.length > 0) {
+      return { error: "mixes top-level classes with loose methods or statements. Put them inside a class." };
+    }
+    const declared = new Set(parts.types.map((t) => t.name));
+    const extra = borrow(code, declared, lesson);
+    if (extra.error) return extra;
+    const main = parts.types.find((t) => t.hasMain);
+    const named = parts.types.find((t) => t.isPublic) ?? main ?? parts.types[0];
+    const source = [...parts.imports, "", ...parts.types.map((t) => t.source), ...extra.sources].join("\n\n");
+    return { file: `${named.name}.java`, source, mainClass: main?.name ?? null };
+  }
+
+  const hasMain = parts.members.some((m) => /\bstatic\s+void\s+main\s*\(/.test(m));
+  if (hasMain && parts.statements.length > 0) {
+    return { error: "has statements outside main(). Move them into main." };
+  }
+  const body = [...parts.members];
+  if (!hasMain) {
+    body.push(
+      `public static void main(String[] args) throws Exception {\n${indent(parts.statements.join("\n"), 4)}\n}`
+    );
+  }
+  const wrapper = `class Snippet {\n${indent(body.join("\n\n"), 4)}\n}`;
+  const extra = borrow(wrapper, new Set(["Snippet"]), lesson);
+  if (extra.error) return extra;
+  const imports = new Set(["import java.util.*;", "import java.util.function.*;", ...lesson.imports, ...parts.imports]);
+  const source = [[...imports].join("\n"), wrapper, ...extra.sources].join("\n\n");
+  return { file: "Snippet.java", source, mainClass: "Snippet" };
+}
+
+/* ------------------------------------------------------------- comparing */
+
+function normalize(text) {
+  return text
+    .replace(/\r\n?/g, "\n")
+    .replace(/\t/g, "    ")
+    .split("\n")
+    .map((l) => l.replace(/\s+$/, ""))
+    .join("\n")
+    .replace(/^\n+|\n+$/g, "");
+}
+
+const TRACE = /^\s+(?:at |\.\.\. \d+ more)/;
+
+function lines(text) {
+  const clean = normalize(text);
+  return clean ? clean.split("\n") : [];
+}
+
+/** Expected output vs what ran. Trace lines count only as far as expected shows them. */
+function sameOutput(expected, actual) {
+  const want = lines(expected);
+  const shown = want.filter((l) => TRACE.test(l)).length;
+  let seen = 0;
+  const got = lines(actual).filter((l) => !TRACE.test(l) || (seen += 1) <= shown);
+  if (want.join("\n") === got.join("\n")) return null;
+  return describeDiff(want, got);
+}
+
+function describeDiff(want, got) {
+  let i = 0;
+  while (i < want.length && i < got.length && want[i] === got[i]) i += 1;
+  const show = (l) => (l === undefined ? "(nothing)" : JSON.stringify(l));
+  return [
+    `output differs at line ${i + 1}: the lesson shows ${show(want[i])}, Java printed ${show(got[i])}`,
+    "  Java printed:",
+    ...(got.length ? got : ["(nothing)"]).map((l) => `    ${l}`),
+  ].join("\n");
+}
+
+/* --------------------------------------------------------------- running */
+
+let scratchRoot = null;
+let scratchCount = 0;
+
+function scratchDir() {
+  if (!scratchRoot) scratchRoot = fs.mkdtempSync(path.join(os.tmpdir(), "oop-java-"));
+  const dir = path.join(scratchRoot, String((scratchCount += 1)));
+  fs.mkdirSync(dir, { recursive: true });
+  return dir;
+}
+
+async function runProgram(jdk, release, name, code) {
+  const dir = scratchDir();
+  fs.writeFileSync(path.join(dir, name), code, "utf8");
+  return exec(tool(jdk, "java"), [...ENCODING, "--source", String(release), name], dir);
+}
+
+async function compileAndRun(jdk, release, unit, { run }) {
+  const dir = scratchDir();
+  fs.writeFileSync(path.join(dir, unit.file), unit.source, "utf8");
+  const compiled = await exec(
+    tool(jdk, "javac"),
+    ["--release", String(release), "-g", "-encoding", "UTF-8", "-Xlint:none", "-d", "out", unit.file],
+    dir
+  );
+  if (compiled.code !== 0 || !run || !unit.mainClass) return { compiled, ran: null };
+  const ran = await exec(tool(jdk, "java"), [...ENCODING, "-cp", "out", unit.mainClass], dir);
+  return { compiled, ran };
+}
+
+function codeOf(value) {
+  if (Array.isArray(value)) return value.join("\n");
+  return typeof value === "string" ? value : "";
+}
+
+/** Compare a visual's claimed output and errors with a compile-and-run result. */
+function judgeVisual({ compiled, ran }, out, errors) {
+  if (compiled.code !== 0) {
+    const missing = errors.filter((e) => !compiled.stderr.includes(e));
+    if (errors.length === 0 || missing.length > 0) {
+      return `does not compile:\n${indent(normalize(compiled.stderr), 4)}`;
+    }
+    if (out.length > 0) return "shows output, but the code does not compile, so nothing can print";
+    return null;
+  }
+  if (!ran) return null;
+  if (ran.timedOut) return "timed out while running";
+  const stdout = lines(ran.stdout);
+  if (stdout.join("\n") !== out.join("\n")) return describeDiff(out, stdout);
+  if (errors.length === 0 && (ran.code !== 0 || normalize(ran.stderr))) {
+    return `threw, but the block shows no error:\n${indent(normalize(ran.stderr), 4)}`;
+  }
+  const missing = errors.filter((e) => !ran.stderr.includes(e));
+  if (missing.length > 0) {
+    return `error ${JSON.stringify(missing[0])} is not what Java printed:\n${indent(normalize(ran.stderr) || "(nothing on stderr)", 4)}`;
+  }
+  return null;
+}
+
+async function pool(tasks) {
+  const results = [];
+  let next = 0;
+  async function worker() {
+    while (next < tasks.length) {
+      const index = next;
+      next += 1;
+      results[index] = await tasks[index]();
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(POOL, tasks.length) }, worker));
+  return results;
+}
+
+/**
+ * Check every Java claim in the given lessons. Returns problems as
+ * { file, line, message } plus non-fatal warnings.
+ */
+export async function checkLessonJava(files, jdk) {
+  const problems = [];
+  const warnings = [];
+  const release = Math.min(BASELINE, jdk.version);
+  const tasks = [];
+
+  for (const file of files) {
+    const raw = fs.readFileSync(file, "utf8").replace(/\r\n?/g, "\n");
+    const fences = fencesOf(raw);
+    const programs = fences.filter((f) => f.lang === "java" && titleOf(f)?.endsWith(".java"));
+    const lesson = lessonTypesOf(programs);
+    const fail = (line, message) => problems.push({ file, line, message });
+
+    for (const program of programs) {
+      const index = fences.indexOf(program);
+      const next = fences[index + 1];
+      const output = next && next.lang === "text" && titleOf(next) === "Output" && program.gapAfter(next) ? next : null;
+      const name = titleOf(program);
+      const wantsRelease = /\bjava25\b/.test(program.meta) ? 25 : release;
+      if (wantsRelease > jdk.version) {
+        warnings.push(`${file}:${program.line}  ${name} needs JDK ${wantsRelease}; this JDK is ${jdk.version}, so it was not run`);
+        continue;
+      }
+      if (!output) {
+        fail(program.line, `${name} needs an Output block (\`\`\`text title="Output") right after it`);
+        continue;
+      }
+      tasks.push(async () => {
+        const result = await runProgram(jdk, wantsRelease, name, program.body);
+        if (result.timedOut) return fail(program.line, `${name} timed out`);
+        const printed = [normalize(result.stdout), normalize(result.stderr)].filter(Boolean).join("\n");
+        const diff = sameOutput(output.body, printed);
+        if (diff) fail(output.line, `${name}: ${diff}`);
+      });
+    }
+
+    for (const fence of fences) {
+      if (!["predict-output", "heap-view", "code-compare"].includes(fence.lang)) continue;
+      let spec;
+      try {
+        spec = JSON.parse(fence.body);
+      } catch {
+        continue; // the visual kit validator reports bad JSON
+      }
+      const label = `${fence.lang} at line ${fence.line}`;
+
+      if (fence.lang === "predict-output" || fence.lang === "heap-view") {
+        const unit = compilationUnit(codeOf(spec.code), lesson);
+        if (unit.error) {
+          fail(fence.line, `${label} ${unit.error}`);
+          continue;
+        }
+        const steps = Array.isArray(spec.steps) ? spec.steps : [];
+        const out =
+          fence.lang === "predict-output"
+            ? (spec.output ?? []).map(String)
+            : steps.flatMap((s) => (Array.isArray(s.out) ? s.out.map(String) : []));
+        const errors =
+          fence.lang === "predict-output"
+            ? [spec.error].filter(Boolean)
+            : steps.map((s) => s.error).filter(Boolean);
+        tasks.push(async () => {
+          const problem = judgeVisual(await compileAndRun(jdk, release, unit, { run: true }), out, errors);
+          if (problem) fail(fence.line, `${label} ${problem}`);
+        });
+        continue;
+      }
+
+      (Array.isArray(spec.panes) ? spec.panes : []).forEach((pane, p) => {
+        const code = codeOf(pane.code);
+        const parts = shape(code);
+        const output = Array.isArray(pane.output) ? pane.output.map(String) : null;
+        if (!output && parts.types.length === 0) return; // a fragment that claims nothing
+        const unit = compilationUnit(code, lesson);
+        const where = `${label}, pane ${p + 1} ("${pane.label}")`;
+        if (unit.error) {
+          fail(fence.line, `${where} ${unit.error}`);
+          return;
+        }
+        const saysBroken = [pane.label, ...(pane.notes ?? []).map((n) => n.text)].some((t) => /compile/i.test(String(t)));
+        tasks.push(async () => {
+          const result = await compileAndRun(jdk, release, unit, { run: Boolean(output) });
+          if (result.compiled.code !== 0) {
+            if (!saysBroken) fail(fence.line, `${where} does not compile:\n${indent(normalize(result.compiled.stderr), 4)}`);
+            return;
+          }
+          if (output) {
+            const problem = judgeVisual(result, output, []);
+            if (problem) fail(fence.line, `${where} ${problem}`);
+          }
+        });
+      });
+    }
+  }
+
+  await pool(tasks);
+  if (scratchRoot) {
+    fs.rmSync(scratchRoot, { recursive: true, force: true });
+    scratchRoot = null;
+  }
+  problems.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
+  return { problems, warnings, release };
+}

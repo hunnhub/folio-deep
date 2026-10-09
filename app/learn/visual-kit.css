@@ -79,8 +79,11 @@
   content: none;
 }
 
-/* == and = must look different in a lesson about ==, so no ligatures. */
-.prose .vk :where(pre, code, svg, [class*="__expr"], [class*="__sig"], [class*="__code"], [class*="__text"]) {
+/* == and = must look different in a lesson about ==, so no ligatures. The
+   same goes for every code block on a page that uses the kit: a learner
+   should see -> and != as they type them, not as one arrow or ≠ glyph. */
+.prose .vk :where(pre, code, svg, [class*="__expr"], [class*="__sig"], [class*="__code"], [class*="__text"]),
+.prose:has(.vk) :where(pre, code) {
   font-variant-ligatures: none;
   font-feature-settings: "liga" 0, "calt" 0;
 }
