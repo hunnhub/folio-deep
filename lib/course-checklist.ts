@@ -18,6 +18,12 @@ export type ChecklistItem = {
   href?: string;
   /** Official sub-points the requirement spells out. */
   covers: string[];
+  /**
+   * Set when href points at a lesson of this guide: false while that lesson
+   * is not written yet (no file, or still a draft), so a guide that is being
+   * built can show how far along it is.
+   */
+  written?: boolean;
 };
 
 export type ChecklistSection = {
@@ -160,6 +166,53 @@ export function countChecklistItems(checklist: GuideChecklist): number {
   );
 }
 
+/**
+ * How many lines link to a lesson of this guide, and how many of those lessons
+ * are written. `linked` is 0 for a checklist that never points at its lessons.
+ */
+export function countWrittenItems(checklist: GuideChecklist): {
+  written: number;
+  linked: number;
+} {
+  let written = 0;
+  let linked = 0;
+  for (const part of checklist.parts) {
+    for (const section of part.sections) {
+      for (const item of section.items) {
+        if (item.written === undefined) continue;
+        linked += 1;
+        if (item.written) written += 1;
+      }
+    }
+  }
+  return { written, linked };
+}
+
+/** Whether the lesson an href points at exists in this guide and is not a draft. */
+function lessonWritten(courseSlug: string, href: string): boolean | undefined {
+  const match = /^\/learn\/([^/?#]+)\/([^/?#]+)/.exec(href);
+  if (!match || match[1] !== courseSlug) return undefined;
+  const file = path.join(COURSES_DIR, courseSlug, `${match[2]}.md`);
+  if (!fs.existsSync(file)) return false;
+  const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(fs.readFileSync(file, "utf8"))?.[1] ?? "";
+  return !/^draft:\s*true\s*$/m.test(frontmatter);
+}
+
+function withWrittenStatus(courseSlug: string, checklist: GuideChecklist): GuideChecklist {
+  return {
+    ...checklist,
+    parts: checklist.parts.map((part) => ({
+      ...part,
+      sections: part.sections.map((section) => ({
+        ...section,
+        items: section.items.map((item) =>
+          item.href ? { ...item, written: lessonWritten(courseSlug, item.href) } : item
+        ),
+      })),
+    })),
+  };
+}
+
 export function getCourseChecklist(courseSlug: string): GuideChecklist | null {
   if (!/^[a-z0-9][a-z0-9-]*$/i.test(courseSlug)) return null;
 
@@ -167,7 +220,8 @@ export function getCourseChecklist(courseSlug: string): GuideChecklist | null {
   if (!fs.existsSync(file)) return null;
 
   try {
-    return normalizeChecklist(JSON.parse(fs.readFileSync(file, "utf8")));
+    const checklist = normalizeChecklist(JSON.parse(fs.readFileSync(file, "utf8")));
+    return checklist ? withWrittenStatus(courseSlug, checklist) : null;
   } catch {
     return null;
   }

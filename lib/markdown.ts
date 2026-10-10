@@ -64,29 +64,185 @@ function rehypeWrapTables() {
   };
 }
 
+/** The title of a rehype-pretty-code figure, or null for an untitled block. */
+function codeFigureTitle(node: ElementContent): string | null {
+  // rehype-pretty-code writes its attributes with dashed names.
+  if (node.type !== "element" || node.tagName !== "figure") return null;
+  if (!("data-rehype-pretty-code-figure" in (node.properties ?? {}))) return null;
+  const title = node.children.find(
+    (child): child is Element =>
+      child.type === "element" &&
+      "data-rehype-pretty-code-title" in (child.properties ?? {})
+  );
+  if (!title) return null;
+  return title.children
+    .map((child) => (child.type === "text" ? child.value : ""))
+    .join("")
+    .trim();
+}
+
 /**
- * Mark code blocks titled "Output" (```text title="Output") so CSS can wrap
- * their lines. A program's output is read, not scanned like code: the end of
- * an exception message is usually the part that matters. Runs after
- * rehype-pretty-code, which builds the titled figure.
+ * Give titled code blocks their role, read from the title:
+ *   "Output"        a program's output; its lines wrap, because the end of an
+ *                   exception message is usually the part that matters
+ *   "Bad: ..."      an example of what not to do, with a rust header
+ *   "Good: ..."     the better version, with a green header
+ * Runs after rehype-pretty-code, which builds the titled figure.
  */
-function rehypeOutputBlocks() {
+function rehypeCodeFigures() {
   return (tree: HastRoot) => {
     visit(tree, "element", (node: Element) => {
-      // rehype-pretty-code writes its attributes with dashed names.
-      if (node.tagName !== "figure") return;
-      if (!("data-rehype-pretty-code-figure" in (node.properties ?? {}))) return;
-      const title = node.children.find(
-        (child): child is Element =>
-          child.type === "element" &&
-          "data-rehype-pretty-code-title" in (child.properties ?? {})
+      const title = codeFigureTitle(node);
+      if (title === null) return;
+      if (title === "Output") node.properties["data-code-output"] = "";
+      else if (/^Bad:/.test(title)) node.properties["data-code-tone"] = "bad";
+      else if (/^Good:/.test(title)) node.properties["data-code-tone"] = "good";
+    });
+  };
+}
+
+const FILE_NAME = /^[\w$.-]+\.[a-z]{1,6}$/i;
+
+/**
+ * Consecutive code blocks titled with file names (```java title="Account.java"
+ * followed directly by ```java title="Bank.java") become one block with a tab
+ * per file, the way a multi-file example reads in an IDE. Without script every
+ * file shows in turn with its own title; components/code-tabs.tsx makes the
+ * tabs work. Runs after rehype-pretty-code.
+ */
+function rehypeCodeTabs() {
+  let count = 0;
+  const isGap = (node: ElementContent) => node.type === "text" && !node.value.trim();
+
+  const group = (parent: { children: ElementContent[] }) => {
+    const out: ElementContent[] = [];
+    const children = parent.children;
+    for (let i = 0; i < children.length; i += 1) {
+      const title = codeFigureTitle(children[i]);
+      if (title === null || !FILE_NAME.test(title)) {
+        out.push(children[i]);
+        continue;
+      }
+      const run: { title: string; figure: Element }[] = [{ title, figure: children[i] as Element }];
+      let j = i + 1;
+      while (j < children.length) {
+        let k = j;
+        while (k < children.length && isGap(children[k])) k += 1;
+        const next = k < children.length ? codeFigureTitle(children[k]) : null;
+        if (next === null || !FILE_NAME.test(next)) break;
+        run.push({ title: next, figure: children[k] as Element });
+        j = k + 1;
+      }
+      if (run.length < 2) {
+        out.push(children[i]);
+        continue;
+      }
+      const id = `code-tabs-${(count += 1)}`;
+      out.push(
+        element("div", { className: ["code-tabs"], "data-code-tabs": "" }, [
+          element(
+            "div",
+            { className: ["code-tabs__bar"], role: "tablist", "aria-label": "Files" },
+            run.map((file, f) =>
+              element(
+                "button",
+                {
+                  type: "button",
+                  role: "tab",
+                  className: ["code-tabs__tab"],
+                  id: `${id}-tab-${f}`,
+                  "aria-controls": `${id}-panel-${f}`,
+                  "aria-selected": f === 0 ? "true" : "false",
+                  tabIndex: f === 0 ? 0 : -1,
+                  "data-code-tab": String(f),
+                },
+                [text(file.title)]
+              )
+            )
+          ),
+          ...run.map((file, f) =>
+            element(
+              "div",
+              {
+                className: ["code-tabs__panel"],
+                role: "tabpanel",
+                id: `${id}-panel-${f}`,
+                "aria-labelledby": `${id}-tab-${f}`,
+                "data-code-panel": String(f),
+              },
+              [file.figure]
+            )
+          ),
+        ])
       );
-      if (!title) return;
-      const label = title.children
-        .map((child) => (child.type === "text" ? child.value : ""))
-        .join("")
-        .trim();
-      if (label === "Output") node.properties["data-code-output"] = "";
+      i = j - 1;
+    }
+    parent.children = out;
+    for (const child of out) {
+      if (child.type === "element" && child.tagName !== "pre" && child.tagName !== "figure") group(child);
+    }
+  };
+
+  return (tree: HastRoot) => {
+    count = 0;
+    group(tree as unknown as { children: ElementContent[] });
+  };
+}
+
+const CALLOUTS = {
+  IDEA: "The idea",
+  TIP: "Tip",
+  NOTE: "Note",
+  WARNING: "Watch out",
+  INTERVIEW: "In the interview",
+} as const;
+
+type CalloutKind = keyof typeof CALLOUTS;
+
+const CALLOUT_ICONS: Record<CalloutKind, string> = {
+  IDEA: "M8 1.5c.6 3.3 2.2 5 6.5 6.5-4.3 1.5-5.9 3.2-6.5 6.5-.6-3.3-2.2-5-6.5-6.5 4.3-1.5 5.9-3.2 6.5-6.5Z",
+  TIP: "M6 13.2h4M6.6 14.9h2.8M8 1.4a4.6 4.6 0 0 0-2.8 8.2c.5.4.8 1 .8 1.6v.4h4v-.4c0-.6.3-1.2.8-1.6A4.6 4.6 0 0 0 8 1.4Z",
+  NOTE: "M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM8 7.2v4M8 4.7v.1",
+  WARNING: "M8 1.9 14.7 13.6H1.3L8 1.9ZM8 6.3v3.4M8 11.7v.1",
+  INTERVIEW: "M2.3 3h11.4v7.6H8.2l-3.4 2.6v-2.6H2.3V3Z",
+};
+
+/**
+ * GitHub-style alerts as callouts: a blockquote that starts with `[!TIP]`
+ * (or IDEA, NOTE, WARNING, INTERVIEW) becomes a tinted panel with an icon and
+ * a label. Any other blockquote stays a quote.
+ */
+function rehypeCallouts() {
+  return (tree: HastRoot) => {
+    visit(tree, "element", (node: Element, index, parent) => {
+      if (node.tagName !== "blockquote" || !parent || typeof index !== "number") return;
+      const first = node.children.find((child): child is Element => child.type === "element");
+      if (!first || first.tagName !== "p") return;
+      const lead = first.children[0];
+      if (!lead || lead.type !== "text") return;
+      const match = /^\[!([A-Z]+)\][ \t]*(?:\r?\n)?/.exec(lead.value);
+      if (!match || !(match[1] in CALLOUTS)) return;
+      const kind = match[1] as CalloutKind;
+
+      lead.value = lead.value.slice(match[0].length);
+      if (!lead.value) first.children.shift();
+      const body = node.children.filter(
+        (child) => !(child === first && first.children.length === 0)
+      );
+      const icon = element(
+        "svg",
+        { viewBox: "0 0 16 16", "aria-hidden": "true", focusable: "false" },
+        [element("path", { d: CALLOUT_ICONS[kind] })]
+      );
+      parent.children[index] = element(
+        "aside",
+        {
+          className: ["callout", `callout--${kind.toLowerCase()}`],
+          role: "note",
+          "aria-label": CALLOUTS[kind],
+        },
+        [element("p", { className: ["callout__label"] }, [icon, text(CALLOUTS[kind])]), ...body]
+      );
     });
   };
 }
@@ -1785,8 +1941,10 @@ const processor = unified()
   .use(rehypeInlineLearnAssets)
   .use(rehypeRecallReveals)
   .use(rehypeWrapTables)
+  .use(rehypeCallouts)
   .use(rehypePrettyCode, prettyCodeOptions)
-  .use(rehypeOutputBlocks)
+  .use(rehypeCodeFigures)
+  .use(rehypeCodeTabs)
   .use(rehypeStringify);
 
 /** Render trusted Markdown (our own content files) to an HTML string. */

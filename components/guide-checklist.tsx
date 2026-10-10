@@ -138,6 +138,19 @@ export function GuideChecklist({ checklist }: { checklist: GuideChecklist }) {
   const done = allIds.filter((id) => isComplete(id)).length;
   const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
+  // Lines that link to a lesson of this guide carry `written`; a guide still
+  // being built shows how many of those lessons exist yet.
+  const writing = useMemo(() => {
+    const items = checklist.parts.flatMap((part) =>
+      part.sections.flatMap((section) => section.items)
+    );
+    const linked = items.filter((item) => item.written !== undefined);
+    return {
+      linked: linked.length,
+      written: linked.filter((item) => item.written).length,
+    };
+  }, [checklist]);
+
   const filtering = filter !== "all";
   const collapsedNow =
     collapsedWhileFiltering.filter === filter
@@ -284,6 +297,27 @@ export function GuideChecklist({ checklist }: { checklist: GuideChecklist }) {
                 : `${total - done} left to cover`
               : `${total} ${itemNoun}s`}
           </p>
+          {writing.linked > 0 && writing.written < writing.linked && (
+            <div className="mt-4">
+              <div className="label flex items-center justify-between text-[0.62rem]">
+                <span>Written so far</span>
+                <span className="font-mono text-ink">
+                  {writing.written}/{writing.linked}
+                </span>
+              </div>
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
+                <div
+                  className="h-full rounded-full bg-ink/40"
+                  style={{
+                    width: `${Math.round((writing.written / writing.linked) * 100)}%`,
+                  }}
+                />
+              </div>
+              <p className="mt-2 font-mono text-[0.66rem] text-faint">
+                {writing.linked - writing.written} {itemNoun}s still to write
+              </p>
+            </div>
+          )}
         </div>
       </div>
 
@@ -522,7 +556,12 @@ export function GuideChecklist({ checklist }: { checklist: GuideChecklist }) {
                                       </span>
                                     </button>
 
-                                    {item.href && (
+                                    {item.href && item.written === false && (
+                                      <p className="-mt-1 mb-2 ml-[1.8rem] font-mono text-[0.62rem] uppercase tracking-[0.08em] text-faint">
+                                        Not written yet
+                                      </p>
+                                    )}
+                                    {item.href && item.written !== false && (
                                       <Link
                                         href={item.href}
                                         className="group -mt-1 mb-2 ml-[1.8rem] inline-flex items-center gap-1.5 text-xs text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"

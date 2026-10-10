@@ -5,108 +5,152 @@ section: "Design Principles"
 order: 40
 ---
 
-Finance wants crypto payments by Friday. In this codebase every payment rule lives in a `switch` on the payment type: the fee in `Checkout`, the receipt label in `Receipts`. Adding one type means editing each of those switches and retesting code that worked yesterday. Miss one and nothing complains until a crypto customer reaches it.
+Imagine you look after a checkout system. It accepts card and UPI payments, the code works, and it has been tested. Then finance asks for crypto payments by Friday. How much of your working, tested code do you have to open up and change to add one payment type?
 
-> **The idea:** add new behaviour by adding new code, not by editing code that already works, which means the part that changes often belongs behind an abstraction.
+The Open/Closed Principle is about making the answer "almost none". It is the O in SOLID, and it is one of the principles interviewers lean on most, because it shows whether you design for change or only for today.
 
-## See it
+> [!IDEA]
+> Add new behaviour by adding new code, not by editing code that already works.
 
-The same feature added to two designs. The pins mark every line that adding crypto touched.
+## What "open" and "closed" mean
 
-```code-compare
-{
-  "title": "Adding crypto: three edits, or one new class",
-  "panes": [
-    {
-      "label": "Switch on type",
-      "tone": "bad",
-      "code": [
-        "enum Method { CARD, UPI, CRYPTO }",
-        "",
-        "class Checkout {",
-        "    long fee(Method m, long amount) {",
-        "        switch (m) {",
-        "            case CARD:   return amount * 2 / 100;",
-        "            case UPI:    return 0;",
-        "            case CRYPTO: return amount / 100 + 5;",
-        "            default: throw new AssertionError(m);",
-        "        }",
-        "    }",
-        "}",
-        "",
-        "class Receipts {",
-        "    String label(Method m) {",
-        "        switch (m) {",
-        "            case CARD:   return \"Card\";",
-        "            case UPI:    return \"UPI\";",
-        "            case CRYPTO: return \"Crypto\";",
-        "            default: throw new AssertionError(m);",
-        "        }",
-        "    }",
-        "}"
-      ],
-      "notes": [
-        { "line": 1, "text": "Edit 1: a new constant." },
-        { "line": 8, "text": "Edit 2: a new case inside a method that already worked and was tested." },
-        { "line": 19, "text": "Edit 3: the same again in another class. Forget it and crypto throws at run time." }
-      ]
-    },
-    {
-      "label": "One class per type",
-      "tone": "good",
-      "code": [
-        "interface Payment {",
-        "    long fee(long amount);",
-        "    String label();",
-        "}",
-        "",
-        "class Card implements Payment {",
-        "    public long fee(long amount) {",
-        "        return amount * 2 / 100;",
-        "    }",
-        "    public String label() { return \"Card\"; }",
-        "}",
-        "",
-        "class Upi implements Payment {",
-        "    public long fee(long amount) {",
-        "        return 0;",
-        "    }",
-        "    public String label() { return \"UPI\"; }",
-        "}",
-        "",
-        "class Crypto implements Payment {",
-        "    public long fee(long amount) {",
-        "        return amount / 100 + 5;",
-        "    }",
-        "    public String label() { return \"Crypto\"; }",
-        "}"
-      ],
-      "notes": [
-        { "line": 1, "text": "Every payment must answer both questions. Leave one out and Crypto does not compile." },
-        { "line": 20, "text": "The whole change: one new class. Card, Upi and every caller stay as they were." }
-      ]
+The principle was stated by Bertrand Meyer in 1988: software should be open for extension, but closed for modification.
+
+- **Open for extension** means you can make the system do new things, such as accept a new payment type.
+- **Closed for modification** means you can do it without editing code that is already written, tested and running.
+
+Why care? Every edit to working code is a chance to break it. It has to be reviewed and retested, and in a team two people editing the same method at the same time get merge conflicts. Code that you only ever add to is far safer to change.
+
+## The problem: a switch on the payment type
+
+Here is how the checkout often starts. A payment type is an enum, and each rule that depends on it is a `switch`. This version has already been through the crypto change, so look at what that change cost:
+
+```java title="Bad: Every new payment type edits working code"
+enum Method { CARD, UPI, CRYPTO }
+
+class Checkout {
+    long fee(Method m, long amount) {
+        switch (m) {
+            case CARD:   return amount * 2 / 100;
+            case UPI:    return 0;
+            case CRYPTO: return amount / 100 + 5;
+            default: throw new AssertionError(m);
+        }
     }
-  ],
-  "verdict": "Both work today. Only the second lets crypto arrive without reopening code that was already tested."
+}
+
+class Receipts {
+    String label(Method m) {
+        switch (m) {
+            case CARD:   return "Card";
+            case UPI:    return "UPI";
+            case CRYPTO: return "Crypto";
+            default: throw new AssertionError(m);
+        }
+    }
 }
 ```
 
-What adding crypto cost:
+Adding crypto meant three edits: a new constant in `Method`, a new `case` in `Checkout.fee`, and another in `Receipts.label`. Two of those edits went into methods that already worked. And the real danger is the one you forget: if nobody remembers `Receipts`, the code still compiles, and the first crypto customer hits the `default` branch at run time.
 
-| | Switch on type | One class per type |
+In a real codebase it is never just two switches. Refund windows, daily limits, fraud rules and reports all grow their own `switch (method)`, so every new payment type turns into a hunt for all of them.
+
+## The fix: let each payment answer for itself
+
+The part that keeps changing is "how does this payment type behave?". So put that behind an interface, and give each payment type its own class that answers for itself. Click through the files:
+
+```java title="Payment.java"
+public interface Payment {
+    long fee(long amount);
+    String label();
+}
+```
+
+```java title="Card.java"
+public class Card implements Payment {
+    public long fee(long amount) {
+        return amount * 2 / 100;
+    }
+
+    public String label() {
+        return "Card";
+    }
+}
+```
+
+```java title="Upi.java"
+public class Upi implements Payment {
+    public long fee(long amount) {
+        return 0;
+    }
+
+    public String label() {
+        return "UPI";
+    }
+}
+```
+
+```java title="Crypto.java"
+public class Crypto implements Payment {
+    public long fee(long amount) {
+        return amount / 100 + 5;
+    }
+
+    public String label() {
+        return "Crypto";
+    }
+}
+```
+
+```java title="Payments.java"
+public class Payments {
+    public static Payment of(String choice) {
+        return switch (choice) {
+            case "card" -> new Card();
+            case "upi" -> new Upi();
+            case "crypto" -> new Crypto();
+            default -> throw new IllegalArgumentException(choice);
+        };
+    }
+}
+```
+
+```java title="Checkout.java"
+public class Checkout {
+    public static void main(String[] args) {
+        for (String choice : new String[] {"card", "upi", "crypto"}) {
+            Payment payment = Payments.of(choice);
+            long fee = payment.fee(1_000);
+            System.out.println(payment.label() + " fee on 1000: " + fee);
+        }
+    }
+}
+```
+
+```text title="Output"
+Card fee on 1000: 20
+UPI fee on 1000: 0
+Crypto fee on 1000: 15
+```
+
+`Checkout` calls `payment.fee(...)` and `payment.label()` without ever asking which kind of payment it has. Java picks the right class's method at run time ([lesson 19](/learn/oop-java/19-static-and-dynamic-type)), which is exactly the decision the `switch` used to make by hand. Adding crypto was one new file, `Crypto.java`, and one line in `Payments`. `Checkout`, `Card` and `Upi` were never opened. And if `Crypto` forgot to write `label()`, it would not compile, so nothing can be silently missed.
+
+| Adding crypto | Switch on type | One class per type |
 | --- | --- | --- |
-| Existing files edited | 3: `Method`, `Checkout`, `Receipts` | one line, where payments are created |
+| Existing files edited | 3: `Method`, `Checkout`, `Receipts` | 1 line, in `Payments` |
 | New files | 0 | 1: `Crypto` |
 | Tested methods reopened | 2 | 0 |
 | A forgotten spot shows up | at run time, when crypto reaches it | at compile time, as a missing method |
 
-The one edit the second design keeps is not a failure of the principle. Something has to turn the user's choice into an object:
+## The one edit that is left
+
+Look again at `Payments.of`. It still has a `switch`, and adding crypto still added a line to it. That isn't a failure of the principle. Somewhere, the program has to turn the user's choice, the string `"crypto"`, into a `Crypto` object. The point is that this happens in exactly one place, at the edge of the program, and nothing else needs to know the list of payment types.
 
 ```class-diagram
 {
   "title": "Where the one remaining edit lives",
   "types": [
-    { "name": "Checkout", "at": [0, 0], "members": ["+ pay(Payment p, long amount) : long"] },
+    { "name": "Checkout", "at": [0, 0], "members": ["+ static main(String[] args) : void"] },
     { "name": "Payment", "kind": "interface", "at": [1, 0], "members": ["+ fee(long amount) : long", "+ label() : String"] },
     { "name": "Payments", "at": [2, 0], "members": ["+ static of(String choice) : Payment"] },
     { "name": "Card", "at": [0, 1], "members": ["+ fee(long amount) : long", "+ label() : String"] },
@@ -139,57 +183,16 @@ The one edit the second design keeps is not a failure of the principle. Somethin
 }
 ```
 
-```java {5}
-static Payment of(String choice) {
-    return switch (choice) {
-        case "card" -> new Card();
-        case "upi" -> new Upi();
-        case "crypto" -> new Crypto();
-        default -> throw new IllegalArgumentException(choice);
-    };
-}
-```
+A class whose job is to create the right object is called a factory, and it is the subject of [lesson 46](/learn/oop-java/46-factory-method).
 
-## Code it
+> [!NOTE]
+> Open/Closed doesn't mean code is never edited. Bugs still get fixed and requirements still change. It means the part that changes often sits behind an abstraction, so a common change becomes an addition instead of surgery.
 
-The second design, run end to end:
+## When a switch is the better choice
 
-```java title="Checkout.java"
-import java.util.List;
+Interfaces make one kind of change cheap: adding a new type. They make another kind expensive: adding a new operation. If finance now wants `refund()` on every payment, you have to edit the interface and every single class that implements it.
 
-public class Checkout {
-    public static void main(String[] args) {
-        for (Payment p : List.of(new Card(), new Upi(), new Crypto())) {
-            String name = p.getClass().getSimpleName();
-            System.out.println(name + " fee on 1000: " + p.fee(1000));
-        }
-    }
-}
-
-interface Payment { long fee(long amount); }
-
-class Card implements Payment {
-    public long fee(long amount) { return amount * 2 / 100; }
-}
-
-class Upi implements Payment {
-    public long fee(long amount) { return 0; }
-}
-
-class Crypto implements Payment {
-    public long fee(long amount) { return amount / 100 + 5; }
-}
-```
-
-```text title="Output"
-Card fee on 1000: 20
-Upi fee on 1000: 0
-Crypto fee on 1000: 15
-```
-
-The loop calls `p.fee(1000)` and never asks what `p` is. Dynamic dispatch ([lesson 19](/learn/oop-java/19-static-and-dynamic-type)) picks the class, which is exactly the decision the switch used to make by hand.
-
-Java 21 offers a second safe design. A `switch` over a sealed type ([lesson 31](/learn/oop-java/31-sealed-types)) must cover every permitted type, so adding `Crypto` breaks the build at each switch that forgot it:
+Java 21 gives you a design that flips this trade-off. A `switch` over a sealed type ([lesson 31](/learn/oop-java/31-sealed-types)) must cover every permitted type, and the compiler checks it. Forget one, and the build fails:
 
 ```java title="Fees.java"
 public class Fees {
@@ -219,20 +222,20 @@ Fees.java:7: error: the switch expression does not cover all possible input valu
 error: compilation failed
 ```
 
-That design is closed in the other direction. A new operation such as `refund` is one new method with one switch, while a new type edits every switch. An interface makes new types cheap; a sealed switch makes new operations cheap. Choose by which one your code gains more often.
+With this design, a new operation like `refund` is one new method with one `switch`, and a new type makes the compiler list every `switch` you must update. So the honest answer to "interface or switch?" is: an interface when new types arrive often, a sealed `switch` when new operations do.
 
-## Rules
+## Signs that code isn't closed
 
 | You see | It means | The fix |
 | --- | --- | --- |
 | the same `switch` on a type in several classes | every new type edits each of them | one class per type behind an interface |
 | an `instanceof` chain | a switch in disguise, with no default to complain | a method on the interface |
 | a boolean or enum flag that changes behaviour | two classes living in one | split them, or use Strategy ([lesson 54](/learn/oop-java/54-strategy)) |
-| a class edited for every new variant | the part that varies is not behind an abstraction | find what varies and put it behind one |
+| a class edited for every new variant | the part that varies isn't behind an abstraction | find what varies and put it behind one |
 
-## Traps
+## Common mistakes
 
-Three ways a forgotten crypto case shows up, from worst to best.
+Here are three ways a forgotten crypto case can show up, from worst to best.
 
 ```predict-output
 {
@@ -317,13 +320,24 @@ Three ways a forgotten crypto case shows up, from worst to best.
 
 ### "Explain the Open/Closed Principle."
 
-Code should be open for extension and closed for modification: you add behaviour by writing new code, not by editing code that already works. In Java that means putting the part that varies behind an interface. With a `Payment` interface, adding crypto is one new class, and `Checkout` and the existing payments are never reopened, so they cannot break. One place still changes: the factory that creates payments.
+Code should be open for extension and closed for modification: you add behaviour by writing new code, not by editing code that already works and is tested. In Java that usually means putting the part that varies behind an interface. With a `Payment` interface, adding crypto is one new class, and `Checkout` and the existing payments are never reopened, so they cannot break. One place still changes, the factory that creates payments, and that is by design.
 
-**Next they ask:** "How does polymorphism help?" `Checkout` calls `payment.fee(amount)` and dynamic dispatch picks the right class at run time. Without it, that choice is a `switch` that every new type has to edit.
+**Next they ask:** "How does polymorphism help?" `Checkout` calls `payment.fee(amount)` and Java picks the right class at run time. Without polymorphism that choice is a `switch` that every new type has to edit.
 
 **And then:** "So is every switch on a type a violation?" No. A switch over a sealed type is checked by the compiler and makes new operations cheap, while an interface makes new types cheap. Choose by which of the two you add more often.
 
-## Check yourself
+> [!INTERVIEW]
+> In a design round, say where change is likely before you draw anything: "payment types will grow, so they go behind an interface." That one sentence shows the interviewer you are applying the principle, not just naming it.
+
+## Key takeaways
+
+- Open/Closed means new behaviour arrives as new code, while tested code stays untouched.
+- A `switch` on a type that appears in many places is the classic violation: every new type edits all of them, and a missed one fails at run time.
+- Putting each variant in its own class behind an interface turns "add a type" into "add a class", and the compiler catches anything left out.
+- One place still has to change, the factory that creates objects, and keeping it to one place is the goal.
+- Interfaces make new types cheap; a sealed `switch` makes new operations cheap. Pick by what changes more.
+
+## Test your knowledge
 
 ```lesson-check
 {

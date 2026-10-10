@@ -77,7 +77,8 @@ export default async function CourseTopicsPage({ params }: Props) {
           once you have it covered; the ticks are saved on this device only.
         </p>
         <p className="label mt-6 break-words text-faint">
-          {total} topics · {sections} sections · {checklist.parts.length} parts
+          {total} {checklist.itemNoun ?? "topic"}s · {sections} sections ·{" "}
+          {checklist.parts.length} parts
         </p>
       </header>
 

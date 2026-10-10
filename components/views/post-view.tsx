@@ -9,6 +9,7 @@ import { TagList } from "@/components/tag-list";
 import { TableOfContents } from "@/components/table-of-contents";
 import { ReadingProgress } from "@/components/reading-progress";
 import { CodeCopyEnhancer } from "@/components/code-copy";
+import { CodeTabsEnhancer } from "@/components/code-tabs";
 import { MermaidDiagrams } from "@/components/mermaid-diagrams";
 import { ArticleMediaViewer } from "@/components/article-media-viewer";
 import { ArticleHighlighter } from "@/components/article-highlighter";
@@ -125,6 +126,7 @@ export async function PostView({
               dangerouslySetInnerHTML={{ __html: html }}
             />
             <CodeCopyEnhancer />
+            <CodeTabsEnhancer />
             <MermaidDiagrams />
             <ArticleMediaViewer />
             <ArticleHighlighter storageKey={`writing/${slug}`} />

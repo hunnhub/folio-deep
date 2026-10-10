@@ -144,6 +144,38 @@ function titleOf(fence) {
   return /title="([^"]+)"/.exec(fence.meta)?.[1];
 }
 
+const JAVA_FILE = /^[\w$]+\.java$/;
+
+/**
+ * The lesson's runnable programs. A java fence titled with a file name is a
+ * program; fences like that with nothing but blank lines between them are one
+ * program in several files (the page shows them as tabs). The Output block
+ * right after the last file is what the program must print.
+ */
+export function programsOf(fences) {
+  const programs = [];
+  for (let i = 0; i < fences.length; i += 1) {
+    const isFile = (fence) => fence && fence.lang === "java" && JAVA_FILE.test(titleOf(fence) ?? "");
+    if (!isFile(fences[i])) continue;
+    const files = [fences[i]];
+    while (isFile(fences[i + 1]) && fences[i].gapAfter(fences[i + 1])) {
+      i += 1;
+      files.push(fences[i]);
+    }
+    const last = fences[i];
+    const next = fences[i + 1];
+    const output = next && next.lang === "text" && titleOf(next) === "Output" && last.gapAfter(next) ? next : null;
+    programs.push({
+      line: files[0].line,
+      files: files.map((f) => ({ name: titleOf(f), body: f.body, meta: f.meta, line: f.line })),
+      output,
+    });
+  }
+  return programs;
+}
+
+export { fencesOf };
+
 const TYPE_START =
   /^(?:(?:public|abstract|final|sealed|non-sealed|strictfp)\s+)*(?:class|interface|enum|record|@interface)\s+([A-Z]\w*)/;
 const MEMBER_START = /^(?:public|private|protected|static|abstract|synchronized|native|default)\b/;
@@ -212,21 +244,34 @@ function indent(text, by) {
     .join("\n");
 }
 
-/** Types the lesson's programs declare, for fragments to borrow. */
+/**
+ * Types the lesson's programs declare, for fragments to borrow. A lesson may
+ * grow a class from one section to the next, so every definition is kept
+ * with the line of the program that declares it, and a block borrows from the
+ * nearest program before it (or the first one after it, if none comes before).
+ */
 function lessonTypesOf(programs) {
   const types = new Map();
   const imports = new Set();
   for (const program of programs) {
-    const parts = shape(program.body);
-    parts.imports.forEach((i) => imports.add(i));
-    for (const type of parts.types) {
-      const source = type.source.replace(/^public\s+/, "");
-      const known = types.get(type.name);
-      if (!known) types.set(type.name, { source, ambiguous: false });
-      else if (known.source !== source) known.ambiguous = true;
+    for (const file of program.files) {
+      const parts = shape(file.body);
+      parts.imports.forEach((i) => imports.add(i));
+      for (const type of parts.types) {
+        const source = type.source.replace(/^public\s+/, "");
+        const list = types.get(type.name) ?? [];
+        list.push({ source, line: program.line });
+        types.set(type.name, list);
+      }
     }
   }
-  return { types, imports };
+  return { types, imports, at: 0 };
+}
+
+function nearest(definitions, line) {
+  const before = definitions.filter((d) => d.line < line);
+  if (before.length > 0) return before.reduce((a, b) => (b.line > a.line ? b : a));
+  return definitions.reduce((a, b) => (b.line < a.line ? b : a));
 }
 
 /** Code with string literals and comments blanked, for spotting type names. */
@@ -243,12 +288,10 @@ function borrow(text, declared, lesson) {
   let haystack = codeOnly(text);
   for (let changed = true; changed; ) {
     changed = false;
-    for (const [name, def] of lesson.types) {
+    for (const [name, definitions] of lesson.types) {
       if (declared.has(name) || picked.has(name)) continue;
       if (!new RegExp(`\\b${name}\\b`).test(haystack)) continue;
-      if (def.ambiguous) {
-        return { error: `uses ${name}, which this lesson's programs declare in two different ways. Make this block a whole program.` };
-      }
+      const def = nearest(definitions, lesson.at);
       picked.set(name, def.source);
       haystack += `\n${codeOnly(def.source)}`;
       changed = true;
@@ -352,6 +395,24 @@ async function runProgram(jdk, release, name, code) {
   return exec(tool(jdk, "java"), [...ENCODING, "--source", String(release), name], dir);
 }
 
+/**
+ * A program split across tabs: compiled together with javac and run from the
+ * file that holds main, which is what a reader does with `javac *.java`.
+ */
+async function runFiles(jdk, release, files) {
+  const dir = scratchDir();
+  for (const file of files) fs.writeFileSync(path.join(dir, file.name), file.body, "utf8");
+  const main = files.find((f) => /\bstatic\s+void\s+main\s*\(/.test(f.body));
+  if (!main) return { error: "no file has a main method" };
+  const compiled = await exec(
+    tool(jdk, "javac"),
+    ["--release", String(release), "-encoding", "UTF-8", "-Xlint:none", "-d", "out", ...files.map((f) => f.name)],
+    dir
+  );
+  if (compiled.code !== 0) return { stdout: compiled.stdout, stderr: compiled.stderr };
+  return exec(tool(jdk, "java"), [...ENCODING, "-cp", "out", main.name.replace(/\.java$/, "")], dir);
+}
+
 async function compileAndRun(jdk, release, unit, { run }) {
   const dir = scratchDir();
   fs.writeFileSync(path.join(dir, unit.file), unit.source, "utf8");
@@ -421,35 +482,56 @@ export async function checkLessonJava(files, jdk) {
   for (const file of files) {
     const raw = fs.readFileSync(file, "utf8").replace(/\r\n?/g, "\n");
     const fences = fencesOf(raw);
-    const programs = fences.filter((f) => f.lang === "java" && titleOf(f)?.endsWith(".java"));
-    const lesson = lessonTypesOf(programs);
+    const programs = programsOf(fences);
+    const lessonTypes = lessonTypesOf(programs);
     const fail = (line, message) => problems.push({ file, line, message });
 
     for (const program of programs) {
-      const index = fences.indexOf(program);
-      const next = fences[index + 1];
-      const output = next && next.lang === "text" && titleOf(next) === "Output" && program.gapAfter(next) ? next : null;
-      const name = titleOf(program);
-      const wantsRelease = /\bjava25\b/.test(program.meta) ? 25 : release;
+      const names = program.files.map((f) => f.name).join(", ");
+      const wantsRelease = program.files.some((f) => /\bjava25\b/.test(f.meta)) ? 25 : release;
       if (wantsRelease > jdk.version) {
-        warnings.push(`${file}:${program.line}  ${name} needs JDK ${wantsRelease}; this JDK is ${jdk.version}, so it was not run`);
+        warnings.push(`${file}:${program.line}  ${names} needs JDK ${wantsRelease}; this JDK is ${jdk.version}, so it was not run`);
         continue;
       }
-      if (!output) {
-        fail(program.line, `${name} needs an Output block (\`\`\`text title="Output") right after it`);
+      if (!program.output) {
+        fail(program.line, `${names} needs an Output block (\`\`\`text title="Output") right after it`);
         continue;
       }
       tasks.push(async () => {
-        const result = await runProgram(jdk, wantsRelease, name, program.body);
-        if (result.timedOut) return fail(program.line, `${name} timed out`);
+        const result =
+          program.files.length === 1
+            ? await runProgram(jdk, wantsRelease, program.files[0].name, program.files[0].body)
+            : await runFiles(jdk, wantsRelease, program.files);
+        if (result.timedOut) return fail(program.line, `${names} timed out`);
+        if (result.error) return fail(program.line, `${names}: ${result.error}`);
         const printed = [normalize(result.stdout), normalize(result.stderr)].filter(Boolean).join("\n");
-        const diff = sameOutput(output.body, printed);
-        if (diff) fail(output.line, `${name}: ${diff}`);
+        const diff = sameOutput(program.output.body, printed);
+        if (diff) fail(program.output.line, `${names}: ${diff}`);
+      });
+    }
+
+    // Good and bad examples: whole classes must compile, unless the title
+    // says the example does not.
+    for (const fence of fences) {
+      const title = titleOf(fence);
+      if (fence.lang !== "java" || !title || !/^(?:Bad|Good):/.test(title)) continue;
+      if (shape(fence.body).types.length === 0) continue; // a fragment that claims nothing
+      const unit = compilationUnit(fence.body, { ...lessonTypes, at: fence.line });
+      if (unit.error) {
+        fail(fence.line, `"${title}" ${unit.error}`);
+        continue;
+      }
+      tasks.push(async () => {
+        const result = await compileAndRun(jdk, release, unit, { run: false });
+        if (result.compiled.code !== 0 && !/compile/i.test(title)) {
+          fail(fence.line, `"${title}" does not compile:\n${indent(normalize(result.compiled.stderr), 4)}`);
+        }
       });
     }
 
     for (const fence of fences) {
       if (!["predict-output", "heap-view", "code-compare"].includes(fence.lang)) continue;
+      const lesson = { ...lessonTypes, at: fence.line };
       let spec;
       try {
         spec = JSON.parse(fence.body);

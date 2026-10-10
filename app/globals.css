@@ -50,6 +50,13 @@
   --selection: rgba(156, 59, 39, 0.14);
   --overlay: rgba(31, 30, 27, 0.35);
 
+  /* Meaning colours for callouts and good/bad code: the same hues the OOP
+     guide's visual kit uses. */
+  --tone-good: #2f7e63;
+  --tone-bad: #9c3b27;
+  --tone-info: #3a6b8a;
+  --tone-gold: #8a7630;
+
   color-scheme: light;
 }
 
@@ -68,6 +75,11 @@
   --code-line: #2e2c28;
   --selection: rgba(224, 135, 92, 0.22);
   --overlay: rgba(12, 11, 9, 0.55);
+
+  --tone-good: #6dbb98;
+  --tone-bad: #e0875c;
+  --tone-info: #82b2d1;
+  --tone-gold: #cdb76a;
 
   color-scheme: dark;
 }
@@ -2652,6 +2664,165 @@ figure[data-rehype-pretty-code-figure]:hover .code-copy,
   border-radius: 0 0 8px 8px;
 }
 
+/* Good and bad examples (```java title="Bad: ..."): the header carries the
+   verdict, so a reader skimming the page can tell them apart at once. */
+.prose figure[data-code-tone] [data-rehype-pretty-code-title] {
+  --tone: var(--tone-bad);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--tone);
+  font-weight: 600;
+  background-color: color-mix(in srgb, var(--tone) 10%, var(--code-bg));
+  border-color: color-mix(in srgb, var(--tone) 28%, var(--code-line));
+}
+.prose figure[data-code-tone="good"] [data-rehype-pretty-code-title] {
+  --tone: var(--tone-good);
+}
+.prose figure[data-code-tone] [data-rehype-pretty-code-title]::before {
+  content: "\2715";
+  display: inline-grid;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  font-size: 0.6rem;
+  color: var(--paper);
+  background-color: var(--tone);
+}
+.prose figure[data-code-tone="good"] [data-rehype-pretty-code-title]::before {
+  content: "\2713";
+}
+.prose figure[data-code-tone="bad"] [data-rehype-pretty-code-title] + pre {
+  border-color: color-mix(in srgb, var(--tone-bad) 28%, var(--code-line));
+}
+.prose figure[data-code-tone="good"] [data-rehype-pretty-code-title] + pre {
+  border-color: color-mix(in srgb, var(--tone-good) 28%, var(--code-line));
+}
+
+/* Several files of one example, one tab per file. Without script every file
+   shows in turn with its own title (components/code-tabs.tsx adds the tabs). */
+.prose .code-tabs {
+  margin: 1.6em 0;
+  border: 1px solid var(--code-line);
+  border-radius: 8px;
+  background-color: var(--code-bg);
+}
+.prose .code-tabs__bar {
+  display: none;
+}
+.prose .code-tabs[data-ready] .code-tabs__bar {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--code-line);
+  background-color: color-mix(in srgb, var(--ink) 3%, var(--code-bg));
+  border-radius: 8px 8px 0 0;
+  scrollbar-width: thin;
+}
+.prose .code-tabs__tab {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  padding: 0.62rem 1rem 0.55rem;
+  border: 0;
+  border-right: 1px solid var(--code-line);
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.prose .code-tabs__tab:hover {
+  color: var(--ink);
+}
+.prose .code-tabs__tab[aria-selected="true"] {
+  color: var(--ink);
+  background-color: var(--code-bg);
+  border-bottom-color: var(--accent);
+}
+.prose .code-tabs__tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.prose .code-tabs figure[data-rehype-pretty-code-figure] {
+  margin: 0;
+}
+.prose .code-tabs:not([data-ready]) .code-tabs__panel + .code-tabs__panel {
+  border-top: 1px solid var(--code-line);
+}
+.prose .code-tabs[data-ready] [data-rehype-pretty-code-title] {
+  display: none;
+}
+.prose .code-tabs [data-rehype-pretty-code-title] {
+  border: 0;
+  border-bottom: 1px solid var(--code-line);
+  border-radius: 0;
+}
+.prose .code-tabs pre {
+  border: 0;
+  border-radius: 0 0 8px 8px;
+  margin: 0;
+}
+
+/* Callouts: > [!TIP], [!NOTE], [!WARNING], [!INTERVIEW] and [!IDEA]
+   (lib/markdown.ts, rehypeCallouts). */
+.prose .callout {
+  --callout: var(--tone-info);
+  margin: 1.7em 0;
+  padding: 0.85rem 1.15rem 0.95rem;
+  border-left: 3px solid var(--callout);
+  border-radius: 0 8px 8px 0;
+  background-color: color-mix(in srgb, var(--callout) 7%, var(--paper));
+}
+.prose .callout--tip {
+  --callout: var(--tone-good);
+}
+.prose .callout--warning {
+  --callout: var(--tone-bad);
+}
+.prose .callout--interview {
+  --callout: var(--tone-gold);
+}
+.prose .callout--idea {
+  --callout: var(--accent);
+}
+.prose .callout__label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--callout);
+}
+.prose .callout__label svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.prose .callout > :where(:not(.callout__label)) {
+  margin-top: 0.55em;
+  margin-bottom: 0;
+}
+.prose .callout > .callout__label + * {
+  margin-top: 0;
+}
+.prose .callout--idea > :not(.callout__label) {
+  font-size: 1.06em;
+  font-weight: 500;
+  color: var(--ink);
+}
+
 /* Program output (```text title="Output") wraps instead of scrolling, with a
    hanging indent so a wrapped line reads as one line. */
 .prose [data-code-output] pre code [data-line] {
@@ -3158,7 +3329,7 @@ body:has(.learn-lesson-shell) > footer {
    fallback painted by loading.tsx the instant a link commits. `.link-pending`
    is the safety net for the moment before that: a hint on the clicked link
    itself, for when the destination has not finished prefetching. Both stay
-   quiet — a slow breath on the paper tones, no spinners.
+   quiet: a slow breath on the paper tones, no spinners.
    ───────────────────────────────────────────────────────────────────────── */
 
 .skeleton {

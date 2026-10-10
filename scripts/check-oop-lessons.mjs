@@ -4,17 +4,19 @@
 //
 // With no arguments it checks every lesson in content/courses/oop-java.
 // Checks: every visual-kit block validates (same validator the page uses),
-// frontmatter is complete, the lesson has the guide's fixed shape, lesson
-// checks are well formed, links point at real lessons, no em-dashes, no
-// banned filler phrases, the prose stays inside the word budget, and every
-// piece of Java runs and prints exactly what the lesson shows (see
+// frontmatter is complete, the lesson has the guide's shape (see
+// docs/oop-java/authoring.md), lesson checks are well formed, links point at
+// real lessons, the curriculum page is up to date, no em-dashes, no banned
+// filler phrases, the prose stays inside the word budget, and every piece of
+// Java runs and prints exactly what the lesson shows (see
 // scripts/oop-java-runner.mjs; needs JDK 21 or newer, or pass --no-java).
 // Exits 1 if anything fails.
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { validateVisualKitMarkdown } from "../lib/lesson-blocks/visual-kit/index.ts";
-import { checkLessonJava, findJdk } from "./oop-java-runner.mjs";
+import { checkLessonJava, fencesOf, findJdk, programsOf } from "./oop-java-runner.mjs";
+import { CHECKLIST_FILE, checklistText } from "./oop-checklist.mjs";
 
 const COURSE_DIR = path.join("content", "courses", "oop-java");
 const CURRICULUM = path.join("docs", "oop-java", "curriculum.md");
@@ -24,21 +26,23 @@ const slugs = new Set([
   ...[...fs.readFileSync(CURRICULUM, "utf8").matchAll(/^`(\d{2}-[a-z0-9-]+)`/gm)].map((m) => m[1]),
 ]);
 
-// Prose words per lesson, code and visual data excluded.
-const BUDGET = 900;
+// Prose words per lesson, code and visual data excluded. Lessons teach in
+// full sentences, so this is a ceiling against padding, not a target.
+const BUDGET = 1800;
 const BUDGET_OVERRIDES = [
-  [/-lld-/, 1400],
+  [/-lld-/, 2600],
   [/^70-rapid-fire/, 2600],
 ];
 
-// Every concept lesson has the same sections, in this order. The overview,
-// the pattern map, the pattern roundup, the LLD lessons and the sprint have
-// shapes of their own.
-const SHAPE = ["See it", "Code it", "Rules", "Traps", "In the interview", "Check yourself"];
-const OPTIONAL = new Set(["Rules"]);
+// A concept lesson opens with an intro and one [!IDEA] callout, teaches in
+// two or more sections with headings of its own, and always ends with these
+// sections in this order. The overview, the pattern map, the pattern roundup,
+// the LLD lessons and the sprint have shapes of their own.
+const CLOSING = ["Common mistakes", "In the interview", "Key takeaways", "Test your knowledge"];
 const OWN_SHAPE = /^(?:00|44|60|61|70|71)-|-lld-/;
-const PROGRAM_LINES = 25;
-const ANSWER_WORDS = 80;
+const PROGRAM_LINES = 30;
+const ANSWER_WORDS = 100;
+const MAX_CALLOUTS = 6;
 
 // Characters of code that fit on one line without scrolling at desktop width,
 // measured in the rendered page: the heap view's code column, two code-compare
@@ -83,6 +87,8 @@ function lineOf(text, index) {
 
 function wordCount(text) {
   return text
+    .replace(/\]\([^)]*\)/g, "] ") // link targets are not words
+    .replace(/^> \[![A-Z]+\]/gm, " ") // callout markers
     .replace(/`[^`]*`/g, " x ")
     .replace(/[#>*_|[\]()-]/g, " ")
     .split(/\s+/)
@@ -204,41 +210,60 @@ function checkShape(file, raw, bodyStart) {
     current.text.push({ line: i + 1, value: lines[i] });
   }
 
-  let cursor = -1;
-  for (const section of sections.slice(1)) {
-    const at = SHAPE.indexOf(section.name);
-    if (at === -1) report(file, section.line, `section "${section.name}" is not part of the lesson shape: ${SHAPE.join(", ")}`);
-    else if (at <= cursor) report(file, section.line, `section "${section.name}" is out of order or repeated; the order is ${SHAPE.join(", ")}`);
-    else cursor = at;
+  // The closing sections are fixed and come last, in order; everything
+  // before them is the lesson's own teaching, with headings it chooses.
+  const names = sections.slice(1).map((s) => s.name);
+  const closingAt = names.indexOf(CLOSING[0]);
+  const tail = closingAt === -1 ? [] : names.slice(closingAt);
+  if (tail.join("|") !== CLOSING.join("|")) {
+    report(file, closingAt === -1 ? 1 : sections[closingAt + 1].line, `the lesson must end with these sections, in this order: ${CLOSING.join(", ")}`);
   }
-  const names = new Set(sections.map((s) => s.name));
-  for (const name of SHAPE) {
-    if (!OPTIONAL.has(name) && !names.has(name)) report(file, 1, `missing the "${name}" section`);
+  const teaching = sections.slice(1, closingAt === -1 ? undefined : closingAt + 1);
+  for (const section of teaching) {
+    if (CLOSING.includes(section.name)) report(file, section.line, `"${section.name}" belongs in the closing sections only`);
+  }
+  if (teaching.length < 2) report(file, bodyStart, "teach in at least two sections (## headings) before \"Common mistakes\"");
+  const seen = new Set();
+  for (const section of sections.slice(1)) {
+    if (seen.has(section.name)) report(file, section.line, `section "${section.name}" appears twice`);
+    seen.add(section.name);
   }
 
   const intro = sections[0];
-  const ideas = intro.text.filter((t) => t.value.startsWith("> **The idea:**"));
-  if (ideas.length !== 1) report(file, intro.line, 'the intro needs exactly one "> **The idea:** ..." callout before the first section');
+  const ideas = intro.text.filter((t) => /^> \[!IDEA\]/.test(t.value));
+  if (ideas.length !== 1) report(file, intro.line, 'the intro needs exactly one "> [!IDEA]" callout before the first section');
+  const callouts = sections
+    .flatMap((s) => s.text)
+    .filter((t) => /^> \[!(?:TIP|NOTE|WARNING|INTERVIEW)\]/.test(t.value)).length;
+  if (callouts > MAX_CALLOUTS) report(file, bodyStart, `${callouts} callouts; at most ${MAX_CALLOUTS}, or they stop standing out`);
 
   const get = (name) => sections.find((s) => s.name === name);
   const KIT = /^(?:heap-view|dispatch-trace|class-diagram|code-compare|predict-output|sequence-view|state-machine|hash-buckets|thread-timeline)$/;
-  const seeIt = get("See it");
-  if (seeIt && !seeIt.fences.some((f) => KIT.test(f.lang))) report(file, seeIt.line, '"See it" needs a visual from the kit');
+  const before = [intro, ...teaching];
+  if (!before.some((s) => s.fences.some((f) => KIT.test(f.lang) && f.lang !== "predict-output"))) {
+    report(file, bodyStart, "the teaching sections need at least one visual from the kit");
+  }
 
-  const code = get("Code it");
-  if (code) {
-    const programs = code.fences.filter((f) => f.lang === "java" && /title="[^"]+\.java"/.test(f.meta));
-    if (programs.length < 1 || programs.length > 3) report(file, code.line, `"Code it" needs 1 to 3 runnable programs (\`\`\`java title="Name.java"), found ${programs.length}`);
-    for (const program of programs) {
-      const count = program.body.split("\n").length;
-      if (count > PROGRAM_LINES) report(file, program.line, `program is ${count} lines; the limit is ${PROGRAM_LINES}`);
+  const endOfTeaching = closingAt === -1 ? Infinity : sections[closingAt + 1].line;
+  const programs = programsOf(fencesOf(raw)).filter((p) => p.line > bodyStart && p.line < endOfTeaching);
+  if (programs.length < 1) report(file, bodyStart, 'teach with at least one runnable program (```java title="Name.java" and its Output)');
+  for (const program of programs) {
+    for (const part of program.files) {
+      const count = part.body.split("\n").length;
+      if (count > PROGRAM_LINES) report(file, part.line, `${part.name} is ${count} lines; the limit is ${PROGRAM_LINES} per file (split it into tabs)`);
     }
   }
 
-  const traps = get("Traps");
-  if (traps) {
-    const cards = traps.fences.filter((f) => f.lang === "predict-output").length;
-    if (cards < 2 || cards > 4) report(file, traps.line, `"Traps" needs 2 to 4 predict-output cards, found ${cards}`);
+  const mistakes = get("Common mistakes");
+  if (mistakes) {
+    const cards = mistakes.fences.filter((f) => f.lang === "predict-output").length;
+    if (cards < 2 || cards > 4) report(file, mistakes.line, `"Common mistakes" needs 2 to 4 predict-output cards, found ${cards}`);
+  }
+
+  const takeaways = get("Key takeaways");
+  if (takeaways) {
+    const bullets = takeaways.text.filter((t) => /^- /.test(t.value)).length;
+    if (bullets < 3 || bullets > 6) report(file, takeaways.line, `"Key takeaways" needs 3 to 6 bullets, found ${bullets}`);
   }
 
   const interview = get("In the interview");
@@ -259,10 +284,10 @@ function checkShape(file, raw, bodyStart) {
     }
   }
 
-  const checks = get("Check yourself");
+  const checks = get("Test your knowledge");
   if (checks) {
     const count = checks.fences.filter((f) => f.lang === "lesson-check").length;
-    if (count !== 3) report(file, checks.line, `"Check yourself" needs exactly 3 lesson-check blocks, found ${count}`);
+    if (count !== 3) report(file, checks.line, `"Test your knowledge" needs exactly 3 lesson-check blocks, found ${count}`);
   }
 }
 
@@ -312,7 +337,11 @@ for (const file of files) {
     const found = pattern.exec(prose);
     if (found) report(file, bodyLine(found.index), `banned phrase "${found[0]}"`);
   }
-  const shout = /!(?!\[)/.exec(prose.replace(/`[^`\n]*`/g, (code) => " ".repeat(code.length)));
+  const shout = /!(?!\[)/.exec(
+    prose
+      .replace(/`[^`\n]*`/g, (code) => " ".repeat(code.length))
+      .replace(/^> \[![A-Z]+\]/gm, (marker) => " ".repeat(marker.length))
+  );
   if (isLesson && shout) report(file, bodyLine(shout.index), "exclamation mark in prose; state it plainly");
 
   if (isLesson) {
@@ -320,6 +349,14 @@ for (const file of files) {
     const budget = BUDGET_OVERRIDES.find(([pattern]) => pattern.test(slug))?.[1] ?? BUDGET;
     if (words > budget) report(file, 1, `prose is ${words} words, the budget is ${budget}`);
     if (!OWN_SHAPE.test(slug)) checkShape(file, raw, bodyLine(0));
+  }
+}
+
+// The curriculum page (the guide's Topics view) must list what the curriculum plans.
+{
+  const current = fs.existsSync(CHECKLIST_FILE) ? fs.readFileSync(CHECKLIST_FILE, "utf8").replace(/\r\n?/g, "\n") : "";
+  if (current !== checklistText()) {
+    report(CHECKLIST_FILE, 1, `out of date with ${CURRICULUM}; run: node scripts/oop-checklist.mjs`);
   }
 }
 

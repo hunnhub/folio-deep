@@ -1,12 +1,15 @@
 # Writing a lesson: the contract
 
-This is everything a lesson author (person or agent) needs besides the lesson's brief. Three pilot lessons set the bar, and every lesson in the guide matches them in shape, tone and density:
+This is everything a lesson author (person or agent) needs besides the lesson's brief. The guide is for someone learning OOP to get through Java interviews, so a lesson **teaches**: it explains each idea from the ground up, in plain, friendly sentences, with a picture and real code. It is not a set of reference notes.
 
-- [03 References](../../content/courses/oop-java/03-references.md): a heap view, three programs, traps on aliasing and null.
-- [19 Static vs dynamic type](../../content/courses/oop-java/19-static-and-dynamic-type.md): a dispatch trace, real `javap` and compiler output, traps on dispatch.
-- [40 Open/Closed](../../content/courses/oop-java/40-open-closed.md): a code compare, a stepped class diagram, a design trade-off.
+Four lessons set the bar. Read the one closest to yours before writing:
 
-Read the pilot closest to your lesson before writing. Then read your brief in [curriculum.md](curriculum.md) and the block formats in [visual-kit.md](visual-kit.md).
+- [01 Why objects exist](../../content/courses/oop-java/01-why-objects.md): a story told in steps, Bad and Good code, file tabs, a heap view and a class diagram.
+- [03 References](../../content/courses/oop-java/03-references.md): one idea built up section by section, a heap view, several small programs.
+- [19 Static vs dynamic type](../../content/courses/oop-java/19-static-and-dynamic-type.md): two questions explained separately, then shown together in a dispatch trace.
+- [40 Open/Closed](../../content/courses/oop-java/40-open-closed.md): a principle shown as a problem, a fix in six tabbed files, and an honest trade-off.
+
+Then read your brief in [curriculum.md](curriculum.md) and the block formats in [visual-kit.md](visual-kit.md).
 
 ## Done means the gate passes
 
@@ -14,63 +17,82 @@ Read the pilot closest to your lesson before writing. Then read your brief in [c
 node --import ./scripts/ts-loader.mjs scripts/check-oop-lessons.mjs content/courses/oop-java/NN-slug.md
 ```
 
-It checks the shape below, every visual block, every lesson check, every link, the word and width limits, and it runs every piece of Java (it needs JDK 21 or newer; it finds one in `~/.jdks`, `JAVA_HOME` or the usual install folders, or set `OOP_JDK` to a JDK home). It prints exactly what Java printed when a lesson is wrong. A lesson is not done until it prints `OK`.
+It checks the shape below, every visual block, every lesson check, every link, the word and width limits, and it runs every piece of Java (it needs JDK 21 or newer; it finds one in `~/.jdks`, `JAVA_HOME` or the usual install folders, or set `OOP_JDK` to a JDK home). When the lesson is wrong it prints exactly what Java printed. A lesson is not done until it prints `OK`.
+
+## How to write
+
+Write the way a senior engineer explains something to a friend who is preparing for interviews: patient, concrete, and never vague.
+
+- **Start from the problem.** Open with something the reader can't explain yet: a surprising output, a bug, a design that hurts. Then teach what resolves it. History is welcome when the brief asks for it, but never as the opening line.
+- **Plain words first, the term second.** Say what happens, then name it: "two variables pointing at one object are called aliases". Define every term the first time it appears.
+- **Explain the why.** Every rule comes with its reason. "`balance` is private, so only `Account`'s code can change it, so no other class can set it to -500" is teaching. "Make fields private" alone is not.
+- **One idea per section, built in order.** Each `##` section adds one step, and a reader who stops after any section has learned something whole. Headings say what the section teaches: "Copying an object takes code", not "Copying".
+- **Show, then explain.** Put one sentence before each code block or visual saying what to look for, and one to three sentences after it saying what it showed. Don't narrate what the reader can already see.
+- **Bad, then Good.** When a lesson fixes a mistake, show the mistake as a `Bad:` block, explain what goes wrong, then show the `Good:` version and what changed.
+- **Short paragraphs.** Two to four sentences. Full sentences, with "you" and contractions where they read naturally.
+- **Analogies** only when they map onto the mechanism, at most two per lesson, and always brought back to the code.
+- **Banned:** em-dashes anywhere (code included), exclamation marks, "in this lesson", "let's dive in", "delve", "it's worth noting", "in conclusion", hype words, and filler sentences that could be deleted without losing anything.
+- **Facts** you are not sure of are checked by running code. When something can't be shown in a program (JVM internals, the history of an idea), state it plainly and keep it short.
 
 ## The file
 
-`content/courses/oop-java/NN-slug.md`, with the slug exactly as the curriculum lists it. Write only this file. Never edit `meta.json`, the curriculum, the kit or another lesson.
+`content/courses/oop-java/NN-slug.md`, with the slug exactly as the curriculum lists it. Write only this file. Never edit `meta.json`, the curriculum, `checklist.json`, the kit or another lesson.
 
 ```yaml
 ---
 title: "References: the arrow, not the box"
-description: "One or two sentences, at most about 200 characters, saying what the reader will be able to do or explain."
+description: "One or two sentences, about 200 characters at most, saying what the reader will understand."
 section: "Objects and Memory"
 order: 3
 ---
 ```
 
-`section` is the part's name as `meta.json` spells it. `order` is the lesson number.
+`section` is the part's name as `meta.json` spells it. `order` is the lesson number. The guide's curriculum page notices a new lesson file by itself.
 
 ## The shape
 
-Every concept lesson has these parts in this order. The headings are fixed text, so readers always know where they are. The overview (00), the pattern map (44), the pattern roundup (60), the LLD lessons (61 to 69) and the sprint (70, 71) have their own shapes, given in their briefs.
+Every concept lesson has this shape. The overview (00), the pattern map (44), the pattern roundup (60), the LLD lessons (61 to 69) and the sprint (70, 71) have their own shapes, given in their briefs.
 
 ```markdown
-The problem: 2 to 4 sentences. A snippet result the reader can't explain yet,
-or a situation that hurts. No heading.
+Intro: one to three short paragraphs. The problem, and why it matters.
 
-> **The idea:** the one sentence to remember.
+> [!IDEA]
+> The one sentence to remember.
 
-## See it
-The brief's main visual, one sentence before it saying what to watch, and at
-most 4 sentences after it on what it showed. Up to 2 more small visuals or
-tables. A `###` subsection is fine for a second idea the brief asks for.
+## A heading that says what this section teaches
+Explanation, code, visuals. Two or more of these sections, in teaching order.
+Together they hold at least one visual from the kit and at least one runnable
+program with its Output.
 
-## Code it
-1 to 3 runnable programs, each followed by its Output block, with a sentence
-or two between them pointing at the line that matters.
-
-## Rules
-Optional: a table of at most 8 rows, only when the topic has rules.
-
-## Traps
+## Common mistakes
 2 to 4 predict-output cards: the gotchas interviewers use.
 
 ## In the interview
 ### "The question, as interviewers ask it?"
-The model answer: one paragraph, at most 80 words, spoken English.
+The model answer: one paragraph, at most 100 words, as you would say it.
 
 **Next they ask:** "The follow-up?" Its answer in one or two sentences.
 
-## Check yourself
+## Key takeaways
+- 3 to 6 bullets, each a complete sentence the reader should remember.
+
+## Test your knowledge
 Exactly 3 lesson-check blocks.
 ```
 
-## Java
+The last four headings are fixed text, so every lesson ends the same way. Budget: at most 1,800 words of prose (case studies 2,600), with code and visual data not counted. That is a ceiling against padding, not a target; the pilots use 1,500 to 1,800.
 
-Every claim about how Java behaves is backed by code the gate compiled and ran, and every output shown is the output Java printed. Java 21 is the baseline: the gate compiles with `--release 21`.
+## Code on the page
 
-**Programs.** A runnable program is a fence titled with its file name, and its output goes in the fence right after it:
+**Labelled examples.** A code block titled `Bad: ...` gets a rust header with a cross, and one titled `Good: ...` gets a green header with a tick. Use them for "the wrong way, the right way" pairs. Whole classes in them must compile; a fragment of a few lines is fine too.
+
+````markdown
+```java title="Bad: The rule is in one function, the data is open to all"
+class Bank { ... }
+```
+````
+
+**Programs.** A runnable program is a block titled with its file name, followed by its output:
 
 ````markdown
 ```java title="Refs.java"
@@ -85,21 +107,60 @@ Exception in thread "main" java.lang.NullPointerException: ...
 ```
 ````
 
-- The public class comes first and holds `main`, so `java Refs.java` runs it. The gate runs it exactly that way.
-- At most 25 lines and 84 characters per line. Output blocks wrap, so they have no width limit.
+**Programs in several files.** Blocks titled with file names, with nothing but blank lines between them, show as one block with a tab per file, like a project in an IDE. Use this whenever an example has more than one or two classes: one class per file reads far better than cramming. The Output block goes after the last file.
+
+````markdown
+```java title="Account.java"
+public class Account { ... }
+```
+
+```java title="Bank.java"
+public class Bank { ... main ... }
+```
+
+```text title="Output"
+Balance: 700
+```
+````
+
+**Callouts**, at most six per lesson besides the idea:
+
+```markdown
+> [!TIP]
+> A habit worth building.
+
+> [!NOTE]
+> A clarification or an aside.
+
+> [!WARNING]
+> A trap that causes real bugs.
+
+> [!INTERVIEW]
+> What interviewers look for here.
+```
+
+**Visuals** come from the kit only ([visual-kit.md](visual-kit.md)): a heap view for what is in memory, a dispatch trace for which method runs, a class diagram for how types relate, and the rest as the brief says. Introduce each one with a sentence telling the reader what to watch and to step through it.
+
+## Java
+
+Every claim about how Java behaves is backed by code the gate compiled and ran, and every output shown is the output Java printed. Java 21 is the baseline: the gate compiles with `--release 21`.
+
+- A single-file program runs exactly as a reader would run it: `java Name.java`. Its public class comes first and holds `main`.
+- A tabbed program is compiled together with `javac` and run from the file with `main`, as `javac *.java && java Bank` would. Give each file its matching public class.
+- At most 30 lines per file and 84 characters per line. Output blocks wrap, so they have no width limit.
 - Output is stdout then stderr, as the terminal shows it. Stack-trace `at` lines are compared only as far as you show them; show the first one when the line number matters, none otherwise.
-- A program that does not compile is fine when that is the point. Its Output block is the compiler's message (pilot 19's `Broken.java`).
+- A program that does not compile is fine when that is the point. Its Output block is the compiler's message.
 - Output must be deterministic: no `hashCode()` or default `toString()` values, no timing, no randomness, no reliance on `HashSet` or `HashMap` iteration order, nothing on `System.err` unless it is an exception.
-- An NPE from a local variable prints `"<local2>"` when the file is run directly, because it is compiled without variable names. Show that and explain it once (pilot 03), or let the null come from a field, an array slot or a method's return value, which print the same everywhere.
-- A snippet that needs Java 25 carries `java25` in its fence meta (```` ```java title="Main.java" java25 ````) and gets a one-line note saying so. Use this only for the one-line Java 25 notes the brief asks for.
-- A fence without a title is a fragment: syntax to point at, never something with an output. Keep fragments to a few lines.
+- An NPE from a local variable prints `"<local2>"` when a file is run directly, because it is compiled without variable names. Explain that once, or let the null come from a field, an array slot or a method's return value, which print the same everywhere.
+- A snippet that needs Java 25 carries `java25` in its fence meta and gets a one-line note saying so. Use it only for the Java 25 notes the brief asks for.
+- A block with no title is a fragment: a few lines to point at syntax, never something with an output.
 
-**Code inside visuals.** Heap views and predict cards are compiled with `-g` and run, so their NPE messages name variables (`because "b" is null`), the way an IDE or Maven build prints them. Code compares are run when a pane has `output` and compiled when a pane is whole classes.
+**Code inside visuals and cards.** Heap views and predict cards are compiled with `-g` and run, so their NPE messages name variables (`because "b" is null`), the way an IDE prints them. Code compares are run when a pane has `output` and compiled when a pane is whole classes.
 
-- The code may be a whole program, class members plus statements (like a heap view that shows `rename(Dog d)` and `main`), or bare statements.
-- Bare code may use any type the lesson's programs declare, and the gate adds those classes automatically. Define a type the same way in every program of the lesson. If two programs need different `Dog`s, the cards that use `Dog` must be whole programs.
-- `out` lines, `output` and `error` must be what Java printed. `error` only needs to appear somewhere in what Java printed, so write the useful part: `"NullPointerException: Cannot invoke \"Dog.bark()\" because \"b\" is null"`, or the compiler's `"error: incompatible types: Animal cannot be converted to Dog"`.
-- A code compare pane that does not compile on purpose must say so in its label or a note (the word "compile").
+- The code may be a whole program, class members plus statements, or bare statements.
+- Bare code may use any type the lesson's programs declare; the gate adds those classes automatically, taking each from the nearest program before the block (or the first one after it). So a lesson can grow a class from section to section, as lesson 01 grows `Account`.
+- `out` lines, `output` and `error` must be what Java printed. `error` only needs to appear somewhere in what Java printed, so write the useful part: `"NullPointerException: Cannot invoke \"Dog.bark()\" because \"b\" is null"`, or the compiler's `"error: balance has private access in Account"`.
+- A `Bad:` block or code compare pane that does not compile on purpose says so in its title, label or a note (the word "compile").
 
 **Widths.** Lines longer than these scroll at desktop width, and a scrolled-off line end usually hides the point, so the gate rejects them:
 
@@ -107,21 +168,17 @@ Exception in thread "main" java.lang.NullPointerException: ...
 | --- | --- |
 | a heap view's code | 48 |
 | a code compare with 2 panes (they sit side by side) | 50 |
-| everything else: programs, fragments, predict cards, dispatch traces, 3-pane compares | 84 |
+| everything else: programs, tabs, Bad and Good blocks, predict cards, dispatch traces | 84 |
 
-## Writing
+## Links and the cast
 
-- **Budget:** at most 900 words of prose (case studies 1,400). Code and visual data don't count. The pilots use 570 to 660.
-- **Paragraphs:** at most 4 sentences. Say the thing, then stop. No recap at the end.
-- **Banned:** em-dashes anywhere (code included), history openers, "in this lesson", "let's dive in", "delve", "it's worth noting", "in conclusion", exclamation marks, and rhetorical questions as transitions. At most one analogy per lesson, and only if it maps one to one onto the mechanism.
-- **Voice:** plain, direct, second person where it helps. Name Java things by their exact names (`invokevirtual`, `NullPointerException`, "declared type") and define a term the first time it appears.
-- **Captions** say what changed and why it matters, not what the reader can already see. 25 words at most.
-- **Links:** other lessons as `[lesson 09](/learn/oop-java/09-object-lifetime-and-gc)`, slugs from the curriculum. Later lessons may not exist yet; link them anyway when the brief marks a forward link. Link a lesson once, where it helps.
-- **Cast:** `Dog`/`Animal`/`Cat`, `Account`, `Point`, `Shape` and its subclasses, `Order`/`Payment`/`Checkout`, unless the brief names others. Money is `long` (cents or paise), never `double`.
-- **Interview answers** are what a strong candidate says out loud: the definition, the mechanism, one concrete example. No hedging.
-- **Facts** you are not sure of get checked by running code, not by sounding confident. If something can't be shown in a program (JVM internals, history of a feature), state it plainly and briefly, or leave it out.
+- Link other lessons as `[lesson 09](/learn/oop-java/09-object-lifetime-and-gc)`, slugs from the curriculum. Later lessons may not exist yet; link them anyway when the brief marks a forward link. Link a lesson once, where it helps.
+- Reuse the cast: `Dog`/`Animal`/`Cat`, `Account`, `Point`, `Shape` and its subclasses, `Order`/`Payment`/`Checkout`, unless the brief names others. Money is `long` (cents or paise), never `double`.
 
-## Lesson checks
+## Interview answers and checks
+
+- A model answer is what a strong candidate says out loud: the definition, the mechanism, one concrete example. No hedging, at most 100 words.
+- Each lesson check has 3 options, ids `oop-NN-...` unique across the guide, and feedback on every option. Wrong options are the misconceptions the lesson fixes, not jokes. Vary which letter is correct.
 
 ```json
 {
@@ -137,20 +194,19 @@ Exception in thread "main" java.lang.NullPointerException: ...
 }
 ```
 
-Three per lesson, 3 options each, ids `oop-NN-...` unique across the guide. Wrong options are the misconceptions the lesson fixes, not jokes. Vary which letter is correct.
-
 ## Brief for a lesson agent
 
 Give each agent this, with `NN-slug` filled in:
 
-> Write lesson `NN-slug` of the OOP in Java guide. Read `docs/oop-java/authoring.md` (the contract) first, then your brief, lesson NN in `docs/oop-java/curriculum.md`, and `docs/oop-java/visual-kit.md` for the visual blocks. Study the pilot lesson closest to yours (`content/courses/oop-java/03-references.md`, `19-static-and-dynamic-type.md` or `40-open-closed.md`) and match its shape, density and tone. Create only `content/courses/oop-java/NN-slug.md`; do not edit any other file. Run `node --import ./scripts/ts-loader.mjs scripts/check-oop-lessons.mjs content/courses/oop-java/NN-slug.md` and fix every problem until it prints OK; never weaken a claim to get past the gate, fix the code or the claim. Do not commit. Finish with the checker's output and a list of anything in the brief you could not do, and why.
+> Write lesson `NN-slug` of the OOP in Java guide. Read `docs/oop-java/authoring.md` (the contract) first, then your brief, lesson NN in `docs/oop-java/curriculum.md`, and `docs/oop-java/visual-kit.md` for the visual blocks. Study the pilot lesson closest to yours (`content/courses/oop-java/01-why-objects.md`, `03-references.md`, `19-static-and-dynamic-type.md` or `40-open-closed.md`) and match its voice, structure and depth: the reader is learning this for the first time, so teach every idea from the ground up in plain, friendly sentences. Create only `content/courses/oop-java/NN-slug.md`; do not edit any other file. Run `node --import ./scripts/ts-loader.mjs scripts/check-oop-lessons.mjs content/courses/oop-java/NN-slug.md` and fix every problem until it prints OK; never weaken a claim to get past the gate, fix the code or the claim. Do not commit. Finish with the checker's output and a list of anything in the brief you could not do, and why.
 
 ## Reviewing a lesson
 
 A second agent (or a person) reads each lesson against its brief before it ships:
 
-1. The idea, the visual and the traps are the ones the brief asks for, and the interview questions match its "Asked as".
-2. The model answers are right and complete enough to say in an interview. Check every factual claim the gate can't run.
-3. Each visual teaches something the prose doesn't repeat. No step merely restates the code.
-4. Nothing is padded: cut any sentence the lesson works without.
-5. The page renders at 375 px and 1280 px, in light and dark.
+1. The idea, the visuals, the mistakes and the interview questions are the ones the brief asks for.
+2. Someone who has never seen the topic could follow it from top to bottom: every term is defined, every rule has its reason, nothing is assumed.
+3. The model answers are right and complete enough to say in an interview. Check every factual claim the gate can't run.
+4. Each visual teaches something the prose doesn't repeat, and each code block has a sentence telling the reader what to look for.
+5. Nothing is padded: cut any sentence the lesson works without.
+6. The page renders at 375 px and 1280 px, in light and dark.

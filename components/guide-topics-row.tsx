@@ -16,19 +16,29 @@ export function GuideTopicsRow({
   description,
   storageKey,
   total,
+  writing,
+  itemNoun = "topic",
 }: {
   href: string;
   title: string;
   description: string;
   storageKey: string;
   total: number;
+  /** For a guide still being written: how many of its lessons exist yet. */
+  writing?: { written: number; linked: number };
+  /** Singular word for one line, as the checklist names it. */
+  itemNoun?: string;
 }) {
   const { completed, hydrated } = useTopicProgress(storageKey);
   // Ticks from an earlier revision of the checklist can outlive their item, so
   // clamp rather than ever showing a count above the total.
   const done = Math.min(completed.length, total);
 
-  const count = hydrated ? `${done}/${total} covered` : `${total} topics`;
+  const covered = hydrated ? `${done}/${total} covered` : `${total} ${itemNoun}s`;
+  const count =
+    writing && writing.linked > 0 && writing.written < writing.linked
+      ? `${covered} · ${writing.written}/${writing.linked} written`
+      : covered;
 
   // Same row shape as a lesson: a marker in the gutter, then the title with
   // everything else stacked beneath it. See the lesson list on the guide

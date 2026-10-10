@@ -1,17 +1,40 @@
 ---
 title: "References: the arrow, not the box"
-description: "A variable of a class type holds an arrow to an object, never the object. Assignment copies the arrow and null is an arrow to nothing, which explains aliasing and every NullPointerException."
+description: "A variable of a class type holds an arrow to an object, never the object itself. That one idea explains aliasing, copying, null and every NullPointerException."
 section: "Objects and Memory"
 order: 3
 ---
 
-Run `Dog b = a;` and then `b.name = "Max";`, and `a.name` is `"Max"` too, although no line assigned to `a`. If each variable were a box holding its own Dog, that could not happen. So a variable is not a box with a Dog inside.
+Here is a puzzle that catches a lot of people who are learning Java:
 
-> **The idea:** a variable of a class type holds a reference, an arrow to an object, never the object itself, so assignment copies the arrow and both variables then lead to the same object.
+```java
+Dog a = new Dog("Rex");
+Dog b = a;
+b.name = "Max";
+System.out.println(a.name);   // prints Max
+```
 
-## See it
+Nobody changed `a.name`, yet it prints `Max`. If you picture `a` and `b` as two boxes that each hold a Dog, this makes no sense. It makes complete sense once you know what a variable of a class type really holds, and that same idea explains aliasing bugs, how to copy an object, and every NullPointerException you will ever see.
 
-Eight lines, one step each. Gold marks what the line changed. An object turns grey when no arrow reaches it any more.
+> [!IDEA]
+> A variable of a class type doesn't hold an object. It holds a reference, an arrow pointing at an object, and assignment copies the arrow.
+
+## Primitives hold values, objects are reached by reference
+
+Java has two kinds of variables. A variable of a primitive type, such as `int`, `long`, `double` or `boolean`, holds the value itself. `int x = 5` puts the number 5 in `x`, and `int y = x` copies that number into `y`. After that the two are independent: changing `y` never changes `x`.
+
+A variable whose type is a class, such as `Dog`, `String` or `Account`, works differently. Objects live in a separate area of memory called the heap. The variable holds a reference to the object, which you can think of as an arrow pointing at it (under the hood, it is roughly the object's address). `new Dog("Rex")` builds a Dog on the heap and hands back an arrow to it, and `Dog a = ...` stores that arrow in `a`.
+
+| | A primitive: `int x = 5;` | A reference: `Dog a = new Dog("Rex");` |
+| --- | --- | --- |
+| The variable holds | the value 5 | an arrow to a Dog on the heap |
+| `y = x` or `b = a` copies | the number | the arrow, not the Dog |
+| Changing the copy | leaves `x` alone | changes the one Dog both arrows reach |
+| Can it be `null`? | no | yes: an arrow to nothing |
+
+## Two variables, one object
+
+Now the puzzle is easy to read. Step through it, one line at a time, and watch the arrows. Gold marks what each line changed.
 
 ```heap-view
 {
@@ -54,7 +77,7 @@ Eight lines, one step each. Gold marks what the line changed. An object turns gr
     },
     {
       "line": 5,
-      "caption": "A second new makes a second Dog, and only b is re-pointed at it.",
+      "caption": "A second new makes a second Dog, and only b is pointed at it.",
       "stack": [{ "frame": "main", "vars": { "a": "@rex", "b": "@bo" } }],
       "heap": [
         { "id": "rex", "class": "Dog", "fields": { "name": "\"Max\"" } },
@@ -63,7 +86,7 @@ Eight lines, one step each. Gold marks what the line changed. An object turns gr
     },
     {
       "line": 6,
-      "caption": "Re-pointing b never touches a. Each variable holds its own copy of an arrow.",
+      "caption": "Pointing b somewhere new never touches a. Each variable holds its own copy of an arrow.",
       "stack": [{ "frame": "main", "vars": { "a": "@rex", "b": "@bo" } }],
       "heap": [
         { "id": "rex", "class": "Dog", "fields": { "name": "\"Max\"" } },
@@ -94,43 +117,42 @@ Eight lines, one step each. Gold marks what the line changed. An object turns gr
 }
 ```
 
-Only `new` created objects, twice. Every other line moved an arrow: line 2 copied one, line 5 re-pointed one, line 7 cleared one. No line deleted Bo either, because Java has no delete. An object that nothing reaches is left for the garbage collector ([lesson 09](/learn/oop-java/09-object-lifetime-and-gc)).
+Notice that only `new` ever created an object, twice. Every other line just moved an arrow: line 2 copied one, line 5 pointed one somewhere else, line 7 cleared one. When two variables point at the same object, as `a` and `b` did after line 2, they are called aliases: two names for one thing. Aliasing is not a bug in itself, but forgetting that it is happening is behind a lot of bugs.
 
-## Code it
+Nothing in the code deleted Bo either. Java has no `delete`: an object that no arrow reaches is cleaned up by the garbage collector ([lesson 09](/learn/oop-java/09-object-lifetime-and-gc)).
 
-The same eight lines as a file you can run with `java Refs.java`:
+## Copying an object takes code
 
-```java title="Refs.java"
-public class Refs {
+Because assignment copies the arrow, `Dog backup = rex;` is not a backup at all. To get a second, independent Dog you have to build one, and the usual way is a copy constructor: a constructor that takes another Dog and copies its fields.
+
+```java title="Backup.java"
+public class Backup {
     public static void main(String[] args) {
-        Dog a = new Dog("Rex");
-        Dog b = a;
-        b.name = "Max";
-        System.out.println(a.name);
-        b = new Dog("Bo");
-        System.out.println(a.name + " " + b.name);
-        b = null;
-        b.bark();
+        Dog rex = new Dog("Rex");
+        Dog alias = rex;
+        Dog copy = new Dog(rex);
+        rex.name = "Max";
+        System.out.println(alias.name + " " + copy.name);
     }
 }
 
 class Dog {
     String name;
     Dog(String name) { this.name = name; }
+    Dog(Dog other) { this.name = other.name; }
     void bark() { System.out.println(name + ": woof"); }
 }
 ```
 
 ```text title="Output"
-Max
-Max Bo
-Exception in thread "main" java.lang.NullPointerException: Cannot invoke "Dog.bark()" because "<local2>" is null
-	at Refs.main(Refs.java:10)
+Max Rex
 ```
 
-`<local2>` is local variable slot 2, which is `b` (slot 0 is `args`, slot 1 is `a`). Running a file directly compiles it without variable names. IDEs, Maven and Gradle compile with `javac -g`, and then the same message says `because "b" is null`.
+`alias` saw the rename because it is the same Dog. `copy` kept `Rex` because `new Dog(rex)` built a second object. For objects that contain other objects, copying gets more subtle, and [lesson 27](/learn/oop-java/27-shallow-and-deep-copy) covers shallow and deep copies.
 
-A collection stores arrows too, never copies of the objects:
+## Collections store references too
+
+A `List<Dog>` doesn't hold Dogs. It holds arrows to Dogs, exactly like a variable does. Add the same Dog twice and you have two arrows to one object:
 
 ```java title="Pack.java"
 import java.util.ArrayList;
@@ -160,9 +182,48 @@ Max Max
 true
 ```
 
-The list holds the same arrow twice, so one rename shows in both slots, and `==` (same object? [lesson 04](/learn/oop-java/04-identity-and-equality)) is true.
+One rename shows up in both slots, and `==` prints `true`. For objects, `==` compares the arrows: it asks "do these lead to the same object?", which is the subject of [lesson 04](/learn/oop-java/04-identity-and-equality).
 
-Most real NullPointerExceptions come from a method that returns `null` to mean "nothing". Since Java 15 the message names exactly which part was null:
+> [!WARNING]
+> If a class hands out its internal list, callers get an arrow to the same list and can change it behind the class's back. That is why well-encapsulated classes return copies ([lesson 12](/learn/oop-java/12-immutability)).
+
+## null: an arrow to nothing
+
+A reference variable can also hold `null`, which means it points at no object. That is perfectly legal. The problem comes when you use it as if there were an object at the end: call a method, read a field, or index into it. There is nothing to follow, so Java throws a `NullPointerException`.
+
+Here is the puzzle from the top as a complete file, ending with that mistake:
+
+```java title="Refs.java"
+public class Refs {
+    public static void main(String[] args) {
+        Dog a = new Dog("Rex");
+        Dog b = a;
+        b.name = "Max";
+        System.out.println(a.name);
+        b = new Dog("Bo");
+        System.out.println(a.name + " " + b.name);
+        b = null;
+        b.bark();
+    }
+}
+
+class Dog {
+    String name;
+    Dog(String name) { this.name = name; }
+    void bark() { System.out.println(name + ": woof"); }
+}
+```
+
+```text title="Output"
+Max
+Max Bo
+Exception in thread "main" java.lang.NullPointerException: Cannot invoke "Dog.bark()" because "<local2>" is null
+	at Refs.main(Refs.java:10)
+```
+
+The message says `"<local2>"`, local variable number 2, which is `b` (number 0 is `args`, number 1 is `a`). Running a file directly with `java Refs.java` compiles it without variable names. IDEs, Maven and Gradle keep them, and there the same line says `because "b" is null`.
+
+In real code, most NullPointerExceptions come from a method that returns `null` to mean "nothing found". `Map.get` is the classic one: it returns `null` for a key that isn't there.
 
 ```java title="Kennel.java"
 import java.util.HashMap;
@@ -198,22 +259,12 @@ Exception in thread "main" java.lang.NullPointerException: Cannot invoke "Dog.ba
 	at Kennel.main(Kennel.java:16)
 ```
 
-`Map.get` returns `null` for a missing key. The check on line 10 handles it; line 16 forgets.
+Line 10 checks for `null` and handles the missing dog. Line 16 forgets, and crashes.
 
-## Rules
+> [!TIP]
+> Read the whole NullPointerException message. Since Java 15 it names exactly what was null, such as "the return value of Map.get", which usually points straight at the bug.
 
-| Code | What happens to the arrows | New objects |
-| --- | --- | --- |
-| `new Dog("Rex")` | builds a Dog on the heap and returns an arrow to it | 1 |
-| `Dog b = a;` | copies `a`'s arrow into `b` | 0 |
-| `b.name = "Max";` | follows `b`'s arrow and changes that object | 0 |
-| `b = new Dog("Bo");` | re-points `b` only; `a` is untouched | 1 |
-| `b = null;` | `b` holds no arrow; the object itself is untouched | 0 |
-| `b.bark()` with `b` null | nothing to follow: NullPointerException | 0 |
-| `a == b` | compares arrows: do they lead to the same object? | 0 |
-| `int y = x;` | copies the number itself; primitives hold values, not arrows | 0 |
-
-## Traps
+## Common mistakes
 
 ```predict-output
 {
@@ -269,17 +320,25 @@ Exception in thread "main" java.lang.NullPointerException: Cannot invoke "Dog.ba
 
 ### "What happens when you assign one object variable to another?"
 
-Only the reference is copied. Both variables now point at the same object, so a change made through one is visible through the other. No object is created: `b = a` makes zero objects, and only `new` makes one. To get an independent object you copy it on purpose, for example with a copy constructor such as `new Dog(a)`.
+Only the reference is copied. Both variables now point at the same object, so a change made through one is visible through the other. No new object is created: `b = a` makes zero objects, and only `new` makes one. If you need an independent object, you copy it on purpose, for example with a copy constructor like `new Dog(a)`.
 
-**Next they ask:** "Then what does `b = null` do to the object?" Nothing. It clears `b`'s reference only. The object stays alive while any reference reaches it, and becomes eligible for garbage collection once none does.
+**Next they ask:** "Then what does `b = null` do to the object?" Nothing. It clears `b`'s reference only. The object stays alive while any reference still reaches it, and becomes eligible for garbage collection once none does.
 
 ### "What causes a NullPointerException?"
 
-Using a reference that points at no object as if it did: calling a method on it, reading or writing a field, reading an array element or its length, unboxing it, throwing it or synchronizing on it. Since Java 15 the message names what was null, such as the return value of `Map.get`. Fix the cause: check where null is a legal answer, and reject it early with `Objects.requireNonNull` where it is not.
+Using a reference that points at no object as if it did: calling a method on it, reading or writing a field, reading an array element or its length, unboxing it, throwing it or synchronizing on it. Since Java 15 the message names what was null. The fix is to deal with the cause: check for `null` where it is a legal answer, and reject it early with `Objects.requireNonNull` where it is not.
 
-**Next they ask:** "How do you design an API that avoids them?" Don't use `null` to mean "nothing": return an empty collection or an `Optional`, and validate constructor arguments so an object can never hold a null it shouldn't ([lesson 11](/learn/oop-java/11-encapsulation-and-invariants)).
+**Next they ask:** "How do you design an API that avoids them?" Don't use `null` to mean "nothing". Return an empty collection or an `Optional`, and validate constructor arguments so an object can never hold a null it shouldn't ([lesson 11](/learn/oop-java/11-encapsulation-and-invariants)).
 
-## Check yourself
+## Key takeaways
+
+- A primitive variable holds a value; a class-type variable holds a reference, an arrow to an object on the heap.
+- Assignment copies the arrow, never the object. Two variables pointing at one object are aliases.
+- To get an independent object, build one, for example with a copy constructor.
+- Collections and arrays store references too, and `new Dog[2]` creates no Dogs.
+- `null` is an arrow to nothing. Using it as if it pointed at an object throws a NullPointerException.
+
+## Test your knowledge
 
 ```lesson-check
 {

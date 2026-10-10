@@ -60,26 +60,24 @@ flowchart TD
 
 ---
 
-## Every lesson has the same shape
+## Every lesson teaches the same way
 
-A reader who finishes lesson 3 already knows where everything sits in lesson 50. The visual and the code do the explaining. The prose only connects them.
+Revised 2026-10-10 after Deepak read the first pilots: they were accurate but read like reference notes, not like something you learn from. Lessons now teach in the style of Hello Interview's guides: each idea is explained from the ground up in plain, friendly sentences, with Bad and Good code, multi-file examples in tabs, callouts, and the kit's visuals woven in where they explain something.
 
-| # | Block | What it is | Limit |
-| --- | --- | --- | --- |
-| 1 | **The problem** | a broken snippet, or a question the reader cannot answer yet | 2–4 sentences |
-| 2 | **The idea** | the one thing to remember, in a callout | 1 sentence |
-| 3 | **See it** | the lesson's main visual, built from the kit below | 1 main, up to 2 small |
-| 4 | **Code it** | runnable Java, each snippet runs with `java File.java` | ≤ 25 lines each, ≤ 3 snippets |
-| 5 | **Rules** | a table, only when the topic has rules | ≤ 8 rows |
-| 6 | **Traps** | predict-the-output cards: the interview gotchas | 2–4 |
-| 7 | **In the interview** | the question as interviewers ask it, a model answer, the follow-up they ask next | answer ≤ 80 words |
-| 8 | **Check yourself** | quick lesson checks | 3 |
+| # | Part | What it is |
+| --- | --- | --- |
+| 1 | **Intro** | the problem, a surprising output or a design that hurts, and why it matters |
+| 2 | **The idea** | the one thing to remember, in a `[!IDEA]` callout |
+| 3 | **Teaching sections** | two or more `##` sections with their own headings, each adding one step: explanation, Bad and Good code, runnable programs, visuals, tips |
+| 4 | **Common mistakes** | 2 to 4 predict-the-output cards: the interview gotchas |
+| 5 | **In the interview** | the question as interviewers ask it, a model answer of at most 100 words, the follow-ups |
+| 6 | **Key takeaways** | 3 to 6 sentences to remember |
+| 7 | **Test your knowledge** | 3 quick lesson checks |
 
-Hard limits, enforced by the lesson gate before any lesson merges (the full contract, with the exact skeleton, is [authoring.md](authoring.md)):
+Hard limits, enforced by the lesson gate before any lesson merges (the full contract, with the exact skeleton and the voice, is [authoring.md](authoring.md)):
 
-- Prose is capped at 900 words per lesson (1,400 for case studies). Code and visual data don't count toward it.
-- Paragraphs run at most 4 sentences. Headings are plain statements.
-- Banned: history openers, "in this lesson we will", "let's dive in", recap paragraphs, em-dashes, chains of analogies. A lesson gets at most one analogy, and only if it maps one-to-one onto the mechanism.
+- Prose is capped at 1,800 words per lesson (2,600 for case studies). Code and visual data don't count toward it.
+- Banned: "in this lesson we will", "let's dive in", filler, exclamation marks, em-dashes. Analogies only when they map onto the mechanism.
 - Every claim about how Java behaves is backed by a snippet that was compiled and run. Every printed output shown in a lesson is the real output.
 
 ## The visual kit
@@ -179,9 +177,10 @@ Each lesson lists its filename slug, interview weight, time and main visual. **C
 The stack-and-heap picture that every later lesson builds on.
 
 #### 01 · Why objects exist
-`01-why-objects` · **Core** · 10 min · code compare
+`01-why-objects` · **Core** · 14 min · code compare (three stages) + history table
 - **Idea:** an object keeps data and the rules about that data together, so no outside code can put it into an invalid state.
-- **Show:** the same bank account written procedurally (a `double[] balances` plus static functions, where any line can set a balance to -500) next to an `Account` whose `withdraw` refuses. Pin the one line that breaks the procedural version.
+- **Show:** the same bank account written three ways, in the order programming found them: procedural (a `long[] balances` plus static functions, where any line can set a balance to -500; pin that line), object-based (an `Account` whose `withdraw` refuses), and object-oriented (kinds of account answering one `withdraw` differently).
+- **History (Deepak's request, 2026-10-10):** how programming got here, as one table: unstructured code and GOTO, structured and procedural programming, modules and abstract data types (object-based), object-oriented languages from Simula to Java, and Java today mixing objects with lambdas, records and sealed types. Each row says what the stage added and what still went wrong, which is what the next stage fixed. Not the opener: the lesson still opens with the problem.
 - **Code:** `Account` with a private `balance`, plus `deposit` and a `withdraw` that throws on overdraft.
 - **Trap:** using classes is not OOP. A class with public fields and static helpers is procedural code wearing a class.
 - **Asked as:** "What is OOP and why use it?" Ends with the four pillars in one table, each mapped to the part of this guide that teaches it.
@@ -753,8 +752,8 @@ Each of these is its own guide, and here it is touched only where OOP design nee
 
 1. **Lock this curriculum.** Deepak reviews it, and changes land here before anything is written.
 2. **Build the visual kit once.** Done (2026-10-10). The nine visuals, their strict validators (a bad block fails the build, nothing is silently dropped), the authoring reference [visual-kit.md](visual-kit.md), the showcase page, and the lesson gate `scripts/check-oop-lessons.mjs`.
-3. **Write three pilot lessons to set the bar.** Done (2026-10-10): 03 References (heap view), 19 Static vs dynamic type (dispatch trace), 40 Open/Closed (code compare). With them came the authoring contract, [authoring.md](authoring.md), which holds the lesson skeleton, the Java rules, the brief each lesson agent receives and the reviewer's checklist.
-4. **Fan out, one agent per lesson.** Each agent gets the brief in [authoring.md](authoring.md#brief-for-a-lesson-agent), its lesson brief from this file, the three pilots and the cast. Slugs are fixed here, so agents can link forward to lessons that don't exist yet. No lesson merges until it passes these gates:
+3. **Write pilot lessons to set the bar.** Done (2026-10-10): 01 Why objects exist, 03 References (heap view), 19 Static vs dynamic type (dispatch trace), 40 Open/Closed (Bad and Good code, tabs, class diagram). The pilots were rewritten the same day in the friendlier teaching style above. With them came the authoring contract, [authoring.md](authoring.md), which holds the voice, the lesson shape, the code features, the Java rules, the brief each lesson agent receives and the reviewer's checklist, and the guide's curriculum page (`checklist.json`, generated from this file by `scripts/oop-checklist.mjs`), which marks every lesson that is not written yet.
+4. **Fan out, one agent per lesson.** Each agent gets the brief in [authoring.md](authoring.md#brief-for-a-lesson-agent), its lesson brief from this file, the four pilots and the cast. Slugs are fixed here, so agents can link forward to lessons that don't exist yet. No lesson merges until it passes these gates:
    - every Java program, predict card, heap view and code compare compiles and runs, and its printed output matches the lesson. The lesson gate does this (`scripts/oop-java-runner.mjs`) with `--release 21` on any JDK 21 or newer; this machine has JDK 22 in `~/.jdks`. Snippets flagged `java25` are skipped with a warning until JDK 25 is installed;
    - every visual fence validates with zero dropped items, and code lines fit their box without scrolling;
    - the lesson shape, lesson checks, links, word budget and banned-phrase lint;

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   countChecklistItems,
+  countWrittenItems,
   getCourseChecklist,
 } from "@/lib/course-checklist";
 import { getCourseTracker } from "@/lib/course-tracker";
@@ -123,6 +124,8 @@ export default async function CoursePage({ params }: Props) {
                 description={checklist.description}
                 storageKey={checklist.storageKey}
                 total={countChecklistItems(checklist)}
+                writing={countWrittenItems(checklist)}
+                itemNoun={checklist.itemNoun}
               />
             </li>
           </ol>
