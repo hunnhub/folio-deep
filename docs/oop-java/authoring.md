@@ -51,7 +51,7 @@ order: 3
 
 ## The shape
 
-Every concept lesson has this shape. The overview (00), the pattern map (44), the pattern roundup (60), the LLD lessons (61 to 69) and the sprint (70, 71) have their own shapes, given in their briefs.
+Every concept lesson has this shape. The overview (00), the pattern map (44), the pattern roundup (60), the LLD lessons (61 to 69) and the sprint (70, 71) have their own shapes, given in [Lessons with their own shape](#lessons-with-their-own-shape).
 
 ```markdown
 Intro: one to three short paragraphs. The problem, and why it matters.
@@ -81,6 +81,25 @@ Exactly 3 lesson-check blocks.
 ```
 
 The last four headings are fixed text, so every lesson ends the same way. Budget: at most 1,800 words of prose (case studies 2,600), with code and visual data not counted. That is a ceiling against padding, not a target; the pilots use 1,500 to 1,800.
+
+## Lessons with their own shape
+
+The gate checks everything in these lessons except the section layout, so follow the layout here and they read alike. All of them open with the intro and one `> [!IDEA]`, teach in the same voice, and need at least one kit visual, except 70.
+
+- **00 How to use this guide.** One short section per picture (heap view, dispatch trace, class diagram), each on a 3-line example with 2 or 3 steps, then the arrow legend, running a snippet with `java Main.java`, the two tracks (link the 14-day table in the curriculum's words, not the file), and how lesson checks and the curriculum ticks work. Ends with `## Key takeaways` and `## Test your knowledge` (3 checks).
+- **44 How to think in patterns.** Teaching sections, then `## In the interview`, `## Key takeaways`, `## Test your knowledge`. No predict cards needed.
+- **60 The other patterns, briefly.** One `##` section per pattern in the brief's order, each with the problem in a sentence or two, a sketch of at most 30 lines (a runnable program with Output when it prints something) and one real sighting. Then the four closing sections, with 1 to 3 predict cards.
+- **61 The LLD interview, step by step.** Run one small example the case studies don't use (a library that lends books) through the five phases, one `##` per phase, with the class diagram stepped as it grows. Then what interviewers grade, then the four closing sections; the mistakes may be Bad/Good blocks instead of predict cards.
+- **62 to 69, the case studies.** Budget 2,600 words. These sections, in order:
+  1. `## Requirements`: the clarifying questions worth asking, then what is in scope and out of scope.
+  2. `## The model`: nouns and verbs turned into classes, with a stepped class diagram.
+  3. `## The key flow`: the sequence view, state machine or thread timeline the brief names, with prose around it.
+  4. `## The code`: the whole solution as one tabbed program, a file per main type, at most 250 lines in total and 60 per file, with its Output: a short scripted scenario that exercises the core flow. After it, a few sentences walking through the parts worth noticing.
+  5. `## Why the design holds up`: each pattern used and the pressure it answers, and the trade-off you accepted.
+  6. `## What the interviewer asks next`: a `###` per follow-up from the brief, saying how the design absorbs it, with a short code change where it helps.
+  7. `## Common mistakes` (1 to 3 predict cards or Bad/Good blocks), `## Key takeaways`, `## Test your knowledge` (3 checks).
+- **70 OOP and Java rapid fire.** Budget 2,600 words. One `##` per part of the guide. Each question is a bold line, its answer a recall reveal of at most two sentences (about 25 words), and the lesson link after it: `**"Why is String immutable?"** [The answer.](recall:string-immutable) ([lesson 12](/learn/oop-java/12-immutability))`. No visual, cards or checks: the questions are the test.
+- **71 Predict the output: the gauntlet.** One `##` per theme, a sentence of setup, then its predict cards, 30 cards in all, each with its real output and a one-line reason. Ends with `## Key takeaways`.
 
 ## Code on the page
 
