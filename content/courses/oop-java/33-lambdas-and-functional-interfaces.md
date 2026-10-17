@@ -389,7 +389,7 @@ The lambda printed the Dog, because `this` inside it is the Dog whose method cre
 | | Lambda | Anonymous class |
 | --- | --- | --- |
 | What it can implement | an interface with one abstract method | any interface, or it can extend a class |
-| Fields and extra methods | none | as many as it needs |
+| Fields and extra methods | none you can declare | as many as it needs |
 | `this` inside it | the enclosing object | the anonymous object |
 | Locals it uses | must be effectively final | must be effectively final |
 | After compiling | no class file; the JVM makes its class at run time | a class file of its own, such as `Dog$1.class` |
@@ -497,7 +497,7 @@ An interface with exactly one abstract method, such as `Runnable`, `Comparator` 
 
 ### "Lambda vs anonymous class?"
 
-Both create an object that implements an interface, and both may capture only effectively final locals. An anonymous class is a full class: it can implement an interface with several methods or extend a class, hold fields, and inside it `this` is the anonymous object. A lambda only implements a functional interface, has no fields, and `this` means the enclosing object. The compiler writes a class file for each anonymous class, while a lambda's body becomes a method of the enclosing class and the JVM builds its object at run time.
+Both create an object that implements an interface, and both may capture only effectively final locals. An anonymous class is a full class: it can implement an interface with several methods or extend a class, hold fields, and inside it `this` is the anonymous object. A lambda only implements a functional interface, can't declare fields, and `this` means the enclosing object. The compiler writes a class file for each anonymous class, while a lambda's body becomes a method of the enclosing class and the JVM builds its object at run time.
 
 **Next they ask:** "What is a method reference?" A lambda that only calls one existing method, written by naming the method: `String::compareToIgnoreCase` means `(a, b) -> a.compareToIgnoreCase(b)`. It can name a static method, a method of one object, a method of the first parameter, or a constructor.
 

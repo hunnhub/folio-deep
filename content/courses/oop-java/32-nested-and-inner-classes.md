@@ -1,6 +1,6 @@
 ---
 title: "Nested, inner, local and anonymous classes"
-description: "Java lets you declare a class inside another in four ways. A static nested class is just a class with a longer name; an inner class belongs to one outer object and keeps it alive."
+description: "Java lets you declare a class inside another in four ways. A static nested class is just a class with a longer name; an inner class belongs to one outer object and can keep it alive."
 section: "Java's Special Class Forms"
 order: 32
 ---
@@ -16,10 +16,10 @@ System.out.println(receipt.text());   // prints Total: 4500
 
 `Receipt` has no `total` field, nothing passed it one, and the only variable pointing at the order was just set to `null`. Yet the receipt still prints the total, and the line that made it, `order.new Receipt()`, doesn't look like any `new` you have seen.
 
-Both oddities come from one fact. Java lets you declare a class inside another in four ways, and some of them carry a field you never wrote: a hidden reference from the inner object back to the outer one. That reference explains this output, and a memory leak interviewers like to ask about.
+Java lets you declare a class inside another in four ways, and some of them carry a field you never wrote: a hidden reference from the inner object back to the outer one. That reference explains both oddities, and a memory leak interviewers like to ask about.
 
 > [!IDEA]
-> A static nested class is just a class declared inside another. An inner class belongs to one object of the outer class: each inner object holds a hidden reference to that object, and keeps it alive.
+> A static nested class is just a class declared inside another. An inner class belongs to one object of the outer class, and once it uses that object, it holds a hidden reference that keeps it alive.
 
 ## A static nested class is a class with a longer name
 
@@ -64,9 +64,9 @@ class Order {
 650
 ```
 
-`pen` exists before any `Order` does. A static nested class needs no outer object: it is an ordinary class whose full name is `Order.Line`. Nesting changes only names and access. The name tells readers where the class belongs, and the class may be `private` ([lesson 10](/learn/oop-java/10-access-modifiers)), so a helper only `Order` needs stays hidden from everyone else.
+`pen` exists before any `Order` does. A static nested class needs no outer object: it is an ordinary class whose full name is `Order.Line`. Nesting adds a name that says where the class belongs, and the option to make it `private` ([lesson 10](/learn/oop-java/10-access-modifiers)), hiding a helper that only `Order` needs.
 
-Nesting also opens the `private` wall between the two classes. `total()` reads `line.price` although `price` is private to `Line`, because `private` means "only inside the outermost class", and both classes sit inside it. In the other direction, `Line` may read the private fields of any `Order` it is given.
+Nesting also opens the `private` wall between the two classes. `total()` reads `line.price` although `price` is private to `Line`, because `private` means "only inside the outermost class", and both classes sit inside it. Likewise, `Line` may read the private fields of any `Order` it is given: being static costs it no access, only the link to one particular order.
 
 The JDK is full of these. `Map.Entry`, the type you loop over in `for (Map.Entry<String, Long> e : prices.entrySet())`, is an interface nested in `Map`; nested interfaces, enums and records are always static. And `LinkedList` keeps its nodes in a private static class:
 
@@ -117,13 +117,13 @@ Total: 4500
 Total: 900
 ```
 
-`big.new Receipt()` reads as "make a Receipt that belongs to `big`". An inner object can't exist without its outer object, so code outside `Order` must name one. Inside `Order`'s own methods, `new Receipt()` is enough, because it means `this.new Receipt()`. That is how `small.receipt()` works, and it is the shape you will usually meet: a class hands out its inner objects through a method.
+`big.new Receipt()` reads as "make a Receipt that belongs to `big`". An inner object can't exist without its outer object, so code outside `Order` must name one. Inside `Order`'s own methods, `new Receipt()` is enough, because it means `this.new Receipt()`. That is how `small.receipt()` works, the usual way a class hands out inner objects.
 
 Inside `Receipt`, `total` is short for `Order.this.total`, where `Order.this` is the outer object. You need the long form only when the inner class has a member of the same name, which hides the outer one.
 
 ## The hidden reference back to the outer object
 
-How does a receipt find its order? `order.new Receipt()` passes `order` to the receipt's constructor, which stores it in a field the compiler added, named `this$0`. Step through the puzzle from the top and follow the arrow out of the receipt:
+How does a receipt find its order? `order.new Receipt()` passes `order` to the receipt's constructor. Because `text()` reads the order's `total`, the compiler adds a field to keep it in, named `this$0`. Step through the puzzle from the top and follow the arrow out of the receipt:
 
 ```heap-view
 {
@@ -173,7 +173,7 @@ How does a receipt find its order? `order.new Receipt()` passes `order` to the r
 }
 ```
 
-Nothing magic kept the order alive. The garbage collector keeps every object that a path from a GC root reaches, and a running method's local variable is a root ([lesson 09](/learn/oop-java/09-object-lifetime-and-gc)). Here the path runs from `receipt` through `this$0`.
+The garbage collector keeps every object that a path from a GC root reaches, and a running method's local variable is a root ([lesson 09](/learn/oop-java/09-object-lifetime-and-gc)). Here the path runs from `receipt` through `this$0`.
 
 You can see the field for yourself with reflection, Java's way of listing a class's members while the program runs:
 
@@ -208,7 +208,7 @@ Order$Receipt(Order)
 A `final` field of type `Order`, and a constructor that takes an `Order`, although `Receipt` declares neither. `Order$Receipt` is the class's name in the compiled code, where each nested class becomes its own class file. A static nested class gets no such field or parameter, which is why `new Order.Line(...)` needed no order.
 
 > [!NOTE]
-> Since JDK 18, javac leaves `this$0` out of an inner class that never uses its outer object (the constructor still takes it, but doesn't keep it). Don't build on that: the first edit that reads an outer field brings the field back.
+> Since JDK 18, javac leaves `this$0` out of an inner, local or anonymous class that never uses its outer object (the constructor still takes it, but doesn't keep it). Older compilers always add it. Don't build on that: the first edit that reads an outer field brings the field back.
 
 ## A long-lived listener keeps its outer object alive
 
@@ -299,7 +299,7 @@ The program dropped its only variable for the checkout, yet the closed screen st
     },
     {
       "line": 2,
-      "caption": "open() adds a Refresh to PriceFeed's static list. Being an inner object, it holds a hidden arrow to its Checkout.",
+      "caption": "open() adds a Refresh to PriceFeed's static list. Refresh reads order, so it holds a hidden arrow to its Checkout.",
       "stack": [{ "frame": "main", "vars": { "c": "@co" } }],
       "statics": [{ "class": "PriceFeed", "fields": { "listeners": "@list" } }],
       "heap": [
@@ -338,9 +338,9 @@ The program dropped its only variable for the checkout, yet the closed screen st
 }
 ```
 
-The small listener keeps the checkout alive, and the checkout keeps its order and everything else it points at. A real feed lives as long as the program, so every screen that opens and closes adds to a pile that never shrinks.
+The small listener keeps the checkout alive, and with it the order and everything else the checkout points at. A real feed lives as long as the program, so every screen that opens and closes adds to a pile that never shrinks.
 
-The fix is to cut the path: whatever registers a listener also takes it back. Only the members of `Checkout` that change are shown:
+The fix is to cut the path: whatever registers a listener also takes it back. Here are the members of `Checkout` that change:
 
 ```java title="Good: The checkout removes its listener when it closes"
 private final Runnable refresh = new Refresh();
@@ -350,14 +350,14 @@ public void open() { PriceFeed.listeners.add(refresh); }
 public void close() { PriceFeed.listeners.remove(refresh); }
 ```
 
-After `close()`, nothing in the static list reaches the checkout, so once the program drops its own variable, the checkout, its listener and its order become garbage together.
+After `close()`, once the program drops its own variable too, the checkout, its listener and its order become garbage together.
 
 > [!WARNING]
-> Nothing in the source shows the arrow from an inner object to its outer one, so this leak is easy to miss. When you hand an inner object to anything long-lived, assume it holds the whole outer object.
+> When you hand an inner object to anything long-lived, assume it holds the whole outer object.
 
 ## Make a nested class static unless it needs the outer object
 
-Because an inner object drags its outer object along, the safe default is the other kind: make every nested class `static`, and drop the keyword only when each object really works on one outer object. Static nested wins three ways:
+Because an inner object can drag its outer object along, the safe default is the other kind: make every nested class `static`, and drop the keyword only when each object really works on one outer object. That buys three things:
 
 1. It can be created on its own, in a test for example.
 2. It has no hidden reference, so it can't keep an outer object alive by accident.
@@ -365,12 +365,9 @@ Because an inner object drags its outer object along, the safe default is the ot
 
 Inner is right when each object is a view of one outer object and lives no longer than it. `ArrayList`'s iterator is the JDK's example: a private inner class, `Itr`, so each iterator walks the list that made it.
 
-> [!TIP]
-> A static nested class keeps its access to the outer class's private members. It just needs an outer object, passed in like any argument, to read them from.
-
 ## Local and anonymous classes live inside a method
 
-Two more kinds are declared inside a method. A local class has a name and can be used only in the method that declares it. An anonymous class has no name: `new Comparator<>() { ... }` declares a class that implements `Comparator`, the JDK's interface for deciding which of two objects comes first, and creates an object of it, all in one expression. Here are all four kinds in one program, numbered in the comments. `Shop.java` holds the two that live in `main`:
+Two more kinds are declared inside a method. A local class has a name and can be used only in the method that declares it. An anonymous class has no name: `new Comparator<>() { ... }` declares a class that implements `Comparator`, the JDK's interface for deciding which of two objects comes first, and creates an object of it, all in one expression. Here are all four kinds in one program, numbered in the comments; switch to `Shop.java` for the two in `main`:
 
 ```java title="Order.java"
 import java.util.ArrayList;
@@ -438,16 +435,16 @@ Shop$1
 
 `ByItem` and the class behind `byPrice` are real classes, and the last two lines print the names the compiler gave them.
 
-Local and anonymous classes are inner classes with two twists. Declared in an instance method they hold the outer `this`, like `Receipt`; in a static method like this `main` there is no outer object, so they hold none. And they can read the method's local variables only if those are effectively final, never changed after being set. The class gets a copy of the value, and a copy only stays true if the variable never changes ([lesson 17](/learn/oop-java/17-final)).
+Local and anonymous classes are inner classes with two twists. Declared in an instance method they belong to the outer `this`, and hold it once they use it, like `Receipt`; in a static method like this `main` there is no outer object at all. And they can read the method's local variables only if those are effectively final, never changed after being set. The class gets a copy of the value, and a copy only stays true if the variable never changes ([lesson 17](/learn/oop-java/17-final)).
 
-For a one-method interface like `Comparator`, a lambda does the same job in one line: `lines.sort((a, b) -> Long.compare(a.price, b.price))` ([lesson 33](/learn/oop-java/33-lambdas-and-functional-interfaces)). Anonymous classes remain for when you need fields, more than one method, or a subclass of a class.
+For a one-method interface like `Comparator`, a lambda now does the same job in one line: `lines.sort((a, b) -> Long.compare(a.price, b.price))` ([lesson 33](/learn/oop-java/33-lambdas-and-functional-interfaces)).
 
 | Kind | Declared | Created with | Belongs to an outer object? | Typical use |
 | --- | --- | --- | --- | --- |
-| static nested | `static class Line` in `Order` | `new Order.Line(...)` | never | a helper grouped with its class: `Map.Entry` |
-| inner | `class Receipt` in `Order` | `order.new Receipt()` | always | a view of one outer object: an iterator |
-| local | in a method body | `new ByItem()`, in that method | in an instance method | a named helper for one method |
-| anonymous | in a `new` expression | where it is written | in an instance method | a one-off listener or comparator |
+| static nested | `static class Line` in `Order` | `new Order.Line(...)` | never | a helper, like `Map.Entry` |
+| inner | `class Receipt` in `Order` | `order.new Receipt()` | always | a view of one outer object |
+| local | in a method body | `new ByItem()`, in that method | in an instance method | a helper for one method |
+| anonymous | in a `new` expression | where it is written | in an instance method | a one-off comparator |
 
 ## Common mistakes
 
@@ -523,24 +520,21 @@ For a one-method interface like `Comparator`, a lambda does the same job in one 
 
 ### "What is the difference between a static nested class and an inner class?"
 
-A static nested class is an ordinary class declared inside another for grouping and access, like `Map.Entry`. It has no link to any outer object, so you create it with `new Order.Line(...)`. An inner class, declared without `static`, belongs to one instance of the outer class: you create it with `order.new Receipt()`, and the compiler gives it a hidden field pointing at that instance, which is how it reads the outer object's fields. That reference keeps the outer object alive, so I make nested classes static unless they need the outer instance.
+A static nested class is an ordinary class declared inside another for grouping and access, like `Map.Entry`. It has no link to an outer object, so you create it with `new Order.Line(...)`. An inner class, declared without `static`, belongs to one instance of the outer class: you create it with `order.new Receipt()`, and once it uses that instance, the compiler gives it a hidden field pointing at it, which is how it reads outer fields. That reference keeps the outer object alive, so I default to static.
 
-**Next they ask:** "How can an inner class leak memory?" If something long-lived, like a static listener list, holds an inner object, the hidden reference keeps the outer object and everything it points at reachable. Unregister listeners when you are done, or use a static nested class that holds only what it needs.
+**Next they ask:** "How can an inner class leak memory?" When something long-lived, like a static listener list, holds an inner object, its hidden reference keeps the outer object and all it points at reachable. Unregister the listener when you are done.
 
 ### "What is an anonymous class?"
 
-A class with no name, declared and instantiated in one expression, such as `new Comparator<Line>() { ... }`. It extends one class or implements one interface, and the compiler names it something like `Shop$1`. In an instance method it is an inner class, so it holds the enclosing object, and it can read only effectively final locals, because it gets a copy of their values. Since Java 8, a lambda usually replaces it for an interface with one method.
+A class with no name, declared and instantiated in one expression, such as `new Comparator<Line>() { ... }`. It extends one class or implements one interface, and the compiler names it something like `Shop$1`. In an instance method it is an inner class, so it holds the enclosing object if it uses it, and it can read only effectively final locals, because it gets a copy of their values. Since Java 8, a lambda usually replaces it for an interface with one method.
 
-**Next they ask:** "Anonymous class or lambda?" A lambda, unless you need fields, more than one method, or a subclass of a class. And inside an anonymous class `this` is the anonymous object, while inside a lambda it is the enclosing object.
-
-> [!INTERVIEW]
-> Use the words precisely. Many candidates call every nested class an inner class, but Java reserves "inner" for the ones without `static`, and that difference is the whole answer.
+**Next they ask:** "Anonymous class or lambda?" A lambda, unless you need fields, more than one method, or a subclass of a class. Also, `this` inside an anonymous class is the anonymous object, but inside a lambda it is the enclosing object.
 
 ## Key takeaways
 
 - A static nested class is an ordinary class with a longer name, like `Order.Line`: it needs no outer object and holds no reference to one.
 - An inner object belongs to one outer object: you create it with `outer.new Inner()`, and it reaches that object through a hidden reference.
-- That reference keeps the outer object alive, so an inner listener held by a static list leaks its outer object and all it points at.
+- That reference keeps the outer object alive, so an inner listener held by a static list can leak its outer object and all it points at.
 - Local and anonymous classes are inner classes declared in a method, and they can read only effectively final locals.
 - Make nested classes static by default, and unregister every listener you register.
 
@@ -564,7 +558,7 @@ A class with no name, declared and instantiated in one expression, such as `new 
 {
   "id": "oop-32-listener-leak",
   "label": "Quick check",
-  "question": "A Checkout adds an inner-class listener to a static list. Then the only variable pointing at the Checkout is set to null. What happens to the Checkout?",
+  "question": "A Checkout adds an inner-class listener, which reads the Checkout's fields, to a static list. Then the only variable pointing at the Checkout is set to null. What happens to the Checkout?",
   "correctOptionId": "c",
   "options": [
     { "id": "a", "text": "It becomes garbage, because no variable points at it.", "feedback": "No. The collector follows every path from a root, not only variables. The static list reaches the listener, and the listener's hidden field reaches the Checkout." },

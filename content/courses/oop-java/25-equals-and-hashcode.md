@@ -29,7 +29,7 @@ A list finds `q` by calling `equals` on every element in turn. That's fine for t
 
 So every lookup has two stages. First the set calls `hashCode()` on the object you are looking for and turns the number into a bucket index. Then it calls `equals` only on the few elements already in that bucket. Think of a post room with one pigeonhole per flat: you go to the pigeonhole for flat 2, then read the names on the letters inside. The hash code is the flat number, and `equals` is reading the name.
 
-Our `Point` doesn't override `hashCode`, so it inherits the one from `Object`. That version knows nothing about `x` and `y`: it gives each object its own number, called the identity hash. Two equal Points get two different numbers. Here is the program from the top, in full:
+Our `Point` doesn't override `hashCode`, so it inherits the one from `Object`. That version knows nothing about `x` and `y`: it gives each object its own number, called the identity hash. Two equal Points get unrelated numbers. Here is the program from the top, in full:
 
 ```java title="Point.java"
 public class Point {
@@ -75,7 +75,7 @@ false
 2
 ```
 
-The last line is the worst one. `set.add(q)` went to `q`'s own bucket, found it empty and stored `q`, so the set now holds two equal Points, which a set must never do.
+And `set.add(q)` went to `q`'s own bucket, found it empty and stored `q`, so the set now holds two equal Points, which a set must never do.
 
 Step through the set to watch both stages. The JVM chooses identity hashes, so the bucket numbers in the first two steps are examples; the ones from `Objects.hash` are real.
 
@@ -120,7 +120,7 @@ The hash decides where to look, and `equals` only judges what it finds there. `H
 
 ## The contract: what the two methods promise
 
-The documentation of `Object` spells out what every `equals` and `hashCode` must do. Collections are written against these promises, so a class that breaks one gets wrong answers from code it never wrote. For `equals`:
+`Object`'s documentation lists what every `equals` and `hashCode` must do. Collections rely on these promises, so a class that breaks one gets wrong answers from code it never wrote. For `equals`:
 
 | Promise | It means |
 | --- | --- |
@@ -136,7 +136,7 @@ And for `hashCode`:
 2. Two objects that are equal by `equals` return the same number.
 3. Two objects that are not equal may still return the same number. That's called a collision, and it's allowed.
 
-Rule 2 is the one the lookup depends on: the set uses the hash to choose a bucket, so if equal objects could have different hashes, it would search the wrong one. Rule 3 is why the reverse isn't required. A bucket may hold several objects, and `equals` tells them apart. Collisions cost speed, not correctness, so a good hash spreads objects over many buckets.
+Rule 2 is the one the lookup depends on: if equal objects could have different hashes, the set would search the wrong bucket. Rule 3 is why the reverse isn't required. A bucket may hold several objects, and `equals` tells them apart. Collisions cost speed, not correctness, so a good hash spreads objects over many buckets.
 
 ## Writing equals in five steps
 
@@ -315,7 +315,7 @@ Now switch Point's `equals` to the `getClass()` check from the five steps. Color
 }
 ```
 
-`getClass()` has a price of its own: a subclass object never equals a parent object, even when the subclass adds no fields and changes nothing about what equal means. That breaks the idea that a subclass object can stand in wherever its parent is expected ([lesson 41](/learn/oop-java/41-liskov-substitution)).
+`getClass()` has a price of its own: a subclass object never equals a parent object, even when the subclass adds no fields at all. That breaks the idea that a subclass object can stand in wherever its parent is expected ([lesson 41](/learn/oop-java/41-liskov-substitution)).
 
 | | `instanceof` | `getClass()` |
 | --- | --- | --- |
@@ -323,7 +323,7 @@ Now switch Point's `equals` to the `getClass()` check from the five steps. Color
 | Symmetric when a subclass adds a field to `equals` | no | yes |
 | The safe choice when | the class is `final` | subclasses may add fields |
 
-No version of `equals` lets a subclass add a field to equality and still keep every promise. So the usual advice sidesteps the question: make a value class like Point `final` ([lesson 17](/learn/oop-java/17-final)), so nothing can extend it, and use `instanceof`. Records work exactly this way. If you need a colored point, give a new class a Point field instead of extending Point ([lesson 35](/learn/oop-java/35-composition-over-inheritance)).
+So when a subclass adds a field to equality, neither check is free: `instanceof` breaks symmetry and `getClass()` breaks substitution. The usual advice sidesteps the question: make a value class like Point `final` ([lesson 17](/learn/oop-java/17-final)), so nothing can extend it, and use `instanceof`. Records work exactly this way. If you need a colored point, give a new class a Point field instead of extending Point ([lesson 35](/learn/oop-java/35-composition-over-inheritance)).
 
 ## A key that changes gets lost
 
@@ -427,9 +427,9 @@ The set can't find `p`, can't find a Point with its old coordinates, and can't r
 }
 ```
 
-An entry like this is stranded: it sits in one bucket while its hash points at another. No lookup reaches it, so it stays for as long as the set lives, which in a long-running cache is a slow memory leak.
+An entry like this is stranded: it sits in one bucket while its hash points at another. Only a walk over the whole set still reaches it, so in a long-running cache such entries pile up, a slow memory leak.
 
-The fix is to keep hash keys immutable: make every field that `equals` and `hashCode` use `final` ([lesson 12](/learn/oop-java/12-immutability)), as `String` and `Integer` do. If an object in a set really must change, remove it, change it, then add it again. Putting this section and the last one together gives the Point to write by default:
+The fix is to keep hash keys immutable: make every field that `equals` and `hashCode` use `final` ([lesson 12](/learn/oop-java/12-immutability)), as `String` and `Integer` do. If an object in a set really must change, remove it, change it, then add it again. Together with the last section, that gives the Point to write by default:
 
 ```java title="Good: A final class with final fields, instanceof and Objects.hash"
 import java.util.Objects;
@@ -546,7 +546,7 @@ Each of these comes up in interviews. Commit to an answer before you reveal it.
   "options": ["true", "false", "IllegalStateException"],
   "answer": 0,
   "output": ["true"],
-  "why": "It keeps the contract: equal Points get equal hashes. But every Point collides in one bucket, so each lookup calls equals on all of them, and the set is as slow as a list."
+  "why": "It keeps the contract: equal Points get equal hashes. But every Point collides in one bucket, so a lookup may call equals on every one of them, and the set is as slow as a list."
 }
 ```
 
@@ -599,8 +599,8 @@ If two objects are equal by `equals`, they must return the same `hashCode`. Uneq
   "question": "Point overrides equals but not hashCode. After set.add(new Point(1, 2)) on a HashSet, what does set.contains(new Point(1, 2)) return?",
   "correctOptionId": "b",
   "options": [
-    { "id": "a", "text": "true, because equals says the two Points are equal", "feedback": "No. equals never runs: the lookup goes to the bucket of the second Point's own identity hash, and the first Point isn't there." },
-    { "id": "b", "text": "false", "feedback": "Correct. The two Points have different identity hashes, so the set searches a bucket that doesn't hold the first one." },
+    { "id": "a", "text": "true, because equals says the two Points are equal", "feedback": "No. The lookup follows the second Point's own identity hash, so equals is never called on the first Point." },
+    { "id": "b", "text": "false", "feedback": "Correct. The hashes come from identity, not from x and y, so the lookup never matches the first Point." },
     { "id": "c", "text": "It doesn't compile, because HashSet needs a hashCode", "feedback": "No. Every class inherits hashCode from Object, so it compiles. It just hashes by identity." }
   ]
 }

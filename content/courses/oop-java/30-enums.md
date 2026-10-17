@@ -240,7 +240,7 @@ Here is the same idea in memory. Step through it and watch the class area: `Coin
 }
 ```
 
-Each object holds its own `cents`, plus a `name` and an `ordinal` that every enum inherits from `java.lang.Enum`. Because there is exactly one object per constant, `==` is the right way to compare enums, and it never throws on a null. An enum's `equals` does the same identity check, since `Enum` declares it `final`, but it needs an object to be called on.
+Each object holds its own `cents`, plus a `name` and an `ordinal` inherited from `java.lang.Enum`. One object per constant makes `==` the right way to compare enums. An enum's `equals` does the same identity check, since `Enum` declares it `final`, but as the last step showed, it needs an object to be called on.
 
 ## The compiler turns an enum into a class
 
@@ -287,7 +287,7 @@ The compiler also writes a `public static final Coin` field for each constant an
 
 ## A constant can carry its own behavior
 
-A field gives each constant its own data. Sometimes each constant needs its own code: a calculator's `PLUS` adds and its `MINUS` subtracts. The first idea is usually a `switch` on `this`:
+A field gives each constant its own data. Sometimes each constant needs its own code: a calculator's `PLUS` adds and its `MINUS` subtracts. The first idea is usually a `switch` on `this`. Count its cases against the constants:
 
 ```java title="Bad: A switch that compiles with a case missing"
 enum Operation {
@@ -342,11 +342,11 @@ enum Operation {
 6 * 3 = 18
 ```
 
-Each body turns its constant into the one object of a small anonymous subclass of `Operation`: a class with no name of its own that overrides `apply`. When `op.apply(6, 3)` runs, Java picks the constant's own version, the same way it picks an override for any object ([lesson 19](/learn/oop-java/19-static-and-dynamic-type)). Because `apply` is abstract, a constant without a body doesn't compile, so the missing case can't happen, and each rule sits right beside its constant. A `switch` expression with no `default` is also checked by the compiler ([lesson 40](/learn/oop-java/40-open-closed)), but it keeps the rules away from the constants.
+Each body turns its constant into the one object of a small anonymous subclass of `Operation`: a class with no name of its own that overrides `apply`. That is why such an enum isn't `final`: the compiler permits those subclasses and no others. When `op.apply(6, 3)` runs, Java picks the constant's own version, the same way it picks an override for any object ([lesson 19](/learn/oop-java/19-static-and-dynamic-type)). Because `apply` is abstract, a constant without a body doesn't compile, so the missing case can't happen, and each rule sits right beside its constant. A `switch` expression with no `default` is also checked by the compiler ([lesson 40](/learn/oop-java/40-open-closed)), but it keeps the rules away from the constants.
 
 ## An enum can implement interfaces
 
-Every enum already extends `Enum`, and a Java class gets exactly one superclass, so an enum can't extend anything else. It can implement as many interfaces as it likes. That helps when a set of choices is fixed but other code should still be able to add its own. Here the built-in payment methods are an enum, a gift card is an ordinary class, and checkout treats them all as a `Payment`. Switch tabs to see each file:
+An enum can implement as many interfaces as it likes. That helps when a set of choices is fixed but other code should still be able to add its own. Here the built-in payment methods are an enum, a gift card is an ordinary class, and checkout treats them all as a `Payment`. Switch tabs to see each file:
 
 ```java title="Payment.java"
 public interface Payment {
@@ -411,7 +411,7 @@ UPI fee on 1000: 0
 Gift card fee on 1000: 10
 ```
 
-`Checkout` never asks whether a payment is an enum constant or an object somebody built with `new`. `PaymentMethod.CARD` is an object that implements `Payment`, so it sits in the same list as the gift card. Step through the design to see where each type's parent comes from:
+`Checkout` never asks whether a payment is an enum constant or an object somebody built with `new`. `PaymentMethod.CARD` is an object that implements `Payment`, so it sits in the same list as the gift card. Step through the design to see why an enum can implement interfaces but never extend a class:
 
 ```class-diagram
 {
@@ -455,7 +455,7 @@ The interface is the type everyone codes against, and the enum is one way to fil
 
 `ordinal()` looks handy as an array index, or as a number to store in a database. Both break the day someone adds a constant in the middle or reorders them, because every position after the change shifts. The first card below shows the damage.
 
-When you want a value per constant, use `EnumMap`, a map whose keys are one enum's constants. Inside, it is an array indexed by ordinal, so it is smaller and faster than a `HashMap`, and it always lists its keys in the order the constants are declared. Watch the order it prints in:
+When you want a value per constant, use `EnumMap`, a map whose keys are one enum's constants. Inside, it is an array indexed by ordinal, so it is compact and usually faster than a `HashMap`, and it always lists its keys in the order the constants are declared. Watch the order it prints in:
 
 ```java title="Purse.java"
 import java.util.EnumMap;
@@ -483,13 +483,9 @@ enum Coin {
 
     private final int cents;
 
-    Coin(int cents) {
-        this.cents = cents;
-    }
+    Coin(int cents) { this.cents = cents; }
 
-    int cents() {
-        return cents;
-    }
+    int cents() { return cents; }
 }
 ```
 
@@ -548,7 +544,7 @@ public class Attack {
         System.out.println(copy(EnumNumbers.INSTANCE) == EnumNumbers.INSTANCE);
 
         // 2. Call each private constructor through reflection.
-        Constructor<ClassNumbers> plain = ClassNumbers.class.getDeclaredConstructor();
+        Constructor<?> plain = ClassNumbers.class.getDeclaredConstructor();
         plain.setAccessible(true);
         System.out.println(plain.newInstance() == ClassNumbers.INSTANCE);
 
@@ -582,7 +578,7 @@ Four traps from interviews and code reviews. Try each one before you reveal the 
 ```predict-output
 {
   "title": "Saving the ordinal",
-  "question": "Release 1 saved an order's status as its ordinal. Release 2 added PAID. What does the saved row load as?",
+  "question": "Release 1 saved the ordinal. Release 2 added PAID. What does the row load as?",
   "code": [
     "public class Main {",
     "    public static void main(String[] args) {",

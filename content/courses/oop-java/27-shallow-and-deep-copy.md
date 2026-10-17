@@ -22,7 +22,7 @@ The customer changed the quantity on the copy, and the original changed too. The
 
 The examples use two small classes. An `Item` is a product name with a quantity that can change. An `Order` holds a list of items and a discount percentage: `item(0)` returns its first item, and `setDiscount` sets the discount. You'll see their code in the next section.
 
-First, the case from lesson 03: plain assignment. The same six lines appear in all three walk-throughs below, with only line 3 changing, so you can compare them side by side. Step through and count the Orders:
+First, the case from lesson 03: plain assignment. The same six lines appear in all three walk-throughs below, with only line 3 changing, so you can compare them. Step through and count the Orders:
 
 ```heap-view
 {
@@ -91,7 +91,7 @@ First, the case from lesson 03: plain assignment. The same six lines appear in a
 }
 ```
 
-There is one Order the whole time. `copy = order` copied an arrow, so both changes landed on the only Order, and the original prints both. To get a second Order, you have to build one.
+Plain assignment makes zero copies: everything is shared, the Order included. To get a second Order, you have to build one.
 
 ## A shallow copy shares what the order points to
 
@@ -417,9 +417,9 @@ Now the original keeps its pen at 1. Step through once more and count the object
 }
 ```
 
-Two of everything: two Orders, two lists, two pens, and no arrow from the copy into the original's objects. Nothing done through one order can reach the other.
+Two of everything, and that is what makes it a deep copy: nothing done through one order can reach the other.
 
-One thing is still shared. `new Item(item)` copied the arrow to the name, so both pens point at one String `"pen"`. That's safe, because a String can never change. A deep copy can stop at immutable objects, which is one more reason to make value classes immutable.
+One thing is still shared. `new Item(item)` copied the arrow to the name, so both pens point at one String `"pen"`. That's safe, because a String can never change. A deep copy can stop at immutable objects, which is one more reason to make small classes like money and dates immutable.
 
 > [!NOTE]
 > Deep doesn't mean copying everything you can reach. Copy what the order owns, its items. If an order also pointed at the `Customer` who placed it, the copy should share that customer, or you'd invent a second person. Owning like this is called composition ([lesson 34](/learn/oop-java/34-association-aggregation-composition)).
@@ -592,11 +592,11 @@ Order.java:20: error: cannot assign a value to final variable items
 1 error
 ```
 
-A `final` field can be set only once, while the object is being constructed. `clone()` never constructs anything, so the repair is an ordinary assignment, and the compiler refuses it. To deep-clone `Order` you'd have to drop `final` from `items` and lose the guarantee that the field never moves ([lesson 17](/learn/oop-java/17-final)).
+A `final` field can be set only once, while a constructor builds the object. `clone()` runs no constructor, so the repair has to be an ordinary assignment inside a method, and the compiler refuses it. To deep-clone `Order` you'd have to drop `final` from `items` and lose the guarantee that the field never moves ([lesson 17](/learn/oop-java/17-final)).
 
 That is one of four problems, and together they explain why modern Java code rarely uses `clone()`:
 
-1. **`Cloneable` doesn't contain `clone()`.** An interface normally promises methods, but `Cloneable` promises none, and `clone()` stays `protected` in `Object`. Implementing `Cloneable` alone doesn't let another class call it, and you can't write code that clones "anything cloneable".
+1. **`Cloneable` doesn't contain `clone()`.** An interface normally promises methods, but `Cloneable` promises none, and `clone()` stays `protected` in `Object`. Implementing `Cloneable` alone doesn't let another class call it, and a variable of type `Cloneable` can't call `clone()`, so you can't write code that clones "anything cloneable".
 2. **It's shallow unless every class repairs it.** Each class with a mutable field, and each subclass that adds one, must remember to fix the copy. Forgetting compiles fine and gives you the shared list from the last section.
 3. **It throws a checked exception that can't happen.** A checked exception is one the compiler makes you catch or declare ([lesson 28](/learn/oop-java/28-exceptions)), so every override needs the try and catch you saw, even in a class that implements `Cloneable`.
 4. **It fights final fields and skips constructors.** The repair can't assign `final` fields, and since no constructor runs, any check a constructor makes is skipped too.

@@ -7,7 +7,7 @@ order: 31
 
 You have a `Shape` interface with three kinds of shape, and an `area` method built on the type-matching `switch` from [lesson 21](/learn/oop-java/21-casting-and-pattern-matching). The compiler made you add a `default` branch, so you made it throw, since it should never run. Months later a teammate adds `Triangle`. Everything compiles, every test for circles and squares still passes, and the first triangle crashes the program.
 
-Nothing was wrong with the switch on the day you wrote it. The trouble is that the compiler had no way to know which shapes exist, so it couldn't tell you one was now missing. Java 17 added a way to give it the complete list, and once it has the list, it checks every switch for you.
+The compiler had no way to know which shapes exist, so it couldn't tell you one was now missing. Java 17 added a way to give it the complete list, and once it has the list, it checks every switch for you.
 
 > [!IDEA]
 > A sealed type lists every subtype it allows, so the compiler knows them all and can check that a switch handles each one.
@@ -61,7 +61,7 @@ The fix is to tell the compiler the full list. Put `sealed` in front of the inte
 sealed interface Shape permits Circle, Square, Rect {}
 ```
 
-`sealed` means the set of direct subtypes is closed: `Circle`, `Square` and `Rect` may implement `Shape`, and nothing else may. It works on classes too, where `sealed abstract class Shape permits ...` limits who may extend the class. If this reminds you of an enum ([lesson 30](/learn/oop-java/30-enums)), it should: an enum is a closed list of constants, and a sealed type is a closed list of classes, each holding its own kind of data.
+`sealed` means the set of subtypes is closed: `Circle`, `Square` and `Rect` may implement `Shape`, and nothing else may. It works on classes too, where `sealed abstract class Shape permits ...` limits who may extend the class. If this reminds you of an enum ([lesson 30](/learn/oop-java/30-enums)), it should: an enum is a closed list of constants, and a sealed type is a closed list of classes, each holding its own kind of data.
 
 Step through the picture and watch which types end up inside the boundary, and which outside it:
 
@@ -107,7 +107,7 @@ Step through the picture and watch which types end up inside the boundary, and w
 }
 ```
 
-The boundary limits who may implement `Shape`, not who may use it. And the rule is enforced on the declaration of the type that tries to get in, as soon as it is compiled:
+The rule is enforced on the declaration of the type that tries to get in, as soon as it is compiled:
 
 ```java title="Sealed.java"
 public class Sealed {
@@ -132,7 +132,7 @@ record Triangle(double base, double height) implements Shape {}
 error: compilation failed
 ```
 
-`main` never touches a triangle, yet the program doesn't build: a type outside the list can't even be declared. The message says "sealed class" although `Shape` is an interface, because javac uses that word for both.
+`main` never touches a triangle, yet the program doesn't build: a type outside the list can't even be declared as a `Shape`. The message says "sealed class" although `Shape` is an interface, because javac uses that word for both.
 
 > [!NOTE]
 > The permitted types must sit in the same package as the sealed type (or the same module, if you use modules), so the whole hierarchy lives and changes in one place. When they are all in the same file, you may leave out `permits`, and the compiler takes the list from the file.
@@ -176,7 +176,7 @@ error: compilation failed
 
 This is the same mistake as in the first program, but now it is a compile error instead of a crash. The compiler knows a `Shape` is one of exactly four types, sees cases for only three, and points at the switch. In a real codebase, adding `Triangle` hands you a list of every switch over `Shape` that needs a new case, before anyone runs anything.
 
-A switch that has an answer for every possible value is called **exhaustive**. Over a sealed type, a case for each permitted type is enough, so once the triangle case is written (it is, in the next section but one) the switch compiles with no `default` at all.
+A switch that has an answer for every possible value is called **exhaustive**. Over a sealed type, a case for each permitted type is enough, so once the triangle case is written (the record patterns section below writes it), the switch compiles with no `default` at all.
 
 ## A `default` branch hides the new type
 
@@ -231,10 +231,10 @@ It is tempting to keep a `default` anyway, just to be safe. Compare the two vers
 }
 ```
 
-With the `default`, the switch is exhaustive whatever shapes exist, so the compiler has nothing to report. Without it, the program can't be built until the triangle case is written. That compile error is the feature you sealed the type for.
+With the `default`, the switch is exhaustive whatever shapes exist, so the compiler has nothing to report. The compile error in the second version is the feature you sealed the type for.
 
 > [!WARNING]
-> A `default` on a switch over a sealed type matches every future subtype too, so it switches the compiler's check off. Leave it out unless you truly mean "every other shape, including ones nobody has written yet".
+> A `default` on a switch over a sealed type matches every future subtype too, so it turns the compiler's check off. Leave it out unless you truly mean "every other shape, including ones nobody has written yet".
 
 ## Record patterns take each shape apart
 
@@ -277,7 +277,7 @@ record Triangle(double base, double height) implements Shape {}
 
 `case Rect(double w, double h)` matches when the shape is a `Rect`, then calls its accessors and puts the results into two new variables, `w` and `h`. The names are yours to choose, but the types must match the record's components, or you write `var` and let the compiler fill them in, as the triangle case does.
 
-This is why sealed interfaces and records are so often used together. The interface says which kinds of shape exist, each record says what data its kind holds, and a switch with record patterns reads both at once.
+That is why sealed interfaces and records are so often paired: the interface says which kinds of shape exist, each record says what data its kind holds, and a record pattern reads both at once.
 
 ## Each subtype chooses final, sealed or non-sealed
 
@@ -404,7 +404,7 @@ Interviewers often ask how this compares with the Visitor pattern ([lesson 60](/
 }
 ```
 
-Both give you the same guarantee: a compile error for every operation that misses a type. The sealed switch gets it with a plain method, and the shapes stay plain records that know nothing about the operations run on them.
+With the sealed switch, the shapes stay plain records that know nothing about the operations run on them.
 
 This is also the trade-off from [lesson 40](/learn/oop-java/40-open-closed). An abstract method on `Shape` makes a new shape cheap (one class) and a new operation expensive (every class). A sealed switch reverses that: a new operation is one method, and a new shape is a list of switches the compiler hands you. Seal a hierarchy when the set of types is fixed by the problem and the operations keep coming: shapes in a drawing file, the results of a payment (approved, declined, pending), the nodes of a parsed expression.
 
@@ -498,15 +498,15 @@ This is also the trade-off from [lesson 40](/learn/oop-java/40-open-closed). An 
 
 ### "What are sealed classes for?"
 
-A sealed class or interface names, in a `permits` clause, the only types allowed to extend it, and any other subtype fails to compile. That gives two things. The author controls the hierarchy, so outside code can't add a subtype the design never planned for. And the compiler knows the complete list, so a switch over the type can be checked: it needs no `default`, and adding a subtype makes every switch that misses it a compile error. Each permitted subtype must be `final`, `sealed` or `non-sealed`. Records make natural leaves: `sealed interface Shape permits Circle, Square, Rect`.
+A sealed class or interface names, in a `permits` clause, the only types allowed to extend or implement it, and any other subtype fails to compile. That gives two things. The author controls the hierarchy, so outside code can't add a subtype the design never planned for. And the compiler knows the complete list, so a switch over the type can be checked: it needs no `default`, and adding a subtype makes every switch that misses it a compile error. Each permitted subtype must be `final`, `sealed` or `non-sealed`. Records make natural leaves: `sealed interface Shape permits Circle, Square, Rect`.
 
 **Next they ask:** "Why not add a `default` to be safe?" Because `default` matches every new subtype too, so adding `Triangle` would compile and quietly take that branch. Leaving it out is what lets the compiler find every switch that needs a new case.
 
 ### "How do sealed types change the Visitor pattern?"
 
-Visitor adds operations to a fixed set of classes without editing them: each class has an `accept` method that calls back the visitor's method for its own type, and each operation is a visitor class with one method per type. Its real value is that the compiler forces every operation to handle every type. A sealed interface with a pattern-matching switch gives the same check with far less code: each operation is one method with a switch, with no `accept` methods and no visitor interface. Visitor still earns its place when the hierarchy can't be sealed.
+Visitor adds operations to a fixed set of classes without editing them for each new operation: each class has an `accept` method that calls back the visitor's method for its own type, and each operation is a visitor class with one method per type. Its real value is that the compiler makes every operation handle every type. A sealed interface with a pattern-matching switch gives the same check with less code: each operation is one method with a switch, with no `accept` methods or visitor interface. Visitor still earns its place when the hierarchy can't be sealed.
 
-**Next they ask:** "What if a new subtype reaches a switch compiled before it existed?" The compiler gives every exhaustive switch over a sealed type a hidden default that throws a `MatchException`. You only meet it when classes are compiled separately, such as a library upgraded without recompiling the code that calls it.
+**Next they ask:** "What if a new subtype reaches a switch compiled before it existed?" When an exhaustive switch over a sealed type has no `default`, the compiler adds a hidden one that throws a `MatchException`. You only meet it when classes are compiled separately, such as a library upgraded without recompiling the code that calls it.
 
 > [!INTERVIEW]
 > When a design has a fixed set of variants, such as payment results or expression nodes, say "a sealed interface with a record per variant" and write the switch without a `default`. Then say why the `default` is missing: that sentence is what shows you understand the feature.
