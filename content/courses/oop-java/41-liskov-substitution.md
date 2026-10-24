@@ -16,7 +16,7 @@ Neither class is buggy on its own. The bug lives in the relationship between the
 
 Barbara Liskov, whose language CLU you met in [lesson 01](/learn/oop-java/01-why-objects), described the idea in a 1987 talk. In plain words: if some code works with objects of a type `T`, it must keep working when you hand it an object of a subtype (a class that extends or implements `T`) instead, without that code knowing or caring.
 
-You have relied on this since lesson 13: anywhere an `Animal` is expected, a `Dog` will do. The compiler checks part of that promise. It makes sure a `Dog` has every method an `Animal` has, with compatible signatures, which is what the overriding rules in [lesson 15](/learn/oop-java/15-overriding) enforce. What the compiler can't check is what those methods do. LSP is about that part: behaviour.
+You have relied on this since lesson 13: anywhere an `Animal` is expected, a `Dog` will do. The compiler checks part of that promise. It makes sure every method a `Dog` overrides keeps a compatible signature, which is what the overriding rules in [lesson 15](/learn/oop-java/15-overriding) enforce. What the compiler can't check is what those methods do. LSP is about that part: behaviour.
 
 It also holds up the previous principle. In [lesson 40](/learn/oop-java/40-open-closed), `Checkout` called `payment.fee(amount)` without asking which kind of payment it had, so new payment types arrived as new classes. That only works if every new class really behaves like a `Payment`. Add one that doesn't, and `Checkout` needs an `if` for it again.
 
@@ -172,7 +172,7 @@ The test was compiled against `Rectangle`, but at run time it holds a `Square`. 
 }
 ```
 
-The compiler approved every call against `Rectangle`, and at run time `Square`'s overrides ran instead. So the author of `check` had no way to guard against a `Square`: all they could rely on was what `Rectangle` promised. That is why keeping the promise is the subtype's job. It is the only class that knows it is being swapped in.
+The author of `check` had no way to guard against a `Square`: all they could rely on was what `Rectangle` promised. That is why keeping the promise is the subtype's job. It is the only class that knows it is being swapped in.
 
 ## Every method makes promises
 
@@ -388,7 +388,7 @@ Is that a violation? By the letter, no. `List`'s documentation calls `add` an "o
 | --- | --- |
 | an override that throws `UnsupportedOperationException` | the subtype can't do something the parent promised |
 | an override with an empty body | the call "works", but the promised effect never happens |
-| an override that adds a check the parent never had | a stricter precondition |
+| an override that rejects input the parent accepted | a stricter precondition |
 | a caller that tests `instanceof` to treat one subtype differently | the subtype can't stand in, and each new one may need another check, which breaks Open/Closed too |
 
 > [!TIP]

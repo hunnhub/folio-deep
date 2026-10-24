@@ -644,7 +644,7 @@ The stack-and-heap picture that every later lesson builds on.
 `58-template-method` · **Common** · 10 min · dispatch trace
 - **Idea:** a base class fixes the steps of an algorithm and lets subclasses fill in some of them.
 - **Show:** a final `DataExporter.export()` calling `fetch()`, the abstract `format()`, and `save()`. The trace goes down into the subclass for each hook.
-- **Code:** CSV and JSON exporters; `AbstractList` and `HttpServlet.service()` from the JDK.
+- **Code:** CSV and JSON exporters; `AbstractList` from the JDK and `HttpServlet.service()` from the servlet API.
 - **Trap:** Template Method uses inheritance and Strategy uses composition. Which to prefer, and why.
 - **Asked as:** "Template Method vs Strategy?"
 

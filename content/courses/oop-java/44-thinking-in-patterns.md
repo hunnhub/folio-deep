@@ -7,7 +7,7 @@ order: 44
 
 An interviewer draws two class diagrams. Each shows a class holding a field of an interface type, with two classes implementing that interface. One is the Strategy pattern and the other is the State pattern. Which is which?
 
-You can't tell from the picture, because the two patterns have the same structure. That is the trouble with learning patterns by memorizing diagrams, which is how most people start. What makes each pattern different is the problem it solves, and when an interviewer asks "why this pattern?", the problem is what they want to hear. The next sixteen lessons teach the patterns one at a time; this one is the map they hang on.
+You can't tell from the picture, because the two patterns have the same structure. That is the trouble with memorizing diagrams, which is how most people learn patterns. What makes each pattern different is the problem it solves, and when an interviewer asks "why this pattern?", the problem is what they want to hear. The next sixteen lessons teach the patterns one at a time; this one is the map they hang on.
 
 > [!IDEA]
 > A pattern is a named, proven answer to a design problem that keeps coming back. Learn the problem first and the class diagram second.
@@ -34,11 +34,11 @@ Patterns aren't new machinery. They're built from interfaces, polymorphism and c
 | [35](/learn/oop-java/35-composition-over-inheritance) | `InstrumentedSet` wraps any `Set` and adds counting | Decorator |
 | [40](/learn/oop-java/40-open-closed) | `Payments.of("crypto")` picks the class to create | Factory |
 
-Each row was a problem before it was a pattern. The sort couldn't know every ordering anyone might want, so the ordering became an object it receives. The pattern's name says that whole design in one word.
+Each row was a problem before it was a pattern. The sort couldn't know every ordering, so the ordering became an object it receives. The pattern's name says that whole design in one word.
 
 ## Same diagram, different problem
 
-Back to the two diagrams. Here they are as designs from the coming lessons: a checkout whose pricing rule can change, and a vending machine whose behaviour depends on its mode. Step through and compare the shapes:
+Here are the two diagrams from the top, as designs from coming lessons: a checkout whose pricing rule can change, and a vending machine whose behaviour depends on its mode. Step through and compare:
 
 ```class-diagram
 {
@@ -148,7 +148,7 @@ Pattern questions come in three kinds, and each one tests something different.
 
 ### Recognize it in code
 
-You're shown working code and asked what is going on. The JDK is full of patterns, so it's a good place to practise. This program uses four of them. Try to name each one before you read the table under it:
+You're shown working code and asked what is going on. The JDK is full of patterns, and this program uses four. Try to name each one before you read the table under it:
 
 ```java title="Spot.java"
 import java.io.BufferedReader;
@@ -193,7 +193,7 @@ Next up: Max
 | `Runnable report = ...` | Command | work becomes an object, made on one line and run on a later one |
 | `dogs.iterator()` | Iterator | the loop walks the list without knowing there's an array inside |
 
-You named each one by what it does, not by drawing its classes. That is recognition: see the problem being solved, then put the name to it.
+You named each one by what it does, not by its classes. That is recognition: see the problem being solved, then name it.
 
 ### Implement it
 
@@ -205,7 +205,7 @@ You named each one by what it does, not by drawing its classes. That is recognit
 
 ## A pattern with no problem is only a cost
 
-Since every pattern costs classes and indirection, it pays off only when its problem is really there. Here is one used because it could be, not because anything needed it:
+Every pattern costs classes and indirection, so it pays off only when its problem is really there. Here is one used because it could be:
 
 ```java title="Bad: A strategy and a factory for a rule that never changes"
 interface TaxRule {
@@ -236,7 +236,7 @@ class Order {
 }
 ```
 
-That is four types to work out one number. There is one tax rule and nothing ever chooses between rules, so the interface has nothing to vary, and the factory always returns the same class.
+That is four types to work out one number. There is one tax rule and nothing ever chooses between rules, so the interface has nothing to vary, and the factory always returns the same class. Without the pattern, it's one method:
 
 ```java title="Good: Plain code until a second rule arrives"
 class Order {
@@ -258,7 +258,7 @@ This is YAGNI, "you aren't gonna need it", from [lesson 38](/learn/oop-java/38-c
 
 In a checkout service I used Strategy for pricing. Festival offers changed every few weeks, and each one added a branch to an if/else inside `Checkout`, so every offer meant editing and retesting working code. I put pricing behind a `PricingRule` interface with one class per offer, and `Checkout` holds the current rule in a field. After that, a new offer was one new class. The cost was more small classes, worth it because offers changed so often. With two fixed rules, I'd have kept the if/else.
 
-Use a project of your own, but keep that order: the problem, the pattern, what it cost, and why it was worth it. A list of pattern names with no problem behind any of them is the answer interviewers like least.
+Use a project of your own, but keep that order: the problem, the pattern, what it cost, and why it was worth it.
 
 **Next they ask:** "Strategy and State look the same. What's the difference?" The structure is the same and the intent differs. With Strategy the caller picks the algorithm; with State each state object picks the next state as the object is used.
 
@@ -270,7 +270,6 @@ Use a project of your own, but keep that order: the problem, the pattern, what i
 ## Key takeaways
 
 - A design pattern is a named, proven answer to a recurring design problem, with known trade-offs.
-- Patterns are built from interfaces, polymorphism and composition; the name says a whole design in one word.
 - Different patterns can share one class diagram, as Strategy and State do, so learn each by the problem it solves.
 - The 23 GoF patterns fall into three families: creational (making objects), structural (combining them) and behavioral (sharing work).
 - Interviewers ask you to recognize a pattern, implement it, or justify it against a simpler alternative.
@@ -315,7 +314,7 @@ Use a project of your own, but keep that order: the problem, the pattern, what i
   "options": [
     { "id": "a", "text": "\"Strategy is best practice, and if/else is a code smell.\"", "feedback": "No. It names no pressure, and an if/else is often the right call for a rule that never changes." },
     { "id": "b", "text": "\"Rules were added every month, so each became a class and Checkout stopped changing. With two fixed rules I'd keep the if/else.\"", "feedback": "Correct. It names the pressure, the payoff and when the simpler design wins." },
-    { "id": "c", "text": "\"Strategy runs faster than an if/else.\"", "feedback": "No. It adds a call through an interface, so speed is never the reason to choose it." }
+    { "id": "c", "text": "\"Strategy runs faster than an if/else.\"", "feedback": "No. It adds a call through an interface, so speed isn't a reason to choose it." }
   ]
 }
 ```

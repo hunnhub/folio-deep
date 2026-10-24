@@ -1,11 +1,11 @@
 ---
 title: "Dependency Inversion and Dependency Injection"
-description: "Why business rules should depend on an interface rather than a database class, how passing objects in from outside flips the arrow, and how DIP, DI and IoC differ."
+description: "Why business rules should depend on an interface rather than a database class, why their dependencies get passed in from outside, and how DIP, DI and IoC differ."
 section: "Design Principles"
 order: 43
 ---
 
-You've joined a team that runs an online shop. Its `OrderService` holds a rule that matters: an order with no items is rejected, and every other order is saved. Your first task is a unit test for it: a small automated check of one class on its own, which should run in milliseconds without touching anything real. Yours can't. Every order it places lands in the shop's live database, and nothing in the test can stop that.
+You've joined a team that runs an online shop. Its `OrderService` holds a rule that matters: an order with no items is rejected, and every other order is saved. Your first task is a unit test for it: a small automated check of one class on its own, which should run in milliseconds without touching anything real. Yours can't. Every valid order it places lands in the shop's live database, and nothing in the test can stop that.
 
 The rule is fine, and so is the database code. The trouble is which way the dependency between them points. The Dependency Inversion Principle, the D in SOLID, says which way it should point, and dependency injection is the technique that gets it there. Interviewers ask about both, plus a third name that sounds just like them: inversion of control.
 
@@ -72,20 +72,20 @@ PASS: empty order T1
 INSERT INTO orders VALUES ('T2', 4500) on db.shop.internal
 ```
 
-The first check passed without touching anything. The second placed test order T2, and it went straight into the shop's real database. To check that the save worked, the test would have to query that database as well.
+The first check passed. The second sent test order T2 straight into the shop's real database. To check that the save worked, the test would have to query that database as well.
 
-You can't hand `OrderService` something harmless instead, and two things in its first statement are the reason:
+Two things in the first statement of `OrderService` stop you handing it something harmless instead:
 
 1. The field's type is `MySqlOrderRepository`, a concrete class, so nothing else fits in that field.
-2. The `new` runs inside `OrderService`, so whoever creates an `OrderService` never gets a say in which repository it uses.
+2. The `new` runs inside `OrderService`, so whoever creates one never gets a say in which repository it uses.
 
-Keep those two apart. Dependency inversion fixes the first, and dependency injection fixes the second.
+Dependency inversion fixes the first, and dependency injection the second.
 
 ## Policy, details, and the arrow between them
 
-Some code is policy: the business rules, the reason the program exists. `place` deciding what counts as a valid order is policy. Other code is detail: how an order becomes a row in MySQL, how an email goes out. Policy is called high-level and details low-level, because policy calls down into details to get its work done. The two change for different reasons: policy when the business does, details when the technology does, say a move to Postgres.
+Some code is policy: the business rules, the reason the program exists. `place` deciding what counts as a valid order is policy. Other code is detail: how an order becomes a row in MySQL, how an email goes out. Policy is called high-level and details low-level, because policy calls down into details. The two change for different reasons: policy when the business does, details when the technology does, say a move to Postgres.
 
-One class depends on another when it can't compile without it: it names the other class, calls its methods or creates it with `new`. A change over there can then force a change in your class. Here is the design as a class diagram, with each class in the package it would have in a real project. The dashed arrow means "depends on".
+One class depends on another when it can't compile without it: it names the other class, calls its methods or creates it with `new`. A change over there can then force a change in your class. Here is the design as a class diagram, each class in the package it would have in a real project. The dashed arrow means "depends on".
 
 ```class-diagram
 {
@@ -104,7 +104,7 @@ One class depends on another when it can't compile without it: it names the othe
 }
 ```
 
-The arrow runs from the rules down to a detail. So moving to Postgres means opening `OrderService` and its tests, and you can't run the rules without the database, which is exactly the test's problem. The most valuable code in the program is held hostage by the most replaceable code.
+The arrow runs from the rules down to a detail. So moving to Postgres means opening `OrderService` and its tests, and you can't run the rules without the database, which is the test's problem. The most valuable code is held hostage by the most replaceable code.
 
 ## Flip the arrow with an interface
 
@@ -113,7 +113,7 @@ Robert C. Martin stated the Dependency Inversion Principle in 1996, in two parts
 1. High-level modules shouldn't depend on low-level modules. Both should depend on abstractions.
 2. Abstractions shouldn't depend on details. Details should depend on abstractions.
 
-A module is a class or a group of classes. An abstraction is an interface (or an abstract class) that says what is needed, not how it gets done. `OrderService` needs only somewhere to save an order, so that becomes an interface, and both sides point at it. Click through the files and find the one place MySQL is still named:
+A module is a class or a group of classes. An abstraction is an interface (or an abstract class) that says what is needed, not how. `OrderService` needs only somewhere to save an order, so that becomes an interface, and both sides point at it. Click through the files and find the one place MySQL is still named:
 
 ```java title="OrderRepository.java"
 public interface OrderRepository {
@@ -173,7 +173,7 @@ public record Order(String id, int items, long totalCents) {}
 INSERT INTO orders VALUES ('A1', 2500) on db.shop.internal
 ```
 
-`OrderService` now names only `OrderRepository`, and Java runs `MySqlOrderRepository`'s `save` because that is the object it was given ([lesson 18](/learn/oop-java/18-polymorphism)). Only `Shop`, which builds the objects, names MySQL; the section after next is about it. Step through the diagram and watch the MySQL class's arrow.
+`OrderService` now names only `OrderRepository`, and Java runs `MySqlOrderRepository`'s `save` because that is the object it was given ([lesson 18](/learn/oop-java/18-polymorphism)). Step through the diagram and watch the MySQL class's arrow.
 
 ```class-diagram
 {
@@ -235,10 +235,10 @@ It is an interface, but it speaks JDBC, Java's database API. `OrderService` must
 
 `OrderService` no longer calls `new` on any repository. It asks for one in its constructor, and whoever builds it decides which. Handing an object the things it needs from outside, instead of letting it create them, is called dependency injection, or DI. Doing it through the constructor is constructor injection.
 
-Someone still has to write `new MySqlOrderRepository(...)`. In `Shop` it happens in `main`, at the edge of the program. The one place where objects are created and plugged together is called the composition root, and it is the only code that knows MySQL exists. Moving to Postgres is now one new class and one changed line in `main`, like the "one edit that is left" in [lesson 40](/learn/oop-java/40-open-closed).
+Someone still has to write `new MySqlOrderRepository(...)`, and in `Shop` that's `main`, at the edge of the program. The one place where objects are created and plugged together is called the composition root, and it is the only code that knows MySQL exists. Moving to Postgres is now one new class and one changed line in `main`, like the "one edit that is left" in [lesson 40](/learn/oop-java/40-open-closed).
 
 > [!NOTE]
-> Writing the `new` calls yourself, as `Shop` does, is called manual DI, and a small program needs nothing more. A DI container such as Spring does `main`'s job: it creates both objects, sees that `OrderService`'s constructor needs an `OrderRepository`, finds the class that implements it and passes it in. The constructor and the design stay the same; Spring only automates the wiring.
+> Writing the `new` calls yourself, as `Shop` does, is called manual DI, and a small program needs nothing more. A DI container such as Spring does `main`'s job: it creates the classes you mark as components, sees that `OrderService`'s constructor needs an `OrderRepository`, finds the class that implements it and passes it in. The design stays the same; Spring only automates the wiring.
 
 ## A fake repository makes the test honest
 
@@ -320,37 +320,37 @@ No database, no network, and it runs in milliseconds. The test looks inside the 
 
 ## Why constructor injection wins
 
-The constructor isn't the only way in. A setter can hand the dependency over after construction, and Spring can also write straight into a private field, called field injection:
+The constructor isn't the only way in. A setter can hand the dependency over after construction. Spring can also set a private field directly, through reflection (Java's way of reaching private members at run time), which is called field injection:
 
 ```java
 @Autowired
 private OrderRepository repository;   // Spring sets this after construction
 ```
 
-It is shorter, which is why so much code uses it. Compare what each style guarantees:
+It's shorter, which is why it's common. Compare what each style guarantees:
 
 | | Constructor | Setter | Field |
 | --- | --- | --- | --- |
-| Can the object exist without its repository? | only if a caller passes `null` on purpose | yes, until someone calls the setter | yes, whenever Spring didn't create it |
+| Can the object exist without its repository? | only if someone passes `null` | yes, until the setter runs | yes, outside Spring |
 | Can the field be `final`? | yes | no | no |
 | What a test needs | `new OrderService(fake)` | to remember the setter | Spring, or reflection |
-| Where the dependencies are listed | the constructor's parameters | across several setters | hidden in private fields |
+| Where the dependencies show | in one signature | across setters | hidden in fields |
 
-The first row is the one that bites: an object built without its dependency holds `null` and fails on first use, far from the line that forgot to set it (the first card below). The last row matters for design. Eight constructor parameters look as overloaded as the class is, which pushes you to split it ([lesson 39](/learn/oop-java/39-single-responsibility)), while eight annotated fields hide the same problem. Setters still suit optional dependencies with a sensible default.
+The first row bites hardest: an object built without its dependency holds `null` and fails on first use, far from the line that forgot to set it (the first card below). The last row matters for design. Eight constructor parameters look as overloaded as the class is, which pushes you to split it ([lesson 39](/learn/oop-java/39-single-responsibility)), while eight annotated fields hide the same problem. Setters still suit optional dependencies with a sensible default.
 
 ## DIP, DI and IoC answer different questions
 
-The three names share words, and interviewers ask for the difference precisely because people blur them. Each answers its own question:
+The three names sound alike, and each answers a different question:
 
 | | What it is | The question it answers | Here |
 | --- | --- | --- | --- |
 | Dependency Inversion (DIP) | a design principle | which way should source dependencies point? | both classes depend on `OrderRepository` |
 | Dependency Injection (DI) | a technique | who creates an object's dependencies? | `main` creates the repository and passes it in |
-| Inversion of Control (IoC) | a general idea | who is in charge of the flow? | Spring, not your `main`, creating and wiring objects |
+| Inversion of Control (IoC) | a general idea | who is in charge of the flow? | Spring taking over `main`'s wiring |
 
-Inversion of control is the oldest and widest of the three: instead of your code calling a library, a framework calls your code. JUnit calling your test methods is IoC, and so is a button calling your click listener. Martin Fowler coined "dependency injection" in 2004 as a precise name for the kind of IoC that hands objects their dependencies.
+Inversion of control is the widest of the three: instead of your code calling a library, a framework calls your code. JUnit calling your test methods is IoC, and so is a button calling your click listener. Martin Fowler coined "dependency injection" in 2004 as a precise name for the kind of IoC that hands objects their dependencies.
 
-DIP and DI usually travel together, but they are separate. A constructor that takes a `MySqlOrderRepository` is injection without inversion: the object comes from outside, yet only the MySQL class fits. The third card below shows what that costs.
+DIP and DI usually travel together, but they are separate. A constructor that takes a `MySqlOrderRepository` is injection without inversion: the object comes from outside, yet only the MySQL class fits, as the third card below shows.
 
 ## Common mistakes
 
@@ -380,7 +380,7 @@ DIP and DI usually travel together, but they are separate. A constructor that ta
   "options": ["Nothing: no repository, so nothing is saved", "NullPointerException", "Compile error: repository might not be set"],
   "answer": 1,
   "error": "NullPointerException: Cannot invoke \"OrderRepository.save(Order)\" because \"this.repository\" is null",
-  "why": "A field nobody assigned is null, and the compiler doesn't check fields. The object was half-built from the start, and it fails only when place runs."
+  "why": "An unassigned field that isn't final is just null, and the compiler never complains. The object was half-built from the start, and it fails only when place runs."
 }
 ```
 
@@ -445,22 +445,22 @@ DIP and DI usually travel together, but they are separate. A constructor that ta
 
 ### "What's the difference between DIP, DI and IoC?"
 
-DIP is a design principle: high-level policy and low-level details should both depend on an abstraction, so `OrderService` depends on an `OrderRepository` interface and `MySqlOrderRepository` implements it. DI is a technique: an object receives its dependencies from outside, usually through its constructor, instead of creating them. IoC is the broader idea that a framework, not your code, controls the flow; a DI container like Spring creating and wiring objects is one form of it. DI is the usual way to apply DIP, but they are separate: injecting a concrete class is DI without DIP.
+DIP is a design principle: high-level policy and low-level details should both depend on an abstraction, so `OrderService` depends on an `OrderRepository` interface and `MySqlOrderRepository` implements it. DI is a technique: an object receives its dependencies from outside, usually through its constructor, instead of creating them. IoC is the broader idea that a framework, not your code, controls the flow; a DI container like Spring creating and wiring objects is one form of it. DI is the usual way to apply DIP, but injecting a concrete class is DI without DIP.
 
-**Next they ask:** "Why is it called inversion?" Calls still flow from the policy down to the database class, but the source dependency now points up: the database class implements an interface that the policy owns.
+**Next they ask:** "Why is it called inversion?" Calls still flow down to the database class, but the source dependency points up: the database class implements an interface the policy owns.
 
 ### "Why constructor injection over field injection?"
 
-With constructor injection an object can't be created without its dependencies, so it is never half-built, and the fields can be `final`. The dependencies are listed in one signature, so a class that needs eight of them looks as heavy as it is. Tests need no framework: `new OrderService(fakeRepository)`. Field injection hides dependencies in private fields that Spring fills by reflection after construction, so outside Spring the object starts with nulls, and a test has to use reflection or start Spring to set them.
+With constructor injection an object can't be created without its dependencies, so it is never half-built, and the fields can be `final`. The dependencies sit in one signature, so a class that needs eight of them looks as heavy as it is. Tests need no framework: `new OrderService(fakeRepository)`. Field injection hides dependencies in private fields that Spring fills by reflection after construction, so outside Spring the object starts with nulls and a test needs reflection to set them.
 
-**Next they ask:** "When is setter injection fine?" For an optional dependency that has a sensible default and may be swapped later. Anything the object can't work without belongs in the constructor.
+**Next they ask:** "When is setter injection fine?" For an optional dependency with a sensible default. Anything the object can't work without belongs in the constructor.
 
 ## Key takeaways
 
-- High-level policy and low-level details should both depend on an abstraction, so a change in a detail never forces an edit in the rules.
-- The policy owns the interface and writes it in its own words; an interface that exposes `SQLException` or `ResultSet` still depends on the detail.
-- Dependency injection means an object receives its dependencies instead of creating them, and constructor injection makes them required, `final` and visible.
-- Only the composition root, usually `main`, names the concrete classes. Spring automates that wiring but not the design.
+- High-level policy and low-level details should both depend on an abstraction, so a change in a detail doesn't force an edit in the rules.
+- The policy owns the interface and writes it in its own words; one that exposes `SQLException` still depends on the detail.
+- Dependency injection means an object receives its dependencies instead of creating them; constructor injection makes them required, `final` and visible.
+- Only the composition root, usually `main`, names concrete classes; Spring can automate that wiring.
 - DIP is a principle, DI a technique and IoC the general idea. Injecting a concrete class is DI without DIP.
 
 ## Test your knowledge
