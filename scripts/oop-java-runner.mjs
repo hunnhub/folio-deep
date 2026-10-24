@@ -19,7 +19,9 @@
 // Code in a visual may be a whole program, class members plus statements, or
 // bare statements. Bare code gets wrapped in a class and a main method, with
 // java.util.* and java.util.function.* imported, and may use any type the
-// lesson's programs declare; those are added to the file automatically.
+// lesson's programs declare; those are added to the file automatically. A
+// type's header may wrap (`extends A` on one line, `implements B {` on the
+// next), and annotations may sit on lines of their own above a declaration.
 //
 // A program fence may carry the token `java25` in its meta: it is compiled at
 // release 25, or skipped with a warning when the JDK is older.
@@ -176,8 +178,13 @@ export function programsOf(fences) {
 
 export { fencesOf };
 
-const TYPE_START =
-  /^(?:(?:public|abstract|final|sealed|non-sealed|strictfp)\s+)*(?:class|interface|enum|record|@interface)\s+([A-Z]\w*)/;
+// An annotation such as @FunctionalInterface or @SuppressWarnings("unchecked").
+const ANNOTATION = String.raw`@(?!interface\b)[\w.]+(?:\([^)]*\))?`;
+const ANNOTATIONS = new RegExp(ANNOTATION, "g");
+const ANNOTATION_LINE = new RegExp(String.raw`^${ANNOTATION}(?:\s*${ANNOTATION})*$`);
+const TYPE_START = new RegExp(
+  String.raw`^(?:(?:public|abstract|final|sealed|non-sealed|strictfp|${ANNOTATION})\s+)*(?:class|interface|enum|record|@interface)\s+([A-Z]\w*)`
+);
 const MEMBER_START = /^(?:public|private|protected|static|abstract|synchronized|native|default)\b/;
 const METHOD_HEADER =
   /^(?!(?:new|return|if|for|while|switch|try|catch|else|do|throw|synchronized|yield|case)\b)[\w<>[\],.? ]+\s+\w+\s*\([^;]*\)\s*(?:throws\s+[\w.,\s]+)?\{\s*$/;
@@ -193,17 +200,38 @@ function braceDepth(line) {
   return depth;
 }
 
-/** Consume a block that starts at `i`: one line if it balances, else up to a lone `}` at column 0. */
-function blockEnd(lines, i) {
-  if (braceDepth(lines[i]) <= 0 && !/\{\s*$/.test(lines[i])) return i;
-  let j = i + 1;
+/**
+ * Consume a block whose header runs from `i` to `open`: just those lines if
+ * they balance, else up to a lone `}` at column 0.
+ */
+function blockEnd(lines, i, open = i) {
+  const depth = lines.slice(i, open + 1).reduce((sum, l) => sum + braceDepth(l), 0);
+  if (depth <= 0 && !/\{\s*$/.test(lines[open])) return open;
+  let j = open + 1;
   while (j < lines.length && lines[j] !== "}") j += 1;
   return Math.min(j, lines.length - 1);
 }
 
 /**
+ * The line that opens the body of the type declared at `i`. A long header
+ * may wrap, as `class A extends B` with `implements C {` on the line under
+ * it; a statement or another declaration first means it did not.
+ */
+function bodyOpens(lines, i) {
+  for (let j = i; j < lines.length; j += 1) {
+    const code = codeOnly(lines[j]).replace(ANNOTATIONS, " ");
+    if (code.includes("{")) return j;
+    if (/[;}=]/.test(code)) return i;
+    if (j > i && /^\S/.test(lines[j]) && !/^(?:extends|implements|permits)\b/.test(lines[j])) return i;
+  }
+  return i;
+}
+
+/**
  * Split Java code into imports, top-level types, class members and loose
  * statements, so a fragment can be wrapped into something that compiles.
+ * Annotations on lines of their own belong to the declaration under them.
+ * A type's `head` is the line of its source that declares it.
  */
 function shape(code) {
   const lines = code.replace(/\r\n?/g, "\n").split("\n");
@@ -218,16 +246,20 @@ function shape(code) {
       imports.push(line.trim());
       continue;
     }
-    const type = TYPE_START.exec(line);
+    let at = i;
+    while (at + 1 < lines.length && /^@/.test(lines[at]) && ANNOTATION_LINE.test(codeOnly(lines[at]).trim())) at += 1;
+    const head = lines[at];
+    const type = TYPE_START.exec(head);
     if (type) {
-      const end = blockEnd(lines, i);
+      const end = blockEnd(lines, at, bodyOpens(lines, at));
       const source = lines.slice(i, end + 1).join("\n");
-      types.push({ name: type[1], source, hasMain: /\bstatic\s+void\s+main\s*\(/.test(source), isPublic: /^public\s/.test(line) });
+      const hasMain = /\bstatic\s+void\s+main\s*\(/.test(source);
+      types.push({ name: type[1], source, head: at - i, hasMain, isPublic: /(?:^|\s)public\s/.test(type[0]) });
       i = end;
       continue;
     }
-    if (/^\S/.test(line) && (MEMBER_START.test(line) || METHOD_HEADER.test(line))) {
-      const end = /;\s*$/.test(line) ? i : blockEnd(lines, i);
+    if (/^\S/.test(head) && (MEMBER_START.test(head) || METHOD_HEADER.test(head))) {
+      const end = /;\s*$/.test(head) ? at : blockEnd(lines, at);
       members.push(lines.slice(i, end + 1).join("\n"));
       i = end;
       continue;
@@ -258,9 +290,11 @@ function lessonTypesOf(programs) {
       const parts = shape(file.body);
       parts.imports.forEach((i) => imports.add(i));
       for (const type of parts.types) {
-        const source = type.source.replace(/^public\s+/, "");
+        // Not public, so it can sit in any file. Annotations may come first.
+        const lines = type.source.split("\n");
+        if (type.isPublic) lines[type.head] = lines[type.head].replace(/(^|\s)public\s+/, "$1");
         const list = types.get(type.name) ?? [];
-        list.push({ source, line: program.line });
+        list.push({ source: lines.join("\n"), line: program.line });
         types.set(type.name, list);
       }
     }
