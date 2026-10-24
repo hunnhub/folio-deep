@@ -395,6 +395,60 @@ All six UML relationships, revealed a few at a time.
 }
 ```
 
+A type that both implements an interface and holds one, as in Composite, Decorator and Chain of Responsibility, gets two arrows to it. In one column they run side by side, and `"From->To:type"` lights just one of them.
+
+```class-diagram
+{
+  "title": "A folder is an entry and holds entries",
+  "types": [
+    { "name": "Entry", "kind": "interface", "at": [1, 0], "members": ["+ size() : long"] },
+    { "name": "File", "at": [0, 1], "members": ["- bytes : long", "+ size() : long"] },
+    { "name": "Folder", "at": [1, 1], "members": ["- children : List<Entry>", "+ add(Entry e) : void", "+ size() : long"] }
+  ],
+  "relations": [
+    { "from": "File", "to": "Entry", "type": "implements" },
+    { "from": "Folder", "to": "Entry", "type": "implements" },
+    { "from": "Folder", "to": "Entry", "type": "aggregation", "label": "children", "ends": ["0..1", "*"] }
+  ],
+  "steps": [
+    {
+      "show": ["Entry", "File"],
+      "caption": "A File is an Entry: a dashed arrow with a hollow triangle."
+    },
+    {
+      "show": ["Entry", "File", "Folder"],
+      "focus": ["Folder->Entry:implements"],
+      "caption": "A Folder is an Entry too, so a folder can go anywhere a file can, even inside another folder."
+    },
+    {
+      "focus": ["Folder->Entry:aggregation"],
+      "caption": "It also holds Entries, its children. The second relation gets its own arrow beside the first."
+    }
+  ]
+}
+```
+
+When the two boxes sit diagonally, the second arrow goes around the outside and enters the interface from the side.
+
+```class-diagram
+{
+  "title": "Each handler is a Handler and holds the next one",
+  "types": [
+    { "name": "Handler", "kind": "interface", "at": [1, 0], "members": ["+ handle(Request r) : Response"] },
+    { "name": "Auth", "at": [0, 1], "members": ["- next : Handler", "+ handle(Request r) : Response"] },
+    { "name": "Router", "at": [1, 1], "members": ["+ handle(Request r) : Response"] },
+    { "name": "Throttle", "at": [2, 1], "members": ["- next : Handler", "+ handle(Request r) : Response"] }
+  ],
+  "relations": [
+    { "from": "Auth", "to": "Handler", "type": "implements" },
+    { "from": "Router", "to": "Handler", "type": "implements" },
+    { "from": "Throttle", "to": "Handler", "type": "implements" },
+    { "from": "Auth", "to": "Handler", "type": "association", "label": "next" },
+    { "from": "Throttle", "to": "Handler", "type": "association", "label": "next" }
+  ]
+}
+```
+
 ## Code compare
 
 ```code-compare

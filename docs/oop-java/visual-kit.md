@@ -140,10 +140,31 @@ UML boxes on a grid you choose, with the six relationship arrows drawn as UML de
 | `relations[].type` | `extends`, `implements`, `association`, `aggregation`, `composition`, `dependency` |
 | direction | `from` is the subclass, the implementer, the user, or the whole (for aggregation and composition the diamond sits on `from`) |
 | `label`, `ends` | optional: a role name, and multiplicities `["1", "*"]` |
+| pairs | two relations may join the same two types (a decorator implements `Coffee` and holds a `Coffee`; a two-way association) and draw as two arrows. Not allowed: a third, an exact repeat, or two `extends`/`implements` between one pair |
 | `packages` | optional dashed frames: `{ "name": "com.shop.pay", "types": [ ... ] }` |
-| `steps` | optional: `show` (the types visible from this step; carries forward), `focus` (types or `"From->To"` relations to light up), `caption` |
+| `steps` | optional: `show` (the types visible from this step; carries forward), `focus` (types or `"From->To"` relations to light up; `"From->To:type"`, such as `"Milk->Coffee:aggregation"`, lights one of a pair), `caption` |
 
 Layout: put a parent above its children so inheritance arrows point up and merge into one tree. Keep connected boxes in adjacent cells, and never leave a third box sitting between two connected boxes in the same row or column, because arrows do not route around boxes.
+
+Two relations between one pair (Decorator, Composite, Chain of Responsibility). In one column or one row the two arrows run side by side; an `implements` or `extends` arrow keeps the centre, so it still joins its siblings' tree, and the second one takes the side with fewer siblings. Placed diagonally, the second arrow goes around the outside: up the far side of the lower box and into the upper box from the side, through the empty cell at the corner. That is the cleanest shape, so put each wrapper at an end of the row below its interface, with the cell above it empty, and the plain class in the middle:
+
+```class-diagram
+{
+  "title": "Milk is a Coffee and has a Coffee",
+  "types": [
+    { "name": "Coffee", "kind": "interface", "at": [1, 0], "members": ["+ cost() : long"] },
+    { "name": "Milk", "at": [0, 1], "members": ["- inner : Coffee", "+ cost() : long"] },
+    { "name": "Espresso", "at": [1, 1], "members": ["+ cost() : long"] }
+  ],
+  "relations": [
+    { "from": "Milk", "to": "Coffee", "type": "implements" },
+    { "from": "Espresso", "to": "Coffee", "type": "implements" },
+    { "from": "Milk", "to": "Coffee", "type": "aggregation", "label": "inner" }
+  ]
+}
+```
+
+A wrapper in the middle of a row of siblings works too, but its second arrow has to cross the inheritance tree's branch.
 
 ## code-compare
 

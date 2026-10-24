@@ -67,6 +67,10 @@ type DiagramSpec = {
 };
 
 const relationKey = (r: Relation) => `${r.from}->${r.to}`;
+/** Picks one of two relations between the same pair: "Milk->Coffee:implements". */
+const typedKey = (r: Relation) => `${relationKey(r)}:${r.type}`;
+const pairKey = (r: Relation) => [r.from, r.to].sort().join("\u0000");
+const isInheritance = (r: Relation) => r.type === "extends" || r.type === "implements";
 
 function parseDiagram(source: string): DiagramSpec {
   const reader = new Reader();
@@ -170,7 +174,25 @@ function parseDiagram(source: string): DiagramSpec {
       return { name: reader.text(pack, "name", at, { max: 32 }), types: members };
     });
 
-  const keys = new Set(relations.map(relationKey));
+  // One pair of types may carry two relations (a decorator implements Coffee
+  // and holds a Coffee); they draw as two arrows. A third, an exact repeat or
+  // two inheritance arrows between one pair is a mistake.
+  const byPair = new Map<string, number[]>();
+  relations.forEach((r, i) => {
+    if (!r.from || !r.to || r.from === r.to) return;
+    const earlier = byPair.get(pairKey(r)) ?? [];
+    const repeat = earlier.find((j) => typedKey(relations[j]) === typedKey(r));
+    if (repeat !== undefined) {
+      reader.fail(`relations[${i}]`, `repeats relations[${repeat}]`);
+    } else if (earlier.length >= 2) {
+      reader.fail(`relations[${i}]`, `"${r.from}" and "${r.to}" already have two relations; two is the most one pair can show clearly`);
+    } else if (isInheritance(r) && earlier.some((j) => isInheritance(relations[j]))) {
+      reader.fail(`relations[${i}]`, `"${r.from}" and "${r.to}" already have an extends or implements arrow between them`);
+    }
+    byPair.set(pairKey(r), [...earlier, i]);
+  });
+
+  const keys = new Set([...relations.map(relationKey), ...relations.map(typedKey)]);
   let shown = new Set(names);
   const steps = reader
     .array(root, "steps", "block", { min: 0, max: MAX_STEPS, optional: true })
@@ -192,7 +214,10 @@ function parseDiagram(source: string): DiagramSpec {
         .map((f, j) => {
           const target = reader.checkText(f, `${at}.focus[${j}]`) ?? "";
           if (!names.has(target) && !keys.has(target)) {
-            reader.fail(`${at}.focus[${j}]`, `"${target}" is neither a type nor a relation written "From->To"`);
+            reader.fail(
+              `${at}.focus[${j}]`,
+              `"${target}" is neither a type nor a relation written "From->To" (or "From->To:type" for one of two)`
+            );
           }
           return target;
         });
@@ -248,8 +273,11 @@ function boxSize(t: TypeBox, compact: boolean): { w: number; h: number } {
   return { w: Math.ceil(w + PAD * 2), h };
 }
 
+type Bounds = { minX: number; minY: number; maxX: number; maxY: number };
+
 type Geometry = {
   placed: Map<string, Placed>;
+  bounds: Bounds;
   width: number;
   height: number;
   shift: Point;
@@ -324,14 +352,23 @@ function place(spec: DiagramSpec, compact: boolean): Geometry {
     gapLeftOfCol.set(c, (right + left) / 2);
   });
 
-  const margin = 14;
   return {
     placed,
-    width: maxX - minX + margin * 2,
-    height: maxY - minY + margin * 2,
-    shift: { x: margin - minX, y: margin - minY },
+    ...framed({ minX, minY, maxX, maxY }),
     gapAboveRow,
     gapLeftOfCol,
+  };
+}
+
+const MARGIN = 14;
+
+function framed(bounds: Bounds): Pick<Geometry, "bounds" | "width" | "height" | "shift"> {
+  const { minX, minY, maxX, maxY } = bounds;
+  return {
+    bounds,
+    width: maxX - minX + MARGIN * 2,
+    height: maxY - minY + MARGIN * 2,
+    shift: { x: MARGIN - minX, y: MARGIN - minY },
   };
 }
 
@@ -356,8 +393,6 @@ function sides(a: Placed, b: Placed): [Side, Side] {
   return b.col > a.col ? ["right", "left"] : ["left", "right"];
 }
 
-const isInheritance = (r: Relation) => r.type === "extends" || r.type === "implements";
-
 function port(box: Placed, side: Side, slot: number, slots: number): Point {
   const t = slots <= 1 ? 0.5 : (slot + 1) / (slots + 1);
   if (side === "top") return { x: box.x + box.w * t, y: box.y };
@@ -369,10 +404,80 @@ function port(box: Placed, side: Side, slot: number, slots: number): Point {
 type Route = {
   relation: Relation;
   points: Point[];
+  /**
+   * Only on the two edges of a pair: the side of the line, as a sign on
+   * across(direction), where its label and multiplicities sit clear of its twin.
+   */
+  outer?: 1 | -1;
 };
+
+/** How far apart the two edges of a pair run. */
+const TWIN_GAP = 18;
+
+/**
+ * Two relations between the same pair of types. The inheritance one (or the
+ * first written) routes as usual; the second runs beside it when the boxes
+ * share a row or column. When they sit diagonally it goes `around`: up or
+ * down from `rise`, beside the first edge's end, then into `enter`'s facing
+ * side through empty cells, so it never runs along the first edge's elbow.
+ */
+type Twin = {
+  primary: Relation;
+  secondary: Relation;
+  around?: { rise: Placed; enter: Placed; side: Side; away: 1 | -1 };
+};
+
+function twins(spec: DiagramSpec, placed: Map<string, Placed>): Twin[] {
+  const byPair = new Map<string, Relation[]>();
+  spec.relations.forEach((r) => {
+    byPair.set(pairKey(r), [...(byPair.get(pairKey(r)) ?? []), r]);
+  });
+  const taken = new Set(spec.types.map((t) => `${t.col},${t.row}`));
+  const free = (cells: number[][]) => cells.every(([c, r]) => !taken.has(`${c},${r}`));
+  const span = (from: number, to: number) =>
+    Array.from({ length: Math.max(to - from + 1, 0) }, (_, i) => from + i);
+
+  return [...byPair.values()].flatMap((pair): Twin[] => {
+    if (pair.length !== 2) return [];
+    const primary = pair.find(isInheritance) ?? pair[0];
+    const secondary = pair[0] === primary ? pair[1] : pair[0];
+    const a = placed.get(primary.from);
+    const b = placed.get(primary.to);
+    if (!a || !b || a.row === b.row || a.col === b.col) return [{ primary, secondary }];
+    const [upper, lower] = a.row < b.row ? [a, b] : [b, a];
+    const right = lower.col > upper.col;
+    const [left, far] = right ? [upper.col, lower.col] : [lower.col, upper.col];
+    const across = span(left + 1, far - 1);
+    // Up the lower box's outer side and into the upper box from the side...
+    if (free([...span(upper.row, lower.row - 1).map((r) => [lower.col, r]), ...across.map((c) => [c, upper.row])])) {
+      return [{ primary, secondary, around: { rise: lower, enter: upper, side: right ? "right" : "left", away: right ? 1 : -1 } }];
+    }
+    // ...or down from the upper box and into the lower one from the side.
+    if (free([...span(upper.row + 1, lower.row).map((r) => [upper.col, r]), ...across.map((c) => [c, lower.row])])) {
+      return [{ primary, secondary, around: { rise: upper, enter: lower, side: right ? "left" : "right", away: right ? -1 : 1 } }];
+    }
+    return [{ primary, secondary }];
+  });
+}
+
+/** The same orthogonal path moved `by` to one side (along across(direction)). */
+function offset(points: Point[], by: number): Point[] {
+  const shifts = points.slice(1).map((p, i) => {
+    const n = across(unit(points[i], p));
+    return { x: n.x * by, y: n.y * by };
+  });
+  // Neighbouring runs are at right angles, so a corner moves by both shifts.
+  return points.map((p, i) => {
+    const before = shifts[i - 1] ?? { x: 0, y: 0 };
+    const after = shifts[i] ?? { x: 0, y: 0 };
+    return { x: p.x + before.x + after.x, y: p.y + before.y + after.y };
+  });
+}
 
 function routes(spec: DiagramSpec, geometry: Geometry): Route[] {
   const { placed } = geometry;
+  const pairs = twins(spec, placed);
+  const twinOf = new Map(pairs.map((t) => [t.secondary, t]));
   // Inheritance arrows share the centre of their side, which merges siblings
   // into one UML tree; everything else gets its own slot on the side.
   const slotsUsed = new Map<string, Relation[]>();
@@ -383,6 +488,13 @@ function routes(spec: DiagramSpec, geometry: Geometry): Route[] {
   spec.relations.forEach((r) => {
     const a = placed.get(r.from);
     const b = placed.get(r.to);
+    const twin = twinOf.get(r);
+    if (twin) {
+      // A second edge beside the first rides on the first one's slots; one
+      // that goes around takes a slot on the side it enters.
+      if (twin.around) use(twin.around.enter.name, twin.around.side, r);
+      return;
+    }
     if (!a || !b || isInheritance(r)) return;
     const [sa, sb] = sides(a, b);
     use(r.from, sa, r);
@@ -393,15 +505,112 @@ function routes(spec: DiagramSpec, geometry: Geometry): Route[] {
     const sorted = [...list].sort((p, q) => {
       const other = (rel: Relation) => placed.get(rel.from === box ? rel.to : rel.from) as Placed;
       const horizontal = side === "top" || side === "bottom";
-      return horizontal ? other(p).x - other(q).x : other(p).y - other(q).y;
+      const order = horizontal ? other(p).x - other(q).x : other(p).y - other(q).y;
+      // Two edges coming around into one side nest: the farther one enters
+      // higher, so it passes over the nearer one's corner instead of crossing it.
+      if (order === 0 && twinOf.get(p)?.around && twinOf.get(q)?.around) {
+        const here = placed.get(box) as Placed;
+        return Math.abs(other(q).x - here.x) - Math.abs(other(p).x - here.x);
+      }
+      return order;
     });
     return [sorted.indexOf(r), sorted.length];
   };
 
-  return spec.relations.flatMap((r): Route[] => {
+  const around = (twin: Twin, first: Route): Route => {
+    const { rise, enter, side, away } = twin.around as NonNullable<Twin["around"]>;
+    const r = twin.secondary;
+    const last = first.points.length - 1;
+    const beside = twin.primary.from === rise.name ? first.points[0] : first.points[last];
+    const gap = Math.min(TWIN_GAP, rise.w / 2 - 8);
+    const x = Math.min(Math.max(beside.x + away * gap, rise.x + 8), rise.x + rise.w - 8);
+    const y = rise.row > enter.row ? rise.y : rise.y + rise.h;
+    const entry = port(enter, side, ...slotOf(enter.name, side, r));
+    const points = [{ x, y }, { x, y: entry.y }, entry];
+    if (r.from !== rise.name) points.reverse();
+    // Labels go on the outside of the corner, away from the first edge.
+    const turn = dot(unit(points[1], points[2]), across(unit(points[0], points[1])));
+    return { relation: r, points, outer: turn > 0 ? -1 : 1 };
+  };
+
+  const sideBySide = (twin: Twin, first: Route): [Route, Route] => {
+    const a = placed.get(twin.primary.from) as Placed;
+    const b = placed.get(twin.primary.to) as Placed;
+    const reversed = twin.secondary.from !== twin.primary.from;
+    // The side of each edge that faces away from its twin, as `outer` wants it.
+    const facing = (points: Point[], away: Point): 1 | -1 =>
+      dot(across(unit(points[0], points[1])), away) > 0 ? 1 : -1;
+    if (a.row === b.row) {
+      // One row: two straight lines across the gap, centred on the height
+      // both boxes share, even when the boxes differ in height.
+      const shared = Math.min(a.h, b.h);
+      const gap = Math.min(TWIN_GAP, shared - 12);
+      const y = a.y + shared / 2;
+      const [x1, x2] = b.col > a.col ? [a.x + a.w, b.x] : [a.x, b.x + b.w];
+      const upper = [{ x: x1, y: y - gap / 2 }, { x: x2, y: y - gap / 2 }];
+      const lower = [{ x: x1, y: y + gap / 2 }, { x: x2, y: y + gap / 2 }];
+      if (reversed) lower.reverse();
+      return [
+        { relation: twin.primary, points: upper, outer: facing(upper, { x: 0, y: -1 }) },
+        { relation: twin.secondary, points: lower, outer: facing(lower, { x: 0, y: 1 }) },
+      ];
+    }
+    // One column, or a diagonal with no free corner: the first edge leaves
+    // vertically, and shifts are on screen x. n.x turns them into shifts
+    // along across(direction).
+    const n = across(unit(first.points[0], first.points[1]));
+    let shiftFirst = 0;
+    let shiftSecond: number;
+    if (isInheritance(twin.primary)) {
+      // The inheritance edge keeps the centre, where it merges with its
+      // siblings; the twin goes on the side with fewer of them to cross.
+      const gap = Math.min(TWIN_GAP, Math.min(a.w, b.w) / 2 - 8);
+      const parentSide = sides(a, b)[1];
+      const siblings = spec.relations
+        .filter((r) => r !== twin.primary && isInheritance(r) && r.to === twin.primary.to)
+        .map((r) => placed.get(r.from))
+        .filter((s): s is Placed => Boolean(s) && sides(s as Placed, b)[1] === parentSide);
+      const centre = a.x + a.w / 2;
+      const rightOf = siblings.filter((s) => s.x + s.w / 2 > centre).length;
+      const leftOf = siblings.filter((s) => s.x + s.w / 2 < centre).length;
+      shiftSecond = (rightOf > leftOf ? -1 : 1) * gap;
+    } else {
+      const gap = Math.min(TWIN_GAP, Math.min(a.w, b.w) - 12);
+      shiftFirst = -gap / 2;
+      shiftSecond = gap / 2;
+    }
+    const away = { x: Math.sign(shiftSecond), y: 0 };
+    const one = shiftFirst === 0 ? first.points : offset(first.points, shiftFirst * n.x);
+    const two = offset(first.points, shiftSecond * n.x);
+    if (reversed) two.reverse();
+    return [
+      { relation: twin.primary, points: one, outer: facing(one, { x: -away.x, y: 0 }) },
+      { relation: twin.secondary, points: two, outer: facing(two, away) },
+    ];
+  };
+
+  const routed = new Map<Relation, Route>();
+  spec.relations.forEach((r) => {
+    if (twinOf.has(r)) return;
+    const route = orthogonal(r);
+    if (route) routed.set(r, route);
+  });
+  pairs.forEach((twin) => {
+    const first = routed.get(twin.primary);
+    if (!first) return;
+    const [one, two] = twin.around ? [first, around(twin, first)] : sideBySide(twin, first);
+    routed.set(twin.primary, one);
+    routed.set(twin.secondary, two);
+  });
+  return spec.relations.flatMap((r) => {
+    const route = routed.get(r);
+    return route ? [route] : [];
+  });
+
+  function orthogonal(r: Relation): Route | null {
     const a = placed.get(r.from);
     const b = placed.get(r.to);
-    if (!a || !b) return [];
+    if (!a || !b) return null;
     const [sa, sb] = sides(a, b);
     const p1 = isInheritance(r) ? port(a, sa, 0, 1) : port(a, sa, ...slotOf(r.from, sa, r));
     const p2 = isInheritance(r) ? port(b, sb, 0, 1) : port(b, sb, ...slotOf(r.to, sb, r));
@@ -423,8 +632,8 @@ function routes(spec: DiagramSpec, geometry: Geometry): Route[] {
           ? [p1, p2]
           : [p1, { x: midX, y: p1.y }, { x: midX, y: p2.y }, p2];
     }
-    return [{ relation: r, points }];
-  });
+    return { relation: r, points };
+  }
 }
 
 /* ------------------------------------------------------------- rendering */
@@ -442,6 +651,91 @@ function along(p: Point, u: Point, d: number): Point {
 
 function across(u: Point): Point {
   return { x: -u.y, y: u.x };
+}
+
+function dot(u: Point, v: Point): number {
+  return u.x * v.x + u.y * v.y;
+}
+
+type Spot = { x: number; y: number; value: string; className: string; anchor: "start" | "middle" | "end" };
+
+/** Roughly where a label or multiplicity's ink falls (11px text). */
+function spotBox(spot: Spot): Bounds {
+  const w = textWidth(spot.value, 11);
+  const minX = spot.anchor === "start" ? spot.x : spot.anchor === "end" ? spot.x - w : spot.x - w / 2;
+  return { minX, minY: spot.y - 9, maxX: minX + w, maxY: spot.y + 3 };
+}
+
+/** The label and multiplicities of one edge, placed beside its line. */
+function edgeTexts(route: Route): Spot[] {
+  const { relation: r, points } = route;
+  const spots: Spot[] = [];
+  const last = points.length - 1;
+  let lift = 0;
+  if (r.label && route.outer) {
+    // One of a pair: beside the middle run of a dog-leg, the cross run of an
+    // L, or the whole of a straight line, on the side away from its twin.
+    const i = points.length === 4 ? 1 : points.length === 3 && Math.abs(points[0].y - points[1].y) > 1 ? 1 : 0;
+    const [a, b] = [points[i], points[i + 1]];
+    const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    const n = across(unit(a, b));
+    const side = { x: n.x * route.outer, y: n.y * route.outer };
+    lift = Math.abs(side.x) > 0.5 ? 0 : side.y < 0 ? -14 : 14;
+    spots.push(
+      Math.abs(side.x) > 0.5
+        ? { x: mid.x + 7 * side.x, y: mid.y + 4, value: r.label, className: "vk-cd__label", anchor: side.x > 0 ? "start" : "end" }
+        : { x: mid.x, y: side.y < 0 ? mid.y - 6 : mid.y + 14, value: r.label, className: "vk-cd__label", anchor: "middle" }
+    );
+  } else if (r.label) {
+    const mid =
+      points.length === 4
+        ? {
+            x: (points[1].x + points[2].x) / 2,
+            y: (points[1].y + points[2].y) / 2,
+          }
+        : {
+            x: (points[0].x + points[1].x) / 2,
+            y: (points[0].y + points[1].y) / 2,
+          };
+    const vertical = Math.abs(points[0].x - points[last].x) < 1;
+    spots.push({
+      x: mid.x + (vertical ? 7 : 0),
+      y: mid.y - (vertical ? 0 : 6),
+      value: r.label,
+      className: "vk-cd__label",
+      anchor: vertical ? "start" : "middle",
+    });
+  }
+  if (r.ends) {
+    const [fromEnd, toEnd] = r.ends;
+    const label = (p: Point, u: Point, value: string, back: boolean): Spot => {
+      if (route.outer) {
+        // Anchored on the outer side, so "0..1" clears a diamond or arrowhead.
+        const q = along(p, u, back ? -16 : 16);
+        const n = across(u);
+        const side = { x: n.x * route.outer, y: n.y * route.outer };
+        return Math.abs(side.x) > 0.5
+          ? { x: q.x + 10 * side.x, y: q.y + 4, value, className: "vk-cd__mult", anchor: side.x > 0 ? "start" : "end" }
+          : { x: q.x, y: side.y < 0 ? q.y - 9 : q.y + 17, value, className: "vk-cd__mult", anchor: "middle" };
+      }
+      const q = along(along(p, u, back ? -16 : 16), across(u), 9);
+      return { x: q.x, y: q.y + 4, value, className: "vk-cd__mult", anchor: "middle" };
+    };
+    spots.push(
+      label(points[0], unit(points[0], points[1]), fromEnd, false),
+      label(points[last], unit(points[last - 1], points[last]), toEnd, true)
+    );
+  }
+  // A twin's label on a short run would sit on its multiplicities, so it
+  // moves one line further out.
+  if (lift !== 0 && spots.length === 3) {
+    const l = spotBox(spots[0]);
+    const clash = spots.slice(1).map(spotBox).some(
+      (m) => m.minX < l.maxX + 3 && l.minX < m.maxX + 3 && m.minY < l.maxY + 2 && l.minY < m.maxY + 2
+    );
+    if (clash) spots[0] = { ...spots[0], y: spots[0].y + lift };
+  }
+  return spots;
 }
 
 function pointsAttr(points: Point[]): string {
@@ -506,34 +800,9 @@ function edge(route: Route, steps: number[], on: number[]): Element {
     })
   );
 
-  if (r.label) {
-    const mid =
-      route.points.length === 4
-        ? {
-            x: (route.points[1].x + route.points[2].x) / 2,
-            y: (route.points[1].y + route.points[2].y) / 2,
-          }
-        : {
-            x: (route.points[0].x + route.points[1].x) / 2,
-            y: (route.points[0].y + route.points[1].y) / 2,
-          };
-    const vertical = Math.abs(route.points[0].x - route.points[route.points.length - 1].x) < 1;
-    parts.push(
-      svgText(mid.x + (vertical ? 7 : 0), mid.y - (vertical ? 0 : 6), r.label, "vk-cd__label", vertical ? "start" : "middle")
-    );
-  }
-  if (r.ends) {
-    const [fromEnd, toEnd] = r.ends;
-    const start = route.points[0];
-    const end = route.points[route.points.length - 1];
-    const u0 = unit(route.points[0], route.points[1]);
-    const u1 = inbound;
-    const label = (p: Point, u: Point, value: string, back: boolean) => {
-      const q = along(along(p, u, back ? -16 : 16), across(u), 9);
-      return svgText(q.x, q.y + 4, value, "vk-cd__mult", "middle");
-    };
-    parts.push(label(start, u0, fromEnd, false), label(end, u1, toEnd, true));
-  }
+  edgeTexts(route).forEach((spot) => {
+    parts.push(svgText(spot.x, spot.y, spot.value, spot.className, spot.anchor));
+  });
 
   return element(
     "g",
@@ -607,8 +876,25 @@ function typeBox(box: Placed, compact: boolean, from: number[], on: number[]): E
 }
 
 function drawing(spec: DiagramSpec, compact: boolean): Element {
-  const geometry = place(spec, compact);
+  let geometry = place(spec, compact);
   const { placed } = geometry;
+  const edges = routes(spec, geometry);
+  // A pair's labels sit on the outer side of each edge, which can be past the
+  // last box; the canvas grows to keep them in view.
+  const outside = edges
+    .filter((route) => route.outer)
+    .flatMap(edgeTexts)
+    .map(spotBox)
+    .reduce(
+      (b, ink) => ({
+        minX: Math.min(b.minX, ink.minX - 2),
+        minY: Math.min(b.minY, ink.minY - 2),
+        maxX: Math.max(b.maxX, ink.maxX + 2),
+        maxY: Math.max(b.maxY, ink.maxY + 2),
+      }),
+      geometry.bounds
+    );
+  if (outside !== geometry.bounds) geometry = { ...geometry, ...framed(outside) };
   const firstShown = new Map<string, number>();
   spec.steps.forEach((step, s) => {
     step.show.forEach((name) => {
@@ -638,11 +924,12 @@ function drawing(spec: DiagramSpec, compact: boolean): Element {
       )
     );
   });
-  routes(spec, geometry).forEach((route) => {
+  edges.forEach((route) => {
     const from = spec.steps.length > 0
       ? [Math.max(firstShown.get(route.relation.from) ?? 0, firstShown.get(route.relation.to) ?? 0)]
       : [];
-    layers.push(edge(route, from, lit(relationKey(route.relation))));
+    const on = new Set([...lit(relationKey(route.relation)), ...lit(typedKey(route.relation))]);
+    layers.push(edge(route, from, [...on].sort((p, q) => p - q)));
   });
   placed.forEach((box) => {
     layers.push(typeBox(box, compact, fromOf(box.name), lit(box.name)));
