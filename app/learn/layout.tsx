@@ -4,6 +4,7 @@ import { guides, site } from "@/lib/site";
 import { GuidesHeader } from "@/components/guides-header";
 import { GuidesFooter } from "@/components/guides-footer";
 import { BackToTop } from "@/components/back-to-top";
+import { GuidesShell } from "@/components/guides-shell";
 
 /**
  * Everything under /learn publishes as Deepak Guides: its own masthead,
@@ -43,13 +44,12 @@ export const metadata: Metadata = {
 
 export default function LearnLayout({ children }: { children: ReactNode }) {
   return (
-    <>
-      <GuidesHeader />
-      <main id="main" className="flex-1">
-        {children}
-      </main>
-      <GuidesFooter />
-      <BackToTop />
-    </>
+    <GuidesShell
+      header={<GuidesHeader />}
+      footer={<GuidesFooter />}
+      backToTop={<BackToTop />}
+    >
+      {children}
+    </GuidesShell>
   );
 }

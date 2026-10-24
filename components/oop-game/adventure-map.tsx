@@ -1,0 +1,260 @@
+"use client";
+
+import { useState, type CSSProperties } from "react";
+import { RobotPortrait } from "./game-art";
+import s from "./adventure-map.module.css";
+
+export type MapMission = {
+  id: string;
+  number: number;
+  title: string;
+  concept: string;
+  description: string;
+  area: "grove" | "town";
+  icon: "seed" | "robots" | "link" | "parcel" | "bank" | "fleet";
+};
+
+type AdventureMapProps = {
+  missions: readonly MapMission[];
+  completed: readonly string[];
+  onSelect: (index: number) => void;
+  onSound?: () => void;
+  motionOff?: boolean;
+};
+
+const locations = [
+  { x: 165, y: 440, mx: 138, my: 637, name: "Seed Garden", reward: "Bring the first garden to life" },
+  { x: 310, y: 320, mx: 228, my: 483, name: "Twin Bridge", reward: "Build your two-bot team" },
+  { x: 442, y: 171, mx: 158, my: 298, name: "Reference Peak", reward: "Discover a new connection" },
+  { x: 602, y: 299, mx: 412, my: 436, name: "Parcel Post", reward: "Make your first town delivery" },
+  { x: 754, y: 178, mx: 423, my: 204, name: "Pocket Bank", reward: "Keep the town’s next journey on track" },
+  { x: 805, y: 463, mx: 475, my: 647, name: "Harbor Dispatch", reward: "Bring the harbor crew together" },
+] as const;
+
+function MissionIcon({ icon }: { icon: MapMission["icon"] }) {
+  return (
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {icon === "seed" ? <><path d="M16 27V13M16 19C6 19 4 13 5 7c8-1 12 4 11 12Zm0-7C16 5 21 2 27 3c1 8-4 12-11 12" /><path d="M8 27h16" /></> : null}
+      {icon === "robots" ? <><rect x="2" y="9" width="13" height="13" rx="4" /><rect x="18" y="9" width="12" height="13" rx="4" /><path d="M8 9V5m16 4V5M6 14v2m5-2v2m11-2v2m5-2v2M5 26h7m9 0h7" /></> : null}
+      {icon === "link" ? <><path d="m13 9 3-3a7 7 0 0 1 10 10l-5 5a7 7 0 0 1-10 0m8 2-3 3A7 7 0 0 1 6 16l5-5a7 7 0 0 1 10 0M11 21l10-10" /></> : null}
+      {icon === "parcel" ? <><path d="m4 10 12-6 12 6v15l-12 5-12-5V10Zm0 0 12 6 12-6M16 16v14M10 7l12 6v7" /></> : null}
+      {icon === "bank" ? <><path d="m3 10 13-7 13 7H3Zm2 4v12m7-12v12m8-12v12m7-12v12M2 29h28" /><circle cx="16" cy="8" r="1" /></> : null}
+      {icon === "fleet" ? <><path d="M3 24h26l-5 6H9l-6-6Zm13 0V3l10 17H16ZM5 19l7-10v10H5Z" /></> : null}
+    </svg>
+  );
+}
+
+function Tree({ x, y, size = 1, pine = false }: { x: number; y: number; size?: number; pine?: boolean }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${size})`} stroke="#326452" strokeWidth="2.5" strokeLinejoin="round">
+      <ellipse cy="5" rx="19" ry="7" fill="#2d6c57" opacity=".15" stroke="none" />
+      <path d="M0 2v-28" stroke="#746e4c" strokeWidth="6" strokeLinecap="round" />
+      {pine ? <><path d="m0-63 18 24h-9l16 25h-50l16-25h-9z" fill="#4c926d" /><path d="m0-59 10 18H2l12 20" fill="none" stroke="#79b384" /></> : <><path d="M-23-23c-13-11-4-29 7-29 3-21 28-22 33-4 17-4 28 23 13 33 4 18-16 28-29 18-15 8-27-3-24-18Z" fill="#7cb27b" /><path d="M-14-39q2-13 13-15m5 11q13-9 20 2" fill="none" stroke="#a4cc8c" strokeWidth="4" strokeLinecap="round" /></>}
+    </g>
+  );
+}
+
+function FlowerPatch({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`} strokeLinecap="round">
+      <path d="M-11 3v-9M0 4V-9M12 2V-4" stroke="#629a6d" strokeWidth="2" />
+      <g fill="#f7d98c"><circle cx="-11" cy="-8" r="4" /><circle cy="-11" r="5" /></g>
+      <circle cx="12" cy="-6" r="4" fill="#e8abc0" />
+      <g fill="#b78551"><circle cx="-11" cy="-8" r="1.5" /><circle cy="-11" r="1.5" /></g>
+    </g>
+  );
+}
+
+function Garden() {
+  return (
+    <g stroke="#3e6953" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
+      <ellipse cy="17" rx="65" ry="26" fill="#6f9e6f" opacity=".25" stroke="none" />
+      <path d="M-52 9v-43m104 43v-43m-104 9H52m-104 16H52" fill="none" stroke="#e4d4a0" strokeWidth="5" />
+      <path d="M-42 3h84l-9 22h-66z" fill="#bd8059" /><path d="M-42 3h84l-7-13h-70z" fill="#5d7851" />
+      <path d="M0-5v-47" fill="none" strokeWidth="4" />
+      <path d="M0-21c-26 2-35-15-32-28C-9-51 3-40 0-21Z" fill="#9acb7e" />
+      <path d="M0-35c0-25 17-38 36-32C37-43 24-33 0-35Z" fill="#c4df8d" />
+      <path d="M-26 12h9m10 0h9m10 0h9" stroke="#e1a16c" />
+      <FlowerPatch x={-46} y={17} /><FlowerPatch x={46} y={18} />
+    </g>
+  );
+}
+
+function Bridge() {
+  return (
+    <g transform="rotate(-24)" stroke="#806a4b" strokeWidth="2.5" strokeLinecap="round">
+      <path d="M-60-8Q0-23 60-8v31Q0 8-60 23Z" fill="#d4b77c" stroke="none" />
+      <path d="M-59-14Q0-30 59-14v28Q0-2-59 14Z" fill="#efd39a" />
+      <path d="M-45-17v27m15-31v28m15-30V5M0-25V4m15-28V5m15-26V7m15-24v27" stroke="#b99360" strokeWidth="1.5" />
+      <path d="M-60-13v-24m120 24v-24M-60-31Q0-47 60-31m-120 15Q0-32 60-16" fill="none" stroke="#f5deb0" strokeWidth="5" />
+      <path d="M-26-21v-22m52 22v-22" stroke="#f5deb0" strokeWidth="5" />
+      <path d="M-48-39q6-12 12 0m72 0q6-12 12 0" stroke="#d2ae75" fill="none" />
+    </g>
+  );
+}
+
+function Observatory() {
+  return (
+    <g stroke="#555977" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
+      <path d="m-65 20 18-39 24-8 21-39 30 31 10 22 30 34Z" fill="#a9b5a4" stroke="#76958a" />
+      <path d="m-23-27 21-39 15 16-15-4-9 17Z" fill="#d9dec4" stroke="none" />
+      <path d="M-30-25h67v43h-67z" fill="#efe3c3" />
+      <path d="M-34-26c0-47 74-47 74 0Z" fill="#b5a8d5" />
+      <path d="M3-60v34m-28 0h58" fill="none" stroke="#e0cdea" />
+      <path d="m13-59 26-18 7 12-26 18Z" fill="#657f95" /><path d="m38-78 7-4 9 15-8 4Z" fill="#d8d7c4" />
+      <path d="M-6 18V0q10-15 20 0v18" fill="#567382" />
+      <circle cx="-18" cy="-6" r="4" fill="#b6d3cf" /><circle cx="26" cy="-6" r="4" fill="#b6d3cf" />
+      <path d="M-52 17h105" stroke="#dce2c0" strokeWidth="5" />
+    </g>
+  );
+}
+
+function PostOffice() {
+  return (
+    <g stroke="#765b4b" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
+      <ellipse cy="26" rx="67" ry="15" fill="#78956a" opacity=".2" stroke="none" />
+      <path d="M-44-31h88v53h-88z" fill="#f0dfaf" /><path d="m-53-31 19-31h63l24 31Z" fill="#df876d" />
+      <path d="M-29-50h48m-55 10h66" stroke="#f2ab86" />
+      <path d="M-25 22v-30H-5v30" fill="#77998b" /><path d="M11-13h22V4H11z" fill="#94bdaf" />
+      <path d="M-25-27H25v16H-25z" fill="#fff1cc" /><path d="m-14-23 14 9 14-9" fill="none" stroke="#be775e" />
+      <path d="M-68 20V-5h17v25m-17-25q8-16 17 0" fill="#cd7c67" /><path d="M-65 1h10" />
+      <path d="m38 8 22-3 2 20-22 3Z" fill="#d8b67e" /><path d="m49 7 2 20" stroke="#f2d297" />
+      <path d="M-48 23h88" stroke="#eee2bd" strokeWidth="5" />
+    </g>
+  );
+}
+
+function Bank() {
+  return (
+    <g stroke="#5b7162" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
+      <path d="M-45-31h90v55h-90z" fill="#d4dcb6" /><path d="m-54-31 54-35 54 35Z" fill="#7faaa0" />
+      <path d="m-38-36 38-23 38 23Z" fill="#aec9ae" stroke="none" />
+      <path d="M-34-24v40m23-40v40m23-40v40m23-40v40" stroke="#f3e7bd" strokeWidth="10" />
+      <path d="M-43-23h86m-87 43h88m-95 9H51" stroke="#f3e7bd" strokeWidth="7" />
+      <circle cy="-42" r="10" fill="#edc76e" /><path d="M-3-42h6m-3-4v8" stroke="#9c804f" />
+      <path d="M-9 15V-1a9 9 0 0 1 18 0v16" fill="#638a81" />
+      <path d="M-56 28h112" stroke="#b4bf9c" strokeWidth="4" />
+    </g>
+  );
+}
+
+function Harbor() {
+  return (
+    <g stroke="#547274" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
+      <path d="M-63 4h101v34H-63z" fill="#c7a573" /><path d="M-54 4v34m15-34v34m15-34v34M-9 4v34M6 4v34m15-34v34" stroke="#e1c38c" />
+      <path d="M-59 3v-14m91 14v-14m-91 49v12m91-12v12" stroke="#776d52" strokeWidth="6" />
+      <path d="M-33-37h58V4h-58z" fill="#e4ddb0" /><path d="m-42-37 12-25h42l24 25Z" fill="#789ba8" />
+      <path d="M-18-28h15v16h-15m15 16V-7h15V4" fill="#8ac0bf" />
+      <path d="M38 20h52l-12 19H52Z" fill="#efbf7c" /><path d="M63 20v-62l28 49H63" fill="#fff0cf" /><path d="m57 9-20-4 20-29Z" fill="#d79580" />
+      <path d="M41 48q7 4 14 0m12 0q7 4 14 0m-16 7q7 4 14 0" fill="none" stroke="#a8d8c7" />
+    </g>
+  );
+}
+
+function MapLandscape({ mobile = false }: { mobile?: boolean }) {
+  const width = mobile ? 640 : 960;
+  const height = mobile ? 800 : 640;
+  const route = mobile ? "M138 637C147 568 263 559 228 483S107 380 158 298C219 172 413 351 412 436S505 345 423 204C489 259 581 522 475 647" : "M165 440C190 394 253 376 310 320S377 189 442 171C496 151 524 300 602 299S713 290 754 178C806 235 857 362 805 463";
+  const island = mobile ? "M59 379C14 248 83 139 189 142 232 58 375 66 433 123 588 99 612 267 572 344 637 465 592 641 521 720 435 786 331 719 264 738 110 757 28 646 59 545 15 481 24 417 59 379Z" : "M65 260C40 151 138 95 261 109 361 17 481 35 535 102 667 56 856 91 887 209 946 298 906 433 813 511 704 600 490 574 407 569 292 625 79 560 62 386 46 340 48 301 65 260Z";
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} className={mobile ? s.mobileLandscape : s.landscape} aria-hidden="true" focusable="false">
+      <g fill="#bcd9bd" opacity=".23"><circle cx={width - 42} cy="83" r="2" /><circle cx="61" cy={height - 73} r="2" /><path d={`M${width - 70} ${height - 95}v10m-5-5h10M46 171v8m-4-4h8`} stroke="#bcd9bd" strokeWidth="1.5" /></g>
+      <ellipse cx={width / 2} cy={height - 39} rx={width * .36} ry="20" fill="#102f3a" opacity=".3" />
+      <g transform="translate(0 22)"><path d={island} fill="#447a64" stroke="#254e49" strokeWidth="4" /></g>
+      <path d={island} fill="#a2bf86" stroke="#ccdb9e" strokeWidth="5" />
+      <path d={mobile ? "M61 378Q85 294 189 303T367 264Q432 387 574 345L548 544Q393 493 268 571T59 545Z" : "M65 260Q183 216 310 267T523 242Q719 199 887 209L875 377Q703 326 550 388T92 415Z"} fill="#a9c991" opacity=".75" />
+      <path d={mobile ? "M264 149C206 266 300 370 228 483S299 611 264 738" : "M267 113C207 204 242 261 310 320S375 461 407 569"} fill="none" stroke="#d3d9a5" strokeWidth="61" />
+      <path d={mobile ? "M264 149C206 266 300 370 228 483S299 611 264 738" : "M267 113C207 204 242 261 310 320S375 461 407 569"} fill="none" stroke="#65a9a0" strokeWidth="45" />
+      <path d={mobile ? "M264 149C206 266 300 370 228 483S299 611 264 738" : "M267 113C207 204 242 261 310 320S375 461 407 569"} fill="none" stroke="#9ccab4" strokeWidth="5" strokeDasharray="19 25" strokeLinecap="round" opacity=".7" />
+      <path d={route} fill="none" stroke="#7da071" strokeWidth="24" strokeLinecap="round" />
+      <path d={route} fill="none" stroke="#dfd4a0" strokeWidth="18" strokeLinecap="round" />
+      <path d={route} className={s.route} fill="none" stroke="#fff0bf" strokeWidth="2.5" strokeDasharray="2 12" strokeLinecap="round" />
+      {mobile ? <>
+        <Tree x={99} y={380} size={.9} /><Tree x={81} y={452} size={.75} pine /><Tree x={329} y={178} size={.8} pine /><Tree x={371} y={212} size={.55} pine /><Tree x={135} y={222} size={.65} pine /><Tree x={92} y={581} size={.7} /><Tree x={333} y={656} size={.75} /><Tree x={305} y={697} size={.5} />
+        <FlowerPatch x={144} y={509} /><FlowerPatch x={342} y={347} /><FlowerPatch x={533} y={536} />
+        <path d="M409 570q-13 18 14 39 14 36-6 79 85 17 126-58l23-85Z" fill="#65a9a0" stroke="#d1d79f" strokeWidth="7" />
+      </> : <>
+        <Tree x={118} y={297} /><Tree x={162} y={252} size={.8} /><Tree x={99} y={372} size={.65} pine /><Tree x={346} y={153} size={.8} pine /><Tree x={375} y={111} size={.65} pine /><Tree x={523} y={420} size={.8} /><Tree x={563} y={456} size={.6} /><Tree x={258} y={483} size={.6} /><Tree x={830} y={267} size={.6} pine /><Tree x={878} y={336} size={.7} />
+        <FlowerPatch x={206} y={341} /><FlowerPatch x={451} y={361} /><FlowerPatch x={669} y={180} /><FlowerPatch x={613} y={476} />
+        <path d="M737 391q-32 28-8 60 18 17 1 84 92-10 143-106l-6-53Z" fill="#65a9a0" stroke="#d1d79f" strokeWidth="7" />
+      </>}
+      {locations.map((place, index) => <g key={place.name} transform={`translate(${mobile ? place.mx : place.x} ${(mobile ? place.my : place.y) - 53})`}>
+        {index === 0 ? <Garden /> : index === 1 ? <Bridge /> : index === 2 ? <Observatory /> : index === 3 ? <PostOffice /> : index === 4 ? <Bank /> : <Harbor />}
+      </g>)}
+      <g transform={`translate(${mobile ? 468 : 681} ${mobile ? 518 : 397})`} stroke="#4b6d66" strokeWidth="2" strokeLinejoin="round">
+        <ellipse cy="19" rx="28" ry="5" fill="#587b59" opacity=".2" stroke="none" /><path d="M-27-9H5v25h-32z" fill="#dca274" /><path d="M5-3h13l10 12v7H5Z" fill="#8dbbb0" /><path d="M10 1h6l7 8H10Z" fill="#dbe8c7" /><circle cx="-16" cy="17" r="6" fill="#39584f" /><circle cx="17" cy="17" r="6" fill="#39584f" /><path d="M-11-8v24" stroke="#f2cc92" />
+      </g>
+      <g transform={`translate(${mobile ? 518 : 861} ${mobile ? 320 : 294})`} stroke="#5a7778" strokeWidth="2" strokeLinecap="round">
+        <ellipse cy="28" rx="16" ry="4" fill="#547f6e" opacity=".15" stroke="none" /><path d="M-16-5H16v12h-32Z" fill="#eee2b8" /><path d="M-27-7h54m-17 0v12m-20-12v12" /><ellipse cx="-26" cy="-9" rx="11" ry="3" fill="#b7d5c2" /><ellipse cx="26" cy="-9" rx="11" ry="3" fill="#b7d5c2" /><path d="M-5 7v8h10V7" fill="#d4a477" />
+      </g>
+      <g fill="#f0e3ae" fontFamily="system-ui, sans-serif" fontSize="11" fontWeight="750" letterSpacing="3" opacity=".65">
+        <text x={mobile ? 68 : 97} y={mobile ? 178 : 188} transform={mobile ? undefined : "rotate(-12 97 188)"}>THE GROVE</text>
+        <text x={mobile ? 370 : 656} y={mobile ? 368 : 91}>LITTLE TOWN</text>
+      </g>
+    </svg>
+  );
+}
+
+export function AdventureMap({ missions, completed, onSelect, onSound, motionOff = false }: AdventureMapProps) {
+  const [chosenIndex, setChosenIndex] = useState<number | null>(null);
+  const nextIndex = missions.findIndex(mission => !completed.includes(mission.id));
+  const focusIndex = Math.min(chosenIndex ?? (nextIndex < 0 ? missions.length - 1 : nextIndex), missions.length - 1);
+  const mission = missions[focusIndex];
+  if (!mission) return null;
+  const finished = completed.includes(mission.id);
+  const unlocked = finished || focusIndex === 0 || missions.slice(0, focusIndex).every(item => completed.includes(item.id));
+  const location = locations[Math.min(focusIndex, locations.length - 1)];
+  const completedCount = missions.filter(item => completed.includes(item.id)).length;
+  return (
+    <section className={s.root} data-motion-off={motionOff || undefined} aria-label="Object Grove adventure map">
+      <div className={s.world}>
+        <div className={s.mapHeading}>
+          <span className={s.worldNumber}>WORLD 01</span>
+          <h2>Grove &amp; Town</h2>
+          <p>Pick a place. Build something that works.</p>
+        </div>
+        <div className={s.mapCanvas}>
+          <MapLandscape /><MapLandscape mobile />
+          {missions.slice(0, locations.length).map((item, index) => {
+            const place = locations[index];
+            const done = completed.includes(item.id);
+            const open = done || index === 0 || missions.slice(0, index).every(previous => completed.includes(previous.id));
+            const next = index === nextIndex;
+            const selected = index === focusIndex;
+            const placement = { "--x": `${place.x / 960 * 100}%`, "--y": `${place.y / 640 * 100}%`, "--mx": `${place.mx / 640 * 100}%`, "--my": `${place.my / 800 * 100}%` } as CSSProperties;
+            return (
+              <div key={item.id} className={s.stop} style={placement} data-selected={selected || undefined} data-locked={!open || undefined} data-completed={done || undefined}>
+                {next ? <span className={s.traveler} aria-hidden="true"><RobotPortrait color="gold" size={49} /><span>Next stop</span></span> : null}
+                <button className={s.node} aria-label={`${place.name}. Mission ${item.number}: ${item.title}. ${done ? "Completed. Play again." : open ? "Ready to play." : `Locked. Complete mission ${missions[index - 1]?.number} first.`} Preview mission.`} aria-pressed={selected} aria-describedby={selected ? "map-mission-description" : undefined} onClick={() => { setChosenIndex(index); onSound?.(); }}>
+                  {done ? <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10 3 3 7-7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg> : open ? <span>{item.number.toString().padStart(2, "0")}</span> : <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 9V6a4 4 0 0 1 8 0v3M5 9h10v8H5V9Z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /><circle cx="10" cy="13" r="1" fill="currentColor" /></svg>}
+                </button>
+                <span className={s.placeName} aria-hidden="true">{place.name}</span>
+                {done ? <span className={s.completeFlag} aria-hidden="true">Cleared</span> : null}
+              </div>
+            );
+          })}
+        </div>
+        <div className={s.mapFooter}><span><i className={s.readyDot} /> Next adventure</span><span><i className={s.doneDot} /> Completed</span><span className={s.explored}>{completedCount}/{missions.length} explored</span></div>
+      </div>
+      <aside className={s.detail} aria-label="Selected mission">
+        <div className={s.detailTop}><span>{mission.area === "grove" ? "The Grove" : "Little Town"}</span><span>{mission.number.toString().padStart(2, "0")} / {missions.length.toString().padStart(2, "0")}</span></div>
+        <div className={s.postcard} data-area={mission.area}>
+          <div className={s.postcardStars} aria-hidden="true"><i /><i /><i /></div>
+          <div className={s.missionEmblem}><MissionIcon icon={mission.icon} /></div>
+          <span>{location.name}</span>
+        </div>
+        <div className={s.missionCopy} key={mission.id}>
+          <p className={s.missionStatus}>{finished ? "ADVENTURE COMPLETE" : unlocked ? "READY TO EXPLORE" : "A LITTLE FURTHER AHEAD"}</p>
+          <h2>{mission.title}</h2>
+          <p className={s.description} id="map-mission-description">{mission.description}</p>
+          <div className={s.concept}><span>You’ll practice</span><strong>{mission.concept}</strong></div>
+          <div className={s.reward}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /></svg><span>{location.reward}</span></div>
+        </div>
+        <div className={s.detailActions}>
+          <button className={s.play} disabled={!unlocked} onClick={() => { onSound?.(); onSelect(focusIndex); }}><span>{!unlocked ? "Finish the previous adventures" : finished ? "Play again" : "Play mission"}</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d={unlocked ? "m8 5 5 5-5 5" : "M6 9V6a4 4 0 0 1 8 0v3M5 9h10v8H5V9Z"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+          <p>{!unlocked ? `Complete mission ${missions[focusIndex - 1]?.number} to open this place.` : finished ? "Your progress is saved. Revisit any cleared stop." : "No rush. Experiment, replay, and make it your own."}</p>
+        </div>
+      </aside>
+    </section>
+  );
+}

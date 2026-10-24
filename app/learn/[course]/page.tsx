@@ -22,6 +22,7 @@ import {
 } from "@/lib/structured-data";
 import { ArrowLeftIcon } from "@/components/learn-icons";
 import { getAccessibleCourse } from "@/lib/learn-access";
+import { PlayGameCard } from "@/components/oop-game/play-game-card";
 
 type Props = { params: Promise<{ course: string }> };
 
@@ -108,6 +109,8 @@ export default async function CoursePage({ params }: Props) {
           )}
         </div>
       </header>
+
+      {course === "oop-java" && <PlayGameCard />}
 
       {/* Pinned first, above the tracker and every lesson: the syllabus comes
           before the teaching, and it must not move between guides. */}
