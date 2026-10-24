@@ -1,0 +1,79 @@
+<svg viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A Java stack frame holds one reference into the heap, where a Milk object wraps a Sugar object that wraps an Espresso; an unreachable object sits greyed out.">
+  <defs>
+    <pattern id="oop-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="1.4" fill="#d3c8b4" fill-opacity="0.5" />
+    </pattern>
+    <marker id="oop-arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+    <marker id="oop-arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9c3b27" />
+    </marker>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="1200" height="675" fill="#f7f5ef" />
+  <rect x="28" y="28" width="1144" height="619" fill="url(#oop-grid)" />
+  <rect x="28" y="28" width="1144" height="619" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="72" y="104" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="27" letter-spacing="6" fill="#26221c">OBJECT-ORIENTED JAVA</text>
+  <text x="72" y="134" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" letter-spacing="3.5" fill="#7c7468">FROM THE HEAP UP</text>
+  <text x="1128" y="104" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" letter-spacing="2" fill="#9c3b27">Java 21</text>
+
+  <!-- Region labels -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" letter-spacing="3" fill="#7c7468">
+    <text x="72" y="216">STACK</text>
+    <text x="384" y="216">HEAP</text>
+  </g>
+
+  <!-- Heap region -->
+  <rect x="360" y="234" width="768" height="300" rx="14" fill="#fbfaf6" fill-opacity="0.7" stroke="#d3c8b4" stroke-width="1.6" stroke-dasharray="6 6" />
+
+  <!-- Stack frame: a primitive lives in the frame, an object is reached through a reference -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+    <rect x="72" y="268" width="236" height="170" rx="9" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+    <text x="92" y="302" font-size="19" fill="#26221c">main()</text>
+    <line x1="72" y1="320" x2="308" y2="320" stroke="#d8d0c2" stroke-width="1.6" />
+    <text x="92" y="356" font-size="17" fill="#26221c">long total</text>
+    <text x="288" y="356" text-anchor="end" font-size="17" fill="#2f7e63">275</text>
+    <line x1="88" y1="374" x2="292" y2="374" stroke="#ebe5da" stroke-width="1.4" />
+    <text x="92" y="410" font-size="17" fill="#26221c">Coffee c</text>
+    <circle cx="282" cy="404" r="5.5" fill="#9c3b27" />
+  </g>
+
+  <!-- References, drawn before the objects so the cards sit on top -->
+  <g fill="none" stroke-width="2.4" stroke-linecap="round">
+    <path d="M288,404 C344,404 346,340 398,340" stroke="#9c3b27" marker-end="url(#oop-arrow-accent)" />
+    <path d="M582,354 L650,354" stroke="#26221c" marker-end="url(#oop-arrow-ink)" />
+    <path d="M834,354 L902,354" stroke="#26221c" marker-end="url(#oop-arrow-ink)" />
+  </g>
+
+  <!-- Objects: each wrapper holds the next one in its inner field -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+    <rect x="400" y="268" width="196" height="116" rx="9" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+    <text x="498" y="302" text-anchor="middle" font-size="19" fill="#345f7a">:Milk</text>
+    <line x1="400" y1="320" x2="596" y2="320" stroke="#c9d4dc" stroke-width="1.6" />
+    <text x="420" y="360" font-size="17" fill="#26221c">inner</text>
+    <circle cx="576" cy="354" r="5.5" fill="#26221c" />
+
+    <rect x="652" y="268" width="196" height="116" rx="9" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+    <text x="750" y="302" text-anchor="middle" font-size="19" fill="#345f7a">:Sugar</text>
+    <line x1="652" y1="320" x2="848" y2="320" stroke="#c9d4dc" stroke-width="1.6" />
+    <text x="672" y="360" font-size="17" fill="#26221c">inner</text>
+    <circle cx="828" cy="354" r="5.5" fill="#26221c" />
+
+    <rect x="904" y="268" width="196" height="116" rx="9" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+    <text x="1002" y="302" text-anchor="middle" font-size="19" fill="#345f7a">:Espresso</text>
+    <line x1="904" y1="320" x2="1100" y2="320" stroke="#c9d4dc" stroke-width="1.6" />
+
+    <!-- Nothing points here any more, so the collector may take it -->
+    <rect x="904" y="424" width="196" height="74" rx="9" fill="#f3f0e7" stroke="#cabda2" stroke-width="1.8" stroke-dasharray="5 5" />
+    <text x="1002" y="458" text-anchor="middle" font-size="18" fill="#a99c81">:Latte</text>
+    <text x="1002" y="482" text-anchor="middle" font-size="13" letter-spacing="1" fill="#b3a68c">unreachable</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="72" y1="592" x2="1128" y2="592" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="600" y="624" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" letter-spacing="1.5" fill="#6e675b">the stack, the heap, which method runs, and the patterns built on them</text>
+</svg>
