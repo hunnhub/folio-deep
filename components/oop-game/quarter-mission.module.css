@@ -222,3 +222,40 @@
   .sceneName { top: 8px; left: 9px; font-size: 8px; }
   .sceneCount { bottom: 8px; right: 8px; font-size: 10px; padding: 3px 7px; }
 }
+@media (max-width: 899px), (max-height: 539px) {
+  .quarter { display: block; height: auto; }
+  .storySide { gap: 12px; }
+  .sceneToolbar { min-height: 32px; flex-wrap: wrap; gap: 8px; }
+  .missionLabel { font-size: 10px; }
+  .scene { display: block; flex: none; min-height: 0; aspect-ratio: 720 / 410; container-type: normal; }
+  .artFrame { width: 100%; height: 100%; }
+  .story h2 { font-size: 27px; }
+  .story > p:last-child { font-size: 13px; line-height: 1.7; }
+  .goals { gap: 9px 16px; }
+  .goals li { font-size: 12px; }
+  .readout { margin-bottom: 17px; padding: 12px; }
+  .readout code, .readout p { font-size: 12px; line-height: 1.6; }
+  .referenceRail { gap: 7px; }
+  .referenceRail button { padding: 8px; }
+  .referenceRail code { font-size: 12px; }
+  .workbench { display: block; height: auto; overflow: visible; }
+  .benchHeading { padding: 18px; border-radius: 14px 14px 0 0; }
+  .benchHeading h3 { font-size: 26px; }
+  .controls { overflow: visible; padding: 19px; }
+  .sectionTitle strong, .explanation, .primary, .secondary, .feedback, .hint summary, .trace summary, .hint p, .trace p, .trace li { font-size: 13px !important; }
+  .sectionTitle > span { font-size: 11px; }
+  .moduleTray button { min-height: 110px; padding-block: 8px 12px; }
+  .moduleTray svg { width: 88px; height: 75px; }
+  .moduleTray strong { font-size: 13px; }
+  .moduleTray small { font-size: 11px; }
+  .machineSlots button, .tankControls button, .drinks button { min-height: 36px; }
+  .drinks button { min-height: 40px; }
+  .primary, .secondary { min-height: 46px; }
+  .plantChoices button { padding: 12px; }
+  .lightChoices button, .prediction button { min-height: 44px; }
+  .feedback { padding: 14px 18px; min-height: 70px; }
+  .hint summary, .trace summary { padding: 13px 18px; }
+  .hint > div, .trace > div { max-height: 260px; padding-inline: 18px; }
+  .trace { border-radius: 0 0 14px 14px; }
+  .win { min-height: 400px; padding: 30px 24px; border-radius: 14px 14px 0 0; }
+}
