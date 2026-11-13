@@ -4,8 +4,8 @@ import { useId, useState } from "react";
 import type { SoundCue } from "@/lib/oop-game/audio";
 import {
   actQuarter, createQuarterState, CAFE_MODULES, CAFE_ORDERS,
-  MACHINE_SLOTS, PLANT_CARE, QUARTER_LEVELS,
-  type BookReference, type PlantId, type QuarterAction,
+  LIBRARY_COMPARISONS, MACHINE_SLOTS, PLANT_CARE, QUARTER_LEVELS,
+  type BookReference, type ComparisonId, type PlantId, type QuarterAction,
   type QuarterFeedback, type QuarterMissionId, type QuarterState,
 } from "@/lib/oop-game/quarter-engine";
 import { CafeArt, GlasshouseArt, LibraryArt, ModuleArt, type QuarterWorldCue } from "./quarter-art";
@@ -48,6 +48,8 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
   const [state, setState] = useState(() => createQuarterState(missionId));
   const [selectedPlantId, setSelectedPlantId] = useState<PlantId>("sunflower");
   const [selectedRef, setSelectedRef] = useState<BookReference>("original");
+  const [comparisonId, setComparisonId] = useState<ComparisonId>("identity-copy");
+  const [prediction, setPrediction] = useState<boolean | null>(null);
   const [feedback, setFeedback] = useState<QuarterFeedback>({ kind: "info", message: "A new corner of town, a new object story. Try the controls and watch what changes." });
   const [cue, setCue] = useState<QuarterWorldCue>(null);
   const [activePlant, setActivePlant] = useState<PlantId | null>(null);
@@ -56,6 +58,7 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
   const level = QUARTER_LEVELS.find((entry) => entry.id === missionId)!;
   const selectedPlant = state.id === "glasshouse-inheritance" ? state.plants.find((plant) => plant.id === selectedPlantId)! : null;
   const selectedBook = state.id === "library-equality" ? state.books.find((book) => book.id === state.references[selectedRef])! : null;
+  const comparison = LIBRARY_COMPARISONS.find((entry) => entry.id === comparisonId)!;
 
   function select(callback: () => void) {
     onInteraction();
@@ -73,6 +76,11 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
     setCue(result.feedback.kind !== "success" ? null : action.type === "install-module" ? "install" : action.type === "refill-tank" ? "refill" : action.type === "brew-order" ? "brew" : action.type === "water-plant" ? "water" : action.type === "care-plant" ? "care" : action.type === "harvest-plant" ? "harvest" : action.type === "check-comparison" ? "compare" : action.type === "lend-book" ? "lend" : null);
     if (result.cue) onSound(result.cue);
     if (result.won && !state.won) onComplete(missionId);
+    if (action.type === "check-comparison" && result.state.id === "library-equality" && result.feedback.kind === "success") {
+      const next = LIBRARY_COMPARISONS.find((entry) => !result.state.completedObjectives.includes(entry.id));
+      if (next) setComparisonId(next.id);
+      setPrediction(null);
+    }
   }
 
   function reset() {
@@ -80,6 +88,8 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
       setState(createQuarterState(missionId));
       setSelectedPlantId("sunflower");
       setSelectedRef("original");
+      setComparisonId("identity-copy");
+      setPrediction(null);
       setActivePlant(null);
       setCue(null);
       setFeedback({ kind: "info", message: "A fresh start. Any mission you already completed stays marked on the town map." });
@@ -154,6 +164,11 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
           {state.id === "library-equality" && selectedBook ? <>
             <div className={s.bookInspector}><div><span>CLICK ANY REFERENCE TO INSPECT</span><strong>{selectedRef} → {selectedBook.id}</strong></div><p>{selectedBook.title}</p><dl><div><dt>ISBN</dt><dd>{selectedBook.isbn}</dd></div><div><dt>onLoan</dt><dd>{String(selectedBook.onLoan)}</dd></div></dl></div>
             <div className={s.equalityRule}><strong>This library defines its own value rule.</strong><p><code>Book.equals</code> compares ISBNs: equal ISBNs mean the same catalog edition. Java&apos;s default <code>Object.equals</code> uses identity unless overridden.</p></div>
+            <div className={s.sectionTitle}><strong>1. Test your reference intuition</strong><span>{state.checkedComparisons.length}/3 checked</span></div>
+            <div className={s.caseTabs} aria-label="Comparison cases">{LIBRARY_COMPARISONS.map((entry, index) => <button type="button" key={entry.id} aria-pressed={comparisonId === entry.id} onClick={() => select(() => { setComparisonId(entry.id); setPrediction(null); })}><span>{state.checkedComparisons.includes(entry.id) ? <Check /> : `0${index + 1}`}</span>{index === 0 ? "Two copies" : index === 1 ? "Equal values" : "One alias"}</button>)}</div>
+            <div className={s.comparison}><p>{comparison.label}</p><code>{comparison.expression}</code><div className={s.referencePair}><span>{comparison.left}<strong>{state.references[comparison.left]}</strong></span><span className={s.compareOperator}>{comparison.operator === "equals" ? "ISBN?" : "same object?"}</span><span>{comparison.right}<strong>{state.references[comparison.right]}</strong></span></div></div>
+            <fieldset className={s.prediction}><legend>What will this expression return?</legend><div>{[true, false].map((value) => <button type="button" key={String(value)} aria-pressed={prediction === value} onClick={() => select(() => setPrediction(value))}>{String(value)}</button>)}</div></fieldset>
+            <button type="button" className={s.primary} disabled={prediction === null || state.checkedComparisons.includes(comparisonId)} onClick={() => { if (prediction !== null) act({ type: "check-comparison", comparisonId, prediction }); }}>{state.checkedComparisons.includes(comparisonId) ? "Comparison checked" : "Run comparison"}<Arrow /></button>
           </> : null}
         </div>
         <div className={s.feedback} role="status" aria-live="polite" aria-atomic="true" data-kind={feedback.kind}><span aria-hidden="true">{feedback.kind === "error" ? "!" : feedback.kind === "success" ? "+" : "i"}</span><p>{feedback.message}</p></div>
