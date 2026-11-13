@@ -21,6 +21,7 @@ export type QuarterMissionProps = {
   motionOff: boolean;
 };
 
+const REFERENCE_NAMES: BookReference[] = ["original", "reprint", "bookmark", "atlas"];
 const HEADINGS = {
   "cafe-composition": "Build your perfect little machine.",
   "glasshouse-inheritance": "Different plants. Shared roots.",
@@ -46,7 +47,7 @@ function Readout({ state, selectedRef }: { state: QuarterState; selectedRef: Boo
 export function QuarterMission({ missionId, onComplete, onSound, onInteraction, onMap, motionOff }: QuarterMissionProps) {
   const [state, setState] = useState(() => createQuarterState(missionId));
   const [selectedPlantId, setSelectedPlantId] = useState<PlantId>("sunflower");
-  const selectedRef: BookReference = "original";
+  const [selectedRef, setSelectedRef] = useState<BookReference>("original");
   const [feedback, setFeedback] = useState<QuarterFeedback>({ kind: "info", message: "A new corner of town, a new object story. Try the controls and watch what changes." });
   const [cue, setCue] = useState<QuarterWorldCue>(null);
   const [activePlant, setActivePlant] = useState<PlantId | null>(null);
@@ -54,6 +55,7 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
   const headingId = useId();
   const level = QUARTER_LEVELS.find((entry) => entry.id === missionId)!;
   const selectedPlant = state.id === "glasshouse-inheritance" ? state.plants.find((plant) => plant.id === selectedPlantId)! : null;
+  const selectedBook = state.id === "library-equality" ? state.books.find((book) => book.id === state.references[selectedRef])! : null;
 
   function select(callback: () => void) {
     onInteraction();
@@ -77,6 +79,7 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
     select(() => {
       setState(createQuarterState(missionId));
       setSelectedPlantId("sunflower");
+      setSelectedRef("original");
       setActivePlant(null);
       setCue(null);
       setFeedback({ kind: "info", message: "A fresh start. Any mission you already completed stays marked on the town map." });
@@ -101,6 +104,7 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
         </div>
         <span className={s.sceneCount}>{state.completedObjectives.length}/{level.objectives.length} goals complete</span>
       </div>
+      {state.id === "library-equality" ? <div className={s.referenceRail} aria-label="Inspect book references">{REFERENCE_NAMES.map((ref) => <button type="button" key={ref} aria-pressed={selectedRef === ref} data-shared={state.references[ref] === state.references[selectedRef]} onClick={() => select(() => setSelectedRef(ref))}><code>{ref}</code><span>→ {state.references[ref]}</span><small>{state.books.find((book) => book.id === state.references[ref])?.onLoan ? "On loan" : "Available"}</small></button>)}</div> : null}
       <div className={s.story}>
         <p className={s.eyebrow}>LITTLE PLACES. REAL OBJECT IDEAS.</p>
         <h2 id={headingId}>{level.title}</h2>
@@ -147,6 +151,10 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
             <button type="button" className={s.secondary} disabled={selectedPlant.harvested} onClick={() => act({ type: "harvest-plant", plantId: selectedPlantId })}>{selectedPlant.harvested ? "Harvest complete" : `Harvest ${PLANT_CARE.find((plant) => plant.id === selectedPlantId)!.harvest}`}<Arrow /></button>
           </> : null}
 
+          {state.id === "library-equality" && selectedBook ? <>
+            <div className={s.bookInspector}><div><span>CLICK ANY REFERENCE TO INSPECT</span><strong>{selectedRef} → {selectedBook.id}</strong></div><p>{selectedBook.title}</p><dl><div><dt>ISBN</dt><dd>{selectedBook.isbn}</dd></div><div><dt>onLoan</dt><dd>{String(selectedBook.onLoan)}</dd></div></dl></div>
+            <div className={s.equalityRule}><strong>This library defines its own value rule.</strong><p><code>Book.equals</code> compares ISBNs: equal ISBNs mean the same catalog edition. Java&apos;s default <code>Object.equals</code> uses identity unless overridden.</p></div>
+          </> : null}
         </div>
         <div className={s.feedback} role="status" aria-live="polite" aria-atomic="true" data-kind={feedback.kind}><span aria-hidden="true">{feedback.kind === "error" ? "!" : feedback.kind === "success" ? "+" : "i"}</span><p>{feedback.message}</p></div>
 
