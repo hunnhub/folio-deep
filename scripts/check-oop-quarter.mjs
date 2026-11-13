@@ -1,7 +1,7 @@
 // Run: node --import ./scripts/ts-loader.mjs scripts/check-oop-quarter.mjs
 import assert from "node:assert/strict";
 import {
-  QUARTER_LEVELS,
+  QUARTER_LEVELS, Plant, Sunflower, Mint,
   createQuarterState, actQuarter,
 } from "../lib/oop-game/quarter-engine.ts";
 
@@ -9,6 +9,9 @@ const act = (state, action) => actQuarter(state, action).state;
 const install = (module) => ({ type: "install-module", module });
 const remove = (module) => ({ type: "remove-module", module });
 const brew = (orderId) => ({ type: "brew-order", orderId });
+const water = (plantId) => ({ type: "water-plant", plantId });
+const care = (plantId, light) => ({ type: "care-plant", plantId, light });
+const harvest = (plantId) => ({ type: "harvest-plant", plantId });
 function rejected(state, action, pattern) {
   const result = actQuarter(state, action);
   assert.equal(result.feedback.kind, "error");
@@ -60,3 +63,26 @@ const beforeSwap = cafe;
 cafe = act(act(cafe, remove("steamer")), install("tea-basket"));
 assert.equal(cafe.tank.water, beforeSwap.tank.water, "module swaps do not replace or reset the tank");
 assert.deepEqual(initialCafe, createQuarterState("cafe-composition"));
+
+const plantSolution = [water("sunflower"), water("sunflower"), care("sunflower", "sun"), harvest("sunflower"), water("mint"), water("mint"), care("mint", "shade"), harvest("mint")];
+const garden = solve("glasshouse-inheritance", plantSolution);
+assert.ok(garden.plants.every((plant) => plant.harvested && plant.water === 2));
+assert.equal(Sunflower.prototype.water, Plant.prototype.water, "Sunflower must inherit the shared method implementation");
+assert.equal(Mint.prototype.water, Plant.prototype.water, "Mint must inherit the same implementation");
+let glasshouse = createQuarterState("glasshouse-inheritance");
+const initialGlasshouse = glasshouse;
+rejected(glasshouse, care("sunflower", "shade"), /needs sunlight/);
+rejected(glasshouse, care("mint", "sun"), /needs shade/);
+rejected(glasshouse, harvest("mint"), /2\/2 water/);
+rejected(glasshouse, water("fern"), /Choose Sunflower/);
+glasshouse = act(glasshouse, water("sunflower"));
+assert.equal(glasshouse.plants[0].water, 1);
+assert.equal(glasshouse.plants[1].water, 0, "shared implementation must preserve separate receiver state");
+assert.equal(initialGlasshouse.plants[0].water, 0);
+glasshouse = act(glasshouse, water("sunflower"));
+rejected(glasshouse, water("sunflower"), /overwater/);
+rejected(glasshouse, harvest("sunflower"), /sunlight/);
+glasshouse = act(act(glasshouse, care("sunflower", "sun")), harvest("sunflower"));
+assert.equal(glasshouse.won, false, "one harvested plant cannot complete both objects' goals");
+rejected(glasshouse, water("sunflower"), /already been harvested/);
+assert.deepEqual(initialGlasshouse, createQuarterState("glasshouse-inheritance"));
