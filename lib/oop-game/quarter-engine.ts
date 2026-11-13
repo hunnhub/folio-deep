@@ -63,3 +63,22 @@ export type QuarterResult = { state: QuarterState; feedback: QuarterFeedback; cu
 
 export const MAX_QUARTER_TURNS = 40;
 export const MACHINE_SLOTS = 2;
+
+function freeze<T>(value: T): T {
+  if (value !== null && typeof value === "object" && !Object.isFrozen(value)) {
+    for (const child of Object.values(value)) freeze(child);
+    Object.freeze(value);
+  }
+  return value;
+}
+
+export const CAFE_MODULES: { id: ModuleKind; label: string; behavior: string }[] = freeze([
+  { id: "grinder", label: "Grinder", behavior: "Grinds the coffee beans." },
+  { id: "steamer", label: "Steamer", behavior: "Steams milk for a latte." },
+  { id: "tea-basket", label: "Tea basket", behavior: "Steeps tea leaves." },
+]);
+export const CAFE_ORDERS: { id: CafeOrderId; label: string; modules: ModuleKind[]; water: number }[] = freeze([
+  { id: "espresso", label: "Espresso", modules: ["grinder"], water: 1 },
+  { id: "tea", label: "Tea", modules: ["tea-basket"], water: 1 },
+  { id: "latte", label: "Latte", modules: ["grinder", "steamer"], water: 2 },
+]);
