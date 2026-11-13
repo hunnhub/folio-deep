@@ -156,6 +156,8 @@
 .prediction > div { display: flex; gap: 8px; }
 .prediction button { flex: 1; min-height: 39px; padding: 7px; border: 1px solid #bac6aa; border-radius: 7px; color: #657858; background: #f0f1df; font-family: var(--font-mono, monospace); font-size: 13px; }
 .prediction button[aria-pressed='true'] { color: #3f6649; border-color: #729763; background: #dce9c7; box-shadow: inset 0 0 0 1px #729763; }
+.loan { margin-top: 19px; padding-top: 3px; border-top: 1px solid #d5dac3; }
+.loan p { margin: 0 0 11px; color: #6e7d61; font-size: 12px; line-height: 1.75; }
 .feedback { display: flex; align-items: flex-start; gap: 9px; flex: none; min-height: 63px; padding: 12px 15px; border-top: 1px solid #d0d9bd; background: #e8edda; color: #5c7955; font-size: 12px; line-height: 1.6; }
 .feedback > span { display: grid; place-items: center; flex: none; width: 18px; height: 18px; margin-top: 1px; border: 1px solid currentColor; border-radius: 50%; font-family: var(--font-mono, monospace); font-size: 11px; }
 .feedback[data-kind='error'] { color: #925c47; border-color: #dec6b5; background: #f0e0d5; }

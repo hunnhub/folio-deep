@@ -81,6 +81,7 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
       if (next) setComparisonId(next.id);
       setPrediction(null);
     }
+    if (action.type === "lend-book" && result.feedback.kind === "success") setSelectedRef("bookmark");
   }
 
   function reset() {
@@ -169,6 +170,7 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
             <div className={s.comparison}><p>{comparison.label}</p><code>{comparison.expression}</code><div className={s.referencePair}><span>{comparison.left}<strong>{state.references[comparison.left]}</strong></span><span className={s.compareOperator}>{comparison.operator === "equals" ? "ISBN?" : "same object?"}</span><span>{comparison.right}<strong>{state.references[comparison.right]}</strong></span></div></div>
             <fieldset className={s.prediction}><legend>What will this expression return?</legend><div>{[true, false].map((value) => <button type="button" key={String(value)} aria-pressed={prediction === value} onClick={() => select(() => setPrediction(value))}>{String(value)}</button>)}</div></fieldset>
             <button type="button" className={s.primary} disabled={prediction === null || state.checkedComparisons.includes(comparisonId)} onClick={() => { if (prediction !== null) act({ type: "check-comparison", comparisonId, prediction }); }}>{state.checkedComparisons.includes(comparisonId) ? "Comparison checked" : "Run comparison"}<Arrow /></button>
+            <div className={s.loan}><div className={s.sectionTitle}><strong>2. Lend one physical copy</strong></div><p>After the comparisons, lend <code>original</code>. Watch <code>bookmark</code> share the change while <code>reprint</code> keeps its own state.</p><button type="button" className={s.secondary} disabled={state.checkedComparisons.length !== LIBRARY_COMPARISONS.length} onClick={() => act({ type: "lend-book", ref: "original" })}><code>original.lend()</code><Arrow /></button></div>
           </> : null}
         </div>
         <div className={s.feedback} role="status" aria-live="polite" aria-atomic="true" data-kind={feedback.kind}><span aria-hidden="true">{feedback.kind === "error" ? "!" : feedback.kind === "success" ? "+" : "i"}</span><p>{feedback.message}</p></div>
