@@ -82,3 +82,7 @@ export const CAFE_ORDERS: { id: CafeOrderId; label: string; modules: ModuleKind[
   { id: "tea", label: "Tea", modules: ["tea-basket"], water: 1 },
   { id: "latte", label: "Latte", modules: ["grinder", "steamer"], water: 2 },
 ]);
+export const PLANT_CARE: { id: PlantId; label: string; className: GlasshousePlant["className"]; requiredLight: PlantLight; harvest: string }[] = freeze([
+  { id: "sunflower", label: "Sunflower", className: "Sunflower", requiredLight: "sun", harvest: "seeds" },
+  { id: "mint", label: "Mint", className: "Mint", requiredLight: "shade", harvest: "leaves" },
+]);
