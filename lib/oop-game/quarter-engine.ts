@@ -256,5 +256,15 @@ export function actQuarter(state: QuarterState, action: QuarterAction): QuarterR
     }
     return reject(state, "Use the café's component slots, water tank or brew controls.");
   }
+  if (state.id === "glasshouse-inheritance") {
+    if (action.type !== "water-plant" && action.type !== "care-plant" && action.type !== "harvest-plant") return reject(state, "Choose a plant, then use water(), care or harvest.");
+    const snapshot = state.plants.find((entry) => entry.id === action.plantId);
+    if (!snapshot) return reject(state, "Choose Sunflower or Mint.");
+    if (action.type === "care-plant" && action.light !== "sun" && action.light !== "shade") return reject(state, "Choose sun or shade for plant care.");
+    const plant: Plant = snapshot.id === "sunflower" ? new Sunflower(snapshot) : new Mint(snapshot);
+    const outcome = action.type === "water-plant" ? plant.water() : action.type === "care-plant" ? plant.care(action.light) : plant.harvest();
+    if (!outcome.ok) return reject(state, outcome.message);
+    return finish({ ...state, plants: state.plants.map((entry) => entry.id === snapshot.id ? plant.snapshot() : entry), lastCall: outcome.message }, outcome.message, action.type === "harvest-plant" ? "collect" : action.type === "water-plant" ? "charge" : "tap");
+  }
   return reject(state, "Use the library comparison checks, then lend original.");
 }
