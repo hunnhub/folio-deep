@@ -113,4 +113,13 @@ export const QUARTER_LEVELS: QuarterLevel[] = freeze([
     lessonSlug: "13-inheritance",
     objectives: [{ id: "sunflower-watered", label: "Sunflower: use inherited water() twice" }, { id: "mint-watered", label: "Mint: use inherited water() twice" }, { id: "sunflower-harvested", label: "Harvest sunflower seeds in sunlight" }, { id: "mint-harvested", label: "Harvest mint leaves in shade" }],
   },
+  {
+    id: "library-equality", number: 9, title: "Same story, different book", concept: "Identity & equality",
+    brief: "original and reprint point to different Book objects with the same ISBN. bookmark aliases original. In this library, Book explicitly overrides equals to compare ISBN; == checks object identity.",
+    mission: "Predict the three comparisons, then lend original. Observe bookmark share the loan state while the separate reprint stays available.",
+    hint: "original == reprint is false. original.equals(reprint) is true because this Book.equals compares ISBN. original == bookmark is true because both references reach Book@1. Then lend original.",
+    debrief: "Equal values did not make two objects identical: original and reprint had the same ISBN but different identities. bookmark was an alias to original, so lending through original also appeared through bookmark. Reprint stayed available. equals only compared ISBN because this Book class defined that rule; Object.equals uses identity by default.",
+    lessonSlug: "04-identity-and-equality",
+    objectives: [{ id: "identity-copy", label: "Distinguish two separate book objects with ==" }, { id: "value-copy", label: "Compare ISBN values with Book.equals" }, { id: "identity-alias", label: "Recognize original and bookmark share identity" }, { id: "shared-loan", label: "Lend original; observe bookmark share its state" }],
+  },
 ]);
