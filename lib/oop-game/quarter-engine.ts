@@ -86,3 +86,10 @@ export const PLANT_CARE: { id: PlantId; label: string; className: GlasshousePlan
   { id: "sunflower", label: "Sunflower", className: "Sunflower", requiredLight: "sun", harvest: "seeds" },
   { id: "mint", label: "Mint", className: "Mint", requiredLight: "shade", harvest: "leaves" },
 ]);
+export const LIBRARY_COMPARISONS: {
+  id: ComparisonId; left: BookReference; right: BookReference; operator: "==" | "equals"; expression: string; label: string;
+}[] = freeze([
+  { id: "identity-copy", left: "original", right: "reprint", operator: "==", expression: "original == reprint", label: "Two copies: same object?" },
+  { id: "value-copy", left: "original", right: "reprint", operator: "equals", expression: "original.equals(reprint)", label: "Two copies: equal ISBN values?" },
+  { id: "identity-alias", left: "original", right: "bookmark", operator: "==", expression: "original == bookmark", label: "Two references: one object?" },
+]);
