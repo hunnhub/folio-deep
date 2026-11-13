@@ -10,8 +10,8 @@ export type MapMission = {
   title: string;
   concept: string;
   description: string;
-  area: "grove" | "town";
-  icon: "seed" | "robots" | "link" | "parcel" | "bank" | "fleet";
+  area: "grove" | "town" | "quarter";
+  icon: "seed" | "robots" | "link" | "parcel" | "bank" | "fleet" | "coffee" | "flower" | "book";
 };
 
 type AdventureMapProps = {
@@ -40,6 +40,9 @@ function MissionIcon({ icon }: { icon: MapMission["icon"] }) {
       {icon === "parcel" ? <><path d="m4 10 12-6 12 6v15l-12 5-12-5V10Zm0 0 12 6 12-6M16 16v14M10 7l12 6v7" /></> : null}
       {icon === "bank" ? <><path d="m3 10 13-7 13 7H3Zm2 4v12m7-12v12m8-12v12m7-12v12M2 29h28" /><circle cx="16" cy="8" r="1" /></> : null}
       {icon === "fleet" ? <><path d="M3 24h26l-5 6H9l-6-6Zm13 0V3l10 17H16ZM5 19l7-10v10H5Z" /></> : null}
+      {icon === "coffee" ? <><path d="M5 12h18v9a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7v-9Zm18 2h3a4 4 0 0 1 0 8h-3M3 30h24M10 8c-5-3 5-4 0-7m8 7c-5-3 5-4 0-7" /></> : null}
+      {icon === "flower" ? <><path d="M16 21v10m0-3c-8 0-11-4-11-9 7 0 11 3 11 9m0-4c7 0 10-4 10-8-7 0-10 3-10 8" /><path d="M16 6c-6-10-15-1-8 5-11 2-6 14 3 9 1 11 14 8 11-1 10 4 14-8 4-11 5-9-7-13-10-2Z" /><circle cx="17" cy="12" r="4" /></> : null}
+      {icon === "book" ? <><path d="M16 8C11 4 7 4 2 5v23c5-1 9-1 14 3m0-23c5-4 9-4 14-3v23c-5-1-9-1-14 3V8ZM6 11l6 2m-6 4 6 2m8-6 6-2m-6 8 6-2" /></> : null}
     </svg>
   );
 }

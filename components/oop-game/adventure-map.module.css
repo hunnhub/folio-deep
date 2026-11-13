@@ -92,6 +92,9 @@
 .postcard[data-area="town"] { background: #668d91; border-color: #8eab9e; }
 .postcard[data-area="town"]::before { background: #83a59b; }
 .postcard[data-area="town"]::after { background: #a3b89b; }
+.postcard[data-area="quarter"] { background: #aa806e; border-color: #ba9a7f; }
+.postcard[data-area="quarter"]::before { background: #bda17c; }
+.postcard[data-area="quarter"]::after { background: #c3b18a; }
 .postcard > span { position: relative; z-index: 1; font-size: 11px; font-weight: 750; letter-spacing: .5px; }
 .missionEmblem { z-index: 1; display: grid; place-items: center; width: 65px; height: 65px; border: 1px solid #e4e7b78c; border-radius: 18px; color: #fff0bd; background: #365f594d; transform: rotate(-5deg); box-shadow: 3px 3px 0 #355d4f20; }
 .missionEmblem svg { width: 37px; height: 37px; transform: rotate(5deg); }
