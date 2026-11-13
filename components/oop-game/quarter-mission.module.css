@@ -91,6 +91,12 @@
 .codeCard > span { color: #afc4a3; font-size: 9px; letter-spacing: .08em; }
 .codeCard code { color: #edf0cc; font-size: 12px; line-height: 1.7; }
 .codeCard code span { color: #b9ccad; }
+.primary, .secondary { display: flex; align-items: center; justify-content: space-between; gap: 9px; width: 100%; min-height: 42px; padding: 10px 13px; border: 1px solid #3e6d51; border-radius: 8px; color: #f7f3db; background: #457455; font-size: 12px !important; font-weight: 700 !important; line-height: 1.5; transition: background 150ms, transform 150ms; }
+.primary:hover:not(:disabled) { background: #355f44; }
+.primary:active:not(:disabled), .secondary:active:not(:disabled) { transform: translateY(1px); }
+.primary > span { font-size: 11px; color: #d9e7c2; }
+.secondary { color: #657044; background: #ede0b3; border-color: #c5b77b; }
+.secondary:hover:not(:disabled) { background: #e5d49d; }
 .inheritanceTree { display: grid; justify-items: center; gap: 6px; padding: 12px 10px; border: 1px solid #c3cdb5; border-radius: 9px; background: #e8ebd7; }
 .inheritanceTree > code { padding: 4px 13px; border: 1px solid #a9bc9a; border-radius: 6px; color: #476748; background: #d6e3bf; }
 .inheritanceTree > div { display: flex; justify-content: space-around; gap: 30px; width: 100%; }
@@ -111,6 +117,9 @@
 .waterDots { display: flex; gap: 6px; margin-top: 9px; }
 .waterDots span { width: 13px; height: 16px; border: 1px solid #9cb6a4; border-radius: 8px 8px 9px 9px; background: #cadac6; }
 .waterDots span[data-full='true'] { background: #80b3af; border-color: #669c95; }
+.lightChoices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.lightChoices button { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 44px; padding: 8px; border: 1px solid #c8c5a4; border-radius: 8px; background: #f2ebd2; }
+.lightChoices button[aria-pressed='true'] { border-color: #8c9e6e; background: #e2e9c8; box-shadow: inset 0 0 0 1px #8c9e6e; }
 .feedback { display: flex; align-items: flex-start; gap: 9px; flex: none; min-height: 63px; padding: 12px 15px; border-top: 1px solid #d0d9bd; background: #e8edda; color: #5c7955; font-size: 12px; line-height: 1.6; }
 .feedback > span { display: grid; place-items: center; flex: none; width: 18px; height: 18px; margin-top: 1px; border: 1px solid currentColor; border-radius: 50%; font-family: var(--font-mono, monospace); font-size: 11px; }
 .feedback[data-kind='error'] { color: #925c47; border-color: #dec6b5; background: #f0e0d5; }

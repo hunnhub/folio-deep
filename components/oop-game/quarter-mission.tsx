@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import type { SoundCue } from "@/lib/oop-game/audio";
 import {
   actQuarter, createQuarterState, CAFE_MODULES, CAFE_ORDERS,
-  MACHINE_SLOTS, QUARTER_LEVELS,
+  MACHINE_SLOTS, PLANT_CARE, QUARTER_LEVELS,
   type BookReference, type PlantId, type QuarterAction,
   type QuarterFeedback, type QuarterMissionId, type QuarterState,
 } from "@/lib/oop-game/quarter-engine";
@@ -139,6 +139,12 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
             <div className={s.sectionTitle}><strong>1. Choose your plant</strong><span>You can tap its label in the scene</span></div>
             <div className={s.plantChoices}>{state.plants.map((plant) => <button type="button" key={plant.id} aria-pressed={selectedPlantId === plant.id} onClick={() => select(() => setSelectedPlantId(plant.id))}><span className={s.plantMark} data-plant={plant.id} aria-hidden="true" /><strong>{plant.name}</strong><small>{plant.water}/2 water · {plant.light ?? "needs light care"}</small></button>)}</div>
             <div className={s.plantInspector}><div><strong>{selectedPlant.className}@{selectedPlant.id === "sunflower" ? "1" : "2"}</strong><span>{selectedPlant.harvested ? "Harvested" : "Growing"}</span></div><p>extends Plant · water: {selectedPlant.water}/2 · light: {selectedPlant.light ?? "not set"}</p><div className={s.waterDots} aria-label={`${selectedPlant.water} of 2 water`}>{[1, 2].map((drop) => <span key={drop} data-full={selectedPlant.water >= drop} />)}</div></div>
+            <div className={s.sectionTitle}><strong>2. Use the inherited method</strong></div>
+            <button type="button" className={s.primary} disabled={selectedPlant.harvested || selectedPlant.water >= 2} onClick={() => act({ type: "water-plant", plantId: selectedPlantId })}><code>{selectedPlantId}.water()</code><span>+1 water</span></button>
+            <div className={s.sectionTitle}><strong>3. Give it the right light</strong></div>
+            <div className={s.lightChoices}>{(["sun", "shade"] as const).map((light) => <button type="button" key={light} aria-pressed={selectedPlant.light === light} disabled={selectedPlant.harvested} onClick={() => act({ type: "care-plant", plantId: selectedPlantId, light })}><svg viewBox="0 0 32 32" width="23" height="23" fill="none" aria-hidden="true">{light === "sun" ? <><circle cx="16" cy="16" r="7" fill="#e9ce80" stroke="#a78f4d" strokeWidth="1.5" /><path d="M16 3v3m0 20v3M3 16h3m20 0h3M7 7l2 2m14 14 2 2M7 25l2-2M23 9l2-2" stroke="#b69e5c" strokeWidth="1.5" strokeLinecap="round" /></> : <path d="M22 4C7 2 1 24 16 28c5 1 10-1 12-6C16 24 12 9 22 4Z" fill="#aac0bc" stroke="#718f88" strokeWidth="1.5" />}</svg><span>{light === "sun" ? "Sunlight" : "Cool shade"}</span></button>)}</div>
+            <p className={s.explanation}>Sunflower loves sun. Mint prefers shade. Their concrete types supply different care needs.</p>
+            <button type="button" className={s.secondary} disabled={selectedPlant.harvested} onClick={() => act({ type: "harvest-plant", plantId: selectedPlantId })}>{selectedPlant.harvested ? "Harvest complete" : `Harvest ${PLANT_CARE.find((plant) => plant.id === selectedPlantId)!.harvest}`}<Arrow /></button>
           </> : null}
 
         </div>
