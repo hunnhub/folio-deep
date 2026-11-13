@@ -3,12 +3,12 @@
 import { useId, useState } from "react";
 import type { SoundCue } from "@/lib/oop-game/audio";
 import {
-  createQuarterState,
-  QUARTER_LEVELS,
-  type BookReference, type PlantId,
+  actQuarter, createQuarterState, CAFE_MODULES,
+  MACHINE_SLOTS, QUARTER_LEVELS,
+  type BookReference, type PlantId, type QuarterAction,
   type QuarterFeedback, type QuarterMissionId, type QuarterState,
 } from "@/lib/oop-game/quarter-engine";
-import { CafeArt, GlasshouseArt, LibraryArt, type QuarterWorldCue } from "./quarter-art";
+import { CafeArt, GlasshouseArt, LibraryArt, ModuleArt, type QuarterWorldCue } from "./quarter-art";
 import s from "./quarter-mission.module.css";
 
 export type QuarterMissionProps = {
@@ -60,6 +60,17 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
     callback();
   }
 
+  function act(action: QuarterAction) {
+    onInteraction();
+    const result = actQuarter(state, action);
+    setState(result.state);
+    setFeedback(result.feedback);
+    setRevision((value) => value + 1);
+    setActivePlant("plantId" in action ? action.plantId : null);
+    setCue(result.feedback.kind !== "success" ? null : action.type === "install-module" ? "install" : action.type === "refill-tank" ? "refill" : action.type === "brew-order" ? "brew" : action.type === "water-plant" ? "water" : action.type === "care-plant" ? "care" : action.type === "harvest-plant" ? "harvest" : action.type === "check-comparison" ? "compare" : action.type === "lend-book" ? "lend" : null);
+    if (result.cue) onSound(result.cue);
+    if (result.won && !state.won) onComplete(missionId);
+  }
 
   function reset() {
     select(() => {
@@ -102,6 +113,15 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
     <div className={s.workbench}>
         <div className={s.benchHeading}><p className={s.eyebrow}>{level.concept.toUpperCase()} / HANDS ON</p><h3>{HEADINGS[missionId]}</h3></div>
         <div className={s.controls}>
+          {state.id === "cafe-composition" ? <>
+            <div className={s.sectionTitle}><strong>1. Give the machine its parts</strong><span>{state.modules.length}/{MACHINE_SLOTS} slots fitted</span></div>
+            <p className={s.explanation}>The machine <strong>has a</strong> tank and fitted modules. It asks those objects to do the work.</p>
+            <div className={s.moduleTray}>{CAFE_MODULES.map((module) => <button type="button" key={module.id} disabled={state.modules.includes(module.id)} onClick={() => act({ type: "install-module", module: module.id })}><ModuleArt module={module.id} /><strong>{module.label}</strong><small>{state.modules.includes(module.id) ? "Fitted" : "+ Fit module"}</small></button>)}</div>
+            <div className={s.machineSlots} aria-label="Fitted machine components">{Array.from({ length: MACHINE_SLOTS }, (_, index) => {
+              const fittedPart = CAFE_MODULES.find((entry) => entry.id === state.modules[index]);
+              return <div key={index} data-filled={Boolean(fittedPart)}><span>SLOT {index + 1}</span>{fittedPart ? <><strong>{fittedPart.label}</strong><button type="button" onClick={() => act({ type: "remove-module", module: fittedPart.id })} aria-label={`Remove ${fittedPart.label} from slot ${index + 1}`}>Remove</button></> : <p>An object can go here</p>}</div>;
+            })}</div>
+          </> : null}
         </div>
         <div className={s.feedback} role="status" aria-live="polite" aria-atomic="true" data-kind={feedback.kind}><span aria-hidden="true">{feedback.kind === "error" ? "!" : feedback.kind === "success" ? "+" : "i"}</span><p>{feedback.message}</p></div>
 

@@ -53,6 +53,20 @@
 .sectionTitle > span { max-width: 45%; color: #7b8469; font-size: 10px; line-height: 1.45; text-align: right; }
 .explanation { margin: 7px 0 13px !important; color: #64735c; font-size: 12px; line-height: 1.7; }
 .explanation strong { color: #3e634e; }
+.moduleTray { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin: 10px 0; }
+.moduleTray button { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 6px 3px 10px; border: 1px solid #c4ceb2; border-radius: 10px; background: #eee8d3; color: #4c6950; }
+.moduleTray button:hover:not(:disabled) { border-color: #92ad82; background: #e3ecd2; }
+.moduleTray svg { width: 78px; max-width: 100%; height: 66px; }
+.moduleTray strong { font-size: 12px; }
+.moduleTray small { margin-top: 3px; color: #748464; font-size: 10px; }
+.moduleTray button:disabled { opacity: .7; background: #e2ead3; }
+.machineSlots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 11px 0 14px; }
+.machineSlots > div { display: flex; flex-direction: column; justify-content: center; gap: 4px; min-height: 75px; padding: 9px 10px; border: 1px dashed #b8c3a2; border-radius: 8px; background: #eeefdf; }
+.machineSlots > div[data-filled='true'] { border-style: solid; background: #e2ead1; border-color: #b5c69c; }
+.machineSlots > div > span { color: #7d886a; font-size: 9px; letter-spacing: .09em; }
+.machineSlots strong { font-size: 12px; }
+.machineSlots p { font-size: 11px; color: #858b73; }
+.machineSlots button { align-self: flex-start; color: #936d59; font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
 .feedback { display: flex; align-items: flex-start; gap: 9px; flex: none; min-height: 63px; padding: 12px 15px; border-top: 1px solid #d0d9bd; background: #e8edda; color: #5c7955; font-size: 12px; line-height: 1.6; }
 .feedback > span { display: grid; place-items: center; flex: none; width: 18px; height: 18px; margin-top: 1px; border: 1px solid currentColor; border-radius: 50%; font-family: var(--font-mono, monospace); font-size: 11px; }
 .feedback[data-kind='error'] { color: #925c47; border-color: #dec6b5; background: #f0e0d5; }
