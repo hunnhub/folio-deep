@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `Object Grove · ${data.title}`,
     description:
-      "Explore an OOP adventure map with six playable missions: robot gardens, a parcel workshop, a pocket bank, and a delivery harbor. Learn classes, constructors, encapsulation, and polymorphism by doing.",
+      "Explore two OOP worlds with nine playable missions: robot gardens, a parcel workshop, a pocket bank, a delivery harbor, a café, a glasshouse, and a library. Practice object-oriented Java through interactive puzzles.",
     alternates: { canonical: `/learn/${course}/play` },
     // Like the review route, this is a practice screen, not an indexed lesson.
     robots: { index: false, follow: false },
