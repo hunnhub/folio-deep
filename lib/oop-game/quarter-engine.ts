@@ -93,3 +93,15 @@ export const LIBRARY_COMPARISONS: {
   { id: "value-copy", left: "original", right: "reprint", operator: "equals", expression: "original.equals(reprint)", label: "Two copies: equal ISBN values?" },
   { id: "identity-alias", left: "original", right: "bookmark", operator: "==", expression: "original == bookmark", label: "Two references: one object?" },
 ]);
+
+export const QUARTER_LEVELS: QuarterLevel[] = freeze([
+  {
+    id: "cafe-composition", number: 7, title: "A machine with a little help", concept: "Composition & delegation",
+    brief: "The café machine has a water tank and two module slots. It makes drinks by asking its fitted components to do their jobs. A machine has a Grinder; it is not a kind of Grinder.",
+    mission: "Serve an espresso, a tea and a latte. Fit the right modules, keep enough water in the tank, and let the machine delegate the work.",
+    hint: "Fit Grinder and Tea basket. Brew espresso and tea, then replace Tea basket with Steamer. Refill the tank and brew latte. Modules can change while the machine stays the same object.",
+    debrief: "The machine used its WaterTank, Grinder, TeaBasket and Steamer as collaborators. brew delegated work instead of inheriting from each component. This machine owns its tank; Java object relationships do not all have the same ownership or lifetime rules.",
+    lessonSlug: "35-composition-over-inheritance",
+    objectives: [{ id: "espresso-served", label: "Serve an espresso using Grinder" }, { id: "tea-served", label: "Serve tea using Tea basket" }, { id: "latte-served", label: "Serve a latte using Grinder + Steamer" }],
+  },
+]);
