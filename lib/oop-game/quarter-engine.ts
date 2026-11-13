@@ -285,5 +285,15 @@ export function actQuarter(state: QuarterState, action: QuarterAction): QuarterR
     const trace = `${comparison.expression} → ${actual}: ${reason}.`;
     return finish({ ...state, checkedComparisons: [...state.checkedComparisons, comparison.id], lastComparison: trace }, trace, "alias");
   }
+  if (action.type === "lend-book") {
+    if (!["original", "reprint", "bookmark", "atlas"].includes(action.ref)) return reject(state, "Choose a library reference.");
+    if (state.checkedComparisons.length !== LIBRARY_COMPARISONS.length) return reject(state, "Check all three comparisons before lending, so you can predict which references will observe the loan.");
+    if (action.ref !== "original" && action.ref !== "bookmark") return reject(state, "For this observation, lend original or its alias bookmark. Leave the separate reprint and atlas available.");
+    const id = state.references[action.ref];
+    const book = state.books.find((entry) => entry.id === id)!;
+    if (book.onLoan) return reject(state, "That book object is already on loan.");
+    const trace = `${action.ref}.lend() changed ${id}.onLoan to true. original and bookmark both observe the loan; reprint still reaches the separate, available Book@2.`;
+    return finish({ ...state, books: state.books.map((entry) => entry.id === id ? { ...entry, onLoan: true } : entry) }, trace, "deliver");
+  }
   return reject(state, "Use the library comparison checks, then lend original.");
 }
