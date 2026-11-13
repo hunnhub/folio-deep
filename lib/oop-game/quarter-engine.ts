@@ -165,6 +165,35 @@ function finish(state: QuarterState, message: string, cue: SoundCue): QuarterRes
   return freeze({ state, feedback: { kind: "success", message }, cue: state.won ? "win" : cue, won: state.won });
 }
 
+interface DrinkModule { prepare(): string }
+class Grinder implements DrinkModule { prepare(): string { return "Grinder.grind() grinds beans"; } }
+class Steamer implements DrinkModule { prepare(): string { return "Steamer.steam() steams milk"; } }
+class TeaBasket implements DrinkModule { prepare(): string { return "TeaBasket.steep() steeps leaves"; } }
+class WaterTank {
+  constructor(public water: number, readonly capacity: number) {}
+  take(amount: number): boolean {
+    if (amount > this.water) return false;
+    this.water -= amount; return true;
+  }
+}
+class CafeMachine {
+  readonly tank: WaterTank;
+  private readonly modules: Partial<Record<ModuleKind, DrinkModule>>;
+  constructor(state: CafeState) {
+    this.tank = new WaterTank(state.tank.water, state.tank.capacity);
+    const available: Record<ModuleKind, DrinkModule> = { grinder: new Grinder(), steamer: new Steamer(), "tea-basket": new TeaBasket() };
+    this.modules = Object.fromEntries(state.modules.map((id) => [id, available[id]]));
+  }
+  brew(order: (typeof CAFE_ORDERS)[number]): { ok: true; delegation: string } | { ok: false; message: string } {
+    const missing = order.modules.filter((id) => !this.modules[id]);
+    if (missing.length) return { ok: false, message: `${order.label} needs ${missing.map((id) => CAFE_MODULES.find((module) => module.id === id)!.label).join(" + ")}. Fit the components before brewing; no water was used.` };
+    if (this.tank.water < order.water) return { ok: false, message: `${order.label} needs ${order.water} water, but the tank has ${this.tank.water}. Refill first; no water or order state changed.` };
+    const work = order.modules.map((id) => this.modules[id]!.prepare());
+    this.tank.take(order.water);
+    return { ok: true, delegation: `machine.brew(${order.id}) delegates: ${work.join("; ")}; WaterTank.take(${order.water}). ${order.label} served.` };
+  }
+}
+
 export function actQuarter(state: QuarterState, action: QuarterAction): QuarterResult {
   if (state.won) return reject(state, "This mission is complete. Replay it for a fresh start.", "info");
   if (state.turns >= MAX_QUARTER_TURNS) return reject(state, "This session has reached 40 actions. Start over for a fresh workbench.");
@@ -184,6 +213,15 @@ export function actQuarter(state: QuarterState, action: QuarterAction): QuarterR
     if (action.type === "refill-tank") {
       if (state.tank.water === state.tank.capacity) return reject(state, "The tank is already full at 3/3. It cannot overflow.");
       return finish({ ...state, tank: { ...state.tank, water: state.tank.capacity } }, "Refilled the machine's WaterTank to 3/3. The fitted modules did not change.", "charge");
+    }
+    if (action.type === "brew-order") {
+      const order = CAFE_ORDERS.find((entry) => entry.id === action.orderId);
+      if (!order) return reject(state, "Choose the espresso, tea or latte order.");
+      if (state.deliveredOrders.includes(order.id)) return reject(state, `${order.label} is already served. Pick an outstanding order.`);
+      const machine = new CafeMachine(state);
+      const outcome = machine.brew(order);
+      if (!outcome.ok) return reject(state, outcome.message);
+      return finish({ ...state, tank: { ...state.tank, water: machine.tank.water }, deliveredOrders: [...state.deliveredOrders, order.id], lastDelegation: outcome.delegation }, outcome.delegation, "deliver");
     }
     return reject(state, "Use the café's component slots, water tank or brew controls.");
   }
