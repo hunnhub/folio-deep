@@ -72,6 +72,7 @@ export function OopGame() {
   const [levelIndex, setLevelIndex] = useState(0);
   const [view, setView] = useState<"map" | "mission">("map");
   const [missionIndex, setMissionIndex] = useState(0);
+  const [mapFocusIndex, setMapFocusIndex] = useState<number | undefined>();
   const [commands, setCommands] = useState<Command[]>([]);
   const [selectedRef, setSelectedRef] = useState<ReferenceName>("pip");
   const [result, setResult] = useState<ProgramResult | null>(null);
@@ -187,6 +188,7 @@ export function OopGame() {
     enableAudio("tap");
     setPlaying(false);
     setMissionIndex(index);
+    setMapFocusIndex(index);
     setView("mission");
     const next = MISSIONS[index];
     setLevelIndex(next.kind === "robot" ? next.levelIndex : 0);
@@ -221,7 +223,7 @@ export function OopGame() {
           <GameControls gameRef={gameRef} soundOn={soundOn} musicOn={musicOn} motionOff={motionOff} onSound={toggleSound} onMusic={toggleMusic} onMotion={() => setMotionOff(!motionOff)} />
         </header>
 
-        {view === "map" ? <AdventureMap missions={MISSIONS} completed={completed} onSelect={chooseMission} onSound={() => enableAudio("tap")} motionOff={motionOff} />
+        {view === "map" ? <AdventureMap missions={MISSIONS} completed={completed} initialMissionIndex={mapFocusIndex} onSelect={chooseMission} onSound={() => enableAudio("tap")} motionOff={motionOff} />
           : mission.kind === "town" ? <TownMission key={mission.id} missionId={mission.townId} onComplete={recordCompletion} onSound={playSound} onInteraction={() => enableAudio()} onMap={openMap} onNext={missionIndex < MISSIONS.length - 1 ? () => chooseMission(missionIndex + 1) : undefined} motionOff={motionOff} />
           : <div className={s.workspace}>
           <div className={s.adventure}>

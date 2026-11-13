@@ -20,6 +20,7 @@ type AdventureMapProps = {
   onSelect: (index: number) => void;
   onSound?: () => void;
   motionOff?: boolean;
+  initialMissionIndex?: number;
 };
 
 const locations = [
@@ -198,8 +199,8 @@ function MapLandscape({ mobile = false }: { mobile?: boolean }) {
   );
 }
 
-export function AdventureMap({ missions, completed, onSelect, onSound, motionOff = false }: AdventureMapProps) {
-  const [chosenIndex, setChosenIndex] = useState<number | null>(null);
+export function AdventureMap({ missions, completed, onSelect, onSound, motionOff = false, initialMissionIndex }: AdventureMapProps) {
+  const [chosenIndex, setChosenIndex] = useState<number | null>(initialMissionIndex !== undefined && initialMissionIndex >= 0 && initialMissionIndex < missions.length ? initialMissionIndex : null);
   const nextIndex = missions.findIndex(mission => !completed.includes(mission.id));
   const focusIndex = Math.min(chosenIndex ?? (nextIndex < 0 ? missions.length - 1 : nextIndex), missions.length - 1);
   const mission = missions[focusIndex];
