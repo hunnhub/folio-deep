@@ -123,3 +123,22 @@ export const QUARTER_LEVELS: QuarterLevel[] = freeze([
     objectives: [{ id: "identity-copy", label: "Distinguish two separate book objects with ==" }, { id: "value-copy", label: "Compare ISBN values with Book.equals" }, { id: "identity-alias", label: "Recognize original and bookmark share identity" }, { id: "shared-loan", label: "Lend original; observe bookmark share its state" }],
   },
 ]);
+
+export function createQuarterState(id: QuarterMissionId): QuarterState {
+  const common: QuarterBase = { turns: 0, completedObjectives: [], won: false, trace: [] };
+  switch (id) {
+    case "cafe-composition": return freeze({ ...common, id, tank: { water: 2, capacity: 3 }, modules: [], deliveredOrders: [], lastDelegation: null });
+    case "glasshouse-inheritance": return freeze({ ...common, id, plants: PLANT_CARE.map((plant) => ({ id: plant.id, name: plant.label, className: plant.className, water: 0, light: null, harvested: false })), lastCall: null });
+    case "library-equality": return freeze({
+      ...common, id,
+      books: [
+        { id: "Book@1", title: "The Little Orchard", isbn: "978-0-00-000001-9", onLoan: false },
+        { id: "Book@2", title: "The Little Orchard", isbn: "978-0-00-000001-9", onLoan: false },
+        { id: "Book@3", title: "Atlas of the Grove", isbn: "978-0-00-000002-6", onLoan: false },
+      ],
+      references: { original: "Book@1", reprint: "Book@2", bookmark: "Book@1", atlas: "Book@3" },
+      checkedComparisons: [], lastComparison: null,
+    });
+    default: throw new Error(`Unknown Object Grove quarter mission: ${id}`);
+  }
+}
