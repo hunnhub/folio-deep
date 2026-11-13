@@ -67,6 +67,15 @@
 .machineSlots strong { font-size: 12px; }
 .machineSlots p { font-size: 11px; color: #858b73; }
 .machineSlots button { align-self: flex-start; color: #936d59; font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
+.tank { padding: 11px 12px; border: 1px solid #b4c8bb; border-radius: 10px; background: #e0eae0; }
+.tank > div:first-child, .tankControls { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tank strong { font-size: 12px; }
+.tank > div:first-child > span { font-size: 11px; color: #5f7e6e; }
+.tankControls { margin-top: 9px; }
+.tankControls button { min-height: 31px; padding: 4px 10px; border: 1px solid #9cb9a6; border-radius: 6px; color: #426f5d; background: #eff2df; font-size: 12px; }
+.waterUnits { display: flex; gap: 5px; }
+.waterUnits i { width: 26px; height: 11px; border: 1px solid #a2c1b6; border-radius: 3px; background: #c9d9cf; }
+.waterUnits i[data-full='true'] { background: #79b3af; border-color: #679e99; }
 .feedback { display: flex; align-items: flex-start; gap: 9px; flex: none; min-height: 63px; padding: 12px 15px; border-top: 1px solid #d0d9bd; background: #e8edda; color: #5c7955; font-size: 12px; line-height: 1.6; }
 .feedback > span { display: grid; place-items: center; flex: none; width: 18px; height: 18px; margin-top: 1px; border: 1px solid currentColor; border-radius: 50%; font-family: var(--font-mono, monospace); font-size: 11px; }
 .feedback[data-kind='error'] { color: #925c47; border-color: #dec6b5; background: #f0e0d5; }
