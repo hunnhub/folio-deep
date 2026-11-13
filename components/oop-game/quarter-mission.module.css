@@ -2,6 +2,12 @@
 .moduleArrive, .cupArrive { transform-box: fill-box; transform-origin: center; animation: objectArrive 550ms cubic-bezier(.2,.8,.3,1.1) 1 both; }
 .steam { animation: steamRise 1400ms ease-out 1 both; }
 .waterDrops { animation: waterFall 850ms ease-in 1 both; }
+.harvestBounce { transform-box: fill-box; transform-origin: center bottom; animation: happyHarvest 650ms ease-in-out 1 both; }
+.flowerBloom { animation: flowerLight 850ms ease-out 1 both; }
+.plantWater { animation: waterFall 950ms ease-in 1 both; }
+.basketArrive { animation: flowerLight 650ms ease-out 1 both; }
 @keyframes objectArrive { from { opacity: 0; transform: translateY(-15px) scale(.8); } 70% { transform: translateY(2px) scale(1.03); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes steamRise { 0% { opacity: 0; transform: translateY(8px); } 20% { opacity: .8; } 100% { opacity: 0; transform: translateY(-25px); } }
 @keyframes waterFall { 0% { opacity: 0; transform: translateY(-13px); } 15% { opacity: .9; } 90% { opacity: .5; } 100% { opacity: 0; transform: translateY(28px); } }
+@keyframes happyHarvest { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-8px) rotate(-2deg); } 65% { transform: translateY(-3px) rotate(2deg); } }
+@keyframes flowerLight { from { opacity: .2; } 65% { opacity: 1; } to { opacity: 1; } }

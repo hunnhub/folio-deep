@@ -51,3 +51,38 @@ export function CafeArt({ modules, water, delivered, cue }: { modules: readonly 
     <path d="M650 151h38m-19-19v38" stroke="#c2b697" strokeWidth="2" /><circle cx="645" cy="219" r="4" fill="#adbaa1" />
   </svg>;
 }
+
+type PlantView = { id: "sunflower" | "mint"; water: number; light: "sun" | "shade" | null; harvested: boolean };
+
+function GrowingPlant({ plant, x, selected, active, cue }: { plant: PlantView; x: number; selected: boolean; active: boolean; cue: QuarterWorldCue }) {
+  const height = 30 + plant.water * 27;
+  return <g transform={`translate(${x} 275)`} stroke="#365c49" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+    {selected ? <ellipse cy="30" rx="77" ry="16" fill="#ecdd99" opacity=".8" stroke="#c4b56d" strokeDasharray="4 5" strokeWidth="2" /> : null}
+    <g className={active && cue === "harvest" ? s.harvestBounce : undefined}>
+      <path d="M-35-3h70l-9 49h-52Z" fill={plant.id === "sunflower" ? "#dca17a" : "#b1a5c6"} /><path d="M-39-11h78V0h-78Z" fill={plant.id === "sunflower" ? "#e7ba8d" : "#c9bdd7"} />
+      <path d={`M0-11V${-height}`} stroke="#638654" strokeWidth="6" />
+      <path d="M-1-30c-24 0-34-13-27-28 21 2 32 12 27 28Z" fill="#91b57e" /><path d="M1-40c0-23 13-31 31-25 0 21-14 28-31 25Z" fill="#bad08f" />
+      {plant.water > 0 ? <><path d="M-1-57c-23 0-32-12-25-26 19 1 29 11 25 26Z" fill="#a3bf83" /><path d="M1-68c0-22 13-29 29-23-1 18-14 27-29 23Z" fill="#8eb37c" /></> : null}
+      {plant.id === "sunflower" && plant.water === 2 ? <g transform={`translate(0 ${-height - 8})`} className={active && cue === "water" ? s.flowerBloom : undefined}>{Array.from({ length: 8 }, (_, index) => <ellipse key={index} cy="-24" rx="10" ry="18" transform={`rotate(${index * 45})`} fill="#ebc469" stroke="#c09c53" strokeWidth="2" />)}<circle r="19" fill="#8f7752" /><circle r="11" fill="#b7a36c" stroke="none" /><path d="m-5-3 3 3m7-4v4m-6 6h4" stroke="#827047" strokeWidth="2" /></g> : null}
+      {plant.id === "mint" && plant.water === 2 ? <g fill="#a2c58a"><path d="M0-82c-26 0-33-16-25-29 19 3 28 13 25 29Z" /><path d="M0-95c0-24 16-32 33-23-3 21-17 29-33 23Z" /><path d="M-2-107c-18-9-16-24-6-32 15 8 17 20 6 32Z" /></g> : null}
+    </g>
+    {plant.light ? <g transform="translate(61 -112)">{plant.light === "sun" ? <><circle r="12" fill="#f3d68c" stroke="#c0a45f" strokeWidth="2" /><path d="M0-21v-5m0 47v5m-21-26h-5m47 0h5m-11-15 4-4m-30 34-4 4" stroke="#d0b36c" strokeWidth="2" /></> : <><path d="M-18 6q0-30 23-24-13 17 7 25-17 11-30-1Z" fill="#9fb9b7" stroke="#799a92" strokeWidth="2" /></>}</g> : null}
+    {active && cue === "water" ? <g className={s.plantWater} stroke="#80b5bd" strokeWidth="4"><path d="M-16-155v10m15-17v11m17-3v10m-27 10v8m23-7v10" /></g> : null}
+    {plant.harvested ? <g transform="translate(62 20)" className={active && cue === "harvest" ? s.basketArrive : undefined}><path d="M-21-9h42l-5 31h-32Z" fill="#cfb178" /><path d="M-16-9v-7q15-22 32 0v7" fill="none" />{plant.id === "sunflower" ? <g fill="#8a7854" stroke="none"><ellipse cx="-8" cy="-7" rx="4" ry="7" transform="rotate(-20)" /><ellipse cx="6" cy="-9" rx="4" ry="7" transform="rotate(20)" /></g> : <path d="M0-5c-21-2-20-18-14-23 15 3 20 10 14 23Zm0-4c0-22 13-27 23-20-3 17-11 23-23 20Z" fill="#91b57e" />}</g> : null}
+  </g>;
+}
+
+export function GlasshouseArt({ plants, selected, activePlant, cue }: { plants: readonly PlantView[]; selected: string; activePlant: string | null; cue: QuarterWorldCue }) {
+  const title = useId();
+  return <svg viewBox="0 0 720 410" role="img" aria-labelledby={title}>
+    <title id={title}>{`The inheritance glasshouse. ${plants.map((plant) => `${plant.id}: ${plant.water} of 2 water, ${plant.light ?? "no light care yet"}${plant.harvested ? ", harvested" : ""}`).join(". ")}. Choose either plant using the labeled plant buttons.`}</title>
+    <rect width="720" height="410" fill="#d1e6d9" /><circle cx="609" cy="58" r="31" fill="#efd48d" /><path d="M0 179q109-91 219 0t229-17 272 8v240H0Z" fill="#a8c297" />
+    <path d="M65 130 360 26l295 104v232H65Z" fill="#d8e8cd" fillOpacity=".63" stroke="#6e9582" strokeWidth="5" /><path d="M360 29v329M67 132h585M84 220h551m-501-91L360 28l218 102M174 96v263M545 96v263" fill="none" stroke="#92b09b" strokeWidth="4" />
+    <path d="M66 362h590v48H66Z" fill="#c6c0a0" /><path d="M81 385h559" stroke="#a8a786" strokeWidth="3" strokeDasharray="11 9" />
+    <path d="M152 325h408v17H152Z" fill="#e0c697" stroke="#758c65" strokeWidth="3" /><path d="M168 342v30m375-30v30" stroke="#7e976d" strokeWidth="7" />
+    {plants.map((plant, index) => <GrowingPlant key={plant.id} plant={plant} x={index === 0 ? 251 : 465} selected={selected === plant.id} active={activePlant === plant.id} cue={cue} />)}
+    <Neighbor x={103} y={321} color="#8eada0" hat />
+    <g stroke="#476c59" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"><path d="M591 287h57v39h-57Z" fill="#a5b5bc" /><path d="M648 293q26-13 29 10-6 15-29 12m-55-12-23-14-9 10 30 20" fill="#a5b5bc" /><path d="M611 288v-11q12-17 22 0v11" fill="none" /><path d="M613 307h16" stroke="#dce4cf" /><path d="M592 179v-37m0 15c-20 0-25-12-20-25 17 1 23 11 20 25Zm0-10c0-20 12-28 27-23-2 19-14 27-27 23Z" fill="#9cba85" /><path d="M575 176h35l-5 29h-25Z" fill="#d5a581" /></g>
+    <path d="M24 345h29m-14-14v28m649-163h22m-11-11v22" stroke="#f3efcf" strokeWidth="3" strokeLinecap="round" />
+  </svg>;
+}
