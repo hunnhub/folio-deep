@@ -225,6 +225,12 @@ export abstract class Plant {
 export class Sunflower extends Plant { readonly requiredLight = "sun"; readonly harvestProduct = "seeds"; }
 export class Mint extends Plant { readonly requiredLight = "shade"; readonly harvestProduct = "leaves"; }
 
+/** This Book deliberately supplies a value-equality rule; ordinary Object.equals does not. */
+export class Book {
+  constructor(readonly id: string, readonly isbn: string, readonly title: string) {}
+  equals(other: Book): boolean { return this.isbn === other.isbn; }
+}
+
 export function actQuarter(state: QuarterState, action: QuarterAction): QuarterResult {
   if (state.won) return reject(state, "This mission is complete. Replay it for a fresh start.", "info");
   if (state.turns >= MAX_QUARTER_TURNS) return reject(state, "This session has reached 40 actions. Start over for a fresh workbench.");
