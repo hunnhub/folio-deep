@@ -272,5 +272,18 @@ export function actQuarter(state: QuarterState, action: QuarterAction): QuarterR
     if (!outcome.ok) return reject(state, outcome.message);
     return finish({ ...state, plants: state.plants.map((entry) => entry.id === snapshot.id ? plant.snapshot() : entry), lastCall: outcome.message }, outcome.message, action.type === "harvest-plant" ? "collect" : action.type === "water-plant" ? "charge" : "tap");
   }
+  if (action.type === "check-comparison") {
+    const comparison = LIBRARY_COMPARISONS.find((entry) => entry.id === action.comparisonId);
+    if (!comparison || typeof action.prediction !== "boolean") return reject(state, "Choose a comparison and predict true or false.");
+    if (state.checkedComparisons.includes(comparison.id)) return reject(state, "That comparison is already checked. Try the next one.", "info");
+    const objects = new Map(state.books.map((book) => [book.id, new Book(book.id, book.isbn, book.title)]));
+    const left = objects.get(state.references[comparison.left])!;
+    const right = objects.get(state.references[comparison.right])!;
+    const actual = comparison.operator === "==" ? left === right : left.equals(right);
+    const reason = comparison.operator === "==" ? `${left.id} ${actual ? "is the same object as" : "is a different object from"} ${right.id}` : "this Book.equals compares ISBN values, and these two ISBNs match";
+    if (action.prediction !== actual) return reject(state, `${comparison.expression} is ${actual}: ${reason}. Change your prediction and check again.`);
+    const trace = `${comparison.expression} → ${actual}: ${reason}.`;
+    return finish({ ...state, checkedComparisons: [...state.checkedComparisons, comparison.id], lastComparison: trace }, trace, "alias");
+  }
   return reject(state, "Use the library comparison checks, then lend original.");
 }
