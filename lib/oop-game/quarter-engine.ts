@@ -142,3 +142,46 @@ export function createQuarterState(id: QuarterMissionId): QuarterState {
     default: throw new Error(`Unknown Object Grove quarter mission: ${id}`);
   }
 }
+
+function reject(state: QuarterState, message: string, kind: QuarterFeedback["kind"] = "error"): QuarterResult {
+  return freeze({ state, feedback: { kind, message }, cue: kind === "error" ? "error" : null, won: state.won });
+}
+
+function finish(state: QuarterState, message: string, cue: SoundCue): QuarterResult {
+  if (state.id === "cafe-composition") {
+    state.completedObjectives = state.deliveredOrders.map((orderId) => `${orderId}-served`);
+  } else if (state.id === "glasshouse-inheritance") {
+    state.completedObjectives = state.plants.flatMap((plant) => [plant.water === 2 ? `${plant.id}-watered` : "", plant.harvested ? `${plant.id}-harvested` : ""].filter(Boolean));
+  } else {
+    const original = state.books.find((book) => book.id === state.references.original)!;
+    const reprint = state.books.find((book) => book.id === state.references.reprint)!;
+    const sharedLoan = original.onLoan && state.references.original === state.references.bookmark && !reprint.onLoan;
+    state.completedObjectives = [...state.checkedComparisons, ...(sharedLoan ? ["shared-loan"] : [])];
+  }
+  const objectives = QUARTER_LEVELS.find((level) => level.id === state.id)!.objectives;
+  state.won = objectives.every((objective) => state.completedObjectives.includes(objective.id));
+  state.turns += 1;
+  state.trace = [...state.trace, message].slice(-10);
+  return freeze({ state, feedback: { kind: "success", message }, cue: state.won ? "win" : cue, won: state.won });
+}
+
+export function actQuarter(state: QuarterState, action: QuarterAction): QuarterResult {
+  if (state.won) return reject(state, "This mission is complete. Replay it for a fresh start.", "info");
+  if (state.turns >= MAX_QUARTER_TURNS) return reject(state, "This session has reached 40 actions. Start over for a fresh workbench.");
+  if (!action || typeof action !== "object") return reject(state, "Choose one of this mission's actions.");
+  if (state.id === "cafe-composition") {
+    if (action.type === "install-module" || action.type === "remove-module") {
+      const component = CAFE_MODULES.find((entry) => entry.id === action.module);
+      if (!component) return reject(state, "Choose Grinder, Steamer or Tea basket.");
+      if (action.type === "install-module") {
+        if (state.modules.includes(component.id)) return reject(state, `${component.label} is already fitted.`);
+        if (state.modules.length >= MACHINE_SLOTS) return reject(state, "The machine has two module slots. Remove a fitted component before installing another.");
+        return finish({ ...state, modules: [...state.modules, component.id] }, `Fitted ${component.label}. The machine has this component; it does not inherit from it.`, "create");
+      }
+      if (!state.modules.includes(component.id)) return reject(state, `${component.label} is not fitted.`);
+      return finish({ ...state, modules: state.modules.filter((id) => id !== component.id) }, `Removed ${component.label} from the module slot. The machine and its tank kept their state.`, "tap");
+    }
+    return reject(state, "Use the café's component slots, water tank or brew controls.");
+  }
+  return reject(state, "Use the library comparison checks, then lend original.");
+}
