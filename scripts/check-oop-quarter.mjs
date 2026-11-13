@@ -1,7 +1,7 @@
 // Run: node --import ./scripts/ts-loader.mjs scripts/check-oop-quarter.mjs
 import assert from "node:assert/strict";
 import {
-  QUARTER_LEVELS, Plant, Sunflower, Mint, Book,
+  QUARTER_LEVELS, MAX_QUARTER_TURNS, Plant, Sunflower, Mint, Book,
   createQuarterState, actQuarter,
 } from "../lib/oop-game/quarter-engine.ts";
 
@@ -115,3 +115,13 @@ assert.equal(aliasedLoan.won, true, "lending through the alias changes the same 
 assert.deepEqual(initialLibrary, createQuarterState("library-equality"));
 assert.throws(() => { loans.references.bookmark = "Book@2"; }, TypeError);
 assert.throws(() => { loans.books[0].onLoan = false; }, TypeError);
+
+let capped = createQuarterState("cafe-composition");
+for (let index = 0; index < MAX_QUARTER_TURNS / 2; index += 1) capped = act(act(capped, install("grinder")), remove("grinder"));
+assert.equal(capped.turns, MAX_QUARTER_TURNS);
+assert.equal(capped.trace.length, 10);
+rejected(capped, install("grinder"), /40 actions/);
+assert.equal(actQuarter(served, install("grinder")).state, served, "finished missions stay frozen");
+rejected(initialCafe, water("mint"), /café/);
+assert.throws(() => createQuarterState("missing"), /Unknown/);
+console.log("Object Grove quarter: composition/delegation, tank and module bounds, inherited water with independent state, identity/custom equality/alias loans, immutable recovery and replay passed.");
