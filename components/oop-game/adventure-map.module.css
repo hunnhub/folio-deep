@@ -23,6 +23,7 @@
 .worldNumber { display: inline-block; color: #c6dab1; font-size: 9px; letter-spacing: 3px; font-weight: 800; }
 .mapHeading h2 { margin: 8px 0 5px; color: #f5f1d8; font-size: clamp(19px, 1.8vw, 27px); font-weight: 750; letter-spacing: -.8px; line-height: 1.15; }
 .mapHeading p { margin: 0; color: #a8c1b6; font-size: 11px; line-height: 1.5; }
+.world[data-world="2"] { background: radial-gradient(ellipse at 45% 50%, #50645c 0%, #29444d 65%, #243b46 100%); border-color: #667969; }
 .mapCanvas { position: relative; width: min(100%, 150cqh); aspect-ratio: 3 / 2; flex-shrink: 0; }
 .landscape, .mobileLandscape { display: block; width: 100%; height: 100%; overflow: visible; }
 .mobileLandscape { display: none; }
