@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useState } from "react";
+import Link from "next/link";
+import { useEffect, useId, useRef, useState } from "react";
 import type { SoundCue } from "@/lib/oop-game/audio";
 import {
   actQuarter, createQuarterState, CAFE_MODULES, CAFE_ORDERS,
@@ -27,6 +28,11 @@ const HEADINGS = {
   "glasshouse-inheritance": "Different plants. Shared roots.",
   "library-equality": "Follow the references.",
 };
+const COMPLETION_HEADINGS = {
+  "cafe-composition": "A round of drinks, on you.",
+  "glasshouse-inheritance": "Look what grew together.",
+  "library-equality": "Same story. Clearer thinking.",
+};
 
 function Arrow({ left = false }: { left?: boolean }) {
   return <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d={left ? "M16 10H4m5-5-5 5 5 5" : "M4 10h12m-5-5 5 5-5 5"} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
@@ -36,6 +42,9 @@ function Check() {
   return <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
+function Seal() {
+  return <svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="m36 3 8 6 10-1 4 10 9 6-3 11 3 10-10 6-4 10-10-1-7 8-8-8-10 1-4-10-10-6 3-10-3-11 9-6 4-10 10 1 9-6Z" fill="#e6c97d" stroke="#9e975f" strokeWidth="2" /><circle cx="36" cy="35" r="21" fill="#f4e4ae" stroke="#b1a66e" /><path d="m25 35 8 8 15-17" stroke="#597856" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
 
 function Readout({ state, selectedRef }: { state: QuarterState; selectedRef: BookReference }) {
   if (state.id === "cafe-composition") return <><span>ONE MACHINE, SEPARATE COLLABORATORS</span><code>machine → CafeMachine@1 · tank → WaterTank@1 · water {state.tank.water}/{state.tank.capacity}</code><p>{state.lastDelegation ?? "Fit a component. The machine will ask it to do a job."}</p></>;
@@ -44,7 +53,7 @@ function Readout({ state, selectedRef }: { state: QuarterState; selectedRef: Boo
   return <><span>REFERENCE INSPECTOR</span><code>{selectedRef} → {book.id} · onLoan: {String(book.onLoan)}</code><p>{book.title} · ISBN {book.isbn}</p></>;
 }
 
-export function QuarterMission({ missionId, onComplete, onSound, onInteraction, onMap, motionOff }: QuarterMissionProps) {
+export function QuarterMission({ missionId, onComplete, onSound, onInteraction, onMap, onNext, motionOff }: QuarterMissionProps) {
   const [state, setState] = useState(() => createQuarterState(missionId));
   const [selectedPlantId, setSelectedPlantId] = useState<PlantId>("sunflower");
   const [selectedRef, setSelectedRef] = useState<BookReference>("original");
@@ -54,11 +63,16 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
   const [cue, setCue] = useState<QuarterWorldCue>(null);
   const [activePlant, setActivePlant] = useState<PlantId | null>(null);
   const [revision, setRevision] = useState(0);
+  const completionRef = useRef<HTMLHeadingElement>(null);
   const headingId = useId();
   const level = QUARTER_LEVELS.find((entry) => entry.id === missionId)!;
   const selectedPlant = state.id === "glasshouse-inheritance" ? state.plants.find((plant) => plant.id === selectedPlantId)! : null;
   const selectedBook = state.id === "library-equality" ? state.books.find((book) => book.id === state.references[selectedRef])! : null;
   const comparison = LIBRARY_COMPARISONS.find((entry) => entry.id === comparisonId)!;
+
+  useEffect(() => {
+    if (state.won) completionRef.current?.focus({ preventScroll: true });
+  }, [state.won]);
 
   function select(callback: () => void) {
     onInteraction();
@@ -129,6 +143,14 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
     </div>
 
     <div className={s.workbench}>
+      {state.won ? <div className={s.win}>
+        <Seal /><p className={s.eyebrow}>ANOTHER CORNER OF TOWN, RESTORED</p>
+        <h3 ref={completionRef} tabIndex={-1}>{COMPLETION_HEADINGS[missionId]}</h3>
+        <p>{level.debrief}</p>
+        <button type="button" className={s.primary} onClick={() => select(onNext ?? onMap)}>{onNext ? "Next adventure" : "Back to the map"}<Arrow /></button>
+        <Link href={`/learn/oop-java/${level.lessonSlug}`} className={s.lesson}>Explore this idea in the guide ↗</Link>
+        <div className={s.winLinks}><button type="button" onClick={() => select(onMap)}>Explore the map</button><button type="button" onClick={reset}>Play again</button></div>
+      </div> : <>
         <div className={s.benchHeading}><p className={s.eyebrow}>{level.concept.toUpperCase()} / HANDS ON</p><h3>{HEADINGS[missionId]}</h3></div>
         <div className={s.controls}>
           {state.id === "cafe-composition" ? <>
@@ -174,6 +196,7 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
           </> : null}
         </div>
         <div className={s.feedback} role="status" aria-live="polite" aria-atomic="true" data-kind={feedback.kind}><span aria-hidden="true">{feedback.kind === "error" ? "!" : feedback.kind === "success" ? "+" : "i"}</span><p>{feedback.message}</p></div>
+      </>}
 
       <details className={s.hint}><summary>How it works + a gentle hint</summary><div><p>{level.brief}</p><p><strong>A nudge:</strong> {level.hint}</p></div></details>
       <details className={s.trace}><summary>Peek at the object trace <span>{state.trace.length} events</span></summary><div>{state.trace.length ? <ol>{state.trace.map((line, index) => <li key={`${index}-${line}`}>{line}</li>)}</ol> : <p>Every successful action leaves a small trail here.</p>}</div></details>
