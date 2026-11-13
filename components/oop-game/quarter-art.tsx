@@ -86,3 +86,28 @@ export function GlasshouseArt({ plants, selected, activePlant, cue }: { plants: 
     <path d="M24 345h29m-14-14v28m649-163h22m-11-11v22" stroke="#f3efcf" strokeWidth="3" strokeLinecap="round" />
   </svg>;
 }
+
+type BookView = { id: string; isbn: string; title: string; onLoan: boolean };
+
+export function LibraryArt({ books, selectedObject, cue }: { books: readonly BookView[]; selectedObject: string; cue: QuarterWorldCue }) {
+  const title = useId();
+  return <svg viewBox="0 0 720 410" role="img" aria-labelledby={title}>
+    <title id={title}>{`Lantern Library. Three separate Book objects. ${books.map((book) => `${book.id}: ${book.title}, ISBN ${book.isbn}, ${book.onLoan ? "on loan" : "on the shelf"}`).join(". ")}. Selected object ${selectedObject}.`}</title>
+    <rect width="720" height="410" fill="#c8d4c7" /><path d="M0 0h720v78H0Z" fill="#719388" /><path d="M25 104h670v191H25Z" fill="#487268" stroke="#315d54" strokeWidth="3" />
+    <path d="M33 169h654m-654 70h654" stroke="#b0ba98" strokeWidth="9" />
+    {[0, 1].map((row) => <g key={row} transform={`translate(50 ${row * 70 + 116})`} stroke="#36574f" strokeWidth="2">{Array.from({ length: 20 }, (_, index) => <rect key={index} x={index * 30} y={index % 3 === 0 ? 4 : 0} width={20 + index % 3} height={46 - (index % 3 === 0 ? 4 : 0)} rx="3" fill={["#b3c59a", "#c1a5b8", "#dec386", "#8fb1ad"][index % 4]} />)}</g>)}
+    <path d="M0 319h720v91H0Z" fill="#d7c79f" /><path d="M0 360h720m-720 30h720" stroke="#b8a77f" strokeWidth="2" />
+    <g stroke="#34554d" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"><path d="M81 308h475v20H81Z" fill="#dbc28b" /><path d="M100 328h436v47H100Z" fill="#9aae8a" /><path d="M120 347h394" stroke="#c2c9a2" /><circle cx="381" cy="46" r="26" fill="#e5c37b" /><path d="M381 20V0m-10 43h20m-10-9v18" stroke="#9e945d" /></g>
+    {books.map((book, index) => <g key={book.id} className={book.onLoan && cue === "lend" ? s.bookLend : undefined}><g transform={`translate(${111 + index * 139} 202)`} stroke="#35554d" strokeWidth="3" strokeLinejoin="round">
+      {selectedObject === book.id ? <rect x="-10" y="-10" width="128" height="129" rx="12" fill="#f1d78f" opacity=".65" stroke="#e8d494" strokeWidth="3" /> : null}
+      <path d="M5 8h104v97H5Z" fill="#eee4c3" /><path d="M0 0h98v100H0Z" fill={index === 2 ? "#a4b2c4" : "#d7a27f"} /><path d="M13 0v100" stroke={index === 2 ? "#7d91ac" : "#b48666"} strokeWidth="5" /><path d="M27 15h57v56H27Z" fill={index === 2 ? "#c3d3d0" : "#ecdfb1"} stroke="none" />
+      {index === 2 ? <><circle cx="56" cy="42" r="18" fill="#92b4ad" stroke="#5d8980" strokeWidth="2" /><path d="M38 42h36m-18-18q-14 18 0 36m0-36q14 18 0 36" fill="none" stroke="#dce3c9" strokeWidth="2" /></> : <><path d="M54 58V35" stroke="#7b9b63" strokeWidth="4" /><path d="M54 45c-20 0-22-11-17-19 15 0 21 8 17 19Zm0-9c0-20 12-27 24-22-2 17-10 24-24 22Z" fill="#99b47a" stroke="#7b9b63" strokeWidth="2" /><circle cx="47" cy="30" r="5" fill="#d99476" stroke="none" /></>}
+      <text x="57" y="88" fill="#5c624e" stroke="none" fontSize="10" textAnchor="middle" fontFamily="monospace">{book.id}</text>
+      {book.onLoan ? <g><path d="M-3 4h105v22H-3Z" fill="#b6d1a0" stroke="#779b69" strokeWidth="2" /><text x="50" y="19" fill="#41613c" stroke="none" fontSize="10" textAnchor="middle" fontFamily="sans-serif">ON LOAN</text></g> : null}
+    </g></g>)}
+    <Neighbor x={626} y={317} color="#a59ab6" />
+    <g transform="translate(625 251)" stroke="#35554d" strokeWidth="2"><circle cx="-9" cy="-3" r="8" fill="none" /><circle cx="9" cy="-3" r="8" fill="none" /><path d="M-1-4h2m-18 0-6-3m40 3 6-3" /></g>
+    {cue === "compare" ? <g className={s.compareGlint} stroke="#fff1bf" strokeWidth="3" strokeLinecap="round"><path d="M222 278h32m-16-16v32m124-18h20m-10-10v20" /></g> : null}
+    <g stroke="#476a59" strokeWidth="2.5"><rect x="41" y="337" width="46" height="36" rx="5" fill="#e5d3a3" /><path d="M53 349h21m-21 10h13" stroke="#9f9c75" /></g>
+  </svg>;
+}
