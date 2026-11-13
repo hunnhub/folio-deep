@@ -175,6 +175,8 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
         </div>
         <div className={s.feedback} role="status" aria-live="polite" aria-atomic="true" data-kind={feedback.kind}><span aria-hidden="true">{feedback.kind === "error" ? "!" : feedback.kind === "success" ? "+" : "i"}</span><p>{feedback.message}</p></div>
 
+      <details className={s.hint}><summary>How it works + a gentle hint</summary><div><p>{level.brief}</p><p><strong>A nudge:</strong> {level.hint}</p></div></details>
+      <details className={s.trace}><summary>Peek at the object trace <span>{state.trace.length} events</span></summary><div>{state.trace.length ? <ol>{state.trace.map((line, index) => <li key={`${index}-${line}`}>{line}</li>)}</ol> : <p>Every successful action leaves a small trail here.</p>}</div></details>
     </div>
   </section>;
 }

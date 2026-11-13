@@ -162,6 +162,14 @@
 .feedback > span { display: grid; place-items: center; flex: none; width: 18px; height: 18px; margin-top: 1px; border: 1px solid currentColor; border-radius: 50%; font-family: var(--font-mono, monospace); font-size: 11px; }
 .feedback[data-kind='error'] { color: #925c47; border-color: #dec6b5; background: #f0e0d5; }
 .feedback[data-kind='success'] { color: #4f754b; border-color: #bfd1a8; background: #e0eccf; }
+.hint, .trace { flex: none; border-top: 1px solid #d3dac3; background: #eef0df; }
+.hint summary, .trace summary { padding: 10px 15px; color: #5b7253; font-size: 12px; font-weight: 650; cursor: pointer; }
+.hint > div, .trace > div { max-height: 150px; overflow-y: auto; padding: 0 15px 13px; scrollbar-width: thin; }
+.hint p, .trace p, .trace li { color: #69795e; font-size: 12px; line-height: 1.75; }
+.hint p + p { margin-top: 9px; }
+.trace summary span { margin-left: 7px; color: #889477; font-size: 10px; font-weight: 500; }
+.trace ol { margin: 0; padding-left: 18px; list-style: decimal; }
+.trace li + li { margin-top: 7px; }
 .srOnly { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 .waterGauge { transition: y 300ms ease-out, height 300ms ease-out; }
 .moduleArrive, .cupArrive { transform-box: fill-box; transform-origin: center; animation: objectArrive 550ms cubic-bezier(.2,.8,.3,1.1) 1 both; }
