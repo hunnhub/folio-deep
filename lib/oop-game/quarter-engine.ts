@@ -181,6 +181,10 @@ export function actQuarter(state: QuarterState, action: QuarterAction): QuarterR
       if (!state.modules.includes(component.id)) return reject(state, `${component.label} is not fitted.`);
       return finish({ ...state, modules: state.modules.filter((id) => id !== component.id) }, `Removed ${component.label} from the module slot. The machine and its tank kept their state.`, "tap");
     }
+    if (action.type === "refill-tank") {
+      if (state.tank.water === state.tank.capacity) return reject(state, "The tank is already full at 3/3. It cannot overflow.");
+      return finish({ ...state, tank: { ...state.tank, water: state.tank.capacity } }, "Refilled the machine's WaterTank to 3/3. The fitted modules did not change.", "charge");
+    }
     return reject(state, "Use the café's component slots, water tank or brew controls.");
   }
   return reject(state, "Use the library comparison checks, then lend original.");
