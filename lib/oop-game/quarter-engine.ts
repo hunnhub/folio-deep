@@ -194,6 +194,37 @@ class CafeMachine {
   }
 }
 
+type PlantOperation = { ok: boolean; message: string };
+/** Both concrete plants inherit this exact method; it changes only its own receiver. */
+export abstract class Plant {
+  abstract readonly requiredLight: PlantLight;
+  abstract readonly harvestProduct: string;
+  protected current: GlasshousePlant;
+  constructor(snapshot: GlasshousePlant) { this.current = { ...snapshot }; }
+  water(): PlantOperation {
+    if (this.current.harvested) return { ok: false, message: `${this.current.name} has already been harvested.` };
+    if (this.current.water >= 2) return { ok: false, message: `${this.current.name} already has 2/2 water. Plant.water() refuses to overwater it.` };
+    this.current.water += 1;
+    return { ok: true, message: `${this.current.id}.water() → inherited Plant.water(): ${this.current.name} now has ${this.current.water}/2 water. Other plant objects keep their own state.` };
+  }
+  care(light: PlantLight): PlantOperation {
+    if (this.current.harvested) return { ok: false, message: `${this.current.name} has already been harvested.` };
+    if (light !== this.requiredLight) return { ok: false, message: `${this.current.name} needs ${this.requiredLight === "sun" ? "sunlight" : "shade"}. Its care and water state stayed unchanged.` };
+    if (this.current.light === light) return { ok: false, message: `${this.current.name} is already in the right light. Water it or harvest when ready.` };
+    this.current.light = light;
+    return { ok: true, message: `${this.current.className} care: ${this.current.name} is now in ${light}. The concrete plant supplies its own light requirement.` };
+  }
+  harvest(): PlantOperation {
+    if (this.current.harvested) return { ok: false, message: `${this.current.name} has already been harvested.` };
+    if (this.current.water !== 2 || this.current.light !== this.requiredLight) return { ok: false, message: `${this.current.name} needs 2/2 water and ${this.requiredLight === "sun" ? "sunlight" : "shade"} before harvest. Nothing was consumed.` };
+    this.current.harvested = true;
+    return { ok: true, message: `${this.current.className} harvest: collected ${this.harvestProduct}. Its inherited water state and concrete care requirement were both satisfied.` };
+  }
+  snapshot(): GlasshousePlant { return { ...this.current }; }
+}
+export class Sunflower extends Plant { readonly requiredLight = "sun"; readonly harvestProduct = "seeds"; }
+export class Mint extends Plant { readonly requiredLight = "shade"; readonly harvestProduct = "leaves"; }
+
 export function actQuarter(state: QuarterState, action: QuarterAction): QuarterResult {
   if (state.won) return reject(state, "This mission is complete. Replay it for a fresh start.", "info");
   if (state.turns >= MAX_QUARTER_TURNS) return reject(state, "This session has reached 40 actions. Start over for a fresh workbench.");
