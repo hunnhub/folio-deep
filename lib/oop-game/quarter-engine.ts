@@ -104,4 +104,13 @@ export const QUARTER_LEVELS: QuarterLevel[] = freeze([
     lessonSlug: "35-composition-over-inheritance",
     objectives: [{ id: "espresso-served", label: "Serve an espresso using Grinder" }, { id: "tea-served", label: "Serve tea using Tea basket" }, { id: "latte-served", label: "Serve a latte using Grinder + Steamer" }],
   },
+  {
+    id: "glasshouse-inheritance", number: 8, title: "Roots in common", concept: "Inheritance",
+    brief: "Sunflower and Mint are kinds of Plant. Both inherit the same Plant.water() implementation, while their care needs differ: Sunflower needs sun, Mint needs shade.",
+    mission: "Water both plants twice using their inherited method. Give each the right light, then harvest sunflower seeds and mint leaves.",
+    hint: "For each plant, call water() twice. Give Sunflower sun and Mint shade, then harvest each one. The receiver is a different object each time, so its water state stays separate.",
+    debrief: "Sunflower extends Plant and Mint extends Plant. Neither replaced water(), so both used the inherited Plant.water() method. The shared implementation changed the receiver's own fields. Their different light requirements and harvests still belonged to their concrete plant types.",
+    lessonSlug: "13-inheritance",
+    objectives: [{ id: "sunflower-watered", label: "Sunflower: use inherited water() twice" }, { id: "mint-watered", label: "Mint: use inherited water() twice" }, { id: "sunflower-harvested", label: "Harvest sunflower seeds in sunlight" }, { id: "mint-harvested", label: "Harvest mint leaves in shade" }],
+  },
 ]);
