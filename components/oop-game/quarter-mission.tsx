@@ -45,7 +45,7 @@ function Readout({ state, selectedRef }: { state: QuarterState; selectedRef: Boo
 
 export function QuarterMission({ missionId, onComplete, onSound, onInteraction, onMap, motionOff }: QuarterMissionProps) {
   const [state, setState] = useState(() => createQuarterState(missionId));
-  const selectedPlantId: PlantId = "sunflower";
+  const [selectedPlantId, setSelectedPlantId] = useState<PlantId>("sunflower");
   const selectedRef: BookReference = "original";
   const [feedback, setFeedback] = useState<QuarterFeedback>({ kind: "info", message: "A new corner of town, a new object story. Try the controls and watch what changes." });
   const [cue, setCue] = useState<QuarterWorldCue>(null);
@@ -53,6 +53,7 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
   const [revision, setRevision] = useState(0);
   const headingId = useId();
   const level = QUARTER_LEVELS.find((entry) => entry.id === missionId)!;
+  const selectedPlant = state.id === "glasshouse-inheritance" ? state.plants.find((plant) => plant.id === selectedPlantId)! : null;
 
   function select(callback: () => void) {
     onInteraction();
@@ -75,6 +76,7 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
   function reset() {
     select(() => {
       setState(createQuarterState(missionId));
+      setSelectedPlantId("sunflower");
       setActivePlant(null);
       setCue(null);
       setFeedback({ kind: "info", message: "A fresh start. Any mission you already completed stays marked on the town map." });
@@ -95,6 +97,7 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
         <div className={s.art} key={revision} data-kind={feedback.kind}>
           {state.id === "cafe-composition" ? <CafeArt modules={state.modules} water={state.tank.water} delivered={state.deliveredOrders} cue={cue} /> : state.id === "glasshouse-inheritance" ? <GlasshouseArt plants={state.plants} selected={selectedPlantId} activePlant={activePlant} cue={cue} /> : <LibraryArt books={state.books} selectedObject={state.references[selectedRef]} cue={cue} />}
         </div>
+        {state.id === "glasshouse-inheritance" ? <div className={s.plantHotspots} aria-label="Select a plant in the glasshouse">{state.plants.map((plant) => <button type="button" key={plant.id} aria-label={`Select ${plant.name} in the scene`} aria-pressed={selectedPlantId === plant.id} onClick={() => select(() => setSelectedPlantId(plant.id))}><span>{plant.name}</span><small>{plant.harvested ? "Harvested" : `${plant.water}/2 water`}</small></button>)}</div> : null}
         </div>
         <span className={s.sceneCount}>{state.completedObjectives.length}/{level.objectives.length} goals complete</span>
       </div>
@@ -128,6 +131,14 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
               return <div key={order.id} data-served={served}><div><strong>{order.label}</strong><small>{order.modules.map((id) => CAFE_MODULES.find((module) => module.id === id)!.label).join(" + ")} · {order.water} water</small></div><button type="button" disabled={served} aria-label={served ? `${order.label} served` : `Brew ${order.label}`} onClick={() => act({ type: "brew-order", orderId: order.id })}>{served ? <><Check />Served</> : <>Brew<Arrow /></>}</button></div>;
             })}</div>
             <div className={s.codeCard}><span>COMPOSITION, THEN DELEGATION</span><code>machine.brew(order)<br /><span>→ module.prepare() + tank.take(water)</span></code></div>
+          </> : null}
+
+          {state.id === "glasshouse-inheritance" && selectedPlant ? <>
+            <div className={s.inheritanceTree}><code>Plant.water()</code><div><span>↙ inherited</span><span>inherited ↘</span></div><div><code>Sunflower</code><code>Mint</code></div></div>
+            <p className={s.explanation}>Both <strong>are a Plant</strong>. The parent provides <code>water()</code>; each child object keeps its own water count.</p>
+            <div className={s.sectionTitle}><strong>1. Choose your plant</strong><span>You can tap its label in the scene</span></div>
+            <div className={s.plantChoices}>{state.plants.map((plant) => <button type="button" key={plant.id} aria-pressed={selectedPlantId === plant.id} onClick={() => select(() => setSelectedPlantId(plant.id))}><span className={s.plantMark} data-plant={plant.id} aria-hidden="true" /><strong>{plant.name}</strong><small>{plant.water}/2 water · {plant.light ?? "needs light care"}</small></button>)}</div>
+            <div className={s.plantInspector}><div><strong>{selectedPlant.className}@{selectedPlant.id === "sunflower" ? "1" : "2"}</strong><span>{selectedPlant.harvested ? "Harvested" : "Growing"}</span></div><p>extends Plant · water: {selectedPlant.water}/2 · light: {selectedPlant.light ?? "not set"}</p><div className={s.waterDots} aria-label={`${selectedPlant.water} of 2 water`}>{[1, 2].map((drop) => <span key={drop} data-full={selectedPlant.water >= drop} />)}</div></div>
           </> : null}
 
         </div>
