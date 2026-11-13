@@ -293,13 +293,14 @@ function FestivalLandscape({ mobile = false }: { mobile?: boolean }) {
 
 export function AdventureMap({ missions, completed, onSelect, onSound, motionOff = false, initialMissionIndex }: AdventureMapProps) {
   const [chosenIndex, setChosenIndex] = useState<number | null>(initialMissionIndex !== undefined && initialMissionIndex >= 0 && initialMissionIndex < missions.length ? initialMissionIndex : null);
+  const [chosenWorld, setChosenWorld] = useState<0 | 1 | null>(null);
   const nextIndex = missions.findIndex(mission => !completed.includes(mission.id));
   const worlds = [
     { number: "01", name: "Grove & Town", subtitle: "Pick a place. Build something that works.", entries: missions.map((mission, index) => ({ mission, index })).filter(({ mission }) => mission.area !== "quarter") },
     { number: "02", name: "Festival Quarter", subtitle: "A fresh chapter across the river.", entries: missions.map((mission, index) => ({ mission, index })).filter(({ mission }) => mission.area === "quarter") },
   ];
   const suggestedIndex = chosenIndex ?? (nextIndex < 0 ? missions.length - 1 : nextIndex);
-  const worldIndex = missions[suggestedIndex]?.area === "quarter" ? 1 : 0;
+  const worldIndex = chosenWorld ?? (missions[suggestedIndex]?.area === "quarter" ? 1 : 0);
   const world = worlds[worldIndex];
   const defaultEntry = world.entries.find(({ mission }) => !completed.includes(mission.id)) ?? world.entries[0];
   const focusIndex = chosenIndex !== null && world.entries.some(({ index }) => index === chosenIndex) ? chosenIndex : defaultEntry?.index ?? 0;
@@ -319,6 +320,13 @@ export function AdventureMap({ missions, completed, onSelect, onSound, motionOff
           <h2>{world.name}</h2>
           <p>{world.subtitle}</p>
         </div>
+        <nav className={s.worldSwitcher} aria-label="Choose a game world">
+          {worlds.map((candidate, index) => {
+            if (!candidate.entries.length) return null;
+            const cleared = candidate.entries.filter(({ mission: entry }) => completed.includes(entry.id)).length;
+            return <button key={candidate.number} className={s.worldButton} aria-pressed={worldIndex === index} onClick={() => { setChosenWorld(index as 0 | 1); setChosenIndex(null); onSound?.(); }} aria-label={`World ${candidate.number}: ${candidate.name}. ${cleared} of ${candidate.entries.length} missions complete.`}><span className={s.worldButtonNumber}>{candidate.number}</span><span className={s.worldButtonName}>{candidate.name}<small>{cleared}/{candidate.entries.length} explored</small></span>{cleared === candidate.entries.length ? <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg> : null}</button>;
+          })}
+        </nav>
         <div className={s.mapCanvas} key={world.number}>
           {worldIndex === 1 ? <><FestivalLandscape /><FestivalLandscape mobile /></> : <><MapLandscape /><MapLandscape mobile /></>}
           {world.entries.slice(0, worldLocations.length).map(({ mission: item, index }, localIndex) => {
