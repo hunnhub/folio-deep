@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import type { SoundCue } from "@/lib/oop-game/audio";
 import {
-  actQuarter, createQuarterState, CAFE_MODULES,
+  actQuarter, createQuarterState, CAFE_MODULES, CAFE_ORDERS,
   MACHINE_SLOTS, QUARTER_LEVELS,
   type BookReference, type PlantId, type QuarterAction,
   type QuarterFeedback, type QuarterMissionId, type QuarterState,
@@ -122,7 +122,14 @@ export function QuarterMission({ missionId, onComplete, onSound, onInteraction, 
               return <div key={index} data-filled={Boolean(fittedPart)}><span>SLOT {index + 1}</span>{fittedPart ? <><strong>{fittedPart.label}</strong><button type="button" onClick={() => act({ type: "remove-module", module: fittedPart.id })} aria-label={`Remove ${fittedPart.label} from slot ${index + 1}`}>Remove</button></> : <p>An object can go here</p>}</div>;
             })}</div>
             <div className={s.tank}><div><strong>WaterTank@1</strong><span>{state.tank.water}/{state.tank.capacity} water</span></div><div className={s.tankControls}><div className={s.waterUnits} aria-hidden="true">{[1, 2, 3].map((unit) => <i key={unit} data-full={state.tank.water >= unit} />)}</div><button type="button" disabled={state.tank.water === state.tank.capacity} onClick={() => act({ type: "refill-tank" })}>Refill tank</button></div></div>
+            <div className={s.sectionTitle}><strong>2. Serve the café orders</strong><span>{state.deliveredOrders.length}/3 served</span></div>
+            <div className={s.drinks}>{CAFE_ORDERS.map((order) => {
+              const served = state.deliveredOrders.includes(order.id);
+              return <div key={order.id} data-served={served}><div><strong>{order.label}</strong><small>{order.modules.map((id) => CAFE_MODULES.find((module) => module.id === id)!.label).join(" + ")} · {order.water} water</small></div><button type="button" disabled={served} aria-label={served ? `${order.label} served` : `Brew ${order.label}`} onClick={() => act({ type: "brew-order", orderId: order.id })}>{served ? <><Check />Served</> : <>Brew<Arrow /></>}</button></div>;
+            })}</div>
+            <div className={s.codeCard}><span>COMPOSITION, THEN DELEGATION</span><code>machine.brew(order)<br /><span>→ module.prepare() + tank.take(water)</span></code></div>
           </> : null}
+
         </div>
         <div className={s.feedback} role="status" aria-live="polite" aria-atomic="true" data-kind={feedback.kind}><span aria-hidden="true">{feedback.kind === "error" ? "!" : feedback.kind === "success" ? "+" : "i"}</span><p>{feedback.message}</p></div>
 
