@@ -221,7 +221,7 @@ export function OopGame() {
               ? <Link href="/learn/oop-java" className={s.exit} aria-label="Exit game and return to the OOP guide" title="Return to the OOP guide"><span aria-hidden="true">←</span><span>Exit</span></Link>
               : <button className={s.exit} onClick={openMap} aria-label="Return to adventure map" title="Adventure map"><span aria-hidden="true">←</span><span>Map</span></button>}
             <span className={s.brandBot} aria-hidden="true"><RobotPortrait color="gold" size={37} /></span>
-            <div><h1 className={s.title}>Object <span>Grove.</span></h1><p className={s.brandNote}>{view === "map" ? "Your OOP adventure, from garden to town." : `Mission ${mission.number} · ${mission.concept}`}</p></div>
+            <div><h1 className={s.title}>Object <span>Grove.</span></h1><p className={s.brandNote}>{view === "map" ? "An OOP adventure across two worlds." : `Mission ${mission.number} · ${mission.concept}`}</p></div>
           </div>
           <GameControls gameRef={gameRef} soundOn={soundOn} musicOn={musicOn} motionOff={motionOff} onSound={toggleSound} onMusic={toggleMusic} onMotion={() => setMotionOff(!motionOff)} />
         </header>
