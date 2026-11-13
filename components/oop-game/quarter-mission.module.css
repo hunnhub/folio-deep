@@ -259,3 +259,33 @@
   .trace { border-radius: 0 0 14px 14px; }
   .win { min-height: 400px; padding: 30px 24px; border-radius: 14px 14px 0 0; }
 }
+@media (max-width: 520px) {
+  .sceneToolbar { gap: 5px 8px; }
+  .missionLabel { order: 3; width: 100%; text-align: left; font-size: 10px; padding: 3px 0; }
+  .reset { margin-left: auto; }
+  .sceneName { top: 7px; left: 8px; padding: 3px 6px; font-size: 7px; }
+  .sceneCount { bottom: 7px; right: 7px; padding: 3px 7px; font-size: 9px; }
+  .plantHotspots button { min-width: 79px; min-height: 34px; padding: 3px 6px; font-size: 11px; }
+  .plantHotspots small { font-size: 9px; }
+  .story h2 { font-size: 25px; }
+  .goals { grid-template-columns: 1fr; gap: 7px; }
+  .referenceRail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .referenceRail button { padding: 8px 10px; }
+  .readout > span { font-size: 9px; }
+  .benchHeading { padding: 17px 15px; }
+  .benchHeading h3 { font-size: 24px; }
+  .controls { padding: 16px 15px 19px; }
+  .sectionTitle { align-items: flex-start; }
+  .sectionTitle > span { font-size: 10px; }
+  .moduleTray { gap: 6px; }
+  .moduleTray strong { font-size: 12px; }
+  .moduleTray svg { width: 76px; height: 67px; }
+  .machineSlots { gap: 7px; }
+  .machineSlots > div { padding: 9px; }
+  .referencePair { gap: 5px; }
+  .referencePair > span:not(.compareOperator) { font-size: 10px; }
+  .compareOperator { max-width: 62px; font-size: 9px; }
+  .comparison > code { font-size: 12px; }
+  .feedback { padding-inline: 15px; }
+  .hint summary, .trace summary { padding-inline: 15px; }
+}
