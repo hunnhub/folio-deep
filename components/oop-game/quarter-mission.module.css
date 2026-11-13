@@ -289,3 +289,7 @@
   .feedback { padding-inline: 15px; }
   .hint summary, .trace summary { padding-inline: 15px; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .quarter *, .quarter *::before, .quarter *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .steam, .waterDrops, .plantWater, .compareGlint { display: none; }
+}
