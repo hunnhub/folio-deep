@@ -1,7 +1,7 @@
 // Run: node --import ./scripts/ts-loader.mjs scripts/check-oop-quarter.mjs
 import assert from "node:assert/strict";
 import {
-  QUARTER_LEVELS, Plant, Sunflower, Mint,
+  QUARTER_LEVELS, Plant, Sunflower, Mint, Book,
   createQuarterState, actQuarter,
 } from "../lib/oop-game/quarter-engine.ts";
 
@@ -12,6 +12,7 @@ const brew = (orderId) => ({ type: "brew-order", orderId });
 const water = (plantId) => ({ type: "water-plant", plantId });
 const care = (plantId, light) => ({ type: "care-plant", plantId, light });
 const harvest = (plantId) => ({ type: "harvest-plant", plantId });
+const compare = (comparisonId, prediction) => ({ type: "check-comparison", comparisonId, prediction });
 function rejected(state, action, pattern) {
   const result = actQuarter(state, action);
   assert.equal(result.feedback.kind, "error");
@@ -86,3 +87,16 @@ glasshouse = act(act(glasshouse, care("sunflower", "sun")), harvest("sunflower")
 assert.equal(glasshouse.won, false, "one harvested plant cannot complete both objects' goals");
 rejected(glasshouse, water("sunflower"), /already been harvested/);
 assert.deepEqual(initialGlasshouse, createQuarterState("glasshouse-inheritance"));
+
+const librarySolution = [compare("identity-copy", false), compare("value-copy", true), compare("identity-alias", true), { type: "lend-book", ref: "original" }];
+const loans = solve("library-equality", librarySolution);
+const original = loans.books.find((book) => book.id === loans.references.original);
+const bookmark = loans.books.find((book) => book.id === loans.references.bookmark);
+const reprint = loans.books.find((book) => book.id === loans.references.reprint);
+assert.equal(original, bookmark, "aliases must reach exactly the same loan record");
+assert.equal(original.onLoan, true);
+assert.equal(reprint.onLoan, false, "equal ISBN does not share mutable loan state");
+assert.equal(original.isbn, reprint.isbn);
+assert.notEqual(original.id, reprint.id);
+assert.equal(new Book("A", "isbn-one", "Title").equals(new Book("B", "isbn-one", "Other printing")), true);
+assert.equal(new Book("A", "isbn-one", "Title").equals(new Book("C", "isbn-two", "Title")), false, "Book.equals uses ISBN rather than title or id");
