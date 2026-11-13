@@ -17,6 +17,9 @@ import s from "./oop-game.module.css";
 const TownMission = dynamic(() => import("./town-mission").then((module) => module.TownMission), {
   loading: () => <div className={s.travel} role="status">Opening the workshop…</div>,
 });
+const QuarterMission = dynamic(() => import("./quarter-mission").then((module) => module.QuarterMission), {
+  loading: () => <div className={s.travel} role="status">Arriving in Festival Quarter…</div>,
+});
 
 const STORAGE_KEY = "object-grove:progress:v1";
 const PROGRESS_EVENT = "object-grove:progress";
@@ -225,6 +228,7 @@ export function OopGame() {
 
         {view === "map" ? <AdventureMap missions={MISSIONS} completed={completed} initialMissionIndex={mapFocusIndex} onSelect={chooseMission} onSound={() => enableAudio("tap")} motionOff={motionOff} />
           : mission.kind === "town" ? <TownMission key={mission.id} missionId={mission.townId} onComplete={recordCompletion} onSound={playSound} onInteraction={() => enableAudio()} onMap={openMap} onNext={missionIndex < MISSIONS.length - 1 ? () => chooseMission(missionIndex + 1) : undefined} motionOff={motionOff} />
+          : mission.kind === "quarter" ? <QuarterMission key={mission.id} missionId={mission.quarterId} onComplete={recordCompletion} onSound={playSound} onInteraction={() => enableAudio()} onMap={openMap} onNext={missionIndex < MISSIONS.length - 1 ? () => chooseMission(missionIndex + 1) : undefined} motionOff={motionOff} />
           : <div className={s.workspace}>
           <div className={s.adventure}>
             <section className={s.world} ref={boardRef} aria-label="Garden game board">
