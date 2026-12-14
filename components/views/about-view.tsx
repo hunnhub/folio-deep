@@ -406,6 +406,23 @@ function english(): AboutCopy {
           </span>{" "}
           Otherwise, in the long run, the accountability is yours.
         </p>
+
+        <H2>Studying in Siegen</H2>
+        <p>
+          In Siegen I&rsquo;m taking an M.Sc. in Computer Science at the
+          University of Siegen (Universit&auml;t Siegen), the English-taught
+          master&rsquo;s of its Department of Electrical Engineering and
+          Computer Science. My specialization is Complex and Intelligent
+          Software Systems (CISS): how large software systems are designed,
+          assured, maintained and evolved, and how machine learning is
+          engineered into them.
+        </p>
+        <p>
+          It maps closely onto the problems I already meet at work, from
+          architecture that has to survive growth to AI features that have to
+          hold up in production. The degree is where I take those a level
+          deeper, with the theory underneath them.
+        </p>
       </>
     ),
   };
