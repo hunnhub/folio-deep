@@ -131,4 +131,9 @@
   letter-spacing: 0;
   text-transform: none;
 }
+
+[data-site="folio"] .link:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
 }
