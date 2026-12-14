@@ -355,6 +355,13 @@ function english(): AboutCopy {
           pipelines, fine-tuning and agents that do something useful rather
           than something flashy. The layer matters less to me than the problem.
         </p>
+        <p>
+          The thread through all of it is that I love learning. New tooling, the
+          internals of systems I depend on, and a steady stream of AI research
+          papers that I try to actually understand rather than just bookmark.
+          This site is where I write that learning down, partly to teach,
+          mostly to make sure I really got it.
+        </p>
       </>
     ),
   };
