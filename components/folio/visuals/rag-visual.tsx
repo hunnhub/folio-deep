@@ -15,6 +15,11 @@ const store = [
 const nearest = [9, 12, 18];
 const query = [124, 46];
 const embedding = [0.62, 0.3, 0.84, 0.46, 0.18, 0.72, 0.55, 0.9, 0.35, 0.68, 0.24, 0.78];
+const chunks = [
+  "inventory.csv, row 412",
+  "reorder-rules.md, section 3",
+  "supplier-faq, page 2",
+];
 
 export function RagVisual() {
   return (
@@ -103,6 +108,22 @@ export function RagVisual() {
         <path d="M240 68 H262" />
         <path d="M372 68 H416" />
         <path d="M524 142 V170 H120 V196" />
+      </g>
+
+      {/* 4. Context */}
+      <g>
+        <text x="16" y="190" fontSize="10.5" fill="rgba(249,244,237,0.64)">
+          Context
+        </text>
+        {chunks.map((chunk, i) => (
+          <g key={chunk} className="vz-rag__chunk" style={{ animationDelay: `${i * 0.25}s` }}>
+            <rect x="14" y={202 + i * 40} width="212" height="32" fill="rgba(249,244,237,0.04)" stroke="rgba(249,244,237,0.16)" />
+            <rect x="14" y={202 + i * 40} width="2" height="32" fill="#f4be8f" />
+            <text x="26" y={222 + i * 40} fontSize="10" fill="rgba(249,244,237,0.75)">
+              {chunk}
+            </text>
+          </g>
+        ))}
       </g>
       <path d="M226 258 H262" stroke="rgba(249,244,237,0.18)" />
       <path d="M410 258 H430" stroke="rgba(249,244,237,0.18)" />
