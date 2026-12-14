@@ -282,6 +282,9 @@
   --card: rgba(249, 244, 237, 0.14);
   --accent: var(--glow);
 }
+:root:has(.f-hero)[data-sky="over"] .folio-header {
+  background: var(--night);
+}
 .folio-brand {
   display: inline-flex;
   min-width: 0;
