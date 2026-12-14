@@ -3,6 +3,9 @@
 import {
   createContext,
   use,
+  useEffect,
+  useRef,
+  useState,
   type ReactNode,
 } from "react";
 
@@ -22,11 +25,28 @@ export function Instrument({
   label: string;
   children: ReactNode;
 }) {
-  const live = false;
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "80px 0px" }
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  const live = inView;
 
   return (
     <LiveContext value={live}>
       <figure
+        ref={ref}
         data-live={live}
         className="f-inst"
         aria-label={label}
