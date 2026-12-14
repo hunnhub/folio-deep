@@ -39,7 +39,8 @@ export function ThemeToggle({
       }
     };
 
-    if (!animate || typeof document.startViewTransition !== "function") {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!animate || calm || typeof document.startViewTransition !== "function") {
       apply();
       return;
     }
