@@ -152,6 +152,24 @@
   padding-top: 0;
 }
 
+/* Text on the page's own margin, a picture that runs off its right edge. */
+.f-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.f-split__text {
+  padding-inline: var(--gutter);
+}
+.f-split__photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 760 / 780;
+}
+.f-split__photo img {
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
 /* ── Section heads ──────────────────────────────────────────────────────── */
 
 .folio-head {
