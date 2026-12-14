@@ -533,5 +533,17 @@
     transform: none;
     transition: transform 0.8s var(--ease-out);
   }
+  .f-menu :is(.f-menu__bar, .f-menu__foot) {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .f-menu[data-state="open"] .f-menu__bar {
+    opacity: 1;
+    transition: opacity 0.5s ease 0.2s;
+  }
+  .f-menu[data-state="open"] .f-menu__foot {
+    opacity: 1;
+    transition: opacity 0.6s ease 0.55s;
+  }
 }
 }
