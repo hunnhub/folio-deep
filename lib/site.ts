@@ -35,7 +35,7 @@ export const site = {
 
   /** Used for meta descriptions and the home intro. Written, not generated-sounding. */
   description:
-    "Deepak Kumar Khatri (Deepak Khatri) is a software engineer in Siegen, Germany, building full-stack web and AI systems. M.Sc. Computer Science at the University of Siegen.",
+    "Deepak Kumar Khatri (Deepak Khatri) is a software engineer in Siegen, Germany, who builds software end to end: interfaces, services, data and AI. M.Sc. Computer Science at the University of Siegen.",
 
   /** Default social card language. German pages use `de_DE`; see lib/i18n. */
   locale: "en_US",
