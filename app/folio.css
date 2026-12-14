@@ -659,6 +659,17 @@
 .f-hero[data-view="agent"] .f-human-only {
   display: none !important;
 }
+.f-hero__facts {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.f-hero__facts [data-key]::before {
+  content: attr(data-key) ": ";
+  color: var(--glow);
+}
 
 /* ── Reveals ────────────────────────────────────────────────────────────────
    Played once on a clock when a block scrolls in (components/folio/

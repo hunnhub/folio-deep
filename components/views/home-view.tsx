@@ -268,6 +268,8 @@ function Identity({ locale }: { locale: Locale }) {
 
 function Hero({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).home;
+  const profile = getProfile(locale);
+  const [study] = profile.education;
   const [first, ...rest] = site.name.split(" ");
 
   return (
@@ -288,6 +290,20 @@ function Hero({ locale }: { locale: Locale }) {
           {t.ledeStart} <em>{t.ledeEnd}</em>
         </p>
         <p className="f-hero__where f-human-only">{t.where}</p>
+
+        {/* What an agent reads that a person skims past. */}
+        <ul className="f-hero__facts f-agent-only">
+          <li data-key="role">{profile.role}</li>
+          <li data-key="location">{profile.location}</li>
+          <li data-key="status">{t.available}</li>
+          <li data-key="aka">Deepak Khatri</li>
+          <li data-key="studying">
+            {study.degree}, {study.localName ?? study.school}
+          </li>
+          <li data-key="experience">{profile.yearsExperience}</li>
+          <li data-key="origin">Pakistan</li>
+          <li data-key="contact">{site.author.email}</li>
+        </ul>
 
         <div className="f-hero__actions">
           <a href="#work" className="folio-btn folio-btn--signal">
