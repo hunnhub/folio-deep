@@ -174,4 +174,13 @@
 .folio-btn:hover {
   border-color: var(--ink);
 }
+.folio-btn--solid {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.folio-btn--solid:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
 }
