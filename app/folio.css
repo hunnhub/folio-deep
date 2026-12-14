@@ -1490,6 +1490,9 @@
 .f-inst[data-live="true"] .vz-rag__hit {
   animation: vz-rag-hit 8s linear infinite both;
 }
+.f-inst[data-live="true"] .vz-rag__chunk {
+  animation: vz-rag-chunk 8s var(--ease-out) infinite both;
+}
 @keyframes vz-rag-type {
   0%, 2% { width: 0; }
   16%, 96% { width: 210px; }
@@ -1522,6 +1525,11 @@
   34% { opacity: 1; }
   38%, 96% { opacity: 1; }
   100% { opacity: 0.35; }
+}
+@keyframes vz-rag-chunk {
+  0%, 40% { opacity: 0; transform: translateX(-10px); }
+  46%, 96% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; }
 }
 }
 
