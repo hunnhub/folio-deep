@@ -4,7 +4,7 @@ import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { getAllPosts } from "@/lib/posts";
 import { getAllCourses } from "@/lib/courses";
 import { site } from "@/lib/site";
-import type { Education, Project } from "@/lib/profile";
+import type { Education, Job, Project } from "@/lib/profile";
 import { formatDuration, formatPeriod } from "@/lib/format";
 import { localizePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
@@ -59,30 +59,6 @@ const inWords = (items: string[], locale: Locale) =>
     type: "conjunction",
   }).format(items);
 
-const companyLogos = {
-  "Zendev Studios Pvt Ltd": {
-    src: "/zendev.webp",
-    alt: "Zendev Studios logo",
-    frameClassName: "h-20 w-36 bg-black p-3",
-    imageClassName: "h-full w-auto object-contain",
-  },
-  "Enfusionize AI": {
-    src: "/enfusionize.gif",
-    alt: "Enfusionize AI logo",
-    frameClassName: "h-20 w-36 bg-black px-3",
-    imageClassName: "h-auto w-full object-contain",
-  },
-  "enfusionize™ | AI Launch and Revenue Systems": {
-    src: "/enfusionize.gif",
-    alt: "enfusionize AI Launch and Revenue Systems logo",
-    frameClassName: "h-20 w-36 bg-black px-3",
-    imageClassName: "h-auto w-full object-contain",
-  },
-} satisfies Record<
-  string,
-  { src: string; alt: string; frameClassName: string; imageClassName: string }
->;
-
 function initials(name: string) {
   return name
     .split(/[\s./+-]+/)
@@ -90,33 +66,6 @@ function initials(name: string) {
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase())
     .join("");
-}
-
-function CompanyLogo({ company }: { company: string }) {
-  const logo = companyLogos[company as keyof typeof companyLogos];
-
-  return (
-    <div
-      className={`flex shrink-0 items-center justify-center rounded-lg border border-line shadow-[0_1px_0_rgba(31,30,27,0.08)] ${
-        logo?.frameClassName ?? "h-20 w-20 bg-paper"
-      }`}
-    >
-      {logo ? (
-        <Image
-          src={logo.src}
-          alt={logo.alt}
-          width={176}
-          height={80}
-          className={logo.imageClassName}
-          unoptimized={logo.src.endsWith(".gif")}
-        />
-      ) : (
-        <span className="font-display text-base font-semibold text-faint">
-          {initials(company)}
-        </span>
-      )}
-    </div>
-  );
 }
 
 function ComsatsLogo() {
@@ -323,6 +272,9 @@ function Logo({ id, alt }: { id: string; alt: string }) {
     </div>
   );
 }
+
+const shortName = (company: string) =>
+  company.split("|")[0].replace("™", "").trim();
 
 /* ── Sections ─────────────────────────────────────────────────────────────── */
 
@@ -649,6 +601,51 @@ function Work({ locale }: { locale: Locale }) {
   );
 }
 
+function Bullets({ items }: { items: string[] }) {
+  return (
+    <ul className="grid max-w-[72ch] list-disc gap-2.5 pl-5 leading-relaxed text-muted marker:text-faint">
+      {items.map((bullet) => (
+        <li key={bullet}>{bullet}</li>
+      ))}
+    </ul>
+  );
+}
+
+function JobEntry({ job, locale }: { job: Job; locale: Locale }) {
+  const t = getDictionary(locale).home;
+  return (
+    <article className="f-entry f-reveal">
+      <div className="flex items-start gap-4">
+        <Logo id={job.company} alt={`${shortName(job.company)} logo`} />
+        <div className="grid gap-1.5">
+          <h4 className="f-entry__org">{shortName(job.company)}</h4>
+          <p className="label">
+            {job.employmentType}, {formatDuration(job.start, job.end, locale)}
+          </p>
+          <p className="label text-faint">{formatPeriod(job.start, job.end, locale)}</p>
+        </div>
+      </div>
+
+      <div className="grid gap-8">
+        {job.roles.map((role) => {
+          return (
+            <section key={role.role} className="grid gap-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h5 className="f-entry__role">{role.role}</h5>
+                <p className="label">
+                  {formatPeriod(role.start, role.end, locale)} (
+                  {formatDuration(role.start, role.end, locale)})
+                </p>
+              </div>
+              <Bullets items={role.bullets} />
+            </section>
+          );
+        })}
+      </div>
+    </article>
+  );
+}
+
 function Path({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).home;
   const profile = getProfile(locale);
@@ -665,6 +662,15 @@ function Path({ locale }: { locale: Locale }) {
             of widening the page. */}
         <div className="f-reveal min-w-0">
           <PathGraph profile={profile} labels={{ now: t.now }} />
+        </div>
+
+        <div className="grid gap-4">
+          <h3 className="text-xl font-semibold text-ink">{t.experience}</h3>
+          <div>
+            {profile.experience.map((job) => (
+              <JobEntry key={job.company} job={job} locale={locale} />
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -687,88 +693,6 @@ export function HomeView({ locale }: { locale: Locale }) {
       <Work locale={locale} />
       <Path locale={locale} />
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
-      {/* Experience */}
-      <section className="border-b border-line py-12 sm:py-16">
-        <div className="mb-9 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2 className="label">{t.home.experience}</h2>
-            <p className="mt-3 max-w-2xl font-display text-2xl font-medium leading-tight text-ink">
-              {t.home.experienceLead}
-            </p>
-          </div>
-          <p className="label text-faint">{profile.yearsExperience}</p>
-        </div>
-        <div className="divide-y divide-line border-y border-line">
-          {profile.experience.map((job) => {
-            const duration = formatDuration(job.start, job.end, locale);
-            return (
-              <article
-                key={job.company}
-                className="grid gap-6 py-8 sm:grid-cols-[10rem_1fr] sm:gap-10"
-              >
-                <div className="flex items-start justify-between gap-4 sm:block">
-                  <CompanyLogo company={job.company} />
-                  <div className="mt-1 text-right sm:mt-4 sm:text-left">
-                    <p className="label text-faint">{job.employmentType}</p>
-                    <p className="label mt-1 text-faint">{duration}</p>
-                  </div>
-                </div>
-                <div className="min-w-0">
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-                    <div>
-                      <h3 className="font-display text-2xl font-medium leading-tight text-ink">
-                        {job.company}
-                      </h3>
-                      <p className="mt-1 text-sm font-medium text-muted">
-                        {job.employmentType} / {duration}
-                      </p>
-                      {job.location && (
-                        <p className="mt-1 text-sm text-faint">
-                          {job.location}
-                        </p>
-                      )}
-                    </div>
-                    <p className="label text-faint">
-                      {formatPeriod(job.start, job.end, locale)}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 space-y-8">
-                    {job.roles.map((role) => (
-                      <section
-                        key={`${job.company}-${role.role}`}
-                        className="border-l border-line pl-5"
-                      >
-                        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                          <h4 className="font-display text-xl font-medium leading-tight text-ink">
-                            {role.role}
-                          </h4>
-                          <p className="label text-faint">
-                            {formatPeriod(role.start, role.end, locale)} /{" "}
-                            {formatDuration(role.start, role.end, locale)}
-                          </p>
-                        </div>
-                        <ul className="mt-4 grid gap-2 text-sm leading-6 text-muted lg:grid-cols-2">
-                          {role.bullets.map((bullet) => (
-                            <li key={bullet} className="flex gap-2">
-                              <span
-                                aria-hidden
-                                className="mt-[0.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent/70"
-                              />
-                              <span>{bullet}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </section>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
       {/* Education */}
       <section
         id="education"
