@@ -56,8 +56,7 @@ const en = {
   search: searchStringsEn,
   footer: {
     available: "Available for select work",
-    pitch:
-      "Building a product, AI workflow, or engineering system that needs a careful pair of hands?",
+    pitch: "Got a hard problem that needs understanding before it needs code?",
     cta: "Start a conversation",
     based: "Based in",
     basedRest: "Working across full-stack products, AI systems, and production delivery.",
@@ -280,7 +279,7 @@ const de: Dictionary = {
   footer: {
     available: "Offen für ausgewählte Projekte",
     pitch:
-      "Ein Produkt, ein KI-Workflow oder ein System, das mit Sorgfalt gebaut werden soll?",
+      "Ein schwieriges Problem, das erst verstanden werden will, bevor es Code braucht?",
     cta: "Kontakt aufnehmen",
     based: "Ansässig in",
     basedRest:
