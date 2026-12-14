@@ -75,9 +75,6 @@ const en = {
   home: {
     portrait: "Portrait of",
     available: "Available for select work",
-    agentLabel: "Are you agent? Open the agent-readable Markdown profile.",
-    github: "GitHub",
-    email: "Email",
     stack: "What I work with",
     work: "Selected work",
     project: "project",
@@ -270,10 +267,6 @@ const de: Dictionary = {
   home: {
     portrait: "Porträt von",
     available: "Offen für ausgewählte Projekte",
-    agentLabel:
-      "Sind Sie ein KI-Agent? Das maschinenlesbare Markdown-Profil öffnen.",
-    github: "GitHub",
-    email: "E-Mail",
     stack: "Womit ich arbeite",
     work: "Ausgewählte Projekte",
     project: "Projekt",
