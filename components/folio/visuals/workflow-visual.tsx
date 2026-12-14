@@ -8,6 +8,12 @@
  */
 
 const modules = ["HR", "Payroll", "Procurement", "Documents", "CRM", "Reports"];
+const steps = [
+  { x: 214, label: "Requested" },
+  { x: 346, label: "Manager" },
+  { x: 478, label: "Finance" },
+  { x: 604, label: "Approved" },
+];
 
 export function WorkflowVisual() {
   return (
@@ -71,6 +77,17 @@ export function WorkflowVisual() {
       <text x="186" y="98" fontSize="10.5" fill="rgba(249,244,237,0.5)">
         Operations team, cost centre 4410, two quotes attached
       </text>
+
+      {/* Approval chain */}
+      <line x1={steps[0].x} x2={steps[3].x} y1="170" y2="170" stroke="rgba(249,244,237,0.16)" strokeWidth="2" />
+      {steps.map((step, i) => (
+        <g key={step.label} className={`vz-flow__node vz-flow__node--${i}`}>
+          <circle cx={step.x} cy="170" r="9" fill="#081a2e" stroke="rgba(249,244,237,0.4)" strokeWidth="1.5" />
+          <text x={step.x} y="200" fontSize="10.5" textAnchor="middle" fill="rgba(249,244,237,0.6)">
+            {step.label}
+          </text>
+        </g>
+      ))}
     </svg>
   );
 }
