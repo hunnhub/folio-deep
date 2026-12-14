@@ -17,6 +17,7 @@ import { HeroFrame, ViewSwitch } from "@/components/folio/hero-frame";
 import { SiegenSky, SkyCaption } from "@/components/folio/siegen-sky";
 import { DotPortrait } from "@/components/folio/dot-portrait";
 import { Instrument } from "@/components/folio/instrument";
+import { PathGraph } from "@/components/folio/path-graph";
 import { TerminalVisual } from "@/components/folio/visuals/terminal-visual";
 import { WorkflowVisual } from "@/components/folio/visuals/workflow-visual";
 import { RagVisual } from "@/components/folio/visuals/rag-visual";
@@ -620,6 +621,28 @@ function Work({ locale }: { locale: Locale }) {
   );
 }
 
+function Path({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).home;
+  const profile = getProfile(locale);
+
+  return (
+    <section
+      id="path"
+      aria-labelledby="path-title"
+      className="folio-section folio-section--tight scroll-mt-14"
+    >
+      <div className="folio-wrap grid gap-12">
+        <SectionHead title={t.pathTitle} id="path-title" />
+        {/* min-w-0: the drawing scrolls inside its own box on phones instead
+            of widening the page. */}
+        <div className="f-reveal min-w-0">
+          <PathGraph profile={profile} labels={{ now: t.now }} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function HomeView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const profile = getProfile(locale);
@@ -634,6 +657,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       <Intro locale={locale} />
       <Principle locale={locale} />
       <Work locale={locale} />
+      <Path locale={locale} />
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
       {/* Experience */}
       <section className="border-b border-line py-12 sm:py-16">
