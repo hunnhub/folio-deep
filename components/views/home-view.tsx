@@ -15,6 +15,7 @@ import { techIcon } from "@/lib/tech-icons";
 import { GermanFlag } from "@/components/german-flag";
 import { JsonLd } from "@/components/json-ld";
 import { HeroFrame } from "@/components/folio/hero-frame";
+import { SiegenSky } from "@/components/folio/siegen-sky";
 import {
   graph,
   portfolioItemListSchema,
@@ -272,6 +273,7 @@ function Hero({ locale }: { locale: Locale }) {
   return (
     <HeroFrame labelledBy="hero-name">
       <div aria-hidden className="f-scene f-human-only">
+        <SiegenSky />
         <div className="f-scene__land" />
         <div className="f-scene__lights f-scene__lights--1" />
         <div className="f-scene__lights f-scene__lights--2" />
