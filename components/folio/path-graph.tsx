@@ -144,7 +144,7 @@ export function PathGraph({
           const y = TOP + i * LANE + 22;
           const x1 = x(lane.start);
           const x2 = x(lane.end);
-          const solidEnd = x2;
+          const solidEnd = lane.running ? Math.min(nowX, x2) : x2;
           const study = lane.kind === "study";
           return (
             <g key={lane.label}>
@@ -168,6 +168,17 @@ export function PathGraph({
                 strokeWidth="6"
                 className={study ? "stroke-muted" : "stroke-ink"}
               />
+              {lane.running && x2 > solidEnd && (
+                <line
+                  x1={solidEnd}
+                  x2={x2}
+                  y1={y}
+                  y2={y}
+                  strokeWidth="2"
+                  strokeDasharray="2 6"
+                  className="stroke-accent"
+                />
+              )}
               <circle cx={x1} cy={y} r="6" className={study ? "fill-muted" : "fill-ink"} />
               <circle
                 cx={solidEnd}
