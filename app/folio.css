@@ -1023,6 +1023,11 @@
   font-weight: 580;
   color: var(--lamp);
 }
+.f-inst svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away
