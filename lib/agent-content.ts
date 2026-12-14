@@ -186,7 +186,7 @@ export function getLlmsTxt() {
   return [
     `# ${site.name}`,
     `> ${site.tagline}`,
-    "Deepak Kumar Khatri, also known as Deepak Khatri, is a software engineer in Siegen, Germany, focused on full-stack products, AI systems, RAG, agents, and production engineering. He studies for an M.Sc. in Computer Science (Complex and Intelligent Software Systems) at the University of Siegen and is originally from Pakistan.",
+    "Deepak Kumar Khatri, also known as Deepak Khatri, is a software engineer in Siegen, Germany, who builds software end to end, from interfaces and services to data, infrastructure and AI, and learns every tool from the problem it was built to solve. He studies for an M.Sc. in Computer Science (Complex and Intelligent Software Systems) at the University of Siegen and is originally from Pakistan.",
     "## Core Markdown",
     [
       `- [Detailed agent profile](${absoluteUrl("/agent.md")}): Comprehensive Markdown profile with identity, skills, projects, experience, education, writing, guides, and agent-use notes.`,
