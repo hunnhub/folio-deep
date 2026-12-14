@@ -88,6 +88,12 @@ const en = {
     where: "Software engineer in Siegen, Germany. Available for select work.",
     seeWork: "See the work",
     emailMe: "Email me",
+    /** The sky in the hero is computed; `{time}` is the time in Siegen. */
+    skyStill: "The stars above are the real sky over Siegen.",
+    skyNight:
+      "The Big Dipper above is where it stands over Siegen right now, at {time}.",
+    skyDay:
+      "It is {time} in Siegen, so you would not see it, but the Big Dipper is standing exactly there.",
     experience: "Experience",
     experienceLead:
       "Product engineering across SaaS, AI workflows, and production systems.",
@@ -274,6 +280,10 @@ const de: Dictionary = {
       "Software Engineer in Siegen. Offen für ausgewählte Projekte.",
     seeWork: "Projekte ansehen",
     emailMe: "E-Mail schreiben",
+    skyStill: "Die Sterne oben sind der echte Himmel über Siegen.",
+    skyNight: "So steht der Große Wagen gerade über Siegen, um {time} Uhr.",
+    skyDay:
+      "In Siegen ist es {time} Uhr, das Tageslicht überstrahlt ihn. Aber genau dort steht gerade der Große Wagen.",
     experience: "Berufserfahrung",
     experienceLead:
       "Produktentwicklung für SaaS, KI-Workflows und Systeme im Produktivbetrieb.",
