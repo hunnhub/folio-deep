@@ -1224,6 +1224,26 @@
   text-decoration-color: currentColor;
 }
 
+/* ── 404: the town with its lights out ──────────────────────────────────── */
+
+.f-lost {
+  position: relative;
+  display: grid;
+  align-content: start;
+  min-height: 86svh;
+  padding-block: clamp(3.5rem, 12svh, 8rem) 18rem;
+  overflow: clip;
+  isolation: isolate;
+  background: linear-gradient(to bottom in oklab, #050f1c, #0a1f36 55%, #1a3350);
+  color: var(--lamp);
+  --paper: var(--night);
+  --ink: var(--lamp);
+  --muted: rgba(249, 244, 237, 0.8);
+  --line-strong: rgba(249, 244, 237, 0.38);
+  --accent: var(--glow);
+  color-scheme: dark;
+}
+
 /* ── Photo byline at the end of an essay ────────────────────────────────── */
 
 .f-byline {
