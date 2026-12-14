@@ -597,6 +597,25 @@ function german(): AboutCopy {
             </>
           )}
         </Contact>
+
+        <H2>Kolophon</H2>
+        <p className="text-muted">
+          Gebaut mit Next.js und React, von Hand mit Tailwind gestaltet und in
+          schlichtem Markdown geschrieben, das beim Build gerendert wird.
+          Gesetzt in Mona Sans, mit Martian Mono für Code. Die Stadt ist eine
+          Zeichnung von Siegen: das Obere Schloss, das Krönchen auf dem Turm
+          der Nikolaikirche und die Hügel dahinter. Die Sterne darüber auf der
+          Startseite sind kein Bild, ihre Positionen werden jede Minute für
+          Siegen berechnet. Google Analytics läuft nur mit Ihrer Zustimmung,
+          und die lässt sich jederzeit in den{" "}
+          <ConsentSettingsButton
+            label="Datenschutz-Einstellungen"
+            className="link cursor-pointer text-ink"
+          />{" "}
+          ändern.
+        </p>
+
+        <ReadTheWriting locale="de" label="Zu den Texten" />
       </>
     ),
   };
