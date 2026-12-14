@@ -337,7 +337,7 @@ function english(): AboutCopy {
     body: (
       <>
         <p className="text-[1.2rem] leading-relaxed text-ink">
-          For the last {profile.yearsExperience} I&rsquo;ve been shipping web products{" "}
+          {`For the last ${profile.yearsExperience} I\u2019ve been shipping web products`}{" "}
           and AI-powered SaaS, and these days I work from Siegen, in
           North Rhine-Westphalia, Germany. I studied computer science at
           COMSATS University Islamabad, and I use the fuller name Deepak Kumar
