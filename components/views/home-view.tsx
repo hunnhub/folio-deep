@@ -48,6 +48,7 @@ function SectionHead({
     </header>
   );
 }
+
 const companyLogos = {
   "Zendev Studios Pvt Ltd": {
     src: "/zendev.webp",
@@ -262,10 +263,9 @@ function EducationEntry({
   );
 }
 
-/** The "also known as" line under the name, written per language. */
+/** The also-known-as line: aliases and places, for people and for search. */
 function Identity({ locale }: { locale: Locale }) {
   const ink = (text: string) => <span className="text-ink">{text}</span>;
-
   if (locale === "de") {
     return (
       <>
@@ -276,13 +276,12 @@ function Identity({ locale }: { locale: Locale }) {
       </>
     );
   }
-
   return (
     <>
-      Also known as {ink("Deepak Khatri")}. Based in{" "}
-      {ink("Siegen, Germany")}, M.Sc. Computer Science at the{" "}
-      {ink("University of Siegen")}. Originally from Pakistan, with a BS in
-      Computer Science from {ink("COMSATS University Islamabad")}.
+      Also known as {ink("Deepak Khatri")}. Based in {ink("Siegen, Germany")},
+      M.Sc. Computer Science at the {ink("University of Siegen")}. Originally
+      from Pakistan, with a BS in Computer Science from{" "}
+      {ink("COMSATS University Islamabad")}.
     </>
   );
 }
@@ -389,6 +388,9 @@ function Intro({ locale }: { locale: Locale }) {
             {profile.intro.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            <p className="label">
+              <Identity locale={locale} />
+            </p>
           </div>
         </div>
       </div>
