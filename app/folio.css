@@ -1046,6 +1046,19 @@
   height: auto;
 }
 
+.f-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem 3rem;
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--line-strong);
+}
+@media (min-width: 64rem) {
+  .f-entry {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
+
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away
    again (components/folio/folio-menu.tsx sets data-state). Its bar repeats
