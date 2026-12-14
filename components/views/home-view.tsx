@@ -16,6 +16,8 @@ import { JsonLd } from "@/components/json-ld";
 import { HeroFrame, ViewSwitch } from "@/components/folio/hero-frame";
 import { SiegenSky, SkyCaption } from "@/components/folio/siegen-sky";
 import { DotPortrait } from "@/components/folio/dot-portrait";
+import { Instrument } from "@/components/folio/instrument";
+import { TerminalVisual } from "@/components/folio/visuals/terminal-visual";
 import {
   graph,
   portfolioItemListSchema,
@@ -475,6 +477,32 @@ function Principle({ locale }: { locale: Locale }) {
   );
 }
 
+/** Keyed by project id. Client and product names never appear here. */
+type VisualText = { title: string; meta: string; label: string };
+
+const visuals: Record<
+  string,
+  { render: () => ReactNode; text: Record<Locale, VisualText> }
+> = {
+  trading: {
+    render: () => <TerminalVisual />,
+    text: {
+      en: {
+        title: "BTC/USDT",
+        meta: "One minute, simulated",
+        label:
+          "Illustration of the trading terminal: a live candlestick chart with a last-price line, volume bars, and an order book, on simulated data.",
+      },
+      de: {
+        title: "BTC/USDT",
+        meta: "Eine Minute, simuliert",
+        label:
+          "Skizze des Trading-Terminals: ein laufendes Candlestick-Chart mit letztem Kurs, Volumen und Orderbuch, mit simulierten Daten.",
+      },
+    },
+  },
+};
+
 function CaseStudy({
   project,
   lead,
@@ -486,6 +514,7 @@ function CaseStudy({
   locale: Locale;
 }) {
   const t = getDictionary(locale).home;
+  const visual = visuals[project.id];
   const titleId = `case-${project.id}`;
 
   return (
@@ -493,6 +522,11 @@ function CaseStudy({
       className={`f-case${lead ? " f-case--lead" : ""}`}
       aria-labelledby={titleId}
     >
+      {visual && (
+        <div className="f-reveal min-w-0">
+          <Instrument {...visual.text[locale]}>{visual.render()}</Instrument>
+        </div>
+      )}
       <div className="f-reveal grid content-start justify-items-start gap-4">
         <h3 id={titleId} className="f-case__name">
           {project.name}
