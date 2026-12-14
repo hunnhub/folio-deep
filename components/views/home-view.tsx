@@ -551,6 +551,9 @@ function StudyEntry({ entry, locale }: { entry: Education; locale: Locale }) {
           </p>
         )}
         <p className="max-w-[62ch] leading-relaxed text-muted">{entry.summary}</p>
+        {entry.focus && (
+          <p className="label text-faint">{entry.focus.join(", ")}</p>
+        )}
       </div>
     </article>
   );
