@@ -1082,6 +1082,39 @@
   display: none;
 }
 
+/* ── Guides on the home page ────────────────────────────────────────────── */
+
+.f-guide {
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+}
+.f-guide__cover {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+.f-guide__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.f-guide__title {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 620;
+  line-height: 1.15;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.25s ease;
+}
+.f-guide:hover .f-guide__title {
+  text-decoration-color: currentColor;
+}
+
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away
    again (components/folio/folio-menu.tsx sets data-state). Its bar repeats
