@@ -102,6 +102,10 @@ const en = {
     /** One sentence; the parts between ** are the figures. */
     numbers:
       "So far that has meant platforms with **500K+ monthly users**, products I helped build that brought in **$1M+ in a year**, a microservices platform with **10K+ concurrent users**, and a trading terminal with **500+ assets** streaming live.",
+    ruleOldLabel: "The usual rule",
+    ruleOld: ["If it works,", "don’t touch it."],
+    /** Set when the usual rule is quoted in another language. */
+    ruleOldLang: "",
     experience: "Experience",
     experienceLead:
       "Product engineering across SaaS, AI workflows, and production systems.",
@@ -298,6 +302,9 @@ const de: Dictionary = {
       "Ich übernehme das ganze Problem, von der ersten Frage bis in den Betrieb.",
     numbers:
       "Bisher hieß das: Plattformen mit **über 500.000 Nutzern im Monat**, von mir mitgebaute Produkte mit **über 1 Mio. US-Dollar Umsatz in einem Jahr**, eine Microservice-Plattform mit **über 10.000 gleichzeitigen Nutzern** und ein Trading-Terminal, in das **über 500 Assets** live einlaufen.",
+    ruleOldLabel: "Die übliche Regel",
+    ruleOld: ["Never touch a", "running system."],
+    ruleOldLang: "en",
     experience: "Berufserfahrung",
     experienceLead:
       "Produktentwicklung für SaaS, KI-Workflows und Systeme im Produktivbetrieb.",
