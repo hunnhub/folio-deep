@@ -4,6 +4,8 @@ import {
   createContext,
   use,
   useCallback,
+  useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -33,6 +35,38 @@ export function HeroFrame({
   children: ReactNode;
 }) {
   const [view, setView] = useState<HeroView>("human");
+  const section = useRef<HTMLElement>(null);
+  const edge = useRef<HTMLSpanElement>(null);
+
+  // The header is see-through at the top of this sky, night blue once the
+  // hero's own text starts to pass under it ("over"), and back to paper when
+  // the hero has gone ("past"). app/folio.css reads data-sky.
+  useEffect(() => {
+    const el = section.current;
+    const top = edge.current;
+    if (!el || !top) return;
+    const root = document.documentElement;
+    let atTop = true;
+    let onHero = true;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.target === top) atTop = entry.isIntersecting;
+          else onHero = entry.isIntersecting;
+        }
+        if (!onHero) root.dataset.sky = "past";
+        else if (!atTop) root.dataset.sky = "over";
+        else delete root.dataset.sky;
+      },
+      { rootMargin: "-64px 0px 0px 0px" }
+    );
+    observer.observe(el);
+    observer.observe(top);
+    return () => {
+      observer.disconnect();
+      delete root.dataset.sky;
+    };
+  }, []);
 
   const change = useCallback(
     (next: HeroView) => {
@@ -44,10 +78,12 @@ export function HeroFrame({
   return (
     <ViewContext value={{ view, change }}>
       <section
+        ref={section}
         aria-labelledby={labelledBy}
         data-view={view}
         className={`f-hero ${className}`}
       >
+        <span ref={edge} aria-hidden className="f-hero__edge" />
         {children}
       </section>
     </ViewContext>

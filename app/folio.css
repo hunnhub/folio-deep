@@ -333,6 +333,15 @@
   color-scheme: dark;
 }
 
+/* Where the header stops being part of the sky (HeroFrame watches it). */
+.f-hero__edge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 5.5rem;
+}
+
 /* ── Reveals ────────────────────────────────────────────────────────────────
    Played once on a clock when a block scrolls in (components/folio/
    reveals.tsx), never scrubbed by the scroll position, so they look the
