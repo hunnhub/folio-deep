@@ -541,6 +541,15 @@ function german(): AboutCopy {
           gründlich verstehe, und warum die Arbeit, die ich darauf aufbaue,
           besser wird.
         </p>
+        <p>
+          Deshalb halte ich auch nichts von der alten Regel &bdquo;
+          <span lang="en">Never touch a running system</span>&ldquo;. Meine
+          lautet:{" "}
+          <span className="text-ink">
+            Wer weiß, wie es läuft, darf es anfassen.
+          </span>{" "}
+          Sonst tragen Sie auf lange Sicht die Verantwortung.
+        </p>
       </>
     ),
   };
