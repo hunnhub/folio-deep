@@ -477,6 +477,7 @@ function english(): AboutCopy {
 
 function german(): AboutCopy {
   const profile = getProfile("de");
+  const [job] = profile.experience;
 
   return {
     title: (
@@ -566,6 +567,16 @@ function german(): AboutCopy {
           KI-Funktionen, die sich im Produktivbetrieb bewähren müssen. Im
           Studium gehe ich diesen Fragen eine Ebene tiefer nach, mit der
           Theorie, die darunter liegt.
+        </p>
+
+        <H2>Was ich gerade mache</H2>
+        <p>
+          Meine volle Aufmerksamkeit gilt dem Master in Siegen. Bis September
+          2026 war ich {job.roles[0].role} bei {job.company} und habe skalierbare
+          Systeme für Prop-Firm-Plattformen und CRM-Produkte verantwortet, die
+          von stark frequentierten Unternehmen genutzt werden. Davor habe ich
+          ein KI-Engineering-Team für Kunden in den USA geleitet und
+          Retrieval-Pipelines sowie feinabgestimmte Modelle entworfen.
         </p>
       </>
     ),
