@@ -152,6 +152,25 @@
   padding-top: 0;
 }
 
+/* A quiet way onward at the end of a head or a list. */
+.f-more {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 550;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.25s ease, color 0.25s ease;
+}
+.f-more:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
 /* ── Buttons ────────────────────────────────────────────────────────────── */
 
 .folio-btn {
