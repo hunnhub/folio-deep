@@ -109,8 +109,8 @@ export const profile: Profile = {
 
   /** Two short paragraphs for the hero. Plain-spoken, specific, no fluff. */
   intro: [
-    "I'm Deepak Kumar Khatri, a software engineer in Siegen, Germany. I build full-stack products and the AI systems behind them, and I'm taking that further with an M.Sc. in Computer Science at the University of Siegen, specializing in Complex and Intelligent Software Systems. Over the last couple of years I've shipped SaaS platforms used by tens of thousands of people, from real-time trading terminals to enterprise ERPs, owning them end to end from architecture to deployment.",
     "I'm equally at home on both sides of the stack: React and Next.js up front, Node, FastAPI and Spring on the back, and increasingly the LLM layer in between. Off the clock I'm usually reading, new tooling, systems internals, and a steady diet of AI research papers, which is most of what this notebook is about.",
+    "I'm Deepak Kumar Khatri, a software engineer in Siegen, Germany. I design and build software end to end, and I'm taking that further with an M.Sc. in Computer Science at the University of Siegen, specializing in Complex and Intelligent Software Systems. Over the last couple of years I've shipped platforms used by tens of thousands of people, from real-time trading to enterprise operations and AI products, owning each one from architecture to deployment.",
   ],
 
   skills: [

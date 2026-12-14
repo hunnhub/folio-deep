@@ -64,8 +64,8 @@ export const profileDe: ProfileTranslation = {
     "Masterstudent M.Sc. Computer Science (Complex and Intelligent Software Systems) an der Universität Siegen",
 
   intro: [
-    "Ich bin Deepak Kumar Khatri, Softwareentwickler in Siegen. Ich entwickle Full-Stack-Produkte und die KI-Systeme dahinter und vertiefe genau das im M.Sc. Computer Science an der Universität Siegen, mit dem Schwerpunkt Complex and Intelligent Software Systems. In den letzten Jahren habe ich SaaS-Plattformen ausgeliefert, die Zehntausende Menschen nutzen, von Echtzeit-Trading-Terminals bis zu Enterprise-ERPs, jeweils von der Architektur bis zum Deployment in eigener Verantwortung.",
     "Auf beiden Seiten des Stacks bin ich gleichermaßen zu Hause: vorne React und Next.js, hinten Node, FastAPI und Spring und zunehmend die LLM-Schicht dazwischen. Nach Feierabend lese ich meistens, über neue Tools, über die Interna von Systemen und regelmäßig aktuelle KI-Forschung. Genau darum geht es in diesem Notizbuch größtenteils.",
+    "Ich bin Deepak Kumar Khatri, Softwareentwickler in Siegen. Ich entwerfe und baue Software durchgängig und vertiefe das im M.Sc. Computer Science an der Universität Siegen, mit dem Schwerpunkt Complex and Intelligent Software Systems. In den letzten Jahren habe ich Plattformen ausgeliefert, die Zehntausende Menschen nutzen, vom Echtzeit-Trading über den Unternehmensbetrieb bis zu KI-Produkten, jeweils von der Architektur bis zum Deployment in eigener Verantwortung.",
   ],
 
   skillGroups: {
