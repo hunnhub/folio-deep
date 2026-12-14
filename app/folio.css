@@ -428,4 +428,32 @@
   padding-block: clamp(0.5rem, 1.5svh, 1rem);
   color: var(--ink);
 }
+.f-menu__word {
+  display: block;
+  overflow: clip;
+  padding-block: 0.04em;
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, min(12vw, 6.4svh), 4.25rem);
+  font-weight: 620;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.f-menu__word > span {
+  display: inline-block;
+  transition:
+    transform var(--word-time, 0.3s) var(--word-ease, cubic-bezier(0.7, 0, 0.84, 0)) var(--word-delay, 0s),
+    translate 0.45s var(--ease-out),
+    color 0.3s ease;
+}
+.f-menu__word sup {
+  position: relative;
+  top: 0.2em;
+  margin-left: 0.2em;
+  font-size: 0.34em;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  vertical-align: top;
+  color: var(--muted);
+}
 }
