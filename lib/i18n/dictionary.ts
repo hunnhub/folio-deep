@@ -126,6 +126,9 @@ const en = {
     /** The tools are listed between these two. */
     toolsLead: "So far I have shipped with",
     toolsEnd: "The next problem may need something else, and then I will learn that.",
+    workTitle: "Three systems I built",
+    workLead:
+      "Client names stay private, so each one is described by what it does. The screens are working sketches of the real thing, running on made-up data.",
     experience: "Experience",
     experienceLead:
       "Product engineering across SaaS, AI workflows, and production systems.",
@@ -344,6 +347,9 @@ const de: Dictionary = {
       "Deshalb behalte ich Dinge klar im Kopf, verstehe sie gründlich und arbeite besser mit ihnen. Und deshalb schreckt mich kein neues Tool: Jedes Tool ist die Antwort auf ein älteres Problem.",
     toolsLead: "Bisher ausgeliefert habe ich mit",
     toolsEnd: "Braucht das nächste Problem etwas anderes, dann lerne ich das.",
+    workTitle: "Drei Systeme, die ich gebaut habe",
+    workLead:
+      "Kundennamen bleiben privat, deshalb steht hier, was jedes System tut. Die Bildschirme sind bewegte Skizzen davon und laufen mit erfundenen Daten.",
     experience: "Berufserfahrung",
     experienceLead:
       "Produktentwicklung für SaaS, KI-Workflows und Systeme im Produktivbetrieb.",
