@@ -140,17 +140,17 @@ export async function PostView({
             {(newer || older) && (
               <nav
                 aria-label={t.more}
-                className="mt-12 grid gap-px overflow-hidden rounded-lg border border-line sm:grid-cols-2"
+                className="mt-12 grid gap-8 border-t border-line pt-8 sm:grid-cols-2"
               >
                 {newer ? (
                   <Link
                     href={localizePath(`/writing/${newer.slug}`, locale)}
-                    className="group bg-paper p-5 transition-colors hover:bg-surface"
+                    className="group"
                   >
-                    <span className="label">← {t.newer}</span>
+                    <span className="label text-faint">{t.newer}</span>
                     <span
                       lang={essayLang}
-                      className="mt-2 block font-display text-lg leading-snug text-ink group-hover:text-accent"
+                      className="mt-1 block text-xl font-semibold leading-[1.2] text-ink group-hover:text-accent"
                     >
                       {newer.title}
                     </span>
@@ -161,12 +161,12 @@ export async function PostView({
                 {older ? (
                   <Link
                     href={localizePath(`/writing/${older.slug}`, locale)}
-                    className="group bg-paper p-5 text-right transition-colors hover:bg-surface"
+                    className="group sm:text-right"
                   >
-                    <span className="label">{t.older} →</span>
+                    <span className="label text-faint">{t.older}</span>
                     <span
                       lang={essayLang}
-                      className="mt-2 block font-display text-lg leading-snug text-ink group-hover:text-accent"
+                      className="mt-1 block text-xl font-semibold leading-[1.2] text-ink group-hover:text-accent"
                     >
                       {older.title}
                     </span>
