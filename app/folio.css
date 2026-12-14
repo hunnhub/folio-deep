@@ -404,4 +404,14 @@
 :root:has(.f-menu[open]) {
   overflow: hidden;
 }
+
+.f-menu__bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--header);
+  border-bottom: 1px solid var(--line);
+}
 }
