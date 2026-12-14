@@ -301,6 +301,58 @@ function German() {
   );
 }
 
+type AboutCopy = {
+  title: ReactNode;
+  facts: {
+    based: string;
+    studying: string;
+    previously: string;
+    experience: string;
+    from: string;
+    elsewhere: string;
+    email: string;
+  };
+  body: ReactNode;
+};
+
+function english(): AboutCopy {
+  const profile = getProfile("en");
+
+  return {
+    title: (
+      <>
+        I&rsquo;m {site.author.name}, a software engineer who finds out why a
+        thing exists <em>before touching it.</em>
+      </>
+    ),
+    facts: {
+      based: "Based in",
+      studying: "Studying",
+      previously: "Previously",
+      experience: "Experience",
+      from: "From",
+      elsewhere: "Elsewhere",
+      email: "Email",
+    },
+    body: (
+      <>
+        <p className="text-[1.2rem] leading-relaxed text-ink">
+          For the last {profile.yearsExperience} I&rsquo;ve been shipping web products{" "}
+          and AI-powered SaaS, and these days I work from Siegen, in
+          North Rhine-Westphalia, Germany. I studied computer science at
+          COMSATS University Islamabad, and I use the fuller name Deepak Kumar
+          Khatri here so my work is easier to distinguish from other Deepak
+          Kumars. I like owning things end to end: sketching the architecture,
+          designing the API, building the interface, and then living with it in
+          production and making it faster. The work I&rsquo;m proudest of tends
+          to be the kind real people use every day, from trading terminals to
+          enterprise systems serving tens of thousands of users.
+        </p>
+      </>
+    ),
+  };
+}
+
 export function AboutView({ locale }: { locale: Locale }) {
   const home = locale === "de" ? "Start" : "Home";
   const about = locale === "de" ? "Über mich" : "About";
