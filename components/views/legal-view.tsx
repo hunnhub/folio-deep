@@ -27,8 +27,8 @@ function Shell({
   children: ReactNode;
 }) {
   return (
-    <div className="mx-auto max-w-3xl px-5 sm:px-6">
-      <header className="border-b border-line py-14 sm:py-20">
+    <div className="mx-auto max-w-3xl px-[var(--gutter,1.25rem)]">
+      <header className="border-b border-line-strong py-14 sm:py-20">
         <p className="label mb-5">{kicker}</p>
         <h1 className="font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
           {title}
