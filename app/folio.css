@@ -592,7 +592,22 @@
     font-size: clamp(3.6rem, min(7.5vw, 12svh), 8.2rem);
   }
 }
+
+/* One entrance, in the order a town gets dark: the sky opens, the stars come
+   out, the dipper is drawn, then the windows go on, house by house. */
 @media (prefers-reduced-motion: no-preference) {
+  .f-scene__lights {
+    animation: folio-lights-on 1.1s ease both;
+  }
+  .f-scene__lights--1 {
+    animation-delay: 0.7s;
+  }
+  .f-scene__lights--2 {
+    animation-delay: 1.35s;
+  }
+  .f-scene__lights--3 {
+    animation-delay: 2.1s;
+  }
   .f-sky__dust,
   .f-sky__stars {
     animation: folio-fade 1.4s ease both;
@@ -607,6 +622,11 @@
   }
   .f-enter {
     animation: folio-enter 0.9s var(--ease-out) 0.05s both;
+  }
+}
+@keyframes folio-lights-on {
+  from {
+    opacity: 0;
   }
 }
 @keyframes folio-draw {
