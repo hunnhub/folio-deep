@@ -5,6 +5,7 @@ import { GuidesHeader } from "@/components/guides-header";
 import { GuidesFooter } from "@/components/guides-footer";
 import { BackToTop } from "@/components/back-to-top";
 import { GuidesShell } from "@/components/guides-shell";
+import { guidesFontRule } from "@/lib/fonts/guides";
 
 /**
  * Everything under /learn publishes as Deepak Guides: its own masthead,
@@ -44,12 +45,18 @@ export const metadata: Metadata = {
 
 export default function LearnLayout({ children }: { children: ReactNode }) {
   return (
-    <GuidesShell
-      header={<GuidesHeader />}
-      footer={<GuidesFooter />}
-      backToTop={<BackToTop />}
-    >
-      {children}
-    </GuidesShell>
+    <>
+      {/* Names the guides' fonts on :root (see lib/fonts). A wrapper element
+          is avoided on purpose: lesson and exercise styles select the header
+          and footer as direct children of <body>. */}
+      <style dangerouslySetInnerHTML={{ __html: guidesFontRule }} />
+      <GuidesShell
+        header={<GuidesHeader />}
+        footer={<GuidesFooter />}
+        backToTop={<BackToTop />}
+      >
+        {children}
+      </GuidesShell>
+    </>
   );
 }
