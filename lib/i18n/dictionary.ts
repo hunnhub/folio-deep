@@ -198,7 +198,7 @@ const de: Dictionary = {
   meta: {
     title: "Softwareentwickler in Siegen",
     tagline:
-      "Software Engineer in Siegen. Ich entwickle Full-Stack-Produkte und KI-Systeme.",
+      "Software Engineer in Siegen. Ich verstehe erst, wie etwas funktioniert, und baue dann damit.",
     description:
       "Deepak Kumar Khatri (Deepak Khatri) ist Softwareentwickler in Siegen, NRW, mit Fokus auf Full-Stack-Web und KI-Systeme. M.Sc. Computer Science an der Universität Siegen.",
     aboutDescription:

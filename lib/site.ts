@@ -31,7 +31,7 @@ export const site = {
 
   /** A short, specific line that sits under the name. Not marketing copy. */
   tagline:
-    "Software engineer in Siegen, Germany, building full-stack products and AI systems.",
+    "Software engineer in Siegen, Germany, who learns how things work before building with them.",
 
   /** Used for meta descriptions and the home intro. Written, not generated-sounding. */
   description:
