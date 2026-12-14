@@ -109,6 +109,11 @@ const en = {
     ruleNewLabel: "Mine",
     ruleNew: ["If you know", "how it works,", "touch it."],
     ruleCoda: "Otherwise, in the long run, the accountability is yours.",
+    quote:
+      "Computing is pop culture. […] Pop culture holds a disdain for history. Pop culture is all about identity and feeling like you’re participating. […] I think the same is true of most people who write code for money. They have no idea where [their culture came from].",
+    quoteAuthor: "Alan Kay",
+    quoteSource: "Interview with Dr Dobb’s Journal, 2012",
+    quoteVia: "Quoted in Martin Kleppmann’s Designing Data-Intensive Applications",
     experience: "Experience",
     experienceLead:
       "Product engineering across SaaS, AI workflows, and production systems.",
@@ -311,6 +316,11 @@ const de: Dictionary = {
     ruleNewLabel: "Meine",
     ruleNew: ["Wer weiß, wie", "es läuft, darf", "es anfassen."],
     ruleCoda: "Sonst tragen Sie auf lange Sicht die Verantwortung.",
+    quote:
+      "Computing is pop culture. […] Pop culture holds a disdain for history. Pop culture is all about identity and feeling like you’re participating. […] I think the same is true of most people who write code for money. They have no idea where [their culture came from].",
+    quoteAuthor: "Alan Kay",
+    quoteSource: "Interview mit Dr. Dobb’s Journal, 2012",
+    quoteVia: "Zitiert in Martin Kleppmanns Designing Data-Intensive Applications",
     experience: "Berufserfahrung",
     experienceLead:
       "Produktentwicklung für SaaS, KI-Workflows und Systeme im Produktivbetrieb.",
