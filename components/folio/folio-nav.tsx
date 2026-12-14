@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { splitLocale } from "@/lib/i18n/config";
 
@@ -8,6 +8,16 @@ export type FolioNavItem = {
   href: string;
   label: string;
 };
+
+/** The label, underlined while its page is on the way. */
+function Label({ item }: { item: FolioNavItem }) {
+  const { pending } = useLinkStatus();
+  return (
+    <span data-pending={pending} className="contents">
+      {item.label}
+    </span>
+  );
+}
 
 /**
  * The portfolio's primary links, inline on wide screens. Anchors into the
@@ -41,7 +51,7 @@ export function FolioNav({
                 aria-current={active ? "page" : undefined}
                 className="folio-nav-link"
               >
-                {item.label}
+                <Label item={item} />
               </Link>
             </li>
           );
