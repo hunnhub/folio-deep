@@ -1033,6 +1033,19 @@
   animation-play-state: paused !important;
 }
 
+/* ── Path (timeline) ────────────────────────────────────────────────────── */
+
+.f-path {
+  width: 100%;
+  overflow-x: auto;
+}
+.f-path svg {
+  display: block;
+  min-width: 46rem;
+  width: 100%;
+  height: auto;
+}
+
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away
    again (components/folio/folio-menu.tsx sets data-state). Its bar repeats
