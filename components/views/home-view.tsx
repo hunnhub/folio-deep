@@ -16,6 +16,7 @@ import { GermanFlag } from "@/components/german-flag";
 import { JsonLd } from "@/components/json-ld";
 import { HeroFrame, ViewSwitch } from "@/components/folio/hero-frame";
 import { SiegenSky, SkyCaption } from "@/components/folio/siegen-sky";
+import { DotPortrait } from "@/components/folio/dot-portrait";
 import {
   graph,
   portfolioItemListSchema,
@@ -323,6 +324,7 @@ function Hero({ locale }: { locale: Locale }) {
           priority
           sizes="(min-width: 1024px) 47vw, 100vw"
         />
+        <DotPortrait src={PORTRAIT} />
       </div>
 
       <div className="f-hero__foot">

@@ -475,13 +475,18 @@
   margin-top: 1.25rem;
   pointer-events: none;
 }
-.f-hero__portrait img {
+.f-hero__portrait :is(img, canvas) {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+.f-hero__portrait img {
   object-fit: contain;
   object-position: left bottom;
+}
+.f-hero__portrait canvas {
+  display: none;
 }
 
 .f-hero__foot {
@@ -702,6 +707,12 @@
 .f-hero__facts [data-key]::before {
   content: attr(data-key) ": ";
   color: var(--glow);
+}
+.f-hero[data-view="agent"] .f-hero__portrait img {
+  opacity: 0;
+}
+.f-hero[data-view="agent"] .f-hero__portrait canvas {
+  display: block;
 }
 .f-hero[data-view="agent"] .f-hero__foot {
   background: none;
