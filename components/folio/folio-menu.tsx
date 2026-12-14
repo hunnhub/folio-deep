@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type ReactNode,
 } from "react";
 import { Monogram } from "@/components/monogram";
 import { splitLocale } from "@/lib/i18n/config";
@@ -56,6 +57,7 @@ export function FolioMenu({
   home,
   brand,
   labels,
+  foot,
 }: {
   items: readonly FolioMenuItem[];
   /** Where the brand link goes: "/" or "/de". */
@@ -70,6 +72,8 @@ export function FolioMenu({
     primary: string;
     homeLink: string;
   };
+  /** Contact line and tools under the links, rendered by the header. */
+  foot: ReactNode;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -186,6 +190,8 @@ export function FolioMenu({
             ))}
           </ol>
         </nav>
+
+        <div className="folio-wrap f-menu__foot">{foot}</div>
       </dialog>
     </>
   );
