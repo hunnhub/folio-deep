@@ -1188,6 +1188,15 @@
   gap: 1.75rem;
   padding-block: clamp(4rem, 8vw, 7rem);
 }
+/* The night in the photo runs on into the panel beside it. */
+#contact .f-split__photo img {
+  mask-image: linear-gradient(to bottom, transparent, #000 30%);
+}
+@media (min-width: 64rem) {
+  #contact .f-split__photo img {
+    mask-image: linear-gradient(to right, transparent, #000 34%);
+  }
+}
 .f-contact__title {
   max-width: 21ch;
   font-family: var(--font-heading);
