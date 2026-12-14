@@ -156,7 +156,10 @@ export function PathGraph({
                 fontSize="14"
                 fontWeight="550"
                 textAnchor={x1 + lane.label.length * 7 > W - RIGHT ? "end" : "start"}
-                className="fill-ink"
+                // A rim of paper, so the "now" line passes behind the words.
+                className="fill-ink stroke-paper [paint-order:stroke]"
+                strokeWidth="6"
+                strokeLinejoin="round"
               >
                 {lane.label}
               </text>
