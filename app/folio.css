@@ -957,6 +957,32 @@
   color: var(--glow);
 }
 
+/* ── Work ───────────────────────────────────────────────────────────────── */
+
+.f-cases {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(3.5rem, 7vw, 6rem) clamp(2rem, 4vw, 4rem);
+}
+.f-case {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1.75rem;
+}
+@media (min-width: 64rem) {
+  .f-cases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.f-case__name {
+  font-family: var(--font-heading);
+  font-size: clamp(1.7rem, 2.7vw, 2.6rem);
+  font-weight: 620;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away
    again (components/folio/folio-menu.tsx sets data-state). Its bar repeats
