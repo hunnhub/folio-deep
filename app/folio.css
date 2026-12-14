@@ -1071,6 +1071,16 @@
   font-weight: 620;
   letter-spacing: -0.01em;
 }
+.f-entry details > summary {
+  list-style: none;
+}
+.f-entry details > summary::-webkit-details-marker {
+  display: none;
+}
+.f-entry details[open] .f-entry__more-closed,
+.f-entry details:not([open]) .f-entry__more-open {
+  display: none;
+}
 
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away

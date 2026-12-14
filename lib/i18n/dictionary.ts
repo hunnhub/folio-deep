@@ -137,6 +137,8 @@ const en = {
     educationLead:
       "Computer science in two countries: the foundation in Islamabad, the master's in Siegen.",
     now: "Now",
+    showAll: "Show all",
+    showLess: "Show fewer",
     specialization: "Specialization",
     expected: "Expected",
     current: "Current",
@@ -360,6 +362,8 @@ const de: Dictionary = {
     educationLead:
       "Informatik in zwei Ländern: das Fundament in Islamabad, der Master in Siegen.",
     now: "Heute",
+    showAll: "Alle anzeigen",
+    showLess: "Weniger anzeigen",
     specialization: "Vertiefung",
     expected: "Voraussichtlich",
     current: "Aktuell",

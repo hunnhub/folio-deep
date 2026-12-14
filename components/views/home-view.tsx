@@ -628,6 +628,9 @@ function JobEntry({ job, locale }: { job: Job; locale: Locale }) {
 
       <div className="grid gap-8">
         {job.roles.map((role) => {
+          const featured = role.featured ?? role.bullets.map((_, i) => i).slice(0, 3);
+          const shown = featured.map((i) => role.bullets[i]).filter(Boolean);
+          const rest = role.bullets.filter((_, i) => !featured.includes(i));
           return (
             <section key={role.role} className="grid gap-4">
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
@@ -637,7 +640,20 @@ function JobEntry({ job, locale }: { job: Job; locale: Locale }) {
                   {formatDuration(role.start, role.end, locale)})
                 </p>
               </div>
-              <Bullets items={role.bullets} />
+              <Bullets items={shown} />
+              {rest.length > 0 && (
+                <details>
+                  <summary className="f-more cursor-pointer !text-base">
+                    <span className="f-entry__more-closed">
+                      {t.showAll} ({role.bullets.length})
+                    </span>
+                    <span className="f-entry__more-open">{t.showLess}</span>
+                  </summary>
+                  <div className="mt-4">
+                    <Bullets items={rest} />
+                  </div>
+                </details>
+              )}
             </section>
           );
         })}
