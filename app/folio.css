@@ -574,6 +574,13 @@
     padding: 0 max(var(--gutter), calc((100vw - var(--wide)) / 2 + var(--gutter))) 1.25rem 0;
     background: none;
   }
+  .f-sky {
+    --deg: clamp(0.36rem, min(0.56vw, 0.84svh), 0.8rem);
+  }
+  .f-sky svg {
+    left: 25%;
+    top: 16.8%;
+  }
 }
 
 /* ── Reveals ────────────────────────────────────────────────────────────────
