@@ -87,35 +87,17 @@ export async function PostView({
                 {post.description}
               </p>
 
-              <div className="label mt-7 flex flex-wrap items-center gap-x-3 gap-y-2">
-                <span className="text-ink">
-                  {t.by} {site.author.name}
-                </span>
-                <span aria-hidden className="text-faint">
-                  /
-                </span>
+              <p className="label mt-7 text-muted">
+                {t.by} {site.author.name},{" "}
                 <time dateTime={toISODate(post.date)}>
                   {formatDate(post.date, locale)}
                 </time>
-                <span aria-hidden className="text-faint">
-                  /
-                </span>
-                <span>
-                  {post.readingTime} {t.minRead}
-                </span>
-                {post.updated && (
-                  <>
-                    <span aria-hidden className="text-faint">
-                      /
-                    </span>
-                    <span>
-                      {t.updated} {formatDate(post.updated, locale)}
-                    </span>
-                  </>
-                )}
-              </div>
+                , {post.readingTime} {t.minRead}
+                {post.updated &&
+                  `. ${t.updated} ${formatDate(post.updated, locale)}`}
+              </p>
 
-              <EnglishNote text={t.inEnglish} className="mt-5" />
+              <EnglishNote text={t.inEnglish} className="mt-3" />
             </header>
 
             <hr className="rule mt-10" />
