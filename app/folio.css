@@ -118,4 +118,8 @@
 [data-site="folio"] .font-display {
   font-variation-settings: "wdth" var(--wdth, 100);
 }
+
+[data-site="folio"] :focus-visible {
+  outline-color: var(--accent);
+}
 }
