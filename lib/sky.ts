@@ -63,3 +63,21 @@ const OTHERS: readonly Star[] = [
   [7.7553, 28.0262, 1.14], [10.1395, 11.9672, 1.4], [11.2351, 20.5237, 2.56],
   [11.8177, 14.5721, 2.14], [10.3329, 19.8415, 2.08],
 ];
+
+/**
+ * Faint background, scattered evenly around the pole from a fixed seed. Only
+ * the named stars above are data; these are the dust between them.
+ */
+const DUST: readonly Star[] = (() => {
+  let seed = 8020;
+  const next = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const low = Math.sin(5 * RAD);
+  return Array.from({ length: 230 }, (): Star => {
+    const ra = next() * 24;
+    const dec = Math.asin(low + next() * (1 - low)) / RAD;
+    return [ra, dec, 4.7 + next() * 1.5];
+  });
+})();
