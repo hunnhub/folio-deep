@@ -73,6 +73,7 @@ const en = {
     colophon: "Next.js, Markdown, and a stubborn preference for fast pages.",
   },
   home: {
+    portrait: "Portrait of",
     available: "Available for select work",
     agent: "Are you agent?",
     agentLabel: "Are you agent? Open the agent-readable Markdown profile.",
@@ -102,7 +103,6 @@ const en = {
     allWriting: "All writing",
     inEnglish: "",
     empty: "The first essays are being written. Check back soon.",
-    portrait: "Portrait of",
   },
   writing: {
     title: "Writing",
@@ -256,6 +256,7 @@ const de: Dictionary = {
       "Next.js, Markdown und eine hartnäckige Vorliebe für schnelle Seiten.",
   },
   home: {
+    portrait: "Porträt von",
     available: "Offen für ausgewählte Projekte",
     agent: "Sind Sie ein KI-Agent?",
     agentLabel:
@@ -288,7 +289,6 @@ const de: Dictionary = {
     allWriting: "Alle Texte",
     inEnglish: "Auf Englisch",
     empty: "Die ersten Essays entstehen gerade. Schauen Sie bald wieder vorbei.",
-    portrait: "Porträt von",
   },
   writing: {
     title: "Texte",
