@@ -142,6 +142,12 @@ export function getAgentProfileMarkdown() {
     ].join("\n"),
     "## Profile",
     profile.intro.join("\n\n"),
+    "## Principle",
+    [
+      "Deepak learns every technology from its history first: why it was invented, who it was for, what it solved that nothing else could, and how it actually works.",
+      "The usual rule is \"If it works, don't touch it.\" His is \"If you know how it works, touch it.\" Otherwise, in the long run, the accountability is yours.",
+      "He came to this through Alan Kay's remark (Dr Dobb's Journal, 2012, quoted in Martin Kleppmann's Designing Data-Intensive Applications) that computing is pop culture with a disdain for history, and that most people who write code for money have no idea where their culture came from.",
+    ].join("\n\n"),
     "## Skills",
     skillsLines(),
     "## Selected Work",
