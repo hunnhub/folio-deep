@@ -105,6 +105,14 @@ export function TerminalVisual() {
               height={height}
               fill={colour}
             />
+            <rect
+              x={x - body / 2}
+              y={VOL.y1 - c.v * (VOL.y1 - VOL.y0)}
+              width={body}
+              height={c.v * (VOL.y1 - VOL.y0)}
+              fill={colour}
+              opacity="0.28"
+            />
           </g>
         );
       })}
