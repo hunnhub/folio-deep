@@ -239,7 +239,7 @@ export const profile: Profile = {
           end: "2026-01",
           featured: [0, 1, 2],
           bullets: [
-            "Led R&D and production implementation of Post Gen, a GenAI SaaS tool leveraging Anthropic Claude for text generation and Stable Diffusion 3.5 Ultra for social media post image generation.",
+            "Led R&D and production implementation of a GenAI SaaS tool leveraging Anthropic Claude for text generation and Stable Diffusion 3.5 Ultra for social media post image generation.",
             "Built a prompt-chaining pipeline for multimodal content creation across text and image, supporting user-configurable tone, themes, and hashtags.",
             "Developed automatic brand-aligned visual generation pipelines using color and logo analysis with OpenCV and PIL.",
             "Designed and evaluated AI agent experiments using prompt engineering and Retrieval-Augmented Generation (RAG) to improve output accuracy and relevance.",

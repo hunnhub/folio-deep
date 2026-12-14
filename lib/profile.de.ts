@@ -137,7 +137,7 @@ export const profileDe: ProfileTranslation = {
       roles: {
         "Artificial Intelligence Engineer": {
           bullets: [
-            "Leitung von Forschung, Entwicklung und produktiver Umsetzung von Post Gen, einem GenAI-SaaS-Tool, das Anthropic Claude für Texte und Stable Diffusion 3.5 Ultra für Bilder zu Social-Media-Posts nutzt.",
+            "Leitung von Forschung, Entwicklung und produktiver Umsetzung eines GenAI-SaaS-Tools, das Anthropic Claude für Texte und Stable Diffusion 3.5 Ultra für Bilder zu Social-Media-Posts nutzt.",
             "Aufbau einer Prompt-Chaining-Pipeline für multimodale Inhalte aus Text und Bild, mit konfigurierbarer Tonalität, Themen und Hashtags.",
             "Entwicklung automatischer, markenkonformer Pipelines zur Bildgenerierung auf Basis von Farb- und Logoanalyse mit OpenCV und PIL.",
             "Konzeption und Auswertung von Experimenten mit KI-Agenten mittels Prompt Engineering und Retrieval-Augmented Generation (RAG), um Genauigkeit und Relevanz der Ergebnisse zu verbessern.",
