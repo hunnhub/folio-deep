@@ -1661,6 +1661,30 @@
   }
 }
 
+@media print {
+  .f-hero {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: #000;
+    --lamp: #000;
+    --muted: #333;
+  }
+  .f-scene,
+  .f-hero__portrait,
+  .f-hero__foot,
+  .f-split__photo,
+  .f-inst {
+    display: none;
+  }
+  .folio-stage,
+  .f-principle {
+    background: none;
+    color: #000;
+  }
+}
+
 /* ── Living visuals ─────────────────────────────────────────────────────────
    Each draws a complete still frame by default. Motion is added only while
    the instrument around it reports data-live="true". */
