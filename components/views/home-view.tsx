@@ -18,6 +18,7 @@ import { SiegenSky, SkyCaption } from "@/components/folio/siegen-sky";
 import { DotPortrait } from "@/components/folio/dot-portrait";
 import { Instrument } from "@/components/folio/instrument";
 import { TerminalVisual } from "@/components/folio/visuals/terminal-visual";
+import { WorkflowVisual } from "@/components/folio/visuals/workflow-visual";
 import {
   graph,
   portfolioItemListSchema,
@@ -498,6 +499,23 @@ const visuals: Record<
         meta: "Eine Minute, simuliert",
         label:
           "Skizze des Trading-Terminals: ein laufendes Candlestick-Chart mit letztem Kurs, Volumen und Orderbuch, mit simulierten Daten.",
+      },
+    },
+  },
+  erp: {
+    render: () => <WorkflowVisual />,
+    text: {
+      en: {
+        title: "Procurement",
+        meta: "Approval chain",
+        label:
+          "Illustration of the ERP: a purchase request moving through its approval chain while the AI engine flags an unusual price.",
+      },
+      de: {
+        title: "Beschaffung",
+        meta: "Freigabe in Stufen",
+        label:
+          "Skizze des ERP: eine Bestellanforderung durchläuft ihre Freigabe, während die KI-Engine einen ungewöhnlichen Preis meldet.",
       },
     },
   },
