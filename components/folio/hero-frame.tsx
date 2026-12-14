@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { flushSync } from "react-dom";
 
 export type HeroView = "human" | "agent";
 
@@ -24,6 +25,9 @@ export const useHeroView = () => use(ViewContext);
  * page is being read as a person reads it or as an AI agent reads it. Both
  * readings are the same DOM; app/folio.css restyles it for the agent view, so
  * the facts can never drift apart.
+ *
+ * Where the browser supports view transitions the change plays as a wipe
+ * passing down the hero; otherwise it simply swaps.
  */
 export function HeroFrame({
   className = "",
@@ -37,6 +41,10 @@ export function HeroFrame({
   const [view, setView] = useState<HeroView>("human");
   const section = useRef<HTMLElement>(null);
   const edge = useRef<HTMLSpanElement>(null);
+  // The view most recently asked for. A transition applies its update a
+  // frame later, so quick clicks are compared with this, not with `view`,
+  // and every pending update applies whatever was asked for last.
+  const wanted = useRef<HeroView>("human");
 
   // The header is see-through at the top of this sky, night blue once the
   // hero's own text starts to pass under it ("over"), and back to paper when
@@ -70,7 +78,28 @@ export function HeroFrame({
 
   const change = useCallback(
     (next: HeroView) => {
-      setView(next);
+      if (next === wanted.current) return;
+      wanted.current = next;
+      const apply = () => flushSync(() => setView(wanted.current));
+      const el = section.current;
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!el || calm || typeof document.startViewTransition !== "function") {
+        apply();
+        return;
+      }
+      // Named only for its own wipe, so page transitions treat the hero
+      // like the rest of the page.
+      el.style.viewTransitionName = "folio-hero";
+      // Switching again mid-sweep skips the running transition, which
+      // rejects its promises with an AbortError; that is expected, not an
+      // error worth reporting.
+      const transition = document.startViewTransition(apply);
+      transition.ready.catch(() => {});
+      transition.finished
+        .catch(() => {})
+        .finally(() => {
+          if (wanted.current === next) el.style.removeProperty("view-transition-name");
+        });
     },
     []
   );
