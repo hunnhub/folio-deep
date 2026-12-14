@@ -1,19 +1,16 @@
-import { MobileNav } from "./mobile-nav";
 import Link from "next/link";
 import { SearchLauncher } from "./search/search-launcher";
 import { ThemeToggle } from "./theme-toggle";
 import { LanguageSwitcher } from "./language-switcher";
 import { Monogram } from "./monogram";
 import { FolioNav, type FolioNavItem } from "./folio/folio-nav";
+import { FolioMenu, type FolioMenuItem } from "./folio/folio-menu";
 import { site } from "@/lib/site";
 import { localizeHref, localizePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 
 export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
   const t = getDictionary(locale);
-  const social = site.social.map((item) =>
-    item.label === "Email" ? { ...item, label: t.footer.email } : item
-  );
   const home = localizePath("/", locale);
   const writing = localizeHref("/writing", locale);
   const about = localizeHref("/about", locale);
@@ -23,6 +20,10 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
     { href: "/learn", label: t.nav.guides },
     { href: writing, label: t.nav.writing },
     { href: about, label: t.nav.about },
+  ];
+  const menu: FolioMenuItem[] = [
+    ...nav,
+    { href: `${home}#contact`, label: t.nav.contact, accent: true },
   ];
 
   return (
@@ -59,11 +60,19 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
           >
             {t.nav.contact}
           </Link>
-          <MobileNav
-            heading={t.nav.menu}
-            items={[{ href: localizePath("/", locale), label: t.nav.home }, ...nav]}
-            secondary={{ label: t.nav.connect, items: social }}
-            labels={{ open: t.nav.openMenu, close: t.nav.closeMenu }}
+          <FolioMenu
+            items={menu}
+            home={home}
+            brand={site.name}
+            labels={{
+              menu: t.nav.menu,
+              open: t.nav.openMenu,
+              close: t.nav.close,
+              closeMenu: t.nav.closeMenu,
+              primary: t.nav.primary,
+              homeLink: t.nav.homeLink,
+            }}
+            foot={null}
           />
         </div>
       </div>
