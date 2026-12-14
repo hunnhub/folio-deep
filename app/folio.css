@@ -836,6 +836,15 @@
 :root[data-theme="dark"] .f-principle {
   background: #113654;
 }
+.f-maxim {
+  display: grid;
+  gap: 0.35em clamp(2rem, 4vw, 5rem);
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 6.4vw, 6.4rem);
+  font-weight: 620;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
 
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away
