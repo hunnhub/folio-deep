@@ -64,7 +64,7 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
           <SearchLauncher locale={locale} strings={t.search} compact />
           <div className="hidden lg:contents">
             {language}
-            <ThemeToggle labels={t.theme} />
+            <ThemeToggle labels={t.theme} animate />
           </div>
           <Link
             href={`${home}#contact`}
@@ -101,7 +101,7 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
                 </div>
                 <div className="f-menu__tools">
                   {language}
-                  <ThemeToggle labels={t.theme} />
+                  <ThemeToggle labels={t.theme} animate />
                 </div>
               </>
             }
