@@ -4,7 +4,7 @@ import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { getAllPosts } from "@/lib/posts";
 import { getAllCourses } from "@/lib/courses";
 import { site } from "@/lib/site";
-import type { Education } from "@/lib/profile";
+import type { Education, Project } from "@/lib/profile";
 import { formatDuration, formatPeriod } from "@/lib/format";
 import { localizePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
@@ -475,6 +475,64 @@ function Principle({ locale }: { locale: Locale }) {
   );
 }
 
+function CaseStudy({
+  project,
+  lead,
+  locale,
+}: {
+  project: Project;
+  /** The first case gets the full width, its text beside the screen. */
+  lead: boolean;
+  locale: Locale;
+}) {
+  const t = getDictionary(locale).home;
+  const titleId = `case-${project.id}`;
+
+  return (
+    <article
+      className={`f-case${lead ? " f-case--lead" : ""}`}
+      aria-labelledby={titleId}
+    >
+      <div className="f-reveal grid content-start justify-items-start gap-4">
+        <h3 id={titleId} className="f-case__name">
+          {project.name}
+        </h3>
+        <p className="max-w-[54ch] leading-relaxed text-muted">{project.description}</p>
+      </div>
+    </article>
+  );
+}
+
+function Work({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).home;
+  const { projects } = getProfile(locale);
+
+  return (
+    <section
+      id="work"
+      aria-labelledby="work-title"
+      className="folio-section scroll-mt-14"
+    >
+      <div className="folio-wrap grid gap-[clamp(2.5rem,5vw,4.5rem)]">
+        <div className="grid gap-5">
+          <SectionHead title={t.workTitle} id="work-title" />
+          <p className="f-prose f-reveal">{t.workLead}</p>
+        </div>
+        <div className="f-cases">
+          {projects.map((project, index) => (
+            <CaseStudy
+              key={project.id}
+              project={project}
+              lead={index === 0}
+              locale={locale}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function HomeView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const profile = getProfile(locale);
@@ -488,62 +546,8 @@ export function HomeView({ locale }: { locale: Locale }) {
       <Hero locale={locale} />
       <Intro locale={locale} />
       <Principle locale={locale} />
+      <Work locale={locale} />
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
-      {/* Selected work */}
-      <section id="work" className="scroll-mt-20 border-b border-line py-12 sm:py-16">
-        <div className="mb-4 flex items-baseline justify-between">
-          <h2 className="label">{t.home.work}</h2>
-          <span className="label text-faint">
-            {profile.projects.length}{" "}
-            {profile.projects.length === 1 ? t.home.project : t.home.projects}
-          </span>
-        </div>
-        <ul className="border-t border-line">
-          {profile.projects.map((project) => {
-            const body = (
-              <div className="space-y-2.5 py-7">
-                <div className="flex items-baseline gap-2.5">
-                  <h3 className="font-display text-xl font-medium text-ink transition-colors group-hover:text-accent">
-                    {project.name}
-                  </h3>
-                  <span className="label text-faint">{project.kind}</span>
-                  {project.url && (
-                    <span
-                      aria-hidden
-                      className="text-accent opacity-0 transition-opacity group-hover:opacity-100"
-                    >
-                      ↗
-                    </span>
-                  )}
-                </div>
-                <p className="max-w-2xl leading-relaxed text-muted">
-                  {project.description}
-                </p>
-                <p className="label pt-1 text-faint">
-                  {project.stack.join("  ·  ")}
-                </p>
-              </div>
-            );
-            return (
-              <li key={project.name} className="border-b border-line">
-                {project.url ? (
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block"
-                  >
-                    {body}
-                  </a>
-                ) : (
-                  <div className="group">{body}</div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
       {/* Experience */}
       <section className="border-b border-line py-12 sm:py-16">
         <div className="mb-9 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
