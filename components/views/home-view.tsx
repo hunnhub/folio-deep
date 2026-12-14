@@ -385,6 +385,11 @@ function Intro({ locale }: { locale: Locale }) {
               index % 2 ? <strong key={index}>{part}</strong> : part
             )}
           </p>
+          <div className="f-prose f-reveal">
+            {profile.intro.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         </div>
       </div>
     </section>
