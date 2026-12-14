@@ -639,6 +639,11 @@ function Guides({ locale }: { locale: Locale }) {
                   <p lang={contentLang} className="line-clamp-3 leading-relaxed text-muted">
                     {course.description}
                   </p>
+                  <p className="label text-faint">
+                    {course.lessonCount}{" "}
+                    {course.lessonCount === 1 ? t.guides.lesson : t.guides.lessons},{" "}
+                    {course.totalReadingTime} {t.guides.min}
+                  </p>
                 </div>
               </Link>
             </li>
