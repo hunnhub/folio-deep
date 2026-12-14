@@ -578,6 +578,25 @@ function german(): AboutCopy {
           ein KI-Engineering-Team für Kunden in den USA geleitet und
           Retrieval-Pipelines sowie feinabgestimmte Modelle entworfen.
         </p>
+
+        <H2>Was Sie hier finden</H2>
+        <p>
+          Ausführliche Notizen zu den Dingen, die ich immer wieder neu lerne:
+          Systeme und Netzwerke, die Interna der Sprachen, die ich nutze, das
+          Handwerk, Code zu schreiben, der bleibt, und was ich aus lesenswerten
+          KI-Papers mitnehme. Die Essays erscheinen auf Englisch.
+        </p>
+
+        <H2>Anderswo</H2>
+        <Contact>
+          {({ email, github, rss }) => (
+            <>
+              Am schnellsten erreichen Sie mich per {email("E-Mail")}. Mein Code
+              liegt auf {github("GitHub")}, und neue Essays erscheinen per{" "}
+              {rss("RSS")}.
+            </>
+          )}
+        </Contact>
       </>
     ),
   };
