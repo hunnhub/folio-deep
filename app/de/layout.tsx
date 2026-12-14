@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
+import "../folio.css";
+import { FolioShell } from "@/components/folio/folio-shell";
 import { DocumentLang } from "@/components/document-lang";
 import { site } from "@/lib/site";
 import { getDictionary } from "@/lib/i18n/dictionary";
@@ -71,11 +71,7 @@ export default function GermanLayout({ children }: { children: ReactNode }) {
   return (
     <div lang="de" className="flex flex-1 flex-col">
       <DocumentLang lang="de" />
-      <SiteHeader locale="de" />
-      <main id="main" className="flex-1">
-        {children}
-      </main>
-      <SiteFooter locale="de" />
+      <FolioShell locale="de">{children}</FolioShell>
     </div>
   );
 }
