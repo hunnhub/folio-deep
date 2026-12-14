@@ -44,17 +44,19 @@ export function WritingView({ locale }: { locale: Locale }) {
         <EnglishNote text={t.inEnglish} />
       </ListHead>
 
-      <div className="py-10">
+      <div className="grid gap-16 pb-[clamp(4rem,9vw,8rem)]">
         {years.map(([year, yearPosts]) => (
-          <section key={year} className="pt-12 first:pt-2">
-            <div className="mb-3 flex items-baseline gap-3">
-              <h2 className="font-display text-3xl font-medium text-ink">
-                {year}
-              </h2>
-              <span className="label">
-                {countEssays(yearPosts.length, locale)}
-              </span>
-            </div>
+          <section
+            key={year}
+            aria-labelledby={`year-${year}`}
+            className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,10fr)] lg:gap-10"
+          >
+            <h2
+              id={`year-${year}`}
+              className="text-2xl font-semibold lg:sticky lg:top-24 lg:self-start lg:pt-7"
+            >
+              {year}
+            </h2>
             <PostList posts={yearPosts} locale={locale} />
           </section>
         ))}
