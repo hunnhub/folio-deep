@@ -7,8 +7,9 @@ import { getDictionary } from "../i18n/dictionary";
 import { getProfile } from "../i18n/profile";
 
 /**
- * The social card, drawn like the home page: Deepak in front of Siegen at
- * blue hour.
+ * The social cards, drawn like the home page: Siegen at blue hour. The pages
+ * share one with Deepak in front of the town; an essay gets the same town
+ * with its title in the sky.
  */
 
 export const portfolioCardSize = { width: 1200, height: 630 };
@@ -119,6 +120,45 @@ export function renderPortfolioCard(locale: Locale) {
           ))}
           <div style={{ display: "flex", marginTop: 24, fontSize: 30, color: MUTED }}>
             {`${profile.role} in ${profile.location}`}
+          </div>
+        </div>
+      </Scene>
+    ),
+    { ...portfolioCardSize, fonts: fonts() }
+  );
+}
+
+/** One essay: its title in the sky over the town, the facts under it. */
+export function renderEssayCard({ title, meta }: { title: string; meta: string }) {
+  const picture = jpeg(
+    read(path.join(process.cwd(), "public", "siegen", "share-town.jpg"))
+  );
+
+  return new ImageResponse(
+    (
+      <Scene picture={picture}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            padding: "62px 68px",
+            width: "100%",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              maxWidth: 1040,
+              fontSize: title.length > 48 ? 68 : 82,
+              fontWeight: 600,
+              lineHeight: 1.04,
+              letterSpacing: -3,
+            }}
+          >
+            {title}
+          </div>
+          <div style={{ display: "flex", marginTop: 24, fontSize: 28, color: MUTED }}>
+            {meta}
           </div>
         </div>
       </Scene>
