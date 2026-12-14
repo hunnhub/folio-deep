@@ -1483,6 +1483,13 @@
 .f-inst[data-live="true"] .vz-rag__packet--b {
   animation: vz-rag-packet-b 8s linear infinite both;
 }
+.f-inst[data-live="true"] .vz-rag__link {
+  stroke-dasharray: 60;
+  animation: vz-rag-link 8s var(--ease-out) infinite both;
+}
+.f-inst[data-live="true"] .vz-rag__hit {
+  animation: vz-rag-hit 8s linear infinite both;
+}
 @keyframes vz-rag-type {
   0%, 2% { width: 0; }
   16%, 96% { width: 210px; }
@@ -1504,6 +1511,17 @@
   24% { opacity: 1; }
   29% { opacity: 1; transform: translateX(28px); }
   30%, 100% { opacity: 0; transform: translateX(28px); }
+}
+@keyframes vz-rag-link {
+  0%, 30% { stroke-dashoffset: 60; }
+  38%, 96% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 60; }
+}
+@keyframes vz-rag-hit {
+  0%, 30% { opacity: 0.35; }
+  34% { opacity: 1; }
+  38%, 96% { opacity: 1; }
+  100% { opacity: 0.35; }
 }
 }
 
