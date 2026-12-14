@@ -22,6 +22,10 @@
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
+  /* Portfolio-only colours; the guides map them to their own accent. */
+  --color-signal: var(--signal);
+  --color-on-signal: var(--on-signal);
+  --color-card: var(--card);
 
   /* Role variables, not families: each section names its own fonts on :root
      (lib/fonts), and the portfolio swaps the roles in app/folio.css. */
@@ -41,6 +45,10 @@
   --font-code: var(--font-jetbrains, ui-monospace), ui-monospace, "SF Mono",
     Menlo, monospace;
   --font-numerals: var(--font-code);
+
+  --signal: var(--accent);
+  --on-signal: var(--paper);
+  --card: var(--paper);
 
   --paper: #faf9f5;
   --surface: #f0eee6;
