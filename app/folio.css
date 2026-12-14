@@ -26,4 +26,14 @@
   --font-code: var(--font-martian, ui-monospace), ui-monospace, "SF Mono",
     Menlo, Consolas, monospace;
   --font-numerals: var(--font-body);
+
+  /* The blue hour palette. */
+  --night: #0a1b30;
+  --evening: #16476b;
+  --dusk: #3a7299;
+  --haze: #9d8dab;
+  --glow: #f4be8f;
+  --lamp: #f9f4ed;
+  /* The forest at the foot of the scene, for whatever continues it. */
+  --forest: #07182c;
 }
