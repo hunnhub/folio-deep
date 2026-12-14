@@ -129,12 +129,14 @@ const en = {
     visit: "Visit site",
     privateWork: "Ask me about this one",
     builtWith: "Built with",
+    pathTitle: "From production back to university",
     experience: "Experience",
     experienceLead:
       "Product engineering across SaaS, AI workflows, and production systems.",
     education: "Education",
     educationLead:
       "Computer science in two countries: the foundation in Islamabad, the master's in Siegen.",
+    now: "Now",
     specialization: "Specialization",
     expected: "Expected",
     current: "Current",
@@ -350,12 +352,14 @@ const de: Dictionary = {
     visit: "Website besuchen",
     privateWork: "Dazu gern mehr im Gespräch",
     builtWith: "Gebaut mit",
+    pathTitle: "Aus der Praxis zurück an die Uni",
     experience: "Berufserfahrung",
     experienceLead:
       "Produktentwicklung für SaaS, KI-Workflows und Systeme im Produktivbetrieb.",
     education: "Studium",
     educationLead:
       "Informatik in zwei Ländern: das Fundament in Islamabad, der Master in Siegen.",
+    now: "Heute",
     specialization: "Vertiefung",
     expected: "Voraussichtlich",
     current: "Aktuell",
