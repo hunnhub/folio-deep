@@ -539,6 +539,17 @@ function StudyEntry({ entry, locale }: { entry: Education; locale: Locale }) {
             {entry.location}
           </span>
         </p>
+        {entry.specialization && (
+          <p className="grid gap-1">
+            <span className="label text-muted">{t.specialization}</span>
+            <span className="text-xl font-semibold leading-snug text-ink">
+              {entry.specialization}
+            </span>
+            {entry.department && (
+              <span className="text-sm text-muted">{entry.department}</span>
+            )}
+          </p>
+        )}
         <p className="max-w-[62ch] leading-relaxed text-muted">{entry.summary}</p>
       </div>
     </article>
