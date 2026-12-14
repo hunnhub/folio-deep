@@ -455,6 +455,9 @@ function Principle({ locale }: { locale: Locale }) {
                 <li key={question}>{question}</li>
               ))}
             </ul>
+            <div className="f-prose">
+              <p>{t.historyEnd}</p>
+            </div>
           </div>
         </div>
       </div>

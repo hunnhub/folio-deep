@@ -122,6 +122,8 @@ const en = {
       "What did it solve that nothing else could?",
       "How does it actually work?",
     ],
+    historyEnd:
+      "That is why I remember things clearly, understand them deeply, and do better work with them. It is also why a new tool never worries me: every tool is someone’s answer to an older problem.",
     experience: "Experience",
     experienceLead:
       "Product engineering across SaaS, AI workflows, and production systems.",
@@ -337,6 +339,8 @@ const de: Dictionary = {
       "Was hat es gelöst, was nichts anderes konnte?",
       "Wie funktioniert es wirklich?",
     ],
+    historyEnd:
+      "Deshalb behalte ich Dinge klar im Kopf, verstehe sie gründlich und arbeite besser mit ihnen. Und deshalb schreckt mich kein neues Tool: Jedes Tool ist die Antwort auf ein älteres Problem.",
     experience: "Berufserfahrung",
     experienceLead:
       "Produktentwicklung für SaaS, KI-Workflows und Systeme im Produktivbetrieb.",
