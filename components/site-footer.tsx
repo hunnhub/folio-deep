@@ -4,7 +4,6 @@ import { getPrimaryNav } from "@/lib/navigation";
 import { localizePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { getProfile } from "@/lib/i18n/profile";
-import { GermanFlag } from "./german-flag";
 import { ConsentSettingsButton } from "./consent/consent-settings-button";
 import { Monogram } from "./monogram";
 
@@ -29,34 +28,29 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
 
   return (
     <footer className="folio-stage">
-      <div className="mx-auto max-w-5xl px-5 sm:px-6">
-        <div className="grid gap-8 border-b border-line py-12 sm:grid-cols-[1.35fr_0.9fr] sm:items-center sm:py-16">
-          <div>
-            <p className="label mb-3">{t.footer.available}</p>
-            <h2 className="max-w-2xl text-balance font-display text-3xl font-medium leading-tight tracking-tight text-ink sm:text-4xl">
-              {t.footer.pitch}
-            </h2>
-          </div>
-          <div className="space-y-4 sm:justify-self-end">
+      <section
+        id="contact"
+        aria-labelledby="contact-title"
+        className="f-split scroll-mt-14"
+      >
+        <div className="f-split__text f-contact__text">
+          <h2 id="contact-title" className="f-contact__title">
+            {t.footer.pitch}
+          </h2>
+          <p className="f-prose">
+            {t.footer.based} {profile.location}. {t.footer.basedRest}
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${site.author.email}`}
-              className="inline-flex w-full items-center justify-between gap-4 rounded-md border border-line-strong bg-paper px-4 py-3 font-display text-ink transition-colors hover:border-accent sm:w-72"
+              className="folio-btn folio-btn--signal"
             >
-              <span>{t.footer.cta}</span>
-              <span aria-hidden className="text-accent">
-                -&gt;
-              </span>
+              {t.footer.cta}
             </a>
-            <p className="max-w-xs text-sm leading-relaxed text-muted">
-              <span className="inline-flex items-center gap-1.5 text-ink">
-                <GermanFlag className="w-3.5" />
-                {t.footer.based} {profile.location}.
-              </span>{" "}
-              {t.footer.basedRest}
-            </p>
           </div>
         </div>
-
+      </section>
+      <div className="mx-auto max-w-5xl px-5 sm:px-6">
         <div className="grid gap-10 py-10 sm:grid-cols-[1.4fr_1fr_1fr] sm:py-12">
           <div>
             <div className="mb-4 flex items-center gap-3">
