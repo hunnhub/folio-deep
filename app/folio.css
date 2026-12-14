@@ -543,6 +543,26 @@
   }
 }
 
+@media (min-width: 64rem) {
+  .f-hero {
+    min-height: max(36rem, 100svh);
+    grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .f-hero__text {
+    grid-column: 2;
+    grid-row: 1;
+    gap: clamp(1rem, 2.6svh, 1.75rem);
+    padding: clamp(1.5rem, 8svh, 6rem) 0 0;
+  }
+  .f-hero__name {
+    font-size: clamp(4rem, min(7.5vw, 14.5svh), 8.2rem);
+  }
+  .f-hero__lede {
+    max-width: 32ch;
+  }
+}
+
 /* ── Reveals ────────────────────────────────────────────────────────────────
    Played once on a clock when a block scrolls in (components/folio/
    reveals.tsx), never scrubbed by the scroll position, so they look the
