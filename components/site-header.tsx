@@ -53,6 +53,12 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
             />
             <ThemeToggle labels={t.theme} />
           </div>
+          <Link
+            href={`${home}#contact`}
+            className="folio-btn ml-1 hidden !h-10 !px-4 md:inline-flex"
+          >
+            {t.nav.contact}
+          </Link>
           <MobileNav
             heading={t.nav.menu}
             items={[{ href: localizePath("/", locale), label: t.nav.home }, ...nav]}
