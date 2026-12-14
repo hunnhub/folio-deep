@@ -498,6 +498,9 @@ function CaseStudy({
           {project.name}
         </h3>
         <p className="max-w-[54ch] leading-relaxed text-muted">{project.description}</p>
+        <p className="max-w-[54ch] leading-relaxed text-muted">
+          {t.builtWith} {inWords(project.stack, locale)}.
+        </p>
       </div>
     </article>
   );

@@ -126,6 +126,7 @@ const en = {
     workTitle: "Three systems I built",
     workLead:
       "Client names stay private, so each one is described by what it does. The screens are working sketches of the real thing, running on made-up data.",
+    builtWith: "Built with",
     experience: "Experience",
     experienceLead:
       "Product engineering across SaaS, AI workflows, and production systems.",
@@ -344,6 +345,7 @@ const de: Dictionary = {
     workTitle: "Drei Systeme, die ich gebaut habe",
     workLead:
       "Kundennamen bleiben privat, deshalb steht hier, was jedes System tut. Die Bildschirme sind bewegte Skizzen davon und laufen mit erfundenen Daten.",
+    builtWith: "Gebaut mit",
     experience: "Berufserfahrung",
     experienceLead:
       "Produktentwicklung für SaaS, KI-Workflows und Systeme im Produktivbetrieb.",
