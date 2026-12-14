@@ -96,7 +96,7 @@ export type Profile = {
 
 export const profile: Profile = {
   role: "Software Engineer",
-  focus: "Full-Stack & AI Systems",
+  focus: "Software systems, end to end",
   location: "Siegen, Germany",
   locationLong: "Siegen, North Rhine-Westphalia, Germany",
   city: "Siegen",

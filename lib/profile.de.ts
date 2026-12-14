@@ -55,7 +55,7 @@ export type ProfileTranslation = Partial<
 
 export const profileDe: ProfileTranslation = {
   role: "Software Engineer",
-  focus: "Full-Stack & KI-Systeme",
+  focus: "Softwaresysteme, durchgängig",
   location: "Siegen, Deutschland",
   locationLong: "Siegen, Nordrhein-Westfalen, Deutschland",
   region: "Nordrhein-Westfalen",
