@@ -677,6 +677,21 @@
 .f-hero[data-view="agent"] .f-hero__name span {
   display: inline;
 }
+.f-hero[data-view="agent"] .f-hero__name::before {
+  content: "# ";
+  color: var(--glow);
+}
+.f-hero[data-view="agent"] .f-hero__lede {
+  max-width: 48ch;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+.f-hero[data-view="agent"] .f-hero__lede::before {
+  content: "> ";
+  color: var(--glow);
+}
 .f-hero__facts {
   display: grid;
   gap: 0.45rem;
