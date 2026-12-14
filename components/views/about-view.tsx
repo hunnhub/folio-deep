@@ -337,6 +337,7 @@ type AboutCopy = {
 
 function english(): AboutCopy {
   const profile = getProfile("en");
+  const [job] = profile.experience;
 
   return {
     title: (
@@ -422,6 +423,15 @@ function english(): AboutCopy {
           architecture that has to survive growth to AI features that have to
           hold up in production. The degree is where I take those a level
           deeper, with the theory underneath them.
+        </p>
+
+        <H2>What I&rsquo;m doing now</H2>
+        <p>
+          The master&rsquo;s in Siegen has my full attention. Until September
+          2026 I was a {job.roles[0].role} at {job.company}, leading scalable
+          systems for prop firm platforms and CRM products used by high-traffic
+          businesses. Before that I led an AI engineering team for US clients,
+          designing retrieval pipelines and fine-tuned models.
         </p>
       </>
     ),
