@@ -1005,6 +1005,24 @@
 :root[data-theme="dark"] .f-inst {
   background: #0c2138;
 }
+.f-inst__bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid rgba(249, 244, 237, 0.1);
+  font-size: 0.85rem;
+  color: rgba(249, 244, 237, 0.66);
+}
+.f-inst__bar > * {
+  min-width: 0;
+}
+.f-inst__title {
+  font-weight: 580;
+  color: var(--lamp);
+}
 
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away
