@@ -504,6 +504,8 @@ function JobEntry({ job, locale }: { job: Job; locale: Locale }) {
 function StudyEntry({ entry, locale }: { entry: Education; locale: Locale }) {
   const t = getDictionary(locale).home;
   const running = entry.end === null;
+  const localName =
+    entry.localName && entry.localName !== entry.school ? entry.localName : null;
 
   return (
     <article className="f-entry f-reveal">
@@ -527,6 +529,15 @@ function StudyEntry({ entry, locale }: { entry: Education; locale: Locale }) {
           ) : (
             entry.school
           )}
+          {localName && (
+            <span lang="de" className="font-normal text-faint">
+              , {localName}
+            </span>
+          )}
+          <span className="label mt-1 flex items-center gap-1.5 text-faint">
+            {entry.countryCode === "DE" && <GermanFlag className="w-4" />}
+            {entry.location}
+          </span>
         </p>
         <p className="max-w-[62ch] leading-relaxed text-muted">{entry.summary}</p>
       </div>
