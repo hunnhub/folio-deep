@@ -501,6 +501,20 @@ function CaseStudy({
         <p className="max-w-[54ch] leading-relaxed text-muted">
           {t.builtWith} {inWords(project.stack, locale)}.
         </p>
+        {project.url ? (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="f-more"
+          >
+            {t.visit} {new URL(project.url).host}
+          </a>
+        ) : (
+          <a href="#contact" className="f-more">
+            {t.privateWork}
+          </a>
+        )}
       </div>
     </article>
   );

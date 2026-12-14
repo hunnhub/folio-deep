@@ -126,6 +126,8 @@ const en = {
     workTitle: "Three systems I built",
     workLead:
       "Client names stay private, so each one is described by what it does. The screens are working sketches of the real thing, running on made-up data.",
+    visit: "Visit site",
+    privateWork: "Ask me about this one",
     builtWith: "Built with",
     experience: "Experience",
     experienceLead:
@@ -345,6 +347,8 @@ const de: Dictionary = {
     workTitle: "Drei Systeme, die ich gebaut habe",
     workLead:
       "Kundennamen bleiben privat, deshalb steht hier, was jedes System tut. Die Bildschirme sind bewegte Skizzen davon und laufen mit erfundenen Daten.",
+    visit: "Website besuchen",
+    privateWork: "Dazu gern mehr im Gespräch",
     builtWith: "Gebaut mit",
     experience: "Berufserfahrung",
     experienceLead:
