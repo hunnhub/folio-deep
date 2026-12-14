@@ -96,3 +96,11 @@
 
   color-scheme: dark;
 }
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
+
+:root:has([data-site="folio"]) body {
+  background-image: none;
+  font-size: 1.0625rem;
+  font-variation-settings: "wdth" 100;
+}
