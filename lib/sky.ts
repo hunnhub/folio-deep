@@ -81,3 +81,10 @@ const DUST: readonly Star[] = (() => {
     return [ra, dec, 4.7 + next() * 1.5];
   });
 })();
+
+/** Local sidereal time in hours. */
+function sidereal(now: number): number {
+  const days = (now - J2000) / DAY;
+  const hours = 18.697374558 + 24.06570982441908 * days + LON / 15;
+  return ((hours % 24) + 24) % 24;
+}
