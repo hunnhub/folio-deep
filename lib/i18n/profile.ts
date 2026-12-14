@@ -33,6 +33,7 @@ export function getProfile(locale: Locale): Profile {
       const text = t.projects?.[project.id];
       return {
         ...project,
+        name: text?.name ?? project.name,
         kind: text?.kind ?? project.kind,
         description: text?.description ?? project.description,
       };

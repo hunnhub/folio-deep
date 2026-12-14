@@ -8,6 +8,7 @@
 import type { Profile } from "./profile";
 
 type ProjectText = {
+  name?: string;
   kind?: string;
   description?: string;
 };
