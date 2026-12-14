@@ -6,6 +6,7 @@ import { getDictionary } from "@/lib/i18n/dictionary";
 import { getProfile } from "@/lib/i18n/profile";
 import { ConsentSettingsButton } from "./consent/consent-settings-button";
 import { Monogram } from "./monogram";
+import { CopyEmail } from "./folio/copy-email";
 
 export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
   const t = getDictionary(locale);
@@ -50,6 +51,10 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
             >
               {t.footer.cta}
             </a>
+            <CopyEmail
+              email={site.author.email}
+              labels={{ copy: t.footer.copy, copied: t.footer.copied }}
+            />
           </div>
         </div>
       </section>

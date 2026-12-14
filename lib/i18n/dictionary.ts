@@ -58,6 +58,8 @@ const en = {
     available: "Available for select work",
     pitch: "Got a hard problem that needs understanding before it needs code?",
     cta: "Start a conversation",
+    copy: "Copy address",
+    copied: "Copied",
     based: "Based in",
     basedRest: "Write to me about the problem, not the stack.",
     explore: "Explore",
@@ -281,6 +283,8 @@ const de: Dictionary = {
     pitch:
       "Ein schwieriges Problem, das erst verstanden werden will, bevor es Code braucht?",
     cta: "Kontakt aufnehmen",
+    copy: "Adresse kopieren",
+    copied: "Kopiert",
     based: "Ansässig in",
     basedRest: "Schreiben Sie mir über das Problem, nicht über den Stack.",
     explore: "Entdecken",
