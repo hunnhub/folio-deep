@@ -11,7 +11,8 @@ import { getDictionary } from "@/lib/i18n/dictionary";
 
 /**
  * The portfolio masthead: the mark and name, four links, the tools (search,
- * language, theme) and the way to the contact block.
+ * language, theme) and the way to the contact block. On the home page it is
+ * see-through until the hero has scrolled past (app/folio.css).
  *
  * Below `lg` the bar keeps only the name, search and a "Menu" button; the
  * links, contact, language and theme all live in the full-screen menu.

@@ -267,6 +267,21 @@
   gap: 1rem;
   height: calc(var(--header) - 1px);
 }
+/* Over the hero the bar is part of the sky (HeroFrame sets data-sky once the
+   hero has scrolled past). */
+:root:has(.f-hero):not([data-sky="past"]) .folio-header {
+  background: transparent;
+  border-bottom-color: transparent;
+  --ink: var(--lamp);
+  --paper: var(--night);
+  --muted: rgba(249, 244, 237, 0.82);
+  --faint: rgba(249, 244, 237, 0.62);
+  --line: rgba(249, 244, 237, 0.22);
+  --line-strong: rgba(249, 244, 237, 0.34);
+  --surface: rgba(249, 244, 237, 0.1);
+  --card: rgba(249, 244, 237, 0.14);
+  --accent: var(--glow);
+}
 .folio-brand {
   display: inline-flex;
   min-width: 0;
