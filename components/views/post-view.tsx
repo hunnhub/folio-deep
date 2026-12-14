@@ -75,14 +75,14 @@ export async function PostView({
 
               <h1
                 lang={essayLang}
-                className="mt-5 text-balance font-display text-[2.2rem] font-semibold leading-[1.08] tracking-tight sm:text-[2.9rem]"
+                className="mt-6 text-balance text-[clamp(2.3rem,4.6vw,3.6rem)] font-semibold leading-[1.04] !tracking-[-0.035em]"
               >
                 {post.title}
               </h1>
 
               <p
                 lang={essayLang}
-                className="mt-5 text-balance font-serif text-xl leading-relaxed text-muted"
+                className="mt-5 text-pretty text-xl leading-relaxed text-muted"
               >
                 {post.description}
               </p>
