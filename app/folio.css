@@ -72,3 +72,16 @@
 
   color-scheme: light;
 }
+
+:root[data-theme="dark"]:has([data-site="folio"]) {
+  --paper: #071422;
+  --surface: #0d1f32;
+  --card: #11273d;
+  --ink: #f3ede4;
+  --muted: #a6b5c6;
+  --faint: #8194a8;
+  --line: #182c43;
+  --line-strong: #2d4763;
+
+  color-scheme: dark;
+}
