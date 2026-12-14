@@ -1149,6 +1149,20 @@
   text-decoration-color: currentColor;
 }
 
+/* ── Photo byline at the end of an essay ────────────────────────────────── */
+
+.f-byline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+}
+.f-byline img {
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 999px;
+}
+
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away
    again (components/folio/folio-menu.tsx sets data-state). Its bar repeats
