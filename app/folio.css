@@ -515,6 +515,22 @@
   .f-hero__portrait {
     align-self: end;
   }
+  .f-scene {
+    bottom: 6rem;
+  }
+  .f-scene__land,
+  .f-scene__lights {
+    right: auto;
+    left: max(calc(var(--scene) * -0.655), calc(100% - var(--scene)));
+    bottom: 5.5rem;
+  }
+  .f-scene::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 5.6rem;
+    background: var(--forest);
+  }
 }
 
 /* ── Reveals ────────────────────────────────────────────────────────────────
