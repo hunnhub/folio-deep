@@ -1,0 +1,54 @@
+/**
+ * The ERP in miniature: a purchase request travelling the approval
+ * chain the ERP enforces, with the AI engine's check surfacing on the way.
+ * The still frame (server render, reduced motion, off screen) stops at the
+ * finance step with the AI note showing, which is the part worth seeing.
+ * Motion is CSS only (app/folio.css, `.vz-flow`), switched on by the
+ * instrument's data-live.
+ */
+
+const modules = ["HR", "Payroll", "Procurement", "Documents", "CRM", "Reports"];
+
+export function WorkflowVisual() {
+  return (
+    <svg
+      viewBox="0 0 640 380"
+      className="vz-flow"
+      style={{ fontFamily: "var(--font-body)", fontVariantNumeric: "tabular-nums" }}
+      aria-hidden="true"
+    >
+      {/* Module rail */}
+      <g fontSize="10">
+        <text x="16" y="34" fill="rgba(249,244,237,0.64)">
+          Modules
+        </text>
+        {modules.map((name, i) => {
+          const y = 62 + i * 34;
+          const active = name === "Procurement";
+          return (
+            <g key={name}>
+              {active && (
+                <>
+                  <rect x="12" y={y - 17} width="138" height="26" fill="rgba(244,190,143,0.14)" />
+                  <rect x="12" y={y - 17} width="2" height="26" fill="#f4be8f" />
+                </>
+              )}
+              <rect
+                x="24"
+                y={y - 9}
+                width="9"
+                height="9"
+                fill="none"
+                stroke={active ? "#f4be8f" : "rgba(249,244,237,0.35)"}
+              />
+              <text x="42" y={y} fill={active ? "#f9f4ed" : "rgba(249,244,237,0.55)"}>
+                {name}
+              </text>
+            </g>
+          );
+        })}
+      </g>
+      <line x1="164" x2="164" y1="14" y2="366" stroke="rgba(249,244,237,0.08)" />
+    </svg>
+  );
+}
