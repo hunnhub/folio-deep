@@ -39,6 +39,9 @@ const en = {
     closeMenu: "Close menu",
     connect: "Connect",
     homeLink: "home",
+    work: "Work",
+    guides: "Guides",
+    contact: "Contact",
   },
   theme: {
     toDark: "Switch to dark theme",
@@ -170,6 +173,9 @@ const de: Dictionary = {
     closeMenu: "Menü schließen",
     connect: "Kontakt",
     homeLink: "Startseite",
+    work: "Projekte",
+    guides: "Guides",
+    contact: "Kontakt",
   },
   theme: {
     toDark: "Zum dunklen Design wechseln",
