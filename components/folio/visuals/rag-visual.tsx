@@ -4,6 +4,7 @@
  * answers from them. The still frame shows the whole pipeline at once; when
  * live, each stage lights in order (CSS only, `.vz-rag` in app/folio.css).
  */
+const embedding = [0.62, 0.3, 0.84, 0.46, 0.18, 0.72, 0.55, 0.9, 0.35, 0.68, 0.24, 0.78];
 
 export function RagVisual() {
   return (
@@ -30,6 +31,28 @@ export function RagVisual() {
             to run out this week?
           </text>
         </g>
+      </g>
+
+      {/* 2. Embedding */}
+      <g>
+        <text x="270" y="30" fontSize="10.5" fill="rgba(249,244,237,0.64)">
+          Embedding
+        </text>
+        {embedding.map((value, i) => (
+          <rect
+            key={i}
+            className="vz-rag__dim"
+            style={{ animationDelay: `${i * 0.04}s` }}
+            x={270 + i * 8}
+            y={96 - value * 52}
+            width="5"
+            height={value * 52}
+            fill={i % 4 === 2 ? "#f4be8f" : "rgba(249,244,237,0.7)"}
+          />
+        ))}
+        <text x="270" y="112" fontSize="9" fill="rgba(249,244,237,0.64)">
+          [0.62, 0.30, 0.84, ...]
+        </text>
       </g>
     </svg>
   );
