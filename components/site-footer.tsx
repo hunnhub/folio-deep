@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { getPrimaryNav } from "@/lib/navigation";
@@ -56,6 +57,14 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
               labels={{ copy: t.footer.copy, copied: t.footer.copied }}
             />
           </div>
+        </div>
+        <div className="f-split__photo">
+          <Image
+            src="/photos/deepak-at-night.webp"
+            alt={`${t.home.portrait} ${site.name}`}
+            fill
+            sizes="(min-width: 1024px) 42vw, 100vw"
+          />
         </div>
       </section>
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
