@@ -1402,6 +1402,16 @@
   transform-box: fill-box;
   transform-origin: center;
 }
+.f-inst[data-live="true"] .vz-flow__progress {
+  animation: vz-flow-progress 7s var(--ease-in-out) infinite both;
+}
+@keyframes vz-flow-progress {
+  0%, 8% { stroke-dashoffset: 100; }
+  28%, 38% { stroke-dashoffset: 66.2; }
+  55%, 70% { stroke-dashoffset: 32.3; }
+  82%, 96% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 100; }
+}
 }
 
 /* Full page loads between portfolio pages (the EN / DE switch is one)
