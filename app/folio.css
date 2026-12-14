@@ -1462,8 +1462,18 @@
   96% { opacity: 1; transform: scale(1); }
   100% { opacity: 0; }
 }
+
+/* Retrieval pipeline (the commerce platform). Still frame: every stage shown. */
 .vz-rag__packet {
   opacity: 0;
+}
+.f-inst[data-live="true"] .vz-rag__type {
+  animation: vz-rag-type 8s steps(28, end) infinite both;
+}
+@keyframes vz-rag-type {
+  0%, 2% { width: 0; }
+  16%, 96% { width: 210px; }
+  100% { width: 0; }
 }
 }
 
