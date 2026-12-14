@@ -797,6 +797,21 @@
   text-wrap: pretty;
 }
 
+/* The numbers, as one sentence you read and not a wall of tiles. */
+.f-numbers {
+  max-width: 46ch;
+  font-size: clamp(1.45rem, 3vw, 2.75rem);
+  font-weight: 450;
+  line-height: 1.28;
+  letter-spacing: -0.022em;
+  color: var(--faint);
+  text-wrap: pretty;
+}
+.f-numbers strong {
+  font-weight: 680;
+  color: var(--ink);
+}
+
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away
    again (components/folio/folio-menu.tsx sets data-state). Its bar repeats

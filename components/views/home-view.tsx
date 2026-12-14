@@ -378,6 +378,14 @@ function Intro({ locale }: { locale: Locale }) {
     <section aria-labelledby="intro-title" className="folio-section">
       <div className="folio-wrap grid gap-[clamp(2.5rem,5vw,4.5rem)]">
         <SectionHead title={t.statement} id="intro-title" />
+
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
+          <p className="f-numbers f-reveal">
+            {t.numbers.split("**").map((part, index) =>
+              index % 2 ? <strong key={index}>{part}</strong> : part
+            )}
+          </p>
+        </div>
       </div>
     </section>
   );
