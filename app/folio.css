@@ -578,6 +578,12 @@
 ::view-transition-new(.folio-page-in) {
   animation: 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both folio-vt-page-in;
 }
+::view-transition-old(root) {
+  animation: 0.25s ease both folio-vt-out;
+}
+::view-transition-new(root) {
+  animation: 0.35s ease 0.05s both folio-vt-in;
+}
 
 /* Theme change: the new theme spreads out from the toggle as a circle. */
 :root[data-vt="theme"]::view-transition-old(root) {
@@ -585,6 +591,17 @@
 }
 :root[data-vt="theme"]::view-transition-new(root) {
   animation: 0.75s cubic-bezier(0.65, 0, 0.35, 1) both folio-vt-theme;
+}
+
+@keyframes folio-vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes folio-vt-in {
+  from {
+    opacity: 0;
+  }
 }
 @keyframes folio-vt-page-out {
   to {
