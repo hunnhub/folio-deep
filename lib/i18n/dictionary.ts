@@ -71,7 +71,7 @@ const en = {
     imprint: "Imprint",
     privacy: "Privacy",
     privacySettings: "Privacy settings",
-    colophon: "Next.js, Markdown, and a stubborn preference for fast pages.",
+    backToTop: "Back to top",
   },
   home: {
     portrait: "Portrait of",
@@ -296,8 +296,7 @@ const de: Dictionary = {
     imprint: "Impressum",
     privacy: "Datenschutz",
     privacySettings: "Datenschutz-Einstellungen",
-    colophon:
-      "Next.js, Markdown und eine hartnäckige Vorliebe für schnelle Seiten.",
+    backToTop: "Nach oben",
   },
   home: {
     portrait: "Porträt von",
