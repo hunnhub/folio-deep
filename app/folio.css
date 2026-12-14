@@ -136,4 +136,12 @@
   color: var(--accent);
   text-decoration-color: currentColor;
 }
+
+/* The page width every section shares. */
+.folio-wrap {
+  width: 100%;
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
 }
