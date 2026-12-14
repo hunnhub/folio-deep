@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 const W = 640;
 const H = 380;
 const PLOT = { x0: 14, x1: 436, y0: 22, y1: 268 };
@@ -37,6 +41,18 @@ function createFeed(): Feed {
 }
 
 export function TerminalVisual() {
+  const [feed] = useState(createFeed);
+
+  const { candles } = feed;
+  const highs = candles.map((c) => c.h);
+  const lows = candles.map((c) => c.l);
+  const max = Math.max(...highs) + 30;
+  const min = Math.min(...lows) - 30;
+  const y = (value: number) =>
+    PLOT.y0 + ((max - value) / (max - min)) * (PLOT.y1 - PLOT.y0);
+  const slot = (PLOT.x1 - PLOT.x0) / COUNT;
+  const body = slot * 0.56;
+
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
@@ -64,6 +80,34 @@ export function TerminalVisual() {
           />
         ))}
       </g>
+
+      {/* Candles and volume */}
+      {candles.map((c, i) => {
+        const x = PLOT.x0 + slot * i + slot / 2;
+        const up = c.c >= c.o;
+        const colour = up ? "#f4be8f" : "#4b86b0";
+        const top = y(Math.max(c.o, c.c));
+        const height = Math.max(1, Math.abs(y(c.o) - y(c.c)));
+        return (
+          <g key={i}>
+            <line
+              x1={x}
+              x2={x}
+              y1={y(c.h)}
+              y2={y(c.l)}
+              stroke={colour}
+              strokeWidth="1"
+            />
+            <rect
+              x={x - body / 2}
+              y={top}
+              width={body}
+              height={height}
+              fill={colour}
+            />
+          </g>
+        );
+      })}
     </svg>
   );
 }
