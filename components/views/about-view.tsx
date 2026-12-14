@@ -524,6 +524,23 @@ function german(): AboutCopy {
           auf, zum Teil, um es weiterzugeben, vor allem aber, um sicher zu sein,
           dass ich es wirklich verstanden habe.
         </p>
+
+        <H2>Wie ich lerne</H2>
+        <PullQuote cite="Alan Kay, Dr. Dobb’s Journal, 2012">
+          Pop culture holds a disdain for history. [&hellip;] I think the same is
+          true of most people who write code for money. They have no idea where
+          [their culture came from].
+        </PullQuote>
+        <p>
+          Begegnet ist mir dieser Satz in Martin Kleppmanns Designing
+          Data-Intensive Applications, und ich stimme ihm zu. Ich versuche, die
+          Ausnahme zu sein: Wenn ich etwas lerne, fange ich mit seiner
+          Geschichte an. Warum wurde es erfunden, für wen war es gedacht, und
+          welches Problem hat es gelöst, das nichts anderes lösen konnte? Diese
+          Antworten sind der Grund, warum ich Dinge klar im Kopf behalte und
+          gründlich verstehe, und warum die Arbeit, die ich darauf aufbaue,
+          besser wird.
+        </p>
       </>
     ),
   };
