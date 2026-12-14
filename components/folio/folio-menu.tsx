@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import {
   useEffect,
   useRef,
   useState,
 } from "react";
+import { Monogram } from "@/components/monogram";
 
 /** Two bars that cross into an X; the same mark opens and closes. */
 function Bars({ crossed = false }: { crossed?: boolean }) {
@@ -25,15 +27,25 @@ function Bars({ crossed = false }: { crossed?: boolean }) {
  * inline.
  */
 export function FolioMenu({
+  home,
+  brand,
   labels,
 }: {
+  /** Where the brand link goes: "/" or "/de". */
+  home: string;
+  /** The name beside the monogram. */
+  brand: string;
   labels: {
     menu: string;
     open: string;
+    close: string;
+    closeMenu: string;
+    homeLink: string;
   };
 }) {
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const closer = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const el = dialog.current;
     if (!el) return;
@@ -41,6 +53,7 @@ export function FolioMenu({
       if (!el.open) {
         el.showModal();
       }
+      closer.current?.focus({ preventScroll: true });
       return;
     }
     if (el.open) el.close();
@@ -73,6 +86,28 @@ export function FolioMenu({
           setOpen(false);
         }}
       >
+        <div className="folio-wrap f-menu__bar">
+          <Link
+            href={home}
+            aria-label={`${brand}, ${labels.homeLink}`}
+            className="folio-brand"
+          >
+            <Monogram className="h-8 w-8 shrink-0" />
+            <span className="truncate">{brand}</span>
+          </Link>
+          <button
+            ref={closer}
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label={labels.closeMenu}
+            className="f-menu-btn f-menu-btn--close"
+          >
+            <span aria-hidden className="label">
+              {labels.close}
+            </span>
+            <Bars crossed />
+          </button>
+        </div>
       </dialog>
     </>
   );
