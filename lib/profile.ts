@@ -282,7 +282,7 @@ export const profile: Profile = {
       start: "2021",
       end: "2025",
       summary:
-        "Computer Science foundation from COMSATS University Islamabad, with the portfolio work focused on full-stack systems, AI products, and production engineering.",
+        "Computer Science foundation from COMSATS University Islamabad, the base under everything in this portfolio.",
     },
   ],
 };

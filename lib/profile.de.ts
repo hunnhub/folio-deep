@@ -164,7 +164,7 @@ export const profileDe: ProfileTranslation = {
     "comsats-bs": {
       location: "Islamabad, Pakistan",
       summary:
-        "Das Informatik-Fundament von der COMSATS University Islamabad, auf dem die Arbeit in diesem Portfolio aufbaut: Full-Stack-Systeme, KI-Produkte und Software, die im Produktivbetrieb besteht.",
+        "Das Informatik-Fundament von der COMSATS University Islamabad, auf dem alles in diesem Portfolio aufbaut.",
     },
   },
 };
