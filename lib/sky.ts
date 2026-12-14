@@ -109,6 +109,7 @@ export type Sky = {
   /** The seven, in the order the lines are drawn. */
   dipper: SkyPoint[];
   lines: { from: SkyPoint; to: SkyPoint }[];
+  stars: SkyPoint[];
 };
 
 /** Degrees right and down of the dipper's middle, as seen from Siegen. */
@@ -149,11 +150,14 @@ export function skyOverSiegen(now: number): Sky {
     y: round(point.y - mid.y),
     mag: point.mag,
   });
+  const place = (stars: readonly Star[]) =>
+    stars.map(project).filter((point) => point !== null).map(centre);
 
   const dipper = raw.map(centre);
   const at = (name: DipperName) => dipper[names.indexOf(name)];
   return {
     dipper,
     lines: LINES.map(([from, to]) => ({ from: at(from), to: at(to) })),
+    stars: place(OTHERS),
   };
 }
