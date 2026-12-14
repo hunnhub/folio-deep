@@ -6,11 +6,18 @@ import { useHeroView } from "./hero-frame";
 /** How a machine might see the portrait: one dot per cell, sized by light. */
 const CELL = 6;
 const DOT = "244, 190, 143";
+/** The sweep's length, in step with the hero's scan-line wipe. */
+const SWEEP_MS = 700;
 
 /**
  * The portrait as a dot matrix, drawn whenever the hero is in the agent view
  * and swept in row by row. Bright skin becomes large dots, the dark shirt and
  * hair small ones, the transparent background nothing.
+ *
+ * A ResizeObserver decides when to draw, so the first frame waits for the
+ * canvas to have a real size and a resize redraws at the new one. Every draw
+ * takes a generation number; a newer draw or the view changing makes any
+ * sweep still in flight stop itself.
  */
 export function DotPortrait({ src }: { src: string }) {
   const { view } = useHeroView();
@@ -20,6 +27,10 @@ export function DotPortrait({ src }: { src: string }) {
   useEffect(() => {
     const el = canvas.current;
     if (view !== "agent" || !el) return;
+
+    let generation = 0;
+    let frame = 0;
+    let timer = 0;
 
     const image = new Image();
     image.src = src;
@@ -32,14 +43,24 @@ export function DotPortrait({ src }: { src: string }) {
         })
     );
 
+    const stopSweep = () => {
+      if (frame) cancelAnimationFrame(frame);
+      if (timer) window.clearTimeout(timer);
+      frame = 0;
+      timer = 0;
+    };
+
     const draw = () => {
       const width = el.clientWidth;
       const height = el.clientHeight;
       const key = `${width}x${height}`;
       if (!width || !height || drawn.current === key) return;
+      const mine = ++generation;
+      stopSweep();
 
       ready
         .then(() => {
+          if (mine !== generation) return;
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
           el.width = Math.round(width * dpr);
           el.height = Math.round(height * dpr);
@@ -87,7 +108,26 @@ export function DotPortrait({ src }: { src: string }) {
             drawn.current = key;
           };
 
-          complete();
+          // Sweep by the clock, not by frame count: each frame draws every
+          // row that is due, so a throttled tab catches up in big steps. A
+          // timer finishes the job if frames stop altogether.
+          const start = performance.now();
+          const step = (now: number) => {
+            if (mine !== generation) return;
+            const due = Math.ceil(((now - start) / SWEEP_MS) * rows);
+            while (row < Math.min(rows, due)) drawRow(row++);
+            if (row < rows) frame = requestAnimationFrame(step);
+            else {
+              drawn.current = key;
+              stopSweep();
+            }
+          };
+          frame = requestAnimationFrame(step);
+          timer = window.setTimeout(() => {
+            if (mine !== generation || row >= rows) return;
+            stopSweep();
+            complete();
+          }, SWEEP_MS + 400);
         })
         .catch(() => {
           // Without the image the agent view simply shows no portrait.
@@ -98,7 +138,9 @@ export function DotPortrait({ src }: { src: string }) {
     observer.observe(el);
 
     return () => {
+      generation++;
       observer.disconnect();
+      stopSweep();
     };
   }, [view, src]);
 
