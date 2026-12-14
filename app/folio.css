@@ -486,4 +486,13 @@
     color: var(--signal);
   }
 }
+.f-menu__word[data-pending] > span {
+  color: var(--signal);
+  animation: folio-pending 0.7s ease-in-out infinite alternate;
+}
+@keyframes folio-pending {
+  to {
+    opacity: 0.35;
+  }
+}
 }

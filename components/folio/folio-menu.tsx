@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import {
   useEffect,
@@ -17,6 +17,16 @@ export type FolioMenuItem = {
   /** Lit in apricot: the one call to action in the list. */
   accent?: boolean;
 };
+
+/** The link's word, rising out of its line; blinks while its page loads. */
+function Word({ item }: { item: FolioMenuItem }) {
+  const { pending } = useLinkStatus();
+  return (
+    <span className="f-menu__word" data-pending={pending || undefined}>
+      <span>{item.label}</span>
+    </span>
+  );
+}
 
 /** Two bars that cross into an X; the same mark opens and closes. */
 function Bars({ crossed = false }: { crossed?: boolean }) {
@@ -160,9 +170,7 @@ export function FolioMenu({
                   aria-current={isCurrent(item.href) ? "page" : undefined}
                   className={`f-menu__link${item.accent ? " f-menu__link--accent" : ""}`}
                 >
-                  <span className="f-menu__word">
-                    <span>{item.label}</span>
-                  </span>
+                  <Word item={item} />
                 </Link>
               </li>
             ))}
