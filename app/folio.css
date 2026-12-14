@@ -938,6 +938,24 @@
   color: var(--muted);
   text-wrap: pretty;
 }
+.f-history__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  font-weight: 620;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.f-history__list {
+  display: grid;
+  gap: 0.35rem;
+}
+.f-history__list li {
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  font-weight: 560;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--glow);
+}
 
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away

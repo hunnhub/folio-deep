@@ -446,6 +446,16 @@ function Principle({ locale }: { locale: Locale }) {
               <span className="block text-faint">{t.quoteVia}</span>
             </figcaption>
           </figure>
+
+          <div className="f-reveal grid content-start gap-6">
+            <h3 className="f-history__title">{t.historyTitle}</h3>
+            <p className="f-prose">{t.historyLead}</p>
+            <ul className="f-history__list">
+              {t.historyQuestions.map((question) => (
+                <li key={question}>{question}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
