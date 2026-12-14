@@ -97,6 +97,15 @@ export function RagVisual() {
           <rect x={query[0] - 4} y={query[1] - 4} width="8" height="8" fill="#f9f4ed" />
         </g>
       </g>
+
+      {/* Connectors */}
+      <g stroke="rgba(249,244,237,0.18)" fill="none">
+        <path d="M240 68 H262" />
+        <path d="M372 68 H416" />
+        <path d="M524 142 V170 H120 V196" />
+      </g>
+      <path d="M226 258 H262" stroke="rgba(249,244,237,0.18)" />
+      <path d="M410 258 H430" stroke="rgba(249,244,237,0.18)" />
     </svg>
   );
 }
