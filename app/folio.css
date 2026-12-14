@@ -248,4 +248,17 @@
   background: #ffd3ab;
   border-color: #ffd3ab;
 }
+
+/* ── Intro ──────────────────────────────────────────────────────────────── */
+
+.f-prose {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  max-width: 62ch;
+  font-size: 1.12rem;
+  line-height: 1.65;
+  color: var(--muted);
+  text-wrap: pretty;
+}
 }
