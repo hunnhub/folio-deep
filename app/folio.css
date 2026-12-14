@@ -1028,6 +1028,10 @@
   width: 100%;
   height: auto;
 }
+/* Visuals that only animate with CSS pause while off screen. */
+.f-inst[data-live="false"] * {
+  animation-play-state: paused !important;
+}
 
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away
