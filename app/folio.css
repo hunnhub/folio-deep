@@ -565,4 +565,20 @@
     transition: opacity 0.6s ease 0.55s;
   }
 }
+
+/* Theme change: the new theme spreads out from the toggle as a circle. */
+:root[data-vt="theme"]::view-transition-old(root) {
+  animation: none;
+}
+:root[data-vt="theme"]::view-transition-new(root) {
+  animation: 0.75s cubic-bezier(0.65, 0, 0.35, 1) both folio-vt-theme;
+}
+@keyframes folio-vt-theme {
+  from {
+    clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 0));
+  }
+}
 }
