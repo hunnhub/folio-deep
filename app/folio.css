@@ -817,6 +817,26 @@
   }
 }
 
+/* ── Principle ──────────────────────────────────────────────────────────────
+   The usual rule, struck through, and Deepak's own at the same size under
+   it. On reveal the strike is drawn first, and only then does the new rule
+   come in. */
+
+.f-principle {
+  background: var(--evening);
+  color: var(--lamp);
+  --ink: var(--lamp);
+  --muted: rgba(249, 244, 237, 0.84);
+  --faint: rgba(249, 244, 237, 0.72);
+  --line: rgba(249, 244, 237, 0.2);
+  --line-strong: rgba(249, 244, 237, 0.4);
+  --accent: var(--glow);
+  color-scheme: dark;
+}
+:root[data-theme="dark"] .f-principle {
+  background: #113654;
+}
+
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away
    again (components/folio/folio-menu.tsx sets data-state). Its bar repeats
