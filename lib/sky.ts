@@ -88,3 +88,18 @@ function sidereal(now: number): number {
   const hours = 18.697374558 + 24.06570982441908 * days + LON / 15;
   return ((hours % 24) + 24) % 24;
 }
+
+/** Altitude and azimuth in radians. */
+function horizontal(ra: number, dec: number, lst: number): [number, number] {
+  const hour = (lst - ra) * 15 * RAD;
+  const d = dec * RAD;
+  const lat = LAT * RAD;
+  const alt = Math.asin(
+    Math.sin(lat) * Math.sin(d) + Math.cos(lat) * Math.cos(d) * Math.cos(hour)
+  );
+  const az = Math.atan2(
+    -Math.sin(hour) * Math.cos(d),
+    Math.cos(lat) * Math.sin(d) - Math.sin(lat) * Math.cos(d) * Math.cos(hour)
+  );
+  return [alt, az];
+}
