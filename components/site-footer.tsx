@@ -1,22 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { getPrimaryNav } from "@/lib/navigation";
 import { localizePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { getProfile } from "@/lib/i18n/profile";
 import { ConsentSettingsButton } from "./consent/consent-settings-button";
 import { CopyEmail } from "./folio/copy-email";
 
+const linkClass = "text-muted transition-colors hover:text-ink";
 export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
   const t = getDictionary(locale);
   const profile = getProfile(locale);
   const now = new Date().getUTCFullYear();
   const years = now > site.startYear ? `${site.startYear}-${now}` : `${now}`;
 
-  const navigate = [
-    { href: localizePath("/", locale), label: t.nav.home },
-    ...getPrimaryNav(locale),
+  const home = localizePath("/", locale);
+  const explore = [
+    { href: home, label: t.nav.home },
+    { href: `${home}#work`, label: t.nav.work },
+    { href: "/learn", label: t.nav.guides },
+    { href: localizePath("/writing", locale), label: t.nav.writing },
+    { href: localizePath("/about", locale), label: t.nav.about },
   ];
   const elsewhere = [
     ...site.social.map((item) =>
@@ -75,21 +79,17 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
           </div>
 
           <nav aria-label={t.footer.explore}>
-            <p className="label mb-4">{t.footer.explore}</p>
-            <ul className="grid grid-cols-2 gap-x-5 gap-y-2.5 text-sm text-muted sm:grid-cols-1">
-              {navigate.map((item) => (
+            <p className="mb-3 font-semibold">{t.footer.explore}</p>
+            <ul className="grid gap-2">
+              {explore.map((item) => (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="transition-colors hover:text-ink"
-                  >
+                  <Link href={item.href} className={linkClass}>
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
-
           <div>
             <p className="label mb-4">{t.footer.connect}</p>
             <ul className="grid grid-cols-2 gap-x-5 gap-y-2.5 text-sm text-muted sm:grid-cols-1">
