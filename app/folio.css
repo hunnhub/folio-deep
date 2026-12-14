@@ -566,12 +566,37 @@
   }
 }
 
+/* ── Page transitions ────────────────────────────────────────────────────────
+   Moving between portfolio pages (components/folio/route-transition.tsx):
+   the old page lifts out where it was, the new one settles in at the top,
+   and the header never moves. The menu and the header carry their own names
+   so the page never slides over them. */
+
+::view-transition-old(.folio-page-out) {
+  animation: 0.22s cubic-bezier(0.4, 0, 1, 1) both folio-vt-page-out;
+}
+::view-transition-new(.folio-page-in) {
+  animation: 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both folio-vt-page-in;
+}
+
 /* Theme change: the new theme spreads out from the toggle as a circle. */
 :root[data-vt="theme"]::view-transition-old(root) {
   animation: none;
 }
 :root[data-vt="theme"]::view-transition-new(root) {
   animation: 0.75s cubic-bezier(0.65, 0, 0.35, 1) both folio-vt-theme;
+}
+@keyframes folio-vt-page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-1.25rem);
+  }
+}
+@keyframes folio-vt-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
 }
 @keyframes folio-vt-theme {
   from {
