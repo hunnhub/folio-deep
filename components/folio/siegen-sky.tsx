@@ -31,6 +31,11 @@ export function SiegenSky() {
             <stop offset="0.45" stopColor="#cfe3f7" stopOpacity="0.14" />
             <stop offset="1" stopColor="#cfe3f7" stopOpacity="0" />
           </radialGradient>
+          <g className="f-sky__stars" fill="#f3f7fc">
+            {sky.stars.map((star, i) => (
+              <circle key={i} cx={star.x} cy={star.y} r={size(star.mag) * 0.7} opacity="0.9" />
+            ))}
+          </g>
           <g className="f-sky__lines" stroke="#dce9f5" strokeWidth="0.13" opacity="0.55">
             {sky.lines.map(({ from, to }, i) => {
               // Like a star chart, the lines stop short of the stars.
