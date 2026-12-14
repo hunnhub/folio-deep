@@ -323,6 +323,7 @@ function Hero({ locale }: { locale: Locale }) {
             {study.degree}, {study.localName ?? study.school}
           </li>
           <li data-key="experience">{profile.yearsExperience}</li>
+          <li data-key="principle">{t.ruleNew.join(" ")}</li>
           <li data-key="origin">Pakistan</li>
           <li data-key="contact">{site.author.email}</li>
         </ul>
@@ -428,6 +429,10 @@ function Principle({ locale }: { locale: Locale }) {
             <span className="sr-only">{t.ruleOldLabel}: </span>
             <s>{lines(t.ruleOld, "f-maxim__struck")}</s>
           </p>
+          <h2 id="principle-title" className="f-maxim__new">
+            <span className="sr-only">{t.ruleNewLabel}: </span>
+            {lines(t.ruleNew, "f-maxim__line")}
+          </h2>
         </div>
       </div>
     </section>

@@ -867,6 +867,17 @@
   background: var(--glow);
   transform-origin: 0 50%;
 }
+.f-maxim__new {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit !important;
+}
+.f-maxim__line {
+  display: block;
+}
+.f-maxim__line:last-child {
+  color: var(--glow);
+}
 
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away
