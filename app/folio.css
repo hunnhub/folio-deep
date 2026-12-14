@@ -542,6 +542,9 @@
     transform: scaleX(0);
     transition: transform 0.3s ease;
   }
+  .f-menu .f-menu__word > span {
+    transform: translateY(104%);
+  }
   .f-menu[data-state="open"] .f-menu__bar {
     opacity: 1;
     transition: opacity 0.5s ease 0.2s;
@@ -550,6 +553,12 @@
   .f-menu[data-state="open"] .f-menu__nav li:last-child::after {
     transform: none;
     transition: transform 1s var(--ease-out) calc(0.15s + var(--i, 0) * 0.06s);
+  }
+  .f-menu[data-state="open"] .f-menu__word > span {
+    transform: none;
+    --word-time: 0.95s;
+    --word-ease: var(--ease-out);
+    --word-delay: calc(0.2s + var(--i, 0) * 0.06s);
   }
   .f-menu[data-state="open"] .f-menu__foot {
     opacity: 1;
