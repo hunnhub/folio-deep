@@ -1243,6 +1243,16 @@
   --accent: var(--glow);
   color-scheme: dark;
 }
+.f-lost__land {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  width: max(100%, 70rem);
+  aspect-ratio: 1680 / 470;
+  background: url("/siegen/siegen-blue-hour.webp") 0 0 / 100% 100%;
+  filter: brightness(0.42) saturate(0.8);
+}
 
 /* ── Photo byline at the end of an essay ────────────────────────────────── */
 
