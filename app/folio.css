@@ -16,3 +16,14 @@
 
 /* Pin Tailwind's layer order in case this file loads before globals.css. */
 @layer theme, base, components, utilities;
+
+/* ── Tokens ─────────────────────────────────────────────────────────────── */
+
+:root:has([data-site="folio"]) {
+  --font-body: var(--font-mona, ui-sans-serif), ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-heading: var(--font-body);
+  --font-code: var(--font-martian, ui-monospace), ui-monospace, "SF Mono",
+    Menlo, Consolas, monospace;
+  --font-numerals: var(--font-body);
+}
