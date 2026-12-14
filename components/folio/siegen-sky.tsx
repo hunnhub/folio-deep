@@ -26,9 +26,15 @@ export function SiegenSky() {
     <div className="f-sky">
       {sky && (
         <svg viewBox="-50 -50 100 100" aria-hidden="true">
+          <radialGradient id="star-glow">
+            <stop offset="0.1" stopColor="#dcebfa" stopOpacity="0.5" />
+            <stop offset="0.45" stopColor="#cfe3f7" stopOpacity="0.14" />
+            <stop offset="1" stopColor="#cfe3f7" stopOpacity="0" />
+          </radialGradient>
           <g className="f-sky__stars">
             {sky.dipper.map((star, i) => (
               <g key={i}>
+                <circle cx={star.x} cy={star.y} r={size(star.mag) * 4.5} fill="url(#star-glow)" />
                 <circle cx={star.x} cy={star.y} r={size(star.mag)} fill="#ffffff" />
               </g>
             ))}
