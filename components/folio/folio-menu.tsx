@@ -35,6 +35,11 @@ function Bars({ crossed = false }: { crossed?: boolean }) {
  * pages set as large as the screen allows, then the contact line, the
  * language and the theme. Below `lg` only; wider screens show the links
  * inline.
+ *
+ * Opening and closing are driven by `open`; an effect keeps the dialog in
+ * step and holds it in the top layer until the lift-away has played. A link
+ * to another page keeps the menu up, the tapped word blinking, until that
+ * page commits, so the curtain lifts on the new page rather than the old one.
  */
 export function FolioMenu({
   items,
@@ -60,6 +65,15 @@ export function FolioMenu({
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const closer = useRef<HTMLButtonElement>(null);
+
+  // A route that commits closes the menu in the same render that brings the
+  // new page in, so the curtain lifts on the page that was asked for. This
+  // also covers back and forward.
+  const [settledPath, setSettledPath] = useState(pathname);
+  if (settledPath !== pathname) {
+    setSettledPath(pathname);
+    setOpen(false);
+  }
   useEffect(() => {
     const el = dialog.current;
     if (!el) return;
