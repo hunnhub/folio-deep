@@ -927,6 +927,18 @@
   }
 }
 
+.f-quote {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+}
+.f-quote blockquote p {
+  font-size: 1.12rem;
+  line-height: 1.65;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away
    again (components/folio/folio-menu.tsx sets data-state). Its bar repeats

@@ -435,6 +435,18 @@ function Principle({ locale }: { locale: Locale }) {
           </h2>
           <p className="f-maxim__coda">{t.ruleCoda}</p>
         </div>
+
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-x-[clamp(2rem,4vw,5rem)]">
+          <figure className="f-quote f-reveal">
+            <blockquote lang="en">
+              <p>&ldquo;{t.quote}&rdquo;</p>
+            </blockquote>
+            <figcaption className="label leading-relaxed">
+              {t.quoteAuthor}, {t.quoteSource}
+              <span className="block text-faint">{t.quoteVia}</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   );
