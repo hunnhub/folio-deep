@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { getAllPosts } from "@/lib/posts";
 import { getAllCourses } from "@/lib/courses";
 import { site } from "@/lib/site";
@@ -398,6 +398,42 @@ function Intro({ locale }: { locale: Locale }) {
   );
 }
 
+/**
+ * How Deepak works, in his words: the rule he keeps instead of "if it works,
+ * don't touch it", then the reason (Alan Kay on computing as pop culture)
+ * and the four questions he asks of anything new. The tools close the
+ * section as a sentence that is explicitly unfinished.
+ */
+function Principle({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).home;
+  const lines = (items: string[], className: string) =>
+    items.map((text, index) => (
+      <Fragment key={text}>
+        {index > 0 && " "}
+        <span className={className} style={{ "--i": index } as CSSProperties}>
+          <span>{text}</span>
+        </span>
+      </Fragment>
+    ));
+
+  return (
+    <section
+      id="principle"
+      aria-labelledby="principle-title"
+      className="f-principle folio-section scroll-mt-14"
+    >
+      <div className="folio-wrap grid gap-[clamp(3.5rem,7vw,6.5rem)]">
+        <div className="f-maxim" data-reveal>
+          <p className="f-maxim__old" lang={t.ruleOldLang || undefined}>
+            <span className="sr-only">{t.ruleOldLabel}: </span>
+            <s>{lines(t.ruleOld, "f-maxim__struck")}</s>
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function HomeView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const profile = getProfile(locale);
@@ -410,6 +446,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       <JsonLd data={graph(profilePageSchema("/", locale), portfolioItemListSchema())} />
       <Hero locale={locale} />
       <Intro locale={locale} />
+      <Principle locale={locale} />
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
       {/* Stack */}
       <section className="border-b border-line py-12 sm:py-16">
