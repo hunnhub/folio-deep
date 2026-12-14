@@ -85,7 +85,8 @@ export const profileDe: ProfileTranslation = {
         "Ein vollständiges ERP/CRM, von Grund auf entwickelt: Personalwesen, Lohnabrechnung, Beschaffung mit Freigabe-Workflows und Dokumentenmanagement, dazu eine KI-Engine für intelligente Hinweise, Anomalieerkennung und automatische Berichte.",
     },
     commerce: {
-      kind: "KI-gestützte SaaS-Plattform für Unternehmen",
+      name: "Commerce-Plattform",
+      kind: "Handel / KI",
       description:
         "Microservices, die Kassensystem, E-Commerce, Lagerverwaltung und Zahlungen für über 10.000 gleichzeitige Nutzer automatisieren, mit einem feinabgestimmten Llama 30B und einer RAG-Pipeline für Support-Automatisierung und Abfragen von unternehmensspezifischem Wissen.",
     },

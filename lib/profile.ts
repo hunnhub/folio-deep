@@ -153,8 +153,8 @@ export const profile: Profile = {
     },
     {
       id: "commerce",
-      name: "BizzHub",
-      kind: "AI-driven SaaS business platform",
+      name: "Commerce platform",
+      kind: "Commerce / AI",
       description:
         "Microservices automating POS, e-commerce, inventory and payments for 10,000+ concurrent users, with a fine-tuned Llama 30B and a RAG pipeline for support automation and company-specific knowledge querying.",
       stack: ["Next.js", "Spring Boot", "LangChain", "Pinecone", "OpenAI", "AWS"],
