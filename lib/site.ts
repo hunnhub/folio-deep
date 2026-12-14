@@ -51,12 +51,6 @@ export const site = {
     github: "DeepakKumarKhatri",
   },
 
-  /** Always-public navigation. Gated sections are added by lib/navigation. */
-  nav: [
-    { href: "/writing", label: "Writing" },
-    { href: "/about", label: "About" },
-  ] as const,
-
   /** External links surfaced in the footer and About page. */
   social: [
     { href: "https://github.com/DeepakKumarKhatri", label: "GitHub" },
