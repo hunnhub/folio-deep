@@ -62,6 +62,8 @@ export function TerminalVisual() {
   const slot = (PLOT.x1 - PLOT.x0) / COUNT;
   const body = slot * 0.56;
   const last = candles[candles.length - 1];
+  const prev = candles[candles.length - 2];
+  const falling = last.c < prev.c;
   const lastY = y(last.c);
   const step = 6.5;
 
@@ -192,6 +194,22 @@ export function TerminalVisual() {
             </g>
           );
         })}
+        <g>
+          <line x1={BOOK_X} x2={W - 14} y1="206" y2="206" stroke="rgba(249,244,237,0.12)" />
+          <text
+            x={BOOK_X}
+            y="228"
+            fontSize="15"
+            fontWeight="600"
+            fill={falling ? "#8bbbdc" : "#f4be8f"}
+          >
+            {price(last.c)}
+          </text>
+          <text x={W - 14} y="228" fontSize="10.5" fill="rgba(249,244,237,0.64)" textAnchor="end">
+            {falling ? "down" : "up"}
+          </text>
+          <line x1={BOOK_X} x2={W - 14} y1="240" y2="240" stroke="rgba(249,244,237,0.12)" />
+        </g>
       </g>
       <line x1={BOOK_X - 14} x2={BOOK_X - 14} y1="14" y2={H - 14} stroke="rgba(249,244,237,0.08)" />
     </svg>
