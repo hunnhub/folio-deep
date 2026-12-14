@@ -16,18 +16,12 @@ const h2 = "!mt-12 font-display text-2xl font-medium tracking-tight";
 
 function ReadTheWriting({ locale, label }: { locale: Locale; label: string }) {
   return (
-    <p className="!mt-12">
+    <p className="!mt-14">
       <Link
         href={localizePath("/writing", locale)}
-        className="group inline-flex items-center gap-2 font-display text-ink"
+        className="folio-btn folio-btn--solid"
       >
-        <span className="border-b border-accent pb-0.5">{label}</span>
-        <span
-          aria-hidden
-          className="text-accent transition-transform duration-200 group-hover:translate-x-1"
-        >
-          →
-        </span>
+        {label}
       </Link>
     </p>
   );
