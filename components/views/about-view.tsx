@@ -433,6 +433,24 @@ function english(): AboutCopy {
           businesses. Before that I led an AI engineering team for US clients,
           designing retrieval pipelines and fine-tuned models.
         </p>
+
+        <H2>What you&rsquo;ll find here</H2>
+        <p>
+          Long-form notes on the things I keep relearning: systems and
+          networking, the internals of the languages I use, the craft of
+          writing code that lasts, and what I take away from the AI papers
+          worth reading.
+        </p>
+
+        <H2>Elsewhere</H2>
+        <Contact>
+          {({ email, github, rss }) => (
+            <>
+              The fastest way to reach me is {email("email")}. My code lives on{" "}
+              {github("GitHub")}, and new essays go out over {rss("RSS")}.
+            </>
+          )}
+        </Contact>
       </>
     ),
   };
