@@ -376,7 +376,8 @@
       #b59aa6 100%);
 }
 /* The hills and the town are one picture, its right side kept in view. */
-.f-scene__land {
+.f-scene__land,
+.f-scene__lights {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -386,6 +387,15 @@
 }
 .f-scene__land {
   background-image: url("/siegen/siegen-blue-hour.webp");
+}
+.f-scene__lights--1 {
+  background-image: url("/siegen/siegen-lights-1.webp");
+}
+.f-scene__lights--2 {
+  background-image: url("/siegen/siegen-lights-2.webp");
+}
+.f-scene__lights--3 {
+  background-image: url("/siegen/siegen-lights-3.webp");
 }
 
 .f-hero__text {

@@ -273,6 +273,9 @@ function Hero({ locale }: { locale: Locale }) {
     <HeroFrame labelledBy="hero-name">
       <div aria-hidden className="f-scene f-human-only">
         <div className="f-scene__land" />
+        <div className="f-scene__lights f-scene__lights--1" />
+        <div className="f-scene__lights f-scene__lights--2" />
+        <div className="f-scene__lights f-scene__lights--3" />
       </div>
 
       <div className="f-hero__text">
