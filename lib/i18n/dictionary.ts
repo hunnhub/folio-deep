@@ -75,9 +75,6 @@ const en = {
   home: {
     portrait: "Portrait of",
     available: "Available for select work",
-    work: "Selected work",
-    project: "project",
-    projects: "projects",
     ledeStart: "Still building.",
     ledeEnd: "Just thinking a lot more before writing the first line.",
     where: "Software engineer in Siegen, Germany. Available for select work.",
@@ -299,9 +296,6 @@ const de: Dictionary = {
   home: {
     portrait: "Porträt von",
     available: "Offen für ausgewählte Projekte",
-    work: "Ausgewählte Projekte",
-    project: "Projekt",
-    projects: "Projekte",
     ledeStart: "Ich baue weiter.",
     ledeEnd:
       "Ich denke nur viel länger nach, bevor ich die erste Zeile schreibe.",
