@@ -1,6 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLive } from "../instrument";
+
+/**
+ * The trading terminal in miniature: candles, a last-price line, volume,
+ * and an order book, all on a simulated feed. Up candles are lit, down
+ * candles are dusk blue, so the chart stays inside the site's colours.
+ *
+ * The opening frame comes from a fixed seed, so the server and the first
+ * client render agree; after that the feed ticks while it is on screen.
+ */
 
 const W = 640;
 const H = 380;
@@ -8,6 +18,7 @@ const PLOT = { x0: 14, x1: 436, y0: 22, y1: 268 };
 const VOL = { y0: 290, y1: 344 };
 const BOOK_X = 498;
 const COUNT = 42;
+const TICK_MS = 650;
 const TICKS_PER_CANDLE = 5;
 
 type Candle = { o: number; h: number; l: number; c: number; v: number };
@@ -82,7 +93,14 @@ const price = (value: number) =>
   });
 
 export function TerminalVisual() {
-  const [feed] = useState(createFeed);
+  const live = useLive();
+  const [feed, setFeed] = useState(createFeed);
+
+  useEffect(() => {
+    if (!live) return;
+    const id = window.setInterval(() => setFeed(tick), TICK_MS);
+    return () => window.clearInterval(id);
+  }, [live]);
 
   const { candles, asks, bids } = feed;
   const highs = candles.map((c) => c.h);
