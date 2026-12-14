@@ -636,6 +636,9 @@ function Guides({ locale }: { locale: Locale }) {
                   <h3 lang={contentLang} className="f-guide__title">
                     {course.title}
                   </h3>
+                  <p lang={contentLang} className="line-clamp-3 leading-relaxed text-muted">
+                    {course.description}
+                  </p>
                 </div>
               </Link>
             </li>
