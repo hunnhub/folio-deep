@@ -393,6 +393,7 @@
   border: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  view-transition-name: folio-menu;
 }
 .f-menu[open] {
   display: flex;
@@ -589,6 +590,17 @@
 ::view-transition-old(folio-header):only-child {
   display: block;
   animation: 0.2s ease both folio-vt-out;
+}
+
+::view-transition-group(folio-menu) {
+  z-index: 60;
+  animation: none;
+}
+::view-transition-old(folio-menu) {
+  display: none;
+}
+::view-transition-new(folio-menu) {
+  animation: none;
 }
 
 ::view-transition-old(.folio-page-out) {
