@@ -373,6 +373,13 @@
 .f-menu-btn__bars i:last-child {
   bottom: 0;
 }
+/* The close mark: the same two bars, crossed once the menu is down. */
+.f-menu[data-state="open"] .f-menu-btn__bars[data-crossed] i:first-child {
+  transform: translateY(calc(0.275rem - 0.75px)) rotate(45deg);
+}
+.f-menu[data-state="open"] .f-menu-btn__bars[data-crossed] i:last-child {
+  transform: translateY(calc(-0.275rem + 0.75px)) rotate(-45deg);
+}
 
 .f-menu {
   position: fixed;
