@@ -348,6 +348,13 @@ function english(): AboutCopy {
           to be the kind real people use every day, from trading terminals to
           enterprise systems serving tens of thousands of users.
         </p>
+        <p>
+          I don&rsquo;t think of my work in halves of a stack. In an interface I
+          care about things that feel fast and considered; in a backend, about
+          systems that stay calm under load; with language models, about RAG
+          pipelines, fine-tuning and agents that do something useful rather
+          than something flashy. The layer matters less to me than the problem.
+        </p>
       </>
     ),
   };
