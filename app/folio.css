@@ -707,6 +707,30 @@
   background: none;
 }
 
+/* The switch itself: two plain words, the current one underlined. */
+.f-view {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  font-size: 0.92rem;
+}
+.f-view button {
+  padding-block: 0.35rem;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.f-view button:hover {
+  color: var(--ink);
+}
+.f-view button[aria-pressed="true"] {
+  color: var(--ink);
+  text-decoration-color: var(--glow);
+}
+
 /* ── Reveals ────────────────────────────────────────────────────────────────
    Played once on a clock when a block scrolls in (components/folio/
    reveals.tsx), never scrubbed by the scroll position, so they look the
