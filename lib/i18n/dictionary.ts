@@ -99,6 +99,9 @@ const en = {
       "It is {time} in Siegen, so you would not see it, but the Big Dipper is standing exactly there.",
     statement:
       "I take on the whole problem, from the first question to production.",
+    /** One sentence; the parts between ** are the figures. */
+    numbers:
+      "So far that has meant platforms with **500K+ monthly users**, products I helped build that brought in **$1M+ in a year**, a microservices platform with **10K+ concurrent users**, and a trading terminal with **500+ assets** streaming live.",
     experience: "Experience",
     experienceLead:
       "Product engineering across SaaS, AI workflows, and production systems.",
@@ -293,6 +296,8 @@ const de: Dictionary = {
       "In Siegen ist es {time} Uhr, das Tageslicht überstrahlt ihn. Aber genau dort steht gerade der Große Wagen.",
     statement:
       "Ich übernehme das ganze Problem, von der ersten Frage bis in den Betrieb.",
+    numbers:
+      "Bisher hieß das: Plattformen mit **über 500.000 Nutzern im Monat**, von mir mitgebaute Produkte mit **über 1 Mio. US-Dollar Umsatz in einem Jahr**, eine Microservice-Plattform mit **über 10.000 gleichzeitigen Nutzern** und ein Trading-Terminal, in das **über 500 Assets** live einlaufen.",
     experience: "Berufserfahrung",
     experienceLead:
       "Produktentwicklung für SaaS, KI-Workflows und Systeme im Produktivbetrieb.",
