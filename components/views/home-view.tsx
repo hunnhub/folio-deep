@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { getAllPosts } from "@/lib/posts";
 import { getAllCourses } from "@/lib/courses";
 import { site } from "@/lib/site";
@@ -26,6 +27,27 @@ import {
 /** Cut out of the photo at its own left edge, so it stands at the left of the
  *  screen and nowhere else. */
 const PORTRAIT = "/photos/deepak-blue-hour.webp";
+
+/* ── Small pieces ─────────────────────────────────────────────────────────── */
+
+function SectionHead({
+  title,
+  aside,
+  id,
+}: {
+  title: string;
+  aside?: ReactNode;
+  id: string;
+}) {
+  return (
+    <header className="folio-head f-reveal">
+      <h2 id={id} className="folio-head__title">
+        {title}
+      </h2>
+      {aside}
+    </header>
+  );
+}
 const companyLogos = {
   "Zendev Studios Pvt Ltd": {
     src: "/zendev.webp",
@@ -348,6 +370,19 @@ function Hero({ locale }: { locale: Locale }) {
   );
 }
 
+function Intro({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).home;
+  const profile = getProfile(locale);
+
+  return (
+    <section aria-labelledby="intro-title" className="folio-section">
+      <div className="folio-wrap grid gap-[clamp(2.5rem,5vw,4.5rem)]">
+        <SectionHead title={t.statement} id="intro-title" />
+      </div>
+    </section>
+  );
+}
+
 export function HomeView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const profile = getProfile(locale);
@@ -359,6 +394,7 @@ export function HomeView({ locale }: { locale: Locale }) {
     <>
       <JsonLd data={graph(profilePageSchema("/", locale), portfolioItemListSchema())} />
       <Hero locale={locale} />
+      <Intro locale={locale} />
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
       {/* Stack */}
       <section className="border-b border-line py-12 sm:py-16">
