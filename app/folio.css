@@ -360,6 +360,30 @@
   height: 5.5rem;
 }
 
+.f-hero__text {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1.5rem;
+  padding: 2.25rem var(--gutter) 0;
+}
+.f-hero__name {
+  margin: 0;
+  margin-left: -0.04em;
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 14.7vw, 7rem);
+  font-weight: 640;
+  line-height: 0.92;
+  letter-spacing: -0.045em !important;
+  color: var(--lamp);
+}
+.f-hero__name span {
+  display: block;
+  white-space: nowrap;
+}
+
 /* ── Reveals ────────────────────────────────────────────────────────────────
    Played once on a clock when a block scrolls in (components/folio/
    reveals.tsx), never scrubbed by the scroll position, so they look the

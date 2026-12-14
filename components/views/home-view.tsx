@@ -1,5 +1,5 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import { getAllPosts } from "@/lib/posts";
 import { getAllCourses } from "@/lib/courses";
 import { site } from "@/lib/site";
@@ -14,6 +14,7 @@ import { TechBadge } from "@/components/tech-badge";
 import { techIcon } from "@/lib/tech-icons";
 import { GermanFlag } from "@/components/german-flag";
 import { JsonLd } from "@/components/json-ld";
+import { HeroFrame } from "@/components/folio/hero-frame";
 import {
   graph,
   portfolioItemListSchema,
@@ -256,6 +257,23 @@ function Identity({ locale }: { locale: Locale }) {
       {ink("University of Siegen")}. Originally from Pakistan, with a BS in
       Computer Science from {ink("COMSATS University Islamabad")}.
     </>
+  );
+}
+
+/* ── Sections ─────────────────────────────────────────────────────────────── */
+
+function Hero({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).home;
+  const [first, ...rest] = site.name.split(" ");
+
+  return (
+    <HeroFrame labelledBy="hero-name">
+      <div className="f-hero__text">
+        <h1 id="hero-name" className="f-hero__name f-enter">
+          <span>{first}</span> <span>{rest.join(" ")}</span>
+        </h1>
+      </div>
+    </HeroFrame>
   );
 }
 
