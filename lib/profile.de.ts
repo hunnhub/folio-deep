@@ -77,18 +77,24 @@ export const profileDe: ProfileTranslation = {
     trading: {
       name: "Trading-Terminal",
       kind: "Fintech / Krypto-Prop-Trading",
+      facts: [
+        "Assets, live über WebSockets gestreamt",
+        "simuliertes Kapital pro Trader, maximal",
+      ],
       description:
         "Ein Trading-Terminal von Grund auf gebaut: Candlestick-Charts in Echtzeit, Orderbücher und Ausführungspanels auf Basis von TradingView, gespeist von Live-WebSocket-Daten von Bybit für über 500 Assets. Im Einsatz für Funded Trader weltweit mit bis zu 200.000 US-Dollar simuliertem Kapital.",
     },
     erp: {
       name: "Enterprise-ERP",
       kind: "Unternehmen / Betrieb",
+      facts: ["von Grund auf entwickelt", "Hinweise, Anomalieerkennung und Berichte"],
       description:
         "Ein vollständiges ERP/CRM, von Grund auf entwickelt: Personalwesen, Lohnabrechnung, Beschaffung mit Freigabe-Workflows und Dokumentenmanagement, dazu eine KI-Engine für intelligente Hinweise, Anomalieerkennung und automatische Berichte.",
     },
     commerce: {
       name: "Commerce-Plattform",
       kind: "Handel / KI",
+      facts: ["gleichzeitige Nutzer", "Parameter, feinabgestimmtes Llama"],
       description:
         "Microservices, die Kassensystem, E-Commerce, Lagerverwaltung und Zahlungen für über 10.000 gleichzeitige Nutzer automatisieren, mit einem feinabgestimmten Llama 30B und einer RAG-Pipeline für Support-Automatisierung und Abfragen von unternehmensspezifischem Wissen.",
     },

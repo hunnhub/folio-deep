@@ -149,6 +149,10 @@ export const profile: Profile = {
         "Built a trading terminal from scratch: real-time candlestick charts, order books and execution panels on TradingView, fed by live Bybit WebSocket data across 500+ assets. It serves funded traders worldwide with up to $200K in simulated capital.",
       stack: ["Next.js", "MERN", "Redis", "TradingView", "WebSockets", "AWS"],
       url: null,
+      facts: [
+        { value: "500+", label: "assets streamed live over WebSockets" },
+        { value: "$200K", label: "simulated capital per trader, at most" },
+      ],
     },
     {
       id: "erp",
@@ -158,6 +162,10 @@ export const profile: Profile = {
         "A full ERP and CRM built from the ground up: HR, payroll, procurement with approval workflows, and document management, with an AI suggestion engine for smart alerts, anomaly detection and report generation.",
       stack: ["Next.js", "PostgreSQL", "MongoDB", "Redis", "Docker", "OpenAI"],
       url: null,
+      facts: [
+        { value: "ERP+CRM", label: "built from the ground up" },
+        { value: "AI", label: "alerts, anomaly detection and reports" },
+      ],
     },
     {
       id: "commerce",
@@ -167,6 +175,10 @@ export const profile: Profile = {
         "Microservices automating POS, e-commerce, inventory and payments for 10,000+ concurrent users, with a fine-tuned Llama 30B and a RAG pipeline for support automation and company-specific knowledge querying.",
       stack: ["Next.js", "Spring Boot", "LangChain", "Pinecone", "OpenAI", "AWS"],
       url: null,
+      facts: [
+        { value: "10K+", label: "concurrent users" },
+        { value: "30B", label: "parameter Llama, fine-tuned" },
+      ],
     },
   ],
 
