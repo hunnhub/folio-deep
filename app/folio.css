@@ -183,4 +183,14 @@
   background: var(--accent);
   border-color: var(--accent);
 }
+/* Lit: the one thing to press. */
+.folio-btn--signal {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--on-signal);
+}
+.folio-btn--signal:hover {
+  background: #ffd3ab;
+  border-color: #ffd3ab;
+}
 }
