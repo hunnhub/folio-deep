@@ -14,7 +14,7 @@ import { TechBadge } from "@/components/tech-badge";
 import { techIcon } from "@/lib/tech-icons";
 import { GermanFlag } from "@/components/german-flag";
 import { JsonLd } from "@/components/json-ld";
-import { HeroFrame } from "@/components/folio/hero-frame";
+import { HeroFrame, ViewSwitch } from "@/components/folio/hero-frame";
 import { SiegenSky, SkyCaption } from "@/components/folio/siegen-sky";
 import {
   graph,
@@ -335,6 +335,12 @@ function Hero({ locale }: { locale: Locale }) {
             {t.agentFile}
           </Link>
         </p>
+        <ViewSwitch
+          label={t.readAs}
+          hint={t.readAsHint}
+          human={t.human}
+          agent={t.agent}
+        />
       </div>
     </HeroFrame>
   );
