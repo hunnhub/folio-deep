@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useSyncExternalStore, type CSSProperties } from "react";
-import { skyOverSiegen } from "@/lib/sky";
+import { skyOverSiegen, sunAltitude } from "@/lib/sky";
 
 const MINUTE = 60_000;
 
@@ -85,4 +85,32 @@ export function SiegenSky() {
       )}
     </div>
   );
+}
+
+const clock = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Berlin",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
+/**
+ * What the reader is looking at, in a sentence. The stars are there all day;
+ * while the sun is up the caption admits that nobody in Siegen can see them.
+ */
+export function SkyCaption({
+  still,
+  night,
+  day,
+}: {
+  /** Before the browser has the time. */
+  still: string;
+  /** Both hold `{time}`. */
+  night: string;
+  day: string;
+}) {
+  const now = useMinute();
+  if (!now) return <>{still}</>;
+  const text = sunAltitude(now) > -6 ? day : night;
+  return <>{text.replace("{time}", clock.format(now))}</>;
 }
