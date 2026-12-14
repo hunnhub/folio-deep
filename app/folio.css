@@ -561,6 +561,13 @@
   .f-hero__lede {
     max-width: 32ch;
   }
+  .f-hero__portrait {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: min(47vw, 80svh);
+    margin: 0;
+  }
 }
 
 /* ── Reveals ────────────────────────────────────────────────────────────────
