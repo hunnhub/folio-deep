@@ -152,6 +152,25 @@
   padding-top: 0;
 }
 
+/* ── Section heads ──────────────────────────────────────────────────────── */
+
+.folio-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+}
+.folio-head__title {
+  max-width: 21ch;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4.1vw, 3.9rem);
+  font-weight: 620;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
 /* A quiet way onward at the end of a head or a list. */
 .f-more {
   display: inline-flex;
