@@ -398,6 +398,14 @@ function english(): AboutCopy {
           and understand them deeply, and why the work I build on them is
           better.
         </p>
+        <p>
+          It is also why I don&rsquo;t follow the old rule, &ldquo;if it works,
+          don&rsquo;t touch it.&rdquo; Mine is{" "}
+          <span className="text-ink">
+            if you know how it works, touch it.
+          </span>{" "}
+          Otherwise, in the long run, the accountability is yours.
+        </p>
       </>
     ),
   };
