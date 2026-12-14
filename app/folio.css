@@ -353,4 +353,28 @@
   border-color: var(--ink);
   color: var(--paper);
 }
+
+.f-menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0 0 max(1rem, env(safe-area-inset-bottom));
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.f-menu[open] {
+  display: flex;
+  flex-direction: column;
+}
+.f-menu::backdrop {
+  background: transparent;
+}
+:root:has(.f-menu[open]) {
+  overflow: hidden;
+}
 }
