@@ -114,6 +114,14 @@ const en = {
     quoteAuthor: "Alan Kay",
     quoteSource: "Interview with Dr Dobb’s Journal, 2012",
     quoteVia: "Quoted in Martin Kleppmann’s Designing Data-Intensive Applications",
+    historyTitle: "I agree, so I start with the history.",
+    historyLead: "Before I build with anything new, I find out four things:",
+    historyQuestions: [
+      "Why was it invented?",
+      "Who was it for?",
+      "What did it solve that nothing else could?",
+      "How does it actually work?",
+    ],
     experience: "Experience",
     experienceLead:
       "Product engineering across SaaS, AI workflows, and production systems.",
@@ -321,6 +329,14 @@ const de: Dictionary = {
     quoteAuthor: "Alan Kay",
     quoteSource: "Interview mit Dr. Dobb’s Journal, 2012",
     quoteVia: "Zitiert in Martin Kleppmanns Designing Data-Intensive Applications",
+    historyTitle: "Dem stimme ich zu. Deshalb fange ich mit der Geschichte an.",
+    historyLead: "Bevor ich mit etwas Neuem baue, kläre ich vier Fragen:",
+    historyQuestions: [
+      "Warum wurde es erfunden?",
+      "Für wen war es gedacht?",
+      "Was hat es gelöst, was nichts anderes konnte?",
+      "Wie funktioniert es wirklich?",
+    ],
     experience: "Berufserfahrung",
     experienceLead:
       "Produktentwicklung für SaaS, KI-Workflows und Systeme im Produktivbetrieb.",
