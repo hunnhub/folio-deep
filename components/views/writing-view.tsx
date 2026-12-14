@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { getAllPosts, getPostsByTag, type PostMeta } from "@/lib/posts";
 import { getYear } from "@/lib/format";
 import { localizePath, type Locale } from "@/lib/i18n/config";
@@ -17,22 +18,31 @@ function groupByYear(posts: PostMeta[]): [number, PostMeta[]][] {
   return [...groups.entries()].sort((a, b) => b[0] - a[0]);
 }
 
+/** The top of both lists: what it is, then one line about it. */
+function ListHead({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <header className="grid gap-6 pb-[clamp(2.5rem,5vw,4.5rem)] pt-[clamp(3rem,7vw,6.5rem)]">
+      <h1 className="text-[clamp(3rem,8vw,7rem)] font-semibold leading-[0.95] !tracking-[-0.045em]">
+        {title}
+      </h1>
+      {children}
+    </header>
+  );
+}
+
 export function WritingView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).writing;
   const posts = getAllPosts();
   const years = groupByYear(posts);
 
   return (
-    <div className="mx-auto max-w-5xl px-6">
-      <header className="border-b border-line py-16 sm:py-20">
-        <h1 className="font-display text-5xl font-medium tracking-tight">
-          {t.title}
-        </h1>
-        <p className="mt-4 max-w-2xl font-serif text-lg leading-relaxed text-muted">
+    <div className="folio-wrap">
+      <ListHead title={t.title}>
+        <p className="f-prose">
           {countEssays(posts.length, locale)}, {t.intro}
         </p>
-        <EnglishNote text={t.inEnglish} className="mt-5" />
-      </header>
+        <EnglishNote text={t.inEnglish} />
+      </ListHead>
 
       <div className="py-10">
         {years.map(([year, yearPosts]) => (
