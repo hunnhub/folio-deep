@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getAdjacentPosts, type Post } from "@/lib/posts";
 import { renderMarkdown, collectHeadings } from "@/lib/markdown";
@@ -114,8 +115,15 @@ export async function PostView({
             <ArticleHighlighter storageKey={`writing/${slug}`} />
 
             {/* Sign-off */}
-            <div className="mt-16 border-t border-line pt-8">
-              <p className="font-serif text-muted">
+            <div className="f-byline mt-16 border-t border-line pt-8">
+              <Image
+                src="/photos/deepak-byline.webp"
+                alt=""
+                width={176}
+                height={176}
+                sizes="5.5rem"
+              />
+              <p className="leading-relaxed text-muted">
                 {t.thanks} {site.author.name}. {t.thanksMore}{" "}
                 <Link href={writing} className="link">
                   {t.archive}
