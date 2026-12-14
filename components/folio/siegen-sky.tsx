@@ -18,6 +18,12 @@ const useMinute = () => useSyncExternalStore(subscribe, readMinute, onServer);
 
 /** Brighter stars are larger; the eye reads magnitude, not area. */
 const size = (mag: number) => 0.34 * Math.pow(10, -0.085 * (mag - 1.8));
+
+/**
+ * The stars above the town, where they really are at this minute: the Big
+ * Dipper in the middle, the other bright northern stars around it, and faint
+ * dust between them. One unit is one degree; app/folio.css sets its size.
+ */
 export function SiegenSky() {
   const now = useMinute();
   const sky = useMemo(() => (now ? skyOverSiegen(now) : null), [now]);
@@ -31,6 +37,17 @@ export function SiegenSky() {
             <stop offset="0.45" stopColor="#cfe3f7" stopOpacity="0.14" />
             <stop offset="1" stopColor="#cfe3f7" stopOpacity="0" />
           </radialGradient>
+          <g className="f-sky__dust" fill="#dfe9f5">
+            {sky.dust.map((star, i) => (
+              <circle
+                key={i}
+                cx={star.x}
+                cy={star.y}
+                r="0.11"
+                opacity={Math.round((0.72 - (star.mag - 4.7) * 0.3) * 100) / 100}
+              />
+            ))}
+          </g>
           <g className="f-sky__stars" fill="#f3f7fc">
             {sky.stars.map((star, i) => (
               <circle key={i} cx={star.x} cy={star.y} r={size(star.mag) * 0.7} opacity="0.9" />
