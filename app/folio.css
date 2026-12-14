@@ -122,4 +122,13 @@
 [data-site="folio"] :focus-visible {
   outline-color: var(--accent);
 }
+
+/* Small supporting text. Plain sentence case, in the reading face. */
+[data-site="folio"] .label {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 450;
+  letter-spacing: 0;
+  text-transform: none;
+}
 }
