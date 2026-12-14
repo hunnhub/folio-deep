@@ -296,6 +296,34 @@ function Identity({ locale }: { locale: Locale }) {
   );
 }
 
+const logos: Record<string, { src: string; tile: string; unoptimized?: boolean }> = {
+  "Zendev Studios Pvt Ltd": { src: "/zendev.webp", tile: "bg-black p-2" },
+  "enfusionize™ | AI Launch and Revenue Systems": {
+    src: "/enfusionize.gif",
+    tile: "bg-black px-1",
+    unoptimized: true,
+  },
+};
+
+function Logo({ id, alt }: { id: string; alt: string }) {
+  const logo = logos[id];
+  if (!logo) return null;
+  return (
+    <div
+      className={`grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-xl border border-line ${logo.tile}`}
+    >
+      <Image
+        src={logo.src}
+        alt={alt}
+        width={64}
+        height={64}
+        unoptimized={logo.unoptimized}
+        className="h-full w-full object-contain"
+      />
+    </div>
+  );
+}
+
 /* ── Sections ─────────────────────────────────────────────────────────────── */
 
 function Hero({ locale }: { locale: Locale }) {
