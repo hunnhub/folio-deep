@@ -36,4 +36,15 @@
   --lamp: #f9f4ed;
   /* The forest at the foot of the scene, for whatever continues it. */
   --forest: #07182c;
+
+  --paper: #e8eef3;
+  --surface: #dde5ec;
+  --card: #f4f7f9;
+  --ink: #0a1b30;
+  --muted: #3f5368;
+  --faint: #566a7f;
+  --line: #cfd9e2;
+  --line-strong: #aebdcb;
+
+  color-scheme: light;
 }
