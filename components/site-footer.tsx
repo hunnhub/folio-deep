@@ -40,6 +40,9 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
           <p className="f-prose">
             {t.footer.based} {profile.location}. {t.footer.basedRest}
           </p>
+          <a href={`mailto:${site.author.email}`} className="f-contact__mail">
+            {site.author.email}
+          </a>
           <div className="flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${site.author.email}`}

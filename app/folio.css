@@ -1197,6 +1197,23 @@
   letter-spacing: -0.035em !important;
   text-wrap: balance;
 }
+.f-contact__mail {
+  width: fit-content;
+  max-width: 100%;
+  font-size: clamp(1.15rem, 2.3vw, 2rem);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  color: var(--glow);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(244, 190, 143, 0.4);
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.25s ease;
+}
+.f-contact__mail:hover {
+  text-decoration-color: currentColor;
+}
 
 /* ── Photo byline at the end of an essay ────────────────────────────────── */
 
