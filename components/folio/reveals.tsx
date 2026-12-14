@@ -30,6 +30,11 @@ export function Reveals() {
     const targets = Array.from(scope.querySelectorAll<HTMLElement>(TARGETS));
 
     if (root.dataset.reveal !== "on") {
+      const height = window.innerHeight;
+      for (const el of targets) {
+        const box = el.getBoundingClientRect();
+        if (box.top < height && box.bottom > 0) el.dataset.shown = "instant";
+      }
       root.dataset.reveal = "on";
     }
 
