@@ -267,6 +267,16 @@
   gap: 1rem;
   height: calc(var(--header) - 1px);
 }
+.folio-brand {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.02rem;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
 
 /* ── Intro ──────────────────────────────────────────────────────────────── */
 
