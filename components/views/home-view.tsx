@@ -19,6 +19,7 @@ import { DotPortrait } from "@/components/folio/dot-portrait";
 import { Instrument } from "@/components/folio/instrument";
 import { TerminalVisual } from "@/components/folio/visuals/terminal-visual";
 import { WorkflowVisual } from "@/components/folio/visuals/workflow-visual";
+import { RagVisual } from "@/components/folio/visuals/rag-visual";
 import {
   graph,
   portfolioItemListSchema,
@@ -516,6 +517,23 @@ const visuals: Record<
         meta: "Freigabe in Stufen",
         label:
           "Skizze des ERP: eine Bestellanforderung durchläuft ihre Freigabe, während die KI-Engine einen ungewöhnlichen Preis meldet.",
+      },
+    },
+  },
+  commerce: {
+    render: () => <RagVisual />,
+    text: {
+      en: {
+        title: "Support assistant",
+        meta: "How an answer is made",
+        label:
+          "Illustration of the platform's support assistant: a question is embedded, matched against a Pinecone vector store, and answered by a fine-tuned Llama model from the retrieved context.",
+      },
+      de: {
+        title: "Support-Assistent",
+        meta: "So entsteht eine Antwort",
+        label:
+          "Skizze des Support-Assistenten: Eine Frage wird eingebettet, mit einem Pinecone-Vektorspeicher abgeglichen und von einem feinabgestimmten Llama-Modell aus dem gefundenen Kontext beantwortet.",
       },
     },
   },
