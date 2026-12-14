@@ -1464,16 +1464,28 @@
 }
 
 /* Retrieval pipeline (the commerce platform). Still frame: every stage shown. */
+.vz-rag__dim {
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
 .vz-rag__packet {
   opacity: 0;
 }
 .f-inst[data-live="true"] .vz-rag__type {
   animation: vz-rag-type 8s steps(28, end) infinite both;
 }
+.f-inst[data-live="true"] .vz-rag__dim {
+  animation: vz-rag-dim 8s var(--ease-out) infinite both;
+}
 @keyframes vz-rag-type {
   0%, 2% { width: 0; }
   16%, 96% { width: 210px; }
   100% { width: 0; }
+}
+@keyframes vz-rag-dim {
+  0%, 17% { transform: scaleY(0); }
+  22%, 96% { transform: scaleY(1); }
+  100% { transform: scaleY(0); }
 }
 }
 
