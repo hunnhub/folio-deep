@@ -1,10 +1,11 @@
 import { NavLinks } from "./nav-links";
 import { MobileNav } from "./mobile-nav";
+import Link from "next/link";
 import { SearchLauncher } from "./search/search-launcher";
 import { ThemeToggle } from "./theme-toggle";
 import { LanguageSwitcher } from "./language-switcher";
-import { Wordmark } from "./wordmark";
 import { getPrimaryNav } from "@/lib/navigation";
+import { Monogram } from "./monogram";
 import { site } from "@/lib/site";
 import { localizePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
@@ -16,13 +17,20 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
   const social = site.social.map((item) =>
     item.label === "Email" ? { ...item, label: t.footer.email } : item
   );
+  const home = localizePath("/", locale);
 
   return (
     <header className="folio-header">
       <div className="folio-wrap folio-header__row">
-        <div className="flex items-center gap-1.5">
-          <Wordmark locale={locale} />
-        </div>
+        <Link
+          href={home}
+          aria-label={`${site.name}, ${t.nav.homeLink}`}
+          className="folio-brand"
+        >
+          <Monogram className="h-8 w-8 shrink-0" />
+          <span className="truncate">{site.name}</span>
+        </Link>
+
         <nav
           aria-label={t.nav.primary}
           className="flex items-center gap-1.5 sm:gap-4"
