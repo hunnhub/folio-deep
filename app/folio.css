@@ -731,6 +731,27 @@
   text-decoration-color: var(--glow);
 }
 
+/* The switch is a whole-hero change, so it gets a wipe where the browser
+   supports view transitions; elsewhere it simply swaps. */
+::view-transition-old(folio-hero),
+::view-transition-new(folio-hero) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-new(folio-hero) {
+    animation: folio-scan 0.75s var(--ease-in-out) both;
+  }
+}
+@keyframes folio-scan {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
 /* ── Reveals ────────────────────────────────────────────────────────────────
    Played once on a clock when a block scrolls in (components/folio/
    reveals.tsx), never scrubbed by the scroll position, so they look the
