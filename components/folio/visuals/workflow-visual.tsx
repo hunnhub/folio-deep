@@ -80,9 +80,21 @@ export function WorkflowVisual() {
 
       {/* Approval chain */}
       <line x1={steps[0].x} x2={steps[3].x} y1="170" y2="170" stroke="rgba(249,244,237,0.16)" strokeWidth="2" />
+      <line
+        className="vz-flow__progress"
+        x1={steps[0].x}
+        x2={steps[3].x}
+        y1="170"
+        y2="170"
+        stroke="#f4be8f"
+        strokeWidth="2"
+        pathLength="100"
+        strokeDasharray="100"
+      />
       {steps.map((step, i) => (
         <g key={step.label} className={`vz-flow__node vz-flow__node--${i}`}>
           <circle cx={step.x} cy="170" r="9" fill="#081a2e" stroke="rgba(249,244,237,0.4)" strokeWidth="1.5" />
+          <circle className="vz-flow__dot" cx={step.x} cy="170" r="5" fill="#f4be8f" />
           <text x={step.x} y="200" fontSize="10.5" textAnchor="middle" fill="rgba(249,244,237,0.6)">
             {step.label}
           </text>

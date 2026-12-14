@@ -1384,6 +1384,15 @@
     animation: none !important;
   }
 }
+
+/* ── Living visuals ─────────────────────────────────────────────────────────
+   Each draws a complete still frame by default. Motion is added only while
+   the instrument around it reports data-live="true". */
+
+/* Approval flow (the ERP). Still frame: waiting at finance. */
+.vz-flow__progress {
+  stroke-dashoffset: 32.3;
+}
 }
 
 /* Full page loads between portfolio pages (the EN / DE switch is one)
