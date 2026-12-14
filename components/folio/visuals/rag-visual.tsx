@@ -147,6 +147,35 @@ export function RagVisual() {
         </text>
       </g>
       <path d="M410 258 H430" stroke="rgba(249,244,237,0.18)" />
+
+      {/* 6. Answer */}
+      <g>
+        <text x="438" y="190" fontSize="10.5" fill="rgba(249,244,237,0.64)">
+          Answer
+        </text>
+        <rect x="438" y="202" width="188" height="112" fill="rgba(249,244,237,0.03)" stroke="rgba(249,244,237,0.22)" />
+        <text x="450" y="224" fontSize="10.5" fill="#f9f4ed">
+          3 products under their
+        </text>
+        <text x="450" y="240" fontSize="10.5" fill="#f9f4ed">
+          reorder level:
+        </text>
+        {[0, 1, 2].map((line) => (
+          <rect
+            key={line}
+            className="vz-rag__line"
+            style={{ animationDelay: `${line * 0.35}s` }}
+            x="450"
+            y={254 + line * 16}
+            width={[150, 122, 138][line]}
+            height="7"
+            fill={line === 0 ? "#f4be8f" : "rgba(249,244,237,0.4)"}
+          />
+        ))}
+      </g>
+      <text x="16" y="352" fontSize="10.5" fill="rgba(249,244,237,0.64)">
+        Answers only from the chunks it retrieved
+      </text>
     </svg>
   );
 }
