@@ -124,6 +124,9 @@ const en = {
     ],
     historyEnd:
       "That is why I remember things clearly, understand them deeply, and do better work with them. It is also why a new tool never worries me: every tool is someone’s answer to an older problem.",
+    /** The tools are listed between these two. */
+    toolsLead: "So far I have shipped with",
+    toolsEnd: "The next problem may need something else, and then I will learn that.",
     experience: "Experience",
     experienceLead:
       "Product engineering across SaaS, AI workflows, and production systems.",
@@ -341,6 +344,8 @@ const de: Dictionary = {
     ],
     historyEnd:
       "Deshalb behalte ich Dinge klar im Kopf, verstehe sie gründlich und arbeite besser mit ihnen. Und deshalb schreckt mich kein neues Tool: Jedes Tool ist die Antwort auf ein älteres Problem.",
+    toolsLead: "Bisher ausgeliefert habe ich mit",
+    toolsEnd: "Braucht das nächste Problem etwas anderes, dann lerne ich das.",
     experience: "Berufserfahrung",
     experienceLead:
       "Produktentwicklung für SaaS, KI-Workflows und Systeme im Produktivbetrieb.",
