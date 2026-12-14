@@ -89,3 +89,38 @@ export function HeroFrame({
     </ViewContext>
   );
 }
+
+/** Human or Agent: who the hero is being read as. */
+export function ViewSwitch({
+  label,
+  hint,
+  human,
+  agent,
+}: {
+  label: string;
+  hint: string;
+  human: string;
+  agent: string;
+}) {
+  const { view, change } = useHeroView();
+
+  return (
+    <div role="group" aria-label={label} title={hint} className="f-view">
+      <span aria-hidden>{label}</span>
+      <button
+        type="button"
+        aria-pressed={view === "human"}
+        onClick={() => change("human")}
+      >
+        {human}
+      </button>
+      <button
+        type="button"
+        aria-pressed={view === "agent"}
+        onClick={() => change("agent")}
+      >
+        {agent}
+      </button>
+    </div>
+  );
+}
