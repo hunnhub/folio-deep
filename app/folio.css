@@ -398,6 +398,25 @@
   background-image: url("/siegen/siegen-lights-3.webp");
 }
 
+/* The sky is drawn in degrees; --deg says how large one is on this screen.
+   Its origin is the middle of the Big Dipper. */
+.f-sky {
+  --deg: 0.62rem;
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  mask-image: linear-gradient(to bottom, #000 42%, transparent 70%);
+}
+.f-sky svg {
+  position: absolute;
+  left: 50%;
+  top: 24%;
+  width: calc(var(--deg) * 100);
+  height: calc(var(--deg) * 100);
+  translate: -50% -50%;
+  overflow: visible;
+}
+
 .f-hero__text {
   position: relative;
   z-index: 2;
