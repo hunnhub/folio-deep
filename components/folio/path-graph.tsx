@@ -21,6 +21,16 @@ function x({ year, month }: Point): number {
   return LEFT + (months / ((TO - FROM) * 12)) * (W - LEFT - RIGHT);
 }
 
+type Lane = {
+  label: string;
+  kind: "work" | "study";
+  start: Point;
+  end: Point;
+  /** Running: drawn solid to now, then dashed to the expected end. */
+  running: boolean;
+  marks: { at: Point; label: string }[];
+};
+
 export function PathGraph({
   profile,
   labels,
@@ -28,7 +38,27 @@ export function PathGraph({
   profile: Profile;
   labels: { now: string };
 }) {
-  const height = TOP + 34;
+  const today = new Date();
+  const now: Point = { year: today.getUTCFullYear(), month: today.getUTCMonth() + 1 };
+
+  const lanes: Lane[] = [
+    ...profile.education.map((entry) => ({
+      label: `${entry.degree}, ${entry.localName ?? entry.school}`,
+      kind: "study" as const,
+      start: parse(entry.start, "start"),
+      end:
+        entry.end === null
+          ? parse(entry.expectedEnd ?? `${now.year + 1}`, "end")
+          : parse(entry.end, "end"),
+      running: entry.end === null,
+      marks: [],
+    })),
+  ].sort(
+    (a, b) =>
+      b.start.year * 12 + b.start.month - (a.start.year * 12 + a.start.month)
+  );
+
+  const height = TOP + lanes.length * LANE + 34;
   const years = Array.from({ length: TO - FROM + 1 }, (_, i) => FROM + i);
 
   return (
@@ -36,6 +66,9 @@ export function PathGraph({
       <svg
         viewBox={`0 0 ${W} ${height}`}
         role="img"
+        aria-label={lanes
+          .map((lane) => `${lane.label}: ${lane.start.year} to ${lane.running ? labels.now : lane.end.year}`)
+          .join("; ")}
         style={{ fontFamily: "var(--font-body)" }}
       >
         {/* Year grid */}
@@ -56,6 +89,45 @@ export function PathGraph({
                   {year}
                 </text>
               )}
+            </g>
+          );
+        })}
+
+        {lanes.map((lane, i) => {
+          const y = TOP + i * LANE + 22;
+          const x1 = x(lane.start);
+          const x2 = x(lane.end);
+          const solidEnd = x2;
+          const study = lane.kind === "study";
+          return (
+            <g key={lane.label}>
+              {/* Labels sit over the start of their lane, or end at the
+                  right edge when a late lane would run off the drawing. */}
+              <text
+                x={x1 + lane.label.length * 7 > W - RIGHT ? W - RIGHT : x1}
+                y={y - 13}
+                fontSize="14"
+                fontWeight="550"
+                textAnchor={x1 + lane.label.length * 7 > W - RIGHT ? "end" : "start"}
+                className="fill-ink"
+              >
+                {lane.label}
+              </text>
+              <line
+                x1={x1}
+                x2={solidEnd}
+                y1={y}
+                y2={y}
+                strokeWidth="6"
+                className={study ? "stroke-muted" : "stroke-ink"}
+              />
+              <circle cx={x1} cy={y} r="6" className={study ? "fill-muted" : "fill-ink"} />
+              <circle
+                cx={solidEnd}
+                cy={y}
+                r="6"
+                className={lane.running ? "fill-accent" : study ? "fill-muted" : "fill-ink"}
+              />
             </g>
           );
         })}
