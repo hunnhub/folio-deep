@@ -14,6 +14,7 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
   const home = localizePath("/", locale);
   const writing = localizeHref("/writing", locale);
   const about = localizeHref("/about", locale);
+  const github = `https://github.com/${site.author.github}`;
 
   const nav: FolioNavItem[] = [
     { href: `${home}#work`, label: t.nav.work },
@@ -72,7 +73,23 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
               primary: t.nav.primary,
               homeLink: t.nav.homeLink,
             }}
-            foot={null}
+            foot={
+              <>
+                <div className="f-menu__contact">
+                  <p className="text-muted">{t.footer.available}</p>
+                  <a href={`mailto:${site.author.email}`} className="f-menu__mail">
+                    {site.author.email}
+                  </a>
+                  <a
+                    href={github}
+                    rel="me noopener noreferrer"
+                    className="text-muted underline decoration-line-strong underline-offset-4 hover:text-ink"
+                  >
+                    GitHub
+                  </a>
+                </div>
+              </>
+            }
           />
         </div>
       </div>
