@@ -40,6 +40,12 @@ function createFeed(): Feed {
   return { candles };
 }
 
+const price = (value: number) =>
+  value.toLocaleString("en-US", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+
 export function TerminalVisual() {
   const [feed] = useState(createFeed);
 
@@ -79,6 +85,22 @@ export function TerminalVisual() {
             y2={VOL.y1}
           />
         ))}
+      </g>
+
+      {/* Price axis */}
+      <g fill="rgba(249,244,237,0.64)" fontSize="10.5">
+        {[0, 1, 2, 3, 4, 5].map((i) => {
+          const value = max - ((max - min) / 5) * i;
+          return (
+            <text
+              key={i}
+              x={PLOT.x1 + 6}
+              y={PLOT.y0 + ((PLOT.y1 - PLOT.y0) / 5) * i + 3}
+            >
+              {price(value)}
+            </text>
+          );
+        })}
       </g>
 
       {/* Candles and volume */}
