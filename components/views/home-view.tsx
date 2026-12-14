@@ -10,7 +10,6 @@ import { localizePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { getProfile } from "@/lib/i18n/profile";
 import { PostList } from "@/components/post-list";
-import { GuideCard } from "@/components/guide-card";
 import { GermanFlag } from "@/components/german-flag";
 import { JsonLd } from "@/components/json-ld";
 import { HeroFrame, ViewSwitch } from "@/components/folio/hero-frame";
@@ -599,6 +598,50 @@ function Path({ locale }: { locale: Locale }) {
   );
 }
 
+function Guides({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
+  const courses = getAllCourses().slice(0, 3);
+  if (courses.length === 0) return null;
+  const contentLang = locale === "en" ? undefined : "en";
+
+  return (
+    <section aria-labelledby="guides-title" className="folio-section folio-section--tight">
+      <div className="folio-wrap grid gap-12">
+        <div className="grid gap-5">
+          <SectionHead
+            title={t.home.guidesTitle}
+            id="guides-title"
+            aside={
+              <Link href="/learn" className="f-more">
+                {t.home.allGuides}
+              </Link>
+            }
+          />
+        </div>
+        <ul className="grid gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3">
+          {courses.map((course) => (
+            <li key={course.slug} className="f-reveal">
+              <Link href={`/learn/${course.slug}`} className="f-guide">
+                <div className="f-guide__cover">
+                  {course.cover && (
+                    // eslint-disable-next-line @next/next/no-img-element -- cover plates can be data URLs
+                    <img src={course.cover} alt="" loading="lazy" decoding="async" />
+                  )}
+                </div>
+                <div className="grid gap-2">
+                  <h3 lang={contentLang} className="f-guide__title">
+                    {course.title}
+                  </h3>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export function HomeView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const profile = getProfile(locale);
@@ -614,38 +657,8 @@ export function HomeView({ locale }: { locale: Locale }) {
       <Principle locale={locale} />
       <Work locale={locale} />
       <Path locale={locale} />
+      <Guides locale={locale} />
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
-      {/* Guides */}
-      {courses.length > 0 && (
-        <section className="border-b border-line py-12 sm:py-16">
-          <div className="mb-6 flex items-baseline justify-between">
-            <h2 className="label">
-              {t.home.guides}
-              {t.home.inEnglish && (
-                <span className="text-faint"> · {t.home.inEnglish}</span>
-              )}
-            </h2>
-            <Link
-              href="/learn"
-              className="label transition-colors hover:text-ink"
-            >
-              {t.home.allGuides} →
-            </Link>
-          </div>
-          <div className="grid max-w-[58rem] gap-4 sm:grid-cols-2">
-            {courses.slice(0, 2).map((course) => (
-              <GuideCard
-                key={course.slug}
-                course={course}
-                headingLevel="h3"
-                compact
-                locale={locale}
-              />
-            ))}
-          </div>
-        </section>
-      )}
-
       {/* Latest writing */}
       <section className="py-12 sm:py-16">
         <div className="mb-1 flex items-baseline justify-between">
