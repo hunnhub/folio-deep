@@ -9,6 +9,13 @@ import { site } from "@/lib/site";
 import { localizeHref, localizePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 
+/**
+ * The portfolio masthead: the mark and name, four links, the tools (search,
+ * language, theme) and the way to the contact block.
+ *
+ * Below `lg` the bar keeps only the name, search and a "Menu" button; the
+ * links, contact, language and theme all live in the full-screen menu.
+ */
 export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
   const t = getDictionary(locale);
   const home = localizePath("/", locale);
@@ -27,6 +34,17 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
     { href: `${home}#contact`, label: t.nav.contact, accent: true },
   ];
 
+  const language = (
+    <LanguageSwitcher
+      locale={locale}
+      label={t.language.group}
+      hints={{
+        en: getDictionary("en").language.switchTo,
+        de: getDictionary("de").language.switchTo,
+      }}
+    />
+  );
+
   return (
     <header className="folio-header">
       <div className="folio-wrap folio-header__row">
@@ -44,15 +62,8 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
             <FolioNav items={nav} label={t.nav.primary} />
           </div>
           <SearchLauncher locale={locale} strings={t.search} compact />
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <LanguageSwitcher
-              locale={locale}
-              label={t.language.group}
-              hints={{
-                en: getDictionary("en").language.switchTo,
-                de: getDictionary("de").language.switchTo,
-              }}
-            />
+          <div className="hidden lg:contents">
+            {language}
             <ThemeToggle labels={t.theme} />
           </div>
           <Link
@@ -87,6 +98,10 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
                   >
                     GitHub
                   </a>
+                </div>
+                <div className="f-menu__tools">
+                  {language}
+                  <ThemeToggle labels={t.theme} />
                 </div>
               </>
             }
