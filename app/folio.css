@@ -310,6 +310,29 @@
   text-decoration-color: var(--accent);
 }
 
+/* ── Hero: Siegen at blue hour ──────────────────────────────────────────── */
+
+.f-hero {
+  --scene: max(100%, 75rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: calc(-1 * var(--header));
+  padding-top: var(--header);
+  overflow: clip;
+  isolation: isolate;
+  color: var(--lamp);
+  background: var(--forest);
+  --paper: var(--night);
+  --ink: var(--lamp);
+  --muted: rgba(249, 244, 237, 0.84);
+  --faint: rgba(249, 244, 237, 0.66);
+  --line: rgba(249, 244, 237, 0.2);
+  --line-strong: rgba(249, 244, 237, 0.38);
+  --accent: var(--glow);
+  color-scheme: dark;
+}
+
 /* ── Reveals ────────────────────────────────────────────────────────────────
    Played once on a clock when a block scrolls in (components/folio/
    reveals.tsx), never scrubbed by the scroll position, so they look the
