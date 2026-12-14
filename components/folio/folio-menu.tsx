@@ -79,6 +79,11 @@ export function FolioMenu({
     const target = splitLocale(href).path;
     return path === target || (target !== "/" && path.startsWith(`${target}/`));
   };
+  // A link to this very page (or an anchor on it) commits no new route, so
+  // nothing would come along later to close the menu: close it on the tap.
+  const onNavigate = (href: string) => {
+    if ((href.split("#")[0] || "/") === pathname) setOpen(false);
+  };
 
   return (
     <>
@@ -110,6 +115,7 @@ export function FolioMenu({
         <div className="folio-wrap f-menu__bar">
           <Link
             href={home}
+            onClick={() => onNavigate(home)}
             aria-label={`${brand}, ${labels.homeLink}`}
             className="folio-brand"
           >
@@ -136,6 +142,7 @@ export function FolioMenu({
               <li key={item.href} style={{ "--i": index } as CSSProperties}>
                 <Link
                   href={item.href}
+                  onClick={() => onNavigate(item.href)}
                   aria-current={isCurrent(item.href) ? "page" : undefined}
                   className={`f-menu__link${item.accent ? " f-menu__link--accent" : ""}`}
                 >
