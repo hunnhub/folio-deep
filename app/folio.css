@@ -572,6 +572,20 @@
    and the header never moves. The menu and the header carry their own names
    so the page never slides over them. */
 
+.folio-header {
+  view-transition-name: folio-header;
+}
+::view-transition-group(folio-header) {
+  z-index: 50;
+  animation: none;
+}
+::view-transition-old(folio-header) {
+  display: none;
+}
+::view-transition-new(folio-header) {
+  animation: none;
+}
+
 ::view-transition-old(.folio-page-out) {
   animation: 0.22s cubic-bezier(0.4, 0, 1, 1) both folio-vt-page-out;
 }
