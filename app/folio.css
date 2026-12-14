@@ -585,6 +585,11 @@
 ::view-transition-new(folio-header) {
   animation: none;
 }
+/* Leaving for a page with another header (Deepak Guides): fade it out. */
+::view-transition-old(folio-header):only-child {
+  display: block;
+  animation: 0.2s ease both folio-vt-out;
+}
 
 ::view-transition-old(.folio-page-out) {
   animation: 0.22s cubic-bezier(0.4, 0, 1, 1) both folio-vt-page-out;
