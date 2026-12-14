@@ -88,6 +88,8 @@ const en = {
     where: "Software engineer in Siegen, Germany. Available for select work.",
     seeWork: "See the work",
     emailMe: "Email me",
+    agentNote: "Same facts, the way an AI agent reads them.",
+    agentFile: "Open agent.md",
     /** The sky in the hero is computed; `{time}` is the time in Siegen. */
     skyStill: "The stars above are the real sky over Siegen.",
     skyNight:
@@ -280,6 +282,8 @@ const de: Dictionary = {
       "Software Engineer in Siegen. Offen für ausgewählte Projekte.",
     seeWork: "Projekte ansehen",
     emailMe: "E-Mail schreiben",
+    agentNote: "Dieselben Fakten, so wie ein KI-Agent sie liest.",
+    agentFile: "agent.md öffnen",
     skyStill: "Die Sterne oben sind der echte Himmel über Siegen.",
     skyNight: "So steht der Große Wagen gerade über Siegen, um {time} Uhr.",
     skyDay:

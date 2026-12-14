@@ -703,6 +703,9 @@
   content: attr(data-key) ": ";
   color: var(--glow);
 }
+.f-hero[data-view="agent"] .f-hero__foot {
+  background: none;
+}
 
 /* ── Reveals ────────────────────────────────────────────────────────────────
    Played once on a clock when a block scrolls in (components/folio/

@@ -329,6 +329,12 @@ function Hero({ locale }: { locale: Locale }) {
         <p className="f-hero__caption f-human-only">
           <SkyCaption still={t.skyStill} night={t.skyNight} day={t.skyDay} />
         </p>
+        <p className="f-hero__caption f-agent-only">
+          {t.agentNote}{" "}
+          <Link href="/agent.md" rel="alternate" type="text/markdown" className="link">
+            {t.agentFile}
+          </Link>
+        </p>
       </div>
     </HeroFrame>
   );
