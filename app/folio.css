@@ -316,6 +316,18 @@
 :root:has(.f-hero)[data-sky="over"] .folio-header {
   background: var(--night);
 }
+/* The 404 is night from top to bottom, so its bar is too. */
+:root:has(.f-lost) .folio-header {
+  --paper: #050f1c;
+  --ink: var(--lamp);
+  --muted: rgba(249, 244, 237, 0.82);
+  --faint: rgba(249, 244, 237, 0.62);
+  --line: rgba(249, 244, 237, 0.14);
+  --line-strong: rgba(249, 244, 237, 0.34);
+  --surface: rgba(249, 244, 237, 0.1);
+  --card: rgba(249, 244, 237, 0.14);
+  --accent: var(--glow);
+}
 .folio-brand {
   display: inline-flex;
   min-width: 0;
