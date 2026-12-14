@@ -14,6 +14,14 @@ import {
 
 const h2 = "!mt-12 font-display text-2xl font-medium tracking-tight";
 
+function H2({ children }: { children: ReactNode }) {
+  return (
+    <h2 className="!mt-14 text-[clamp(1.6rem,2.3vw,2.1rem)] font-semibold leading-[1.1] text-ink">
+      {children}
+    </h2>
+  );
+}
+
 /** A quotation set apart in the story, always in its original English. */
 function PullQuote({ cite, children }: { cite: string; children: ReactNode }) {
   return (
@@ -373,6 +381,22 @@ function english(): AboutCopy {
           papers that I try to actually understand rather than just bookmark.
           This site is where I write that learning down, partly to teach,
           mostly to make sure I really got it.
+        </p>
+
+        <H2>How I learn</H2>
+        <PullQuote cite="Alan Kay, Dr Dobb’s Journal, 2012">
+          Pop culture holds a disdain for history. [&hellip;] I think the same is
+          true of most people who write code for money. They have no idea where
+          [their culture came from].
+        </PullQuote>
+        <p>
+          I first met that line in Martin Kleppmann&rsquo;s Designing
+          Data-Intensive Applications, and I agree with it. I try to be the
+          exception: when I learn something, I start with its history. Why was
+          it invented, who was it for, and what problem did it solve that
+          nothing else could? Those answers are why I remember things clearly
+          and understand them deeply, and why the work I build on them is
+          better.
         </p>
       </>
     ),
