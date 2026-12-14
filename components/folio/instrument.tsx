@@ -27,6 +27,7 @@ export function Instrument({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     const el = ref.current;
@@ -36,12 +37,16 @@ export function Instrument({
       { rootMargin: "80px 0px" }
     );
     observer.observe(el);
+    const onVisibility = () =>
+      setVisible(document.visibilityState === "visible");
+    document.addEventListener("visibilitychange", onVisibility);
     return () => {
       observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 
-  const live = inView;
+  const live = inView && visible;
 
   return (
     <LiveContext value={live}>
