@@ -1132,6 +1132,22 @@
     text-align: right;
   }
 }
+.f-essay__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 2.3vw, 2.1rem);
+  font-weight: 620;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 0.25s ease;
+}
+.f-essay:hover .f-essay__title {
+  text-decoration-color: currentColor;
+}
 
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away
