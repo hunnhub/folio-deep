@@ -106,6 +106,8 @@ const en = {
     ruleOld: ["If it works,", "don’t touch it."],
     /** Set when the usual rule is quoted in another language. */
     ruleOldLang: "",
+    ruleNewLabel: "Mine",
+    ruleNew: ["If you know", "how it works,", "touch it."],
     experience: "Experience",
     experienceLead:
       "Product engineering across SaaS, AI workflows, and production systems.",
@@ -305,6 +307,8 @@ const de: Dictionary = {
     ruleOldLabel: "Die übliche Regel",
     ruleOld: ["Never touch a", "running system."],
     ruleOldLang: "en",
+    ruleNewLabel: "Meine",
+    ruleNew: ["Wer weiß, wie", "es läuft, darf", "es anfassen."],
     experience: "Berufserfahrung",
     experienceLead:
       "Produktentwicklung für SaaS, KI-Workflows und Systeme im Produktivbetrieb.",
