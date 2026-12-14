@@ -210,6 +210,28 @@ export function TerminalVisual() {
           </text>
           <line x1={BOOK_X} x2={W - 14} y1="240" y2="240" stroke="rgba(249,244,237,0.12)" />
         </g>
+        {bids.map((size, i) => {
+          const row = 262 + i * 21;
+          const value = last.c - (i + 1) * step;
+          if (row > H - 12) return null;
+          return (
+            <g key={`b${i}`}>
+              <rect
+                x={W - 14 - size * 112}
+                y={row - 11}
+                width={size * 112}
+                height="15"
+                fill="rgba(244,190,143,0.16)"
+              />
+              <text x={BOOK_X} y={row} fill="#f4be8f">
+                {price(value)}
+              </text>
+              <text x={W - 18} y={row} fill="rgba(249,244,237,0.6)" textAnchor="end">
+                {(size * 2.4).toFixed(3)}
+              </text>
+            </g>
+          );
+        })}
       </g>
       <line x1={BOOK_X - 14} x2={BOOK_X - 14} y1="14" y2={H - 14} stroke="rgba(249,244,237,0.08)" />
     </svg>
