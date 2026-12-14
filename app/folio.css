@@ -474,4 +474,16 @@
   vertical-align: top;
   color: var(--muted);
 }
+.f-menu__link--accent .f-menu__word > span {
+  color: var(--signal);
+}
+.f-menu__link:active .f-menu__word > span {
+  color: var(--signal);
+}
+@media (hover: hover) {
+  .f-menu__link:hover .f-menu__word > span {
+    translate: 0.12em 0;
+    color: var(--signal);
+  }
+}
 }
