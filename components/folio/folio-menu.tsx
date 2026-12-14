@@ -173,6 +173,7 @@ export function FolioMenu({
           <Link
             href={home}
             onClick={() => onNavigate(home)}
+            transitionTypes={["folio-menu"]}
             aria-label={`${brand}, ${labels.homeLink}`}
             className="folio-brand"
           >
@@ -200,6 +201,7 @@ export function FolioMenu({
                 <Link
                   href={item.href}
                   onClick={() => onNavigate(item.href)}
+                  transitionTypes={["folio-menu"]}
                   aria-current={isCurrent(item.href) ? "page" : undefined}
                   className={`f-menu__link${item.accent ? " f-menu__link--accent" : ""}`}
                 >
