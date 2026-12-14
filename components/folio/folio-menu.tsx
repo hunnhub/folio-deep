@@ -6,6 +6,16 @@ import {
   useState,
 } from "react";
 
+/** Two bars that cross into an X; the same mark opens and closes. */
+function Bars({ crossed = false }: { crossed?: boolean }) {
+  return (
+    <span aria-hidden className="f-menu-btn__bars" data-crossed={crossed || undefined}>
+      <i />
+      <i />
+    </span>
+  );
+}
+
 /**
  * The small-screen menu for the portfolio. A "Menu" button in the header opens
  * a modal <dialog> that drops over the page like a curtain: the same header
@@ -50,6 +60,7 @@ export function FolioMenu({
         <span aria-hidden className="label">
           {labels.menu}
         </span>
+        <Bars />
       </button>
 
       <dialog
