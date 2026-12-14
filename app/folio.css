@@ -523,4 +523,15 @@
   padding-top: 1rem;
   border-top: 1px solid var(--line);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .f-menu {
+    transform: translateY(-100%);
+    transition: transform 0.56s cubic-bezier(0.7, 0, 0.84, 0);
+  }
+  .f-menu[data-state="open"] {
+    transform: none;
+    transition: transform 0.8s var(--ease-out);
+  }
+}
 }

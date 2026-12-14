@@ -19,6 +19,9 @@ export type FolioMenuItem = {
   accent?: boolean;
 };
 
+/** How long the panel takes to lift away; matches app/folio.css. */
+const CLOSE_MS = 560;
+
 /** The link's word, rising out of its line; blinks while its page loads. */
 function Word({ item }: { item: FolioMenuItem }) {
   const { pending } = useLinkStatus();
@@ -88,17 +91,33 @@ export function FolioMenu({
     setSettledPath(pathname);
     setOpen(false);
   }
+
+  // Keep the dialog in step with `open`. The closed position is committed
+  // before the "open" state so the panel always travels; closing waits for
+  // the lift-away before the dialog leaves the top layer.
   useEffect(() => {
     const el = dialog.current;
     if (!el) return;
     if (open) {
       if (!el.open) {
         el.showModal();
+        el.getBoundingClientRect();
       }
+      el.dataset.state = "open";
       closer.current?.focus({ preventScroll: true });
       return;
     }
-    if (el.open) el.close();
+    if (!el.open) return;
+    el.dataset.state = "closing";
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = window.setTimeout(
+      () => {
+        el.close();
+        delete el.dataset.state;
+      },
+      calm ? 0 : CLOSE_MS
+    );
+    return () => window.clearTimeout(timer);
   }, [open]);
 
   // Past `lg` the links are back in the header; a menu left open closes.
