@@ -13,7 +13,8 @@ import {
 } from "@/lib/structured-data";
 
 /**
- * About: the claim, then the story in one reading column. The prose is
+ * About: the claim beside his photo at first light, then a short facts list
+ * that stays in view while the story reads down the right. The prose is
  * written per language below; the facts come from the profile so they always
  * match the home page.
  */
@@ -391,6 +392,47 @@ export function AboutView({ locale }: { locale: Locale }) {
   const home = locale === "de" ? "Start" : "Home";
   const about = locale === "de" ? "Über mich" : "About";
   const copy = locale === "de" ? german() : english();
+  const profile = getProfile(locale);
+  const [study] = profile.education;
+  const [job] = profile.experience;
+  const shortCompany = job.company.split("|")[0].replace("™", "").trim();
+
+  const facts: { key: string; value: ReactNode }[] = [
+    {
+      key: copy.facts.based,
+      value: profile.locationLong,
+    },
+    {
+      key: copy.facts.studying,
+      value: `${study.degree}, ${study.localName ?? study.school}`,
+    },
+    {
+      key: copy.facts.previously,
+      value: `${job.roles[0].role}, ${shortCompany}`,
+    },
+    { key: copy.facts.experience, value: profile.yearsExperience },
+    { key: copy.facts.from, value: "Pakistan, COMSATS University Islamabad" },
+    {
+      key: copy.facts.elsewhere,
+      value: (
+        <span className="flex flex-wrap gap-x-4 gap-y-1">
+          <a
+            href={`https://github.com/${site.author.github}`}
+            rel="me noopener noreferrer"
+            className="link"
+          >
+            GitHub
+          </a>
+          <a href={`mailto:${site.author.email}`} className="link">
+            {copy.facts.email}
+          </a>
+          <Link href="/agent.md" className="link">
+            agent.md
+          </Link>
+        </span>
+      ),
+    },
+  ];
 
   return (
     <>
@@ -421,7 +463,18 @@ export function AboutView({ locale }: { locale: Locale }) {
       </header>
 
       <div className="folio-wrap">
-        <div className="py-[clamp(3rem,7vw,6.5rem)]">
+        <div className="grid gap-12 py-[clamp(3rem,7vw,6.5rem)] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
+          <aside className="self-start lg:sticky lg:top-24">
+            <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+              {facts.map((fact) => (
+                <div key={fact.key}>
+                  <dt className="label text-faint">{fact.key}</dt>
+                  <dd className="leading-snug text-ink">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+
           <div className="max-w-[66ch] space-y-6 text-[1.1rem] leading-[1.7] text-muted [&_p]:text-pretty">
             {copy.body}
           </div>
