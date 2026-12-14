@@ -41,7 +41,7 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
           <div className="mr-4 hidden lg:block">
             <FolioNav items={nav} label={t.nav.primary} />
           </div>
-          <SearchLauncher locale={locale} strings={t.search} />
+          <SearchLauncher locale={locale} strings={t.search} compact />
           <div className="flex items-center gap-1.5 sm:gap-2">
             <LanguageSwitcher
               locale={locale}

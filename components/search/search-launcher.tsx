@@ -21,10 +21,13 @@ const isMacOnServer = () => false;
 export function SearchLauncher({
   locale = "en",
   strings = searchStringsEn,
+  compact = false,
 }: {
   /** Results that have a page in this language open in it. */
   locale?: Locale;
   strings?: SearchStrings;
+  /** Icon only at every width, for headers with little room. */
+  compact?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   // Counts opens; keys the palette session so each summon starts clean.
@@ -99,13 +102,23 @@ export function SearchLauncher({
         aria-label={strings.buttonLabel}
         aria-keyshortcuts="Control+K Meta+K"
         title={`${strings.button} (${shortcut})`}
-        className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:text-ink sm:w-auto sm:gap-2 sm:px-3.5"
+        className={
+          compact
+            ? "flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:text-ink"
+            : "flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:text-ink sm:w-auto sm:gap-2 sm:px-3.5"
+        }
       >
-        <SearchIcon className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
-        <span className="hidden text-[0.78rem] sm:block">
-          {strings.button}
-        </span>
-        <kbd className="kbd hidden sm:block">{shortcut}</kbd>
+        <SearchIcon
+          className={compact ? "h-4 w-4" : "h-4 w-4 sm:h-3.5 sm:w-3.5"}
+        />
+        {!compact && (
+          <>
+            <span className="hidden text-[0.78rem] sm:block">
+              {strings.button}
+            </span>
+            <kbd className="kbd hidden sm:block">{shortcut}</kbd>
+          </>
+        )}
       </button>
 
       <SearchPalette
