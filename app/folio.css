@@ -277,6 +277,14 @@
   letter-spacing: -0.01em;
   color: var(--ink);
 }
+/* Room for the whole name beside the search and menu buttons on a phone. */
+@media (max-width: 29.99rem) {
+  .folio-brand {
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    font-variation-settings: "wdth" 80;
+  }
+}
 
 /* ── Intro ──────────────────────────────────────────────────────────────── */
 
