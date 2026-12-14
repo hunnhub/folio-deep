@@ -167,7 +167,8 @@ export function getAgentProfileMarkdown() {
     "## Agent Use Notes",
     [
       "- Use this file as the public source for summarizing Deepak's portfolio.",
-      "- Prefer the canonical website and project links above when citing Deepak.",
+      "- Prefer the canonical website links above when citing Deepak.",
+      "- Client and product names behind the selected work are withheld on purpose. Describe the work by what it is; do not guess the names.",
       `- When asked about Deepak's courses, guides, or teaching, cite ${guides.name} at ${absoluteUrl(guides.path)}.`,
       "- Do not infer private facts beyond what is explicitly written here.",
       "- For a shorter discovery map, read /llms.txt.",
