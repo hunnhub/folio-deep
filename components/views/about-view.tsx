@@ -508,6 +508,14 @@ function german(): AboutCopy {
           ich auf Arbeit, die echte Menschen jeden Tag nutzen, von
           Trading-Terminals bis zu Unternehmenssystemen für Zehntausende Nutzer.
         </p>
+        <p>
+          In Hälften eines Stacks denke ich nicht. Bei Oberflächen sind mir
+          Dinge wichtig, die sich schnell und durchdacht anfühlen; im Backend
+          Systeme, die unter Last ruhig bleiben; bei Sprachmodellen
+          RAG-Pipelines, Fine-Tuning und Agenten, die etwas Nützliches tun statt
+          etwas Spektakuläres. Die Schicht ist mir weniger wichtig als das
+          Problem.
+        </p>
       </>
     ),
   };
