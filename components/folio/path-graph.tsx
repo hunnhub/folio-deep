@@ -65,13 +65,17 @@ export function PathGraph({
       marks: [],
     })),
     ...profile.experience.map((job) => {
+      const roles = [...job.roles].sort((a, b) => a.start.localeCompare(b.start));
       return {
         label: `${shortName(job.company)}, ${job.employmentType}`,
         kind: "work" as const,
         start: parse(job.start, "start"),
         end: job.end === null ? now : parse(job.end, "end"),
         running: job.end === null,
-        marks: [],
+        marks: roles.slice(1).map((role) => ({
+          at: parse(role.start, "start"),
+          label: role.role,
+        })),
       };
     }),
   ].sort(
@@ -149,6 +153,26 @@ export function PathGraph({
                 r="6"
                 className={lane.running ? "fill-accent" : study ? "fill-muted" : "fill-ink"}
               />
+              {lane.marks.map((mark) => (
+                <g key={mark.label}>
+                  <circle
+                    cx={x(mark.at)}
+                    cy={y}
+                    r="8"
+                    className="fill-accent stroke-paper"
+                    strokeWidth="3"
+                  />
+                  <text
+                    x={x(mark.at)}
+                    y={y + 25}
+                    fontSize="12.5"
+                    textAnchor="middle"
+                    className="fill-accent"
+                  >
+                    {mark.label}
+                  </text>
+                </g>
+              ))}
             </g>
           );
         })}
