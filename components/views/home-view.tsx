@@ -9,9 +9,9 @@ import { formatDuration, formatPeriod } from "@/lib/format";
 import { localizePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { getProfile } from "@/lib/i18n/profile";
-import { PostList } from "@/components/post-list";
 import { GermanFlag } from "@/components/german-flag";
 import { JsonLd } from "@/components/json-ld";
+import { PostList } from "@/components/post-list";
 import { HeroFrame, ViewSwitch } from "@/components/folio/hero-frame";
 import { SiegenSky, SkyCaption } from "@/components/folio/siegen-sky";
 import { DotPortrait } from "@/components/folio/dot-portrait";
@@ -654,13 +654,33 @@ function Guides({ locale }: { locale: Locale }) {
   );
 }
 
-export function HomeView({ locale }: { locale: Locale }) {
-  const t = getDictionary(locale);
-  const profile = getProfile(locale);
-  const posts = getAllPosts();
-  const latest = posts.slice(0, 4);
-  const courses = getAllCourses();
+function Writing({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).home;
+  const latest = getAllPosts().slice(0, 4);
 
+  return (
+    <section aria-labelledby="writing-title" className="folio-section folio-section--tight">
+      <div className="folio-wrap grid gap-12">
+        <SectionHead
+          title={t.writingTitle}
+          id="writing-title"
+          aside={
+            <Link href={localizePath("/writing", locale)} className="f-more">
+              {t.allWriting}
+            </Link>
+          }
+        />
+        {latest.length > 0 ? (
+          <PostList posts={latest} locale={locale} tags={false} />
+        ) : (
+          <p className="border-t border-line py-10 text-muted">{t.empty}</p>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export function HomeView({ locale }: { locale: Locale }) {
   return (
     <>
       <JsonLd data={graph(profilePageSchema("/", locale), portfolioItemListSchema())} />
@@ -670,34 +690,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       <Work locale={locale} />
       <Path locale={locale} />
       <Guides locale={locale} />
-      <div className="mx-auto max-w-5xl px-5 sm:px-6">
-      {/* Latest writing */}
-      <section className="py-12 sm:py-16">
-        <div className="mb-1 flex items-baseline justify-between">
-          <h2 className="label">
-            {t.home.latestWriting}
-            {t.home.inEnglish && (
-              <span className="text-faint"> · {t.home.inEnglish}</span>
-            )}
-          </h2>
-          {posts.length > latest.length && (
-            <Link
-              href={localizePath("/writing", locale)}
-              className="label transition-colors hover:text-ink"
-            >
-              {t.home.allWriting} →
-            </Link>
-          )}
-        </div>
-        {latest.length > 0 ? (
-          <PostList posts={latest} locale={locale} />
-        ) : (
-          <p className="border-t border-line py-10 text-muted">
-            {t.home.empty}
-          </p>
-        )}
-      </section>
-      </div>
+      <Writing locale={locale} />
     </>
   );
 }
