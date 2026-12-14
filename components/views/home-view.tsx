@@ -11,8 +11,6 @@ import { getDictionary } from "@/lib/i18n/dictionary";
 import { getProfile } from "@/lib/i18n/profile";
 import { PostList } from "@/components/post-list";
 import { GuideCard } from "@/components/guide-card";
-import { TechBadge } from "@/components/tech-badge";
-import { techIcon } from "@/lib/tech-icons";
 import { GermanFlag } from "@/components/german-flag";
 import { JsonLd } from "@/components/json-ld";
 import { HeroFrame, ViewSwitch } from "@/components/folio/hero-frame";
@@ -48,6 +46,13 @@ function SectionHead({
     </header>
   );
 }
+
+/** "a, b and c", the way each language writes it. */
+const inWords = (items: string[], locale: Locale) =>
+  new Intl.ListFormat(locale === "de" ? "de" : "en-GB", {
+    style: "long",
+    type: "conjunction",
+  }).format(items);
 
 const companyLogos = {
   "Zendev Studios Pvt Ltd": {
@@ -407,6 +412,8 @@ function Intro({ locale }: { locale: Locale }) {
  */
 function Principle({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).home;
+  const { skills } = getProfile(locale);
+  const tools = [...new Set(skills.flatMap((group) => group.items))];
   const lines = (items: string[], className: string) =>
     items.map((text, index) => (
       <Fragment key={text}>
@@ -457,6 +464,9 @@ function Principle({ locale }: { locale: Locale }) {
             </ul>
             <div className="f-prose">
               <p>{t.historyEnd}</p>
+              <p>
+                {t.toolsLead} {inWords(tools, locale)}. {t.toolsEnd}
+              </p>
             </div>
           </div>
         </div>
@@ -479,25 +489,6 @@ export function HomeView({ locale }: { locale: Locale }) {
       <Intro locale={locale} />
       <Principle locale={locale} />
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
-      {/* Stack */}
-      <section className="border-b border-line py-12 sm:py-16">
-        <h2 className="label mb-8">{t.home.stack}</h2>
-        <dl className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-          {profile.skills.map((group) => (
-            <div key={group.group}>
-              <dt className="mb-3 font-display text-lg text-ink">
-                {group.group}
-              </dt>
-              <dd className="flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <TechBadge key={item} name={item} {...techIcon(item)} />
-                ))}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
       {/* Selected work */}
       <section id="work" className="scroll-mt-20 border-b border-line py-12 sm:py-16">
         <div className="mb-4 flex items-baseline justify-between">
