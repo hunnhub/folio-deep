@@ -190,6 +190,23 @@
   text-decoration-color: currentColor;
 }
 
+/* ── The stage: dark in both themes ─────────────────────────────────────── */
+
+.folio-stage {
+  background-color: var(--stage);
+  color: var(--stage-ink);
+  --paper: var(--stage);
+  --ink: var(--stage-ink);
+  --muted: var(--stage-muted);
+  --faint: var(--stage-faint);
+  --line: var(--stage-line);
+  --line-strong: #34506c;
+  --card: var(--stage-raised);
+  --surface: var(--stage-raised);
+  --accent: var(--glow);
+  color-scheme: dark;
+}
+
 /* ── Buttons ────────────────────────────────────────────────────────────── */
 
 .folio-btn {
