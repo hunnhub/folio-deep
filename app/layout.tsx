@@ -123,7 +123,10 @@ export default function RootLayout({
     // No font classes here: the portfolio and the guides each load their own
     // families in their layouts (see lib/fonts), so neither preloads the
     // other's fonts.
-    <html lang={site.lang} suppressHydrationWarning>
+    //
+    // data-scroll-behavior: globals.css scrolls smoothly for in-page anchors,
+    // and this tells Next to jump, not glide, to the top of a new page.
+    <html lang={site.lang} data-scroll-behavior="smooth" suppressHydrationWarning>
       {/* Browser extensions such as Grammarly may add body attributes before React hydrates. */}
       <body suppressHydrationWarning className="flex min-h-dvh flex-col">
         <ThemeScript />
