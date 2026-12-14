@@ -59,7 +59,7 @@ const en = {
     pitch: "Got a hard problem that needs understanding before it needs code?",
     cta: "Start a conversation",
     based: "Based in",
-    basedRest: "Working across full-stack products, AI systems, and production delivery.",
+    basedRest: "Write to me about the problem, not the stack.",
     explore: "Explore",
     connect: "Connect",
     email: "Email",
@@ -282,8 +282,7 @@ const de: Dictionary = {
       "Ein schwieriges Problem, das erst verstanden werden will, bevor es Code braucht?",
     cta: "Kontakt aufnehmen",
     based: "Ansässig in",
-    basedRest:
-      "Schwerpunkte: Full-Stack-Produkte, KI-Systeme und verlässliche Auslieferung.",
+    basedRest: "Schreiben Sie mir über das Problem, nicht über den Stack.",
     explore: "Entdecken",
     connect: "Kontakt",
     email: "E-Mail",
