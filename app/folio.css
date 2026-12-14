@@ -811,6 +811,11 @@
   font-weight: 680;
   color: var(--ink);
 }
+@media (min-width: 64rem) {
+  .f-numbers strong {
+    white-space: nowrap;
+  }
+}
 
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away
