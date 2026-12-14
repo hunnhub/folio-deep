@@ -144,4 +144,11 @@
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
+
+.folio-section {
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+.folio-section--tight {
+  padding-top: 0;
+}
 }
