@@ -73,9 +73,10 @@ export const profileDe: ProfileTranslation = {
 
   projects: {
     trading: {
-      kind: "Krypto-Prop-Trading-Plattform",
+      name: "Trading-Terminal",
+      kind: "Fintech / Krypto-Prop-Trading",
       description:
-        "Das CPX-Trading-Terminal von Grund auf gebaut: Candlestick-Charts in Echtzeit, Orderbücher und Ausführungspanels auf Basis von TradingView, gespeist von Live-WebSocket-Daten von Bybit für über 500 Assets. Im Einsatz für Funded Trader weltweit mit bis zu 200.000 US-Dollar simuliertem Kapital.",
+        "Ein Trading-Terminal von Grund auf gebaut: Candlestick-Charts in Echtzeit, Orderbücher und Ausführungspanels auf Basis von TradingView, gespeist von Live-WebSocket-Daten von Bybit für über 500 Assets. Im Einsatz für Funded Trader weltweit mit bis zu 200.000 US-Dollar simuliertem Kapital.",
     },
     erp: {
       kind: "Enterprise-ERP und Betriebsplattform",

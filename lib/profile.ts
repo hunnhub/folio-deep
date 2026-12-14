@@ -15,6 +15,8 @@ import type { CvDate } from "./format";
 export type Project = {
   /** Stable key for the German text and the project's visual. */
   id: string;
+  /** What the work is, not who it was for: client and product names stay
+   *  private, so this is a plain description, never a brand. */
   name: string;
   kind: string;
   description: string;
@@ -133,12 +135,12 @@ export const profile: Profile = {
   projects: [
     {
       id: "trading",
-      name: "CoinProp",
-      kind: "Crypto prop-trading platform",
+      name: "Trading terminal",
+      kind: "Fintech / crypto prop trading",
       description:
-        "Built the CPX trading terminal from scratch, real-time candlestick charts, order books and execution panels on TradingView, fed by live Bybit WebSocket data across 500+ assets. Serves funded traders globally with up to $200K in simulated capital.",
+        "Built a trading terminal from scratch: real-time candlestick charts, order books and execution panels on TradingView, fed by live Bybit WebSocket data across 500+ assets. It serves funded traders worldwide with up to $200K in simulated capital.",
       stack: ["Next.js", "MERN", "Redis", "TradingView", "WebSockets", "AWS"],
-      url: "https://coinprop.io",
+      url: null,
     },
     {
       id: "erp",
