@@ -23,9 +23,8 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
     { href: localizePath("/about", locale), label: t.nav.about },
   ];
   const elsewhere = [
-    ...site.social.map((item) =>
-      item.label === "Email" ? { ...item, label: t.footer.email } : item
-    ),
+    { href: `https://github.com/${site.author.github}`, label: "GitHub" },
+    { href: `mailto:${site.author.email}`, label: t.footer.email },
     { href: "/agent.md", label: t.footer.agentMarkdown },
     { href: "/llms.txt", label: "llms.txt" },
     { href: "/feed.xml", label: "RSS" },
@@ -90,14 +89,15 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
               ))}
             </ul>
           </nav>
+
           <div>
-            <p className="label mb-4">{t.footer.connect}</p>
-            <ul className="grid grid-cols-2 gap-x-5 gap-y-2.5 text-sm text-muted sm:grid-cols-1">
+            <p className="mb-3 font-semibold">{t.footer.connect}</p>
+            <ul className="grid gap-2">
               {elsewhere.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="transition-colors hover:text-ink"
+                    className={linkClass}
                     rel="me noopener noreferrer"
                   >
                     {item.label}
