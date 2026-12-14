@@ -8,6 +8,11 @@ import { ConsentSettingsButton } from "./consent/consent-settings-button";
 import { CopyEmail } from "./folio/copy-email";
 
 const linkClass = "text-muted transition-colors hover:text-ink";
+
+/**
+ * Every portfolio page ends the same way: the same town late in the evening,
+ * with the address to write to beside it, then the links and the legal line.
+ */
 export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
   const t = getDictionary(locale);
   const profile = getProfile(locale);
@@ -106,42 +111,33 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
               ))}
             </ul>
           </div>
-        </div>
 
-        <div className="flex flex-col gap-4 border-t border-line py-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1">
-            <p>
-              &copy; {years} {site.name}. {t.footer.rights}
-            </p>
-            <p>{t.footer.colophon}</p>
-          </div>
           <nav aria-label={t.footer.legal}>
-            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-muted">
+            <p className="mb-3 font-semibold">{t.footer.legal}</p>
+            <ul className="grid gap-2">
               <li>
-                <Link
-                  href={localizePath("/imprint", locale)}
-                  className="transition-colors hover:text-ink"
-                >
+                <Link href={localizePath("/imprint", locale)} className={linkClass}>
                   {t.footer.imprint}
                 </Link>
               </li>
               <li>
-                <Link
-                  href={localizePath("/privacy", locale)}
-                  className="transition-colors hover:text-ink"
-                >
+                <Link href={localizePath("/privacy", locale)} className={linkClass}>
                   {t.footer.privacy}
                 </Link>
               </li>
               <li>
                 <ConsentSettingsButton
                   label={t.footer.privacySettings}
-                  className="cursor-pointer transition-colors hover:text-ink"
+                  className={`cursor-pointer text-left ${linkClass}`}
                 />
               </li>
             </ul>
           </nav>
         </div>
+
+        <p className="label text-faint">
+          &copy; {years} {site.name}. {t.footer.rights}
+        </p>
       </div>
     </footer>
   );
