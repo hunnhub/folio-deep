@@ -163,3 +163,15 @@ export function skyOverSiegen(now: number): Sky {
     dust: place(DUST),
   };
 }
+
+/** The sun's altitude over Siegen in degrees, good to a fraction of one. */
+export function sunAltitude(now: number): number {
+  const days = (now - J2000) / DAY;
+  const g = (357.529 + 0.98560028 * days) * RAD;
+  const lambda =
+    (280.459 + 0.98564736 * days + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * RAD;
+  const tilt = 23.439 * RAD;
+  const ra = Math.atan2(Math.cos(tilt) * Math.sin(lambda), Math.cos(lambda)) / RAD / 15;
+  const dec = Math.asin(Math.sin(tilt) * Math.sin(lambda)) / RAD;
+  return horizontal(ra, dec, sidereal(now))[0] / RAD;
+}
