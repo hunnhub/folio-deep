@@ -451,6 +451,25 @@ function english(): AboutCopy {
             </>
           )}
         </Contact>
+
+        <H2>Colophon</H2>
+        <p className="text-muted">
+          Built with Next.js and React, styled by hand with Tailwind, and
+          written in plain Markdown rendered at build time. Set in Mona Sans,
+          with Martian Mono for code. The town is a drawing of Siegen: the
+          Oberes Schloss, the Krönchen on the tower of the Nikolaikirche, and
+          the hills behind them. The stars over it on the home page are not a
+          picture. Their positions are worked out for Siegen every minute.
+          Google Analytics runs only if you agree to it, and you can change
+          that at any time in the{" "}
+          <ConsentSettingsButton
+            label="privacy settings"
+            className="link cursor-pointer text-ink"
+          />
+          .
+        </p>
+
+        <ReadTheWriting locale="en" label="Read the writing" />
       </>
     ),
   };
