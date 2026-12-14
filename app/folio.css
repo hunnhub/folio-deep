@@ -82,6 +82,8 @@
   --faint: #8194a8;
   --line: #182c43;
   --line-strong: #2d4763;
+  --accent: #f4be8f;
+  --accent-strong: #ffd5ae;
 
   color-scheme: dark;
 }
