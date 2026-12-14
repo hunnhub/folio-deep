@@ -1,0 +1,18 @@
+/*
+  ── The portfolio ──────────────────────────────────────────────────────────
+  Loaded only by FolioShell (home, about, writing, the German pages), so
+  Deepak Guides keeps its own calm reading design.
+
+  The design is Siegen at blue hour. The town, the hills and the sky come
+  from the same drawing as Deepak's LinkedIn cover, and each of his photos
+  stands in front of it at another time of day: blue hour on the home page,
+  first light on About, night beside the contact.
+
+  One rule for colour: the world is blue, and warm means lit. Apricot is kept
+  for the things that are on: a window, the next step, the line that matters.
+  One family does the talking (Mona Sans), and Martian Mono appears only where
+  there is code or the page is being read as an agent.
+*/
+
+/* Pin Tailwind's layer order in case this file loads before globals.css. */
+@layer theme, base, components, utilities;
