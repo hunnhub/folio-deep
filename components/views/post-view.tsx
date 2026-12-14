@@ -64,9 +64,9 @@ export async function PostView({
             <header>
               <Link
                 href={writing}
-                className="label inline-flex items-center gap-1.5 transition-colors hover:text-ink"
+                className="f-more !text-base"
               >
-                <span aria-hidden>←</span> {t.back}
+                {t.back}
               </Link>
 
               {post.tags.length > 0 && (
