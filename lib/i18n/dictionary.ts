@@ -75,7 +75,6 @@ const en = {
   home: {
     portrait: "Portrait of",
     available: "Available for select work",
-    stack: "What I work with",
     work: "Selected work",
     project: "project",
     projects: "projects",
@@ -297,7 +296,6 @@ const de: Dictionary = {
   home: {
     portrait: "Porträt von",
     available: "Offen für ausgewählte Projekte",
-    stack: "Womit ich arbeite",
     work: "Ausgewählte Projekte",
     project: "Projekt",
     projects: "Projekte",
