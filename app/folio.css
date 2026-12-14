@@ -395,6 +395,13 @@
   font-style: normal;
   color: var(--muted);
 }
+.f-hero__where {
+  max-width: 36ch;
+  font-size: 1.06rem;
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: balance;
+}
 
 /* ── Reveals ────────────────────────────────────────────────────────────────
    Played once on a clock when a block scrolls in (components/folio/

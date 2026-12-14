@@ -275,6 +275,7 @@ function Hero({ locale }: { locale: Locale }) {
         <p className="f-hero__lede">
           {t.ledeStart} <em>{t.ledeEnd}</em>
         </p>
+        <p className="f-hero__where f-human-only">{t.where}</p>
       </div>
     </HeroFrame>
   );
