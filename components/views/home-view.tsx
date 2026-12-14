@@ -21,6 +21,9 @@ import {
   profilePageSchema,
 } from "@/lib/structured-data";
 
+/** Cut out of the photo at its own left edge, so it stands at the left of the
+ *  screen and nowhere else. */
+const PORTRAIT = "/photos/deepak-blue-hour.webp";
 const companyLogos = {
   "Zendev Studios Pvt Ltd": {
     src: "/zendev.webp",
@@ -285,6 +288,16 @@ function Hero({ locale }: { locale: Locale }) {
             {t.emailMe}
           </a>
         </div>
+      </div>
+
+      <div className="f-hero__portrait">
+        <Image
+          src={PORTRAIT}
+          alt={`${t.portrait} ${site.name}`}
+          fill
+          priority
+          sizes="(min-width: 1024px) 47vw, 100vw"
+        />
       </div>
     </HeroFrame>
   );
