@@ -97,6 +97,16 @@ export function FolioMenu({
     if (el.open) el.close();
   }, [open]);
 
+  // Past `lg` the links are back in the header; a menu left open closes.
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 64rem)");
+    const onChange = () => {
+      if (wide.matches) setOpen(false);
+    };
+    wide.addEventListener("change", onChange);
+    return () => wide.removeEventListener("change", onChange);
+  }, []);
+
   const path = splitLocale(pathname).path;
   const isCurrent = (href: string) => {
     if (href.includes("#")) return false;
