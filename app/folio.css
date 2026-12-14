@@ -300,6 +300,15 @@
 .folio-nav-link:hover {
   color: var(--ink);
 }
+.folio-nav-link[aria-current="page"],
+.folio-nav-link:has([data-pending="true"]) {
+  color: var(--ink);
+  text-decoration-color: var(--signal);
+}
+/* On light paper apricot is too pale for a thin line. */
+:root:not([data-theme="dark"]) .folio-nav-link[aria-current="page"] {
+  text-decoration-color: var(--accent);
+}
 
 /* ── Intro ──────────────────────────────────────────────────────────────── */
 
