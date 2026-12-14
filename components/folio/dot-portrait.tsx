@@ -108,6 +108,16 @@ export function DotPortrait({ src }: { src: string }) {
             drawn.current = key;
           };
 
+          // No sweep for readers who prefer less motion, or while the tab is
+          // hidden: animation frames do not run then.
+          if (
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            document.visibilityState !== "visible"
+          ) {
+            complete();
+            return;
+          }
+
           // Sweep by the clock, not by frame count: each frame draws every
           // row that is due, so a throttled tab catches up in big steps. A
           // timer finishes the job if frames stop altogether.
