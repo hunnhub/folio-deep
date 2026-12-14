@@ -8,9 +8,10 @@ const PLOT = { x0: 14, x1: 436, y0: 22, y1: 268 };
 const VOL = { y0: 290, y1: 344 };
 const BOOK_X = 498;
 const COUNT = 42;
+const TICKS_PER_CANDLE = 5;
 
 type Candle = { o: number; h: number; l: number; c: number; v: number };
-type Feed = { candles: Candle[]; asks: number[]; bids: number[] };
+type Feed = { candles: Candle[]; asks: number[]; bids: number[]; seed: number; ticks: number };
 
 /** mulberry32: small, fast, and the same everywhere for the same seed. */
 function next(seed: number): [number, number] {
@@ -40,7 +41,38 @@ function createFeed(): Feed {
   }
   const asks = Array.from({ length: 7 }, () => 0.2 + rand() * 0.8);
   const bids = Array.from({ length: 7 }, () => 0.2 + rand() * 0.8);
-  return { candles, asks, bids };
+  return { candles, asks, bids, seed, ticks: 0 };
+}
+
+function tick(feed: Feed): Feed {
+  let seed = feed.seed;
+  let r = 0;
+  const rand = () => {
+    [r, seed] = next(seed);
+    return r;
+  };
+  const candles = feed.candles.slice();
+  const last = { ...candles[candles.length - 1] };
+  last.c += (rand() - 0.49) * 46;
+  last.h = Math.max(last.h, last.c);
+  last.l = Math.min(last.l, last.c);
+  last.v = Math.min(1, last.v + rand() * 0.08);
+  candles[candles.length - 1] = last;
+
+  const ticks = feed.ticks + 1;
+  if (ticks % TICKS_PER_CANDLE === 0) {
+    candles.shift();
+    candles.push({ o: last.c, h: last.c, l: last.c, c: last.c, v: 0.1 });
+  }
+  const jitter = (size: number) =>
+    Math.min(1, Math.max(0.12, size + (rand() - 0.5) * 0.3));
+  return {
+    candles,
+    asks: feed.asks.map(jitter),
+    bids: feed.bids.map(jitter),
+    seed,
+    ticks,
+  };
 }
 
 const price = (value: number) =>
