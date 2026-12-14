@@ -375,6 +375,18 @@
       #b59aa6 86%,
       #b59aa6 100%);
 }
+/* The hills and the town are one picture, its right side kept in view. */
+.f-scene__land {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--scene);
+  aspect-ratio: 1680 / 470;
+  background-size: 100% 100%;
+}
+.f-scene__land {
+  background-image: url("/siegen/siegen-blue-hour.webp");
+}
 
 .f-hero__text {
   position: relative;
