@@ -537,9 +537,19 @@
     opacity: 0;
     transition: opacity 0.2s ease;
   }
+  .f-menu .f-menu__nav li::before,
+  .f-menu .f-menu__nav li:last-child::after {
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
   .f-menu[data-state="open"] .f-menu__bar {
     opacity: 1;
     transition: opacity 0.5s ease 0.2s;
+  }
+  .f-menu[data-state="open"] .f-menu__nav li::before,
+  .f-menu[data-state="open"] .f-menu__nav li:last-child::after {
+    transform: none;
+    transition: transform 1s var(--ease-out) calc(0.15s + var(--i, 0) * 0.06s);
   }
   .f-menu[data-state="open"] .f-menu__foot {
     opacity: 1;
