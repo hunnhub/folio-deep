@@ -383,6 +383,18 @@
   display: block;
   white-space: nowrap;
 }
+.f-hero__lede {
+  max-width: 24ch;
+  font-size: clamp(1.35rem, 2.1vw, 2.05rem);
+  font-weight: 480;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.f-hero__lede em {
+  font-style: normal;
+  color: var(--muted);
+}
 
 /* ── Reveals ────────────────────────────────────────────────────────────────
    Played once on a clock when a block scrolls in (components/folio/

@@ -272,6 +272,9 @@ function Hero({ locale }: { locale: Locale }) {
         <h1 id="hero-name" className="f-hero__name f-enter">
           <span>{first}</span> <span>{rest.join(" ")}</span>
         </h1>
+        <p className="f-hero__lede">
+          {t.ledeStart} <em>{t.ledeEnd}</em>
+        </p>
       </div>
     </HeroFrame>
   );
