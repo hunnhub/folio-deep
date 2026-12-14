@@ -582,6 +582,16 @@
     top: 16.8%;
   }
 }
+/* A short, wide window: the words finish above the tower. */
+@media (min-width: 64rem) and (max-height: 48rem) {
+  .f-hero__text {
+    gap: 0.9rem;
+    padding-top: 6svh;
+  }
+  .f-hero__name {
+    font-size: clamp(3.6rem, min(7.5vw, 12svh), 8.2rem);
+  }
+}
 
 /* ── Reveals ────────────────────────────────────────────────────────────────
    Played once on a clock when a block scrolls in (components/folio/
