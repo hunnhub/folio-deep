@@ -1434,6 +1434,26 @@
   }
 }
 
+/* "Show all" on a role opens smoothly where the browser can animate to
+   height: auto; elsewhere it simply opens. */
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    .f-entry details {
+      interpolate-size: allow-keywords;
+    }
+    .f-entry details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 0.55s var(--ease-out),
+        content-visibility 0.55s allow-discrete;
+    }
+    .f-entry details[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+
 /* ── Living visuals ─────────────────────────────────────────────────────────
    Each draws a complete still frame by default. Motion is added only while
    the instrument around it reports data-live="true". */
