@@ -15,7 +15,7 @@ import { techIcon } from "@/lib/tech-icons";
 import { GermanFlag } from "@/components/german-flag";
 import { JsonLd } from "@/components/json-ld";
 import { HeroFrame } from "@/components/folio/hero-frame";
-import { SiegenSky } from "@/components/folio/siegen-sky";
+import { SiegenSky, SkyCaption } from "@/components/folio/siegen-sky";
 import {
   graph,
   portfolioItemListSchema,
@@ -307,6 +307,12 @@ function Hero({ locale }: { locale: Locale }) {
           priority
           sizes="(min-width: 1024px) 47vw, 100vw"
         />
+      </div>
+
+      <div className="f-hero__foot">
+        <p className="f-hero__caption f-human-only">
+          <SkyCaption still={t.skyStill} night={t.skyNight} day={t.skyDay} />
+        </p>
       </div>
     </HeroFrame>
   );
