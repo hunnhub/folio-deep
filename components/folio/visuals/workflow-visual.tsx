@@ -49,6 +49,19 @@ export function WorkflowVisual() {
         })}
       </g>
       <line x1="164" x2="164" y1="14" y2="366" stroke="rgba(249,244,237,0.08)" />
+
+      {/* Request header */}
+      <g fontSize="10">
+        <text x="186" y="34" fill="rgba(249,244,237,0.64)">
+          Purchase request PR-2041
+        </text>
+      </g>
+      <text x="186" y="74" fontSize="21" fill="#f9f4ed" fontWeight="600">
+        Field laptops, 12 units
+      </text>
+      <text x="186" y="98" fontSize="10.5" fill="rgba(249,244,237,0.5)">
+        Operations team, cost centre 4410, two quotes attached
+      </text>
     </svg>
   );
 }
