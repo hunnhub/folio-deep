@@ -84,6 +84,7 @@ export function PathGraph({
   );
 
   const height = TOP + lanes.length * LANE + 34;
+  const nowX = x(now);
   const years = Array.from({ length: TO - FROM + 1 }, (_, i) => FROM + i);
 
   return (
@@ -117,6 +118,27 @@ export function PathGraph({
             </g>
           );
         })}
+
+        {/* Now */}
+        <line
+          x1={nowX}
+          x2={nowX}
+          y1={TOP - 34}
+          y2={height - 26}
+          className="stroke-accent"
+          strokeWidth="1.5"
+        />
+        <rect x={nowX - 22} y={TOP - 44} width="44" height="19" rx="4" className="fill-signal" />
+        <text
+          x={nowX}
+          y={TOP - 31}
+          fontSize="12.5"
+          textAnchor="middle"
+          fontWeight="600"
+          className="fill-on-signal"
+        >
+          {labels.now}
+        </text>
 
         {lanes.map((lane, i) => {
           const y = TOP + i * LANE + 22;
