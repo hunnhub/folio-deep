@@ -503,6 +503,20 @@
   text-wrap: pretty;
 }
 
+/* On small screens the town sits above the bar, to the left of his head, and
+   the dipper small in the free sky to the right of it. Both hang from the
+   bottom, like the portrait, so a longer text above cannot shift them. */
+@media (max-width: 63.99rem) {
+  .f-hero {
+    --scene: clamp(64rem, 290vw, 72rem);
+    min-height: 100svh;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .f-hero__portrait {
+    align-self: end;
+  }
+}
+
 /* ── Reveals ────────────────────────────────────────────────────────────────
    Played once on a clock when a block scrolls in (components/folio/
    reveals.tsx), never scrubbed by the scroll position, so they look the
