@@ -9,7 +9,7 @@ const VOL = { y0: 290, y1: 344 };
 const COUNT = 42;
 
 type Candle = { o: number; h: number; l: number; c: number; v: number };
-type Feed = { candles: Candle[] };
+type Feed = { candles: Candle[]; asks: number[]; bids: number[] };
 
 /** mulberry32: small, fast, and the same everywhere for the same seed. */
 function next(seed: number): [number, number] {
@@ -37,7 +37,9 @@ function createFeed(): Feed {
     candles.push({ o, h, l, c, v: 0.3 + rand() * 0.7 });
     price = c;
   }
-  return { candles };
+  const asks = Array.from({ length: 7 }, () => 0.2 + rand() * 0.8);
+  const bids = Array.from({ length: 7 }, () => 0.2 + rand() * 0.8);
+  return { candles, asks, bids };
 }
 
 const price = (value: number) =>
