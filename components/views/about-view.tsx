@@ -475,6 +475,44 @@ function english(): AboutCopy {
   };
 }
 
+function german(): AboutCopy {
+  const profile = getProfile("de");
+
+  return {
+    title: (
+      <>
+        Ich bin {site.author.name}, Software Engineer, und finde heraus, warum
+        etwas existiert, <em>bevor ich es anfasse.</em>
+      </>
+    ),
+    facts: {
+      based: "Standort",
+      studying: "Studium",
+      previously: "Zuvor",
+      experience: "Erfahrung",
+      from: "Herkunft",
+      elsewhere: "Anderswo",
+      email: "E-Mail",
+    },
+    body: (
+      <>
+        <p className="text-[1.2rem] leading-relaxed text-ink">
+          Seit mehr als zwei Jahren liefere ich Webprodukte und KI-gestützte
+          SaaS aus, heute von Siegen in Nordrhein-Westfalen aus. Informatik habe
+          ich an der COMSATS University Islamabad studiert, und ich verwende
+          hier den vollen Namen Deepak Kumar Khatri, damit sich meine Arbeit
+          leichter von der anderer Deepak Kumars unterscheiden lässt. Ich
+          übernehme Dinge gern von Anfang bis Ende: die Architektur skizzieren,
+          die API entwerfen, die Oberfläche bauen und dann damit im
+          Produktivbetrieb leben und sie schneller machen. Am meisten stolz bin
+          ich auf Arbeit, die echte Menschen jeden Tag nutzen, von
+          Trading-Terminals bis zu Unternehmenssystemen für Zehntausende Nutzer.
+        </p>
+      </>
+    ),
+  };
+}
+
 export function AboutView({ locale }: { locale: Locale }) {
   const home = locale === "de" ? "Start" : "Home";
   const about = locale === "de" ? "Über mich" : "About";
