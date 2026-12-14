@@ -360,6 +360,22 @@
   height: 5.5rem;
 }
 
+.f-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(52% 34% at 78% 80%, rgba(244, 190, 143, 0.95), rgba(244, 190, 143, 0.35) 46%, transparent 78%),
+    linear-gradient(to bottom in oklab,
+      #0a1b30 0%,
+      #0e2a45 22%,
+      #16476b 48%,
+      #326a91 64%,
+      #7b83ad 77%,
+      #b59aa6 86%,
+      #b59aa6 100%);
+}
+
 .f-hero__text {
   position: relative;
   z-index: 2;

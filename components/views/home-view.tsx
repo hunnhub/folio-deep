@@ -271,6 +271,9 @@ function Hero({ locale }: { locale: Locale }) {
 
   return (
     <HeroFrame labelledBy="hero-name">
+      <div aria-hidden className="f-scene f-human-only">
+      </div>
+
       <div className="f-hero__text">
         <h1 id="hero-name" className="f-hero__name f-enter">
           <span>{first}</span> <span>{rest.join(" ")}</span>
