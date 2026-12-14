@@ -28,7 +28,7 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
   ];
 
   return (
-    <footer className="mt-24 border-t border-line bg-surface/45 sm:mt-32">
+    <footer className="folio-stage">
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
         <div className="grid gap-8 border-b border-line py-12 sm:grid-cols-[1.35fr_0.9fr] sm:items-center sm:py-16">
           <div>
