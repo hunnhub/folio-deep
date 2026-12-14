@@ -1462,6 +1462,9 @@
   96% { opacity: 1; transform: scale(1); }
   100% { opacity: 0; }
 }
+.vz-rag__packet {
+  opacity: 0;
+}
 }
 
 /* Full page loads between portfolio pages (the EN / DE switch is one)

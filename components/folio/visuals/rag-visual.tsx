@@ -109,6 +109,8 @@ export function RagVisual() {
         <path d="M372 68 H416" />
         <path d="M524 142 V170 H120 V196" />
       </g>
+      <rect className="vz-rag__packet vz-rag__packet--a" x="246" y="65" width="6" height="6" fill="#f4be8f" />
+      <rect className="vz-rag__packet vz-rag__packet--b" x="384" y="65" width="6" height="6" fill="#f4be8f" />
 
       {/* 4. Context */}
       <g>
