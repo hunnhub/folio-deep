@@ -433,6 +433,7 @@ function Principle({ locale }: { locale: Locale }) {
             <span className="sr-only">{t.ruleNewLabel}: </span>
             {lines(t.ruleNew, "f-maxim__line")}
           </h2>
+          <p className="f-maxim__coda">{t.ruleCoda}</p>
         </div>
       </div>
     </section>

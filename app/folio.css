@@ -878,6 +878,15 @@
 .f-maxim__line:last-child {
   color: var(--glow);
 }
+.f-maxim__coda {
+  max-width: 30ch;
+  margin-top: 0.6rem;
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+  text-wrap: balance;
+}
 
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away

@@ -108,6 +108,7 @@ const en = {
     ruleOldLang: "",
     ruleNewLabel: "Mine",
     ruleNew: ["If you know", "how it works,", "touch it."],
+    ruleCoda: "Otherwise, in the long run, the accountability is yours.",
     experience: "Experience",
     experienceLead:
       "Product engineering across SaaS, AI workflows, and production systems.",
@@ -309,6 +310,7 @@ const de: Dictionary = {
     ruleOldLang: "en",
     ruleNewLabel: "Meine",
     ruleNew: ["Wer weiß, wie", "es läuft, darf", "es anfassen."],
+    ruleCoda: "Sonst tragen Sie auf lange Sicht die Verantwortung.",
     experience: "Berufserfahrung",
     experienceLead:
       "Produktentwicklung für SaaS, KI-Workflows und Systeme im Produktivbetrieb.",
