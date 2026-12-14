@@ -79,7 +79,8 @@ export const profileDe: ProfileTranslation = {
         "Ein Trading-Terminal von Grund auf gebaut: Candlestick-Charts in Echtzeit, Orderbücher und Ausführungspanels auf Basis von TradingView, gespeist von Live-WebSocket-Daten von Bybit für über 500 Assets. Im Einsatz für Funded Trader weltweit mit bis zu 200.000 US-Dollar simuliertem Kapital.",
     },
     erp: {
-      kind: "Enterprise-ERP und Betriebsplattform",
+      name: "Enterprise-ERP",
+      kind: "Unternehmen / Betrieb",
       description:
         "Ein vollständiges ERP/CRM, von Grund auf entwickelt: Personalwesen, Lohnabrechnung, Beschaffung mit Freigabe-Workflows und Dokumentenmanagement, dazu eine KI-Engine für intelligente Hinweise, Anomalieerkennung und automatische Berichte.",
     },

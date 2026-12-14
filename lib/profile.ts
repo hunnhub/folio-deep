@@ -144,10 +144,10 @@ export const profile: Profile = {
     },
     {
       id: "erp",
-      name: "Desert Tigers ERP",
-      kind: "Enterprise ERP & operations platform",
+      name: "Enterprise ERP",
+      kind: "Enterprise / operations",
       description:
-        "A full ERP/CRM built from the ground up: HR, payroll, procurement with approval workflows, and document management, with an AI suggestion engine for smart alerts, anomaly detection and report generation.",
+        "A full ERP and CRM built from the ground up: HR, payroll, procurement with approval workflows, and document management, with an AI suggestion engine for smart alerts, anomaly detection and report generation.",
       stack: ["Next.js", "PostgreSQL", "MongoDB", "Redis", "Docker", "OpenAI"],
       url: null,
     },
