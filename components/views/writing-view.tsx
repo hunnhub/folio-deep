@@ -81,23 +81,17 @@ export function TagView({
   const posts = getPostsByTag(tag);
 
   return (
-    <div className="mx-auto max-w-5xl px-6">
-      <header className="border-b border-line py-16 sm:py-20">
-        <Link
-          href={localizePath("/writing", locale)}
-          className="label inline-flex items-center gap-1.5 transition-colors hover:text-ink"
-        >
-          <span aria-hidden>←</span> {t.allWriting}
-        </Link>
-        <h1 className="mt-6 font-display text-4xl font-medium tracking-tight sm:text-5xl">
-          <span className="text-faint">#</span> {tag}
-        </h1>
-        <p className="mt-4 font-serif text-lg text-muted">
+    <div className="folio-wrap">
+      <ListHead title={tag}>
+        <p className="f-prose">
           {countEssays(posts.length, locale)} {t.onSubject}
         </p>
-      </header>
+        <Link href={localizePath("/writing", locale)} className="f-more justify-self-start">
+          {t.allWriting}
+        </Link>
+      </ListHead>
 
-      <div className="py-10">
+      <div className="pb-[clamp(4rem,9vw,8rem)]">
         <PostList posts={posts} locale={locale} />
       </div>
     </div>
