@@ -6,43 +6,18 @@ import type { Locale } from "../i18n/config";
 import { getDictionary } from "../i18n/dictionary";
 import { getProfile } from "../i18n/profile";
 
-/** The social card for the portfolio's home and pages, in either language. */
+/**
+ * The social card, drawn like the home page: Deepak in front of Siegen at
+ * blue hour.
+ */
 
 export const portfolioCardSize = { width: 1200, height: 630 };
 
-const PAPER = "#fbf8f1";
-const INK = "#211e1a";
-const MUTED = "#6e675b";
-const FAINT = "#9a9081";
-const ACCENT = "#9c3b27";
-const LINE = "#e2d9c5";
+const INK = "#f9f4ed";
+const MUTED = "#c6cfda";
 
 export function portfolioCardAlt(locale: Locale) {
   return `${site.name}, ${getDictionary(locale).meta.tagline}`;
-}
-
-/** The German flag in the federal colours, as flex stripes Satori can draw. */
-function Flag({ width }: { width: number }) {
-  const stripe = (background: string) => (
-    <div style={{ display: "flex", flex: 1, background }} />
-  );
-  return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        width,
-        height: (width * 3) / 5,
-        borderRadius: 3,
-        overflow: "hidden",
-        boxShadow: `0 0 0 1px ${LINE}`,
-      }}
-    >
-      {stripe("#000000")}
-      {stripe("#DD0000")}
-      {stripe("#FFCE00")}
-    </div>
-  );
 }
 
 /**
@@ -57,6 +32,9 @@ function read(file: string): Buffer | null {
     return null;
   }
 }
+
+const jpeg = (file: Buffer | null) =>
+  file ? `data:image/jpeg;base64,${file.toString("base64")}` : null;
 
 /** Static instances of the site's typeface (lib/og/fonts). */
 function fonts() {
@@ -76,128 +54,74 @@ function fonts() {
   ];
 }
 
+function Scene({ picture, children }: { picture: string | null; children: React.ReactNode }) {
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        position: "relative",
+        background: "#0a1b30",
+        color: INK,
+        fontFamily: "Mona, sans-serif",
+        fontWeight: 500,
+      }}
+    >
+      {picture && (
+        // eslint-disable-next-line @next/next/no-img-element -- Satori draws plain <img>
+        <img
+          src={picture}
+          alt=""
+          width={1200}
+          height={630}
+          style={{ position: "absolute", left: 0, top: 0 }}
+        />
+      )}
+      {children}
+    </div>
+  );
+}
+
 export function renderPortfolioCard(locale: Locale) {
-  const t = getDictionary(locale).meta;
   const profile = getProfile(locale);
-  const [degree] = profile.education;
+  const [first, ...rest] = site.name.split(" ");
+  const picture = jpeg(
+    read(path.join(process.cwd(), "public", "siegen", "share-card.jpg"))
+  );
 
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          background: PAPER,
-          color: INK,
-          // Extra room at the bottom keeps a three-line tagline clear of the
-          // footer row, which is pinned 80px from the edge.
-          padding: "60px 80px 150px",
-          position: "relative",
-          fontFamily: "sans-serif",
-        }}
-      >
+      <Scene picture={picture}>
         <div
           style={{
             position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 8,
-            background: ACCENT,
-          }}
-        />
-
-        <div
-          style={{
+            left: 540,
+            top: 74,
             display: "flex",
-            alignItems: "center",
-            gap: 18,
-            marginBottom: 36,
+            flexDirection: "column",
           }}
         >
-          <div
-            style={{
-              width: 56,
-              height: 56,
-              borderRadius: 12,
-              border: `3px solid ${INK}`,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 36,
-            }}
-          >
-            d
-          </div>
-          <div
-            style={{
-              display: "flex",
-              fontSize: 40,
-              fontWeight: 600,
-              letterSpacing: -0.5,
-            }}
-          >
-            {site.name}
+          {[first, rest.join(" ")].map((line) => (
+            <div
+              key={line}
+              style={{
+                display: "flex",
+                fontSize: 98,
+                fontWeight: 600,
+                lineHeight: 0.98,
+                letterSpacing: -4,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {line}
+            </div>
+          ))}
+          <div style={{ display: "flex", marginTop: 24, fontSize: 30, color: MUTED }}>
+            {`${profile.role} in ${profile.location}`}
           </div>
         </div>
-
-        <div
-          style={{
-            display: "flex",
-            fontSize: 54,
-            lineHeight: 1.08,
-            letterSpacing: -1.5,
-            fontWeight: 600,
-            maxWidth: 980,
-          }}
-        >
-          {t.tagline}
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 16,
-            marginTop: 30,
-            fontSize: 28,
-            lineHeight: 1.4,
-            color: MUTED,
-          }}
-        >
-          <Flag width={40} />
-          <div style={{ display: "flex" }}>
-            {profile.role} · {profile.focus} · {profile.location}
-          </div>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            position: "absolute",
-            bottom: 80,
-            left: 80,
-            right: 80,
-            justifyContent: "space-between",
-            borderTop: `1px solid ${LINE}`,
-            paddingTop: 28,
-            fontSize: 24,
-            color: FAINT,
-          }}
-        >
-          <div style={{ display: "flex" }}>
-            {degree
-              ? `${degree.degree} · ${degree.school}`
-              : "React · Next.js · Node · LangChain · AWS"}
-          </div>
-          <div style={{ display: "flex" }}>
-            {site.url.replace(/^https?:\/\//, "")}
-          </div>
-        </div>
-      </div>
+      </Scene>
     ),
     { ...portfolioCardSize, fonts: fonts() }
   );
