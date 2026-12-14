@@ -285,6 +285,21 @@
     font-variation-settings: "wdth" 80;
   }
 }
+.folio-nav-link {
+  display: inline-flex;
+  padding: 0.5rem 0.1rem;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.5em;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.folio-nav-link:hover {
+  color: var(--ink);
+}
 
 /* ── Intro ──────────────────────────────────────────────────────────────── */
 
