@@ -1418,6 +1418,9 @@
 .f-inst[data-live="true"] .vz-flow__pending {
   animation: vz-flow-pending 7s linear infinite both;
 }
+.f-inst[data-live="true"] .vz-flow__ai {
+  animation: vz-flow-ai 7s var(--ease-out) infinite both;
+}
 @keyframes vz-flow-progress {
   0%, 8% { stroke-dashoffset: 100; }
   28%, 38% { stroke-dashoffset: 66.2; }
@@ -1444,6 +1447,11 @@
   0%, 81% { opacity: 1; }
   83%, 96% { opacity: 0; }
   100% { opacity: 1; }
+}
+@keyframes vz-flow-ai {
+  0%, 55% { opacity: 0; transform: translateY(8px); }
+  60%, 96% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; }
 }
 }
 
