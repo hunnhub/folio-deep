@@ -531,6 +531,16 @@
     height: 5.6rem;
     background: var(--forest);
   }
+  .f-sky {
+    --deg: clamp(0.2rem, 0.9vw, 0.5rem);
+    mask-image: linear-gradient(to bottom, #000 62%, transparent 80%);
+  }
+  .f-sky svg {
+    left: 88%;
+    top: auto;
+    bottom: min(84vw, 28rem);
+    translate: -50% 50%;
+  }
 }
 
 /* ── Reveals ────────────────────────────────────────────────────────────────
