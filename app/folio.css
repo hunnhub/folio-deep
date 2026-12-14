@@ -45,6 +45,10 @@
   --faint: #566a7f;
   --line: #cfd9e2;
   --line-strong: #aebdcb;
+  --accent: #16476b;
+  --accent-strong: #0f3550;
+  --signal: #f4be8f;
+  --on-signal: #0a1b30;
 
   color-scheme: light;
 }
