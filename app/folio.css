@@ -675,3 +675,10 @@
   }
 }
 }
+
+/* Full page loads between portfolio pages (the EN / DE switch is one)
+   cross-fade too, where the browser supports it. Both pages must opt in,
+   so this lives with the portfolio's styles only. */
+@view-transition {
+  navigation: auto;
+}
