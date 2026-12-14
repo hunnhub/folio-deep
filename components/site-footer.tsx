@@ -6,7 +6,6 @@ import { localizePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { getProfile } from "@/lib/i18n/profile";
 import { ConsentSettingsButton } from "./consent/consent-settings-button";
-import { Monogram } from "./monogram";
 import { CopyEmail } from "./folio/copy-email";
 
 export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
@@ -67,21 +66,12 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
           />
         </div>
       </section>
-      <div className="mx-auto max-w-5xl px-5 sm:px-6">
-        <div className="grid gap-10 py-10 sm:grid-cols-[1.4fr_1fr_1fr] sm:py-12">
-          <div>
-            <div className="mb-4 flex items-center gap-3">
-              <Monogram className="h-9 w-9" />
-              <div>
-                <p className="font-display text-lg font-medium text-ink">
-                  {site.name}
-                </p>
-                <p className="label text-faint">{profile.role}</p>
-              </div>
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-muted">
-              {t.meta.tagline}
-            </p>
+
+      <div className="folio-wrap grid gap-12 border-t border-line pb-8 pt-12 sm:pt-16">
+        <div className="grid grid-cols-2 gap-10 lg:grid-cols-[minmax(0,6fr)_repeat(3,minmax(0,2fr))]">
+          <div className="col-span-2 max-w-sm lg:col-span-1">
+            <p className="text-lg font-semibold">{site.name}</p>
+            <p className="mt-2 leading-relaxed text-muted">{t.meta.tagline}</p>
           </div>
 
           <nav aria-label={t.footer.explore}>
