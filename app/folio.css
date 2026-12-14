@@ -1180,6 +1180,24 @@
   text-decoration-color: currentColor;
 }
 
+/* ── Contact: the same town, late ───────────────────────────────────────── */
+
+.f-contact__text {
+  display: grid;
+  align-content: center;
+  gap: 1.75rem;
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+.f-contact__title {
+  max-width: 21ch;
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 4.3vw, 4.1rem);
+  font-weight: 620;
+  line-height: 1.03;
+  letter-spacing: -0.035em !important;
+  text-wrap: balance;
+}
+
 /* ── Photo byline at the end of an essay ────────────────────────────────── */
 
 .f-byline {
