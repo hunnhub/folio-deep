@@ -281,6 +281,9 @@ function Hero({ locale }: { locale: Locale }) {
           <a href="#work" className="folio-btn folio-btn--signal">
             {t.seeWork}
           </a>
+          <a href={`mailto:${site.author.email}`} className="f-more">
+            {t.emailMe}
+          </a>
         </div>
       </div>
     </HeroFrame>

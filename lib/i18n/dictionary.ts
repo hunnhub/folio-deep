@@ -86,6 +86,7 @@ const en = {
     ledeEnd: "Just thinking a lot more before writing the first line.",
     where: "Software engineer in Siegen, Germany. Available for select work.",
     seeWork: "See the work",
+    emailMe: "Email me",
     experience: "Experience",
     experienceLead:
       "Product engineering across SaaS, AI workflows, and production systems.",
@@ -271,6 +272,7 @@ const de: Dictionary = {
     where:
       "Software Engineer in Siegen. Offen für ausgewählte Projekte.",
     seeWork: "Projekte ansehen",
+    emailMe: "E-Mail schreiben",
     experience: "Berufserfahrung",
     experienceLead:
       "Produktentwicklung für SaaS, KI-Workflows und Systeme im Produktivbetrieb.",
