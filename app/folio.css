@@ -845,6 +845,28 @@
   line-height: 1.02;
   letter-spacing: -0.04em;
 }
+.f-maxim__old {
+  color: rgba(249, 244, 237, 0.5);
+}
+.f-maxim__old s {
+  text-decoration: none;
+}
+.f-maxim__struck {
+  position: relative;
+  display: block;
+  width: fit-content;
+}
+/* Drawn rather than text-decoration, so it can travel left to right. */
+.f-maxim__struck::after {
+  content: "";
+  position: absolute;
+  left: -0.06em;
+  right: -0.06em;
+  top: 56%;
+  height: 0.05em;
+  background: var(--glow);
+  transform-origin: 0 50%;
+}
 
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away
