@@ -887,6 +887,16 @@
   color: var(--muted);
   text-wrap: balance;
 }
+/* Wide enough, the two rules face each other. */
+@media (min-width: 64rem) {
+  .f-maxim {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: clamp(3.4rem, 5.9vw, 6.2rem);
+  }
+  .f-maxim__coda {
+    grid-column: 2;
+  }
+}
 
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away
