@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   useEffect,
   useRef,
@@ -8,6 +9,7 @@ import {
   type CSSProperties,
 } from "react";
 import { Monogram } from "@/components/monogram";
+import { splitLocale } from "@/lib/i18n/config";
 
 export type FolioMenuItem = {
   href: string;
@@ -54,6 +56,7 @@ export function FolioMenu({
     homeLink: string;
   };
 }) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const closer = useRef<HTMLButtonElement>(null);
@@ -69,6 +72,13 @@ export function FolioMenu({
     }
     if (el.open) el.close();
   }, [open]);
+
+  const path = splitLocale(pathname).path;
+  const isCurrent = (href: string) => {
+    if (href.includes("#")) return false;
+    const target = splitLocale(href).path;
+    return path === target || (target !== "/" && path.startsWith(`${target}/`));
+  };
 
   return (
     <>
@@ -126,6 +136,7 @@ export function FolioMenu({
               <li key={item.href} style={{ "--i": index } as CSSProperties}>
                 <Link
                   href={item.href}
+                  aria-current={isCurrent(item.href) ? "page" : undefined}
                   className={`f-menu__link${item.accent ? " f-menu__link--accent" : ""}`}
                 >
                   <span className="f-menu__word">
