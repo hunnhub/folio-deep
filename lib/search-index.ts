@@ -161,7 +161,7 @@ export function buildSearchIndex(): SearchDoc[] {
 
   for (const project of profile.projects) {
     docs.push({
-      id: `project:${project.name}`,
+      id: `project:${project.id}`,
       type: "project",
       title: project.name,
       href: "/#work",
