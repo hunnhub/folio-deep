@@ -141,7 +141,7 @@ const en = {
     guidesLead:
       "Deepak Guides is the library I write on the side: plain language, lessons in order, exercises, and reviews that come back when you are about to forget.",
     allGuides: "All guides",
-    latestWriting: "Latest writing",
+    writingTitle: "Long notes on systems, the web and AI",
     allWriting: "All writing",
     inEnglish: "",
     empty: "The first essays are being written. Check back soon.",
@@ -363,7 +363,7 @@ const de: Dictionary = {
     guidesLead:
       "Deepak Guides ist die Lernbibliothek, die ich nebenbei schreibe: klare Sprache, Lektionen in fester Reihenfolge, Übungen und Wiederholungen, kurz bevor man etwas vergisst.",
     allGuides: "Alle Guides",
-    latestWriting: "Neueste Texte",
+    writingTitle: "Lange Notizen zu Systemen, Web und KI",
     allWriting: "Alle Texte",
     inEnglish: "Auf Englisch",
     empty: "Die ersten Essays entstehen gerade. Schauen Sie bald wieder vorbei.",
