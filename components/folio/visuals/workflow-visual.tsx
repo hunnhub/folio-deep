@@ -55,6 +55,15 @@ export function WorkflowVisual() {
         <text x="186" y="34" fill="rgba(249,244,237,0.64)">
           Purchase request PR-2041
         </text>
+        <g className="vz-flow__status">
+          <rect x="534" y="20" width="90" height="20" fill="none" stroke="rgba(249,244,237,0.3)" />
+          <text className="vz-flow__pending" x="579" y="34" textAnchor="middle" fill="#f9f4ed">
+            Pending
+          </text>
+          <text className="vz-flow__approved" x="579" y="34" textAnchor="middle" fill="#f4be8f">
+            Approved
+          </text>
+        </g>
       </g>
       <text x="186" y="74" fontSize="21" fill="#f9f4ed" fontWeight="600">
         Field laptops, 12 units
