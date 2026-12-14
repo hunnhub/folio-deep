@@ -659,6 +659,24 @@
 .f-hero[data-view="agent"] .f-human-only {
   display: none !important;
 }
+.f-hero[data-view="agent"] {
+  background: var(--night);
+}
+.f-hero[data-view="agent"] :is(.f-hero__text, .f-hero__caption) {
+  font-family: var(--font-code);
+  font-variation-settings: "wdth" 87.5;
+}
+.f-hero[data-view="agent"] .f-hero__name {
+  font-family: var(--font-code);
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0 !important;
+  font-variation-settings: "wdth" 87.5;
+}
+.f-hero[data-view="agent"] .f-hero__name span {
+  display: inline;
+}
 .f-hero__facts {
   display: grid;
   gap: 0.45rem;
