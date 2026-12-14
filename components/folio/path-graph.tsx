@@ -1,6 +1,13 @@
 import type { CvDate } from "@/lib/format";
 import type { Profile } from "@/lib/profile";
 
+/**
+ * Work and study on one time axis, one lane each, drawn from the CV dates so
+ * it can never disagree with the entries below it. It shows what a list
+ * cannot: the contract that ran alongside the full-time job, the promotion,
+ * the degree finished while working, and where "now" sits.
+ */
+
 const FROM = 2021;
 const TO = 2029;
 const W = 1200;
@@ -31,6 +38,10 @@ type Lane = {
   marks: { at: Point; label: string }[];
 };
 
+function shortName(name: string): string {
+  return name.split("|")[0].replace("™", "").trim();
+}
+
 export function PathGraph({
   profile,
   labels,
@@ -53,6 +64,16 @@ export function PathGraph({
       running: entry.end === null,
       marks: [],
     })),
+    ...profile.experience.map((job) => {
+      return {
+        label: `${shortName(job.company)}, ${job.employmentType}`,
+        kind: "work" as const,
+        start: parse(job.start, "start"),
+        end: job.end === null ? now : parse(job.end, "end"),
+        running: job.end === null,
+        marks: [],
+      };
+    }),
   ].sort(
     (a, b) =>
       b.start.year * 12 + b.start.month - (a.start.year * 12 + a.start.month)
