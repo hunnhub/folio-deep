@@ -37,7 +37,7 @@ export function personSchema() {
     alternateName: site.aliases,
     description: site.description,
     disambiguatingDescription:
-      "Deepak Kumar Khatri, also known as Deepak Khatri, is a full-stack and AI systems software engineer in Siegen, Germany, originally from Pakistan. He is an M.Sc. Computer Science student at the University of Siegen and a BS Computer Science graduate of COMSATS University Islamabad.",
+      "Deepak Kumar Khatri, also known as Deepak Khatri, is a software engineer in Siegen, Germany, originally from Pakistan. He is an M.Sc. Computer Science student at the University of Siegen and a BS Computer Science graduate of COMSATS University Islamabad.",
     url: site.url,
     image: absoluteUrl("/deepak-kumar.jpg"),
     email: site.author.email,
@@ -98,7 +98,7 @@ export function personSchema() {
       addressCountry: profile.countryCode,
     },
     knowsAbout: [
-      "Full-stack software engineering",
+      "Software engineering",
       "AI systems",
       "Retrieval augmented generation",
       "System design",
