@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { site } from "@/lib/site";
@@ -407,6 +408,15 @@ export function AboutView({ locale }: { locale: Locale }) {
           <h1 className="max-w-[17ch] text-balance text-[clamp(2.3rem,4.6vw,4.6rem)] font-semibold leading-[1.02] !tracking-[-0.035em] [&_em]:not-italic [&_em]:text-accent">
             {copy.title}
           </h1>
+        </div>
+        <div className="f-split__photo">
+          <Image
+            src="/photos/deepak-first-light.webp"
+            alt={`${locale === "de" ? "Porträt von" : "Portrait of"} ${site.name}`}
+            fill
+            priority
+            sizes="(min-width: 1024px) 42vw, 100vw"
+          />
         </div>
       </header>
 
