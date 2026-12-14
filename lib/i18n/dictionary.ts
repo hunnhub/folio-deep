@@ -75,7 +75,6 @@ const en = {
   home: {
     portrait: "Portrait of",
     available: "Available for select work",
-    agent: "Are you agent?",
     agentLabel: "Are you agent? Open the agent-readable Markdown profile.",
     github: "GitHub",
     email: "Email",
@@ -88,6 +87,11 @@ const en = {
     where: "Software engineer in Siegen, Germany. Available for select work.",
     seeWork: "See the work",
     emailMe: "Email me",
+    readAs: "Read as",
+    human: "Human",
+    agent: "Agent",
+    readAsHint:
+      "Switch between the page people see and the facts an AI agent reads",
     agentNote: "Same facts, the way an AI agent reads them.",
     agentFile: "Open agent.md",
     /** The sky in the hero is computed; `{time}` is the time in Siegen. */
@@ -266,7 +270,6 @@ const de: Dictionary = {
   home: {
     portrait: "Porträt von",
     available: "Offen für ausgewählte Projekte",
-    agent: "Sind Sie ein KI-Agent?",
     agentLabel:
       "Sind Sie ein KI-Agent? Das maschinenlesbare Markdown-Profil öffnen.",
     github: "GitHub",
@@ -282,6 +285,11 @@ const de: Dictionary = {
       "Software Engineer in Siegen. Offen für ausgewählte Projekte.",
     seeWork: "Projekte ansehen",
     emailMe: "E-Mail schreiben",
+    readAs: "Lesen als",
+    human: "Mensch",
+    agent: "Agent",
+    readAsHint:
+      "Zwischen der Seite für Menschen und den Fakten wechseln, die ein KI-Agent liest",
     agentNote: "Dieselben Fakten, so wie ein KI-Agent sie liest.",
     agentFile: "agent.md öffnen",
     skyStill: "Die Sterne oben sind der echte Himmel über Siegen.",
