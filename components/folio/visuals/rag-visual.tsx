@@ -126,6 +126,26 @@ export function RagVisual() {
         ))}
       </g>
       <path d="M226 258 H262" stroke="rgba(249,244,237,0.18)" />
+
+      {/* 5. Model */}
+      <g>
+        <text x="270" y="190" fontSize="10.5" fill="rgba(249,244,237,0.64)">
+          Model
+        </text>
+        <rect x="270" y="202" width="140" height="112" fill="none" stroke="rgba(249,244,237,0.22)" />
+        <g className="vz-rag__core">
+          {[0, 1, 2].map((ring) => (
+            <circle key={ring} cx="340" cy="250" r={10 + ring * 9} fill="none" stroke="#f4be8f" strokeOpacity={0.9 - ring * 0.28} />
+          ))}
+          <circle cx="340" cy="250" r="4" fill="#f4be8f" />
+        </g>
+        <text x="340" y="292" fontSize="10" textAnchor="middle" fill="#f9f4ed">
+          Llama 30B
+        </text>
+        <text x="340" y="306" fontSize="9.5" textAnchor="middle" fill="rgba(249,244,237,0.64)">
+          fine-tuned
+        </text>
+      </g>
       <path d="M410 258 H430" stroke="rgba(249,244,237,0.18)" />
     </svg>
   );
