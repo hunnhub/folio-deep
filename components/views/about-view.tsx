@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { site } from "@/lib/site";
 import { localizePath, type Locale } from "@/lib/i18n/config";
 import { getProfile } from "@/lib/i18n/profile";
@@ -36,10 +37,10 @@ function Contact({
   children,
 }: {
   children: (links: {
-    email: (label: string) => React.ReactNode;
-    github: (label: string) => React.ReactNode;
-    rss: (label: string) => React.ReactNode;
-  }) => React.ReactNode;
+    email: (label: string) => ReactNode;
+    github: (label: string) => ReactNode;
+    rss: (label: string) => ReactNode;
+  }) => ReactNode;
 }) {
   return (
     <p className="text-muted">
