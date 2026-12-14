@@ -422,6 +422,24 @@
   justify-content: center;
   padding-block: clamp(1rem, 4svh, 2.5rem);
 }
+.f-menu__nav li {
+  position: relative;
+}
+.f-menu__nav li::before,
+.f-menu__nav li:last-child::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--line);
+  transform-origin: 0 50%;
+}
+.f-menu__nav li:last-child::after {
+  top: auto;
+  bottom: 0;
+}
 .f-menu__link {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
