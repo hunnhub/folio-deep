@@ -550,6 +550,23 @@ function german(): AboutCopy {
           </span>{" "}
           Sonst tragen Sie auf lange Sicht die Verantwortung.
         </p>
+
+        <H2>Studium in Siegen</H2>
+        <p>
+          In Siegen studiere ich im M.Sc. Computer Science an der Universität
+          Siegen, dem englischsprachigen Master des Departments Elektrotechnik
+          und Informatik. Meine Vertiefung ist Complex and Intelligent Software
+          Systems (CISS): wie große Softwaresysteme entworfen, abgesichert,
+          gewartet und weiterentwickelt werden und wie sich maschinelles Lernen
+          sauber in sie einbauen lässt.
+        </p>
+        <p>
+          Das deckt sich eng mit den Problemen, die mir im Beruf ohnehin
+          begegnen, von Architektur, die Wachstum überstehen muss, bis zu
+          KI-Funktionen, die sich im Produktivbetrieb bewähren müssen. Im
+          Studium gehe ich diesen Fragen eine Ebene tiefer nach, mit der
+          Theorie, die darunter liegt.
+        </p>
       </>
     ),
   };
