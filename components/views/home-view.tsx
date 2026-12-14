@@ -617,6 +617,10 @@ function Guides({ locale }: { locale: Locale }) {
               </Link>
             }
           />
+          <p className="f-prose f-reveal">
+            {t.home.guidesLead}
+            {t.home.inEnglish && ` (${t.home.inEnglish})`}
+          </p>
         </div>
         <ul className="grid gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3">
           {courses.map((course) => (
