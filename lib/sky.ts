@@ -103,3 +103,57 @@ function horizontal(ra: number, dec: number, lst: number): [number, number] {
   );
   return [alt, az];
 }
+
+export type SkyPoint = { x: number; y: number; mag: number };
+export type Sky = {
+  /** The seven, in the order the lines are drawn. */
+  dipper: SkyPoint[];
+  lines: { from: SkyPoint; to: SkyPoint }[];
+};
+
+/** Degrees right and down of the dipper's middle, as seen from Siegen. */
+export function skyOverSiegen(now: number): Sky {
+  const lst = sidereal(now);
+  const bowl = (["alioth", "megrez", "phecda", "merak"] as const).map((name) =>
+    horizontal(DIPPER[name][0], DIPPER[name][1], lst)
+  );
+  const alt0 = bowl.reduce((sum, [alt]) => sum + alt, 0) / bowl.length;
+  const az0 = Math.atan2(
+    bowl.reduce((sum, [, az]) => sum + Math.sin(az), 0),
+    bowl.reduce((sum, [, az]) => sum + Math.cos(az), 0)
+  );
+
+  const project = ([ra, dec, mag]: Star): SkyPoint | null => {
+    const [alt, az] = horizontal(ra, dec, lst);
+    const facing =
+      Math.sin(alt0) * Math.sin(alt) +
+      Math.cos(alt0) * Math.cos(alt) * Math.cos(az - az0);
+    if (facing < 0.1) return null;
+    const k = 2 / (1 + facing) / RAD;
+    return {
+      x: k * Math.cos(alt) * Math.sin(az - az0),
+      y: -k * (Math.cos(alt0) * Math.sin(alt) - Math.sin(alt0) * Math.cos(alt) * Math.cos(az - az0)),
+      mag,
+    };
+  };
+
+  const names = Object.keys(DIPPER) as DipperName[];
+  const raw = names.map((name) => project(DIPPER[name])!);
+  const mid = {
+    x: (Math.min(...raw.map((p) => p.x)) + Math.max(...raw.map((p) => p.x))) / 2,
+    y: (Math.min(...raw.map((p) => p.y)) + Math.max(...raw.map((p) => p.y))) / 2,
+  };
+  const round = (value: number) => Math.round(value * 100) / 100;
+  const centre = (point: SkyPoint): SkyPoint => ({
+    x: round(point.x - mid.x),
+    y: round(point.y - mid.y),
+    mag: point.mag,
+  });
+
+  const dipper = raw.map(centre);
+  const at = (name: DipperName) => dipper[names.indexOf(name)];
+  return {
+    dipper,
+    lines: LINES.map(([from, to]) => ({ from: at(from), to: at(to) })),
+  };
+}
