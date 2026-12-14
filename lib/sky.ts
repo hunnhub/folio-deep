@@ -29,3 +29,14 @@ const DIPPER = {
 } as const satisfies Record<string, Star>;
 
 type DipperName = keyof typeof DIPPER;
+
+/** The lines people draw between the seven. */
+const LINES: readonly [DipperName, DipperName][] = [
+  ["alkaid", "mizar"],
+  ["mizar", "alioth"],
+  ["alioth", "megrez"],
+  ["megrez", "phecda"],
+  ["phecda", "merak"],
+  ["merak", "dubhe"],
+  ["dubhe", "megrez"],
+];
