@@ -993,6 +993,19 @@
   font-size: clamp(2rem, 3.6vw, 3.4rem);
 }
 
+/* The screen each project visual runs on. */
+.f-inst {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #081a2e;
+  color: var(--lamp);
+}
+:root[data-theme="dark"] .f-inst {
+  background: #0c2138;
+}
+
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away
    again (components/folio/folio-menu.tsx sets data-state). Its bar repeats
