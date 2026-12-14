@@ -6,6 +6,7 @@ const W = 640;
 const H = 380;
 const PLOT = { x0: 14, x1: 436, y0: 22, y1: 268 };
 const VOL = { y0: 290, y1: 344 };
+const BOOK_X = 498;
 const COUNT = 42;
 
 type Candle = { o: number; h: number; l: number; c: number; v: number };
@@ -51,7 +52,7 @@ const price = (value: number) =>
 export function TerminalVisual() {
   const [feed] = useState(createFeed);
 
-  const { candles } = feed;
+  const { candles, asks, bids } = feed;
   const highs = candles.map((c) => c.h);
   const lows = candles.map((c) => c.l);
   const max = Math.max(...highs) + 30;
@@ -62,6 +63,7 @@ export function TerminalVisual() {
   const body = slot * 0.56;
   const last = candles[candles.length - 1];
   const lastY = y(last.c);
+  const step = 6.5;
 
   return (
     <svg
@@ -160,6 +162,38 @@ export function TerminalVisual() {
           {price(last.c)}
         </text>
       </g>
+
+      {/* Order book */}
+      <g fontSize="10.5">
+        <text x={BOOK_X} y="30" fill="rgba(249,244,237,0.64)">
+          Price
+        </text>
+        <text x={W - 14} y="30" fill="rgba(249,244,237,0.64)" textAnchor="end">
+          Size
+        </text>
+        {asks.map((size, i) => {
+          const row = 50 + i * 21;
+          const value = last.c + (asks.length - i) * step;
+          return (
+            <g key={`a${i}`}>
+              <rect
+                x={W - 14 - size * 112}
+                y={row - 11}
+                width={size * 112}
+                height="15"
+                fill="rgba(75,134,176,0.28)"
+              />
+              <text x={BOOK_X} y={row} fill="#8bbbdc">
+                {price(value)}
+              </text>
+              <text x={W - 18} y={row} fill="rgba(249,244,237,0.6)" textAnchor="end">
+                {(size * 2.4).toFixed(3)}
+              </text>
+            </g>
+          );
+        })}
+      </g>
+      <line x1={BOOK_X - 14} x2={BOOK_X - 14} y1="14" y2={H - 14} stroke="rgba(249,244,237,0.08)" />
     </svg>
   );
 }
