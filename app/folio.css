@@ -649,6 +649,17 @@
   }
 }
 
+/* ── The agent view of the hero ─────────────────────────────────────────── */
+
+/* Important, so display utilities on the same element cannot leak one
+   reading into the other view. */
+.f-hero:not([data-view="agent"]) .f-agent-only {
+  display: none !important;
+}
+.f-hero[data-view="agent"] .f-human-only {
+  display: none !important;
+}
+
 /* ── Reveals ────────────────────────────────────────────────────────────────
    Played once on a clock when a block scrolls in (components/folio/
    reveals.tsx), never scrubbed by the scroll position, so they look the
