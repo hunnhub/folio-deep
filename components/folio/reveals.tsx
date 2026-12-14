@@ -4,6 +4,9 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 const TARGETS = ".f-reveal:not([data-shown]), [data-reveal]:not([data-shown])";
+/** Elements that arrive together are staggered by this much, up to a cap. */
+const STAGGER_MS = 80;
+const MAX_STAGGER = 5;
 
 /**
  * Plays each `.f-reveal` (and `[data-reveal]`) block in once, the first time
@@ -41,9 +44,18 @@ export function Reveals() {
     const observer = new IntersectionObserver(
       (entries) => {
         const arriving = entries
-          .filter((entry) => entry.isIntersecting);
-        arriving.forEach((entry) => {
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) =>
+              a.boundingClientRect.top - b.boundingClientRect.top ||
+              a.boundingClientRect.left - b.boundingClientRect.left
+          );
+        arriving.forEach((entry, index) => {
           const el = entry.target as HTMLElement;
+          el.style.setProperty(
+            "--reveal-delay",
+            `${Math.min(index, MAX_STAGGER) * STAGGER_MS}ms`
+          );
           el.dataset.shown = "true";
           observer.unobserve(el);
         });
