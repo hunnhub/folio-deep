@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore, type CSSProperties } from "react";
 import { skyOverSiegen } from "@/lib/sky";
 
 const MINUTE = 60_000;
@@ -31,6 +31,26 @@ export function SiegenSky() {
             <stop offset="0.45" stopColor="#cfe3f7" stopOpacity="0.14" />
             <stop offset="1" stopColor="#cfe3f7" stopOpacity="0" />
           </radialGradient>
+          <g className="f-sky__lines" stroke="#dce9f5" strokeWidth="0.13" opacity="0.55">
+            {sky.lines.map(({ from, to }, i) => {
+              // Like a star chart, the lines stop short of the stars.
+              const length = Math.hypot(to.x - from.x, to.y - from.y);
+              const gap = Math.min(1.05, length * 0.2) / length;
+              const dx = (to.x - from.x) * gap;
+              const dy = (to.y - from.y) * gap;
+              return (
+                <line
+                  key={i}
+                  pathLength={1}
+                  x1={from.x + dx}
+                  y1={from.y + dy}
+                  x2={to.x - dx}
+                  y2={to.y - dy}
+                  style={{ "--i": i } as CSSProperties}
+                />
+              );
+            })}
+          </g>
           <g className="f-sky__stars">
             {sky.dipper.map((star, i) => (
               <g key={i}>
