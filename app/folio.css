@@ -568,6 +568,12 @@
     width: min(47vw, 80svh);
     margin: 0;
   }
+  .f-hero__foot {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 0 max(var(--gutter), calc((100vw - var(--wide)) / 2 + var(--gutter))) 1.25rem 0;
+    background: none;
+  }
 }
 
 /* ── Reveals ────────────────────────────────────────────────────────────────
