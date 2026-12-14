@@ -1115,6 +1115,24 @@
   text-decoration-color: currentColor;
 }
 
+/* ── Writing list ───────────────────────────────────────────────────────── */
+
+.f-essay {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem 3rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--line-strong);
+}
+@media (min-width: 48rem) {
+  .f-essay {
+    grid-template-columns: minmax(0, 1fr) 11rem;
+  }
+  .f-essay__meta {
+    text-align: right;
+  }
+}
+
 /* ── Menu (below lg) ─────────────────────────────────────────────────────────
    A modal <dialog> that drops over the page like a curtain and lifts away
    again (components/folio/folio-menu.tsx sets data-state). Its bar repeats
