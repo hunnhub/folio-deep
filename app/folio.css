@@ -104,3 +104,18 @@
   font-size: 1.0625rem;
   font-variation-settings: "wdth" 100;
 }
+
+/* Everything below sits in the components layer, under Tailwind's
+   utilities, so a utility on the same element (hidden, grid, h-9) wins. */
+@layer components {
+
+[data-site="folio"] :is(h1, h2, h3, h4, h5) {
+  font-variation-settings: "wdth" var(--wdth, 100);
+  letter-spacing: -0.02em;
+}
+
+/* Any element can pick a width on the display face: [--wdth:125]. */
+[data-site="folio"] .font-display {
+  font-variation-settings: "wdth" var(--wdth, 100);
+}
+}
