@@ -58,5 +58,10 @@
   --stage-faint: #8296ab;
   --stage-line: #20374f;
 
+  --code-bg: #dfe7ee;
+  --code-line: #cad6e0;
+  --selection: rgba(244, 190, 143, 0.55);
+  --overlay: rgba(10, 27, 48, 0.5);
+
   color-scheme: light;
 }
