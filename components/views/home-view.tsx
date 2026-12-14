@@ -59,169 +59,6 @@ const inWords = (items: string[], locale: Locale) =>
     type: "conjunction",
   }).format(items);
 
-function initials(name: string) {
-  return name
-    .split(/[\s./+-]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join("");
-}
-
-function ComsatsLogo() {
-  return (
-    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-line bg-white p-1 shadow-[0_1px_0_rgba(31,30,27,0.08)]">
-      <Image
-        src="/comsats.jpeg"
-        alt="COMSATS University Islamabad logo"
-        width={80}
-        height={80}
-        className="h-full w-full rounded-full object-cover"
-      />
-    </div>
-  );
-}
-
-/** The university's wordmark is wide, so it sits in the company-logo frame. */
-function SiegenLogo() {
-  return (
-    <div className="flex h-20 w-36 shrink-0 items-center justify-center rounded-lg border border-line bg-white px-3 shadow-[0_1px_0_rgba(31,30,27,0.08)]">
-      <Image
-        src="/university-siegen-logo.png"
-        alt="Universität Siegen logo"
-        width={708}
-        height={282}
-        className="h-auto w-full object-contain"
-      />
-    </div>
-  );
-}
-
-const schoolMarks: Record<string, () => React.ReactElement> = {
-  "comsats-bs": ComsatsLogo,
-  "siegen-msc": SiegenLogo,
-};
-
-function EducationEntry({
-  entry,
-  locale,
-}: {
-  entry: Education;
-  locale: Locale;
-}) {
-  const t = getDictionary(locale).home;
-  const Mark = schoolMarks[entry.id];
-  const running = entry.end === null;
-  // Show the school's own name beside the English one ("University of
-  // Siegen" next to "Universität Siegen"); in German they are the same.
-  const localName =
-    entry.localName && entry.localName !== entry.school
-      ? entry.localName
-      : null;
-
-  return (
-    <article className="grid gap-6 py-8 sm:grid-cols-[10rem_1fr] sm:gap-10">
-      <div className="flex items-start justify-between gap-4 sm:block">
-        {Mark ? (
-          <Mark />
-        ) : (
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-line bg-paper font-display text-base font-semibold text-faint">
-            {initials(entry.school)}
-          </div>
-        )}
-        <div className="mt-1 text-right sm:mt-4 sm:text-left">
-          <p className="label text-faint">
-            {formatPeriod(entry.start, entry.end, locale)}
-          </p>
-          {running && entry.expectedEnd && (
-            <p className="label mt-1 text-faint">
-              {t.expected} {entry.expectedEnd}
-            </p>
-          )}
-        </div>
-      </div>
-
-      <div className="min-w-0 pt-0.5">
-        <div className="flex flex-col gap-1">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <h3 className="font-display text-2xl font-medium leading-tight text-ink">
-              {entry.degree}
-            </h3>
-            {running && (
-              <span className="label inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/60 px-2.5 py-1 text-[0.6rem] text-ink">
-                <span
-                  aria-hidden
-                  className="h-1.5 w-1.5 rounded-full bg-accent"
-                />
-                {t.current}
-              </span>
-            )}
-          </div>
-          <p className="text-base font-medium text-muted">
-            {entry.url ? (
-              <a
-                href={entry.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link"
-              >
-                {entry.school}
-              </a>
-            ) : (
-              entry.school
-            )}
-            {localName && (
-              <span lang="de" className="text-faint">
-                {" "}
-                · {localName}
-              </span>
-            )}
-          </p>
-          <p className="mt-0.5 inline-flex items-center gap-2 text-sm text-faint">
-            {entry.countryCode === "DE" && <GermanFlag className="w-4" />}
-            {entry.location}
-          </p>
-        </div>
-
-        {(entry.specialization || entry.department) && (
-          <div className="mt-5 space-y-1.5 border-l border-line pl-5">
-            {entry.specialization && (
-              <p className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
-                <span className="label shrink-0 text-faint">
-                  {t.specialization}
-                </span>
-                <span className="font-display text-lg font-medium leading-snug text-ink">
-                  {entry.specialization}
-                </span>
-              </p>
-            )}
-            {entry.department && (
-              <p className="text-sm text-muted">{entry.department}</p>
-            )}
-          </div>
-        )}
-
-        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted">
-          {entry.summary}
-        </p>
-
-        {entry.focus && entry.focus.length > 0 && (
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {entry.focus.map((topic) => (
-              <li
-                key={topic}
-                className="rounded-full border border-line bg-paper px-3 py-1 text-[0.8rem] text-muted"
-              >
-                {topic}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </article>
-  );
-}
-
 /** The also-known-as line: aliases and places, for people and for search. */
 function Identity({ locale }: { locale: Locale }) {
   const ink = (text: string) => <span className="text-ink">{text}</span>;
@@ -252,6 +89,8 @@ const logos: Record<string, { src: string; tile: string; unoptimized?: boolean }
     tile: "bg-black px-1",
     unoptimized: true,
   },
+  "siegen-msc": { src: "/university-siegen-logo.png", tile: "bg-white p-1.5" },
+  "comsats-bs": { src: "/comsats.jpeg", tile: "bg-white p-0.5" },
 };
 
 function Logo({ id, alt }: { id: string; alt: string }) {
@@ -662,6 +501,39 @@ function JobEntry({ job, locale }: { job: Job; locale: Locale }) {
   );
 }
 
+function StudyEntry({ entry, locale }: { entry: Education; locale: Locale }) {
+  const t = getDictionary(locale).home;
+  const running = entry.end === null;
+
+  return (
+    <article className="f-entry f-reveal">
+      <div className="flex items-start gap-4">
+        <Logo id={entry.id} alt={`${entry.localName ?? entry.school} logo`} />
+        <div className="grid gap-1.5">
+          <h4 className="f-entry__org">{entry.degree}</h4>
+          <p className="label">
+            {formatPeriod(entry.start, entry.end, locale)}
+            {running && entry.expectedEnd && ` (${t.expected} ${entry.expectedEnd})`}
+          </p>
+        </div>
+      </div>
+
+      <div className="grid content-start gap-4">
+        <p className="text-[1.05rem] font-semibold text-ink">
+          {entry.url ? (
+            <a href={entry.url} target="_blank" rel="noopener noreferrer" className="link">
+              {entry.school}
+            </a>
+          ) : (
+            entry.school
+          )}
+        </p>
+        <p className="max-w-[62ch] leading-relaxed text-muted">{entry.summary}</p>
+      </div>
+    </article>
+  );
+}
+
 function Path({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).home;
   const profile = getProfile(locale);
@@ -688,6 +560,15 @@ function Path({ locale }: { locale: Locale }) {
             ))}
           </div>
         </div>
+
+        <div id="education" className="grid scroll-mt-20 gap-4">
+          <h3 className="text-xl font-semibold text-ink">{t.education}</h3>
+          <div>
+            {profile.education.map((entry) => (
+              <StudyEntry key={entry.id} entry={entry} locale={locale} />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -709,24 +590,6 @@ export function HomeView({ locale }: { locale: Locale }) {
       <Work locale={locale} />
       <Path locale={locale} />
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
-      {/* Education */}
-      <section
-        id="education"
-        className="scroll-mt-20 border-b border-line py-12 sm:py-16"
-      >
-        <div className="mb-9">
-          <h2 className="label">{t.home.education}</h2>
-          <p className="mt-3 max-w-2xl font-display text-2xl font-medium leading-tight text-ink">
-            {t.home.educationLead}
-          </p>
-        </div>
-        <div className="divide-y divide-line border-y border-line">
-          {profile.education.map((entry) => (
-            <EducationEntry key={entry.id} entry={entry} locale={locale} />
-          ))}
-        </div>
-      </section>
-
       {/* Guides */}
       {courses.length > 0 && (
         <section className="border-b border-line py-12 sm:py-16">
