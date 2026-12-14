@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { RouteTransition } from "@/components/folio/route-transition";
+import { Reveals } from "@/components/folio/reveals";
 import { folioFontRule } from "@/lib/fonts/folio";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -27,6 +28,7 @@ export function FolioShell({
         <RouteTransition>{children}</RouteTransition>
       </main>
       <SiteFooter locale={locale} />
+      <Reveals />
     </div>
   );
 }
