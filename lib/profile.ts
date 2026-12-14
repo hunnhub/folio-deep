@@ -38,6 +38,8 @@ export type Role = {
   /** `null` while the role is running. */
   end: CvDate | null;
   bullets: string[];
+  /** Indexes into `bullets` shown before "Show all"; the rest stay folded. */
+  featured?: number[];
 };
 
 export type Job = {
@@ -193,6 +195,7 @@ export const profile: Profile = {
           role: "Software Engineer II",
           start: "2026-04",
           end: "2026-09",
+          featured: [0, 5, 2],
           bullets: [
             "Led the design and development of scalable systems for prop firm platforms and CRM products, adapting to increasing user load and evolving business needs.",
             "Made architecture decisions, from structuring backend services and databases to keeping frontend systems maintainable as they grew.",
@@ -209,6 +212,7 @@ export const profile: Profile = {
           role: "Software Engineer I",
           start: "2025-01",
           end: "2026-04",
+          featured: [1, 3, 5],
           bullets: [
             "Worked across the full MERN stack and Next.js, building and maintaining prop firm platforms and internal CRM systems used in daily operations.",
             "Took ownership of frontend development for multiple products, building interfaces from scratch and stepping into existing codebases to clean things up and improve performance.",
@@ -233,6 +237,7 @@ export const profile: Profile = {
           role: "Artificial Intelligence Engineer",
           start: "2025-01",
           end: "2026-01",
+          featured: [0, 1, 2],
           bullets: [
             "Led R&D and production implementation of Post Gen, a GenAI SaaS tool leveraging Anthropic Claude for text generation and Stable Diffusion 3.5 Ultra for social media post image generation.",
             "Built a prompt-chaining pipeline for multimodal content creation across text and image, supporting user-configurable tone, themes, and hashtags.",
