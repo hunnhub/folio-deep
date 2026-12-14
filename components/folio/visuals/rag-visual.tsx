@@ -72,6 +72,18 @@ export function RagVisual() {
         </text>
         <rect x="0" y="20" width="200" height="100" fill="none" stroke="rgba(249,244,237,0.14)" />
         <g transform="translate(10 20)">
+          {nearest.map((index) => (
+            <line
+              key={`l${index}`}
+              className="vz-rag__link"
+              x1={query[0]}
+              y1={query[1]}
+              x2={store[index][0]}
+              y2={store[index][1]}
+              stroke="#f4be8f"
+              strokeWidth="1"
+            />
+          ))}
           {store.map(([x, y], index) => (
             <circle
               key={index}
