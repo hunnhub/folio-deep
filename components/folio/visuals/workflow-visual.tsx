@@ -100,6 +100,24 @@ export function WorkflowVisual() {
           </text>
         </g>
       ))}
+
+      {/* The AI engine's note */}
+      <g className="vz-flow__ai">
+        <rect x="186" y="236" width="440" height="78" fill="rgba(244,190,143,0.08)" stroke="rgba(244,190,143,0.5)" />
+        <rect x="198" y="250" width="26" height="16" fill="#f4be8f" />
+        <text x="211" y="262" fontSize="10.5" textAnchor="middle" fill="#081a2e" fontWeight="700">
+          AI
+        </text>
+        <text x="234" y="262" fontSize="10.5" fill="#f9f4ed">
+          Unit price above the last three orders.
+        </text>
+        <text x="234" y="282" fontSize="10.5" fill="rgba(249,244,237,0.6)">
+          Suggest: ask the second vendor for a quote.
+        </text>
+        <text x="234" y="300" fontSize="10.5" fill="rgba(244,190,143,0.9)">
+          Checked against spend history
+        </text>
+      </g>
     </svg>
   );
 }
