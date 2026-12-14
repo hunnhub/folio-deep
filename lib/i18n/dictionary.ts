@@ -137,7 +137,6 @@ const en = {
     showLess: "Show fewer",
     specialization: "Specialization",
     expected: "Expected",
-    guides: "Guides",
     guidesTitle: "Free guides, one subject at a time",
     guidesLead:
       "Deepak Guides is the library I write on the side: plain language, lessons in order, exercises, and reviews that come back when you are about to forget.",
@@ -360,7 +359,6 @@ const de: Dictionary = {
     showLess: "Weniger anzeigen",
     specialization: "Vertiefung",
     expected: "Voraussichtlich",
-    guides: "Guides",
     guidesTitle: "Kostenlose Guides, ein Thema nach dem anderen",
     guidesLead:
       "Deepak Guides ist die Lernbibliothek, die ich nebenbei schreibe: klare Sprache, Lektionen in fester Reihenfolge, Übungen und Wiederholungen, kurz bevor man etwas vergisst.",
