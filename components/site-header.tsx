@@ -18,8 +18,8 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-5 sm:px-6">
+    <header className="folio-header">
+      <div className="folio-wrap folio-header__row">
         <div className="flex items-center gap-1.5">
           <Wordmark locale={locale} />
         </div>
