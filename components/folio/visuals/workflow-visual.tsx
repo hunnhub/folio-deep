@@ -118,6 +118,17 @@ export function WorkflowVisual() {
           Checked against spend history
         </text>
       </g>
+
+      {/* Stamp */}
+      <g className="vz-flow__stamp" transform="translate(520 350) rotate(-8)">
+        <rect x="-70" y="-22" width="140" height="34" fill="none" stroke="#f4be8f" strokeWidth="2" />
+        <text x="0" y="1" fontSize="15" textAnchor="middle" fill="#f4be8f" fontWeight="700">
+          Approved
+        </text>
+      </g>
+      <text x="186" y="352" fontSize="10.5" fill="rgba(249,244,237,0.64)">
+        Four steps, by role, every one logged
+      </text>
     </svg>
   );
 }

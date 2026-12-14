@@ -1393,6 +1393,15 @@
 .vz-flow__progress {
   stroke-dashoffset: 32.3;
 }
+.vz-flow__node--3 .vz-flow__dot,
+.vz-flow__stamp,
+.vz-flow__approved {
+  opacity: 0;
+}
+.vz-flow__stamp {
+  transform-box: fill-box;
+  transform-origin: center;
+}
 }
 
 /* Full page loads between portfolio pages (the EN / DE switch is one)
