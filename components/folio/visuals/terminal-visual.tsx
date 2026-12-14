@@ -58,6 +58,8 @@ export function TerminalVisual() {
     PLOT.y0 + ((max - value) / (max - min)) * (PLOT.y1 - PLOT.y0);
   const slot = (PLOT.x1 - PLOT.x0) / COUNT;
   const body = slot * 0.56;
+  const last = candles[candles.length - 1];
+  const lastY = y(last.c);
 
   return (
     <svg
@@ -138,6 +140,24 @@ export function TerminalVisual() {
           </g>
         );
       })}
+
+      {/* Last price */}
+      <line
+        x1={PLOT.x0}
+        x2={PLOT.x1}
+        y1={lastY}
+        y2={lastY}
+        stroke="#f4be8f"
+        strokeDasharray="3 4"
+        strokeWidth="1"
+        opacity="0.8"
+      />
+      <g transform={`translate(${PLOT.x1 + 2} ${lastY - 9})`}>
+        <rect width="58" height="18" fill="#f4be8f" />
+        <text x="5" y="12.5" fontSize="10.5" fill="#0a1b30" fontWeight="600">
+          {price(last.c)}
+        </text>
+      </g>
     </svg>
   );
 }
