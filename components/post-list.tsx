@@ -15,9 +15,12 @@ import { getDictionary } from "@/lib/i18n/dictionary";
 export function PostList({
   posts,
   locale = "en",
+  tags = true,
 }: {
   posts: PostMeta[];
   locale?: Locale;
+  /** Whether to name each essay's subjects. */
+  tags?: boolean;
 }) {
   const t = getDictionary(locale).post;
 
@@ -37,7 +40,7 @@ export function PostList({
               <p className="max-w-[70ch] leading-relaxed text-muted">
                 {post.description}
               </p>
-              {post.tags.length > 0 && (
+              {tags && post.tags.length > 0 && (
                 <p className="label text-faint">{post.tags.join(", ")}</p>
               )}
             </div>
