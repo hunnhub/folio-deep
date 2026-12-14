@@ -97,6 +97,8 @@ const en = {
       "The Big Dipper above is where it stands over Siegen right now, at {time}.",
     skyDay:
       "It is {time} in Siegen, so you would not see it, but the Big Dipper is standing exactly there.",
+    statement:
+      "I take on the whole problem, from the first question to production.",
     experience: "Experience",
     experienceLead:
       "Product engineering across SaaS, AI workflows, and production systems.",
@@ -289,6 +291,8 @@ const de: Dictionary = {
     skyNight: "So steht der Große Wagen gerade über Siegen, um {time} Uhr.",
     skyDay:
       "In Siegen ist es {time} Uhr, das Tageslicht überstrahlt ihn. Aber genau dort steht gerade der Große Wagen.",
+    statement:
+      "Ich übernehme das ganze Problem, von der ersten Frage bis in den Betrieb.",
     experience: "Berufserfahrung",
     experienceLead:
       "Produktentwicklung für SaaS, KI-Workflows und Systeme im Produktivbetrieb.",
