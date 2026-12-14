@@ -4,6 +4,16 @@
  * answers from them. The still frame shows the whole pipeline at once; when
  * live, each stage lights in order (CSS only, `.vz-rag` in app/folio.css).
  */
+
+// Fixed points so the server and client draw the same store.
+const store = [
+  [18, 22], [34, 64], [52, 18], [61, 47], [77, 76], [88, 30], [97, 58],
+  [109, 14], [118, 83], [126, 41], [138, 66], [146, 24], [154, 52], [162, 80],
+  [28, 44], [44, 86], [70, 60], [84, 12], [101, 38], [131, 10], [158, 36],
+  [12, 70], [66, 90], [113, 64], [141, 88],
+];
+const nearest = [9, 12, 18];
+const query = [124, 46];
 const embedding = [0.62, 0.3, 0.84, 0.46, 0.18, 0.72, 0.55, 0.9, 0.35, 0.68, 0.24, 0.78];
 
 export function RagVisual() {
@@ -53,6 +63,27 @@ export function RagVisual() {
         <text x="270" y="112" fontSize="9" fill="rgba(249,244,237,0.64)">
           [0.62, 0.30, 0.84, ...]
         </text>
+      </g>
+
+      {/* 3. Vector store */}
+      <g transform="translate(424 20)">
+        <text x="0" y="10" fontSize="10.5" fill="rgba(249,244,237,0.64)">
+          Pinecone, nearest three
+        </text>
+        <rect x="0" y="20" width="200" height="100" fill="none" stroke="rgba(249,244,237,0.14)" />
+        <g transform="translate(10 20)">
+          {store.map(([x, y], index) => (
+            <circle
+              key={index}
+              cx={x}
+              cy={y}
+              r={nearest.includes(index) ? 3.2 : 2.2}
+              className={nearest.includes(index) ? "vz-rag__hit" : undefined}
+              fill={nearest.includes(index) ? "#f4be8f" : "rgba(249,244,237,0.35)"}
+            />
+          ))}
+          <rect x={query[0] - 4} y={query[1] - 4} width="8" height="8" fill="#f9f4ed" />
+        </g>
       </g>
     </svg>
   );
