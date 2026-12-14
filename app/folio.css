@@ -50,5 +50,13 @@
   --signal: #f4be8f;
   --on-signal: #0a1b30;
 
+  /* The rooms that are dark in both themes: menu, project screens, footer. */
+  --stage: #0a1b30;
+  --stage-raised: #11273f;
+  --stage-ink: #f9f4ed;
+  --stage-muted: #a9b8c9;
+  --stage-faint: #8296ab;
+  --stage-line: #20374f;
+
   color-scheme: light;
 }
