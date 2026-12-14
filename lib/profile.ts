@@ -13,6 +13,8 @@
 import type { CvDate } from "./format";
 
 export type Project = {
+  /** Stable key for the German text and the project's visual. */
+  id: string;
   name: string;
   kind: string;
   description: string;
@@ -130,6 +132,7 @@ export const profile: Profile = {
 
   projects: [
     {
+      id: "trading",
       name: "CoinProp",
       kind: "Crypto prop-trading platform",
       description:
@@ -138,6 +141,7 @@ export const profile: Profile = {
       url: "https://coinprop.io",
     },
     {
+      id: "erp",
       name: "Desert Tigers ERP",
       kind: "Enterprise ERP & operations platform",
       description:
@@ -146,6 +150,7 @@ export const profile: Profile = {
       url: null,
     },
     {
+      id: "commerce",
       name: "BizzHub",
       kind: "AI-driven SaaS business platform",
       description:
