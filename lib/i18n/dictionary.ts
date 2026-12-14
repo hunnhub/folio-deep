@@ -185,8 +185,8 @@ const en = {
   },
   notFound: {
     code: "Error 404",
-    title: "This page wandered off the path.",
-    body: "The link may be broken, or the page may have been moved. Nothing here is lost for long. Try the writing, or head back to the start.",
+    title: "Nobody is home at this address.",
+    body: "The link may be broken, or the page has moved. Try the writing, or go back to the start.",
     home: "Back home",
     writing: "Browse the writing",
   },
@@ -408,8 +408,8 @@ const de: Dictionary = {
   },
   notFound: {
     code: "Fehler 404",
-    title: "Diese Seite ist vom Weg abgekommen.",
-    body: "Vielleicht ist der Link fehlerhaft, oder die Seite ist umgezogen. Verloren ist hier nichts für lange. Versuchen Sie es bei den Texten oder fangen Sie auf der Startseite neu an.",
+    title: "Unter dieser Adresse ist niemand zu Hause.",
+    body: "Vielleicht ist der Link fehlerhaft, oder die Seite ist umgezogen. Versuchen Sie es bei den Texten oder fangen Sie auf der Startseite neu an.",
     home: "Zur Startseite",
     writing: "Zu den Texten",
   },
