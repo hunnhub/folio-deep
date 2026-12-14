@@ -14,6 +14,18 @@ import {
 
 const h2 = "!mt-12 font-display text-2xl font-medium tracking-tight";
 
+/** A quotation set apart in the story, always in its original English. */
+function PullQuote({ cite, children }: { cite: string; children: ReactNode }) {
+  return (
+    <figure className="!mt-6 grid gap-3">
+      <blockquote lang="en" className="text-[1.35rem] leading-snug text-ink">
+        <p>&ldquo;{children}&rdquo;</p>
+      </blockquote>
+      <figcaption className="label">{cite}</figcaption>
+    </figure>
+  );
+}
+
 function ReadTheWriting({ locale, label }: { locale: Locale; label: string }) {
   return (
     <p className="!mt-14">
