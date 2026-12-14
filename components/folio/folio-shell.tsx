@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { RouteTransition } from "@/components/folio/route-transition";
 import { folioFontRule } from "@/lib/fonts/folio";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -23,7 +24,7 @@ export function FolioShell({
       <style dangerouslySetInnerHTML={{ __html: folioFontRule }} />
       <SiteHeader locale={locale} />
       <main id="main" className="flex-1">
-        {children}
+        <RouteTransition>{children}</RouteTransition>
       </main>
       <SiteFooter locale={locale} />
     </div>
