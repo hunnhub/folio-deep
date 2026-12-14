@@ -353,6 +353,26 @@
   border-color: var(--ink);
   color: var(--paper);
 }
+.f-menu-btn__bars {
+  position: relative;
+  width: 0.95rem;
+  height: 0.55rem;
+}
+.f-menu-btn__bars i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.55s var(--ease-out) 0.15s;
+}
+.f-menu-btn__bars i:first-child {
+  top: 0;
+}
+.f-menu-btn__bars i:last-child {
+  bottom: 0;
+}
 
 .f-menu {
   position: fixed;
