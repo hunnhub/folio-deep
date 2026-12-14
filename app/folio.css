@@ -621,6 +621,9 @@
 }
 
 /* Theme change: the new theme spreads out from the toggle as a circle. */
+:root[data-vt="theme"] :is(.folio-header, .f-menu) {
+  view-transition-name: none;
+}
 :root[data-vt="theme"]::view-transition-old(root) {
   animation: none;
 }
