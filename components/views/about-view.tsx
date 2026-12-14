@@ -516,6 +516,14 @@ function german(): AboutCopy {
           etwas Spektakuläres. Die Schicht ist mir weniger wichtig als das
           Problem.
         </p>
+        <p>
+          Der rote Faden durch all das ist, dass ich gern lerne. Neue Tools, die
+          Interna der Systeme, auf die ich mich verlasse, und ein stetiger Strom
+          an KI-Forschung, die ich wirklich verstehen und nicht nur als
+          Lesezeichen ablegen will. Auf dieser Seite schreibe ich das Gelernte
+          auf, zum Teil, um es weiterzugeben, vor allem aber, um sicher zu sein,
+          dass ich es wirklich verstanden habe.
+        </p>
       </>
     ),
   };
