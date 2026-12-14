@@ -276,6 +276,12 @@ function Hero({ locale }: { locale: Locale }) {
           {t.ledeStart} <em>{t.ledeEnd}</em>
         </p>
         <p className="f-hero__where f-human-only">{t.where}</p>
+
+        <div className="f-hero__actions">
+          <a href="#work" className="folio-btn folio-btn--signal">
+            {t.seeWork}
+          </a>
+        </div>
       </div>
     </HeroFrame>
   );

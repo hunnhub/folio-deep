@@ -74,7 +74,6 @@ const en = {
   },
   home: {
     available: "Available for select work",
-    seeWork: "See my work",
     agent: "Are you agent?",
     agentLabel: "Are you agent? Open the agent-readable Markdown profile.",
     github: "GitHub",
@@ -86,6 +85,7 @@ const en = {
     ledeStart: "Still building.",
     ledeEnd: "Just thinking a lot more before writing the first line.",
     where: "Software engineer in Siegen, Germany. Available for select work.",
+    seeWork: "See the work",
     experience: "Experience",
     experienceLead:
       "Product engineering across SaaS, AI workflows, and production systems.",
@@ -256,7 +256,6 @@ const de: Dictionary = {
   },
   home: {
     available: "Offen für ausgewählte Projekte",
-    seeWork: "Meine Arbeit ansehen",
     agent: "Sind Sie ein KI-Agent?",
     agentLabel:
       "Sind Sie ein KI-Agent? Das maschinenlesbare Markdown-Profil öffnen.",
@@ -271,6 +270,7 @@ const de: Dictionary = {
       "Ich denke nur viel länger nach, bevor ich die erste Zeile schreibe.",
     where:
       "Software Engineer in Siegen. Offen für ausgewählte Projekte.",
+    seeWork: "Projekte ansehen",
     experience: "Berufserfahrung",
     experienceLead:
       "Produktentwicklung für SaaS, KI-Workflows und Systeme im Produktivbetrieb.",
