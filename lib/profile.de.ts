@@ -11,6 +11,8 @@ type ProjectText = {
   name?: string;
   kind?: string;
   description?: string;
+  /** Labels only, in the order of the English facts; values stay. */
+  facts?: string[];
 };
 type RoleText = { role?: string; bullets?: string[] };
 type JobText = {

@@ -36,6 +36,11 @@ export function getProfile(locale: Locale): Profile {
         name: text?.name ?? project.name,
         kind: text?.kind ?? project.kind,
         description: text?.description ?? project.description,
+        // Values (numbers, names) are shared; only the labels are translated.
+        facts: project.facts?.map((fact, index) => ({
+          ...fact,
+          label: text?.facts?.[index] ?? fact.label,
+        })),
       };
     }),
     experience: profile.experience.map((job) => {

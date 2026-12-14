@@ -12,6 +12,12 @@
 
 import type { CvDate } from "./format";
 
+export type ProjectFact = {
+  /** Short and set large: a number, or a word or two. */
+  value: string;
+  label: string;
+};
+
 export type Project = {
   /** Stable key for the German text and the project's visual. */
   id: string;
@@ -22,6 +28,8 @@ export type Project = {
   description: string;
   stack: string[];
   url: string | null;
+  /** Two headline facts for the case panel, drawn from the description. */
+  facts?: ProjectFact[];
 };
 
 export type Role = {
