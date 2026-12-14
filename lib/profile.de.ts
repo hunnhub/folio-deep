@@ -1,13 +1,16 @@
 /**
  * The German text of the portfolio. Only prose is here; dates, stacks, links
  * and order come from `profile.ts`, and every entry is matched to its English
- * original by name (projects, companies, roles) or id (education). Anything
+ * original by id (projects, education) or name (companies, roles). Anything
  * missing falls back to English, so adding a project never breaks /de.
  */
 
 import type { Profile } from "./profile";
 
-type ProjectText = { kind?: string; description?: string };
+type ProjectText = {
+  kind?: string;
+  description?: string;
+};
 type RoleText = { role?: string; bullets?: string[] };
 type JobText = {
   employmentType?: string;
@@ -39,7 +42,7 @@ export type ProfileTranslation = Partial<
 > & {
   /** Skill group names, keyed by the English name. */
   skillGroups?: Record<string, string>;
-  /** Keyed by project name. */
+  /** Keyed by project id. */
   projects?: Record<string, ProjectText>;
   /** Keyed by company, then role title. */
   experience?: Record<string, JobText>;
@@ -68,17 +71,17 @@ export const profileDe: ProfileTranslation = {
   },
 
   projects: {
-    CoinProp: {
+    trading: {
       kind: "Krypto-Prop-Trading-Plattform",
       description:
         "Das CPX-Trading-Terminal von Grund auf gebaut: Candlestick-Charts in Echtzeit, Orderbücher und Ausführungspanels auf Basis von TradingView, gespeist von Live-WebSocket-Daten von Bybit für über 500 Assets. Im Einsatz für Funded Trader weltweit mit bis zu 200.000 US-Dollar simuliertem Kapital.",
     },
-    "Desert Tigers ERP": {
+    erp: {
       kind: "Enterprise-ERP und Betriebsplattform",
       description:
         "Ein vollständiges ERP/CRM, von Grund auf entwickelt: Personalwesen, Lohnabrechnung, Beschaffung mit Freigabe-Workflows und Dokumentenmanagement, dazu eine KI-Engine für intelligente Hinweise, Anomalieerkennung und automatische Berichte.",
     },
-    BizzHub: {
+    commerce: {
       kind: "KI-gestützte SaaS-Plattform für Unternehmen",
       description:
         "Microservices, die Kassensystem, E-Commerce, Lagerverwaltung und Zahlungen für über 10.000 gleichzeitige Nutzer automatisieren, mit einem feinabgestimmten Llama 30B und einer RAG-Pipeline für Support-Automatisierung und Abfragen von unternehmensspezifischem Wissen.",

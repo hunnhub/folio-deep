@@ -29,10 +29,14 @@ export function getProfile(locale: Locale): Profile {
       ...group,
       group: t.skillGroups?.[group.group] ?? group.group,
     })),
-    projects: profile.projects.map((project) => ({
-      ...project,
-      ...t.projects?.[project.name],
-    })),
+    projects: profile.projects.map((project) => {
+      const text = t.projects?.[project.id];
+      return {
+        ...project,
+        kind: text?.kind ?? project.kind,
+        description: text?.description ?? project.description,
+      };
+    }),
     experience: profile.experience.map((job) => {
       const jobText = t.experience?.[job.company];
       return {
