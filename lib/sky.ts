@@ -110,6 +110,7 @@ export type Sky = {
   dipper: SkyPoint[];
   lines: { from: SkyPoint; to: SkyPoint }[];
   stars: SkyPoint[];
+  dust: SkyPoint[];
 };
 
 /** Degrees right and down of the dipper's middle, as seen from Siegen. */
@@ -159,5 +160,6 @@ export function skyOverSiegen(now: number): Sky {
     dipper,
     lines: LINES.map(([from, to]) => ({ from: at(from), to: at(to) })),
     stars: place(OTHERS),
+    dust: place(DUST),
   };
 }
