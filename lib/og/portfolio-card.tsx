@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "../site";
 import type { Locale } from "../i18n/config";
@@ -41,6 +43,37 @@ function Flag({ width }: { width: number }) {
       {stripe("#FFCE00")}
     </div>
   );
+}
+
+/**
+ * Read from disk at build time; nothing is fetched. Each path is written out
+ * in full at its call site so the build's file tracer can see exactly which
+ * file is meant.
+ */
+function read(file: string): Buffer | null {
+  try {
+    return fs.readFileSync(file);
+  } catch {
+    return null;
+  }
+}
+
+/** Static instances of the site's typeface (lib/og/fonts). */
+function fonts() {
+  const bold = read(
+    path.join(process.cwd(), "lib", "og", "fonts", "MonaSans-SemiBold.ttf")
+  );
+  const text = read(
+    path.join(process.cwd(), "lib", "og", "fonts", "MonaSans-Medium.ttf")
+  );
+  return [
+    ...(bold
+      ? [{ name: "Mona", data: bold, weight: 600 as const, style: "normal" as const }]
+      : []),
+    ...(text
+      ? [{ name: "Mona", data: text, weight: 500 as const, style: "normal" as const }]
+      : []),
+  ];
 }
 
 export function renderPortfolioCard(locale: Locale) {
@@ -166,6 +199,6 @@ export function renderPortfolioCard(locale: Locale) {
         </div>
       </div>
     ),
-    { ...portfolioCardSize }
+    { ...portfolioCardSize, fonts: fonts() }
   );
 }
