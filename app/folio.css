@@ -1652,6 +1652,15 @@
   }
 }
 
+/* ── Misc ───────────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .folio-btn,
+  .folio-header {
+    transition: none;
+  }
+}
+
 /* ── Living visuals ─────────────────────────────────────────────────────────
    Each draws a complete still frame by default. Motion is added only while
    the instrument around it reports data-live="true". */
