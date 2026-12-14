@@ -83,6 +83,8 @@ const en = {
     work: "Selected work",
     project: "project",
     projects: "projects",
+    ledeStart: "Still building.",
+    ledeEnd: "Just thinking a lot more before writing the first line.",
     experience: "Experience",
     experienceLead:
       "Product engineering across SaaS, AI workflows, and production systems.",
@@ -263,6 +265,9 @@ const de: Dictionary = {
     work: "Ausgewählte Projekte",
     project: "Projekt",
     projects: "Projekte",
+    ledeStart: "Ich baue weiter.",
+    ledeEnd:
+      "Ich denke nur viel länger nach, bevor ich die erste Zeile schreibe.",
     experience: "Berufserfahrung",
     experienceLead:
       "Produktentwicklung für SaaS, KI-Workflows und Systeme im Produktivbetrieb.",
