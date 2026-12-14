@@ -5,8 +5,16 @@ import {
   useEffect,
   useRef,
   useState,
+  type CSSProperties,
 } from "react";
 import { Monogram } from "@/components/monogram";
+
+export type FolioMenuItem = {
+  href: string;
+  label: string;
+  /** Lit in apricot: the one call to action in the list. */
+  accent?: boolean;
+};
 
 /** Two bars that cross into an X; the same mark opens and closes. */
 function Bars({ crossed = false }: { crossed?: boolean }) {
@@ -27,10 +35,12 @@ function Bars({ crossed = false }: { crossed?: boolean }) {
  * inline.
  */
 export function FolioMenu({
+  items,
   home,
   brand,
   labels,
 }: {
+  items: readonly FolioMenuItem[];
   /** Where the brand link goes: "/" or "/de". */
   home: string;
   /** The name beside the monogram. */
@@ -40,6 +50,7 @@ export function FolioMenu({
     open: string;
     close: string;
     closeMenu: string;
+    primary: string;
     homeLink: string;
   };
 }) {
@@ -108,6 +119,23 @@ export function FolioMenu({
             <Bars crossed />
           </button>
         </div>
+
+        <nav aria-label={labels.primary} className="folio-wrap f-menu__nav">
+          <ol>
+            {items.map((item, index) => (
+              <li key={item.href} style={{ "--i": index } as CSSProperties}>
+                <Link
+                  href={item.href}
+                  className={`f-menu__link${item.accent ? " f-menu__link--accent" : ""}`}
+                >
+                  <span className="f-menu__word">
+                    <span>{item.label}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </nav>
       </dialog>
     </>
   );
