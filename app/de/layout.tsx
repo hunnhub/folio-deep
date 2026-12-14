@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "../folio.css";
 import { FolioShell } from "@/components/folio/folio-shell";
 import { DocumentLang } from "@/components/document-lang";
+import { folioViewport } from "@/lib/folio-viewport";
 import { site } from "@/lib/site";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { openGraphLocale } from "@/lib/i18n/metadata";
@@ -66,6 +67,8 @@ export const metadata: Metadata = {
     description: t.description,
   },
 };
+
+export const viewport: Viewport = folioViewport;
 
 export default function GermanLayout({ children }: { children: ReactNode }) {
   return (
