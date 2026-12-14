@@ -23,8 +23,8 @@ function slugify(value: string) {
     .replace(/^-|-$/g, "");
 }
 
-function projectId(name: string) {
-  return `${site.url}/#project-${slugify(name)}`;
+function projectId(id: string) {
+  return `${site.url}/#project-${slugify(id)}`;
 }
 
 const skillNames = [...new Set(profile.skills.flatMap((group) => group.items))];
@@ -107,7 +107,7 @@ export function personSchema() {
     ],
     sameAs: [`https://github.com/${site.author.github}`],
     workExample: profile.projects.map((project) => ({
-      "@id": projectId(project.name),
+      "@id": projectId(project.id),
     })),
     subjectOf: [
       {
@@ -153,7 +153,7 @@ export function websiteSchema() {
 function projectSchema(project: (typeof profile.projects)[number]) {
   return {
     "@type": "CreativeWork",
-    "@id": projectId(project.name),
+    "@id": projectId(project.id),
     name: project.name,
     description: project.description,
     applicationCategory: project.kind,
