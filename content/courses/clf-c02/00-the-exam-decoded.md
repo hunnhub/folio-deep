@@ -107,3 +107,31 @@ AWS published four versions of the exam guide in 2026. This guide follows versio
 | Amazon WorkSpaces Web | Amazon WorkSpaces Secure Browser | 29 |
 
 If a practice question from another source asks about a Developer Support plan, it was written before these changes. Learn the new names; the lessons mention the old ones once so you recognize them.
+
+## Your 12-day plan
+
+About two hours a day. Days 1 to 9 teach the four domains, with a checkpoint after each. Days 10 to 12 are exam practice.
+
+| Day | Read | Then practice |
+| --- | --- | --- |
+| 1 | 00 This page, 01 Why the cloud exists, 02 Service and deployment models, 03 Availability, elasticity, agility | The practice set under each lesson |
+| 2 | 04 Cloud economics, 05 Well-Architected Framework, 06 Migration and the CAF | 07 Checkpoint: Cloud Concepts |
+| 3 | 08 Global infrastructure, 09 Ways to use AWS, 10 Shared responsibility, 11 IAM | Practice sets |
+| 4 | 12 Root user, MFA, Identity Center, 13 Encryption, 14 Threat detection | Practice sets |
+| 5 | 15 Logging and governance, 16 Compliance and security help | 17 Checkpoint: Security |
+| 6 | 18 EC2, 19 Scaling and load balancing, 20 Containers and serverless, 21 S3 | Practice sets |
+| 7 | 22 Block, file and hybrid storage, 23 Databases, 24 VPC, 25 Connectivity and edge | Practice sets |
+| 8 | 26 Analytics, 27 AI and ML, 28 Integration, 29 Dev tools and IoT, 30 Operations | 31 Checkpoint: Technology |
+| 9 | 32 Compute pricing, 33 Transfer and storage pricing, 34 Cost tools, 35 Support plans | 36 Checkpoint: Billing and Support |
+| 10 | 37 The look-alike services | 40 Mock exam 1, then review every miss |
+| 11 | 38 Keyword rapid fire | 41 Mock exam 2, then review every miss |
+| 12 | 39 The exam-day playbook | 42 Mock exam 3 in the morning, light review, early night |
+
+Every concept lesson has the same shape, so you always know where you are: a short story, the one idea to remember, a few sections that each teach one thing with a picture or a lab, then **How the exam asks it** with the trigger words, **Key takeaways**, and **Check yourself**. Under each lesson sits a practice set of exam-style questions you can retake.
+
+Two habits make the plan work. Answer every exam-style question before you read its explanation, because guessing first and then being corrected is what makes the fact stick. And after each mock exam, review every question you got wrong and every one you got right by guessing. A lucky guess is a gap that hasn't cost you yet.
+
+The **Topics** page of this guide lists every skill in AWS's official exam guide, 88 of them, each linked to the lesson that teaches it. Tick one once you can explain it without looking. By exam day, every line should be ticked.
+
+> [!TIP]
+> If English is not your first language, AWS offers an accommodation called ESL +30: thirty extra minutes. Request it in your AWS Certification account before you book. AWS arranges accommodations before registration, so an exam that is already booked may need to be rescheduled to get the extra time, which is possible until 24 hours before the appointment.
