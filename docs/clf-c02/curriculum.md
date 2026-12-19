@@ -19,3 +19,15 @@ The exam: 65 questions (50 scored, 15 unscored and unmarked), 90 minutes, multip
 - **Amazon SageMaker AI** (not "SageMaker"), **Amazon WorkSpaces Secure Browser** (was WorkSpaces Web), **Amazon Q** in scope.
 - **Out of scope now:** CodeDeploy, CloudShell, CodeArtifact, CodeGuru, Device Farm, MSK, Personalize, Fraud Detector, Network Firewall, Transfer Family, Keyspaces, MemoryDB, FSx for Lustre, Wavelength, IoT Greengrass, the Elemental media services. Name them only to say "you will not be tested on this".
 - Amazon Bedrock is in neither list. Mention it in the AI lesson as context, never as a tested answer.
+
+## How a lesson is built
+
+Every concept lesson has the same shape, so a reader always knows where they are:
+
+1. **Intro**: a concrete situation in one to three short paragraphs, then `> [!IDEA]` with the one sentence to remember.
+2. **Teaching sections** (`##`, two to four): plain sentences, each term defined before it is used, the reason behind every fact. Each section leans on a picture: a figure, a cloud-kit block, or a table. Text explains what the picture shows.
+3. **How the exam asks it**: the trigger words that point at each answer, then one or two `exam-question` blocks worked with elimination (why each wrong option is wrong).
+4. **Key takeaways**: three to six complete sentences.
+5. **Check yourself**: two or three `exam-question` blocks in a row (they render as a deck, one card at a time; `task` may be left out for a "Quick check" about the exam itself), then the lesson's practice set (an exercise JSON of 10 to 15 exam-style questions, sat in the exam room launched from the card under the lesson).
+
+Checkpoints and mock exams are short pages whose weight is the exercise: a checkpoint is 20 questions on one domain, a mock is 65 questions in 90 minutes weighted like the real exam.
