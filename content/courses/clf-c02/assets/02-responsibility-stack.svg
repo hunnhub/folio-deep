@@ -1,0 +1,145 @@
+<svg viewBox="0 0 960 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four stacks of eight layers, from data and access at the top down to the building at the bottom. On premises you manage all eight layers. With IaaS, such as Amazon EC2, you manage data and access, the application, the runtime and the operating system, and AWS manages the rest. With PaaS, such as AWS Elastic Beanstalk, you manage data and access and the application. With SaaS, such as web-based email, you manage only your data and access. A terracotta line marks the boundary and climbs from left to right.">
+  <defs>
+    <pattern id="f02s-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="1.4" fill="#d3c8b4" fill-opacity="0.5" />
+    </pattern>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="620" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="588" fill="url(#f02s-grid)" />
+  <rect x="16" y="16" width="928" height="588" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Title -->
+  <text x="40" y="62" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="3" fill="#26221c">WHO MANAGES EACH LAYER</text>
+  <text x="928" y="62" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">less for you to run →</text>
+
+  <!-- Column heads: model, then an example -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" fill="#26221c" text-anchor="middle">
+    <text x="330" y="110">On premises</text>
+    <text x="502" y="110">IaaS</text>
+    <text x="674" y="110">PaaS</text>
+    <text x="846" y="110">SaaS</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468" text-anchor="middle">
+    <text x="330" y="136">your own</text>
+    <text x="330" y="158">data center</text>
+    <text x="502" y="136">Amazon EC2</text>
+    <text x="502" y="158">virtual servers</text>
+    <text x="674" y="136">AWS Elastic</text>
+    <text x="674" y="158">Beanstalk</text>
+    <text x="846" y="136">web-based</text>
+    <text x="846" y="158">email</text>
+  </g>
+
+  <!-- Layer names -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">
+    <text x="40" y="203">Data and access</text>
+    <text x="40" y="249">Application</text>
+    <text x="40" y="295">Runtime</text>
+    <text x="40" y="341">Operating system</text>
+    <text x="40" y="387">Virtualization</text>
+    <text x="40" y="433">Servers, storage</text>
+    <text x="40" y="479">Network</text>
+    <text x="40" y="525">Building, power</text>
+  </g>
+
+  <!-- Cells you manage -->
+  <g fill="#f4e3dc" stroke="#9c3b27" stroke-width="1.5">
+    <rect x="248" y="176" width="164" height="40" rx="6" />
+    <rect x="248" y="222" width="164" height="40" rx="6" />
+    <rect x="248" y="268" width="164" height="40" rx="6" />
+    <rect x="248" y="314" width="164" height="40" rx="6" />
+    <rect x="248" y="360" width="164" height="40" rx="6" />
+    <rect x="248" y="406" width="164" height="40" rx="6" />
+    <rect x="248" y="452" width="164" height="40" rx="6" />
+    <rect x="248" y="498" width="164" height="40" rx="6" />
+
+    <rect x="420" y="176" width="164" height="40" rx="6" />
+    <rect x="420" y="222" width="164" height="40" rx="6" />
+    <rect x="420" y="268" width="164" height="40" rx="6" />
+    <rect x="420" y="314" width="164" height="40" rx="6" />
+
+    <rect x="592" y="176" width="164" height="40" rx="6" />
+    <rect x="592" y="222" width="164" height="40" rx="6" />
+
+    <rect x="764" y="176" width="164" height="40" rx="6" />
+  </g>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27" text-anchor="middle">
+    <text x="330" y="202">you</text>
+    <text x="330" y="248">you</text>
+    <text x="330" y="294">you</text>
+    <text x="330" y="340">you</text>
+    <text x="330" y="386">you</text>
+    <text x="330" y="432">you</text>
+    <text x="330" y="478">you</text>
+    <text x="330" y="524">you</text>
+
+    <text x="502" y="202">you</text>
+    <text x="502" y="248">you</text>
+    <text x="502" y="294">you</text>
+    <text x="502" y="340">you</text>
+
+    <text x="674" y="202">you</text>
+    <text x="674" y="248">you</text>
+
+    <text x="846" y="202">you</text>
+  </g>
+
+  <!-- Cells the provider manages -->
+  <g fill="#e6eef3" stroke="#b9cddb" stroke-width="1.2">
+    <rect x="420" y="360" width="164" height="40" rx="6" />
+    <rect x="420" y="406" width="164" height="40" rx="6" />
+    <rect x="420" y="452" width="164" height="40" rx="6" />
+    <rect x="420" y="498" width="164" height="40" rx="6" />
+
+    <rect x="592" y="268" width="164" height="40" rx="6" />
+    <rect x="592" y="314" width="164" height="40" rx="6" />
+    <rect x="592" y="360" width="164" height="40" rx="6" />
+    <rect x="592" y="406" width="164" height="40" rx="6" />
+    <rect x="592" y="452" width="164" height="40" rx="6" />
+    <rect x="592" y="498" width="164" height="40" rx="6" />
+
+    <rect x="764" y="222" width="164" height="40" rx="6" />
+    <rect x="764" y="268" width="164" height="40" rx="6" />
+    <rect x="764" y="314" width="164" height="40" rx="6" />
+    <rect x="764" y="360" width="164" height="40" rx="6" />
+    <rect x="764" y="406" width="164" height="40" rx="6" />
+    <rect x="764" y="452" width="164" height="40" rx="6" />
+    <rect x="764" y="498" width="164" height="40" rx="6" />
+  </g>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a" text-anchor="middle">
+    <text x="502" y="386">AWS</text>
+    <text x="502" y="432">AWS</text>
+    <text x="502" y="478">AWS</text>
+    <text x="502" y="524">AWS</text>
+
+    <text x="674" y="294">AWS</text>
+    <text x="674" y="340">AWS</text>
+    <text x="674" y="386">AWS</text>
+    <text x="674" y="432">AWS</text>
+    <text x="674" y="478">AWS</text>
+    <text x="674" y="524">AWS</text>
+
+    <text x="846" y="248">provider</text>
+    <text x="846" y="294">provider</text>
+    <text x="846" y="340">provider</text>
+    <text x="846" y="386">provider</text>
+    <text x="846" y="432">provider</text>
+    <text x="846" y="478">provider</text>
+    <text x="846" y="524">provider</text>
+  </g>
+
+  <!-- The line between you and the provider, climbing with each model -->
+  <polyline points="248,541 416,541 416,357 588,357 588,265 760,265 760,219 928,219" fill="none" stroke="#9c3b27" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+
+  <!-- Legend -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">
+    <rect x="40" y="564" width="28" height="20" rx="4" fill="#f4e3dc" stroke="#9c3b27" stroke-width="1.5" />
+    <text x="78" y="580">you manage</text>
+    <rect x="222" y="564" width="28" height="20" rx="4" fill="#e6eef3" stroke="#b9cddb" stroke-width="1.2" />
+    <text x="260" y="580">AWS or the provider manages</text>
+    <line x1="598" y1="574" x2="638" y2="574" stroke="#9c3b27" stroke-width="3" stroke-linecap="round" />
+    <text x="650" y="580">where the line sits</text>
+  </g>
+</svg>
