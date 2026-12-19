@@ -1401,3 +1401,173 @@
     0 1px 0 rgba(31, 30, 27, 0.03),
     0 16px 32px -24px rgba(31, 30, 27, 0.42);
 }
+
+/* The two cards waiting underneath. */
+.prose .ck-deck__plate {
+  position: absolute;
+  z-index: 1;
+  right: 14px;
+  bottom: 8px;
+  left: 14px;
+  height: 56px;
+  border: 1px solid var(--ck-frame-strong);
+  border-radius: 12px;
+  background-color: var(--ck-panel);
+  transition:
+    opacity 0.3s var(--ck-ease),
+    transform 0.3s var(--ck-ease);
+}
+
+.prose .ck-deck__plate + .ck-deck__plate {
+  z-index: 0;
+  right: 28px;
+  bottom: 0;
+  left: 28px;
+  border-color: var(--ck-frame);
+  opacity: 0.75;
+}
+
+.prose .ck-deck[data-ck-left="1"] .ck-deck__plate + .ck-deck__plate,
+.prose .ck-deck[data-ck-left="0"] .ck-deck__plate {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+@media (scripting: enabled) {
+  .prose .ck-deck__stage > [data-ck-off] {
+    display: none;
+  }
+}
+
+.prose .ck-deck__stage > [data-ck-leaving] {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  pointer-events: none;
+  animation: ck-deck-out-next 0.38s var(--ck-ease) forwards;
+}
+
+.prose .ck-deck__stage > [data-ck-leaving="prev"] {
+  z-index: 1;
+  animation-name: ck-deck-out-prev;
+}
+
+.prose .ck-deck__stage > [data-ck-entering="next"] {
+  animation: ck-deck-in-next 0.42s var(--ck-ease) both;
+}
+
+.prose .ck-deck__stage > [data-ck-entering="prev"] {
+  z-index: 3;
+  animation: ck-deck-in-prev 0.42s var(--ck-ease) both;
+}
+
+@keyframes ck-deck-out-next {
+  to {
+    opacity: 0;
+    transform: translate(-44px, -10px) rotate(-3deg);
+  }
+}
+
+@keyframes ck-deck-out-prev {
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+
+@keyframes ck-deck-in-next {
+  from {
+    opacity: 0.35;
+    transform: translateY(16px) scale(0.965);
+  }
+}
+
+@keyframes ck-deck-in-prev {
+  from {
+    opacity: 0;
+    transform: translate(-44px, -10px) rotate(-3deg);
+  }
+}
+
+.prose .ck-deck__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.65rem;
+}
+
+.prose .ck-deck__hint {
+  color: var(--faint);
+  font-size: 0.78rem;
+  text-align: center;
+  transition: opacity 0.25s var(--ck-ease);
+}
+
+.prose .ck-deck[data-ck-ready] .ck-deck__hint,
+.prose .ck-deck[data-ck-finished] .ck-deck__hint {
+  opacity: 0;
+}
+
+.prose .ck-deck__prev,
+.prose .ck-deck__next,
+.prose .ck-deck__restart {
+  border: 1px solid var(--ck-frame-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 560;
+  padding: 0.5rem 1.05rem;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s var(--ck-ease),
+    border-color 0.2s var(--ck-ease),
+    color 0.2s var(--ck-ease),
+    opacity 0.2s var(--ck-ease),
+    transform 0.2s var(--ck-ease);
+}
+
+.prose .ck-deck__prev:hover:not(:disabled),
+.prose .ck-deck__restart:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.prose .ck-deck__prev:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.prose .ck-deck__next {
+  border-color: var(--ink);
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.prose .ck-deck__next:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.prose .ck-deck__next:disabled {
+  border-color: var(--ck-frame);
+  background-color: transparent;
+  color: var(--faint);
+  cursor: not-allowed;
+}
+
+.prose .ck-deck[data-ck-ready] .ck-deck__next {
+  animation: ck-deck-nudge 0.55s var(--ck-ease);
+}
+
+.prose .ck-deck[data-ck-finished] .ck-deck__next {
+  visibility: hidden;
+}
+
+@keyframes ck-deck-nudge {
+  40% {
+    transform: translateX(4px);
+  }
+}
