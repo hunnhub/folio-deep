@@ -13,5 +13,31 @@
     "Data, AI and More Services",
     "Billing, Pricing and Support",
     "Exam Sprint"
-  ]
+  ],
+  "examRoom": {
+    "examName": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "sectionLabel": "Domain",
+    "pace": {
+      "questions": 65,
+      "minutes": 90
+    },
+    "domains": [
+      {
+        "code": "1",
+        "title": "Cloud Concepts"
+      },
+      {
+        "code": "2",
+        "title": "Security and Compliance"
+      },
+      {
+        "code": "3",
+        "title": "Cloud Technology and Services"
+      },
+      {
+        "code": "4",
+        "title": "Billing, Pricing, and Support"
+      }
+    ]
+  }
 }
