@@ -139,3 +139,53 @@ You describe a workload, then answer the framework's questions for each pillar. 
 The questions come from a lens: the AWS Well-Architected Framework Lens is applied to every workload, and you can add AWS's lenses for particular kinds of workload or write custom lenses for your own standards.
 
 The usual distractor is AWS Trusted Advisor. Trusted Advisor runs automated checks across your whole account and flags specific problems, such as idle resources or security settings left open. The Well-Architected Tool is a guided review of one workload, where people answer questions about its design. Lessons 30 and 35 return to both.
+
+## How the exam asks it
+
+Pillar questions describe what a company wants and ask which pillar, design principle or tool fits. Map the trigger words:
+
+| The question says | The answer is | The trap |
+| --- | --- | --- |
+| "recover from failure", "keep running if a component fails", "test recovery procedures" | Reliability | Performance efficiency, which is about speed, not survival |
+| "right instance type", "lower latency for users", "experiment with configurations" | Performance efficiency | Cost optimization, when the goal is speed rather than price |
+| "operations as code", "small, reversible changes", "runbooks", "learn from incidents" | Operational excellence | Reliability: the subject is the team's process, not the system |
+| "least privilege", "traceability", "encrypt data in transit and at rest" | Security | Reliability: keeping attackers out is not the same as surviving failure |
+| "lowest price point", "pay only for what you use", "attribute costs to teams" | Cost optimization | Sustainability, when the stated goal is energy |
+| "environmental impact", "energy", "maximize utilization", "carbon footprint" | Sustainability | Cost optimization, when the stated goal is the bill |
+| "review a workload against best practices", "high risk issues", "milestones" | AWS Well-Architected Tool | AWS Trusted Advisor, which runs automated checks across the account |
+| "prepare the organization for the cloud", "people and governance" | AWS Cloud Adoption Framework (lesson 06) | The Well-Architected Framework, which reviews one workload |
+
+Here is the classic version, with two tempting answers.
+
+```exam-question
+{
+  "task": "1.2",
+  "stem": "A company runs its order-processing application on one large server. When that server failed last month, orders stopped for six hours. The company now wants the application to keep running when a single server fails. Which pillar of the AWS Well-Architected Framework does this requirement belong to?",
+  "cues": ["server failed", "keep running when a single server fails"],
+  "options": [
+    { "text": "Performance efficiency", "why": "Tempting, because replacing one big server with several sounds like a performance change. But the goal is to keep working through a failure, not to be faster or use resources more efficiently." },
+    { "text": "Operational excellence", "why": "Operational excellence is how the team runs the workload: runbooks, safe deployments, learning from incidents. This requirement is about the system itself surviving a failure." },
+    { "text": "Reliability", "correct": true, "why": "Keeping the application running when one component fails is reliability. One of its design principles is to scale horizontally: several smaller servers, so no single failure stops the workload." },
+    { "text": "Cost optimization", "why": "Nothing in the requirement is about spending. Running several servers instead of one may even cost a little more." }
+  ],
+  "rule": "Surviving or recovering from a failure is reliability. Staying fast for the resources used is performance efficiency."
+}
+```
+
+The cost and sustainability pair often comes as multiple response. Look for actions that use less, not ones that pay less.
+
+```exam-question
+{
+  "task": "1.2",
+  "stem": "A company has committed to reducing the environmental impact of its workloads on AWS. Which actions align with the sustainability pillar of the AWS Well-Architected Framework?",
+  "cues": ["environmental impact"],
+  "options": [
+    { "text": "Buy a commitment discount to lower the hourly price of its servers.", "why": "A discount lowers the bill, but the servers run and use energy exactly as before. That is cost optimization." },
+    { "text": "Move work from many lightly used servers onto fewer, busier ones.", "correct": true, "why": "This is maximize utilization. Every running server draws baseline power, so one server at 60% busy uses less energy than two at 30%." },
+    { "text": "Encrypt all stored data with keys the company controls.", "why": "Encryption protects data, which is the security pillar. It does nothing to reduce energy or hardware." },
+    { "text": "Delete stored data that no longer has a business purpose.", "correct": true, "why": "This is minimize the footprint of data. Data kept for no reason still uses storage, copies and backups, all on powered hardware." },
+    { "text": "Run a standby copy of the database in a second location.", "why": "A standby copy improves reliability. It adds resources rather than removing them." }
+  ],
+  "rule": "Using fewer resources for the same work is sustainability. Paying less for the same resources is cost optimization."
+}
+```
