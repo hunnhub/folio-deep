@@ -94,3 +94,16 @@ Multiple-response questions work the same way, with one extra trap: two options 
 The exam guide says plainly what it does not test: coding, designing cloud architecture, troubleshooting, implementation, and load or performance testing. You need to know what a service is for, not how to configure it.
 
 It also lists services that are out of scope. Courses and practice tests often still cover some of them, so here are the ones you can skip with a clear conscience: AWS CodeDeploy, AWS CloudShell, AWS CodeArtifact, Amazon CodeGuru, Amazon MSK, Amazon Personalize, Amazon Fraud Detector, AWS Network Firewall, AWS Transfer Family, Amazon Keyspaces, Amazon MemoryDB, Amazon FSx for Lustre, AWS Wavelength and AWS IoT Greengrass.
+
+## What changed in 2026
+
+AWS published four versions of the exam guide in 2026. This guide follows version 1.3 from October 29, 2026, which is what exams in December and January test, because AWS publishes changes about a month before they reach the exam. Older material is wrong in a few places that matter:
+
+| You may read elsewhere | What the exam says now | Lesson |
+| --- | --- | --- |
+| Developer, Business, Enterprise On-Ramp and Enterprise Support | Basic Support, Business Support+, Enterprise Support and Unified Operations | 35 |
+| Amazon QuickSight | Amazon Quick (its dashboards part is Quick Sight) | 26 |
+| Amazon SageMaker | Amazon SageMaker AI | 27 |
+| Amazon WorkSpaces Web | Amazon WorkSpaces Secure Browser | 29 |
+
+If a practice question from another source asks about a Developer Support plan, it was written before these changes. Learn the new names; the lessons mention the old ones once so you recognize them.
