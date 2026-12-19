@@ -30,3 +30,15 @@ Sit it in one go, the way you will sit the real exam:
 - **Multiple response is all or nothing**: both picks must be right.
 
 Like the exam, the room shows no feedback until you submit.
+
+## What to do with the result
+
+**80% or more** (16 of 20 correct): Domain 1 is in good shape. Move on to Day 3, lessons 08 to 11.
+
+**Below 80%**: do these three things before the next lessons.
+
+1. Read the report's explanation for every question you missed, and for every one you got right by guessing. A lucky guess is a gap that hasn't cost you yet.
+2. Reread the section of the lesson that teaches each miss; the table above says which lesson.
+3. Clear the mistake bank on the Review page. Missed questions wait there and come back the next morning, so answer them before you open lesson 08.
+
+Either way, keep the stakes in view: Domain 1 is 24% of the real exam's scored questions, about 12 of the 50 that count. It also has the fewest services to learn, so points lost here are the easiest to win back.
