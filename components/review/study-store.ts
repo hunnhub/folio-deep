@@ -1,0 +1,165 @@
+"use client";
+
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { gradeStoredCard, type StoredCard } from "@/lib/srs";
+
+/**
+ * What an exam-prep guide remembers about the reader, on this device only:
+ *
+ *   mistake-bank:<course>  every question they got wrong, in a lesson or an
+ *                          exam simulation, with its spaced-review schedule
+ *                          (ts-fsrs, through lib/srs, like the vocabulary deck)
+ *
+ * It is read with useSyncExternalStore and written through `save`, which
+ * tells every open view (and other tabs, via the storage event) to re-read.
+ */
+
+export type MistakeEntry = {
+  lesson: string;
+  from: "lesson" | "exam";
+  addedAt: string;
+  /** Times it was missed anywhere: lessons, simulations and reviews. */
+  misses: number;
+  card: StoredCard;
+};
+
+export type MistakeBank = { v: 1; entries: Record<string, MistakeEntry> };
+
+const EVENT = "study-store";
+const EMPTY_BANK: MistakeBank = { v: 1, entries: {} };
+
+export const bankKey = (course: string) => `mistake-bank:${course}`;
+
+const cache = new Map<string, { raw: string | null; value: unknown }>();
+
+function isBank(value: unknown): value is MistakeBank {
+  return Boolean(
+    value &&
+    typeof value === "object" &&
+    (value as MistakeBank).v === 1 &&
+    typeof (value as MistakeBank).entries === "object",
+  );
+}
+
+function read<T>(
+  key: string,
+  check: (value: unknown) => value is T,
+  empty: T,
+): T {
+  try {
+    const raw = localStorage.getItem(key);
+    const cached = cache.get(key);
+    if (cached && cached.raw === raw) return cached.value as T;
+    let value = empty;
+    if (raw) {
+      const parsed: unknown = JSON.parse(raw);
+      if (check(parsed)) value = parsed;
+    }
+    cache.set(key, { raw, value });
+    return value;
+  } catch {
+    return empty;
+  }
+}
+
+function save(key: string, value: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Storage full or blocked: the session still works, it just isn't kept.
+  }
+  window.dispatchEvent(new CustomEvent(EVENT, { detail: { key } }));
+}
+
+function subscribe(key: string, onChange: () => void) {
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === key) onChange();
+  };
+  const onCustom = (event: Event) => {
+    if ((event as CustomEvent).detail?.key === key) onChange();
+  };
+  window.addEventListener("storage", onStorage);
+  window.addEventListener(EVENT, onCustom);
+  return () => {
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener(EVENT, onCustom);
+  };
+}
+
+/** The bank, or null before hydration (the server has no storage). */
+export function useMistakeBank(course: string): MistakeBank | null {
+  const key = bankKey(course);
+  return useSyncExternalStore(
+    (onChange) => subscribe(key, onChange),
+    () => read(key, isBank, EMPTY_BANK),
+    () => null,
+  );
+}
+
+/** How many saved questions are due now, refreshed each minute; null before hydration. */
+export function useDueCount(course: string | null): number | null {
+  const bank = useMistakeBank(course ?? "");
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!course) return;
+    const timer = window.setInterval(() => setNow(Date.now()), 60_000);
+    return () => window.clearInterval(timer);
+  }, [course]);
+  if (!course || !bank) return null;
+  return Object.values(bank.entries).filter(
+    (entry) => new Date(entry.card.due).getTime() <= now,
+  ).length;
+}
+
+/* ── Scheduling ─────────────────────────────────────────────────────────── */
+
+/**
+ * The start of tomorrow's study day (4 a.m., as Anki counts days). A missed
+ * question comes back then, not in ten minutes: the point is to recall it
+ * after a night's sleep, not while the explanation is still on screen.
+ */
+export function tomorrowMorning(now: Date): Date {
+  const next = new Date(now);
+  if (next.getHours() >= 4) next.setDate(next.getDate() + 1);
+  next.setHours(4, 0, 0, 0);
+  return next;
+}
+
+/** FSRS's same-day learning steps all become "tomorrow morning". */
+function settle(card: StoredCard, now: Date): StoredCard {
+  const due = new Date(card.due).getTime();
+  const morning = tomorrowMorning(now);
+  return due < morning.getTime()
+    ? { ...card, due: morning.toISOString() }
+    : card;
+}
+
+/* ── Writes ─────────────────────────────────────────────────────────────── */
+
+export type Miss = { id: string; lesson: string; from: "lesson" | "exam" };
+
+/** A miss anywhere puts the question in the bank, or back to the start of it. */
+export function recordMisses(
+  course: string,
+  misses: Miss[],
+  now: Date = new Date(),
+) {
+  if (misses.length === 0) return;
+  const key = bankKey(course);
+  const bank = read(key, isBank, EMPTY_BANK);
+  const entries = { ...bank.entries };
+  for (const miss of misses) {
+    const existing = entries[miss.id];
+    const card = settle(gradeStoredCard(existing?.card, "again", now), now);
+    entries[miss.id] = existing
+      ? { ...existing, from: miss.from, misses: existing.misses + 1, card }
+      : {
+          lesson: miss.lesson,
+          from: miss.from,
+          addedAt: now.toISOString(),
+          misses: 1,
+          card,
+        };
+  }
+  save(key, { v: 1, entries });
+}
