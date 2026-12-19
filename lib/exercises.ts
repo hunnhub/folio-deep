@@ -258,7 +258,7 @@ function normalizeQuestion(value: unknown): ExerciseQuestion | null {
  * The course-wide exam room settings from meta.json, or undefined when the
  * course keeps the classic practice and timed runner.
  */
-function readExamRoom(courseSlug: string): ExamRoomConfig | undefined {
+export function readExamRoom(courseSlug: string): ExamRoomConfig | undefined {
   if (!isSafeSlug(courseSlug)) return undefined;
   const file = path.join(COURSES_DIR, courseSlug, "meta.json");
   if (!fs.existsSync(file)) return undefined;
@@ -276,9 +276,10 @@ function readExamRoom(courseSlug: string): ExamRoomConfig | undefined {
             const d = item as Record<string, unknown>;
             const code = asString(String(d.code ?? ""));
             const title = asString(d.title);
-            return code && title ? { code, title } : null;
+            const weight = asNumber(d.weight);
+            return code && title ? { code, title, ...(weight ? { weight } : {}) } : null;
           })
-          .filter((d): d is { code: string; title: string } => d !== null)
+          .filter((d): d is { code: string; title: string; weight?: number } => d !== null)
       : [];
     const pace =
       room.pace && typeof room.pace === "object"
@@ -286,10 +287,12 @@ function readExamRoom(courseSlug: string): ExamRoomConfig | undefined {
         : null;
     const paceQuestions = asNumber(pace?.questions);
     const paceMinutes = asNumber(pace?.minutes);
+    const passPercent = asNumber(room.passPercent);
     return {
       examName,
       sectionLabel: asString(room.sectionLabel) ?? "Section",
       domains,
+      ...(passPercent ? { passPercent } : {}),
       ...(paceQuestions && paceMinutes
         ? { pace: { questions: paceQuestions, minutes: paceMinutes } }
         : {}),
