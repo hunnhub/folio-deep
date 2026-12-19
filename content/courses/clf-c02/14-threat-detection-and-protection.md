@@ -216,3 +216,52 @@ Detection questions often come as multiple response, with each correct option lo
 - Amazon GuardDuty detects threats in account activity, Amazon Detective investigates their root cause, Amazon Inspector scans workloads for software vulnerabilities, and Amazon Macie finds sensitive data in Amazon S3.
 - AWS Security Hub collects the other services' findings in one place and checks your accounts against security standards.
 - Detection services report problems but block nothing; blocking is the job of Shield, WAF and security groups.
+
+## Check yourself
+
+Three questions, one at a time. The exam simulation under this lesson has twelve more.
+
+```exam-question
+{
+  "task": "2.4",
+  "stem": "A company manages 40 AWS accounts with AWS Organizations and creates new accounts every month. The security team wants the same AWS WAF rules on every Application Load Balancer in every account, including accounts that do not exist yet, without configuring each account by hand. Which service should it use?",
+  "cues": ["40 AWS accounts", "accounts that do not exist yet"],
+  "options": [
+    { "text": "AWS Shield Advanced", "why": "Shield Advanced adds DDoS protection to the resources you choose. It does not distribute WAF rules across accounts." },
+    { "text": "AWS Security Hub", "why": "Security Hub collects and ranks security findings. It reports on accounts but does not deploy rules to them." },
+    { "text": "AWS Firewall Manager", "correct": true, "why": "Firewall Manager sets WAF rules once and applies them across the organization's accounts and resources, including accounts and resources added later." },
+    { "text": "AWS WAF, configured separately in each account", "why": "This works today, but it is the manual work the team wants to avoid, and every new account stays unprotected until someone remembers it." }
+  ],
+  "rule": "Firewall rules across many accounts, applied automatically to new ones, is Firewall Manager."
+}
+```
+
+```exam-question
+{
+  "task": "2.2",
+  "stem": "Amazon GuardDuty reports that an IAM user's access key made API calls from a country where the company has no staff. The security analyst now needs to see what else that user did over the past weeks, and which resources it touched, to find out how the incident started. Which AWS service should the analyst use?",
+  "cues": ["what else that user did", "how the incident started"],
+  "options": [
+    { "text": "Amazon Detective", "correct": true, "why": "Detective links CloudTrail activity, network flows and GuardDuty findings into visualizations of up to a year of history, built for finding the root cause and scope of a finding." },
+    { "text": "Amazon GuardDuty", "why": "GuardDuty already did its job by raising the finding. Tracing everything the user did to find the cause is Detective's job." },
+    { "text": "Amazon Inspector", "why": "Inspector scans for software vulnerabilities. A misused access key is not a software flaw." },
+    { "text": "Amazon Macie", "why": "Macie finds sensitive data in Amazon S3. It does not trace what an IAM user did." }
+  ],
+  "rule": "GuardDuty raises the alarm; Detective finds out how it started."
+}
+```
+
+```exam-question
+{
+  "task": "2.2",
+  "stem": "A two-person startup has just launched its website on Amazon CloudFront. The founders ask what protection they have against common DDoS attacks, since they have not bought or configured any security service. What is true?",
+  "cues": ["common DDoS attacks", "have not bought or configured"],
+  "options": [
+    { "text": "They have none until they subscribe to AWS Shield Advanced.", "why": "Shield Advanced adds more, but basic DDoS protection does not depend on it. Every customer already has Shield Standard." },
+    { "text": "They have none until they write AWS WAF rules.", "why": "WAF filters requests by rules you choose, and it is billed for use. Protection against common network floods is already on without it." },
+    { "text": "Amazon GuardDuty blocks DDoS traffic as soon as it is turned on.", "why": "GuardDuty detects threats in account activity and blocks nothing. It is not a DDoS service." },
+    { "text": "AWS Shield Standard already protects them, automatically and at no additional charge.", "correct": true, "why": "Shield Standard protects every AWS customer against the most common network and transport layer DDoS attacks, and CloudFront at the edge benefits from it most." }
+  ],
+  "rule": "Shield Standard is automatic and free for everyone; Shield Advanced is the paid upgrade."
+}
+```
