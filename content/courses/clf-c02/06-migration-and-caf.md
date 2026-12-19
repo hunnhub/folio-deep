@@ -278,3 +278,52 @@ Database questions often come as Select TWO, pairing the two database tools.
 - Rehost changes nothing, replatform changes the platform under the code (such as a managed database), and refactor changes the design itself.
 - Migration Evaluator builds the business case, Application Discovery Service finds what you have, Migration Hub tracks progress, Application Migration Service moves servers, and DMS moves databases, with SCT converting the schema when the engines differ.
 - Database replication with DMS keeps the source database live during the copy, so the final switch takes minutes.
+
+## Check yourself
+
+Three questions, one at a time. The exam simulation under this lesson has twelve more.
+
+```exam-question
+{
+  "task": "1.3",
+  "stem": "A manufacturer publishes a yearly sustainability report. Its board expects the move to AWS to help lower the company's carbon footprint and make its reporting more transparent. Which business outcome of the AWS Cloud Adoption Framework (AWS CAF) does this match?",
+  "cues": ["sustainability report", "carbon footprint", "transparent"],
+  "options": [
+    { "text": "Increased revenue", "why": "Revenue comes from new products, customers and markets. The board's goal is environmental performance and transparent reporting." },
+    { "text": "Increased operational efficiency", "why": "Efficiency is about lower operating costs and higher productivity. Carbon and transparency point to a different outcome." },
+    { "text": "Reduced business risk", "why": "Risk falls through better reliability, performance and security. Nothing in the scenario is about risk." },
+    { "text": "Improved environmental, social, and governance (ESG) performance", "correct": true, "why": "Sustainability and corporate transparency are exactly what AWS describes under ESG performance." }
+  ],
+  "rule": "Sustainability, carbon or transparency in a CAF question means improved ESG performance."
+}
+```
+
+```exam-question
+{
+  "task": "1.3",
+  "stem": "During its migration assessment, a company finds an application that controls specialized machines on its factory floor. The machines have no equivalent in the cloud, so the company decides to keep the application in its own data center and look at it again in two years. Which migration strategy is this?",
+  "cues": ["no equivalent in the cloud", "keep the application", "look at it again"],
+  "options": [
+    { "text": "Retain", "correct": true, "why": "Keeping an application where it is, for now, because of a dependency such as specialized hardware, is retain. Revisiting it later is typical." },
+    { "text": "Retire", "why": "Retire switches the application off for good. This one is still needed to run the factory." },
+    { "text": "Rehost", "why": "Rehost moves the application to Amazon EC2. The company decided not to move it." },
+    { "text": "Relocate", "why": "Relocate moves a whole platform to the cloud unchanged. Nothing is being moved here." }
+  ],
+  "rule": "Still needed but staying put: retain. Not needed at all: retire."
+}
+```
+
+```exam-question
+{
+  "task": "1.3",
+  "stem": "Before it plans the order of its migration, a company needs a list of its on-premises servers, how much CPU and memory each one uses, and which servers communicate with each other. Which AWS service collects this information?",
+  "cues": ["list of its on-premises servers", "communicate with each other"],
+  "options": [
+    { "text": "AWS Migration Hub", "why": "Migration Hub is where discovered servers are shown and migrations are tracked. The collecting is done by Application Discovery Service." },
+    { "text": "AWS Application Discovery Service", "correct": true, "why": "It collects configuration, usage and network connection data from on-premises servers, so servers that talk to each other can be moved together." },
+    { "text": "Migration Evaluator", "why": "Migration Evaluator uses inventory data to build a business case with projected AWS costs. Mapping which servers talk to each other to plan the move is Discovery Service's job." },
+    { "text": "AWS Database Migration Service (AWS DMS)", "why": "DMS moves databases. It does not inventory servers or map their connections." }
+  ],
+  "rule": "Find what you have: Application Discovery Service. Price the move: Migration Evaluator. Track the move: Migration Hub."
+}
+```
