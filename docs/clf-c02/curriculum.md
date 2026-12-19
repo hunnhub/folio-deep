@@ -50,3 +50,35 @@ About two hours a day. Days 1 to 9 teach, days 10 to 12 are exam practice.
 | 10 | 37 | 40 Mock exam 1, then review every miss |
 | 11 | 38 | 41 Mock exam 2, then review every miss |
 | 12 | 39 | 42 Mock exam 3 in the morning, light review, early night |
+
+## Lessons
+
+Each brief: what it teaches, the task statements it covers, the services it must name, and the traps.
+
+### Part 0 · Start here
+
+#### 00 · The exam, decoded, and your 12-day plan
+Format, scoring (scaled, compensatory, unscored questions you cannot spot), domain weights as question counts, how AWS writes a question (scenario, requirement word, distractors), what is out of scope, the 2026 changes, the 12-day plan, and an optional safe practice account (Free plan since July 2025, MFA on root, a zero-spend budget). Visuals: exam-at-a-glance figure; two worked exam questions, one single answer and one "Select TWO".
+
+### Part 1 · Cloud concepts (Domain 1, 24%)
+
+#### 01 · Why the cloud exists
+AWS's definition (on-demand delivery of IT resources over the internet with pay-as-you-go pricing), the problem it solved (Amazon's own teams rebuilding infrastructure; S3 March 2006, EC2 August 2006), capacity planning on premises vs in the cloud, and the six advantages exactly as AWS names them. Tasks 1.1, 1.4. Visuals: definition figure, capacity lab, six-advantages cards. Trap: "economies of scale" vs "trade fixed for variable expense"; "speed and agility" vs "go global in minutes".
+
+#### 02 · IaaS, PaaS, SaaS, and where the cloud runs
+Service models by what you still manage, and deployment models: cloud, hybrid, on-premises (private cloud). Where Outposts and Direct Connect fit in hybrid. Tasks 3.1 (deployment models), 1.1. Visual: responsibility stack per model.
+
+#### 03 · High availability, elasticity and agility
+Scalability vs elasticity, vertical vs horizontal scaling, high availability vs fault tolerance vs disaster recovery, agility. These words decide many questions. Task 1.1. Visual: capacity lab reused with an auto scaling strategy.
+
+#### 04 · Cloud economics: where the money goes
+CapEx vs OpEx, fixed vs variable cost, the hidden costs of on premises (power, cooling, space, staff, refresh), TCO, BYOL vs license included, rightsizing, automation, economies of scale. Task 1.4. Visual: on-premises cost iceberg; rightsizing example.
+
+#### 05 · The Well-Architected Framework
+The six pillars (operational excellence, security, reliability, performance efficiency, cost optimization, sustainability), the design principles the exam quotes for each, how to tell pillars apart, and the Well-Architected Tool. Task 1.2. Visual: pillar cards with their trigger phrases.
+
+#### 06 · Moving to AWS: the CAF and the 7 Rs
+The Cloud Adoption Framework (six perspectives: business, people, governance, platform, security, operations; and its outcomes: reduced business risk, improved ESG performance, increased revenue, increased operational efficiency), the 7 migration strategies, and the migration services: Migration Hub, Application Discovery Service, Application Migration Service, DMS, SCT, Migration Evaluator. Task 1.3. Trap: rehost vs replatform vs refactor.
+
+#### 07 · Checkpoint: Cloud Concepts
+20 questions across Domain 1.
