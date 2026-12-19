@@ -97,3 +97,54 @@ AWS's own Secrets Manager guide sorts secrets this way; learn the table as one p
 | Access for an application running on AWS | An IAM role, never a stored access key | 11 |
 
 The fourth row is the trap. A database password is a secret but not an encryption key, so it doesn't go in KMS: AWS Secrets Manager stores it, hands it to your application at run time, and can change it on a schedule (lesson 12). The two are easy to confuse because Secrets Manager encrypts every secret with a KMS key.
+
+## How the exam asks it
+
+Most questions here describe a requirement and ask which encryption or service meets it. These words decide them:
+
+| The question says | The answer is | The trap |
+| --- | --- | --- |
+| "stored data", "on disk", "database storage", "backups" | Encryption at rest | TLS, which covers only the network |
+| "data moving between", "over the internet", "HTTPS", "public Wi-Fi" | Encryption in transit, with TLS | Encrypting the database |
+| "create and manage encryption keys", "integrated with S3 and EBS", "audit key usage" | AWS KMS | CloudHSM, which adds hardware to run |
+| "control the key policy", "rotate on its own schedule", "disable the key" | A customer managed key in KMS | An AWS managed key, which you can view but not change |
+| "dedicated HSM", "single-tenant", "the company manages the HSM" | AWS CloudHSM | KMS, a shared managed service |
+| "SSL/TLS certificate", "HTTPS on a load balancer", "renew automatically" | AWS Certificate Manager | KMS, which manages keys, not certificates |
+| "store a database password", "rotate API keys" | AWS Secrets Manager (lesson 12) | KMS, which holds encryption keys, not passwords |
+| "AWS never receives the data unencrypted" | Client-side encryption | Server-side encryption, which starts from plaintext |
+| "who is responsible for encrypting" | The customer | AWS, because the encryption features are AWS's |
+
+Here is the classic version. Three options are real security services; only one is dedicated hardware.
+
+```exam-question
+{
+  "task": "2.2",
+  "stem": "A bank is moving a payments application to AWS. Its regulator requires the encryption keys to be generated and stored in hardware security modules that are dedicated to the bank, with no other customer on the device, and administered by the bank's own security team. Which AWS service meets this requirement?",
+  "cues": ["dedicated to the bank", "no other customer on the device"],
+  "options": [
+    { "text": "AWS Key Management Service (AWS KMS) with customer managed keys", "why": "Tempting, because customer managed keys give the bank control of the key policy. But KMS runs on HSMs that AWS operates for all its customers, so the device is not dedicated to the bank." },
+    { "text": "AWS CloudHSM", "correct": true, "why": "CloudHSM gives the bank single-tenant HSMs in its own VPC. The bank's team creates the HSM users and the keys, and no AWS personnel can access them." },
+    { "text": "AWS Certificate Manager (ACM)", "why": "ACM provides and renews TLS certificates for encryption in transit. It is not a place to generate and hold the bank's encryption keys." },
+    { "text": "AWS Secrets Manager", "why": "Secrets Manager stores secrets such as database passwords and API keys. It encrypts them with KMS keys itself and offers no dedicated hardware." }
+  ],
+  "rule": "Dedicated, single-tenant HSMs that the customer administers are CloudHSM. Every other key requirement is KMS."
+}
+```
+
+Requirements often name both kinds of encryption at once, and the question comes as multiple response: one option for each.
+
+```exam-question
+{
+  "task": "2.2",
+  "stem": "A company is launching an online store on Amazon EC2 instances behind an Application Load Balancer. Orders will be kept in a new Amazon RDS database. A security policy requires customer data to be encrypted in transit between shoppers' browsers and the store, and at rest in the database. Which actions meet the policy?",
+  "cues": ["in transit between shoppers' browsers and the store", "at rest in the database"],
+  "options": [
+    { "text": "Request a public certificate in AWS Certificate Manager and use it for HTTPS on the load balancer.", "correct": true, "why": "This turns on TLS between the browsers and the load balancer, which is encryption in transit. ACM provides the certificate at no additional charge and renews it." },
+    { "text": "Store the database's master password in AWS Secrets Manager.", "why": "A good practice, but it protects the password, not the orders. Nothing in the database or on the network becomes encrypted." },
+    { "text": "Move the company's keys into AWS CloudHSM so that all data is encrypted automatically.", "why": "CloudHSM holds keys; it encrypts nothing on its own. Nothing in the policy asks for dedicated hardware either." },
+    { "text": "Create the RDS database with encryption turned on, using a key from AWS KMS.", "correct": true, "why": "RDS encryption protects the database storage, its backups and its snapshots at rest with a KMS key. It is chosen when the database is created." },
+    { "text": "Turn on AWS Shield for the load balancer.", "why": "Shield protects against distributed denial of service attacks (lesson 14). It encrypts no data, at rest or in transit." }
+  ],
+  "rule": "In transit means TLS, with a certificate from ACM. At rest means the storage encrypts with a KMS key. A policy that names both needs both."
+}
+```
