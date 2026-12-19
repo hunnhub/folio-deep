@@ -1,0 +1,82 @@
+<svg viewBox="0 0 960 548" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five controls split by a vertical line, AWS on the left and you on the right. Physical and environmental controls are inherited: AWS does all of it and you inherit it. Patch management, configuration management, and awareness and training are shared: AWS patches and configures its infrastructure and trains its employees, and you patch and configure your guest OS, databases and apps and train your employees. Zone security is customer-specific: only you do it.">
+  <defs>
+    <pattern id="f10c-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="1.4" fill="#d3c8b4" fill-opacity="0.5" />
+    </pattern>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="548" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="516" fill="url(#f10c-grid)" />
+  <rect x="16" y="16" width="928" height="516" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Title -->
+  <text x="40" y="60" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="3" fill="#26221c">THREE KINDS OF CONTROL</text>
+
+  <!-- Column heads -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" fill="#26221c" text-anchor="middle">
+    <text x="472" y="106">AWS does</text>
+    <text x="778" y="106">You do</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468" text-anchor="middle">
+    <text x="472" y="132">of the cloud</text>
+    <text x="778" y="132">in the cloud</text>
+  </g>
+
+  <!-- Control names, each with its kind -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">
+    <text x="40" y="176">Physical, environmental</text>
+    <text x="40" y="248">Patch management</text>
+    <text x="40" y="320">Configuration management</text>
+    <text x="40" y="392">Awareness and training</text>
+    <text x="40" y="464">Zone security</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">
+    <text x="40" y="200">inherited</text>
+    <text x="40" y="272">shared</text>
+    <text x="40" y="344">shared</text>
+    <text x="40" y="416">shared</text>
+    <text x="40" y="488">customer-specific</text>
+  </g>
+
+  <!-- AWS's half -->
+  <g fill="#e6eef3" stroke="#b9cddb" stroke-width="1.2">
+    <rect x="330" y="152" width="284" height="56" rx="6" />
+    <rect x="330" y="224" width="284" height="56" rx="6" />
+    <rect x="330" y="296" width="284" height="56" rx="6" />
+    <rect x="330" y="368" width="284" height="56" rx="6" />
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#345f7a" text-anchor="middle">
+    <text x="472" y="186">guards, power, cooling, fire</text>
+    <text x="472" y="258">patches its infrastructure</text>
+    <text x="472" y="330">configures its devices</text>
+    <text x="472" y="402">trains AWS employees</text>
+  </g>
+
+  <!-- Your half -->
+  <g fill="#f4e3dc" stroke="#9c3b27" stroke-width="1.5">
+    <rect x="636" y="224" width="284" height="56" rx="6" />
+    <rect x="636" y="296" width="284" height="56" rx="6" />
+    <rect x="636" y="368" width="284" height="56" rx="6" />
+    <rect x="636" y="440" width="284" height="56" rx="6" />
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#9c3b27" text-anchor="middle">
+    <text x="778" y="258">patch guest OS and apps</text>
+    <text x="778" y="330">guest OS, databases, apps</text>
+    <text x="778" y="402">train your employees</text>
+    <text x="778" y="474">keep data in secure zones</text>
+  </g>
+
+  <!-- Empty halves: nothing to do on that side -->
+  <g fill="none" stroke="#d3c8b4" stroke-width="1.5" stroke-dasharray="6 6">
+    <rect x="636" y="152" width="284" height="56" rx="6" />
+    <rect x="330" y="440" width="284" height="56" rx="6" />
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468" text-anchor="middle">
+    <text x="778" y="186">you inherit it</text>
+    <text x="472" y="474">nothing</text>
+  </g>
+
+  <!-- The line between the two sides -->
+  <line x1="625" y1="146" x2="625" y2="502" stroke="#9c3b27" stroke-width="3" stroke-linecap="round" />
+</svg>
