@@ -220,3 +220,52 @@ Economic questions often come as multiple response. Each correct option names on
 - AWS names six advantages: trade fixed for variable expense, economies of scale, stop guessing capacity, speed and agility, stop running data centers, and go global in minutes.
 - Variable expense is about paying per use; economies of scale is about AWS's size lowering the price per unit.
 - Agility is about time to get resources; going global is about distance to users.
+
+## Check yourself
+
+Three questions, one at a time. The exam simulation under this lesson has twelve more.
+
+```exam-question
+{
+  "task": "1.1",
+  "stem": "The engineers at a retail company spend most of their week replacing failed disks, upgrading power supplies and managing the cooling in the company's server room. Leadership wants them to build features for customers instead. Which advantage of the AWS Cloud matches this goal?",
+  "cues": ["replacing failed disks", "build features for customers instead"],
+  "options": [
+    { "text": "Trade fixed expense for variable expense", "why": "This is about the shape of the bill, paying per use instead of up front. The scenario is about where the engineers' time goes." },
+    { "text": "Stop guessing capacity", "why": "Nothing in the scenario is about uncertain demand or how many servers to buy." },
+    { "text": "Stop spending money running and maintaining data centers", "correct": true, "why": "Disks, power and cooling are data center chores. Handing them to AWS frees the engineers to work on what customers see." },
+    { "text": "Benefit from massive economies of scale", "why": "This is about lower prices from AWS's size. The goal here is freeing people, not cutting unit costs." }
+  ],
+  "rule": "When a scenario is about people's time going into hardware, power or cooling, the answer is stop spending money running and maintaining data centers."
+}
+```
+
+```exam-question
+{
+  "task": "1.1",
+  "stem": "A video streaming company based in Germany wants its app to start quickly for new customers in Brazil and Japan, without building data centers in those countries. Which advantage of the AWS Cloud does this describe?",
+  "cues": ["Brazil and Japan", "without building data centers"],
+  "options": [
+    { "text": "Increase speed and agility", "why": "Agility is about getting resources and trying ideas fast. Here the problem is distance to faraway customers." },
+    { "text": "Go global in minutes", "correct": true, "why": "Deploying in AWS Regions near Brazil and Japan puts the app close to those users, lowering latency, with no data center of your own." },
+    { "text": "Stop guessing capacity", "why": "The scenario doesn't mention uncertain demand or how many servers to buy." },
+    { "text": "Trade fixed expense for variable expense", "why": "Avoiding building data centers sounds like saving capital, but the goal stated is speed for users in other countries." }
+  ],
+  "rule": "Users in other countries plus speed or latency means go global in minutes."
+}
+```
+
+```exam-question
+{
+  "task": "1.4",
+  "stem": "A company runs a reporting job on Amazon EC2 instances for two hours every night, then stops the instances until the next night. How does pay-as-you-go pricing affect what the company pays for this compute?",
+  "cues": ["two hours every night", "stops the instances"],
+  "options": [
+    { "text": "It pays for about two hours of compute each night, because stopped instances are not billed for compute time.", "correct": true, "why": "You pay for compute while instances run. Stopping them stops the compute charge, though storage attached to them, such as their disks, is still billed." },
+    { "text": "It pays for 24 hours a day, because the instances exist all day.", "why": "A stopped instance is not charged for compute time. Paying around the clock is what owning servers looks like." },
+    { "text": "It pays the full price of the servers in the first month.", "why": "That describes buying hardware, a capital expense. On AWS nothing is bought up front unless you choose a commitment discount." },
+    { "text": "It must buy a one-year commitment before it can run instances.", "why": "On-Demand use needs no commitment. Commitments are optional discounts for steady usage, covered in lesson 32." }
+  ],
+  "rule": "Pay-as-you-go means you pay while a resource runs. Stop or delete it and that charge stops."
+}
+```
