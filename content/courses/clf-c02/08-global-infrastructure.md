@@ -59,3 +59,59 @@ None of this happens by itself for servers you run. An EC2 instance is launched 
 
 > [!WARNING]
 > "Highly available" on the exam means several Availability Zones. A second Region would also survive a zone failure, but it costs more and adds work, so when a question asks only for high availability, multi-AZ is the answer. Multi-Region answers different questions, which come next.
+
+## Choosing Regions: which one, and how many
+
+Every workload starts in one Region, so the first decision is which. AWS weighs four factors, and their order matters.
+
+![Choosing a Region with four filters, in order. Ten candidate Regions start at the top. Compliance, where the data may be stored, rules six out. Latency, closeness to most users, drops one more. Services, whether every needed service is offered, drops another. Price picks the cheaper of the last two, which becomes your Region.](/learn/clf-c02/08-choosing-a-region.svg)
+
+**Compliance** comes first because it is not negotiable. When a law, a regulator or a contract says data must stay in a country, every Region outside that country is out, however fast or cheap it is. **Data residency** is where data is physically stored; **data sovereignty** is the idea that data is governed by the laws of the country it is in. Either way, the answer is the Region you choose, because data stays in its Region unless you move it.
+
+**Latency** is next. Of the Regions left, pick one close to most of your users, since every request travels there and back.
+
+**Services and features** are third. Not every service, or every feature of a service, is offered in every Region, and new services often start in a few Regions first. AWS publishes a list of services by Region to check against.
+
+**Price** is last. The same resource costs different amounts in different Regions, because land, electricity, fiber and taxes do. Price breaks ties; it never overrides compliance.
+
+For the ticket startup the choice is quick. The contract points to Europe (Frankfurt), a Region in Germany that is also close to its users in Munich, and it offers every service the app needs.
+
+One Region with several zones covers most workloads. The exam guide names four reasons to add more:
+
+```concept-cards
+{
+  "title": "When to use more than one Region",
+  "cards": [
+    {
+      "tag": "Recover",
+      "name": "Disaster recovery",
+      "body": "Keep backups or a standby copy of the workload in a second Region, so it can be brought back if the whole primary Region, or the data in it, is lost.",
+      "cues": ["entire Region becomes unavailable", "recover in another Region", "regional disaster"],
+      "not": "High availability, which several zones in one Region already provide."
+    },
+    {
+      "tag": "Keep serving",
+      "name": "Business continuity",
+      "body": "Run the workload in two Regions at once, or keep the second one ready to take over, so the business keeps serving customers through a Region-wide outage.",
+      "cues": ["continue operating", "minimal interruption", "Region-wide outage"],
+      "not": "Multi-AZ, which survives a failed zone but not a failed Region."
+    },
+    {
+      "tag": "Be close",
+      "name": "Low latency for end users",
+      "body": "Run the application in Regions near users on other continents, so their requests do not cross the world and back.",
+      "cues": ["users on another continent", "reduce latency worldwide"],
+      "not": "Edge locations, which are enough when the slow part is content that can be cached."
+    },
+    {
+      "tag": "Obey the law",
+      "name": "Data sovereignty",
+      "body": "When each country you serve requires its data to stay inside it, keep each country's data in a Region in that country.",
+      "cues": ["data must remain in each country", "local data laws", "data residency"],
+      "not": "Encryption or edge locations, neither of which changes where data is stored."
+    }
+  ]
+}
+```
+
+Because Regions are isolated, a second Region is always your choice and your work: you decide what to copy there and how. It also costs more, which is why the exam reaches for it only when one of these four reasons is in the question.
