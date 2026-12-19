@@ -187,6 +187,265 @@
           ]
         }
       ]
+    },
+    {
+      "id": "d2",
+      "title": "Domain 2 · Security and Compliance",
+      "summary": "30% of the scored content, about 15 of the 50 scored questions. Who secures what, who can do what, and which service watches for which threat.",
+      "sections": [
+        {
+          "id": "task-2-1",
+          "title": "Task 2.1 · Understand the AWS shared responsibility model",
+          "summary": "Knowledge of: AWS shared responsibility model.",
+          "meta": "5 skills",
+          "items": [
+            {
+              "id": "t2-1-1",
+              "title": "Components of the shared responsibility model",
+              "detail": "Draw the line between security of the cloud and security in the cloud.",
+              "meta": "Lesson 10",
+              "href": "/learn/clf-c02/10-shared-responsibility",
+              "covers": []
+            },
+            {
+              "id": "t2-1-2",
+              "title": "The customer's responsibilities",
+              "detail": "List what is always yours: data, identities, configuration, encryption choices.",
+              "meta": "Lesson 10",
+              "href": "/learn/clf-c02/10-shared-responsibility",
+              "covers": []
+            },
+            {
+              "id": "t2-1-3",
+              "title": "AWS's responsibilities",
+              "detail": "List what is always AWS's: hardware, facilities, the global network, the virtualization layer.",
+              "meta": "Lesson 10",
+              "href": "/learn/clf-c02/10-shared-responsibility",
+              "covers": []
+            },
+            {
+              "id": "t2-1-4",
+              "title": "Shared responsibilities",
+              "detail": "Name the shared controls: patch management, configuration management, awareness and training.",
+              "meta": "Lesson 10",
+              "href": "/learn/clf-c02/10-shared-responsibility",
+              "covers": []
+            },
+            {
+              "id": "t2-1-5",
+              "title": "How the line moves with the service",
+              "detail": "Say who patches the OS for EC2, RDS and Lambda, and why.",
+              "meta": "Lesson 10",
+              "href": "/learn/clf-c02/10-shared-responsibility",
+              "covers": [
+                "Amazon EC2",
+                "Amazon RDS",
+                "AWS Lambda"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "task-2-2",
+          "title": "Task 2.2 · Understand AWS Cloud security, governance and compliance concepts",
+          "summary": "Knowledge of: Compliance and governance concepts; benefits of cloud security such as encryption; where to capture and locate security logs.",
+          "meta": "6 skills",
+          "items": [
+            {
+              "id": "t2-2-1",
+              "title": "Where to find AWS compliance information",
+              "detail": "Know that compliance reports and agreements come from AWS Artifact.",
+              "meta": "Lesson 16",
+              "href": "/learn/clf-c02/16-compliance-and-security-resources",
+              "covers": [
+                "AWS Artifact"
+              ]
+            },
+            {
+              "id": "t2-2-2",
+              "title": "Compliance needs across locations and industries",
+              "detail": "Explain why compliance depends on the Region and the industry.",
+              "meta": "Lesson 16",
+              "href": "/learn/clf-c02/16-compliance-and-security-resources",
+              "covers": [
+                "AWS compliance programs"
+              ]
+            },
+            {
+              "id": "t2-2-3",
+              "title": "How customers secure resources on AWS",
+              "detail": "Match each security service to what it protects or inspects.",
+              "meta": "Lesson 14",
+              "href": "/learn/clf-c02/14-threat-detection-and-protection",
+              "covers": [
+                "Amazon Inspector",
+                "AWS Security Hub",
+                "Amazon GuardDuty",
+                "AWS Shield"
+              ]
+            },
+            {
+              "id": "t2-2-4",
+              "title": "Encryption options",
+              "detail": "Tell encryption in transit from encryption at rest and name the services behind each.",
+              "meta": "Lesson 13",
+              "href": "/learn/clf-c02/13-encryption-and-secrets",
+              "covers": [
+                "AWS KMS",
+                "AWS CloudHSM",
+                "AWS Certificate Manager"
+              ]
+            },
+            {
+              "id": "t2-2-5",
+              "title": "Services for governance and compliance",
+              "detail": "Pick monitoring, auditing or reporting for a scenario.",
+              "meta": "Lesson 15",
+              "href": "/learn/clf-c02/15-logging-auditing-governance",
+              "covers": [
+                "Amazon CloudWatch",
+                "AWS CloudTrail",
+                "AWS Config",
+                "access reports"
+              ]
+            },
+            {
+              "id": "t2-2-6",
+              "title": "Compliance that varies by service",
+              "detail": "Know that each service has its own compliance scope.",
+              "meta": "Lesson 16",
+              "href": "/learn/clf-c02/16-compliance-and-security-resources",
+              "covers": []
+            }
+          ]
+        },
+        {
+          "id": "task-2-3",
+          "title": "Task 2.3 · Identify AWS access management capabilities",
+          "summary": "Knowledge of: IAM; protecting the root user; least privilege; AWS IAM Identity Center.",
+          "meta": "6 skills",
+          "items": [
+            {
+              "id": "t2-3-1",
+              "title": "Access keys, password policies and credential storage",
+              "detail": "Say where secrets belong and how passwords and keys are controlled.",
+              "meta": "Lesson 12",
+              "href": "/learn/clf-c02/12-root-mfa-and-identity-center",
+              "covers": [
+                "AWS Secrets Manager",
+                "AWS Systems Manager"
+              ]
+            },
+            {
+              "id": "t2-3-2",
+              "title": "Authentication methods",
+              "detail": "Name MFA, Identity Center sign-in and cross-account roles and when each is used.",
+              "meta": "Lesson 12",
+              "href": "/learn/clf-c02/12-root-mfa-and-identity-center",
+              "covers": [
+                "MFA",
+                "IAM Identity Center",
+                "cross-account IAM roles"
+              ]
+            },
+            {
+              "id": "t2-3-3",
+              "title": "Groups, users and policies under least privilege",
+              "detail": "Build access from groups and policies that grant only what is needed.",
+              "meta": "Lesson 11",
+              "href": "/learn/clf-c02/11-iam-essentials",
+              "covers": [
+                "users",
+                "groups",
+                "managed policies",
+                "custom policies"
+              ]
+            },
+            {
+              "id": "t2-3-4",
+              "title": "Tasks only the root user can perform",
+              "detail": "List the tasks that require the root user.",
+              "meta": "Lesson 12",
+              "href": "/learn/clf-c02/12-root-mfa-and-identity-center",
+              "covers": []
+            },
+            {
+              "id": "t2-3-5",
+              "title": "Protecting the root user",
+              "detail": "Know the steps that protect the root user.",
+              "meta": "Lesson 12",
+              "href": "/learn/clf-c02/12-root-mfa-and-identity-center",
+              "covers": [
+                "MFA",
+                "no access keys"
+              ]
+            },
+            {
+              "id": "t2-3-6",
+              "title": "Types of identity management",
+              "detail": "Explain federation and when it beats creating IAM users.",
+              "meta": "Lesson 12",
+              "href": "/learn/clf-c02/12-root-mfa-and-identity-center",
+              "covers": [
+                "federated identities"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "task-2-4",
+          "title": "Task 2.4 · Identify components and resources for security",
+          "summary": "Knowledge of: Security capabilities AWS provides; security documentation AWS provides.",
+          "meta": "4 skills",
+          "items": [
+            {
+              "id": "t2-4-1",
+              "title": "AWS security features and services",
+              "detail": "Tell WAF, Firewall Manager, Shield and GuardDuty apart.",
+              "meta": "Lesson 14",
+              "href": "/learn/clf-c02/14-threat-detection-and-protection",
+              "covers": [
+                "AWS WAF",
+                "AWS Firewall Manager",
+                "AWS Shield",
+                "Amazon GuardDuty"
+              ]
+            },
+            {
+              "id": "t2-4-2",
+              "title": "Third-party security products",
+              "detail": "Know that AWS Marketplace sells third-party security products.",
+              "meta": "Lesson 16",
+              "href": "/learn/clf-c02/16-compliance-and-security-resources",
+              "covers": [
+                "AWS Marketplace"
+              ]
+            },
+            {
+              "id": "t2-4-3",
+              "title": "Where AWS security information lives",
+              "detail": "Know where to read about security on AWS.",
+              "meta": "Lesson 16",
+              "href": "/learn/clf-c02/16-compliance-and-security-resources",
+              "covers": [
+                "AWS Knowledge Center",
+                "AWS Security Center",
+                "AWS Security Blog"
+              ]
+            },
+            {
+              "id": "t2-4-4",
+              "title": "Services that identify security issues",
+              "detail": "Know what Trusted Advisor's security checks flag.",
+              "meta": "Lesson 16",
+              "href": "/learn/clf-c02/16-compliance-and-security-resources",
+              "covers": [
+                "AWS Trusted Advisor"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
