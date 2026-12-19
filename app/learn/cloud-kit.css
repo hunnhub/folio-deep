@@ -1,0 +1,122 @@
+/*
+ * The cloud kit: blocks for the CLF-C02 guide (lib/lesson-blocks/cloud-kit).
+ * Same paper and frame as the visual kit, and colour only where it means
+ * something:
+ *
+ *   steel   demand served, a neutral component
+ *   ochre   paid for but unused (waste)
+ *   rust    wrong, turned away, a limit
+ *   green   correct, nothing lost
+ *   gold    the trigger words in a question
+ */
+
+.prose :where(.ck) {
+  --ck-steel: #3a6b8a;
+  --ck-ochre: #bf7034;
+  --ck-gold: #9a8638;
+  --ck-ok: #2f7e63;
+  --ck-ok-bg: #edf7f1;
+  --ck-ok-text: #225d49;
+  --ck-bad: #9c3b27;
+  --ck-bad-bg: #f8ece7;
+  --ck-panel: #f7f5ef;
+  --ck-card: #fdfcfa;
+  --ck-frame: #e4dfd4;
+  --ck-frame-strong: #d3cdc0;
+  --ck-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-theme="dark"] .prose :where(.ck) {
+  --ck-steel: #83b7d2;
+  --ck-ochre: #d8955c;
+  --ck-gold: #d1bb6d;
+  --ck-ok: #8fc3a5;
+  --ck-ok-bg: #16302a;
+  --ck-ok-text: #9ed7be;
+  --ck-bad: #e0875c;
+  --ck-bad-bg: #33211a;
+  --ck-panel: #1f1e1b;
+  --ck-card: #262522;
+  --ck-frame: #33312c;
+  --ck-frame-strong: #45423b;
+}
+
+.prose .ck :where(p, ol, ul, li, figure, table) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.prose .ck :where(ol, ul) {
+  padding-left: 0;
+  list-style: none;
+}
+
+.prose .ck :where(li) {
+  padding-left: 0;
+}
+
+.prose .ck :where(li)::marker {
+  content: none;
+}
+
+.prose .ck-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Wide blocks break out of the reading column, like the visual kit. */
+.prose .ck-cap,
+.prose .ck-cards {
+  position: relative;
+  width: min(58rem, calc(100vw - 2rem));
+  max-width: none;
+  margin: 2.4rem 50%;
+  overflow: hidden;
+  border: 1px solid var(--ck-frame);
+  border-radius: 14px;
+  background-color: var(--ck-panel);
+  transform: translateX(-50%);
+}
+
+.prose .ck__head {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0;
+  padding: 1rem 1.25rem 0.95rem;
+  border-bottom: 1px solid var(--ck-frame);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  letter-spacing: normal;
+  text-align: left;
+}
+
+.prose .ck__kind {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.prose .ck__title {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.prose .ck__intro {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
