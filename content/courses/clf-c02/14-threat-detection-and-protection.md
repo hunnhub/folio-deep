@@ -153,3 +153,57 @@ Here are all eight services, one card each. The "Exam says" line on every card h
   ]
 }
 ```
+
+## How the exam asks it
+
+Questions on this lesson describe a problem and offer security services that each answer some other question. These words decide them:
+
+| The question says | The answer is | The trap |
+| --- | --- | --- |
+| "DDoS", "flood of traffic", "stay available during an attack" | AWS Shield | AWS WAF, which filters requests by rules but is not the DDoS service |
+| "24/7 DDoS response team", "protection from scaling charges during an attack" | AWS Shield Advanced | Shield Standard, which has neither |
+| "SQL injection", "cross-site scripting", "block IP addresses or countries", "limit requests per IP" | AWS WAF | Shield, which absorbs floods but does not read what a request contains |
+| "manage firewall rules across many accounts", "AWS Organizations", "new accounts automatically" | AWS Firewall Manager | WAF or security groups set up one account at a time |
+| "malicious activity", "compromised credentials", "unusual API calls", "cryptocurrency mining" | Amazon GuardDuty | Inspector, which looks for weak software, not activity |
+| "investigate", "root cause", "what else did it touch" | Amazon Detective | GuardDuty, which raises the finding but is not the investigation tool |
+| "software vulnerabilities", "CVEs", "unintended network exposure", "scan EC2 instances or container images" | Amazon Inspector | GuardDuty, which watches behavior, not installed software |
+| "sensitive data", "personal data", "PII" in Amazon S3 | Amazon Macie | GuardDuty, which watches who uses a bucket, not what is in it |
+| "one view of security findings", "aggregate findings across accounts", "security standards such as CIS" | AWS Security Hub | Detective, which digs into one finding, or Trusted Advisor (lesson 16) |
+
+> [!TIP]
+> Two questions settle almost every item here. Where is the problem: traffic, activity, software or data? And what does the question want done with it: block it, detect it, investigate it, or see everything in one place?
+
+Here is the classic front-door trap. Two options sound protective; only one reads requests.
+
+```exam-question
+{
+  "task": "2.4",
+  "stem": "An online bookstore runs its website behind Amazon CloudFront and an Application Load Balancer. Its logs show requests that hide SQL statements in the search field, and the security team wants to block requests like these before they reach the application. Which AWS service should the team use?",
+  "cues": ["hide SQL statements", "block requests like these"],
+  "options": [
+    { "text": "AWS Shield Standard", "why": "Shield Standard absorbs floods of network traffic, and it is already on. It does not read what a single request contains, so an injection attempt passes it." },
+    { "text": "AWS WAF", "correct": true, "why": "WAF inspects each web request against rules, and SQL injection is one of its built-in rule types. Attached to CloudFront or the load balancer, it blocks matching requests before they reach the app." },
+    { "text": "Amazon GuardDuty", "why": "GuardDuty detects suspicious activity in account logs. It reports threats, but it does not sit in front of the website and it blocks nothing." },
+    { "text": "Amazon Inspector", "why": "Inspector scans servers, images and functions for vulnerable software. It might reveal the weakness the attacker is probing for, but it does not filter requests." }
+  ],
+  "rule": "Blocking web requests by what they contain (SQL injection, cross-site scripting, IP addresses, countries) is WAF. Absorbing a flood is Shield."
+}
+```
+
+Detection questions often come as multiple response, with each correct option looking at the same server from a different angle.
+
+```exam-question
+{
+  "task": "2.2",
+  "stem": "A company runs its application on Amazon EC2 instances. The security team has two requirements: be alerted if an instance starts communicating with domains associated with cryptocurrency mining, and get a list of the instances that run software with known vulnerabilities. Which AWS services meet these requirements?",
+  "cues": ["cryptocurrency mining", "software with known vulnerabilities"],
+  "options": [
+    { "text": "Amazon GuardDuty", "correct": true, "why": "Contact with cryptocurrency mining domains shows up in DNS and network logs, which GuardDuty reads and compares with threat intelligence. It is the threat detection service." },
+    { "text": "Amazon Macie", "why": "Macie finds sensitive data in Amazon S3. Neither requirement is about data in buckets." },
+    { "text": "Amazon Detective", "why": "Detective investigates the root cause of a finding after it is raised. It is not the service that raises the alert." },
+    { "text": "Amazon Inspector", "correct": true, "why": "Inspector discovers EC2 instances by itself and scans them for software vulnerabilities, listing every affected instance." },
+    { "text": "AWS WAF", "why": "WAF filters incoming web requests. An instance's outgoing traffic and its installed software are both outside its view." }
+  ],
+  "rule": "Suspicious behavior is GuardDuty; weak software is Inspector. Both can watch the same EC2 instance, from different angles."
+}
+```
