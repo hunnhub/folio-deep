@@ -107,3 +107,33 @@ A lot of business software is licensed: Microsoft Windows Server, Microsoft SQL 
 The choice turns on one question: does the company already own licenses it is allowed to bring? If it does, BYOL avoids paying twice for the same software. If it does not, or the workload is short-lived or changes size often, license included is simpler and needs no upfront purchase.
 
 The vendor's terms decide what can move. Some licenses may run only on a **Dedicated Host**, a physical EC2 server reserved for one customer; lesson 32 compares the dedicated options. To stay within the terms, **AWS License Manager** tracks how many licenses are in use against how many the company owns, and can block launches that would go over the limit.
+
+## Paying only for what you need
+
+Moving to AWS removes everything below the waterline. What remains is the bill, and two habits keep it small: run each resource at the right size, and run it only while it is needed.
+
+An **instance** is one virtual server on Amazon EC2. Instances come in sizes, each with a set amount of processor and memory, and a bigger size costs more per hour. **Rightsizing** is AWS's name for "matching instance types and sizes to your workload performance and capacity requirements at the lowest possible cost".
+
+Companies moving from their own data centers often copy their old server sizes, and those were bought for the peak with years of growth on top. The result is instances that sit mostly idle.
+
+![Rightsizing one instance. Before: 8 CPUs and 32 GB of memory, with the CPU never above 18% and memory never above 30%, for about $280 a month. After resizing to half the size, 4 CPUs and 16 GB: the CPU peaks at 36% and memory at 60%, for about $140 a month.](/learn/clf-c02/04-rightsizing.svg)
+
+The instance on the left never used more than 18% of its processor in a month. Half the size still leaves room at the busiest hour, and halves the bill. On premises the same discovery saves nothing, because the big server is already bought. On AWS you stop the instance, pick a smaller size and start it again, a change of minutes, and the lower price applies from then on. It works the other way too: an instance too small for its work moves up a size.
+
+Rightsizing is never finished, because workloads change. **AWS Compute Optimizer** does the watching: it studies how your instances are actually used and recommends sizes, marking each one as over-provisioned, under-provisioned or optimized. AWS Cost Explorer, covered in lesson 34, makes similar recommendations.
+
+The second habit is to stop paying for hours nobody uses. People forget to switch things off; schedules don't.
+
+![One test environment over one week. Always on, it is billed for all 168 hours although it is used only in weekday office hours. Scheduled to switch off at night and at weekends, it is billed for 60 hours, about 36% of the week, for the same use.](/learn/clf-c02/04-office-hours.svg)
+
+A test environment that runs all week is billed for 168 hours. Switched off automatically outside office hours, 8:00 to 20:00 on weekdays, it is billed for 60: about 36% of the cost for exactly the same testing. On premises the same switch saves almost nothing, since the server is bought and the room is cooled either way.
+
+Automation saves money in more places than a schedule:
+
+- **Infrastructure as code.** With AWS CloudFormation you describe servers, networks and databases in a template file, and AWS builds them the same way every time. A whole environment can be created for a test and deleted afterwards, so nothing forgotten keeps running. Lesson 09 covers it.
+- **Fewer mistakes.** A template repeats the same steps exactly. Manual setups drift, and every outage and every hour spent fixing one costs money.
+- **Scaling.** AWS Auto Scaling adds capacity when demand rises and removes it when demand falls, so the bill follows traffic without anyone watching. Lesson 19 covers the service.
+- **Managed services.** In a managed service AWS runs the routine operations. With Amazon RDS, for example, AWS sets up the database, patches it and takes backups, work your staff would otherwise do by hand. That is the staff line in the TCO table getting smaller.
+
+> [!WARNING]
+> Rightsize before you commit. A discount for committing to an instance for years is a discount on whatever size you commit to, so committing to an oversized instance locks the waste in.
