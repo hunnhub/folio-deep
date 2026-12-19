@@ -46,3 +46,45 @@ Your result is a **scaled score** between 100 and 1,000, and 700 passes. Scaled 
 The scoring is **compensatory**: there is no minimum per domain, only one overall score. A weak spot in billing can be paid for with strength in security. Look at the domain split in the picture again, though. Security and Technology together are 64% of the scored questions, so that is where an hour of study buys the most points.
 
 A wrong answer and a blank one score the same: zero. There is no penalty for guessing, so never leave a question unanswered, even with ten seconds left.
+
+## How AWS writes a question
+
+Almost every question has the same three parts:
+
+1. **A scenario.** "A company runs a website on Amazon EC2..." This tells you the situation, and usually contains one or two words that point straight at the answer. This guide calls them **trigger words**.
+2. **The requirement.** "Which service should the company use?" Watch for qualifiers in capitals: **MOST** cost-effective, **LEAST** operational overhead, **MOST** secure. They decide between two answers that would both work.
+3. **Distractors.** The wrong options are real AWS services or real cloud ideas that sit near the right one. They are wrong for this scenario, not wrong in general. That is why memorizing service names isn't enough: you need to know what each one does *not* do.
+
+Try one now. You haven't studied these services yet, so read the explanations as a preview of how every question in this guide is debriefed. After you answer, notice which words in the question light up.
+
+```exam-question
+{
+  "task": "2.2",
+  "stem": "A company runs its website on Amazon EC2 instances. The operations team wants to receive an email when the average CPU utilization of the instances goes above 80%. Which AWS service should the team use?",
+  "cues": ["CPU utilization", "goes above 80%"],
+  "options": [
+    { "text": "AWS CloudTrail", "why": "CloudTrail records who called which AWS API and when, like an audit log of actions. It does not watch performance numbers such as CPU." },
+    { "text": "Amazon CloudWatch", "correct": true, "why": "CloudWatch collects metrics such as CPU utilization, and a CloudWatch alarm fires when a metric crosses a threshold. The alarm can send the email through Amazon SNS." },
+    { "text": "AWS Config", "why": "Config records how your resources are configured and how that changes over time. A CPU spike is not a configuration change." },
+    { "text": "AWS Trusted Advisor", "why": "Trusted Advisor checks your account against best practices, for example flagging idle instances. It does not alert on a live metric crossing a threshold." }
+  ],
+  "rule": "A number crossing a threshold is CloudWatch. Who did what is CloudTrail. What a resource's settings were is Config. This trio appears on almost every exam."
+}
+```
+
+Multiple-response questions work the same way, with one extra trap: two options can each be half true. Pick the two that are fully true for the scenario.
+
+```exam-question
+{
+  "task": "1.1",
+  "stem": "A company is moving its applications from its own data center to the AWS Cloud. Which benefits will the company gain from the move?",
+  "options": [
+    { "text": "The company no longer needs to secure its applications and data.", "why": "AWS secures the data centers, hardware and network. Securing what you put in the cloud, your data, users and settings, stays your job. Lesson 10 draws this line exactly." },
+    { "text": "The company pays only for the compute capacity it actually uses.", "correct": true, "why": "Pay-as-you-go pricing replaces buying servers up front. AWS calls this trading fixed expense for variable expense." },
+    { "text": "The company can run its applications in other parts of the world within minutes.", "correct": true, "why": "AWS has Regions around the world, so deploying close to new customers takes minutes instead of building a data center. AWS calls this going global in minutes." },
+    { "text": "AWS creates and manages the company's users and their permissions.", "why": "AWS provides the tools, such as IAM, but deciding who can do what is always the customer's responsibility." },
+    { "text": "The company's monthly bill will be the same every month.", "why": "It is the opposite. With pay-as-you-go pricing the bill follows usage, so it changes from month to month." }
+  ],
+  "rule": "Moving to AWS hands the data center work to AWS. It never hands over the security of your data and access, so any option claiming AWS secures everything for you is wrong."
+}
+```
