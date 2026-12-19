@@ -1,0 +1,76 @@
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How AWS decides one request, in three steps. A request arrives, and its starting answer is deny. First, does any policy have a Deny that matches? If yes, the request is denied, because an explicit Deny always wins, for example s3:DeleteObject. If no, does any policy have an Allow that matches? If yes, a matching Allow grants it, for example s3:GetObject from the office. If no, it is denied by default, because nothing allowed it, for example s3:ListBucket. Explicit deny means a policy says Deny; implicit deny means no policy says Allow.">
+  <defs>
+    <marker id="f11e-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="560" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="528" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Title -->
+  <text x="40" y="56" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="3" fill="#26221c">HOW AWS DECIDES ONE REQUEST</text>
+
+  <!-- Step boxes -->
+  <g fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2">
+    <rect x="40" y="76" width="360" height="76" rx="10" />
+    <rect x="40" y="190" width="360" height="76" rx="10" />
+    <rect x="40" y="304" width="360" height="76" rx="10" />
+  </g>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">
+    <text x="60" y="108">A request arrives</text>
+    <text x="60" y="222">1. Does a Deny match?</text>
+    <text x="60" y="336">2. Does an Allow match?</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">
+    <text x="60" y="136">starting answer: deny</text>
+    <text x="60" y="250">checked first, in every policy</text>
+    <text x="60" y="364">identity or resource policy</text>
+  </g>
+
+  <!-- Vertical arrows: no -->
+  <g stroke="#26221c" stroke-width="2" marker-end="url(#f11e-arrow)">
+    <line x1="220" y1="154" x2="220" y2="186" />
+    <line x1="220" y1="268" x2="220" y2="300" />
+    <line x1="220" y1="382" x2="220" y2="414" />
+  </g>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">
+    <text x="234" y="290">no</text>
+    <text x="234" y="404">no</text>
+  </g>
+
+  <!-- Horizontal arrows: yes -->
+  <g stroke="#26221c" stroke-width="2" marker-end="url(#f11e-arrow)">
+    <line x1="402" y1="228" x2="536" y2="228" />
+    <line x1="402" y1="342" x2="536" y2="342" />
+  </g>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c" text-anchor="middle">
+    <text x="469" y="218">yes</text>
+    <text x="469" y="332">yes</text>
+  </g>
+
+  <!-- Outcome: explicit deny -->
+  <rect x="540" y="176" width="380" height="104" rx="10" fill="#f4e3dc" stroke="#9c3b27" stroke-width="2" />
+  <text x="560" y="210" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#9c3b27">DENIED</text>
+  <text x="560" y="240" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">an explicit Deny always wins</text>
+  <text x="560" y="268" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">e.g. s3:DeleteObject</text>
+
+  <!-- Outcome: allowed -->
+  <rect x="540" y="296" width="380" height="104" rx="10" fill="#e3f0ea" stroke="#2f7e63" stroke-width="2" />
+  <text x="560" y="330" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#2f7e63">ALLOWED</text>
+  <text x="560" y="360" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">a matching Allow grants it</text>
+  <text x="560" y="388" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">e.g. s3:GetObject from the office</text>
+
+  <!-- Outcome: implicit deny -->
+  <rect x="40" y="418" width="360" height="104" rx="10" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="60" y="452" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">DENIED</text>
+  <text x="60" y="482" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">nothing allowed it</text>
+  <text x="60" y="510" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">e.g. s3:ListBucket</text>
+
+  <!-- Definitions -->
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">
+    <text x="540" y="466"><tspan font-family="ui-monospace, 'SF Mono', Menlo, monospace" fill="#9c3b27">explicit deny:</tspan> a policy says Deny</text>
+    <text x="540" y="498"><tspan font-family="ui-monospace, 'SF Mono', Menlo, monospace">implicit deny:</tspan> no policy says Allow</text>
+  </g>
+</svg>
