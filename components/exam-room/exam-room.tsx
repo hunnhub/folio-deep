@@ -27,12 +27,16 @@ import { ExerciseQuestionCard } from "@/components/exercises/exercise-question-c
 import {
   answerIsReady,
   scoreExercise,
+  scoreQuestion,
 } from "@/components/exercises/exercise-utils";
 import { useExerciseAttempts } from "@/components/exercises/use-exercise-attempts";
+import { recordExamAnswers, recordMisses } from "@/components/review/study-store";
+import { examQuestionId } from "@/lib/question-ids";
 import { ExamReport } from "./exam-report";
 import {
   COUNT_WORDS,
   LETTERS,
+  domainOf,
   examVariants,
   formatClock,
   isResult,
@@ -238,6 +242,24 @@ export function ExamRoom({
       passed: score.percent >= exercise.passingScorePercent,
       flaggedCount: from.flagged.length,
     });
+    // Feed the review page: every answered question goes to the readiness
+    // ledger, and every wrong one to the mistake bank. Blanks go to neither.
+    const answered = variant.questions.filter((q) => answerIsReady(q, from.answers[q.id]));
+    const marked = answered.map((q) => ({
+      q,
+      id: examQuestionId(exercise.lessonSlug, variant.id, q.id),
+      ok: scoreQuestion(q, from.answers[q.id]).correct,
+    }));
+    recordExamAnswers(
+      exercise.courseSlug,
+      marked.map(({ q, id, ok }) => ({ id, lesson: exercise.lessonSlug, ...domainOf(q), ok })),
+    );
+    recordMisses(
+      exercise.courseSlug,
+      marked
+        .filter((m) => !m.ok)
+        .map((m) => ({ id: m.id, lesson: exercise.lessonSlug, from: "exam" as const })),
+    );
     writeStored(rKey, done);
     removeStored(sKey);
     setConfirmEnd(false);
@@ -429,6 +451,7 @@ export function ExamRoom({
         onRetake={() => begin(result.variantId)}
         questions={variantFor(result.variantId).questions}
         result={result}
+        reviewHref={`/learn/${exercise.courseSlug}/review`}
         room={room}
         variantTitle={
           variants.length > 1 ? variantFor(result.variantId).title : undefined
