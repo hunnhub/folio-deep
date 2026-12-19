@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { gradeStoredCard, type StoredCard } from "@/lib/srs";
+import { gradeStoredCard, type ReviewGrade, type StoredCard } from "@/lib/srs";
 
 /**
  * What an exam-prep guide remembers about the reader, on this device only:
@@ -134,6 +134,15 @@ function settle(card: StoredCard, now: Date): StoredCard {
     : card;
 }
 
+export function isDueNow(entry: MistakeEntry, now: Date = new Date()): boolean {
+  return new Date(entry.card.due).getTime() <= now.getTime();
+}
+
+/** Recalled on at least two different days in a row: out of short-term learning. */
+export function isLearned(entry: MistakeEntry): boolean {
+  return entry.card.state === 2;
+}
+
 /* ── Writes ─────────────────────────────────────────────────────────────── */
 
 export type Miss = { id: string; lesson: string; from: "lesson" | "exam" };
@@ -161,5 +170,40 @@ export function recordMisses(
           card,
         };
   }
+  save(key, { v: 1, entries });
+}
+
+/** One answer in a review session. */
+export function recordReview(
+  course: string,
+  id: string,
+  grade: ReviewGrade,
+  now: Date = new Date(),
+) {
+  const key = bankKey(course);
+  const bank = read(key, isBank, EMPTY_BANK);
+  const entry = bank.entries[id];
+  if (!entry) return;
+  const card = settle(gradeStoredCard(entry.card, grade, now), now);
+  save(key, {
+    v: 1,
+    entries: {
+      ...bank.entries,
+      [id]: {
+        ...entry,
+        card,
+        misses: entry.misses + (grade === "again" ? 1 : 0),
+      },
+    },
+  });
+}
+
+/** Drop questions that no longer exist (rewritten or removed from a lesson). */
+export function forgetQuestions(course: string, ids: string[]) {
+  if (ids.length === 0) return;
+  const key = bankKey(course);
+  const bank = read(key, isBank, EMPTY_BANK);
+  const entries = { ...bank.entries };
+  ids.forEach((id) => delete entries[id]);
   save(key, { v: 1, entries });
 }
