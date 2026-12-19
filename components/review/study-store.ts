@@ -9,8 +9,11 @@ import { gradeStoredCard, type ReviewGrade, type StoredCard } from "@/lib/srs";
  *   mistake-bank:<course>  every question they got wrong, in a lesson or an
  *                          exam simulation, with its spaced-review schedule
  *                          (ts-fsrs, through lib/srs, like the vocabulary deck)
+ *   exam-ledger:<course>   their latest answer to every exam-simulation
+ *                          question, with its domain and task, for the
+ *                          readiness meter
  *
- * It is read with useSyncExternalStore and written through `save`, which
+ * Both are read with useSyncExternalStore and written through `save`, which
  * tells every open view (and other tabs, via the storage event) to re-read.
  */
 
@@ -25,10 +28,25 @@ export type MistakeEntry = {
 
 export type MistakeBank = { v: 1; entries: Record<string, MistakeEntry> };
 
+export type LedgerItem = {
+  lesson: string;
+  domain: string;
+  task: string;
+  /** The latest answer was right. Blank answers are not recorded. */
+  ok: boolean;
+  at: string;
+  /** How many simulations have asked it. */
+  seen: number;
+};
+
+export type ExamLedger = { v: 1; items: Record<string, LedgerItem> };
+
 const EVENT = "study-store";
 const EMPTY_BANK: MistakeBank = { v: 1, entries: {} };
+const EMPTY_LEDGER: ExamLedger = { v: 1, items: {} };
 
 export const bankKey = (course: string) => `mistake-bank:${course}`;
+export const ledgerKey = (course: string) => `exam-ledger:${course}`;
 
 const cache = new Map<string, { raw: string | null; value: unknown }>();
 
@@ -38,6 +56,15 @@ function isBank(value: unknown): value is MistakeBank {
     typeof value === "object" &&
     (value as MistakeBank).v === 1 &&
     typeof (value as MistakeBank).entries === "object",
+  );
+}
+
+function isLedger(value: unknown): value is ExamLedger {
+  return Boolean(
+    value &&
+    typeof value === "object" &&
+    (value as ExamLedger).v === 1 &&
+    typeof (value as ExamLedger).items === "object",
   );
 }
 
@@ -92,6 +119,15 @@ export function useMistakeBank(course: string): MistakeBank | null {
   return useSyncExternalStore(
     (onChange) => subscribe(key, onChange),
     () => read(key, isBank, EMPTY_BANK),
+    () => null,
+  );
+}
+
+export function useExamLedger(course: string): ExamLedger | null {
+  const key = ledgerKey(course);
+  return useSyncExternalStore(
+    (onChange) => subscribe(key, onChange),
+    () => read(key, isLedger, EMPTY_LEDGER),
     () => null,
   );
 }
@@ -206,4 +242,35 @@ export function forgetQuestions(course: string, ids: string[]) {
   const entries = { ...bank.entries };
   ids.forEach((id) => delete entries[id]);
   save(key, { v: 1, entries });
+}
+
+export type LedgerAnswer = {
+  id: string;
+  lesson: string;
+  domain: string;
+  task: string;
+  ok: boolean;
+};
+
+/** The answers of one finished exam simulation; blanks are left out. */
+export function recordExamAnswers(
+  course: string,
+  answers: LedgerAnswer[],
+  now: Date = new Date(),
+) {
+  if (answers.length === 0) return;
+  const key = ledgerKey(course);
+  const ledger = read(key, isLedger, EMPTY_LEDGER);
+  const items = { ...ledger.items };
+  for (const answer of answers) {
+    items[answer.id] = {
+      lesson: answer.lesson,
+      domain: answer.domain,
+      task: answer.task,
+      ok: answer.ok,
+      at: now.toISOString(),
+      seen: (items[answer.id]?.seen ?? 0) + 1,
+    };
+  }
+  save(key, { v: 1, items });
 }
