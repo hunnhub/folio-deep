@@ -120,3 +120,357 @@
   font-size: 0.9rem;
   line-height: 1.5;
 }
+
+/* ------------------------------------------------------ exam-style question */
+
+.prose .ck-q {
+  position: relative;
+  margin: 2rem 0;
+  border: 1px solid var(--ck-frame-strong);
+  border-radius: 12px;
+  background-color: var(--ck-panel);
+  padding: 1.05rem 1.1rem 1.1rem;
+}
+
+.prose .ck-q__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+
+.prose .ck-q__kind {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 680;
+}
+
+.prose .ck-q__task {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+}
+
+.prose .ck-q__stem {
+  margin-top: 0.55rem;
+  color: var(--ink);
+  font-size: 1.01rem;
+  font-weight: 520;
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+
+.prose .ck-q__cue {
+  border-radius: 3px;
+  background-color: transparent;
+  color: inherit;
+  padding: 0 0.1em;
+  margin: 0 -0.1em;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.prose .ck-q[data-ck-state="done"] .ck-q__cue {
+  background-color: color-mix(in srgb, var(--ck-gold) 20%, transparent);
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--ck-gold) 70%, transparent);
+}
+
+.prose .ck-q__choose {
+  margin-top: 0.45rem;
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 680;
+}
+
+.prose .ck-q__options {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.prose .ck-q__item {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.prose .ck-q__option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--ck-frame);
+  border-radius: 9px;
+  background-color: var(--ck-card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.97rem;
+  line-height: 1.42;
+  padding: 0.66rem 0.78rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    color 0.18s ease, opacity 0.18s ease, transform 0.18s ease;
+}
+
+.prose .ck-q[data-ck-state="open"] .ck-q__option:hover {
+  border-color: var(--ck-frame-strong);
+  transform: translateY(-1px);
+}
+
+.prose .ck-q__option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.prose .ck-q__letter {
+  display: grid;
+  width: 1.55rem;
+  height: 1.55rem;
+  place-items: center;
+  border: 1px solid var(--ck-frame-strong);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+/* Multiple response shows square letters, the way the exam's checkboxes look. */
+.prose .ck-q:not([data-ck-choose="1"]) .ck-q__letter {
+  border-radius: 5px;
+}
+
+.prose .ck-q__text {
+  min-width: 0;
+  padding-top: 0.06rem;
+}
+
+.prose .ck-q__mark {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.2rem;
+}
+
+.prose .ck-q[data-ck-state="open"] .ck-q__option[aria-pressed="true"] {
+  border-color: var(--ink);
+  background-color: color-mix(in srgb, var(--surface) 70%, var(--ck-card));
+}
+
+.prose .ck-q[data-ck-state="open"] .ck-q__option[aria-pressed="true"] .ck-q__letter {
+  border-color: var(--ink);
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.prose .ck-q[data-ck-state="done"] .ck-q__option {
+  cursor: default;
+  opacity: 0.66;
+}
+
+.prose .ck-q[data-ck-state="done"] .ck-q__option[data-ck-correct="true"] {
+  border-color: var(--ck-ok);
+  background-color: var(--ck-ok-bg);
+  color: var(--ck-ok-text);
+  opacity: 1;
+}
+
+.prose .ck-q[data-ck-state="done"] .ck-q__option[data-ck-correct="true"] .ck-q__letter {
+  border-color: var(--ck-ok);
+  background-color: var(--ck-ok);
+  color: var(--ck-card);
+}
+
+.prose .ck-q[data-ck-state="done"] .ck-q__option[aria-pressed="true"][data-ck-correct="false"] {
+  border-color: var(--ck-bad);
+  background-color: var(--ck-bad-bg);
+  color: var(--ck-bad);
+  opacity: 1;
+}
+
+.prose .ck-q[data-ck-state="done"] .ck-q__option[aria-pressed="true"][data-ck-correct="false"] .ck-q__letter {
+  border-color: var(--ck-bad);
+  background-color: var(--ck-bad);
+  color: var(--ck-card);
+}
+
+.prose .ck-q[data-ck-state="done"] .ck-q__option[data-ck-correct="true"] .ck-q__mark,
+.prose .ck-q[data-ck-state="done"] .ck-q__option[aria-pressed="true"] .ck-q__mark {
+  background-color: currentColor;
+  mask: var(--ck-mark) center / contain no-repeat;
+}
+
+.prose .ck-q__option[data-ck-correct="true"] {
+  --ck-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.prose .ck-q__option[data-ck-correct="false"] {
+  --ck-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.prose .ck-q__why {
+  margin-left: 2.95rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.prose .ck-q__verdict {
+  font-weight: 700;
+}
+
+.prose .ck-q__option[data-ck-correct="true"] + .ck-q__why .ck-q__verdict {
+  color: var(--ck-ok);
+}
+
+.prose .ck-q__option[data-ck-correct="false"] + .ck-q__why .ck-q__verdict {
+  color: var(--ck-bad);
+}
+
+.prose .ck-q[data-ck-state="done"] .ck-q__why {
+  animation: ck-rise 0.35s var(--ck-ease) both;
+}
+
+.prose .ck-q__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  margin-top: 0.85rem;
+}
+
+.prose .ck-q__actions:has(.ck-q__status:empty):not(:has(.ck-q__check)) {
+  display: none;
+}
+
+.prose .ck-q__check,
+.prose .ck-q__retry {
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background-color: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 640;
+  line-height: 1.2;
+  padding: 0.48rem 0.95rem;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.prose .ck-q__check:disabled {
+  cursor: default;
+  opacity: 0.38;
+}
+
+.prose .ck-q__retry {
+  justify-self: start;
+  border-color: var(--ck-frame-strong);
+  background-color: transparent;
+  color: var(--ink);
+}
+
+.prose .ck-q__retry:hover {
+  border-color: var(--ink);
+}
+
+.prose .ck-q__status {
+  font-size: 0.92rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.prose .ck-q[data-ck-result="right"] .ck-q__status {
+  color: var(--ck-ok);
+}
+
+.prose .ck-q[data-ck-result="wrong"] .ck-q__status {
+  color: var(--ck-bad);
+}
+
+.prose .ck-q__after {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+  border-top: 1px solid var(--ck-frame);
+  padding-top: 0.85rem;
+}
+
+.prose .ck-q__after-label,
+.prose .ck-card__label {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prose .ck-q__cues,
+.prose .ck-card__cues {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.prose .ck-q__cues .ck-q__after-label,
+.prose .ck-card__cues .ck-card__label {
+  flex-basis: 100%;
+  margin-bottom: 0;
+}
+
+.prose .ck-q__chip,
+.prose .ck-card__chip {
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--ck-gold) 16%, transparent);
+  color: color-mix(in srgb, var(--ck-gold) 55%, var(--ink));
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 0.18rem 0.6rem;
+}
+
+.prose .ck-q__rule {
+  color: var(--ink);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+/* Before answering, reasons and the debrief stay out of sight. */
+@media (scripting: enabled) {
+  .prose .ck-q:not([data-ck-state="done"]) .ck-q__why,
+  .prose .ck-q:not([data-ck-state="done"]) .ck-q__after {
+    display: none;
+  }
+}
+
+.prose .ck-q[data-ck-pop] {
+  animation: ck-pop 0.7s var(--ck-ease);
+}
+
+@keyframes ck-pop {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ck-ok) 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--ck-ok) 0%, transparent);
+  }
+}
+
+@keyframes ck-rise {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
