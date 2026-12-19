@@ -403,11 +403,16 @@ function AnswerItem({
   );
 }
 
-function ScoreDial({
+export function ScoreDial({
+  display,
+  label = "score",
   pass,
   passed,
   percent,
 }: {
+  /** Shown in the middle instead of the percent, e.g. when there is no score yet. */
+  display?: string;
+  label?: string;
   pass: number;
   passed: boolean;
   percent: number;
@@ -436,8 +441,8 @@ function ScoreDial({
         />
       </svg>
       <p className="er-dial__value">
-        <b>{percent}%</b>
-        <span>score</span>
+        <b>{display ?? `${percent}%`}</b>
+        <span>{label}</span>
       </p>
     </div>
   );
