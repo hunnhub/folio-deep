@@ -86,3 +86,21 @@ Every concept lesson has `content/courses/clf-c02/exercises/<lesson-slug>.json`,
 - Write questions the way AWS does: a short scenario (a company, a requirement, a constraint), one requirement word that decides it ("most cost-effective", "least operational overhead", "highly available"), and distractors that are real AWS things which fail that requirement. No trivia, no "which is NOT", no "all of the above".
 - The correct option's `feedback` starts with "Correct." and says why; every wrong option's `feedback` says why it fails this scenario.
 - Do not reuse a question from the lesson.
+
+## Checkpoints
+
+A checkpoint (07, 17, 31, 36) is a short page whose weight is its 20-question practice set on one domain. The page says what the checkpoint covers (a table of the domain's task statements and the lessons that teach them), how to sit it (in one go, in the exam room, 28 minutes), and what to do with the result: 80% or more means move on; below that, read the report's explanations, then clear the mistake bank before the next day's lessons. No IDEA callout or closing sections are required. Questions are spread across the domain's tasks roughly by how many skills each task lists, and every `skill` is a task from that domain. They are new questions, never copies from the lessons or their practice sets.
+
+## The checker
+
+Run it on your lesson until it prints OK:
+
+```
+node --import ./scripts/ts-loader.mjs scripts/check-clf-lessons.mjs content/courses/clf-c02/<slug>.md
+```
+
+It validates the blocks, the shape, the deck, the figures, the links, the practice set, the dashes and the word budget.
+
+## Boundaries
+
+Write only your own files: the lesson, its practice set and its figures. Never edit shared code, `meta.json`, `checklist.json`, `curriculum.md` or another lesson. No git commands, no dev server, no browser, nothing installed or downloaded.
