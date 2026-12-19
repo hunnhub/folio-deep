@@ -103,3 +103,54 @@ A **VPN** (virtual private network) is an encrypted tunnel through a public netw
 **AWS Outposts** puts AWS's own racks or servers in your building. AWS describes it as a fully managed service that extends its infrastructure, services, APIs and tools to your site. AWS owns the hardware and operates, monitors and manages it as part of an AWS Region; you provide the space, power and network. You launch EC2 instances on it with the same console and APIs as in the cloud. Choose it when something must run on site, for very low latency to local equipment, for local data processing, or for data that must stay in the building, and you still want it to work like AWS.
 
 An Outpost sits in your building, but the deployment is hybrid, not on premises: the hardware is AWS's, run by AWS, and connected back to its Region. Lesson 08 places Outposts among AWS's other infrastructure, and lesson 25 covers the network options in more depth.
+
+## How the exam asks it
+
+Questions on this lesson describe a requirement and ask for a service model, a deployment model or a hybrid service. These words decide them:
+
+| The question says | The answer is | The trap |
+| --- | --- | --- |
+| "control of the operating system", "install custom software on the server" | IaaS, such as Amazon EC2 | PaaS sounds easier, but it hides the operating system |
+| "just deploy the code", "without managing servers or scaling" | PaaS, such as AWS Elastic Beanstalk | EC2 leaves the operating system and scaling to you |
+| "ready-to-use application", "no code or infrastructure to manage" | SaaS | PaaS still needs your own code |
+| "least operational overhead" | The option highest up the stack that still fits | Picking the option with the most control |
+| "all parts run in AWS", "no data center of its own" | Cloud deployment | Calling a VPC a private cloud |
+| "connect the data center to AWS", "some systems stay on site" | Hybrid deployment | Calling it on premises because part stays local |
+| "virtualization in its own data center", "dedicated resources" | On premises (private cloud) | Amazon VPC, which runs in AWS |
+| "AWS services in its own building", "very low latency on site" | AWS Outposts | Direct Connect, which connects but runs nothing on site |
+| "dedicated private connection", "not over the public internet", "consistent performance" | AWS Direct Connect | Site-to-Site VPN, which uses the internet |
+| "encrypted connection over the internet", "set up quickly" | AWS Site-to-Site VPN | Direct Connect, which takes longer to set up |
+
+Here is the classic deployment-model question. Two answers each describe half of the scenario; find the one that describes all of it.
+
+```exam-question
+{
+  "task": "3.1",
+  "stem": "A hospital must keep patient records in its own data center to meet local rules. It wants to run its new appointment website on AWS, and the website must read patient records from the data center over a private connection. Which deployment model does this describe?",
+  "cues": ["in its own data center", "run its new appointment website on AWS"],
+  "options": [
+    { "text": "Cloud deployment, because the website runs on AWS", "why": "A cloud deployment runs every part of the application in the cloud. Here the patient records stay in the hospital's data center." },
+    { "text": "On-premises deployment, because the records stay in the data center", "why": "On premises would mean nothing runs in the cloud, but the website runs on AWS." },
+    { "text": "Hybrid deployment", "correct": true, "why": "Cloud resources (the website) are connected to resources outside the cloud (the records in the data center). That connection is what makes it hybrid." },
+    { "text": "Private cloud, because the website runs in an Amazon VPC", "why": "A VPC is a private network inside AWS, so a website there is in the cloud. Private cloud as a deployment model means your own data center." }
+  ],
+  "rule": "Part in AWS, part in your own data center, connected: that is hybrid, whichever part is bigger."
+}
+```
+
+Service-model questions usually hide behind a requirement word. Find the word, then the highest option on the stack that still fits.
+
+```exam-question
+{
+  "task": "1.1",
+  "stem": "A startup's two developers have written a web application. They want to run it on AWS with the LEAST operational overhead: no operating systems to patch and no scaling to set up. They will keep writing and updating the code themselves. Which option meets these requirements?",
+  "cues": ["LEAST operational overhead", "no operating systems to patch", "keep writing and updating the code"],
+  "options": [
+    { "text": "Launch Amazon EC2 instances and install the application on them", "why": "EC2 is IaaS: the developers would patch each instance's operating system and set up scaling themselves. That is more overhead, not less." },
+    { "text": "Deploy the application with AWS Elastic Beanstalk", "correct": true, "why": "Beanstalk is PaaS: they upload the code, and AWS runs the servers and operating systems, the scaling and the platform updates. They keep only the code and the data." },
+    { "text": "Buy servers and run them in rented data center space", "why": "That is on premises: every layer, from the hardware to the operating system, stays with the startup. It is the most overhead of all." },
+    { "text": "Replace the application with a SaaS product from AWS Marketplace", "why": "SaaS has the least overhead in general, but the developers want to keep their own application. A SaaS product would be someone else's software." }
+  ],
+  "rule": "Least operational overhead means the highest option on the stack that still meets the requirement. Keeping your own code rules out SaaS, so the answer is PaaS."
+}
+```
