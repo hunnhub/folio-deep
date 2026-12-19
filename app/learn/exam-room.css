@@ -439,3 +439,219 @@
 .er-stage[data-dir="prev"] {
   animation-name: er-in-prev;
 }
+
+/* One question */
+
+.er-q__context {
+  margin: 0 0 1rem;
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--er-panel);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.er-q__stem {
+  margin: 0 0 1.35rem;
+  font-size: clamp(1.06rem, 1.55vw, 1.2rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.er-q__need {
+  display: inline-flex;
+  margin: -0.4rem 0 1rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  background: var(--er-sel-soft);
+  font-family: var(--font-code);
+  font-size: 0.76rem;
+  color: var(--er-sel);
+}
+
+.er-q__need[data-warn] {
+  background: color-mix(in srgb, var(--er-bad) 10%, var(--paper));
+  color: var(--er-bad);
+  animation: er-shake 0.36s ease-in-out;
+}
+
+.er-opts {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.er-opt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border: 1px solid var(--er-frame);
+  border-radius: 10px;
+  background: var(--er-card);
+  transition:
+    border-color 0.15s,
+    background-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.er-opt:hover {
+  border-color: var(--line-strong);
+}
+
+.er-opt[data-picked] {
+  border-color: var(--er-sel);
+  background: var(--er-sel-soft);
+  box-shadow: inset 0 0 0 1px var(--er-sel);
+}
+
+.er-opt__pick {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.85rem;
+  padding: 0.95rem 0.25rem 0.95rem 1rem;
+  border: 0;
+  border-radius: 10px 0 0 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.er-opt__pick:focus-visible {
+  outline: 2px solid var(--er-sel);
+  outline-offset: 2px;
+}
+
+.er-opt__ctl {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  margin-top: 0.12rem;
+  place-items: center;
+  border: 1.5px solid var(--faint);
+  border-radius: 50%;
+  background: var(--paper);
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.er-opt__ctl::after {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--er-sel);
+  content: "";
+  transform: scale(0);
+  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.er-opts[data-kind="multi"] .er-opt__ctl {
+  border-radius: 5px;
+}
+
+.er-opts[data-kind="multi"] .er-opt__ctl::after {
+  width: 10px;
+  height: 5px;
+  margin-top: -3px;
+  border-bottom: 2px solid var(--er-sel-ink);
+  border-left: 2px solid var(--er-sel-ink);
+  border-radius: 0;
+  background: none;
+  transform: rotate(-45deg) scale(0);
+}
+
+.er-opt[data-picked] .er-opt__ctl {
+  border-color: var(--er-sel);
+}
+
+.er-opt[data-picked] .er-opt__ctl::after {
+  transform: scale(1);
+}
+
+.er-opts[data-kind="multi"] .er-opt[data-picked] .er-opt__ctl {
+  background: var(--er-sel);
+}
+
+.er-opts[data-kind="multi"] .er-opt[data-picked] .er-opt__ctl::after {
+  transform: rotate(-45deg) scale(1);
+}
+
+.er-opt__key {
+  min-width: 1ch;
+  margin-top: 0.18rem;
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.er-opt[data-picked] .er-opt__key {
+  color: var(--er-sel);
+}
+
+.er-opt__text {
+  font-size: 1rem;
+  line-height: 1.55;
+  transition: color 0.15s;
+}
+
+.er-opt__rule {
+  display: grid;
+  width: 2.85rem;
+  place-items: center;
+  border: 0;
+  border-radius: 0 10px 10px 0;
+  background: none;
+  color: var(--faint);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.15s,
+    color 0.15s,
+    background-color 0.15s;
+}
+
+.er-opt:hover .er-opt__rule,
+.er-opt__rule:focus-visible,
+.er-opt[data-ruled] .er-opt__rule {
+  opacity: 1;
+}
+
+.er-opt__rule:hover {
+  background: var(--er-panel);
+  color: var(--ink);
+}
+
+.er-opt__rule:focus-visible {
+  outline: 2px solid var(--er-sel);
+  outline-offset: -2px;
+}
+
+@media (hover: none) {
+  .er-opt__rule {
+    opacity: 0.65;
+  }
+}
+
+.er-opt[data-ruled] {
+  border-style: dashed;
+  background: transparent;
+}
+
+.er-opt[data-ruled] .er-opt__text {
+  color: var(--faint);
+  text-decoration: line-through;
+  text-decoration-color: var(--faint);
+}
+
+.er-opt[data-ruled] .er-opt__key,
+.er-opt[data-ruled] .er-opt__ctl {
+  opacity: 0.45;
+}
+
+.er-opt[data-ruled] .er-opt__rule {
+  color: var(--ink);
+}
