@@ -164,3 +164,50 @@ Two pairs cause most of the mistakes, so separate them now.
 
 > [!WARNING]
 > The cloud is not automatically cheaper. You pay for what you leave running, not for what you meant to use, so a server left on all month is billed all month. Pay-as-you-go saves money only when your capacity actually follows your demand.
+
+## How the exam asks it
+
+Questions on this lesson describe a company's situation and ask which advantage or benefit it shows. Map the trigger words to the answer:
+
+| If the question says | The answer is |
+| --- | --- |
+| "pay only for what is used", "no upfront cost", "avoid large capital expenditure" | Trade fixed expense for variable expense |
+| "lower prices because of AWS's scale", "usage aggregated across many customers" | Benefit from massive economies of scale |
+| "cannot predict demand", "avoid buying too many servers", "scale with demand" | Stop guessing capacity |
+| "experiment quickly", "provision in minutes instead of weeks", "faster time to market" | Increase speed and agility |
+| "focus on customers instead of infrastructure", "no longer maintain servers" | Stop spending money running and maintaining data centers |
+| "customers in several countries", "reduce latency for users worldwide" | Go global in minutes |
+
+Here is the classic version. Two options are tempting; find the words that decide between them.
+
+```exam-question
+{
+  "task": "1.1",
+  "stem": "A startup will launch a mobile game next month. It cannot predict whether one thousand or one million people will play, and it does not want to buy servers for players who may never arrive. Which advantage of the AWS Cloud addresses this concern?",
+  "cues": ["cannot predict", "does not want to buy servers"],
+  "options": [
+    { "text": "Benefit from massive economies of scale", "why": "This is about AWS's low unit prices. Cheap servers still have to be bought in some number, so it doesn't solve the forecasting problem." },
+    { "text": "Stop guessing capacity", "correct": true, "why": "Unknown demand plus the fear of buying too many or too few servers is exactly this advantage. In the cloud, capacity can follow the real number of players." },
+    { "text": "Go global in minutes", "why": "This is about serving users in other parts of the world. Nothing in the scenario is about geography or latency." },
+    { "text": "Increase speed and agility", "why": "Tempting, because the launch is soon. But the worry in the stem is how many servers to buy, not how fast the team can get them." }
+  ],
+  "rule": "Uncertain demand plus a fear of buying too much or too little is always stop guessing capacity."
+}
+```
+
+Economic questions often come as multiple response. Each correct option names one of the two money advantages.
+
+```exam-question
+{
+  "task": "1.4",
+  "stem": "A company is deciding whether to run a new application in its own data center or on AWS. Which statements describe economic benefits of running the application on AWS?",
+  "options": [
+    { "text": "The company pays for servers only while they run, instead of buying them up front.", "correct": true, "why": "This is trading fixed expense for variable expense: no capital outlay, and the cost follows use." },
+    { "text": "AWS's purchasing across many customers lowers the price the company pays.", "correct": true, "why": "This is economies of scale: AWS's size lowers its costs, and that shows up as lower prices." },
+    { "text": "AWS takes over responsibility for securing the company's application data.", "why": "Securing your data is always your responsibility, even in the cloud. It is also not an economic benefit." },
+    { "text": "The company's costs become fixed and predictable every month.", "why": "The opposite is true. Pay-as-you-go costs vary with use, which is the point." },
+    { "text": "The company must sign a three-year contract to use AWS.", "why": "No contract is needed to use AWS. Commitments such as Savings Plans exist, but they are optional discounts for steady workloads (lesson 32)." }
+  ],
+  "rule": "The economic benefits are about when you pay (only for use) and how much per unit (lower, because of AWS's scale). Security never moves to AWS completely."
+}
+```
