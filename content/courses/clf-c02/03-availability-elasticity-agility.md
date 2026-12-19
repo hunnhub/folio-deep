@@ -173,3 +173,55 @@ Here are all six words, each with the phrases that point at it and the neighbour
   ]
 }
 ```
+
+## How the exam asks it
+
+Questions on this lesson describe a situation and ask which word fits it, or which design achieves one. Map the trigger words:
+
+| The question says | The answer is | The trap |
+| --- | --- | --- |
+| "add and remove capacity automatically", "match capacity to demand", "unpredictable traffic" | Elasticity | Scalability, which only grows |
+| "grow to support more users", "handle growth" | Scalability | Elasticity, which also shrinks back |
+| "larger instance type", "more memory or CPU for the server" | Vertical scaling (scale up) | Calling it elastic or highly available: it is still one machine |
+| "add more instances", "spread the load across servers" | Horizontal scaling (scale out) | Vertical scaling, which changes size, not number |
+| "stay available if a data center fails", "minimize downtime", "multiple Availability Zones" | High availability | A bigger instance or a backup, neither of which keeps it running |
+| "keep operating without interruption", "no loss of capacity when a component fails" | Fault tolerance | High availability, which may degrade for a moment |
+| "recover in another Region", "after a disaster", "RTO", "RPO", "restore deleted data" | Disaster recovery | High availability, which copies deletions too |
+| "experiment", "try new ideas quickly", "innovate faster" | Agility | Elasticity, which is about traffic, not change |
+
+> [!TIP]
+> Some questions ask for a design that is "highly available and fault tolerant" in one breath. They are not asking you to choose between the words: the answer is the design that serves both, instances in several Availability Zones behind a load balancer. The wrong options are usually a bigger instance or a backup.
+
+Here is the distinction the exam likes best. Read what the customers noticed.
+
+```exam-question
+{
+  "task": "1.1",
+  "stem": "An online store runs its checkout on Amazon EC2 instances in two Availability Zones behind a load balancer. During a sale, one instance failed. For about a minute some customers saw slow pages, then checkout ran normally while a replacement instance started. Which term best describes what this design provided?",
+  "cues": ["two Availability Zones", "some customers saw slow pages"],
+  "options": [
+    { "text": "Fault tolerance", "why": "Close, but fault tolerance means full service through the failure, with spare capacity already running. Customers noticed slow pages, so service was degraded for a while." },
+    { "text": "Disaster recovery", "why": "Nothing had to be restored from a copy elsewhere. The store stayed up in its own Region; disaster recovery is for losing a whole location or its data." },
+    { "text": "High availability", "correct": true, "why": "The store stayed available through a failure, with a short degradation. Several instances across Availability Zones behind a load balancer is the classic highly available design." },
+    { "text": "Elasticity", "why": "Elasticity is capacity following demand. The replacement restored capacity after a failure; the question is about surviving the failure, not about load." }
+  ],
+  "rule": "Stayed up, users noticed a little: high availability. Users noticed nothing: fault tolerance. A whole copy restored after a disaster: disaster recovery."
+}
+```
+
+Elasticity questions often come as multiple response. Each correct option is one half of the definition.
+
+```exam-question
+{
+  "task": "1.1",
+  "stem": "A company is told that moving its website to AWS will make it elastic. Which statements correctly describe elasticity?",
+  "options": [
+    { "text": "Capacity is released when demand falls, so the company stops paying for it.", "correct": true, "why": "This is the half of elasticity that scalability alone does not give: handing capacity back, and its cost with it." },
+    { "text": "The company buys enough capacity for its expected peak before launch.", "why": "That is the on-premises capacity guess. Elasticity means not committing to a peak in advance." },
+    { "text": "The website keeps running if one Availability Zone fails.", "why": "That is high availability, which is about failures, not about matching demand." },
+    { "text": "Capacity can be added automatically as demand rises.", "correct": true, "why": "AWS's definition: acquire resources as you need them, and in the cloud this can happen automatically." },
+    { "text": "The website moves to a larger server whenever it is slow.", "why": "That is vertical scaling. A bigger server is still a fixed size that never shrinks on its own." }
+  ],
+  "rule": "Elasticity is both directions, automatically: add when demand rises, release when it falls. Failures are availability; one bigger server is vertical scaling."
+}
+```
