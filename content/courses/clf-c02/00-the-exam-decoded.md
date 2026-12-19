@@ -143,3 +143,12 @@ You don't need an AWS account to pass. Clicking through the real console does ma
 New AWS accounts created since July 15, 2025 start on the **Free plan**: $100 in credits at sign-up, up to $100 more for trying certain services, for six months or until the credits run out. You still need a payment method to sign up, and you are not charged on the Free plan unless you upgrade to a paid plan.
 
 Do two things on the first day. Turn on multi-factor authentication (MFA) for the root user, the all-powerful login you signed up with, and then stop using it for everyday work; lesson 12 explains why. Then open AWS Budgets and create a budget that emails you when spending goes above zero; lesson 34 covers Budgets. Both are exam topics, so the setup is study too.
+
+## Key takeaways
+
+- The exam has 65 questions in 90 minutes; 50 are scored and 15 are unscored, unmarked and mixed in, so treat every question as scored.
+- Multiple-response questions give credit only when every option you pick is correct.
+- The score is scaled from 100 to 1,000, 700 passes, and there is no minimum per domain, so aim for 80% on mock exams.
+- Security and Technology make up 64% of the scored questions.
+- Wrong answers are usually real services that do something nearby, so learn what each service does not do.
+- Guessing costs nothing, so never leave a question blank.
