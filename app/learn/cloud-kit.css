@@ -1291,3 +1291,113 @@
     visibility: visible;
   }
 }
+
+/* ── Question deck ────────────────────────────────────────────────────────
+ * Two or more questions in a row (lib/lesson-blocks/cloud-kit/deck.ts): one
+ * card on top of a visible stack, the next unlocked by answering, a score
+ * card at the end. The stage animates its height as cards swap.
+ */
+
+.prose .ck-deck {
+  margin: 2rem 0 2.5rem;
+  scroll-margin-top: 6rem;
+}
+
+.prose .ck-deck__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.prose .ck-deck__count {
+  color: var(--muted);
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.prose .ck-deck__count b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.prose .ck-deck__dots {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.prose .ck-deck__dot {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border: 1px solid var(--ck-frame-strong);
+  border-radius: 50%;
+  background-color: var(--ck-card);
+  color: var(--muted);
+  cursor: pointer;
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  transition:
+    background-color 0.25s var(--ck-ease),
+    border-color 0.25s var(--ck-ease),
+    color 0.25s var(--ck-ease),
+    box-shadow 0.25s var(--ck-ease),
+    transform 0.25s var(--ck-ease);
+}
+
+.prose .ck-deck__dot:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.prose .ck-deck__dot:disabled {
+  border-style: dashed;
+  cursor: default;
+  opacity: 0.5;
+}
+
+.prose .ck-deck__dot[aria-current="step"] {
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.prose .ck-deck__dot[data-ck-result="right"] {
+  border-color: var(--ck-ok);
+  background-color: var(--ck-ok);
+  color: var(--ck-card);
+}
+
+.prose .ck-deck__dot[data-ck-result="wrong"] {
+  border-color: var(--ck-bad);
+  background-color: var(--ck-bad);
+  color: var(--ck-card);
+}
+
+.prose .ck-deck__dot[data-ck-result="right"][aria-current="step"] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ck-ok) 28%, transparent);
+}
+
+.prose .ck-deck__dot[data-ck-result="wrong"][aria-current="step"] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ck-bad) 28%, transparent);
+}
+
+.prose .ck-deck__stage {
+  position: relative;
+  padding-bottom: 16px;
+  transition: height 0.38s var(--ck-ease);
+}
+
+.prose .ck-deck__stage > .ck-q,
+.prose .ck-deck__end {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  outline: none;
+  box-shadow:
+    0 1px 0 rgba(31, 30, 27, 0.03),
+    0 16px 32px -24px rgba(31, 30, 27, 0.42);
+}
