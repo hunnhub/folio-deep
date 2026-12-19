@@ -1,6 +1,7 @@
 import type { Element, Root } from "hast";
 import { visit } from "unist-util-visit";
 import { fenceSource } from "../hast";
+import { capacityLab } from "./capacity-lab";
 import { conceptCards } from "./concept-cards";
 import { examQuestion } from "./exam-question";
 
@@ -9,6 +10,7 @@ import { examQuestion } from "./exam-question";
  * a JSON fence in a lesson and rendered to semantic HTML on the server.
  *
  *   ```exam-question   an exam-style question with every option explained
+ *   ```capacity-lab    demand against paid-for capacity, by strategy
  *   ```concept-cards   a set of named ideas with their exam trigger words
  *
  * Like the visual kit, a block that fails validation throws with every
@@ -20,6 +22,7 @@ type Builder = (source: string, index: number) => Element;
 
 const BUILDERS = {
   "exam-question": examQuestion,
+  "capacity-lab": capacityLab,
   "concept-cards": conceptCards,
 } satisfies Record<string, Builder>;
 
