@@ -89,3 +89,17 @@ An **on-premises** deployment runs everything in the company's own data center. 
 
 > [!WARNING]
 > Amazon VPC, the Virtual Private Cloud, has "private cloud" in its name, but it is your own private network inside AWS (lesson 24). An application in a VPC is a cloud deployment. A private cloud in the deployment-model sense is always in your own data center.
+
+## Building a hybrid: VPN, Direct Connect and Outposts
+
+A hybrid needs a way for your building and AWS to talk, and sometimes a piece of AWS inside your building. Three services cover this, and the exam uses all three, both as answers and as distractors.
+
+![Your data center on the left and an AWS Region on the right. At the top, AWS Site-to-Site VPN, a dashed link that is encrypted, runs over the internet and is quick to set up. In the middle, AWS Direct Connect, a solid private line that avoids the internet and gives consistent speed. At the bottom, an AWS Outposts rack inside your data center: AWS hardware, run by AWS, linked back to its Region.](/learn/clf-c02/02-hybrid-options.svg)
+
+A **VPN** (virtual private network) is an encrypted tunnel through a public network. **AWS Site-to-Site VPN** builds one between your network and your resources in AWS, over the internet. Because it reuses the internet connection you already have, it can be running quickly and at low cost. The catch is that its speed and reliability depend on the internet on any given day. Its sibling, AWS Client VPN, connects individual remote workers' devices instead of a whole office.
+
+**AWS Direct Connect** is a dedicated network connection from your premises to AWS over private lines, so the traffic never touches the public internet. That gives more predictable network performance, and for large volumes it can lower data transfer costs. The catch is time: a physical circuit may have to be ordered through a telecom partner, so it takes longer to set up than a VPN. Many companies run both, with the VPN as a backup for Direct Connect.
+
+**AWS Outposts** puts AWS's own racks or servers in your building. AWS describes it as a fully managed service that extends its infrastructure, services, APIs and tools to your site. AWS owns the hardware and operates, monitors and manages it as part of an AWS Region; you provide the space, power and network. You launch EC2 instances on it with the same console and APIs as in the cloud. Choose it when something must run on site, for very low latency to local equipment, for local data processing, or for data that must stay in the building, and you still want it to work like AWS.
+
+An Outpost sits in your building, but the deployment is hybrid, not on premises: the hardware is AWS's, run by AWS, and connected back to its Region. Lesson 08 places Outposts among AWS's other infrastructure, and lesson 25 covers the network options in more depth.
