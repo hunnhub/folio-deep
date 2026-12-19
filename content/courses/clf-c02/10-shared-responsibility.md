@@ -53,3 +53,34 @@ A **control** is a safeguard an auditor can check: locked doors, regular patchin
 Read "shared" carefully. It never means that AWS and you do one task together, or that either side can hand its half to the other. Keeping your staff trained is your responsibility, never AWS's, and you will never patch AWS's network switches. Each half belongs completely to one side.
 
 **Customer-specific controls** are yours alone and depend on what you build. AWS's example is zone security: keeping certain data inside particular security environments, which only you can decide.
+
+## How the line moves with the service
+
+Back to the apartment building. Amazon EC2 is an unfurnished apartment: the building is secure, but you bring and maintain everything inside. Amazon RDS and AWS Lambda are serviced apartments: staff maintain the appliances, but you still decide who gets a key. The exam guide gives these three as its examples, and AWS's own page uses Amazon S3 as an example of the far end.
+
+![Four services side by side, Amazon EC2, Amazon RDS, AWS Lambda and Amazon S3, with rows from data at the top to hardware at the bottom. Data and access are yours in every column, and virtualization and hardware are AWS's in every column. On EC2 the line sits low: you also manage your app, the software you add and the guest operating system. On RDS and Lambda it sits higher: AWS runs the database engine or the language runtime and the operating system. On S3 it sits highest: AWS runs the whole storage service.](/learn/clf-c02/10-line-by-service.svg)
+
+The top two rows are yours in every column and the bottom two are AWS's in every column. Only the middle moves.
+
+**Amazon EC2** rents you virtual servers. AWS's EC2 guide lists what stays with you: managing the guest operating system and the software on it, "including updates and security patches"; controlling network access with security groups; managing the credentials used to log in; and the IAM roles attached to the instance. A **security group** is a firewall AWS provides for each instance, in which you write the rules for what traffic may reach it (lesson 24 covers it in depth). AWS provides the feature; the rules are yours.
+
+**Amazon RDS** runs a relational database for you. AWS's RDS guide compares the two services row by row: on EC2 the customer installs and patches both the operating system and the database software, and on RDS AWS does both. RDS does not even give you a login to the server underneath, so there is no operating system you could patch if you wanted to. What stays yours is everything in and around the database: its users and what they may do, who may manage the instance (IAM), which addresses can connect (security groups), whether the data is encrypted, and the data itself.
+
+**AWS Lambda** runs your code without servers. AWS describes Lambda as managing the underlying infrastructure, "including server maintenance, capacity provisioning, scaling, and patching", and that includes the operating system and the language runtime, such as Python or Node.js. With the default settings, Lambda also applies runtime security updates to your functions. Yours are the code, the libraries you package with it, the permissions the function has and who may call it, and the data it handles.
+
+**Amazon S3** is the far end. AWS calls it an abstracted service: AWS operates the infrastructure, the operating system and the platform, and you only store and fetch data through it. Yours are the objects, classifying them, managing access with IAM and bucket policies (access rules attached to a bucket), the encryption settings, and turning on logging such as AWS CloudTrail (lesson 15).
+
+| Service | AWS takes care of | You take care of |
+| --- | --- | --- |
+| Amazon EC2 | Facilities, hardware, network, host OS, virtualization | Guest OS updates and patches, software you install, security groups, login credentials, IAM roles, data |
+| Amazon RDS | All of that, plus installing and patching the OS and the database engine | Database users and permissions, IAM, security groups, encryption settings, data |
+| AWS Lambda | All of that, plus the OS, the language runtime, capacity and scaling | Function code and its libraries, IAM permissions, data |
+| Amazon S3 | The whole storage service, from the disks to the software | Objects, access (IAM and bucket policies), encryption settings, logging |
+
+One rule of thumb explains the middle rows: whoever can log in to an operating system is responsible for patching it. On EC2 you hold the administrator login to the guest operating system, so its patches are yours. On RDS and Lambda nobody gives you that login, so AWS patches. And no row moves your data or access across: a managed service means AWS runs more of the machinery, never that AWS decides who gets in.
+
+> [!NOTE]
+> AWS also offers tools for your half of the work. Patch Manager, part of AWS Systems Manager (lesson 30), can patch a whole fleet of EC2 instances on a schedule. Using it is still your responsibility: AWS built the tool, but you decide to run it.
+
+> [!WARNING]
+> "Managed" never means "secured for you". An RDS database with a weak password and a security group open to the whole internet is the customer's breach, however well AWS patched the engine.
