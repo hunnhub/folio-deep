@@ -136,3 +136,56 @@ Edge locations would make the startup's festival pages fast in Australia: pictur
 
 > [!NOTE]
 > AWS Wavelength, which puts AWS compute at the edge of telecom carriers' 5G networks, is on the exam guide's out-of-scope list. You will not be tested on it.
+
+## How the exam asks it
+
+Questions on this lesson describe a requirement and offer options at several layers. Find the layer the requirement is about:
+
+| The question says | The answer is | The trap |
+| --- | --- | --- |
+| "one or more discrete data centers", "isolated location within a Region" | Availability Zone | Region, which is the area holding the zones |
+| "highly available", "survive a data center failure", "minimize downtime" | Several Availability Zones in one Region | A second Region, which works but costs more than the question asks for |
+| "entire Region becomes unavailable", "recover in another geographic area" | A second Region | More zones, which all sit in the same Region |
+| "data must stay in a country", "data residency", "data sovereignty" | Choose a Region in that country | Edge locations, encryption or more zones, none of which change where data is stored |
+| "lowest latency for users worldwide", "static content", "cache" | Edge locations, through CloudFront | More zones or bigger servers, which do not shorten the distance |
+| "the application is slow for users on another continent" | A Region near those users | Edge locations alone, when the slow part cannot be cached |
+| "very low latency in a city with no Region", "no hardware of our own" | Local Zones | Outposts, which needs your building |
+| "AWS services in our own data center" | AWS Outposts | Local Zones, which are AWS's buildings |
+| "a service is not available in our Region" | Choose a Region that offers it | Assuming every service is in every Region |
+
+> [!TIP]
+> When several options would work, the exam wants the one that meets the requirement at the lowest layer. High availability is zones, not Regions; cacheable content is edge locations, not a new Region.
+
+Here is the classic layer trap. One option sounds safer; read what the requirement actually asks for.
+
+```exam-question
+{
+  "task": "3.2",
+  "stem": "A company runs its web application on Amazon EC2 instances spread across three Availability Zones in one AWS Region, behind a load balancer. Its requirement is that the application stays available if a data center fails. A consultant says the company must also copy the application to a second Region to be highly available. What is the best response?",
+  "cues": ["three Availability Zones", "if a data center fails"],
+  "options": [
+    { "text": "Agree: high availability always requires at least two Regions.", "why": "High availability is built from several Availability Zones. A second Region survives more, but surviving a data center failure does not need it, and it costs more." },
+    { "text": "Disagree: several Availability Zones already survive a data center failure. A second Region is for losing a whole Region, users far away or data sovereignty.", "correct": true, "why": "Zones are separate data centers with their own power and networking, so when one fails the others keep serving. The requirement is already met." },
+    { "text": "Agree: the zones of a Region share one power supply, so they can fail together.", "why": "The opposite is true. AWS supplies zones from different power substations and shares no generators or cooling between them." },
+    { "text": "Disagree: AWS already copies every resource to a second Region automatically.", "why": "Regions are isolated, and AWS does not copy resources across Regions. A second Region holds only what you put there." }
+  ],
+  "rule": "Highly available means several Availability Zones in one Region. A second Region is for a Region-wide failure, users far away or data sovereignty."
+}
+```
+
+Multi-Region questions often come as multiple response. Each correct option is one of the four reasons; each wrong one belongs to another layer.
+
+```exam-question
+{
+  "task": "3.2",
+  "stem": "A software company runs all of its workloads in one AWS Region in North America. Which new requirements would justify deploying to an additional Region?",
+  "options": [
+    { "text": "Customers in Asia complain that every action in the application is slow.", "correct": true, "why": "Requests that cross an ocean and back are slow, and actions in the application cannot be cached. Running it in a Region near those customers gives them low latency." },
+    { "text": "The application must keep running if one data center in the Region loses power.", "why": "That is high availability, met by spreading across Availability Zones in the existing Region. No second Region is needed." },
+    { "text": "The company wants to manage its IAM users from a second location.", "why": "IAM is a global service: its users are not tied to a Region, so they can be managed from anywhere already." },
+    { "text": "A new regulation requires a tested plan to restore the workload if the entire Region becomes unavailable.", "correct": true, "why": "Losing a whole Region is what a second Region protects against. This is disaster recovery." },
+    { "text": "Website images should load faster for visitors around the world.", "why": "Images can be cached at edge locations with Amazon CloudFront. Content that can be cached does not need a second Region." }
+  ],
+  "rule": "A second Region answers a lost Region, slow responses for users on another continent, or data sovereignty. A failed data center is multi-AZ; slow cacheable content is edge locations."
+}
+```
