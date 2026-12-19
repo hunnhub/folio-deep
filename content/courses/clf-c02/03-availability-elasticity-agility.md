@@ -94,3 +94,24 @@ That last point is why scaling out matters for more than capacity. Elasticity ne
 
 > [!TIP]
 > Learn the words in pairs. Up and down are vertical: one machine changes size. Out and in are horizontal: the number of machines changes. If the scenario resized one server, any option that says "scale out" is wrong.
+
+## High availability, fault tolerance and disaster recovery
+
+Back to Friday at 19:40 and the server that failed. What customers experience next depends on how the app was built, and each outcome has a name.
+
+**Availability** is how much of the time a system does its job. AWS defines it as a measure of a system's ability to provide its designed functionality at a given point in time, and it is usually written as a percentage: 99.9%, called three nines, still allows about 8.8 hours of downtime a year.
+
+**High availability** means the system keeps working when a part fails, though perhaps not perfectly for a moment: AWS says highly available systems can withstand some measure of degradation while still remaining available. The usual design is several servers spread across at least two **Availability Zones**, each one or more data centers in an AWS Region, isolated so that a fire, flood or power cut in one does not reach the others (lesson 08 shows how they are built). If a server or even a whole zone fails, the load balancer sends customers to what is left. They may see a slow page or two while Auto Scaling replaces the lost capacity. AWS states the opposite case plainly: a workload on a single EC2 instance in one Availability Zone does not have high availability.
+
+**Fault tolerance** goes one step further. The system withstands the failure and keeps full service, because spare capacity is already running and can take over all of the failed part's work. Say the app needs four servers at dinner. A highly available design might run two in each of two zones, so losing a zone leaves two. A fault-tolerant design runs four in each, so losing a zone still leaves four. Customers notice nothing. The price is the spare servers, paid for and idle until something breaks.
+
+**Disaster recovery** (DR) is for the bigger events. AWS defines it as preparing for and recovering from a disaster: an event that stops a workload from doing its job in its primary location, such as losing a whole Region, or data being deleted or corrupted. High availability keeps the parts of one workload running; disaster recovery brings back a separate copy of the entire workload, often in another Region. One is not a substitute for the other. If a bad script deletes customer records, replication faithfully deletes them in every zone, and only a point-in-time backup brings them back.
+
+![Four setups compared by what they survive, what users notice and what they cost. One server in one Availability Zone survives nothing. High availability, two servers in each of two zones, survives a server or a zone failing with a short blip. Fault tolerance, four in each zone with half of them spare, survives the same and users notice nothing, at a higher cost. Disaster recovery, a backup copy in another Region, survives losing a Region or data, with an outage and lost data bounded by the RTO and RPO.](/learn/clf-c02/03-ha-ft-dr.svg)
+
+Read the figure by column. The users-notice column separates high availability from fault tolerance. The survives column separates both of them from disaster recovery, which is the only one that handles a lost Region or deleted data.
+
+A recovery plan is described by two targets. The **Recovery Time Objective** (RTO) is the longest the business accepts being down after a disaster. The **Recovery Point Objective** (RPO) is how much recent data, measured in time, it accepts losing: an RPO of one hour means a backup at least every hour.
+
+> [!NOTE]
+> The exam guide asks you to understand high availability, and to know that disaster recovery is one reason to use several Regions. It does not list RTO, RPO or AWS's four DR strategies: backup and restore, pilot light, warm standby and multi-site active/active, which run from cheapest and slowest to recover to most expensive and fastest. Recognize the names; you will not be asked to design one.
