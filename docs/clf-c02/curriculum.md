@@ -116,3 +116,33 @@ AWS Artifact, compliance programs by region and industry, compliance that varies
 
 #### 17 · Checkpoint: Security
 20 questions across Domain 2.
+
+### Part 4 · Compute (Domain 3)
+
+#### 18 · EC2 fundamentals
+Instances, AMIs, instance families (general purpose, compute optimized, memory optimized, accelerated computing, storage optimized) and how to match a workload, EC2-hosted vs managed services. Task 3.3.
+
+#### 19 · Auto Scaling and load balancers
+Auto Scaling as elasticity, scaling policies at a glance, Elastic Load Balancing (Application, Network, Gateway) and what each balances. Task 3.3.
+
+#### 20 · Containers and serverless
+ECS, EKS, ECR, Fargate, Lambda, plus Batch, Lightsail, Elastic Beanstalk and Outposts as "which one would you pick". Task 3.3.
+
+### Part 5 · Storage and databases (Domain 3)
+
+#### 21 · S3 and its storage classes
+Objects and buckets, durability vs availability, every storage class and when it wins (Standard, Intelligent-Tiering, Standard-IA, One Zone-IA, Glacier Instant Retrieval, Glacier Flexible Retrieval, Glacier Deep Archive), lifecycle policies, versioning, static websites. Task 3.6. Visual: storage-class picker.
+
+#### 22 · Block, file and hybrid storage
+EBS vs instance store, EFS vs FSx, Storage Gateway (cached file systems), AWS Backup, Elastic Disaster Recovery. Task 3.6.
+
+#### 23 · Databases
+Relational (RDS, Aurora), NoSQL (DynamoDB, DocumentDB), graph (Neptune), in-memory (ElastiCache), warehouse (Redshift), managed vs EC2-hosted, migrating with DMS and SCT. Task 3.4.
+
+### Part 6 · Networking (Domain 3)
+
+#### 24 · VPC and network security
+VPC, subnets (public, private), internet gateway, NAT gateway, route tables, security groups vs network ACLs (stateful vs stateless), Inspector's role. Task 3.5. Visual: a two-tier VPC diagram.
+
+#### 25 · Connectivity, DNS and the edge
+Route 53, CloudFront, Global Accelerator, Direct Connect, Site-to-Site VPN, Client VPN, Transit Gateway, PrivateLink, API Gateway. Task 3.5.
