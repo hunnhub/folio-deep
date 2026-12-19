@@ -172,3 +172,53 @@ All of this sits on your side of the shared responsibility model, which lesson 1
 
 > [!WARNING]
 > A role is not a group. A group is a list of users who share a job, so you can give them permissions in one place. A role is an identity that someone or something takes on for a while. Users are never "in" a role, and an EC2 instance is never in a group.
+
+## How the exam asks it
+
+Most questions on this lesson describe who needs access and ask which IAM tool fits. Map the trigger words:
+
+| The question says | The answer is | The trap |
+| --- | --- | --- |
+| "temporary credentials", "an AWS service needs access", "an application on EC2 needs to reach S3" | An IAM role | An IAM user whose access keys are stored on the instance |
+| "several people with the same job", "manage permissions for a team" | An IAM group with a policy attached | A role, which is assumed, not a list of people |
+| "each employee", "trace every action to one person", "a new hire" | One identity per person | One shared login for the team |
+| "only the permissions needed", "minimum access" | Least privilege | AdministratorAccess "to save time" |
+| "maintained by AWS", "common job function", "quick start" | An AWS managed policy | A customer managed policy, which you maintain |
+| "specific actions on the company's own resources", "update in one place" | A customer managed (custom) policy | An AWS managed policy, which is broad and can't be edited |
+| "attached to the bucket", "who can access this resource", "another account" | A resource-based policy, such as a bucket policy | An identity-based policy |
+| "one policy allows, another explicitly denies" | Denied: the explicit Deny wins | Allowed, because an Allow exists |
+
+Here is the classic. Two options would work; only one is secure.
+
+```exam-question
+{
+  "task": "2.3",
+  "stem": "A developer is deploying an application on Amazon EC2 instances. The application must upload files to an Amazon S3 bucket. What is the MOST secure way to give the application access to the bucket?",
+  "cues": ["application on Amazon EC2", "MOST secure"],
+  "options": [
+    { "text": "Create an IAM user for the application and save its access keys in a configuration file on each instance.", "why": "It works, but the keys are long-term credentials sitting on disk. Anyone who reaches the server can copy them, and they keep working until someone changes them by hand." },
+    { "text": "Add the EC2 instances to an IAM group that has permission to write to the bucket.", "why": "Groups contain IAM users only. An instance cannot be a member of a group, and a group is never the identity that makes a request." },
+    { "text": "Create an IAM role that allows writing to the bucket, and attach it to the instances.", "correct": true, "why": "The application gets temporary credentials that AWS renews automatically, and the role allows only what the application needs. Nothing long-lived is stored on the instance." },
+    { "text": "Attach the AdministratorAccess policy to the developer's IAM user and let the application use the developer's credentials.", "why": "This breaks two rules: the application borrows a person's long-term credentials, and AdministratorAccess grants every action on every resource instead of one bucket." }
+  ],
+  "rule": "An application on EC2, or any AWS service, that needs access gets an IAM role. Access keys stored on the instance are always the wrong answer."
+}
+```
+
+Team questions often come as multiple response: one correct option picks the tool, the other makes it least privilege.
+
+```exam-question
+{
+  "task": "2.3",
+  "stem": "A company has 40 data analysts. Each needs read-only access to the same three Amazon S3 buckets, and analysts join and leave every month. The security team requires the principle of least privilege and wants permissions that are easy to manage. Which actions should the company take?",
+  "cues": ["same three Amazon S3 buckets", "least privilege", "easy to manage"],
+  "options": [
+    { "text": "Create one IAM user called analysts and share its password with the team.", "why": "A shared login makes it impossible to tell who did what, and everyone who leaves keeps the password. Every person needs their own identity." },
+    { "text": "Create an IAM group for the analysts and add each analyst's own IAM user to it.", "correct": true, "why": "A group is the tool for several people with the same job. A new analyst is added to the group and a leaver is removed, with no permissions edited one by one." },
+    { "text": "Attach the AdministratorAccess AWS managed policy so analysts are never blocked.", "why": "AdministratorAccess allows every action on every resource. That is the opposite of least privilege for people who only read three buckets." },
+    { "text": "Attach a customer managed policy to the group that allows only reading those three buckets.", "correct": true, "why": "Specific actions on specific resources is least privilege. Because the policy is on the group, every member gets exactly this and nothing more." },
+    { "text": "Create an IAM role for each analyst and add the roles to the group.", "why": "Groups hold IAM users, not roles. A role is an identity to assume for a while, not a way to organize people who share a job." }
+  ],
+  "rule": "Several people with the same job means a group, and least privilege means the group's policy allows only what that job needs."
+}
+```
