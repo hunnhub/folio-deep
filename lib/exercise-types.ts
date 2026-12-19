@@ -1,4 +1,25 @@
-export type ExerciseMode = "practice" | "timed";
+export type ExerciseMode = "practice" | "timed" | "exam";
+
+/**
+ * A course whose meta.json has an `examRoom` block runs every practice set as
+ * a simulation of the real test (components/exam-room) instead of offering
+ * practice and timed modes. Questions are grouped for the score report by the
+ * first number in their `skill` ("Task 1.4" belongs to domain "1").
+ */
+export type ExamRoomDomain = {
+  code: string;
+  title: string;
+};
+
+export type ExamRoomConfig = {
+  /** The real exam's name, shown in the exam room's top bar. */
+  examName: string;
+  /** What the report calls a group of questions, e.g. "Domain". */
+  sectionLabel: string;
+  domains: ExamRoomDomain[];
+  /** The real exam's pace, for the briefing: e.g. 65 questions in 90 minutes. */
+  pace?: { questions: number; minutes: number };
+};
 
 export type ExerciseOption = {
   id: string;
@@ -113,6 +134,8 @@ export type LessonExercise = {
   glossary?: ExerciseGlossaryTerm[];
   questions: ExerciseQuestion[];
   variants?: ExerciseVariant[];
+  /** Set from the course's meta.json; see ExamRoomConfig. */
+  examRoom?: ExamRoomConfig;
 };
 
 export type ExerciseVariant = {
