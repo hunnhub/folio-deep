@@ -211,3 +211,12 @@ Economic questions often come as multiple response. Each correct option names on
   "rule": "The economic benefits are about when you pay (only for use) and how much per unit (lower, because of AWS's scale). Security never moves to AWS completely."
 }
 ```
+
+## Key takeaways
+
+- AWS defines cloud computing as the on-demand delivery of IT resources over the internet with pay-as-you-go pricing.
+- On premises you must guess capacity in advance: guess high and pay for idle servers, guess low and turn customers away.
+- In the cloud, capacity follows demand, so you pay for what you use instead of what you guessed, even when the price per server is higher.
+- AWS names six advantages: trade fixed for variable expense, economies of scale, stop guessing capacity, speed and agility, stop running data centers, and go global in minutes.
+- Variable expense is about paying per use; economies of scale is about AWS's size lowering the price per unit.
+- Agility is about time to get resources; going global is about distance to users.
