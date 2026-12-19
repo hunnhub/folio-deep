@@ -1,0 +1,206 @@
+{
+  "title": "Practice set: the Well-Architected Framework",
+  "description": "Twelve exam-style questions on the six pillars of the AWS Well-Architected Framework, their design principles, telling look-alike pillars apart, and the AWS Well-Architected Tool, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statement 1.2 (and 1.3 for the CAF contrast), docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html",
+    "CLF-C02 exam guide v1.3, In-Scope AWS Services (AWS Well-Architected Tool under Management and Governance)",
+    "AWS Well-Architected Framework, updated November 16, 2026: Framework design principles, Definitions (pillars, workload, risk levels, trade-offs), Cloud Workloads, and each pillar's Design principles page, docs.aws.amazon.com/wellarchitected/latest/framework",
+    "AWS Well-Architected Framework release notes (November 16, 2026 consolidation; Sustainability pillar added December 2, 2021)",
+    "AWS Well-Architected Framework 2025-02-25 and 2022-03-31 versions, pillar design principles, for the older principle names",
+    "AWS Well-Architected Tool user guide: What is AWS Well-Architected?, What is AWS Well-Architected Tool?, Workloads (high and medium risk issues), Using lenses in AWS WA Tool",
+    "AWS Well-Architected Tool pricing page, aws.amazon.com/well-architected-tool/pricing (no additional charge)",
+    "An Overview of the AWS Cloud Adoption Framework whitepaper, docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework"
+  ],
+  "questions": [
+    {
+      "id": "q01-idle-dev-servers",
+      "type": "single-choice",
+      "skill": "Task 1.2",
+      "title": "Weekend servers",
+      "prompt": "A startup notices that its development servers run all weekend although nobody uses them. It schedules them to stop every Friday evening to lower its monthly bill. Which pillar of the AWS Well-Architected Framework is the startup applying?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sustainability",
+          "feedback": "Stopping the servers does save energy too, but the goal the startup states is a lower bill. The stated goal decides the pillar."
+        },
+        {
+          "id": "b",
+          "text": "Cost optimization",
+          "feedback": "Correct. Paying only for resources while they are needed is the cost optimization principle 'adopt a consumption model', and the stated goal is the bill."
+        },
+        {
+          "id": "c",
+          "text": "Performance efficiency",
+          "feedback": "Performance efficiency is about staying fast for the resources used. Nobody uses these servers at the weekend, so speed is not the point."
+        },
+        {
+          "id": "d",
+          "text": "Reliability",
+          "feedback": "Reliability is about the workload surviving and recovering from failure. Stopping unused servers on a schedule is not about failure."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The same action can serve cost optimization and sustainability. Here the startup's stated goal is a lower monthly bill, so the answer is cost optimization."
+    },
+    {
+      "id": "q02-emissions-goal",
+      "type": "single-choice",
+      "skill": "Task 1.2",
+      "title": "An emissions target",
+      "prompt": "A company's leadership has set a target to cut the carbon emissions of its IT. The cloud team is asked to choose designs that need the least compute and storage per transaction. Which pillar of the AWS Well-Architected Framework guides this work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cost optimization",
+          "feedback": "Using fewer resources may also lower the bill, but the goal stated here is carbon emissions, not cost."
+        },
+        {
+          "id": "b",
+          "text": "Performance efficiency",
+          "feedback": "Performance efficiency is about meeting requirements quickly and efficiently. The target here is environmental impact."
+        },
+        {
+          "id": "c",
+          "text": "Operational excellence",
+          "feedback": "Operational excellence is about how teams run and improve workloads. It does not set emissions targets."
+        },
+        {
+          "id": "d",
+          "text": "Sustainability",
+          "feedback": "Correct. Reducing the resources needed per unit of work, with goals set for it, is the sustainability pillar ('establish sustainability goals')."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Emissions, energy and resources per transaction are sustainability trigger words. The sustainability pillar asks you to set goals such as fewer resources per transaction."
+    },
+    {
+      "id": "q03-instance-type",
+      "type": "single-choice",
+      "skill": "Task 1.2",
+      "title": "The right instance type",
+      "prompt": "A media company's video processing jobs run slowly on general purpose instances. The architects test several instance types and choose the one that best matches the jobs' heavy compute needs. Which pillar of the AWS Well-Architected Framework does this choice reflect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Performance efficiency",
+          "feedback": "Correct. Testing options and choosing the resource type that fits the workload are the performance efficiency principles 'experiment more often' and 'consider mechanical sympathy'."
+        },
+        {
+          "id": "b",
+          "text": "Reliability",
+          "feedback": "Nothing in the scenario is about failure or recovery. The jobs work; they are slow."
+        },
+        {
+          "id": "c",
+          "text": "Cost optimization",
+          "feedback": "The architects chose the type for speed on heavy compute, not for the lowest price. Cost would be the goal if the stem said cheaper."
+        },
+        {
+          "id": "d",
+          "text": "Security",
+          "feedback": "Choosing an instance type for compute power has nothing to do with access control or data protection."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Matching the type of resource to what the workload needs, and experimenting to find it, is performance efficiency."
+    },
+    {
+      "id": "q04-people-away-from-data",
+      "type": "single-choice",
+      "skill": "Task 1.2",
+      "title": "No more direct queries",
+      "prompt": "A bank wants to lower the risk of staff mishandling customer records. It builds dashboards and automated reports so employees no longer need to query the production database directly. Which design principle of the security pillar does this follow?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Apply security at all layers",
+          "feedback": "This is defense in depth: controls at the network, the instance, the application and so on. The bank is removing the need for human access, not adding layers."
+        },
+        {
+          "id": "b",
+          "text": "Maintain traceability",
+          "feedback": "Traceability means monitoring and auditing actions. It records who touched the data; it does not reduce the need to touch it."
+        },
+        {
+          "id": "c",
+          "text": "Keep people away from data",
+          "feedback": "Correct. Tools that remove the need for direct access or manual processing reduce the risk of mishandling and human error, which is exactly this principle."
+        },
+        {
+          "id": "d",
+          "text": "Prepare for security events",
+          "feedback": "This is about incident response plans and simulations. The bank is preventing mishandling, not preparing to respond to an incident."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Replacing direct access to data with dashboards and automation is the security design principle 'keep people away from data'."
+    },
+    {
+      "id": "q05-big-releases",
+      "type": "single-choice",
+      "skill": "Task 1.2",
+      "title": "One big release a quarter",
+      "prompt": "A team ships all its new features in one large release each quarter, and a failed release takes days to undo. Which design principle of the operational excellence pillar would most directly reduce this risk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use managed services",
+          "feedback": "Managed services reduce what the team has to operate, but they do not change how big or how reversible a release is."
+        },
+        {
+          "id": "b",
+          "text": "Make frequent, small, reversible changes",
+          "feedback": "Correct. Smaller, more frequent changes limit what each release can break and make it quick to roll back."
+        },
+        {
+          "id": "c",
+          "text": "Anticipate failure",
+          "feedback": "This principle rehearses failure scenarios to understand risk. It helps prepare, but the release would still be large and slow to undo."
+        },
+        {
+          "id": "d",
+          "text": "Implement observability for actionable insights",
+          "feedback": "Better observability shows a failed release sooner, but it does not make the release smaller or easier to reverse."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Large, rare releases are risky and slow to undo. The operational excellence answer is frequent, small, reversible changes."
+    },
+    {
+      "id": "q06-untested-restore",
+      "type": "single-choice",
+      "skill": "Task 1.2",
+      "title": "A restore plan nobody has tried",
+      "prompt": "A company has a written plan for restoring its database from backups, but it has never actually run the plan. Which design principle of the reliability pillar should the company apply?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop guessing capacity",
+          "feedback": "This is about matching capacity to demand so the workload is not overwhelmed. It says nothing about whether a restore works."
+        },
+        {
+          "id": "b",
+          "text": "Manage change through automation",
+          "feedback": "This is about making infrastructure changes with automation instead of by hand. The gap here is an untested recovery plan."
+        },
+        {
+          "id": "c",
+          "text": "Scale horizontally to increase aggregate workload availability",
+          "feedback": "Several smaller resources reduce the impact of one failure, but they do not prove the backups can be restored."
+        },
+        {
+          "id": "d",
+          "text": "Test recovery procedures",
+          "feedback": "Correct. In the cloud you can simulate failures and run your recovery for real, finding problems before an actual disaster does."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "A recovery plan that has never been run is a guess. The reliability principle 'test recovery procedures' says to prove it works before you need it."
+    }
+  ]
+}
