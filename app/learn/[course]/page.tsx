@@ -13,6 +13,8 @@ import { CourseTopicTracker } from "@/components/course-topic-tracker";
 import { GuideTopicsRow } from "@/components/guide-topics-row";
 import { PendingTitle } from "@/components/link-pending";
 import { ReviewEntry } from "@/components/review/review-entry";
+import { ExamReviewEntry } from "@/components/review/exam-review-entry";
+import { readExamRoom } from "@/lib/exercises";
 import { JsonLd } from "@/components/json-ld";
 import { guides } from "@/lib/site";
 import {
@@ -56,6 +58,7 @@ export default async function CoursePage({ params }: Props) {
   const reviewDeck = getReviewDeck(course, {
     includePrivate: data.status === "private",
   });
+  const examRoom = readExamRoom(course);
 
   let counter = 0;
 
@@ -100,6 +103,13 @@ export default async function CoursePage({ params }: Props) {
             courseSlug={data.slug}
             lessons={data.lessons.map((l) => ({ slug: l.slug, title: l.title }))}
           />
+          {examRoom && (
+            <ExamReviewEntry
+              courseSlug={data.slug}
+              reviewHref={`/learn/${course}/review`}
+              room={examRoom}
+            />
+          )}
           {reviewDeck.length > 0 && (
             <ReviewEntry
               courseSlug={data.slug}
