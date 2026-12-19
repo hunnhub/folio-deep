@@ -9,6 +9,7 @@ import type {
 } from "@/lib/exercise-types";
 import {
   ArrowLeftIcon,
+  ArrowRightIcon,
   CheckIcon,
   FlagIcon,
   RotateCcwIcon,
@@ -45,6 +46,7 @@ export function ExamReport({
   onRetake,
   questions,
   result,
+  reviewHref,
   room,
   variantTitle,
 }: {
@@ -53,6 +55,8 @@ export function ExamReport({
   onRetake: () => void;
   questions: ExerciseQuestion[];
   result: ExamResult;
+  /** The guide's review page, where wrong answers wait in the mistake bank. */
+  reviewHref?: string;
   room: ExamRoomConfig;
   variantTitle?: string;
 }) {
@@ -105,6 +109,7 @@ export function ExamReport({
   }, [marks, questions, room.domains]);
 
   const wrongCount = marks.filter((m) => !m.correct).length;
+  const bankedCount = marks.filter((m) => !m.correct && !m.blank).length;
   const blankCount = marks.filter((m) => m.blank).length;
   const finished = new Date(result.finishedAt);
 
@@ -197,6 +202,21 @@ export function ExamReport({
             </div>
           </dl>
         </section>
+
+        {reviewHref && bankedCount > 0 && (
+          <Link href={reviewHref} className="er-banked">
+            <RotateCcwIcon className="er-icon" />
+            <span>
+              <b>
+                {bankedCount} wrong {bankedCount === 1 ? "answer is" : "answers are"} now in your
+                mistake bank.
+              </b>{" "}
+              {bankedCount === 1 ? "It comes" : "They come"} back tomorrow morning, and
+              this set counts toward your exam readiness.
+            </span>
+            <ArrowRightIcon className="er-icon er-banked__go" />
+          </Link>
+        )}
 
         <section className="er-panel">
           <h2 className="er-panel__title">Performance by {room.sectionLabel.toLowerCase()}</h2>
