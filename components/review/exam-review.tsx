@@ -12,20 +12,24 @@ import {
   CheckIcon,
   RotateCcwIcon,
 } from "@/components/learn-icons";
+import { ScoreDial } from "@/components/exam-room/exam-report";
+import { readiness, ENOUGH_ANSWERS } from "./readiness";
 import {
   forgetQuestions,
   isDueNow,
   isLearned,
   recordReview,
+  useExamLedger,
   useMistakeBank,
   type MistakeBank,
 } from "./study-store";
 
 /**
- * The review page of an exam-prep guide: the mistake bank, the questions the
- * reader got wrong, back on a spaced schedule. It reads a device-local store
- * (study-store.ts); the questions themselves come fresh from the server, so a
- * corrected question is corrected here too.
+ * The review page of an exam-prep guide: the mistake bank (questions the
+ * reader got wrong, back on a spaced schedule) and the readiness meter (their
+ * exam-simulation answers per domain, weighted like the real exam). Both read
+ * device-local stores (study-store.ts); the questions themselves come fresh
+ * from the server, so a corrected question is corrected here too.
  */
 
 type LessonRef = { slug: string; title: string };
@@ -49,6 +53,7 @@ export function ExamReview({
   room: ExamRoomConfig;
 }) {
   const bank = useMistakeBank(courseSlug);
+  const ledger = useExamLedger(courseSlug);
   const [now, setNow] = useState(() => Date.now());
   const [stage, setStage] = useState<Stage>("home");
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -239,6 +244,7 @@ export function ExamReview({
           now={now}
           onStart={start}
         />
+        <ReadinessPanel ledger={ledger} room={room} />
       </main>
     </div>
   );
@@ -678,6 +684,164 @@ function DoneCard({
           Back to the guide
         </Link>
       </div>
+    </section>
+  );
+}
+
+/* ── Readiness ────────────────────────────────────────────────────────── */
+
+function ReadinessPanel({
+  ledger,
+  room,
+}: {
+  ledger: ReturnType<typeof useExamLedger>;
+  room: ExamRoomConfig;
+}) {
+  const label = room.sectionLabel;
+  if (!ledger) {
+    return (
+      <section className="er-panel rv-ready" aria-label="Exam readiness" />
+    );
+  }
+  const r = readiness(ledger, room);
+  const total = room.domains.length;
+
+  return (
+    <section className="er-panel rv-ready" aria-labelledby="rv-ready-title">
+      <div className="rv-ready__head">
+        <div>
+          <p className="er-eyebrow">Exam readiness</p>
+          <h2 id="rv-ready-title" className="er-panel__title">
+            {r.estimate === null
+              ? r.answered === 0
+                ? "No exam simulations yet"
+                : "Not enough answers for an estimate yet"
+              : r.estimate >= r.pass
+                ? `Above the ${r.pass}% line`
+                : `Below the ${r.pass}% line`}
+          </h2>
+          <p className="er-panel__lead">
+            {r.answered === 0
+              ? `Finish an exam simulation and your score per ${label.toLowerCase()} shows up here, weighted like the real exam.`
+              : `From your latest answer to ${r.answered} exam-simulation ${r.answered === 1 ? "question" : "questions"}. A ${label.toLowerCase()} counts once it has ${ENOUGH_ANSWERS} answers, and each counts by its share of the real exam.`}
+          </p>
+        </div>
+        <div
+          className="rv-ready__dial"
+          data-pass={
+            r.estimate !== null && r.estimate >= r.pass ? "" : undefined
+          }
+        >
+          <ScoreDial
+            display={r.estimate === null ? "?" : undefined}
+            label={
+              r.estimate === null
+                ? "no estimate"
+                : r.covered === total
+                  ? "estimate"
+                  : `${r.covered}/${total} ${label.toLowerCase()}s`
+            }
+            pass={r.pass}
+            passed={r.estimate !== null && r.estimate >= r.pass}
+            percent={r.estimate ?? 0}
+          />
+        </div>
+      </div>
+
+      <ul className="er-domains rv-domains">
+        {r.domains.map((d, i) => {
+          const ok = d.percent !== null && d.enough && d.percent >= r.pass;
+          const state =
+            d.percent === null ? "none" : !d.enough ? "few" : ok ? "ok" : "low";
+          return (
+            <li
+              key={d.code}
+              className="er-domain rv-domain"
+              data-state={state}
+              style={{ "--i": i } as React.CSSProperties}
+            >
+              <div className="er-domain__head">
+                <span className="er-domain__name">
+                  <span className="er-domain__code">
+                    {label} {d.code}
+                  </span>
+                  {d.title}
+                  {d.weight > 0 && (
+                    <span className="rv-weight">{d.weight}% of the exam</span>
+                  )}
+                </span>
+                <span
+                  className="er-badge"
+                  data-ok={ok ? "" : undefined}
+                  data-state={state}
+                >
+                  {state === "none"
+                    ? "No answers yet"
+                    : state === "few"
+                      ? `${d.answered} of ${ENOUGH_ANSWERS} answers`
+                      : ok
+                        ? "Meets competencies"
+                        : "Needs improvement"}
+                </span>
+              </div>
+              <div
+                className="er-domain__bar"
+                style={
+                  {
+                    "--p": d.percent ?? 0,
+                    "--pass": r.pass,
+                  } as React.CSSProperties
+                }
+              >
+                <span />
+              </div>
+              <p className="er-domain__meta">
+                {d.percent === null ? (
+                  "No exam-simulation answers here yet."
+                ) : (
+                  <>
+                    <b>
+                      {d.correct} of {d.answered}
+                    </b>{" "}
+                    right ({d.percent}%)
+                    {r.focus === d.code && (
+                      <span className="rv-focus">Most points lost here</span>
+                    )}
+                  </>
+                )}
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+
+      {r.weakTasks.length > 0 && (
+        <div className="rv-weak">
+          <h3 className="rv-weak__title">Weakest tasks so far</h3>
+          <ul>
+            {r.weakTasks.map((t) => (
+              <li key={t.task}>
+                <span className="rv-weak__task">Task {t.task}</span>
+                <span
+                  className="rv-weak__bar"
+                  style={{ "--p": t.percent } as React.CSSProperties}
+                />
+                <span className="rv-weak__score">
+                  {t.correct} of {t.answered}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {r.answered > 0 && (
+        <p className="rv-note">
+          AWS scores the exam from 100 to 1,000 and doesn&apos;t publish how
+          answers turn into that number, so treat {r.pass}% correct as a rule of
+          thumb for the 700 pass mark, not a promise.
+        </p>
+      )}
     </section>
   );
 }
