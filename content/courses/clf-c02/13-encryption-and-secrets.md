@@ -27,3 +27,36 @@ Read the top band first. The patient's browser connects over HTTPS to a load bal
 Then the bottom band. When the app saves a booking, data lands in three places: the server's own disk (an Amazon EBS volume, lesson 22), the Amazon RDS database, and the S3 bucket. Each one encrypts what it writes with a key held by AWS KMS, and an encrypted RDS database encrypts its backups and snapshots too, so the stray backup from the first nightmare is ciphertext as well.
 
 Each band needs its own protection: TLS covers data only while it travels, and encryption at rest only where it is stored. A requirement that says "at rest and in transit" needs both.
+
+## AWS KMS: the keys are the real secret
+
+Encryption moves the problem rather than removing it. Once data is ciphertext, everything depends on the key: whoever holds it can read everything, and if it is lost, nobody can, you included. Keeping the key in a file on the same server as the data is like taping the house key to the front door.
+
+**AWS Key Management Service (AWS KMS)** is AWS's service for creating and controlling encryption keys. Three things make it the usual answer:
+
+- Keys stay inside. KMS keys are created and used inside **hardware security modules (HSMs)**, tamper-resistant devices built to store keys and run cryptography, validated to FIPS 140-3 Security Level 3, a US government standard for such devices. The keys never leave KMS unencrypted, and AWS designs KMS so that no one, AWS employees included, can retrieve a plaintext key. To use a key, you or a service acting for you ask KMS to do the work.
+- It is built into the services. AWS describes KMS as integrated with most other AWS services. S3, EBS, RDS and DynamoDB encrypt with a KMS key you pick in their settings, with no encryption code of your own.
+- Every use is controlled and recorded. Each KMS key has a key policy: a resource-based policy, the kind [lesson 11](/learn/clf-c02/11-iam-essentials) taught, attached to the key and saying who may use and manage it. IAM policies can grant access to a key only when its key policy allows that. And every call to KMS, including the calls services make on your behalf, is recorded by AWS CloudTrail, the service that logs who did what in your account (lesson 15).
+
+A key that never leaves KMS still protects a 5 GB file, through **envelope encryption**: KMS gives the service a fresh data key to encrypt the file with, and that data key is stored beside the file, encrypted under the KMS key.
+
+KMS keys come in three kinds, and they differ in who controls them:
+
+| Kind of key | Who creates and manages it | What you can do with it | Cost, at the time of writing |
+| --- | --- | --- | --- |
+| AWS owned key | An AWS service, in an account of its own | Nothing: you can't see it, audit it or change it | Free |
+| AWS managed key | An AWS service, in your account, named like `aws/ebs`; KMS rotates it every year | View it and audit its use, but not change its policy or rotation, or delete it | No monthly fee; some use is charged |
+| Customer managed key | You | Everything: write the key policy, turn on automatic rotation, disable it, schedule its deletion | About 1 USD a month per key, plus requests |
+
+The exam's version is simpler. An AWS owned or AWS managed key is encryption without the work. A **customer managed key** is encryption with control: when a question says the company must decide who can use the key, rotate it on its own schedule or switch it off, the answer is a customer managed key in KMS.
+
+The last choice is who does the encrypting. Everything so far is **server-side encryption**: your app sends plaintext over TLS, and the service encrypts it before writing it to disk and decrypts it for callers allowed to read it. **Client-side encryption** means your application encrypts the data before it leaves, so AWS only ever receives ciphertext; you then manage the process, the keys and the tools yourself. Server-side is the everyday choice. Client-side is for data a company wants unreadable even to the service that stores it.
+
+Many services now encrypt at rest without being asked, but not all of them, and choosing the encryption stays the customer's job, as [lesson 10](/learn/clf-c02/10-shared-responsibility) showed:
+
+| Service | Encrypted at rest by default? | What stays your choice |
+| --- | --- | --- |
+| Amazon S3 | Yes: every new object since January 5, 2023, with keys S3 manages for you (SSE-S3) | A KMS key (SSE-KMS), for control and a record of key use |
+| Amazon DynamoDB | Yes, always, with an AWS owned key | An AWS managed or customer managed key instead |
+| Amazon EBS | Only after you turn on encryption by default, a setting per Region | Turning it on, and which KMS key: `aws/ebs` or your own |
+| Amazon RDS | Only if you choose encryption when you create the database | Choosing it at creation; an unencrypted database needs an encrypted copy |
