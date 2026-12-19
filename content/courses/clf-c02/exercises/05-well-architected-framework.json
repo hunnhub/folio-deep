@@ -201,6 +201,208 @@
       ],
       "correctOptionId": "d",
       "explanation": "A recovery plan that has never been run is a guess. The reliability principle 'test recovery procedures' says to prove it works before you need it."
+    },
+    {
+      "id": "q07-general-principles",
+      "type": "multi-choice",
+      "skill": "Task 1.2",
+      "title": "General design principles",
+      "prompt": "Which of the following are general design principles of the AWS Well-Architected Framework? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop guessing your capacity needs",
+          "feedback": "Correct. Using as much or as little capacity as you need, scaling automatically, is one of the six general design principles."
+        },
+        {
+          "id": "b",
+          "text": "Make architecture decisions once, at launch, to keep the system stable",
+          "feedback": "The opposite of 'consider evolutionary architectures': the framework expects designs to change as the business changes."
+        },
+        {
+          "id": "c",
+          "text": "Improve through game days",
+          "feedback": "Correct. Regularly simulating events in production, such as failures or spikes, is one of the six general design principles."
+        },
+        {
+          "id": "d",
+          "text": "Keep test environments small to reduce costs",
+          "feedback": "The framework says the opposite: 'test systems at production scale', because a full-size test environment costs money only while it runs."
+        },
+        {
+          "id": "e",
+          "text": "Run each workload on one large server to simplify management",
+          "feedback": "One large server is a single point of failure. The framework recommends several smaller resources instead."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "The six general design principles are: stop guessing your capacity needs, test systems at production scale, automate with architectural experimentation in mind, consider evolutionary architectures, drive architectures using data, and improve through game days."
+    },
+    {
+      "id": "q08-disk-full-runbook",
+      "type": "single-choice",
+      "skill": "Task 1.2",
+      "title": "The same steps every time",
+      "prompt": "A company wants its on-call engineers to follow the same documented, automated steps every time a disk fills up, instead of improvising in the middle of the night. Which pillar of the AWS Well-Architected Framework does this goal belong to?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Operational excellence",
+          "feedback": "Correct. Documented, automated responses to events (runbooks, operations as code) are how operational excellence makes the team's work consistent."
+        },
+        {
+          "id": "b",
+          "text": "Reliability",
+          "feedback": "Tempting, because a full disk is a failure. But the goal is how the people respond, which is process, not the system healing itself."
+        },
+        {
+          "id": "c",
+          "text": "Security",
+          "feedback": "Nothing here is about access, data protection or security events."
+        },
+        {
+          "id": "d",
+          "text": "Performance efficiency",
+          "feedback": "The goal is a consistent human response, not faster or more efficient use of resources."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "When the scenario is about how a team responds (runbooks, automated procedures, learning from events), it is operational excellence, even when the trigger is a failure."
+    },
+    {
+      "id": "q09-automated-account-checks",
+      "type": "single-choice",
+      "skill": "Task 1.2",
+      "title": "Checks without a questionnaire",
+      "prompt": "A company wants automated recommendations across its whole AWS account, such as underused EC2 instances and security settings left open, without answering any review questions. Which AWS service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Well-Architected Tool",
+          "feedback": "The Tool is a guided review of one workload in which people answer the framework's questions. The company wants automated checks with no questionnaire."
+        },
+        {
+          "id": "b",
+          "text": "AWS CloudTrail",
+          "feedback": "CloudTrail records who did what in the account through API calls. It does not recommend improvements."
+        },
+        {
+          "id": "c",
+          "text": "AWS Trusted Advisor",
+          "feedback": "Correct. Trusted Advisor runs automated checks across the account and flags issues such as idle resources and open security settings."
+        },
+        {
+          "id": "d",
+          "text": "AWS Artifact",
+          "feedback": "Artifact is where you download AWS's compliance reports and agreements. It does not inspect your account."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Automated checks across an account are Trusted Advisor. A question-by-question review of one workload against the six pillars is the Well-Architected Tool."
+    },
+    {
+      "id": "q10-organization-readiness",
+      "type": "single-choice",
+      "skill": "Task 1.3",
+      "title": "Getting an organization ready",
+      "prompt": "A large insurance company is starting its move to AWS. Leadership wants guidance on preparing its staff, governance and business processes for the cloud across the whole organization. Which AWS resource fits this need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Well-Architected Framework",
+          "feedback": "Tempting, because it is also an AWS framework with six parts. But it guides how to build and review individual workloads, not how an organization prepares for the cloud."
+        },
+        {
+          "id": "b",
+          "text": "AWS Cloud Adoption Framework (AWS CAF)",
+          "feedback": "Correct. The CAF guides an organization's move to the cloud, including people, governance and business, across the whole company."
+        },
+        {
+          "id": "c",
+          "text": "AWS Well-Architected Tool",
+          "feedback": "The Tool reviews one workload against best practices. It does not plan staff or governance changes."
+        },
+        {
+          "id": "d",
+          "text": "AWS Trusted Advisor",
+          "feedback": "Trusted Advisor checks resources already running in an account. It gives no guidance on organizational readiness."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Well-Architected is how to build and review a workload. The Cloud Adoption Framework is how an organization plans its move to the cloud."
+    },
+    {
+      "id": "q11-dev-trade-off",
+      "type": "single-choice",
+      "skill": "Task 1.2",
+      "title": "What not to trade away",
+      "prompt": "A company accepts lower availability in its development environment, such as a single server with no standby, to save money. According to the AWS Well-Architected Framework, which pillar should the company still keep in full in that environment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reliability",
+          "feedback": "Reliability is the pillar the company is choosing to trade for cost here, and AWS accepts that trade in development environments."
+        },
+        {
+          "id": "b",
+          "text": "Performance efficiency",
+          "feedback": "Performance can be traded according to business context; a development environment rarely needs top speed."
+        },
+        {
+          "id": "c",
+          "text": "Security",
+          "feedback": "Correct. AWS says security and operational excellence are generally not traded off against the other pillars, whatever the environment."
+        },
+        {
+          "id": "d",
+          "text": "Cost optimization",
+          "feedback": "Cost is the pillar the company is optimizing for, not one it needs to protect from the trade."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Trading reliability for cost in development is a normal business decision. Security and operational excellence are generally not traded off."
+    },
+    {
+      "id": "q12-performance-actions",
+      "type": "multi-choice",
+      "skill": "Task 1.2",
+      "title": "Performance efficiency in practice",
+      "prompt": "A company wants to apply the performance efficiency pillar of the AWS Well-Architected Framework. Which actions match its design principles? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deploy the application in AWS Regions close to its customers to lower latency.",
+          "feedback": "Correct. This is 'deploy workloads closer to your customers', once called 'go global in minutes'."
+        },
+        {
+          "id": "b",
+          "text": "Run comparative tests of different instance types and storage options.",
+          "feedback": "Correct. This is 'experiment more often': virtual resources make comparisons quick and cheap."
+        },
+        {
+          "id": "c",
+          "text": "Tag every resource so its cost can be charged to the right team.",
+          "feedback": "Attributing cost to teams is the cost optimization principle 'implement granular cost allocation'."
+        },
+        {
+          "id": "d",
+          "text": "Require multi-factor authentication for every administrator.",
+          "feedback": "Stronger sign-in controls belong to the security principle 'implement a strong identity foundation'."
+        },
+        {
+          "id": "e",
+          "text": "Write a runbook for restarting the application after an incident.",
+          "feedback": "Runbooks for responding to events are operational excellence."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b"
+      ],
+      "explanation": "Performance efficiency principles include deploying closer to customers, experimenting more often, using managed services, building scalable architectures and choosing technology that fits the workload."
     }
   ]
 }
