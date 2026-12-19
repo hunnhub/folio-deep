@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { recordMisses } from "@/components/review/study-store";
+import { lessonQuestionId } from "@/lib/question-ids";
 
 /**
  * Progressive enhancement for the cloud kit (lib/lesson-blocks/cloud-kit).
@@ -10,6 +12,27 @@ import { useEffect } from "react";
  */
 
 const WORDS = ["", "one", "two", "three"];
+
+/** Set while a lesson of a guide with a mistake bank is open. */
+let study: { course: string; lesson: string } | null = null;
+
+/** A first answer that is wrong goes to the mistake bank, with a word to say so. */
+function bankFirstAnswer(question: HTMLElement, right: boolean) {
+  if (question.hasAttribute("data-ck-tried")) return;
+  question.setAttribute("data-ck-tried", "");
+  const hash = question.dataset.ckQid;
+  if (right || !study || !hash) return;
+  recordMisses(study.course, [
+    { id: lessonQuestionId(study.lesson, hash), lesson: study.lesson, from: "lesson" },
+  ]);
+  const status = question.querySelector<HTMLElement>(".ck-q__status");
+  if (status) {
+    const note = document.createElement("span");
+    note.className = "ck-q__banked";
+    note.textContent = " Saved to your mistake bank for tomorrow.";
+    status.append(note);
+  }
+}
 
 function options(question: HTMLElement): HTMLButtonElement[] {
   return Array.from(question.querySelectorAll<HTMLButtonElement>("[data-ck-option]"));
@@ -59,6 +82,7 @@ function grade(question: HTMLElement) {
     void question.offsetWidth;
     question.setAttribute("data-ck-pop", "");
   }
+  bankFirstAnswer(question, right);
   deckAnswered(question);
 }
 
@@ -295,7 +319,21 @@ function pickStrategy(lab: HTMLElement, k: number) {
   }
 }
 
-export function CloudKitEnhancer() {
+export function CloudKitEnhancer({
+  bank = null,
+}: {
+  /** Where missed questions are saved; null for guides without a mistake bank. */
+  bank?: { course: string; lesson: string } | null;
+} = {}) {
+  const course = bank?.course;
+  const lesson = bank?.lesson;
+  useEffect(() => {
+    study = course && lesson ? { course, lesson } : null;
+    return () => {
+      study = null;
+    };
+  }, [course, lesson]);
+
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
