@@ -1,0 +1,138 @@
+{
+  "title": "Practice set: why the cloud exists",
+  "description": "Twelve exam-style questions on what cloud computing is, the capacity problem, and AWS's six advantages, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statements 1.1 and 1.4",
+    "Overview of Amazon Web Services whitepaper, Six advantages of cloud computing"
+  ],
+  "questions": [
+    {
+      "id": "q01-definition",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "The definition",
+      "prompt": "Which statement best describes cloud computing as AWS defines it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Renting space in a third-party data center to host servers that the company buys and manages.",
+          "feedback": "That is colocation, a form of on premises: you still buy and run the hardware yourself."
+        },
+        {
+          "id": "b",
+          "text": "The on-demand delivery of IT resources over the internet with pay-as-you-go pricing.",
+          "feedback": "Correct. This is AWS's own definition, and each phrase carries meaning: on demand, IT resources, over the internet, pay as you go."
+        },
+        {
+          "id": "c",
+          "text": "Buying servers in advance at a discount and running them in the company's own building.",
+          "feedback": "That is the on-premises model the cloud replaces: capacity bought up front, before you know how you will use it."
+        },
+        {
+          "id": "d",
+          "text": "A long-term contract in which a provider runs a fixed number of servers for a monthly fee.",
+          "feedback": "A fixed number of servers for a fixed fee is the opposite of on demand and pay as you go."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "AWS defines cloud computing as the on-demand delivery of IT resources over the internet with pay-as-you-go pricing."
+    },
+    {
+      "id": "q02-peak",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "Buying for the busiest day",
+      "prompt": "A company that runs its own data center buys enough servers to handle its busiest day of the year. What is the most likely result for the rest of the year?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Customers are turned away on most days.",
+          "feedback": "That happens when you buy too few servers. Buying for the peak means there is always enough."
+        },
+        {
+          "id": "b",
+          "text": "Many of the servers the company paid for sit idle.",
+          "feedback": "Correct. Capacity sized for one peak day is far more than ordinary days need, and the company has already paid for all of it."
+        },
+        {
+          "id": "c",
+          "text": "The company's bill falls automatically on quiet days.",
+          "feedback": "Owned servers cost the same whether busy or idle. Only pay-as-you-go pricing follows usage."
+        },
+        {
+          "id": "d",
+          "text": "The servers can be returned to the supplier after the busy day.",
+          "feedback": "Bought hardware stays bought. Handing capacity back is exactly what on premises can't do and the cloud can."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Buying for the peak avoids lost customers but leaves paid-for capacity idle most of the year. In the cloud, capacity can follow demand instead."
+    },
+    {
+      "id": "q03-scale",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "Why AWS prices fall",
+      "prompt": "AWS has lowered its prices many times since 2006. Which advantage of the AWS Cloud explains how AWS can do this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trade fixed expense for variable expense",
+          "feedback": "This is about how customers pay, per use instead of up front. It doesn't explain why the price per unit falls."
+        },
+        {
+          "id": "b",
+          "text": "Increase speed and agility",
+          "feedback": "This is about getting resources in minutes, not about prices."
+        },
+        {
+          "id": "c",
+          "text": "Benefit from massive economies of scale",
+          "feedback": "Correct. AWS buys hardware, power and bandwidth for hundreds of thousands of customers, which lowers its costs and lets it lower prices."
+        },
+        {
+          "id": "d",
+          "text": "Stop guessing capacity",
+          "feedback": "This is about matching capacity to demand, not about AWS's unit prices."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Lower prices because of AWS's size and aggregated customer usage point to economies of scale."
+    },
+    {
+      "id": "q04-capex",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "No money up front",
+      "prompt": "A company wants to avoid spending a large amount of money on servers before it knows whether a new product will succeed. Which advantage of the AWS Cloud matches this goal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trade fixed expense for variable expense",
+          "feedback": "Correct. Instead of a large upfront purchase, the company pays only for what it uses, and can stop paying if the product fails."
+        },
+        {
+          "id": "b",
+          "text": "Go global in minutes",
+          "feedback": "This is about reaching users around the world, not about avoiding upfront spending."
+        },
+        {
+          "id": "c",
+          "text": "Benefit from massive economies of scale",
+          "feedback": "This explains low unit prices, but even cheap servers bought up front would still be an upfront investment."
+        },
+        {
+          "id": "d",
+          "text": "Stop spending money running and maintaining data centers",
+          "feedback": "This is about where staff spend their effort, not about when the company pays."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Avoiding large upfront spending and paying only for use is trading fixed (capital) expense for variable expense."
+    }
+  ]
+}
