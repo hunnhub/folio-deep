@@ -48,3 +48,14 @@ AWS defines cloud computing in one sentence, and the exam reuses its phrases. Ea
 ```
 
 Running your own hardware in your own building, or in space you rent in someone else's data center, is called **on premises**, usually shortened to on-prem. A **data center** is simply a building full of servers, with the power, cooling, network and security they need. Whenever the exam compares the cloud with something, it compares it with on premises.
+
+## Why Amazon built it
+
+In the early 2000s, Amazon.com had a problem that had nothing to do with selling books. Every team that wanted to build a new feature first spent months building the same plumbing: servers, storage, databases, networks. The work was slow, hard and identical across teams, and none of it made Amazon better for its customers. Amazon called it **undifferentiated heavy lifting**: work every company has to do that makes no company different.
+
+The fix was to build that plumbing once, as simple services any program could use over the internet, and then to sell the same services to everyone else. Amazon S3, for storing files, launched in March 2006. Amazon EC2, for renting virtual servers, followed in August 2006. Most of what you will learn in this guide grew out of those two ideas: storage you don't manage, and computers you rent instead of buy.
+
+You may have heard that AWS began as Amazon renting out spare servers it only needed for the holiday rush. Amazon's CTO, Werner Vogels, has called that a myth: AWS was built as its own product from the start, and within months it needed far more capacity than Amazon.com had spare.
+
+> [!NOTE]
+> The exam never asks for dates. It does ask about the idea behind them: AWS takes on the heavy lifting so you can spend your effort on what makes your business different. That idea returns below as one of the six advantages.
