@@ -1933,3 +1933,89 @@
     font-size: 1.3rem;
   }
 }
+
+/* ── Motion ───────────────────────────────────────────────────────────── */
+
+@keyframes er-in-next {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+@keyframes er-in-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+@keyframes er-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes er-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes er-dial {
+  from {
+    stroke-dashoffset: calc(var(--c) * 1px);
+  }
+}
+
+@keyframes er-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+@keyframes er-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes er-pulse {
+  50% {
+    background: rgba(224, 135, 92, 0.3);
+  }
+}
+
+@keyframes er-wave {
+  0% {
+    transform: rotate(0);
+  }
+  35% {
+    transform: rotate(-14deg);
+  }
+  70% {
+    transform: rotate(8deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .er *,
+  .er-brief-wrap *,
+  .er-report *,
+  .er-dialog {
+    animation: none !important;
+    transition: none !important;
+  }
+}
