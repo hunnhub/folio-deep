@@ -82,3 +82,37 @@ The Cloud Adoption Framework (six perspectives: business, people, governance, pl
 
 #### 07 · Checkpoint: Cloud Concepts
 20 questions across Domain 1.
+
+### Part 2 · How AWS is built (Domain 3)
+
+#### 08 · Regions, Availability Zones and edge locations
+How they nest, what an AZ is physically, why AZs share no single point of failure, multi-AZ for high availability, when to use several Regions (disaster recovery, business continuity, latency, data sovereignty), choosing a Region (compliance, latency, service availability, price), edge locations, Local Zones, Outposts. Task 3.2, 1.1. Visual: infrastructure map; region-choice decision.
+
+#### 09 · Ways to use AWS: console, CLI, SDKs and code
+Management Console, CLI, SDKs, APIs, infrastructure as code (CloudFormation), one-time vs repeatable work, Elastic Beanstalk as "deploy without managing". Task 3.1.
+
+### Part 3 · Security and compliance (Domain 2, 30%)
+
+#### 10 · The shared responsibility model
+Security OF the cloud vs IN the cloud, the shared controls (patch, configuration, awareness), and how the line moves for EC2, RDS, Lambda and S3. Task 2.1. Visual: interactive responsibility stack by service.
+
+#### 11 · IAM: users, groups, roles and policies
+Principals, policies (managed vs custom, identity vs resource), reading a policy, least privilege, roles for services and other accounts. Task 2.3.
+
+#### 12 · The root user, MFA and IAM Identity Center
+Tasks only the root user can do, protecting it, MFA kinds, password policies, access keys and where credentials live (Secrets Manager, Systems Manager Parameter Store), IAM Identity Center, federation, cross-account roles, Cognito and Directory Service in one line each. Task 2.3.
+
+#### 13 · Encryption, keys and certificates
+At rest vs in transit, KMS, CloudHSM, ACM, Secrets Manager rotation. Task 2.2.
+
+#### 14 · Threat detection and protection
+Shield (Standard, Advanced), WAF, Firewall Manager, GuardDuty, Inspector, Macie, Detective, Security Hub. The most confused group on the exam. Tasks 2.2, 2.4. Visual: where each one looks (network edge, workloads, data, accounts).
+
+#### 15 · Logging, auditing and governance
+CloudWatch (metrics, logs, alarms), CloudTrail (who did what), Config (what changed, compliance of settings), Organizations and SCPs, Control Tower, IAM access reports. Task 2.2. Trap: CloudTrail vs CloudWatch vs Config.
+
+#### 16 · Compliance and where to find security help
+AWS Artifact, compliance programs by region and industry, compliance that varies by service, Trusted Advisor security checks, Marketplace security products, Knowledge Center, Security Center, Security Blog, reporting abuse to the Trust and Safety team. Tasks 2.2, 2.4.
+
+#### 17 · Checkpoint: Security
+20 questions across Domain 2.
