@@ -198,3 +198,51 @@ Multi-Region questions often come as multiple response. Each correct option is o
 - Regions are isolated: resources stay in the Region where you created them, and nothing is copied to another Region unless you copy it.
 - Choose a Region by compliance first, then latency to users, then the services and features offered there, then price.
 - Edge locations cache content (CloudFront) and answer DNS (Route 53) close to users, Local Zones run AWS services in a city near users, and Outposts runs them in your own building.
+
+## Check yourself
+
+Three questions, one at a time. The exam simulation under this lesson has twelve more.
+
+```exam-question
+{
+  "task": "3.2",
+  "stem": "A new cloud team is drawing its first diagram of the AWS global infrastructure. Which statement correctly describes how the parts relate?",
+  "options": [
+    { "text": "An Availability Zone is a geographic area that contains several Regions.", "why": "It is the other way round. A Region is the geographic area, and it contains at least three Availability Zones." },
+    { "text": "An edge location is a small Availability Zone where you launch Amazon EC2 instances.", "why": "Edge locations sit outside the Regions and serve users through services such as CloudFront and Route 53. They are not zones for your EC2 instances." },
+    { "text": "A Region contains several isolated Availability Zones, and each zone is one or more data centers.", "correct": true, "why": "This is the nesting: data centers inside zones, at least three zones inside each Region, and edge locations outside the Regions, near users." },
+    { "text": "Each Region is one very large data center with several separate power supplies.", "why": "A Region is many data centers, grouped into zones that are many kilometers apart, so that one building's failure cannot take the Region down." }
+  ],
+  "rule": "Data centers sit inside Availability Zones, zones inside Regions, and edge locations outside the Regions, close to users."
+}
+```
+
+```exam-question
+{
+  "task": "3.2",
+  "stem": "A bank in Canada must store its customers' account records only in Canada. Many of its customers use the bank's app while traveling abroad. How should the bank meet the storage requirement?",
+  "cues": ["only in Canada"],
+  "options": [
+    { "text": "Store the records in any Region and encrypt them.", "why": "Encryption protects the records but does not change where they are stored, and the requirement is about location." },
+    { "text": "Cache the records at Amazon CloudFront edge locations in Canada.", "why": "Edge locations hold cached copies for fast delivery, in many countries. The records themselves would still be stored wherever the bank's Region is." },
+    { "text": "Spread the records across three Availability Zones in a US Region close to Canada.", "why": "More zones add availability, not a different country. All three zones are in the same Region, outside Canada." },
+    { "text": "Store the records in an AWS Region located in Canada.", "correct": true, "why": "Data stays in the Region where you put it unless you move it, so choosing a Region in Canada meets the residency requirement. Travelers reach it over the internet as usual." }
+  ],
+  "rule": "Data that must stay in a country points to choosing a Region in that country. Zones, encryption and edge locations do not change where data lives."
+}
+```
+
+```exam-question
+{
+  "task": "3.2",
+  "stem": "A game studio wants to run its multiplayer game servers very close to players in a large city that is far from the nearest AWS Region. The studio does not want to own or house any hardware. Which option fits best?",
+  "cues": ["far from the nearest AWS Region", "does not want to own or house any hardware"],
+  "options": [
+    { "text": "AWS Local Zones", "correct": true, "why": "A Local Zone extends a Region into a large city, in AWS's building, so game servers on EC2 can run close to players. Real-time gaming is one of the uses AWS names." },
+    { "text": "AWS Outposts", "why": "Outposts puts AWS hardware in the customer's own site, so the studio would have to house it. That breaks the second requirement." },
+    { "text": "Amazon CloudFront edge locations", "why": "Edge locations cache and deliver content close to users. They do not host the game servers the studio runs on EC2." },
+    { "text": "More Availability Zones in the nearest Region", "why": "Every zone of that Region is still far from the city, so the distance, and the latency, stay the same." }
+  ],
+  "rule": "AWS services near users in a city with no Region is a Local Zone. AWS hardware in your own building is Outposts. Cached content near users is an edge location."
+}
+```
