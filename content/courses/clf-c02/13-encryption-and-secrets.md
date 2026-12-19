@@ -148,3 +148,12 @@ Requirements often name both kinds of encryption at once, and the question comes
   "rule": "In transit means TLS, with a certificate from ACM. At rest means the storage encrypts with a KMS key. A policy that names both needs both."
 }
 ```
+
+## Key takeaways
+
+- Encryption makes stolen or exposed data useless without its key: encryption at rest protects data where it is stored, and encryption in transit, with TLS, protects it while it moves over a network.
+- AWS KMS creates and controls encryption keys in FIPS-validated HSMs, is built into services such as S3, EBS and RDS, controls each key with a key policy and IAM, and records every call in AWS CloudTrail.
+- AWS owned and AWS managed keys give encryption without the work; a customer managed key gives you control of its policy, rotation and deletion.
+- AWS CloudHSM gives you dedicated, single-tenant HSMs in your own VPC, where you manage the users and keys; choose it only when a requirement demands dedicated hardware.
+- AWS Certificate Manager provides public SSL/TLS certificates at no additional charge, installs them on services such as Elastic Load Balancing and CloudFront, and renews the ones it issued automatically.
+- Passwords and API keys belong in AWS Secrets Manager, not KMS, and deciding what to encrypt, and how, is always the customer's responsibility.
