@@ -135,3 +135,11 @@ Multiple-response questions often list tasks and ask which belong to AWS. Sort e
   "rule": "AWS takes over the buildings and the machinery up to the virtualization layer. People, permissions and decisions about data stay with you."
 }
 ```
+
+## Key takeaways
+
+- AWS is responsible for security of the cloud: the facilities, the hardware, the global network, the host operating system and virtualization layer, and the software that runs its managed services.
+- You are responsible for security in the cloud, and with every service your data, who can access it, your configuration and your encryption choices stay yours.
+- Patch management, configuration management, and awareness and training are shared controls that each side performs in its own layer, while physical and environmental controls are inherited from AWS.
+- On Amazon EC2 you patch the guest operating system and write the security group rules; on Amazon RDS AWS patches the operating system and the database engine; on AWS Lambda AWS runs the operating system and the runtime; on Amazon S3 AWS runs the whole storage service.
+- A more managed service moves more work to AWS, but it never moves your data or the decision about who can reach it.
