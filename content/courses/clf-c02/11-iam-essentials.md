@@ -231,3 +231,52 @@ Team questions often come as multiple response: one correct option picks the too
 - Every request starts denied, a matching Allow grants it, and an explicit Deny beats every Allow.
 - AWS managed policies are written and updated by AWS but are broad; customer managed (custom) policies are yours to fit and reuse; inline policies belong to exactly one identity.
 - Least privilege means granting only what each job needs: one identity per person, groups for shared jobs, and a role, never stored access keys, for applications on EC2.
+
+## Check yourself
+
+Three questions, one at a time. The exam simulation under this lesson has twelve more.
+
+```exam-question
+{
+  "task": "2.3",
+  "stem": "An IAM user belongs to two groups. One group's policy allows s3:DeleteObject on a bucket. The other group's policy explicitly denies s3:DeleteObject on the same bucket. What happens when the user tries to delete an object in that bucket?",
+  "cues": ["explicitly denies"],
+  "options": [
+    { "text": "The request is allowed, because one of the user's policies allows it.", "why": "An Allow only counts when no Deny matches. Here a Deny matches, so the Allow never gets a say." },
+    { "text": "The request is denied, because an explicit deny overrides any allow.", "correct": true, "why": "AWS checks for a matching Deny first. One explicit Deny beats any number of Allows, wherever they are attached." },
+    { "text": "The policy that was attached most recently decides the result.", "why": "The order of attachment plays no part. AWS evaluates every policy that applies, together, on every request." },
+    { "text": "The request is allowed, because permissions from groups are added together.", "why": "Allows from several groups do add up, but adding more Allows never cancels an explicit Deny." }
+  ],
+  "rule": "Everything starts denied, a matching Allow grants, and an explicit Deny always wins."
+}
+```
+
+```exam-question
+{
+  "task": "2.3",
+  "stem": "A company needs a policy that allows exactly three actions on one Amazon DynamoDB table. The same permissions must be attached to four IAM roles, and the security team wants to change them in one place later. Which type of policy should the company use?",
+  "cues": ["exactly three actions", "four IAM roles", "in one place"],
+  "options": [
+    { "text": "An AWS managed policy, such as AmazonDynamoDBFullAccess", "why": "AWS managed policies are written for every customer and cannot be edited. Full access to DynamoDB is far more than three actions on one table." },
+    { "text": "An inline policy copied into each of the four roles", "why": "Inline policies belong to one identity each. Four copies mean four edits for every change, which is what the team wants to avoid." },
+    { "text": "A group policy, with the four roles added to an IAM group", "why": "Groups contain IAM users only, so roles cannot be added to one." },
+    { "text": "A customer managed policy attached to all four roles", "correct": true, "why": "You write it for your own table and actions, attach it to many identities, and one edit updates all four roles." }
+  ],
+  "rule": "Your own exact permissions, reused across identities and changed in one place, is a customer managed (custom) policy."
+}
+```
+
+```exam-question
+{
+  "task": "2.3",
+  "stem": "A company stores reports in an Amazon S3 bucket. It wants to control access on the bucket itself, including read access for a role in a partner's AWS account. What should the company use?",
+  "cues": ["on the bucket itself", "partner's AWS account"],
+  "options": [
+    { "text": "A bucket policy, a resource-based policy that names the partner's role as the principal", "correct": true, "why": "A resource-based policy sits on the resource and says who may use it, including principals in other accounts. The partner's account must also allow its role to read the bucket." },
+    { "text": "An IAM group in the company's account that contains the partner's users", "why": "A group holds IAM users from its own account only. The partner's identities live in the partner's account." },
+    { "text": "The AWS managed policy ReadOnlyAccess, attached to the bucket", "why": "AWS managed policies are identity-based: they attach to users, groups and roles, never to buckets. Resource-based policies are always written on the resource itself." },
+    { "text": "An inline policy on each of the company's own IAM users", "why": "These say what the company's own users can do. They grant nothing to an identity in another account, and they are not on the bucket." }
+  ],
+  "rule": "A policy on the resource that names who may use it is resource-based, and an S3 bucket policy is the standard example."
+}
+```
