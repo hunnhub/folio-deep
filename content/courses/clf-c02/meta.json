@@ -17,6 +17,7 @@
   "examRoom": {
     "examName": "AWS Certified Cloud Practitioner (CLF-C02)",
     "sectionLabel": "Domain",
+    "passPercent": 70,
     "pace": {
       "questions": 65,
       "minutes": 90
@@ -24,19 +25,23 @@
     "domains": [
       {
         "code": "1",
-        "title": "Cloud Concepts"
+        "title": "Cloud Concepts",
+        "weight": 24
       },
       {
         "code": "2",
-        "title": "Security and Compliance"
+        "title": "Security and Compliance",
+        "weight": 30
       },
       {
         "code": "3",
-        "title": "Cloud Technology and Services"
+        "title": "Cloud Technology and Services",
+        "weight": 34
       },
       {
         "code": "4",
-        "title": "Billing, Pricing, and Support"
+        "title": "Billing, Pricing, and Support",
+        "weight": 12
       }
     ]
   }
