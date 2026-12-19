@@ -1,0 +1,101 @@
+<svg viewBox="0 0 960 544" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three panels. Cloud: the web, app and data parts all run in AWS, and the company's building runs no servers. Hybrid: web and app run in AWS, the data stays in the company's building, and a VPN or Direct Connect link joins the two. On premises: web, app and data all run on virtualization in the company's own building, sometimes called a private cloud, and AWS is not used.">
+  <defs>
+    <pattern id="f02d-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="1.4" fill="#d3c8b4" fill-opacity="0.5" />
+    </pattern>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="544" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="512" fill="url(#f02d-grid)" />
+  <rect x="16" y="16" width="928" height="512" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Panel frames -->
+  <g fill="#fbfaf6" fill-opacity="0.7" stroke="#e4dfd4" stroke-width="1.5">
+    <rect x="36" y="36" width="280" height="472" rx="12" />
+    <rect x="340" y="36" width="280" height="472" rx="12" />
+    <rect x="644" y="36" width="280" height="472" rx="12" />
+  </g>
+
+  <!-- Panel titles -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+    <text x="56" y="80" font-size="24" fill="#26221c">Cloud</text>
+    <text x="56" y="108" font-size="18" fill="#7c7468">all in AWS</text>
+    <text x="360" y="80" font-size="24" fill="#26221c">Hybrid</text>
+    <text x="360" y="108" font-size="18" fill="#7c7468">joined together</text>
+    <text x="664" y="80" font-size="24" fill="#26221c">On premises</text>
+    <text x="664" y="108" font-size="18" fill="#7c7468">private cloud</text>
+  </g>
+
+  <!-- AWS boxes (top row) -->
+  <g fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2">
+    <rect x="56" y="128" width="240" height="130" rx="10" />
+    <rect x="360" y="128" width="240" height="130" rx="10" />
+  </g>
+  <rect x="664" y="128" width="240" height="130" rx="10" fill="none" stroke="#c9c1b2" stroke-width="1.6" stroke-dasharray="6 6" />
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18">
+    <text x="72" y="154" fill="#3a6b8a">AWS</text>
+    <text x="376" y="154" fill="#3a6b8a">AWS</text>
+    <text x="680" y="154" fill="#a99c81">AWS</text>
+    <text x="784" y="216" text-anchor="middle" fill="#7c7468">not used</text>
+  </g>
+
+  <!-- Your building boxes (bottom row) -->
+  <rect x="56" y="322" width="240" height="140" rx="10" fill="none" stroke="#c9c1b2" stroke-width="1.6" stroke-dasharray="6 6" />
+  <g fill="#fdfcfa" stroke="#26221c" stroke-width="2">
+    <rect x="360" y="322" width="240" height="140" rx="10" />
+    <rect x="664" y="322" width="240" height="140" rx="10" />
+  </g>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18">
+    <text x="72" y="348" fill="#a99c81">your building</text>
+    <text x="176" y="410" text-anchor="middle" fill="#7c7468">no servers</text>
+    <text x="376" y="348" fill="#26221c">your building</text>
+    <text x="680" y="348" fill="#26221c">your building</text>
+  </g>
+
+  <!-- Parts running in AWS -->
+  <g fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5">
+    <rect x="68" y="190" width="64" height="40" rx="6" />
+    <rect x="144" y="190" width="64" height="40" rx="6" />
+    <rect x="220" y="190" width="64" height="40" rx="6" />
+    <rect x="372" y="190" width="64" height="40" rx="6" />
+    <rect x="448" y="190" width="64" height="40" rx="6" />
+  </g>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c" text-anchor="middle">
+    <text x="100" y="216">web</text>
+    <text x="176" y="216">app</text>
+    <text x="252" y="216">data</text>
+    <text x="404" y="216">web</text>
+    <text x="480" y="216">app</text>
+  </g>
+
+  <!-- Parts running in your building -->
+  <g fill="#fdfcfa" stroke="#26221c" stroke-width="1.5">
+    <rect x="388" y="372" width="64" height="40" rx="6" />
+    <rect x="676" y="364" width="64" height="40" rx="6" />
+    <rect x="752" y="364" width="64" height="40" rx="6" />
+    <rect x="828" y="364" width="64" height="40" rx="6" />
+  </g>
+  <rect x="676" y="412" width="216" height="34" rx="6" fill="#f1ede4" stroke="#7c7468" stroke-width="1.5" />
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c" text-anchor="middle">
+    <text x="420" y="398">data</text>
+    <text x="708" y="390">web</text>
+    <text x="784" y="390">app</text>
+    <text x="860" y="390">data</text>
+    <text x="784" y="435" fill="#7c7468">virtualization</text>
+  </g>
+
+  <!-- The hybrid link -->
+  <line x1="420" y1="258" x2="420" y2="322" stroke="#9c3b27" stroke-width="4" stroke-linecap="round" />
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">
+    <text x="434" y="284">VPN or</text>
+    <text x="434" y="306">Direct Connect</text>
+  </g>
+
+  <!-- Captions -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">
+    <text x="56" y="494">every cloud benefit</text>
+    <text x="360" y="494">some stays on site</text>
+    <text x="664" y="494">dedicated, all yours</text>
+  </g>
+</svg>
