@@ -240,7 +240,7 @@ function stats(spec: LabSpec, strategy: Strategy, result: Result): ElementConten
       element("span", {}, [
         element("strong", {}, [text(money(spec, result.bill))]),
         text(
-          ` in total, at ${money(spec, price)} per ${strategy.rate === "own" ? "owned" : "rented"} ${one} a ${spec.period}`
+          ` in total, at ${money(spec, price)} per ${strategy.rate === "own" ? "owned" : "rented"} ${one} ${/^[aeiou]/i.test(spec.period) ? "an" : "a"} ${spec.period}`
         ),
       ])
     );
