@@ -59,3 +59,45 @@ You may have heard that AWS began as Amazon renting out spare servers it only ne
 
 > [!NOTE]
 > The exam never asks for dates. It does ask about the idea behind them: AWS takes on the heavy lifting so you can spend your effort on what makes your business different. That idea returns below as one of the six advantages.
+
+## The capacity guess, in one picture
+
+Before the cloud, every launch began with one question: how many servers do we buy? The lab below is a year in the life of an online shop. Each column is a month, and its height is how many servers the shop needs that month. November and December are the holiday rush.
+
+Try each strategy and watch three things: the striped part (servers paid for but never used), the dashed part (customers the shop couldn't serve), and the bill.
+
+```capacity-lab
+{
+  "title": "A year of servers for an online shop",
+  "intro": "Each column is one month: how many servers the shop needs. Illustrative prices: an owned server costs $100 a month all in, a rented one $130.",
+  "unit": "servers",
+  "period": "month",
+  "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  "demand": [30, 26, 28, 30, 32, 30, 28, 30, 34, 40, 88, 100],
+  "cost": { "own": 100, "rent": 130, "currency": "$" },
+  "strategies": [
+    {
+      "label": "Buy for the peak",
+      "capacity": "peak",
+      "note": "You bought 100 servers so December never breaks. For ten months most of them do nothing, and you paid for all of them before the year began."
+    },
+    {
+      "label": "Buy for the average",
+      "capacity": "average",
+      "note": "Fewer than half the servers and less than half the bill. But in November and December, the weeks that earn the most, the shop turns customers away."
+    },
+    {
+      "label": "Rent what you use",
+      "capacity": "follow",
+      "headroom": 10,
+      "note": "Capacity follows demand with 10% to spare. Each rented server costs 30% more than an owned one, yet the year costs far less than buying for the peak, and nobody is turned away."
+    }
+  ]
+}
+```
+
+Buying for the peak never fails a customer, but 59% of what you paid for sits idle, and the whole $120,000 was spent before the first sale. Buying for the average looks cheapest at $50,400, until you notice it turned away 21% of the year's demand, all of it in the two months that matter most. Renting cost $71,240 with almost nothing wasted and nobody turned away.
+
+Notice what happened to the price. Owning was the cheaper way to get *a server*. Renting was the cheaper way to get *the servers you needed*. That is the whole economic case for the cloud: on premises you pay for your guess, in the cloud you pay for what actually happened. The prices here are invented to keep the arithmetic simple, but the shape is real, and it sits behind most exam questions about cost.
+
+Two terms come out of this picture. A server bought up front is a **capital expense** (CapEx): a large, fixed payment for something you own. Renting is an **operating expense** (OpEx): paid as you go, and it rises and falls with use. And capacity that grows and shrinks with demand, as in the third strategy, is called **elastic**. Lesson 03 is about elasticity, and lesson 04 about the money.
