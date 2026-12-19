@@ -88,3 +88,9 @@ Multiple-response questions work the same way, with one extra trap: two options 
   "rule": "Moving to AWS hands the data center work to AWS. It never hands over the security of your data and access, so any option claiming AWS secures everything for you is wrong."
 }
 ```
+
+## What is not on the exam
+
+The exam guide says plainly what it does not test: coding, designing cloud architecture, troubleshooting, implementation, and load or performance testing. You need to know what a service is for, not how to configure it.
+
+It also lists services that are out of scope. Courses and practice tests often still cover some of them, so here are the ones you can skip with a clear conscience: AWS CodeDeploy, AWS CloudShell, AWS CodeArtifact, Amazon CodeGuru, Amazon MSK, Amazon Personalize, Amazon Fraud Detector, AWS Network Firewall, AWS Transfer Family, Amazon Keyspaces, Amazon MemoryDB, Amazon FSx for Lustre, AWS Wavelength and AWS IoT Greengrass.
