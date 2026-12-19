@@ -166,3 +166,36 @@ Systems Manager, CloudFormation recap, Service Catalog, License Manager, Service
 
 #### 31 · Checkpoint: Technology
 20 questions across Domain 3.
+
+### Part 8 · Billing, pricing and support (Domain 4, 12%)
+
+#### 32 · Paying for compute
+On-Demand, Reserved Instances (standard vs convertible, regional flexibility, sharing in Organizations), Savings Plans, Spot, Dedicated Hosts vs Dedicated Instances, Capacity Reservations. Task 4.1. Visual: pick the purchase option from the workload's shape.
+
+#### 33 · Data transfer and storage pricing
+Inbound free, outbound charged, between Regions vs within a Region vs between AZs, what S3 and EBS bill for. Task 4.1.
+
+#### 34 · Cost management tools
+Budgets, Cost Explorer, Pricing Calculator, Cost and Usage Reports, cost allocation tags (AWS-generated vs user-defined), Organizations consolidated billing, the Free Tier. Task 4.2. Trap: Budgets (alerts, forward-looking) vs Cost Explorer (analysis, past and forecast).
+
+#### 35 · Support plans and where to get help
+Basic, Business Support+, Enterprise, Unified Operations: what each adds and its response times; Support Center; re:Post, Knowledge Center, Prescriptive Guidance, documentation, whitepapers; Partners (APN, ISVs, system integrators) and their benefits; Marketplace; Professional Services and solutions architects; Trusted Advisor and Health Dashboard and Health API; Trust and Safety. Task 4.3.
+
+#### 36 · Checkpoint: Billing and Support
+20 questions across Domain 4.
+
+### Part 9 · Exam sprint
+
+#### 37 · The look-alike services
+Every pair and trio the exam uses as distractors, side by side, with the one question that separates them.
+
+#### 38 · Keyword rapid fire
+Trigger words to answers as recall reveals, grouped by domain.
+
+#### 39 · The exam-day playbook
+Reading a stem, elimination, multiple response, time per question, flagging, online proctoring or test center check-in, the night before.
+
+#### 40 · Mock exam 1
+#### 41 · Mock exam 2
+#### 42 · Mock exam 3
+65 questions each, 90 minutes, weighted like the exam (16 Domain 1, 19 Domain 2, 22 Domain 3, 8 Domain 4), some "Select TWO", every option explained, sat in the exam room (no untimed mode).
