@@ -84,3 +84,54 @@ One rule of thumb explains the middle rows: whoever can log in to an operating s
 
 > [!WARNING]
 > "Managed" never means "secured for you". An RDS database with a weak password and a security group open to the whole internet is the customer's breach, however well AWS patched the engine.
+
+## How the exam asks it
+
+Most questions on this lesson name a task and ask who owns it. These words decide them:
+
+| The question says | The answer is | The trap |
+| --- | --- | --- |
+| "patch the guest operating system" on EC2 | The customer | AWS, because AWS supplied the image the instance started from |
+| "patch the database engine" or the OS of Amazon RDS | AWS | The customer, because it is the customer's database |
+| the "operating system" or "runtime" of AWS Lambda | AWS | The customer, because it wrote the function |
+| "physical security", "data center access", "disposing of storage devices" | AWS | Any option in which the customer does it |
+| "customer data", "IAM users", "permissions", "whether to encrypt" | The customer | AWS, because IAM and encryption are AWS services |
+| "security group rules", "bucket policy", "public access" | The customer | AWS, because the setting lives in an AWS service |
+| "patch management", "configuration management", "training employees" | Shared: each side in its own layer | AWS training the customer's staff |
+| "physical and environmental controls" | Inherited from AWS | Calling them shared |
+| "managed service", "serverless" | More work moves to AWS, never data or access | Thinking AWS now secures everything |
+
+Here is the classic version. The same flaw, two services, two different answers.
+
+```exam-question
+{
+  "task": "2.1",
+  "stem": "A company runs its web application on Amazon EC2 instances and keeps its data in an Amazon RDS DB instance. A serious security flaw is announced in a widely used operating system. Under the AWS shared responsibility model, who must patch the operating system of the EC2 instances, and the operating system under the RDS DB instance?",
+  "cues": ["Amazon EC2 instances", "Amazon RDS DB instance", "patch the operating system"],
+  "options": [
+    { "text": "The company patches both.", "why": "Half right. RDS gives the customer no login to its operating system: AWS installs and patches it, along with the database engine." },
+    { "text": "AWS patches both.", "why": "Half right. On EC2 the guest operating system is the customer's, including its updates and security patches." },
+    { "text": "The company patches the EC2 instances; AWS patches the operating system under the RDS DB instance.", "correct": true, "why": "EC2 is the customer's from the guest operating system up. RDS is a managed database, and AWS patches the operating system and the engine beneath it." },
+    { "text": "AWS patches the EC2 instances; the company patches the operating system under the RDS DB instance.", "why": "This is the model exactly backwards. The more managed service, RDS, is the one where AWS patches." }
+  ],
+  "rule": "EC2: you patch the guest OS. RDS: AWS patches the OS and the engine. Whoever can log in to the operating system patches it."
+}
+```
+
+Multiple-response questions often list tasks and ask which belong to AWS. Sort each option by who can reach it.
+
+```exam-question
+{
+  "task": "2.1",
+  "stem": "A company is moving its applications from its own data center to AWS. Its security manager asks which security tasks AWS will take over under the AWS shared responsibility model. Which tasks are AWS's responsibility?",
+  "cues": ["take over", "AWS's responsibility"],
+  "options": [
+    { "text": "Controlling who can physically enter the data center buildings", "correct": true, "why": "Physical security of the facilities is security of the cloud. The company inherits it completely." },
+    { "text": "Creating user accounts and permissions for the company's staff", "why": "AWS provides IAM, but who gets which permission is always the customer's decision." },
+    { "text": "Patching the host operating system and the virtualization layer of the physical servers", "correct": true, "why": "AWS manages everything from the host operating system and virtualization layer down to the facilities." },
+    { "text": "Deciding whether the company's data is encrypted at rest", "why": "Encryption choices are the customer's. AWS offers the features and some defaults, but the decision about the data is the company's." },
+    { "text": "Training the company's developers to write secure code", "why": "Awareness and training is a shared control: AWS trains its own employees, and the company trains its own." }
+  ],
+  "rule": "AWS takes over the buildings and the machinery up to the virtualization layer. People, permissions and decisions about data stay with you."
+}
+```
