@@ -35,3 +35,21 @@ Two terms in that table need a definition. When AWS runs a virtual server for yo
 Why can the right-hand column never move to AWS? Because AWS can build a lock but cannot know who should hold the keys. A setting that makes files public is a leak in one company and the whole point in another, such as the images of a public website. So AWS gives you the controls and safe defaults, and the decision stays yours. New S3 buckets have blocked public access by default since April 2023, and new objects have been encrypted by default since January 2023. You can still turn the first off or choose a different kind of encryption, and then the result is yours. Lesson 11 teaches IAM, where you decide who can do what, and lesson 13 the encryption services.
 
 AWS's half is checked by outside auditors as part of its compliance programs, and lesson 16 shows where to download their reports.
+
+## Controls you inherit, controls you share
+
+A **control** is a safeguard an auditor can check: locked doors, regular patching, staff who know a phishing email when they see one. AWS sorts every control into three kinds, and the exam asks which is which.
+
+![Five controls split by a vertical line, AWS on the left and you on the right. Physical and environmental controls are inherited: AWS does all of it and you inherit it. Patch management, configuration management, and awareness and training are shared: AWS works on its infrastructure and its employees, you on your guest operating systems, databases, apps and employees. Zone security is customer-specific: only you do it.](/learn/clf-c02/10-three-kinds-of-control.svg)
+
+**Inherited controls** are ones you receive whole from AWS. AWS's example is physical and environmental controls: you never guard a door or cool a server room, and when an auditor asks about them, the answer is AWS's.
+
+**Shared controls** apply to both AWS's infrastructure and your part of it, but, in AWS's words, "in completely separate contexts or perspectives". Each side does the same kind of work on its own things. AWS names three:
+
+- **Patch management.** AWS patches and fixes flaws within the infrastructure; you patch your guest operating systems and your applications.
+- **Configuration management.** AWS maintains the configuration of its infrastructure devices; you configure your own guest operating systems, databases and applications.
+- **Awareness and training.** AWS trains its own employees; you train yours.
+
+Read "shared" carefully. It never means that AWS and you do one task together, or that either side can hand its half to the other. Keeping your staff trained is your responsibility, never AWS's, and you will never patch AWS's network switches. Each half belongs completely to one side.
+
+**Customer-specific controls** are yours alone and depend on what you build. AWS's example is zone security: keeping certain data inside particular security environments, which only you can decide.
