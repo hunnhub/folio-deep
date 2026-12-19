@@ -1470,3 +1470,139 @@
   font-weight: 400;
   color: var(--muted);
 }
+
+.er-panel {
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+  border: 1px solid var(--er-frame);
+  border-radius: 16px;
+  background: var(--er-card);
+}
+
+.er-panel__title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.er-panel__lead {
+  max-width: 42rem;
+  margin: 0.4rem 0 1.4rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.er-panel__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.er-panel__row .er-filters {
+  margin: 0;
+}
+
+.er-domains {
+  display: grid;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.er-domain__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+}
+
+.er-domain__name {
+  font-size: 0.98rem;
+  font-weight: 550;
+}
+
+.er-domain__code {
+  margin-right: 0.6rem;
+  font-family: var(--font-code);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.er-badge {
+  padding: 0.22rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--er-bad) 32%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--er-bad) 9%, transparent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--er-bad);
+  white-space: nowrap;
+}
+
+.er-badge[data-ok] {
+  border-color: color-mix(in srgb, var(--er-good) 32%, transparent);
+  background: color-mix(in srgb, var(--er-good) 9%, transparent);
+  color: var(--er-good);
+}
+
+.er-domain__bar {
+  position: relative;
+  height: 8px;
+  margin-top: 0.55rem;
+  border: 1px solid var(--er-frame);
+  border-radius: 99px;
+  background: var(--er-panel);
+}
+
+.er-domain__bar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--p) * 1%);
+  border-radius: inherit;
+  background: var(--er-bad);
+  transform-origin: left;
+  animation: er-grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 0.2s);
+}
+
+.er-domain:has(.er-badge[data-ok]) .er-domain__bar span {
+  background: var(--er-good);
+}
+
+.er-domain__bar::after {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: calc(var(--pass) * 1%);
+  width: 2px;
+  background: var(--ink);
+  content: "";
+  opacity: 0.55;
+}
+
+.er-domain__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.9rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.er-domain__meta b {
+  color: var(--ink);
+}
+
+.er-domain__task {
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+}
