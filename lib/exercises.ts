@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { isCourseVisible, type CourseVisibilityOptions } from "./courses";
 import type {
+  ExamRoomConfig,
   ExerciseOption,
   ExerciseGlossaryTerm,
   ExerciseQuestion,
@@ -253,6 +254,51 @@ function normalizeQuestion(value: unknown): ExerciseQuestion | null {
   return null;
 }
 
+/**
+ * The course-wide exam room settings from meta.json, or undefined when the
+ * course keeps the classic practice and timed runner.
+ */
+function readExamRoom(courseSlug: string): ExamRoomConfig | undefined {
+  if (!isSafeSlug(courseSlug)) return undefined;
+  const file = path.join(COURSES_DIR, courseSlug, "meta.json");
+  if (!fs.existsSync(file)) return undefined;
+  try {
+    const meta = JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, unknown>;
+    const raw = meta.examRoom;
+    if (!raw || typeof raw !== "object") return undefined;
+    const room = raw as Record<string, unknown>;
+    const examName = asString(room.examName);
+    if (!examName) return undefined;
+    const domains = Array.isArray(room.domains)
+      ? room.domains
+          .map((item) => {
+            if (!item || typeof item !== "object") return null;
+            const d = item as Record<string, unknown>;
+            const code = asString(String(d.code ?? ""));
+            const title = asString(d.title);
+            return code && title ? { code, title } : null;
+          })
+          .filter((d): d is { code: string; title: string } => d !== null)
+      : [];
+    const pace =
+      room.pace && typeof room.pace === "object"
+        ? (room.pace as Record<string, unknown>)
+        : null;
+    const paceQuestions = asNumber(pace?.questions);
+    const paceMinutes = asNumber(pace?.minutes);
+    return {
+      examName,
+      sectionLabel: asString(room.sectionLabel) ?? "Section",
+      domains,
+      ...(paceQuestions && paceMinutes
+        ? { pace: { questions: paceQuestions, minutes: paceMinutes } }
+        : {}),
+    };
+  } catch {
+    return undefined;
+  }
+}
+
 function exercisePath(courseSlug: string, lessonSlug: string): string | null {
   if (!isSafeSlug(courseSlug) || !isSafeSlug(lessonSlug)) return null;
   return path.join(COURSES_DIR, courseSlug, "exercises", `${lessonSlug}.json`);
@@ -279,6 +325,7 @@ function normalizeExercise(
   const variants = normalizeVariants(raw.variants);
 
   if (!title || !description || questions.length === 0) return null;
+  const examRoom = readExamRoom(courseSlug);
 
   return {
     courseSlug,
@@ -295,6 +342,7 @@ function normalizeExercise(
     glossary: normalizeGlossary(raw.glossary),
     questions,
     ...(variants.length > 0 ? { variants } : {}),
+    ...(examRoom ? { examRoom } : {}),
   };
 }
 
