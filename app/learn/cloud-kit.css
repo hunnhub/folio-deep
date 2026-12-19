@@ -2061,3 +2061,151 @@
     transform: translateY(-1.2px);
   }
 }
+
+/* Today */
+
+.prose .ck-scene .sc-cloud {
+  fill: var(--sc-cloud);
+  stroke: var(--sc-cloud-line);
+  stroke-width: 2;
+}
+
+.prose .ck-scene .sc-slab {
+  fill: var(--ck-steel);
+}
+
+.prose .ck-scene .sc-elastic {
+  transform-origin: center;
+  animation: sc-elastic 3.6s var(--ck-ease) var(--d, 0s) infinite;
+}
+
+@keyframes sc-elastic {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  45%,
+  60% {
+    opacity: 0.12;
+    transform: scale(0.82);
+  }
+}
+
+.prose .ck-scene .sc-link {
+  fill: none;
+  stroke: var(--sc-cloud-line);
+  stroke-dasharray: 3 5;
+  stroke-width: 2;
+}
+
+.prose .ck-scene .sc-packet {
+  fill: var(--ck-steel);
+  opacity: 0;
+  animation: sc-packet 1.65s linear var(--d, 0s) infinite;
+}
+
+@keyframes sc-packet {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(54px);
+  }
+}
+
+.prose .ck-scene .sc-desk {
+  fill: var(--sc-desk);
+}
+
+.prose .ck-scene .sc-desk-leg {
+  fill: var(--sc-desk-leg);
+}
+
+.prose .ck-scene .sc-laptop {
+  fill: var(--sc-laptop);
+}
+
+.prose .ck-scene .sc-screen {
+  fill: var(--sc-screen);
+}
+
+.prose .ck-scene .sc-bar {
+  fill: var(--ck-steel);
+  opacity: 0.5;
+  transform-origin: bottom;
+}
+
+.prose .ck-scene .sc-capacity {
+  fill: none;
+  stroke: var(--ck-ochre);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.prose .ck-scene .sc-mug {
+  fill: var(--ck-bad);
+}
+
+.prose .ck-scene .sc-mug-handle {
+  fill: none;
+  stroke: var(--ck-bad);
+  stroke-width: 3;
+}
+
+.prose .ck-scene .sc-steam {
+  fill: none;
+  stroke: var(--faint);
+  stroke-linecap: round;
+  stroke-width: 1.6;
+  animation: sc-rise 3.2s ease-out infinite;
+}
+
+.prose .ck-scene .sc-chair {
+  fill: var(--sc-chair);
+}
+
+.prose .ck-scene .sc-pot {
+  fill: var(--sc-pot);
+}
+
+.prose .ck-scene .sc-leaf {
+  fill: var(--sc-leaf);
+  transform-origin: bottom center;
+  animation: sc-sway 5s ease-in-out infinite;
+}
+
+.prose .ck-scene .sc-leaf--dark {
+  fill: var(--ck-ok);
+  animation-delay: -2.5s;
+}
+
+@keyframes sc-sway {
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .prose .ck-scene__labels {
+    gap: 0.75rem;
+    font-size: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prose .ck-scene * {
+    animation: none !important;
+  }
+
+  .prose .ck-scene :where(.sc-wave, .sc-sweat, .sc-packet) {
+    opacity: 0;
+  }
+}
