@@ -54,3 +54,27 @@ Shield Standard works best on CloudFront, Route 53 and Global Accelerator, which
 Now picture a company with 50 AWS accounts, one per team, grouped in AWS Organizations, the service that manages many accounts together (lesson 15 covers it). Setting WAF rules by hand in 50 accounts, and remembering to do it in every new one, is how gaps appear. **AWS Firewall Manager** lets the security team set its protections once and applies them across the organization's accounts and resources, including accounts and resources added later. It manages AWS WAF rules, Shield Advanced protection, and the VPC security groups that lesson 10 called each instance's firewall, among others. Firewall Manager inspects no traffic itself: it is the manager of the guards, and it needs AWS Organizations to work.
 
 AWS Network Firewall, which Firewall Manager can also manage, is on the exam guide's out-of-scope list. You will not be tested on it.
+
+## Inside your account: GuardDuty, Detective, Inspector and Macie
+
+Guards at the front door cannot see a stolen key being used, a flaw in your software, or a spreadsheet in the wrong bucket. Four services look inside the account, and each answers one question.
+
+| Service | Its question | Where it looks | Example finding |
+| --- | --- | --- | --- |
+| Amazon GuardDuty | Is something bad happening? | Account activity: CloudTrail management events, VPC Flow Logs, DNS logs | An access key making API calls at 3 a.m. from a country where nobody works |
+| Amazon Detective | How did it start, and what did it touch? | The same activity plus GuardDuty findings, up to a year back | Everything that key did in the past month, linked together |
+| Amazon Inspector | What is weak, before anyone exploits it? | EC2 instances, container images in Amazon ECR, Lambda functions | An old library with a known flaw inside a container image |
+| Amazon Macie | What is sensitive, and where? | Objects and bucket settings in Amazon S3 | A spreadsheet of home addresses in a test bucket |
+
+**Amazon GuardDuty** is a threat detection service. The moment you turn it on, it reads three sources: AWS CloudTrail management events (the record of API calls that lesson 15 covers), VPC Flow Logs (which addresses your EC2 instances talk to), and DNS logs (which domain names they look up). You install no agents and set up none of those logs, because GuardDuty reads its own copy. It compares what it sees with threat intelligence, such as lists of known malicious IP addresses and domains, and with machine learning models of what is normal for your account. The startup's leaked key, launching servers in an unused Region that look up cryptocurrency mining domains, is exactly what it reports. Optional protection plans extend it to S3 data access, Amazon EKS, Amazon RDS logins, Lambda and malware scanning.
+
+**Amazon Detective** starts where a GuardDuty finding ends. The finding says a key was used from an unusual place; the analyst then asks what else that key did, since when, and which resources it touched. Detective links CloudTrail activity, VPC Flow Logs and GuardDuty findings from up to a year back into visualizations, so the root cause can be found without writing queries. It investigates findings; it does not raise them.
+
+**Amazon Inspector** is a vulnerability management service. It discovers your EC2 instances, container images in Amazon ECR and Lambda functions by itself, and keeps scanning them for software vulnerabilities and unintended network exposure, such as an instance reachable from the internet on a port nobody meant to open. Publicly known software flaws have IDs called CVEs (Common Vulnerabilities and Exposures), and when a new CVE affects your software, Inspector rescans by itself. It tells you what to patch; on EC2 the patching is still yours, as lesson 10 showed.
+
+**Amazon Macie** inventories your S3 buckets and uses machine learning and pattern matching to find sensitive data in the objects: personal data such as names, addresses and national ID numbers, financial data such as credit card numbers, and credentials. It also watches bucket settings and raises a finding when, for example, a bucket becomes publicly accessible. Macie looks only in Amazon S3.
+
+> [!WARNING]
+> Detection is not protection. GuardDuty, Detective, Inspector and Macie report problems; none of them blocks traffic or fixes anything by itself. A question that asks to block or stop something wants a guard, such as Shield, WAF or a security group. A question that asks to find or detect something wants a detector.
+
+One trap deserves its own sentence: S3 in a question does not automatically mean Macie. Macie looks at what is in a bucket. Someone reading the bucket at 3 a.m. from an IP address on a threat list is activity, and activity is GuardDuty.
