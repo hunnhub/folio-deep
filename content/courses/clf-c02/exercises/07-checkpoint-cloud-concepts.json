@@ -341,6 +341,326 @@
       ],
       "correctOptionIds": ["a", "d"],
       "explanation": "A guided review of one workload against the six pillars is the Well-Architected Tool. Automated checks across the whole account are Trusted Advisor."
+    },
+    {
+      "id": "q11-business-perspective",
+      "type": "single-choice",
+      "skill": "Task 1.3",
+      "title": "Strategy and new products",
+      "prompt": "A retailer's CEO and CFO want the move to AWS to serve the company's strategy. They ask for a business case for the move, and they want to use customer data to launch new cloud-enabled services, such as personalized offers. Which perspective of the AWS Cloud Adoption Framework (AWS CAF) focuses on these goals?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Governance",
+          "feedback": "Governance steers the program once it runs: it checks that the promised benefits are delivered and keeps risk and spend under control. Setting the strategy and creating new products comes first, in another perspective."
+        },
+        {
+          "id": "b",
+          "text": "Platform",
+          "feedback": "Platform builds the technical cloud environment and modernizes workloads. The goals here are strategic and commercial."
+        },
+        {
+          "id": "c",
+          "text": "Business",
+          "feedback": "Correct. The Business perspective makes sure cloud investments speed up the company's transformation and business outcomes: strategy, the business case, new products and value from data."
+        },
+        {
+          "id": "d",
+          "text": "People",
+          "feedback": "People covers skills, culture, leadership and organization structure. Nothing in the scenario is about the workforce."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Strategy, the business case, new cloud-enabled products and value from data belong to the Business perspective. Governance then checks that the benefits arrive, with risk and spend under control."
+    },
+    {
+      "id": "q12-operational-efficiency",
+      "type": "single-choice",
+      "skill": "Task 1.3",
+      "title": "Lower running costs, more done",
+      "prompt": "A logistics company's leaders expect the move to AWS to cut the cost of running its systems and to free its staff from routine infrastructure work, so that they finish more projects each quarter. Which business outcome of the AWS Cloud Adoption Framework (AWS CAF) does this describe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Increased operational efficiency",
+          "feedback": "Correct. AWS describes this outcome as lower operating costs and higher productivity, along with a better employee and customer experience."
+        },
+        {
+          "id": "b",
+          "text": "Increased revenue",
+          "feedback": "Revenue comes from new products, new customers and new markets. The leaders expect lower costs and more productive staff, not new income."
+        },
+        {
+          "id": "c",
+          "text": "Reduced business risk",
+          "feedback": "Risk falls through better reliability, performance and security. Nothing in the scenario is about outages or threats."
+        },
+        {
+          "id": "d",
+          "text": "Improved environmental, social, and governance (ESG) performance",
+          "feedback": "ESG performance is about sustainability and corporate transparency. Cutting running costs and saving staff time is a different outcome."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Lower operating costs and more productive staff point to increased operational efficiency."
+    },
+    {
+      "id": "q13-replatform-new-os",
+      "type": "single-choice",
+      "skill": "Task 1.3",
+      "title": "Same code, newer operating system",
+      "prompt": "A company is moving an application to AWS. Its servers run an operating system version that no longer receives security updates. During the move, the company will run the application on Amazon EC2 instances with the latest version of the operating system and make the small configuration changes this needs. The application's code and design stay the same. Which migration strategy is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rehost",
+          "feedback": "Rehost copies servers to Amazon EC2 exactly as they are. Upgrading the operating system on the way changes the platform under the code, so this is more than lift and shift."
+        },
+        {
+          "id": "b",
+          "text": "Refactor",
+          "feedback": "Refactor redesigns the application, for example into microservices. Here the code and the design stay as they are."
+        },
+        {
+          "id": "c",
+          "text": "Relocate",
+          "feedback": "Relocate moves a whole platform, such as a VMware environment, to a cloud version of the same platform with no change to how it is operated. Here each server's operating system changes."
+        },
+        {
+          "id": "d",
+          "text": "Replatform",
+          "feedback": "Correct. The code stays the same while the platform under it changes. AWS lists upgrading the operating system to the latest version as a common reason to replatform, also called lift and reshape."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Ask what changed. Nothing: rehost. The platform under the code, such as a newer operating system or a managed database: replatform. The design of the application: refactor."
+    },
+    {
+      "id": "q14-discovery-and-dms",
+      "type": "multi-choice",
+      "skill": "Task 1.3",
+      "title": "Map the servers, then move the database",
+      "prompt": "Before it plans the order of its migration, a company must find out which of its 200 on-premises servers communicate with each other. It will then move its production MySQL database to Amazon RDS for MySQL while the database keeps taking orders, with only a short pause at the switch. Which AWS services should the company use? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Schema Conversion Tool (AWS SCT)",
+          "feedback": "SCT converts a schema between different database engines. MySQL to Amazon RDS for MySQL is the same engine, so there is nothing to convert."
+        },
+        {
+          "id": "b",
+          "text": "AWS Application Discovery Service",
+          "feedback": "Correct. It collects configuration, usage and network connection data from on-premises servers, showing which servers talk to each other so they can be moved together."
+        },
+        {
+          "id": "c",
+          "text": "AWS Application Migration Service",
+          "feedback": "It copies whole servers to Amazon EC2 as they are. Amazon RDS is a managed service with no server to copy onto, so it cannot do this move."
+        },
+        {
+          "id": "d",
+          "text": "Migration Evaluator",
+          "feedback": "Migration Evaluator builds a business case with projected AWS costs. It neither maps which servers talk to each other for the migration plan nor moves any data."
+        },
+        {
+          "id": "e",
+          "text": "AWS Database Migration Service (AWS DMS)",
+          "feedback": "Correct. DMS copies the data and keeps replicating new changes while the source stays live, so the only downtime is the switch to Amazon RDS."
+        }
+      ],
+      "correctOptionIds": ["b", "e"],
+      "explanation": "Finding servers and their dependencies is Application Discovery Service. Moving a live database with minimal downtime is database replication with AWS DMS; AWS SCT is needed only when the engines differ."
+    },
+    {
+      "id": "q15-costs-that-stop",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "What the company stops paying",
+      "prompt": "A company moves all of its workloads to AWS and closes its own data center. Which cost does the company stop paying as a result of the move?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Licenses for the commercial database software its applications use",
+          "feedback": "Licensed software needs a license wherever it runs. On AWS the company either brings its own licenses or pays for them inside the hourly price."
+        },
+        {
+          "id": "b",
+          "text": "Electricity and cooling for its server room",
+          "feedback": "Correct. Power and cooling for its own hardware were on-premises costs. AWS pays for power and cooling in its data centers and builds them into its prices."
+        },
+        {
+          "id": "c",
+          "text": "Staff time to design, secure and run its applications",
+          "feedback": "The hardware work goes away, but people still design, secure and run the applications and the AWS account."
+        },
+        {
+          "id": "d",
+          "text": "Charges for data transferred out of AWS to its customers",
+          "feedback": "This is a cost the company starts paying on AWS, not one it stops. AWS bills data sent out to the internet beyond a free monthly allowance."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Moving to AWS removes the costs of owning a data center, such as power, cooling, space, hardware refresh and repairs. Software licenses and the people who run the applications remain, and AWS usage charges such as data transfer out are added."
+    },
+    {
+      "id": "q16-price-drop-explained",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "Two things the CFO noticed",
+      "prompt": "A year after moving to AWS, a company's CFO notices two things. The monthly bill now rises and falls with how much the company uses. And the hourly price of the instance types the company runs has gone down, although the company changed nothing. Which advantage of the AWS Cloud explains the lower hourly price?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trade fixed expense for variable expense",
+          "feedback": "This explains the first observation, a bill that follows use. It does not explain why the price of each hour fell."
+        },
+        {
+          "id": "b",
+          "text": "Stop guessing capacity",
+          "feedback": "This is about matching capacity to demand. The company changed nothing, so its capacity stayed the same; the price is what moved."
+        },
+        {
+          "id": "c",
+          "text": "Benefit from massive economies of scale",
+          "feedback": "Correct. AWS buys hardware, power and network capacity for a vast number of customers, which lowers its cost per unit, and it passes the savings on as lower prices."
+        },
+        {
+          "id": "d",
+          "text": "Increase speed and agility",
+          "feedback": "Agility is about how quickly resources can be had and ideas tried. It says nothing about prices."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "A bill that follows use is variable expense. A lower price per unit, because AWS is so large, is economies of scale. The question asks about the second observation."
+    },
+    {
+      "id": "q17-no-spare-licenses",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "Licenses already in use",
+      "prompt": "A company owns Microsoft SQL Server licenses, but all of them are in use by databases that will stay in its data center for another year. It now needs extra SQL Server databases on Amazon EC2 for a six-month analytics project whose size will change often. The company does not want to buy any licenses. Which licensing approach fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "License-included Amazon EC2 instances",
+          "feedback": "Correct. The SQL Server license is part of the hourly price, so the company buys nothing up front, pays for the license only while each instance runs, and can change sizes freely."
+        },
+        {
+          "id": "b",
+          "text": "Bring your own license (BYOL), because the company already owns SQL Server licenses",
+          "feedback": "The licenses it owns are all in use in the data center. BYOL here would mean buying new licenses for the project, the purchase the company wants to avoid."
+        },
+        {
+          "id": "c",
+          "text": "AWS License Manager, to obtain the extra licenses from AWS",
+          "feedback": "License Manager tracks licenses in use against licenses owned and can block launches over the limit. It does not supply licenses."
+        },
+        {
+          "id": "d",
+          "text": "A three-year commitment discount on the project's instances",
+          "feedback": "A three-year commitment would keep charging for two and a half years after a six-month project ends. Commitments are discounts for steady, long-running use."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "BYOL saves money only when the company has licenses it may move and is not using elsewhere. For a short project that changes size often, with no spare licenses, license included avoids buying anything."
+    },
+    {
+      "id": "q18-rightsize-before-commit",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "Before the three-year commitment",
+      "prompt": "A company plans to buy a three-year commitment discount for 40 Amazon EC2 instances, each running a different internal application around the clock. AWS Compute Optimizer marks most of them as over-provisioned: their CPU rarely goes above 10%. What should the company do FIRST to make the commitment as cost-effective as possible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buy the commitment now for the current sizes, to start saving as early as possible",
+          "feedback": "The discount would apply to instances that are mostly idle, locking the waste in for three years."
+        },
+        {
+          "id": "b",
+          "text": "Put the instances in an Auto Scaling group so that instances are added at busy times",
+          "feedback": "Auto Scaling changes how many instances run. Each instance here runs its own application and is far bigger than its work; the problem is size, not number."
+        },
+        {
+          "id": "c",
+          "text": "Move every instance to a larger size to leave room for growth",
+          "feedback": "The instances are already mostly idle. Larger sizes raise the bill, and committing to them would lock in even more waste."
+        },
+        {
+          "id": "d",
+          "text": "Rightsize the instances to smaller sizes that match their real use, then commit to the new sizes",
+          "feedback": "Correct. Rightsizing first means the discount applies only to capacity the company actually needs. Committing first would lock in the oversized instances."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Rightsize before you commit: a commitment discount applies to whatever size you commit to, so match sizes to real use first."
+    },
+    {
+      "id": "q19-lab-templates",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "Leftover lab environments",
+      "prompt": "A training company builds a separate lab environment of servers, networks and a database for each class of students. An engineer builds each lab by hand, which takes a day, and after a class ends some lab resources are missed during cleanup and keep running for weeks. Which approach reduces both the engineers' time and the cost of the forgotten resources?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buy a one-year commitment discount for the lab instances",
+          "feedback": "A discount lowers the hourly rate, but forgotten resources still run, and engineers still build each lab by hand."
+        },
+        {
+          "id": "b",
+          "text": "Define the lab in an AWS CloudFormation template, create a copy for each class, and delete the whole stack when the class ends",
+          "feedback": "Correct. Infrastructure as code builds the same lab in minutes every time, and deleting the stack removes every resource it created, so nothing is left running."
+        },
+        {
+          "id": "c",
+          "text": "Use AWS Compute Optimizer to choose smaller instance sizes for the labs",
+          "feedback": "Rightsizing lowers the cost of each instance, but it neither speeds up building the labs nor removes the resources left running after a class."
+        },
+        {
+          "id": "d",
+          "text": "Run each lab on fewer, larger instances",
+          "feedback": "Fewer, bigger instances do not remove the manual work, and the leftover resources would still keep running."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Automation saves twice: a template rebuilds the same environment quickly and without manual errors, and deleting the stack removes everything it created, so nothing forgotten keeps billing."
+    },
+    {
+      "id": "q20-busy-week-costs",
+      "type": "multi-choice",
+      "skill": "Task 1.4",
+      "title": "One busy week a month",
+      "prompt": "A payroll company's application is busy in the last week of each month and lightly used the rest of the time. The company is comparing its own data center with AWS for this application. Which statements are correct? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "In its data center, the cost of power, space and staff stays about the same in busy and quiet weeks.",
+          "feedback": "Correct. These are mostly fixed costs: the room is powered, cooled and staffed whether the servers are busy or idle."
+        },
+        {
+          "id": "b",
+          "text": "On AWS, the company must pay for its busiest week's capacity all month.",
+          "feedback": "That is the on-premises pattern. On AWS capacity can follow demand, so the quiet weeks need fewer resources."
+        },
+        {
+          "id": "c",
+          "text": "On AWS, the company can run fewer resources in quiet weeks and pay less for them.",
+          "feedback": "Correct. AWS costs are variable: when capacity follows demand, the bill falls in the three quiet weeks."
+        },
+        {
+          "id": "d",
+          "text": "In its data center, the company's costs fall in line with use during the quiet weeks.",
+          "feedback": "The hardware is already bought, and power, space and staff cost about the same whatever the load. Costs that follow use are the cloud's variable expense."
+        },
+        {
+          "id": "e",
+          "text": "Moving to AWS turns the application's costs into one fixed monthly fee.",
+          "feedback": "It is the opposite: pay-as-you-go turns mostly fixed costs into variable ones that follow use."
+        }
+      ],
+      "correctOptionIds": ["a", "c"],
+      "explanation": "On premises, most costs are fixed, so quiet weeks cost almost as much as busy ones. On AWS, costs are variable, so a workload with one busy week a month pays for that week's capacity only while it needs it."
     }
   ]
 }
