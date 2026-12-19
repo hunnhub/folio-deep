@@ -181,3 +181,12 @@ Protection questions often come as multiple response. Each correct option is on 
   "rule": "Protect the root user with MFA, no access keys, and an administrator identity for everything else. No policy can do it for you."
 }
 ```
+
+## Key takeaways
+
+- The root user comes with the account, has complete access that no IAM policy can limit, and is needed only for a few tasks, such as closing the account, changing its root credentials and restoring a locked-out administrator.
+- Protect the root user with MFA, which AWS now requires, no access keys, an unshared password on a business email address, and an administrative identity for daily work.
+- MFA adds something you have to something you know; AWS supports passkeys and security keys (recommended, because they resist phishing), virtual authenticator apps and hardware TOTP tokens.
+- Access keys are long-term credentials for the CLI, SDKs and API: keep them out of code, rotate them, and prefer roles and other temporary credentials.
+- Secrets Manager stores secrets such as database credentials and rotates them automatically; Parameter Store keeps configuration values, can encrypt them, and has no rotation.
+- IAM Identity Center signs a workforce in once to many AWS accounts and apps, through federation when the company already has an identity provider; Amazon Cognito signs in an app's customers.
