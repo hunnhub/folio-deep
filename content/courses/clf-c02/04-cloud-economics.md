@@ -195,3 +195,53 @@ Licensing questions hang on one detail in the stem: whether the company already 
 - Bring your own license reuses licenses the company already owns; license included rents the license inside the hourly price.
 - Rightsizing matches instance size to real use, takes minutes on AWS, and AWS Compute Optimizer recommends the sizes.
 - Automation cuts cost by switching off what nobody uses, scaling with demand, and saving staff time and mistakes through templates and managed services.
+
+## Check yourself
+
+Three questions, one at a time. The exam simulation under this lesson has twelve more.
+
+```exam-question
+{
+  "task": "1.4",
+  "stem": "AWS Compute Optimizer reports that a company's Amazon EC2 instance has not used more than 15% of its CPU or 25% of its memory in the past month. The application performs well. What should the company do to lower the cost of this instance?",
+  "cues": ["not used more than 15% of its CPU", "lower the cost"],
+  "options": [
+    { "text": "Put the instance in an Auto Scaling group so more instances are added at busy times.", "why": "Auto Scaling changes how many instances run. The problem here is that one instance is far bigger than its work." },
+    { "text": "Commit to the current instance size for three years to get a discount.", "why": "A discount on an oversized instance locks the waste in for years. Rightsize first, then consider commitments (lesson 32)." },
+    { "text": "Change the instance to a smaller size that still covers its busiest hour.", "correct": true, "why": "This is rightsizing: matching the size to real use. On AWS it takes minutes, and the lower price applies from then on." },
+    { "text": "Move the application to a larger instance to leave room for growth.", "why": "The instance is already mostly idle. A larger size raises the bill for capacity nobody uses." }
+  ],
+  "rule": "A mostly idle instance gets rightsized down. Auto Scaling changes the number of instances; rightsizing changes their size."
+}
+```
+
+```exam-question
+{
+  "task": "1.4",
+  "stem": "A company builds each test environment by hand, which takes two days and often produces settings that differ from production. The test servers then run all week, including nights and weekends. Which benefits will the company gain by automating its environments on AWS?",
+  "cues": ["by hand", "including nights and weekends"],
+  "options": [
+    { "text": "Environments built from templates come out the same every time, so fewer setup errors reach production.", "correct": true, "why": "Infrastructure as code, such as AWS CloudFormation, repeats the same steps exactly and removes the drift of manual setups." },
+    { "text": "AWS becomes responsible for testing the company's application.", "why": "Testing your own application stays your job. Automation builds the environment; it does not test the code." },
+    { "text": "The test servers no longer need software licenses.", "why": "Licensed software needs a license wherever it runs, whether included in the price or brought along." },
+    { "text": "Test servers can start and stop on a schedule, so nights and weekends are no longer billed.", "correct": true, "why": "With pay-as-you-go pricing, hours a server is off cost nothing. Weekday office hours are about a third of the week." },
+    { "text": "The company's AWS bill becomes the same fixed amount every month.", "why": "Automation makes the bill follow use more closely. A fixed monthly cost is the on-premises pattern." }
+  ],
+  "rule": "Automation saves twice: fewer manual errors, and resources that switch off when nobody needs them."
+}
+```
+
+```exam-question
+{
+  "task": "1.4",
+  "stem": "A company's finance team wants infrastructure costs that go down in months when its app has fewer users, and it does not want to spend a large sum on hardware before launch. Which statement describes how AWS meets both needs?",
+  "cues": ["go down in months when its app has fewer users", "large sum on hardware before launch"],
+  "options": [
+    { "text": "AWS's size lets it buy hardware cheaply, so the company pays less when it buys servers.", "why": "That describes economies of scale, which lowers unit prices. It neither removes the upfront purchase nor makes costs follow use." },
+    { "text": "The company pays an operating expense that varies with use, instead of a capital expense up front.", "correct": true, "why": "Pay-as-you-go turns an upfront capital expense into a variable operating expense: nothing before launch, less in quiet months." },
+    { "text": "The company signs a fixed monthly contract with AWS sized for its busiest month.", "why": "A fixed amount sized for the peak is the on-premises pattern again. AWS needs no contract to start." },
+    { "text": "The company buys servers from AWS and depreciates them over three years.", "why": "Buying and depreciating hardware is capital expense, the thing the team wants to avoid. On AWS you rent resources by use." }
+  ],
+  "rule": "Nothing up front plus a bill that follows use is variable expense. Lower unit prices are economies of scale."
+}
+```
