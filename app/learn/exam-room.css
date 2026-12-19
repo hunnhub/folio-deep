@@ -1266,3 +1266,207 @@
   font-size: 0.82rem;
   color: var(--muted);
 }
+
+/* ── The score report ─────────────────────────────────────────────────── */
+
+.er-report {
+  min-height: 100dvh;
+}
+
+.er-report__body {
+  display: grid;
+  max-width: 60rem;
+  gap: 1.25rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2rem) 4rem;
+}
+
+.er-verdict {
+  --tone: var(--er-bad);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.4rem 2rem;
+  overflow: hidden;
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem)
+    clamp(1.5rem, 3.4vw, 2.3rem);
+  border: 1px solid var(--er-frame);
+  border-radius: 16px;
+  background: var(--er-card);
+  box-shadow: var(--er-shadow);
+}
+
+.er-verdict[data-pass] {
+  --tone: var(--er-good);
+}
+
+.er-verdict::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: var(--tone);
+  content: "";
+}
+
+.er-verdict__word {
+  margin: 0.35rem 0 0.6rem;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--tone);
+  animation: er-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.er-verdict__line {
+  max-width: 34rem;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.er-verdict__note {
+  margin: 0.75rem 0 0;
+  font-size: 0.86rem;
+  color: var(--er-warn);
+}
+
+.er-dial {
+  position: relative;
+  width: 8.5rem;
+  height: 8.5rem;
+}
+
+.er-dial svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.er-dial__track {
+  fill: none;
+  stroke: var(--er-panel);
+  stroke-width: 10;
+}
+
+.er-dial__fill {
+  fill: none;
+  stroke: var(--tone);
+  stroke-linecap: round;
+  stroke-width: 10;
+  stroke-dashoffset: calc(var(--c) * 1px * (1 - var(--p) / 100));
+  animation: er-dial 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both;
+}
+
+.er-dial__pass {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.er-dial__value {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  margin: 0;
+  place-content: center;
+  text-align: center;
+}
+
+.er-dial__value b {
+  font-size: 1.65rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.er-dial__value span {
+  font-family: var(--font-code);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.er-scale {
+  grid-column: 1 / -1;
+  padding-top: 1.2rem;
+}
+
+.er-scale__track {
+  position: relative;
+  height: 10px;
+  border: 1px solid var(--er-frame);
+  border-radius: 99px;
+  background: var(--er-panel);
+}
+
+.er-scale__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--score) * 1%);
+  border-radius: inherit;
+  background: var(--tone);
+  transform-origin: left;
+  animation: er-grow 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+}
+
+.er-scale__mark {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: calc(var(--pass) * 1%);
+  width: 2px;
+  background: var(--ink);
+}
+
+.er-scale__mark span {
+  position: absolute;
+  bottom: calc(100% + 3px);
+  left: 50%;
+  padding: 0 0.3rem;
+  background: var(--er-card);
+  font-family: var(--font-code);
+  font-size: 0.64rem;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+.er-scale__ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.35rem;
+  font-family: var(--font-code);
+  font-size: 0.64rem;
+  color: var(--faint);
+}
+
+.er-verdict__facts {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--er-frame);
+  border-radius: 10px;
+  background: var(--er-frame);
+}
+
+.er-verdict__facts > div {
+  padding: 0.7rem 0.9rem;
+  background: var(--er-panel);
+}
+
+.er-verdict__facts dd {
+  margin: 0.25rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.er-verdict__facts small {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+}
