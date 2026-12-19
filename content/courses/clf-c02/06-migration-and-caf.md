@@ -269,3 +269,12 @@ Database questions often come as Select TWO, pairing the two database tools.
   "rule": "Same engine: DMS alone. Different engines: SCT converts the schema, then DMS moves the data and keeps it in sync."
 }
 ```
+
+## Key takeaways
+
+- The AWS CAF checks an organization's readiness for the cloud through six perspectives: business, people and governance on the organization side, and platform, security and operations on the technology side.
+- The exam guide names four CAF outcomes: reduced business risk, improved ESG performance, increased revenue and increased operational efficiency.
+- The 7 Rs are retire, retain, rehost, relocate, repurchase, replatform and refactor, and they differ by how much of the application changes.
+- Rehost changes nothing, replatform changes the platform under the code (such as a managed database), and refactor changes the design itself.
+- Migration Evaluator builds the business case, Application Discovery Service finds what you have, Migration Hub tracks progress, Application Migration Service moves servers, and DMS moves databases, with SCT converting the schema when the engines differ.
+- Database replication with DMS keeps the source database live during the copy, so the final switch takes minutes.
