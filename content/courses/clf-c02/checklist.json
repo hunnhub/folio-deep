@@ -908,6 +908,220 @@
           ]
         }
       ]
+    },
+    {
+      "id": "d4",
+      "title": "Domain 4 · Billing, Pricing and Support",
+      "summary": "12% of the scored content, about 6 of the 50 scored questions. How AWS charges, how you watch the bill, and where to get help.",
+      "sections": [
+        {
+          "id": "task-4-1",
+          "title": "Task 4.1 · Compare AWS pricing models",
+          "summary": "Knowledge of: Compute purchasing options; storage options and tiers.",
+          "meta": "5 skills",
+          "items": [
+            {
+              "id": "t4-1-1",
+              "title": "When to use each compute purchasing option",
+              "detail": "Match a workload to On-Demand, Reserved, Savings Plans, Spot, Dedicated or Capacity Reservations.",
+              "meta": "Lesson 32",
+              "href": "/learn/clf-c02/32-compute-pricing-models",
+              "covers": [
+                "On-Demand",
+                "Reserved Instances",
+                "Spot",
+                "Savings Plans",
+                "Dedicated Hosts",
+                "Dedicated Instances",
+                "Capacity Reservations"
+              ]
+            },
+            {
+              "id": "t4-1-2",
+              "title": "Reserved Instance flexibility",
+              "detail": "Explain standard vs convertible and size flexibility.",
+              "meta": "Lesson 32",
+              "href": "/learn/clf-c02/32-compute-pricing-models",
+              "covers": []
+            },
+            {
+              "id": "t4-1-3",
+              "title": "Reserved Instances in AWS Organizations",
+              "detail": "Know that reservations share across an organization's accounts.",
+              "meta": "Lesson 32",
+              "href": "/learn/clf-c02/32-compute-pricing-models",
+              "covers": []
+            },
+            {
+              "id": "t4-1-4",
+              "title": "Incoming and outgoing data transfer costs",
+              "detail": "Say which transfers are free and which are charged.",
+              "meta": "Lesson 33",
+              "href": "/learn/clf-c02/33-data-transfer-and-storage-pricing",
+              "covers": []
+            },
+            {
+              "id": "t4-1-5",
+              "title": "Pricing for storage options and tiers",
+              "detail": "Say what drives the cost of each storage option.",
+              "meta": "Lesson 33",
+              "href": "/learn/clf-c02/33-data-transfer-and-storage-pricing",
+              "covers": []
+            }
+          ]
+        },
+        {
+          "id": "task-4-2",
+          "title": "Task 4.2 · Understand resources for billing, budget and cost management",
+          "summary": "Knowledge of: Billing support; pricing information; AWS Organizations; cost allocation tags.",
+          "meta": "4 skills",
+          "items": [
+            {
+              "id": "t4-2-1",
+              "title": "AWS Budgets and AWS Cost Explorer",
+              "detail": "Tell an alert on a budget from an analysis of spend.",
+              "meta": "Lesson 34",
+              "href": "/learn/clf-c02/34-cost-management-tools",
+              "covers": [
+                "AWS Budgets",
+                "AWS Cost Explorer"
+              ]
+            },
+            {
+              "id": "t4-2-2",
+              "title": "AWS Pricing Calculator",
+              "detail": "Know when to estimate with the Pricing Calculator.",
+              "meta": "Lesson 34",
+              "href": "/learn/clf-c02/34-cost-management-tools",
+              "covers": [
+                "AWS Pricing Calculator"
+              ]
+            },
+            {
+              "id": "t4-2-3",
+              "title": "Consolidated billing in AWS Organizations",
+              "detail": "Explain one bill and volume discounts across accounts.",
+              "meta": "Lesson 34",
+              "href": "/learn/clf-c02/34-cost-management-tools",
+              "covers": [
+                "AWS Organizations"
+              ]
+            },
+            {
+              "id": "t4-2-4",
+              "title": "Cost allocation tags and billing reports",
+              "detail": "Tell AWS-generated tags from user-defined ones and link them to the Cost and Usage Report.",
+              "meta": "Lesson 34",
+              "href": "/learn/clf-c02/34-cost-management-tools",
+              "covers": [
+                "AWS Cost and Usage Report"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "task-4-3",
+          "title": "Task 4.3 · Identify AWS technical resources and AWS Support options",
+          "summary": "Knowledge of: Official AWS resources and documentation; Support plans; the AWS Partner Network; AWS Support Center.",
+          "meta": "9 skills",
+          "items": [
+            {
+              "id": "t4-3-1",
+              "title": "Whitepapers, blogs and documentation",
+              "detail": "Know where official AWS writing lives.",
+              "meta": "Lesson 35",
+              "href": "/learn/clf-c02/35-support-plans-and-resources",
+              "covers": []
+            },
+            {
+              "id": "t4-3-2",
+              "title": "AWS technical resources",
+              "detail": "Know what Prescriptive Guidance, Knowledge Center and re:Post offer.",
+              "meta": "Lesson 35",
+              "href": "/learn/clf-c02/35-support-plans-and-resources",
+              "covers": [
+                "AWS Prescriptive Guidance",
+                "AWS Knowledge Center",
+                "AWS re:Post"
+              ]
+            },
+            {
+              "id": "t4-3-3",
+              "title": "AWS Support options",
+              "detail": "Compare Basic, Business Support+, Enterprise and Unified Operations.",
+              "meta": "Lesson 35",
+              "href": "/learn/clf-c02/35-support-plans-and-resources",
+              "covers": [
+                "Basic Support",
+                "AWS Business Support+",
+                "AWS Enterprise Support",
+                "AWS Unified Operations"
+              ]
+            },
+            {
+              "id": "t4-3-4",
+              "title": "Trusted Advisor, Health Dashboard and Health API",
+              "detail": "Know what each reports and how it helps with cost and operations.",
+              "meta": "Lesson 35",
+              "href": "/learn/clf-c02/35-support-plans-and-resources",
+              "covers": [
+                "AWS Trusted Advisor",
+                "AWS Health Dashboard",
+                "AWS Health API"
+              ]
+            },
+            {
+              "id": "t4-3-5",
+              "title": "Reporting abuse of AWS resources",
+              "detail": "Know that the AWS Trust and Safety team handles abuse reports.",
+              "meta": "Lesson 35",
+              "href": "/learn/clf-c02/35-support-plans-and-resources",
+              "covers": [
+                "AWS Trust and Safety"
+              ]
+            },
+            {
+              "id": "t4-3-6",
+              "title": "The role of AWS Partners",
+              "detail": "Explain ISVs, system integrators and Marketplace.",
+              "meta": "Lesson 35",
+              "href": "/learn/clf-c02/35-support-plans-and-resources",
+              "covers": [
+                "AWS Marketplace",
+                "independent software vendors",
+                "system integrators"
+              ]
+            },
+            {
+              "id": "t4-3-7",
+              "title": "Benefits of being an AWS Partner",
+              "detail": "List partner training and certification, events and volume discounts.",
+              "meta": "Lesson 35",
+              "href": "/learn/clf-c02/35-support-plans-and-resources",
+              "covers": []
+            },
+            {
+              "id": "t4-3-8",
+              "title": "What AWS Marketplace offers",
+              "detail": "Know Marketplace's cost management, governance and entitlement features.",
+              "meta": "Lesson 35",
+              "href": "/learn/clf-c02/35-support-plans-and-resources",
+              "covers": []
+            },
+            {
+              "id": "t4-3-9",
+              "title": "Technical assistance at AWS",
+              "detail": "Know when AWS Professional Services or solutions architects help.",
+              "meta": "Lesson 35",
+              "href": "/learn/clf-c02/35-support-plans-and-resources",
+              "covers": [
+                "AWS Professional Services",
+                "AWS solutions architects"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
