@@ -74,3 +74,18 @@ Many AWS services sit high on the stack without carrying a label. Amazon RDS run
 
 > [!NOTE]
 > Exam guide v1.3 lists deployment models as a skill, but it never names IaaS, PaaS or SaaS. Learn the stack for what it explains: every "least operational overhead" question, and the shared responsibility model in lesson 10.
+
+## Where it runs: cloud, hybrid, on premises
+
+The second question is location. Exam guide v1.3 names three deployment models, and AWS defines each one in a few lines.
+
+![Three panels. Cloud: the web, app and data parts all run in AWS, and the company's building runs no servers. Hybrid: web and app run in AWS, the data stays in the company's building, and a VPN or Direct Connect link joins the two. On premises: everything runs on virtualization in the company's own building, sometimes called a private cloud, and AWS is not used.](/learn/clf-c02/02-deployment-models.svg)
+
+A **cloud** deployment runs every part of the application in the cloud. It was either built there from the start or moved there from older infrastructure. Other material calls this public cloud. It is the model that gets every advantage from lesson 01.
+
+A **hybrid** deployment connects resources in the cloud with resources that are not in the cloud, most often a company's own data center. Companies choose it for practical reasons: some data must stay on site by law or contract, equipment on site needs answers within milliseconds, or a migration is happening in stages, so for a year half the systems live in each place. The bakery's tills, working in the shops and syncing with the cloud, are hybrid.
+
+An **on-premises** deployment runs everything in the company's own data center. When the company uses virtualization and resource management tools to hand out virtual machines on request, AWS says this "is sometimes called the private cloud". It gives the company dedicated resources, but few of the cloud's benefits: it still buys hardware up front, guesses capacity and runs every layer itself. In most cases, AWS notes, it is the old way of running IT with virtualization added to use the hardware better.
+
+> [!WARNING]
+> Amazon VPC, the Virtual Private Cloud, has "private cloud" in its name, but it is your own private network inside AWS (lesson 24). An application in a VPC is a cloud deployment. A private cloud in the deployment-model sense is always in your own data center.
