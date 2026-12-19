@@ -23,3 +23,34 @@ When one of these services spots a problem, it records a **finding**: a report t
 Every service on the map is a tool for your side of the shared responsibility line from [lesson 10](/learn/clf-c02/10-shared-responsibility). AWS runs the services, but turning them on, reading what they report and fixing it is security in the cloud, and so it is yours. The one exception is Shield Standard, which protects every AWS customer without being asked.
 
 When a question describes a problem, find its row first. Within a row only two or three services compete, and the sections below separate them.
+
+## The front door: Shield, WAF and Firewall Manager
+
+A website faces two kinds of attack at its front door, and they need different guards.
+
+The first is brute force. In a **distributed denial of service (DDoS)** attack, thousands of machines, often hijacked computers and devices, send so much traffic at once that real customers cannot get through. No single packet is clever; the damage is the volume. The guard for this is **AWS Shield**.
+
+The second is a clever request. **SQL injection** hides database commands inside an ordinary-looking form field, hoping the application will run them. **Cross-site scripting** (XSS) slips a script into a page so that it runs in other visitors' browsers. Each request looks almost normal, so the guard has to read what is inside it. That guard is **AWS WAF**, a web application firewall.
+
+![Three kinds of traffic meet two guards on the way to an app. A flood from thousands of machines is absorbed by Shield. A request hiding SQL injection passes Shield, because it is a single request, and WAF blocks it with an HTTP 403 response. A normal order from one customer passes both and reaches the app. WAF runs on CloudFront, Application Load Balancers, API Gateway and more.](/learn/clf-c02/14-two-guards.svg)
+
+Read the picture row by row. The flood never reaches the app: Shield absorbs it. The injection passes Shield, because it is one polite-looking request, and WAF stops it. The normal order passes both.
+
+**Shield** comes in two tiers, and the exam asks which one a scenario needs:
+
+| | Shield Standard | Shield Advanced |
+| --- | --- | --- |
+| Price | No additional charge | A paid subscription: at the time of writing, from about 3,000 USD a month with a one-year commitment |
+| Turned on | Automatically, for every AWS customer | You subscribe, then choose the resources to protect |
+| Protects against | The most common network and transport layer attacks: floods of packets and connections | Larger and more sophisticated attacks, including floods of web requests, with AWS WAF included for protected resources |
+| Resources | Everything on AWS, with the most benefit on CloudFront, Route 53 and Global Accelerator | CloudFront, Route 53, Global Accelerator, Elastic Load Balancing and EC2 Elastic IP addresses |
+| During an attack | Automatic mitigation | 24/7 access to the AWS Shield Response Team (SRT), DDoS specialists, and near real-time attack notifications |
+| On the bill | Nothing extra | DDoS cost protection: credits for the scaling charges an attack causes |
+
+Shield Standard works best on CloudFront, Route 53 and Global Accelerator, which [lesson 08](/learn/clf-c02/08-global-infrastructure) placed in edge locations around the world: an attack is absorbed there, far from your servers. Shield Advanced is for companies whose downtime costs real money, such as a bank or an online game mid-tournament. Two of its features are favorite trigger words: the response team you can call during an attack, and cost protection, because servers that scale out to absorb an attack would otherwise be billed for it.
+
+**WAF** works with rules you choose. A rule can match requests by IP address or country of origin, look for SQL injection or cross-site scripting anywhere in the request, or limit an address that sends too many requests too fast (a rate-based rule). A matching request is blocked (the caller receives HTTP 403 Forbidden), allowed or just counted. AWS and AWS Marketplace sellers also offer ready-made rule sets, called managed rules. You attach WAF to whatever receives your web requests: an Amazon CloudFront distribution, an Application Load Balancer, an Amazon API Gateway REST API and a few others. It reads web requests (HTTP and HTTPS), nothing else.
+
+Now picture a company with 50 AWS accounts, one per team, grouped in AWS Organizations, the service that manages many accounts together (lesson 15 covers it). Setting WAF rules by hand in 50 accounts, and remembering to do it in every new one, is how gaps appear. **AWS Firewall Manager** lets the security team set its protections once and applies them across the organization's accounts and resources, including accounts and resources added later. It manages AWS WAF rules, Shield Advanced protection, and the VPC security groups that lesson 10 called each instance's firewall, among others. Firewall Manager inspects no traffic itself: it is the manager of the guards, and it needs AWS Organizations to work.
+
+AWS Network Firewall, which Firewall Manager can also manage, is on the exam guide's out-of-scope list. You will not be tested on it.
