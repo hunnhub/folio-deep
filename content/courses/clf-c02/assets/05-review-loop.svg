@@ -1,0 +1,54 @@
+<svg viewBox="0 0 960 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The review loop in the AWS Well-Architected Tool: describe the workload, answer the framework's questions pillar by pillar, get a list of high and medium risk issues, then follow the improvement plan and save a milestone. After changes the review repeats, and milestones show the progress.">
+  <defs>
+    <marker id="f05r-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7c7468" />
+    </marker>
+    <marker id="f05r-arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2f7e63" />
+    </marker>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="380" fill="#f7f5ef" />
+  <rect x="12" y="12" width="936" height="356" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="48" y="60" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="24" letter-spacing="2" fill="#26221c">A WELL-ARCHITECTED REVIEW</text>
+  <text x="912" y="60" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">in the AWS Well-Architected Tool</text>
+
+  <!-- Steps -->
+  <g stroke="#7c7468" stroke-width="2" fill="none" marker-end="url(#f05r-arrow)">
+    <path d="M228 170 L270 170" />
+    <path d="M456 170 L498 170" />
+    <path d="M684 170 L726 170" />
+  </g>
+
+  <g fill="#fdfcfa" stroke-width="2">
+    <rect x="48" y="100" width="180" height="140" rx="9" stroke="#3a6b8a" />
+    <rect x="276" y="100" width="180" height="140" rx="9" stroke="#3a6b8a" />
+    <rect x="504" y="100" width="180" height="140" rx="9" stroke="#9c3b27" />
+    <rect x="732" y="100" width="180" height="140" rx="9" stroke="#3a6b8a" />
+  </g>
+
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" letter-spacing="1">
+    <text x="68" y="140" fill="#345f7a">1 WORKLOAD</text>
+    <text x="296" y="140" fill="#345f7a">2 QUESTIONS</text>
+    <text x="524" y="140" fill="#9c3b27">3 RISKS</text>
+    <text x="752" y="140" fill="#345f7a">4 IMPROVE</text>
+  </g>
+
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">
+    <text x="68" y="180">Describe the</text>
+    <text x="68" y="206">app or process</text>
+    <text x="296" y="180">Answer them</text>
+    <text x="296" y="206">pillar by pillar</text>
+    <text x="524" y="180">High and medium</text>
+    <text x="524" y="206">risk issues</text>
+    <text x="752" y="180">Follow the plan,</text>
+    <text x="752" y="206">save a milestone</text>
+  </g>
+
+  <!-- Back to the questions after changes -->
+  <path d="M822 240 L822 290 L366 290 L366 246" stroke="#2f7e63" stroke-width="2" fill="none" marker-end="url(#f05r-arrow-green)" />
+  <text x="594" y="326" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#2f7e63">after changes, review again: milestones show the progress</text>
+</svg>

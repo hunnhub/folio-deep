@@ -1,0 +1,54 @@
+<svg viewBox="0 0 960 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AWS DMS sits between an Oracle database on premises, which users keep writing to, and Amazon Aurora PostgreSQL on AWS. DMS first does a full load, then copies every new change. Above it, AWS SCT converts the schema first, needed only because the engines differ. Below, the cutover points the application at Aurora with minutes of downtime.">
+  <defs>
+    <marker id="f06d-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#26221c" />
+    </marker>
+    <marker id="f06d-arrow-steel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3a6b8a" />
+    </marker>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="580" fill="#f7f5ef" />
+  <rect x="20" y="20" width="920" height="540" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="56" y="70" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="24" letter-spacing="3" fill="#26221c">MOVING A LIVE DATABASE WITH AWS DMS</text>
+  <text x="56" y="102" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">The source keeps serving users until the final switch.</text>
+
+  <!-- SCT: converts the schema first, only for a change of engine -->
+  <rect x="316" y="124" width="328" height="76" rx="9" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" stroke-dasharray="7 5" />
+  <text x="480" y="154" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">AWS SCT converts the schema</text>
+  <text x="480" y="184" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">first, only if the engines differ</text>
+  <path d="M 646 162 H 784 V 222" fill="none" stroke="#3a6b8a" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#f06d-arrow-steel)" />
+
+  <!-- On premises -->
+  <rect x="56" y="230" width="240" height="220" rx="12" fill="none" stroke="#d3c8b4" stroke-width="1.6" stroke-dasharray="6 6" />
+  <text x="76" y="258" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" letter-spacing="2" fill="#7c7468">ON PREMISES</text>
+  <path d="M 116 295 V 370 A 60 14 0 0 0 236 370 V 295" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <ellipse cx="176" cy="295" rx="60" ry="14" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="176" y="342" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">Oracle</text>
+  <text x="176" y="422" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#3a6b8a">users keep writing</text>
+
+  <!-- AWS -->
+  <rect x="664" y="230" width="240" height="220" rx="12" fill="none" stroke="#d3c8b4" stroke-width="1.6" stroke-dasharray="6 6" />
+  <text x="684" y="258" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" letter-spacing="2" fill="#7c7468">AWS</text>
+  <path d="M 724 295 V 370 A 60 14 0 0 0 844 370 V 295" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <ellipse cx="784" cy="295" rx="60" ry="14" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="784" y="336" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">Aurora</text>
+  <text x="784" y="360" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">PostgreSQL</text>
+  <text x="784" y="422" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#3a6b8a">the new database</text>
+
+  <!-- DMS in the middle -->
+  <line x1="298" y1="330" x2="352" y2="330" stroke="#26221c" stroke-width="2" marker-end="url(#f06d-arrow)" />
+  <line x1="606" y1="330" x2="660" y2="330" stroke="#26221c" stroke-width="2" marker-end="url(#f06d-arrow)" />
+  <rect x="356" y="262" width="248" height="136" rx="10" fill="#fdfcfa" stroke="#9c3b27" stroke-width="2.5" />
+  <text x="480" y="298" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="1" fill="#9c3b27">AWS DMS</text>
+  <text x="480" y="338" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">1 full load</text>
+  <text x="480" y="372" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">2 every new change</text>
+
+  <!-- Cutover -->
+  <rect x="56" y="478" width="848" height="54" rx="9" fill="#fdfcfa" stroke="#2f7e63" stroke-width="2" />
+  <text x="80" y="511" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" letter-spacing="1" fill="#2f7e63">3 CUTOVER</text>
+  <text x="212" y="511" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">point the application at Aurora. Users wait minutes, not hours.</text>
+</svg>

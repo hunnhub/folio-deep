@@ -1,0 +1,408 @@
+{
+  "title": "Practice set: high availability, elasticity and agility",
+  "description": "Twelve exam-style questions on scalability and elasticity, scaling up and scaling out, high availability, fault tolerance, disaster recovery and agility, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statement 1.1 (advantages of high availability, elasticity and agility), with the related skills in task statements 3.2 and 3.3",
+    "AWS Well-Architected Framework, Definitions: availability, scalability, horizontal scaling, elasticity (docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html)",
+    "Availability and Beyond: Understanding and Improving the Resilience of Distributed Systems on AWS, Fault tolerance and fault isolation",
+    "Disaster Recovery of Workloads on AWS: Recovery in the Cloud, the introduction, Business Continuity Plan (RTO and RPO), High availability is not disaster recovery, and Disaster recovery options in the cloud",
+    "What is cloud computing? (aws.amazon.com/what-is-cloud-computing): agility and elasticity",
+    "Amazon EC2 Auto Scaling User Guide, What is Amazon EC2 Auto Scaling?",
+    "Elastic Load Balancing User Guide, What is Elastic Load Balancing?",
+    "Amazon EC2 User Guide, Change the instance type (the instance must be stopped first)"
+  ],
+  "questions": [
+    {
+      "id": "q01-elasticity-term",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "Grow and shrink",
+      "prompt": "An online ticket seller configures its application to add servers automatically when sales open and to remove them when the rush is over, so it pays only for the capacity it needs at each moment. Which cloud concept does this describe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Scalability",
+          "feedback": "Scalability is the ability to grow. It says nothing about removing servers afterwards, which is the point of this setup."
+        },
+        {
+          "id": "b",
+          "text": "Elasticity",
+          "feedback": "Correct. Acquiring resources as demand rises and releasing them when it falls, automatically, is AWS's definition of elasticity."
+        },
+        {
+          "id": "c",
+          "text": "Fault tolerance",
+          "feedback": "Fault tolerance is about keeping full service when a component fails. Nothing in this scenario has failed."
+        },
+        {
+          "id": "d",
+          "text": "Agility",
+          "feedback": "Agility is about how fast people can change and experiment. This scenario is about capacity following demand."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Capacity that is added and released automatically to follow demand is elasticity. Growth alone would be scalability."
+    },
+    {
+      "id": "q02-scale-out",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "More of the same",
+      "prompt": "The web servers of a company's application run at full CPU during busy hours. The team adds four more instances of the same type behind the existing load balancer. What type of scaling is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vertical scaling",
+          "feedback": "Vertical scaling would replace a server with a bigger one. Here the servers stay the same size and more of them are added."
+        },
+        {
+          "id": "b",
+          "text": "Scaling down",
+          "feedback": "Scaling down moves a server to a smaller size. The team is adding capacity, not reducing it."
+        },
+        {
+          "id": "c",
+          "text": "Horizontal scaling",
+          "feedback": "Correct. Adding more machines of the same size and spreading the load across them is horizontal scaling, also called scaling out."
+        },
+        {
+          "id": "d",
+          "text": "Scaling in",
+          "feedback": "Scaling in is the reverse of scaling out: removing instances when demand falls."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "More instances of the same size is horizontal scaling (scaling out). A bigger instance is vertical scaling (scaling up)."
+    },
+    {
+      "id": "q03-scalable-not-elastic",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "Scalable is not elastic",
+      "prompt": "A company runs 50 Amazon EC2 instances around the clock, enough for its busiest hour, although it needs only 10 at night. It could grow to 100 instances if demand increased. Which statement describes this design?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is scalable but not elastic, because its capacity never shrinks when demand falls.",
+          "feedback": "Correct. It can grow, so it is scalable. It never releases capacity at night, so it is not elastic, and it pays for about 40 idle instances every night."
+        },
+        {
+          "id": "b",
+          "text": "It is elastic, because it runs in the AWS Cloud.",
+          "feedback": "Running on AWS makes elasticity possible, not automatic. Fixed capacity in the cloud is still fixed."
+        },
+        {
+          "id": "c",
+          "text": "It is vertically scaled, because it has more instances than it needs.",
+          "feedback": "Vertical scaling means bigger instances. The number of instances is about horizontal scaling."
+        },
+        {
+          "id": "d",
+          "text": "It is not scalable, because it cannot change its capacity automatically.",
+          "feedback": "Scalability is the ability to grow, by hand or automatically. This design can grow to 100 instances."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Scalability is about growing; elasticity is about growing and shrinking with demand. Fixed capacity sized for the peak has the first without the second."
+    },
+    {
+      "id": "q04-ha-single-instance",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "One instance, one zone",
+      "prompt": "A company runs its customer portal on a single Amazon EC2 instance in one Availability Zone. Management wants the portal to stay available if a data center fails. What should the company do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Change the instance to a larger instance type.",
+          "feedback": "A larger instance is still one instance in one place, so it is still a single point of failure."
+        },
+        {
+          "id": "b",
+          "text": "Take daily backups of the instance to another Region.",
+          "feedback": "Backups help recover after a disaster, but restoring takes time. They do not keep the portal running when a data center fails."
+        },
+        {
+          "id": "c",
+          "text": "Move the instance to a Region closer to the company's customers.",
+          "feedback": "A closer Region lowers latency, but one instance in one zone there fails in exactly the same way."
+        },
+        {
+          "id": "d",
+          "text": "Run instances in at least two Availability Zones behind a load balancer.",
+          "feedback": "Correct. If one zone fails, the load balancer sends users to the instances in the other zone, so the portal stays available."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "AWS notes that a workload on a single EC2 instance in one Availability Zone does not have high availability. Several instances across Availability Zones, behind a load balancer, do."
+    },
+    {
+      "id": "q05-fault-tolerance-term",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "Nobody notices",
+      "prompt": "A payment processor must keep handling every transaction at full speed even if a server or an entire Availability Zone fails. It runs enough spare capacity in each zone to take over all the work of a failed one. Which term best describes this design goal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "High availability",
+          "feedback": "High availability keeps a system running through a failure but can accept a short degradation. Full speed with no interruption, from spare capacity already running, goes further."
+        },
+        {
+          "id": "b",
+          "text": "Fault tolerance",
+          "feedback": "Correct. Withstanding a failure with no loss of service, because spare capacity is ready to take over all of the work, is fault tolerance."
+        },
+        {
+          "id": "c",
+          "text": "Disaster recovery",
+          "feedback": "Disaster recovery restores a workload after a large event. Here the system never stops, so nothing needs recovering."
+        },
+        {
+          "id": "d",
+          "text": "Elasticity",
+          "feedback": "Elasticity matches capacity to demand. The spare capacity here exists for failures, not for changes in traffic."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "No interruption and no loss of capacity when a component fails, achieved with spare capacity already running, is fault tolerance. High availability may degrade briefly; fault tolerance does not."
+    },
+    {
+      "id": "q06-dr-region",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "When a Region is lost",
+      "prompt": "A company already runs its application across three Availability Zones in one AWS Region. Its regulator now requires a documented, tested way to bring the entire application back in a different Region if the primary Region becomes unavailable. What is the regulator asking for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A disaster recovery plan",
+          "feedback": "Correct. Preparing for and recovering from an event that stops the workload in its primary location, here a whole Region, is disaster recovery."
+        },
+        {
+          "id": "b",
+          "text": "Higher availability inside the Region",
+          "feedback": "The application already spans three Availability Zones. The requirement is about losing the whole Region, which more zones inside it cannot solve."
+        },
+        {
+          "id": "c",
+          "text": "Elasticity",
+          "feedback": "Elasticity is about matching capacity to demand, not about recovering from the loss of a Region."
+        },
+        {
+          "id": "d",
+          "text": "Vertical scaling",
+          "feedback": "Bigger instances in the same Region would be lost along with the Region."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "High availability protects against failures inside a Region; disaster recovery restores the entire workload elsewhere after a larger event, such as losing a Region."
+    },
+    {
+      "id": "q07-resize-downtime",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "Resizing one server",
+      "prompt": "A company runs its application on one Amazon EC2 instance and decides to scale up by changing it to a larger instance type. What should the company expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The application keeps running while the size changes, with no interruption.",
+          "feedback": "On EC2 you must stop an instance before changing its type, so an application on a single instance is down during the change."
+        },
+        {
+          "id": "b",
+          "text": "AWS adds a second instance automatically to share the load.",
+          "feedback": "Changing the instance type makes one machine bigger. It does not add machines; that would be scaling out."
+        },
+        {
+          "id": "c",
+          "text": "The instance can grow without any upper limit.",
+          "feedback": "Every instance family has a largest size, so scaling up eventually stops. Scaling out has no such ceiling in practice."
+        },
+        {
+          "id": "d",
+          "text": "The instance must be stopped during the change, so the application is briefly unavailable.",
+          "feedback": "Correct. AWS requires stopping an instance to change its type and advises planning for the downtime. That restart is one of the costs of vertical scaling."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Scaling up a single instance means a stop and restart, a size ceiling, and still a single point of failure. That is why scaling out is preferred for growth and for availability."
+    },
+    {
+      "id": "q08-agility",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "Try it, keep it or delete it",
+      "prompt": "A bank's analytics team wants to compare three database engines for a new product. On AWS it starts all three in one morning, tests them for a week, keeps the best one and deletes the others. Which benefit of the AWS Cloud does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Elasticity",
+          "feedback": "Elasticity is capacity following demand. The team is choosing between technologies, not reacting to traffic."
+        },
+        {
+          "id": "b",
+          "text": "High availability",
+          "feedback": "Nothing in the scenario is about staying up when something fails."
+        },
+        {
+          "id": "c",
+          "text": "Agility",
+          "feedback": "Correct. Quick, cheap access to a broad range of technologies lets the team experiment and throw away what does not work. That is agility."
+        },
+        {
+          "id": "d",
+          "text": "Fault tolerance",
+          "feedback": "Fault tolerance is about keeping full service when a component fails, not about experimenting."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Trying several options quickly and discarding the failures cheaply is agility. AWS describes it as easy access to a broad range of technologies so that you can innovate faster."
+    },
+    {
+      "id": "q09-auto-scaling-service",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "The AWS service for elasticity",
+      "prompt": "A company wants the number of Amazon EC2 instances running its application to increase automatically when demand rises and decrease when demand falls. Which AWS service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Elastic Load Balancing",
+          "feedback": "A load balancer spreads traffic across the instances that exist and skips unhealthy ones. It does not launch or terminate instances."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EC2 Auto Scaling",
+          "feedback": "Correct. EC2 Auto Scaling launches and terminates instances as demand changes, which is what gives a fleet of instances its elasticity."
+        },
+        {
+          "id": "c",
+          "text": "Amazon CloudWatch",
+          "feedback": "CloudWatch collects the metrics, such as CPU utilization, that scaling can react to, but it does not add or remove instances itself."
+        },
+        {
+          "id": "d",
+          "text": "AWS Backup",
+          "feedback": "AWS Backup centralizes backups for recovery. It has nothing to do with matching capacity to demand."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Auto scaling provides elasticity. Elastic Load Balancing usually works alongside it, sending traffic to whichever healthy instances exist. Lesson 19 covers both."
+    },
+    {
+      "id": "q10-scale-out-benefits",
+      "type": "multi-choice",
+      "skill": "Task 1.1",
+      "title": "Why scale out",
+      "prompt": "A company's web application is growing quickly. Which are advantages of scaling out instead of scaling up? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each server gets more memory and processing power.",
+          "feedback": "That describes scaling up: giving one machine more resources."
+        },
+        {
+          "id": "b",
+          "text": "If one server fails, the others keep serving users.",
+          "feedback": "Correct. With several servers behind a load balancer, no single server is a single point of failure."
+        },
+        {
+          "id": "c",
+          "text": "The application no longer needs to be monitored.",
+          "feedback": "Monitoring is needed either way. It is what tells automatic scaling when to act."
+        },
+        {
+          "id": "d",
+          "text": "Backups are no longer required.",
+          "feedback": "More servers do not protect against deleted or corrupted data. Backups are still needed."
+        },
+        {
+          "id": "e",
+          "text": "Servers can be added or removed while the application keeps running.",
+          "feedback": "Correct. Adding or removing machines of the same size needs no restart of the others, which is what makes automatic, elastic scaling possible."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "e"
+      ],
+      "explanation": "Scaling out adds machines behind a load balancer: no practical ceiling, no restart to grow, and no single point of failure. Scaling up makes one machine bigger, with a ceiling, a restart and one point of failure."
+    },
+    {
+      "id": "q11-ha-actions",
+      "type": "multi-choice",
+      "skill": "Task 1.1",
+      "title": "Designing for high availability",
+      "prompt": "A company wants its web application on Amazon EC2 to be highly available. Which actions should it take? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run instances in more than one Availability Zone.",
+          "feedback": "Correct. Availability Zones are isolated from each other's failures, so instances in another zone keep serving if one zone fails."
+        },
+        {
+          "id": "b",
+          "text": "Use the largest available instance type.",
+          "feedback": "A large single instance is still a single point of failure."
+        },
+        {
+          "id": "c",
+          "text": "Place the instances behind a load balancer that sends traffic only to healthy instances.",
+          "feedback": "Correct. The load balancer routes users away from a failed instance to the healthy ones."
+        },
+        {
+          "id": "d",
+          "text": "Take a snapshot of the instance once a week.",
+          "feedback": "Weekly snapshots help recover data after a disaster, but they do not keep the application running when an instance fails."
+        },
+        {
+          "id": "e",
+          "text": "Choose the AWS Region closest to the company's developers.",
+          "feedback": "Where the developers sit affects neither availability nor the users' experience. A Region close to one office does not remove a single point of failure."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "High availability comes from removing single points of failure: several instances across Availability Zones, with a load balancer sending traffic only to the healthy ones."
+    },
+    {
+      "id": "q12-unpredictable-spikes",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "Breaking news",
+      "prompt": "A news website gets ten times its normal traffic whenever a big story breaks, at times nobody can predict. The company wants to serve every reader during those spikes in the MOST cost-effective way. What should it do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use automatic scaling to add instances when traffic rises and remove them when it falls.",
+          "feedback": "Correct. Elastic capacity serves the spike and stops costing money when it ends, which is the most cost-effective way to handle unpredictable peaks."
+        },
+        {
+          "id": "b",
+          "text": "Run enough instances for the largest expected spike at all times.",
+          "feedback": "This serves every reader but pays for idle capacity almost all of the time. Scalable, but neither elastic nor cost-effective."
+        },
+        {
+          "id": "c",
+          "text": "Run the average number of instances needed at all times.",
+          "feedback": "Cheaper, but readers are turned away during exactly the spikes the company cares about."
+        },
+        {
+          "id": "d",
+          "text": "Move the website to the largest instance type available.",
+          "feedback": "One big instance has a ceiling, needs a restart to resize and is a single point of failure, and it costs the same when traffic is quiet."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Unpredictable spikes plus MOST cost-effective point to elasticity: capacity that follows demand in both directions, automatically."
+    }
+  ]
+}

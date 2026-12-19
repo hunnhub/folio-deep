@@ -1,0 +1,1127 @@
+{
+  "title": "The official exam guide, line by line",
+  "description": "Every task statement in the CLF-C02 exam guide (version 1.3) and every skill AWS lists under it, each linked to the lesson that teaches it. Tick a skill once you can explain it without looking. Nothing here is added or invented.",
+  "eyebrow": "Exam syllabus",
+  "itemNoun": "skill",
+  "completeLabel": "Every skill in the exam guide covered.",
+  "storageKey": "guide-checklist:clf-c02",
+  "source": {
+    "label": "AWS Certified Cloud Practitioner (CLF-C02) exam guide, version 1.3 (2026-10-29)",
+    "href": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html"
+  },
+  "parts": [
+    {
+      "id": "d1",
+      "title": "Domain 1 · Cloud Concepts",
+      "summary": "24% of the scored content, about 12 of the 50 scored questions. Why the cloud exists, how it is designed, how you move to it, and what it costs.",
+      "sections": [
+        {
+          "id": "task-1-1",
+          "title": "Task 1.1 · Define the benefits of the AWS Cloud",
+          "summary": "Knowledge of: Value proposition of the AWS Cloud.",
+          "meta": "2 skills",
+          "items": [
+            {
+              "id": "t1-1-1",
+              "title": "Benefits of global infrastructure",
+              "detail": "Explain why AWS's global footprint means faster deployment and global reach.",
+              "meta": "Lesson 01",
+              "href": "/learn/clf-c02/01-why-the-cloud-exists",
+              "covers": [
+                "speed of deployment",
+                "global reach",
+                "Go global in minutes"
+              ]
+            },
+            {
+              "id": "t1-1-2",
+              "title": "High availability, elasticity and agility",
+              "detail": "Say what each word means, tell them apart, and spot which one a scenario describes.",
+              "meta": "Lesson 03",
+              "href": "/learn/clf-c02/03-availability-elasticity-agility",
+              "covers": [
+                "high availability",
+                "elasticity",
+                "agility"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "task-1-2",
+          "title": "Task 1.2 · Identify design principles of the AWS Cloud",
+          "summary": "Knowledge of: AWS Well-Architected Framework.",
+          "meta": "2 skills",
+          "items": [
+            {
+              "id": "t1-2-1",
+              "title": "The pillars of the Well-Architected Framework",
+              "detail": "Name all six pillars and the design principles AWS lists under each.",
+              "meta": "Lesson 05",
+              "href": "/learn/clf-c02/05-well-architected-framework",
+              "covers": [
+                "operational excellence",
+                "security",
+                "reliability",
+                "performance efficiency",
+                "cost optimization",
+                "sustainability"
+              ]
+            },
+            {
+              "id": "t1-2-2",
+              "title": "Differences between the pillars",
+              "detail": "Given a scenario, pick the one pillar it belongs to and say why it is not the neighbouring one.",
+              "meta": "Lesson 05",
+              "href": "/learn/clf-c02/05-well-architected-framework",
+              "covers": []
+            }
+          ]
+        },
+        {
+          "id": "task-1-3",
+          "title": "Task 1.3 · Understand the benefits of and strategies for migration to the AWS Cloud",
+          "summary": "Knowledge of: Cloud adoption strategies; resources to support the cloud migration journey.",
+          "meta": "2 skills",
+          "items": [
+            {
+              "id": "t1-3-1",
+              "title": "Components of the AWS Cloud Adoption Framework (AWS CAF)",
+              "detail": "Name the CAF perspectives and the business outcomes it promises.",
+              "meta": "Lesson 06",
+              "href": "/learn/clf-c02/06-migration-and-caf",
+              "covers": [
+                "reduced business risk",
+                "improved ESG performance",
+                "increased revenue",
+                "increased operational efficiency"
+              ]
+            },
+            {
+              "id": "t1-3-2",
+              "title": "Appropriate migration strategies",
+              "detail": "Match a workload to a migration strategy and to the AWS service that helps.",
+              "meta": "Lesson 06",
+              "href": "/learn/clf-c02/06-migration-and-caf",
+              "covers": [
+                "the 7 Rs",
+                "database replication",
+                "AWS DMS",
+                "Application Migration Service"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "task-1-4",
+          "title": "Task 1.4 · Understand concepts of cloud economics",
+          "summary": "Knowledge of: Aspects of cloud economics; cost savings of moving to the cloud.",
+          "meta": "6 skills",
+          "items": [
+            {
+              "id": "t1-4-1",
+              "title": "Fixed costs compared with variable costs",
+              "detail": "Explain why paying per use turns a fixed cost into a variable one, and when that helps.",
+              "meta": "Lesson 04",
+              "href": "/learn/clf-c02/04-cloud-economics",
+              "covers": [
+                "CapEx",
+                "OpEx"
+              ]
+            },
+            {
+              "id": "t1-4-2",
+              "title": "Costs of on-premises environments",
+              "detail": "List what an on-premises data center costs beyond the servers themselves.",
+              "meta": "Lesson 04",
+              "href": "/learn/clf-c02/04-cloud-economics",
+              "covers": [
+                "power",
+                "cooling",
+                "space",
+                "staff",
+                "hardware refresh"
+              ]
+            },
+            {
+              "id": "t1-4-3",
+              "title": "Licensing strategies",
+              "detail": "Tell Bring Your Own License apart from license-included pricing and know when each fits.",
+              "meta": "Lesson 04",
+              "href": "/learn/clf-c02/04-cloud-economics",
+              "covers": [
+                "BYOL",
+                "license included"
+              ]
+            },
+            {
+              "id": "t1-4-4",
+              "title": "Rightsizing",
+              "detail": "Explain rightsizing and why it is cheap to do in the cloud and hard on premises.",
+              "meta": "Lesson 04",
+              "href": "/learn/clf-c02/04-cloud-economics",
+              "covers": [
+                "Compute Optimizer"
+              ]
+            },
+            {
+              "id": "t1-4-5",
+              "title": "Benefits of automation",
+              "detail": "Say how automation lowers cost and errors.",
+              "meta": "Lesson 04",
+              "href": "/learn/clf-c02/04-cloud-economics",
+              "covers": [
+                "infrastructure as code"
+              ]
+            },
+            {
+              "id": "t1-4-6",
+              "title": "Economies of scale",
+              "detail": "Explain why AWS's size lowers your price, and tell it apart from paying per use.",
+              "meta": "Lesson 01",
+              "href": "/learn/clf-c02/01-why-the-cloud-exists",
+              "covers": [
+                "Benefit from massive economies of scale"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "title": "Domain 2 · Security and Compliance",
+      "summary": "30% of the scored content, about 15 of the 50 scored questions. Who secures what, who can do what, and which service watches for which threat.",
+      "sections": [
+        {
+          "id": "task-2-1",
+          "title": "Task 2.1 · Understand the AWS shared responsibility model",
+          "summary": "Knowledge of: AWS shared responsibility model.",
+          "meta": "5 skills",
+          "items": [
+            {
+              "id": "t2-1-1",
+              "title": "Components of the shared responsibility model",
+              "detail": "Draw the line between security of the cloud and security in the cloud.",
+              "meta": "Lesson 10",
+              "href": "/learn/clf-c02/10-shared-responsibility",
+              "covers": []
+            },
+            {
+              "id": "t2-1-2",
+              "title": "The customer's responsibilities",
+              "detail": "List what is always yours: data, identities, configuration, encryption choices.",
+              "meta": "Lesson 10",
+              "href": "/learn/clf-c02/10-shared-responsibility",
+              "covers": []
+            },
+            {
+              "id": "t2-1-3",
+              "title": "AWS's responsibilities",
+              "detail": "List what is always AWS's: hardware, facilities, the global network, the virtualization layer.",
+              "meta": "Lesson 10",
+              "href": "/learn/clf-c02/10-shared-responsibility",
+              "covers": []
+            },
+            {
+              "id": "t2-1-4",
+              "title": "Shared responsibilities",
+              "detail": "Name the shared controls: patch management, configuration management, awareness and training.",
+              "meta": "Lesson 10",
+              "href": "/learn/clf-c02/10-shared-responsibility",
+              "covers": []
+            },
+            {
+              "id": "t2-1-5",
+              "title": "How the line moves with the service",
+              "detail": "Say who patches the OS for EC2, RDS and Lambda, and why.",
+              "meta": "Lesson 10",
+              "href": "/learn/clf-c02/10-shared-responsibility",
+              "covers": [
+                "Amazon EC2",
+                "Amazon RDS",
+                "AWS Lambda"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "task-2-2",
+          "title": "Task 2.2 · Understand AWS Cloud security, governance and compliance concepts",
+          "summary": "Knowledge of: Compliance and governance concepts; benefits of cloud security such as encryption; where to capture and locate security logs.",
+          "meta": "6 skills",
+          "items": [
+            {
+              "id": "t2-2-1",
+              "title": "Where to find AWS compliance information",
+              "detail": "Know that compliance reports and agreements come from AWS Artifact.",
+              "meta": "Lesson 16",
+              "href": "/learn/clf-c02/16-compliance-and-security-resources",
+              "covers": [
+                "AWS Artifact"
+              ]
+            },
+            {
+              "id": "t2-2-2",
+              "title": "Compliance needs across locations and industries",
+              "detail": "Explain why compliance depends on the Region and the industry.",
+              "meta": "Lesson 16",
+              "href": "/learn/clf-c02/16-compliance-and-security-resources",
+              "covers": [
+                "AWS compliance programs"
+              ]
+            },
+            {
+              "id": "t2-2-3",
+              "title": "How customers secure resources on AWS",
+              "detail": "Match each security service to what it protects or inspects.",
+              "meta": "Lesson 14",
+              "href": "/learn/clf-c02/14-threat-detection-and-protection",
+              "covers": [
+                "Amazon Inspector",
+                "AWS Security Hub",
+                "Amazon GuardDuty",
+                "AWS Shield"
+              ]
+            },
+            {
+              "id": "t2-2-4",
+              "title": "Encryption options",
+              "detail": "Tell encryption in transit from encryption at rest and name the services behind each.",
+              "meta": "Lesson 13",
+              "href": "/learn/clf-c02/13-encryption-and-secrets",
+              "covers": [
+                "AWS KMS",
+                "AWS CloudHSM",
+                "AWS Certificate Manager"
+              ]
+            },
+            {
+              "id": "t2-2-5",
+              "title": "Services for governance and compliance",
+              "detail": "Pick monitoring, auditing or reporting for a scenario.",
+              "meta": "Lesson 15",
+              "href": "/learn/clf-c02/15-logging-auditing-governance",
+              "covers": [
+                "Amazon CloudWatch",
+                "AWS CloudTrail",
+                "AWS Config",
+                "access reports"
+              ]
+            },
+            {
+              "id": "t2-2-6",
+              "title": "Compliance that varies by service",
+              "detail": "Know that each service has its own compliance scope.",
+              "meta": "Lesson 16",
+              "href": "/learn/clf-c02/16-compliance-and-security-resources",
+              "covers": []
+            }
+          ]
+        },
+        {
+          "id": "task-2-3",
+          "title": "Task 2.3 · Identify AWS access management capabilities",
+          "summary": "Knowledge of: IAM; protecting the root user; least privilege; AWS IAM Identity Center.",
+          "meta": "6 skills",
+          "items": [
+            {
+              "id": "t2-3-1",
+              "title": "Access keys, password policies and credential storage",
+              "detail": "Say where secrets belong and how passwords and keys are controlled.",
+              "meta": "Lesson 12",
+              "href": "/learn/clf-c02/12-root-mfa-and-identity-center",
+              "covers": [
+                "AWS Secrets Manager",
+                "AWS Systems Manager"
+              ]
+            },
+            {
+              "id": "t2-3-2",
+              "title": "Authentication methods",
+              "detail": "Name MFA, Identity Center sign-in and cross-account roles and when each is used.",
+              "meta": "Lesson 12",
+              "href": "/learn/clf-c02/12-root-mfa-and-identity-center",
+              "covers": [
+                "MFA",
+                "IAM Identity Center",
+                "cross-account IAM roles"
+              ]
+            },
+            {
+              "id": "t2-3-3",
+              "title": "Groups, users and policies under least privilege",
+              "detail": "Build access from groups and policies that grant only what is needed.",
+              "meta": "Lesson 11",
+              "href": "/learn/clf-c02/11-iam-essentials",
+              "covers": [
+                "users",
+                "groups",
+                "managed policies",
+                "custom policies"
+              ]
+            },
+            {
+              "id": "t2-3-4",
+              "title": "Tasks only the root user can perform",
+              "detail": "List the tasks that require the root user.",
+              "meta": "Lesson 12",
+              "href": "/learn/clf-c02/12-root-mfa-and-identity-center",
+              "covers": []
+            },
+            {
+              "id": "t2-3-5",
+              "title": "Protecting the root user",
+              "detail": "Know the steps that protect the root user.",
+              "meta": "Lesson 12",
+              "href": "/learn/clf-c02/12-root-mfa-and-identity-center",
+              "covers": [
+                "MFA",
+                "no access keys"
+              ]
+            },
+            {
+              "id": "t2-3-6",
+              "title": "Types of identity management",
+              "detail": "Explain federation and when it beats creating IAM users.",
+              "meta": "Lesson 12",
+              "href": "/learn/clf-c02/12-root-mfa-and-identity-center",
+              "covers": [
+                "federated identities"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "task-2-4",
+          "title": "Task 2.4 · Identify components and resources for security",
+          "summary": "Knowledge of: Security capabilities AWS provides; security documentation AWS provides.",
+          "meta": "4 skills",
+          "items": [
+            {
+              "id": "t2-4-1",
+              "title": "AWS security features and services",
+              "detail": "Tell WAF, Firewall Manager, Shield and GuardDuty apart.",
+              "meta": "Lesson 14",
+              "href": "/learn/clf-c02/14-threat-detection-and-protection",
+              "covers": [
+                "AWS WAF",
+                "AWS Firewall Manager",
+                "AWS Shield",
+                "Amazon GuardDuty"
+              ]
+            },
+            {
+              "id": "t2-4-2",
+              "title": "Third-party security products",
+              "detail": "Know that AWS Marketplace sells third-party security products.",
+              "meta": "Lesson 16",
+              "href": "/learn/clf-c02/16-compliance-and-security-resources",
+              "covers": [
+                "AWS Marketplace"
+              ]
+            },
+            {
+              "id": "t2-4-3",
+              "title": "Where AWS security information lives",
+              "detail": "Know where to read about security on AWS.",
+              "meta": "Lesson 16",
+              "href": "/learn/clf-c02/16-compliance-and-security-resources",
+              "covers": [
+                "AWS Knowledge Center",
+                "AWS Security Center",
+                "AWS Security Blog"
+              ]
+            },
+            {
+              "id": "t2-4-4",
+              "title": "Services that identify security issues",
+              "detail": "Know what Trusted Advisor's security checks flag.",
+              "meta": "Lesson 16",
+              "href": "/learn/clf-c02/16-compliance-and-security-resources",
+              "covers": [
+                "AWS Trusted Advisor"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "title": "Domain 3 · Cloud Technology and Services",
+      "summary": "34% of the scored content, about 17 of the 50 scored questions. The widest domain: what each core service does and which one a scenario needs.",
+      "sections": [
+        {
+          "id": "task-3-1",
+          "title": "Task 3.1 · Define methods of deploying and operating in the AWS Cloud",
+          "summary": "Knowledge of: Ways of provisioning and operating; ways to access AWS services; types of cloud deployment models.",
+          "meta": "3 skills",
+          "items": [
+            {
+              "id": "t3-1-1",
+              "title": "Programmatic access, the console, or infrastructure as code",
+              "detail": "Choose between APIs, SDKs, the CLI, the console and IaC for a task.",
+              "meta": "Lesson 09",
+              "href": "/learn/clf-c02/09-ways-to-use-aws",
+              "covers": [
+                "APIs",
+                "SDKs",
+                "AWS CLI",
+                "AWS Management Console",
+                "AWS CloudFormation"
+              ]
+            },
+            {
+              "id": "t3-1-2",
+              "title": "One-time operations or repeatable processes",
+              "detail": "Decide when a task should be automated.",
+              "meta": "Lesson 09",
+              "href": "/learn/clf-c02/09-ways-to-use-aws",
+              "covers": []
+            },
+            {
+              "id": "t3-1-3",
+              "title": "Deployment models",
+              "detail": "Tell cloud, hybrid and on-premises deployments apart.",
+              "meta": "Lesson 02",
+              "href": "/learn/clf-c02/02-service-and-deployment-models",
+              "covers": [
+                "cloud",
+                "hybrid",
+                "on-premises"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "task-3-2",
+          "title": "Task 3.2 · Define the AWS global infrastructure",
+          "summary": "Knowledge of: Regions, Availability Zones and edge locations; high availability; multiple Regions; benefits of edge locations.",
+          "meta": "4 skills",
+          "items": [
+            {
+              "id": "t3-2-1",
+              "title": "How Regions, Availability Zones and edge locations relate",
+              "detail": "Draw how they nest and what each is for.",
+              "meta": "Lesson 08",
+              "href": "/learn/clf-c02/08-global-infrastructure",
+              "covers": []
+            },
+            {
+              "id": "t3-2-2",
+              "title": "High availability across Availability Zones",
+              "detail": "Explain how several AZs give high availability.",
+              "meta": "Lesson 08",
+              "href": "/learn/clf-c02/08-global-infrastructure",
+              "covers": []
+            },
+            {
+              "id": "t3-2-3",
+              "title": "Availability Zones share no single point of failure",
+              "detail": "Say what keeps one AZ's failure from spreading to another.",
+              "meta": "Lesson 08",
+              "href": "/learn/clf-c02/08-global-infrastructure",
+              "covers": []
+            },
+            {
+              "id": "t3-2-4",
+              "title": "When to use multiple Regions",
+              "detail": "Name the reasons: disaster recovery, business continuity, low latency for end users, data sovereignty.",
+              "meta": "Lesson 08",
+              "href": "/learn/clf-c02/08-global-infrastructure",
+              "covers": []
+            }
+          ]
+        },
+        {
+          "id": "task-3-3",
+          "title": "Task 3.3 · Identify AWS compute services",
+          "summary": "Knowledge of: AWS compute services.",
+          "meta": "5 skills",
+          "items": [
+            {
+              "id": "t3-3-1",
+              "title": "EC2 instance types",
+              "detail": "Match a workload to an instance family.",
+              "meta": "Lesson 18",
+              "href": "/learn/clf-c02/18-ec2-fundamentals",
+              "covers": [
+                "compute optimized",
+                "storage optimized",
+                "memory optimized"
+              ]
+            },
+            {
+              "id": "t3-3-2",
+              "title": "Container options",
+              "detail": "Choose between ECS and EKS.",
+              "meta": "Lesson 20",
+              "href": "/learn/clf-c02/20-containers-and-serverless",
+              "covers": [
+                "Amazon ECS",
+                "Amazon EKS",
+                "Amazon ECR"
+              ]
+            },
+            {
+              "id": "t3-3-3",
+              "title": "Serverless compute options",
+              "detail": "Choose between Fargate and Lambda.",
+              "meta": "Lesson 20",
+              "href": "/learn/clf-c02/20-containers-and-serverless",
+              "covers": [
+                "AWS Fargate",
+                "AWS Lambda"
+              ]
+            },
+            {
+              "id": "t3-3-4",
+              "title": "Auto scaling provides elasticity",
+              "detail": "Explain how Auto Scaling makes a fleet elastic.",
+              "meta": "Lesson 19",
+              "href": "/learn/clf-c02/19-scaling-and-load-balancing",
+              "covers": [
+                "AWS Auto Scaling"
+              ]
+            },
+            {
+              "id": "t3-3-5",
+              "title": "The purpose of load balancers",
+              "detail": "Say what a load balancer does and which kind fits.",
+              "meta": "Lesson 19",
+              "href": "/learn/clf-c02/19-scaling-and-load-balancing",
+              "covers": [
+                "Elastic Load Balancing"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "task-3-4",
+          "title": "Task 3.4 · Identify AWS database services",
+          "summary": "Knowledge of: AWS database services; database migration.",
+          "meta": "5 skills",
+          "items": [
+            {
+              "id": "t3-4-1",
+              "title": "EC2-hosted or AWS managed databases",
+              "detail": "Decide when to run your own database on EC2.",
+              "meta": "Lesson 23",
+              "href": "/learn/clf-c02/23-databases",
+              "covers": []
+            },
+            {
+              "id": "t3-4-2",
+              "title": "Relational databases",
+              "detail": "Recognize RDS and Aurora.",
+              "meta": "Lesson 23",
+              "href": "/learn/clf-c02/23-databases",
+              "covers": [
+                "Amazon RDS",
+                "Amazon Aurora"
+              ]
+            },
+            {
+              "id": "t3-4-3",
+              "title": "NoSQL databases",
+              "detail": "Recognize DynamoDB and the other non-relational options.",
+              "meta": "Lesson 23",
+              "href": "/learn/clf-c02/23-databases",
+              "covers": [
+                "Amazon DynamoDB",
+                "Amazon DocumentDB",
+                "Amazon Neptune"
+              ]
+            },
+            {
+              "id": "t3-4-4",
+              "title": "Memory-based databases",
+              "detail": "Recognize ElastiCache.",
+              "meta": "Lesson 23",
+              "href": "/learn/clf-c02/23-databases",
+              "covers": [
+                "Amazon ElastiCache"
+              ]
+            },
+            {
+              "id": "t3-4-5",
+              "title": "Database migration tools",
+              "detail": "Tell DMS apart from SCT.",
+              "meta": "Lesson 23",
+              "href": "/learn/clf-c02/23-databases",
+              "covers": [
+                "AWS DMS",
+                "AWS SCT"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "task-3-5",
+          "title": "Task 3.5 · Identify AWS network services",
+          "summary": "Knowledge of: AWS network services.",
+          "meta": "4 skills",
+          "items": [
+            {
+              "id": "t3-5-1",
+              "title": "Components of a VPC",
+              "detail": "Name subnets, gateways and route tables and what each does.",
+              "meta": "Lesson 24",
+              "href": "/learn/clf-c02/24-vpc-and-network-security",
+              "covers": [
+                "subnets",
+                "internet gateway",
+                "NAT gateway"
+              ]
+            },
+            {
+              "id": "t3-5-2",
+              "title": "Security in a VPC",
+              "detail": "Tell security groups from network ACLs.",
+              "meta": "Lesson 24",
+              "href": "/learn/clf-c02/24-vpc-and-network-security",
+              "covers": [
+                "security groups",
+                "network ACLs",
+                "Amazon Inspector"
+              ]
+            },
+            {
+              "id": "t3-5-3",
+              "title": "The purpose of Route 53",
+              "detail": "Say what Route 53 does.",
+              "meta": "Lesson 25",
+              "href": "/learn/clf-c02/25-connectivity-dns-and-edge",
+              "covers": [
+                "Amazon Route 53"
+              ]
+            },
+            {
+              "id": "t3-5-4",
+              "title": "Network connectivity to AWS",
+              "detail": "Choose between a VPN and Direct Connect.",
+              "meta": "Lesson 25",
+              "href": "/learn/clf-c02/25-connectivity-dns-and-edge",
+              "covers": [
+                "AWS VPN",
+                "AWS Direct Connect"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "task-3-6",
+          "title": "Task 3.6 · Identify AWS storage services",
+          "summary": "Knowledge of: AWS storage services.",
+          "meta": "7 skills",
+          "items": [
+            {
+              "id": "t3-6-1",
+              "title": "Uses for object storage",
+              "detail": "Say what S3 is for.",
+              "meta": "Lesson 21",
+              "href": "/learn/clf-c02/21-s3-and-storage-classes",
+              "covers": [
+                "Amazon S3"
+              ]
+            },
+            {
+              "id": "t3-6-2",
+              "title": "S3 storage classes",
+              "detail": "Pick the right S3 storage class.",
+              "meta": "Lesson 21",
+              "href": "/learn/clf-c02/21-s3-and-storage-classes",
+              "covers": [
+                "S3 Glacier"
+              ]
+            },
+            {
+              "id": "t3-6-3",
+              "title": "Block storage",
+              "detail": "Tell EBS from instance store.",
+              "meta": "Lesson 22",
+              "href": "/learn/clf-c02/22-block-file-and-hybrid-storage",
+              "covers": [
+                "Amazon EBS",
+                "instance store"
+              ]
+            },
+            {
+              "id": "t3-6-4",
+              "title": "File services",
+              "detail": "Tell EFS from FSx.",
+              "meta": "Lesson 22",
+              "href": "/learn/clf-c02/22-block-file-and-hybrid-storage",
+              "covers": [
+                "Amazon EFS",
+                "Amazon FSx"
+              ]
+            },
+            {
+              "id": "t3-6-5",
+              "title": "Cached file systems",
+              "detail": "Know what Storage Gateway does.",
+              "meta": "Lesson 22",
+              "href": "/learn/clf-c02/22-block-file-and-hybrid-storage",
+              "covers": [
+                "AWS Storage Gateway"
+              ]
+            },
+            {
+              "id": "t3-6-6",
+              "title": "Lifecycle policies",
+              "detail": "Say when a lifecycle policy saves money.",
+              "meta": "Lesson 21",
+              "href": "/learn/clf-c02/21-s3-and-storage-classes",
+              "covers": []
+            },
+            {
+              "id": "t3-6-7",
+              "title": "AWS Backup",
+              "detail": "Know what AWS Backup centralizes.",
+              "meta": "Lesson 22",
+              "href": "/learn/clf-c02/22-block-file-and-hybrid-storage",
+              "covers": [
+                "AWS Backup"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "task-3-7",
+          "title": "Task 3.7 · Identify AWS AI/ML services and analytics services",
+          "summary": "Knowledge of: AWS AI/ML services; AWS analytics services.",
+          "meta": "2 skills",
+          "items": [
+            {
+              "id": "t3-7-1",
+              "title": "AI/ML services and their tasks",
+              "detail": "Match each AI service to the task it does.",
+              "meta": "Lesson 27",
+              "href": "/learn/clf-c02/27-ai-and-ml-services",
+              "covers": [
+                "Amazon SageMaker AI",
+                "Amazon Lex",
+                "Amazon Q",
+                "Amazon Rekognition"
+              ]
+            },
+            {
+              "id": "t3-7-2",
+              "title": "Data analytics services",
+              "detail": "Match each analytics service to its job.",
+              "meta": "Lesson 26",
+              "href": "/learn/clf-c02/26-analytics-services",
+              "covers": [
+                "Amazon Athena",
+                "Amazon Kinesis",
+                "AWS Glue",
+                "Amazon Quick"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "task-3-8",
+          "title": "Task 3.8 · Identify services from other in-scope categories",
+          "summary": "Knowledge of: Application integration, business applications, customer enablement, developer tools, end-user computing, frontend web and mobile, IoT.",
+          "meta": "7 skills",
+          "items": [
+            {
+              "id": "t3-8-1",
+              "title": "Messages, alerts and notifications",
+              "detail": "Choose between SQS, SNS and EventBridge.",
+              "meta": "Lesson 28",
+              "href": "/learn/clf-c02/28-application-integration",
+              "covers": [
+                "Amazon SQS",
+                "Amazon SNS",
+                "Amazon EventBridge"
+              ]
+            },
+            {
+              "id": "t3-8-2",
+              "title": "Business application needs",
+              "detail": "Know Amazon Connect and Amazon SES.",
+              "meta": "Lesson 28",
+              "href": "/learn/clf-c02/28-application-integration",
+              "covers": [
+                "Amazon Connect",
+                "Amazon SES"
+              ]
+            },
+            {
+              "id": "t3-8-3",
+              "title": "Business support assistance",
+              "detail": "Pick the right AWS Support option.",
+              "meta": "Lesson 35",
+              "href": "/learn/clf-c02/35-support-plans-and-resources",
+              "covers": [
+                "AWS Support"
+              ]
+            },
+            {
+              "id": "t3-8-4",
+              "title": "Tools to develop, deploy and troubleshoot",
+              "detail": "Know CodeBuild, CodePipeline and X-Ray.",
+              "meta": "Lesson 29",
+              "href": "/learn/clf-c02/29-dev-tools-end-user-and-iot",
+              "covers": [
+                "AWS CodeBuild",
+                "AWS CodePipeline",
+                "AWS X-Ray"
+              ]
+            },
+            {
+              "id": "t3-8-5",
+              "title": "Virtual desktops and streamed apps",
+              "detail": "Know which services present VMs on end-user machines.",
+              "meta": "Lesson 29",
+              "href": "/learn/clf-c02/29-dev-tools-end-user-and-iot",
+              "covers": [
+                "Amazon AppStream 2.0",
+                "Amazon WorkSpaces",
+                "Amazon WorkSpaces Secure Browser"
+              ]
+            },
+            {
+              "id": "t3-8-6",
+              "title": "Frontend and mobile services",
+              "detail": "Know what Amplify builds.",
+              "meta": "Lesson 29",
+              "href": "/learn/clf-c02/29-dev-tools-end-user-and-iot",
+              "covers": [
+                "AWS Amplify"
+              ]
+            },
+            {
+              "id": "t3-8-7",
+              "title": "Managing IoT devices",
+              "detail": "Know what IoT Core does.",
+              "meta": "Lesson 29",
+              "href": "/learn/clf-c02/29-dev-tools-end-user-and-iot",
+              "covers": [
+                "AWS IoT Core"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "title": "Domain 4 · Billing, Pricing and Support",
+      "summary": "12% of the scored content, about 6 of the 50 scored questions. How AWS charges, how you watch the bill, and where to get help.",
+      "sections": [
+        {
+          "id": "task-4-1",
+          "title": "Task 4.1 · Compare AWS pricing models",
+          "summary": "Knowledge of: Compute purchasing options; storage options and tiers.",
+          "meta": "5 skills",
+          "items": [
+            {
+              "id": "t4-1-1",
+              "title": "When to use each compute purchasing option",
+              "detail": "Match a workload to On-Demand, Reserved, Savings Plans, Spot, Dedicated or Capacity Reservations.",
+              "meta": "Lesson 32",
+              "href": "/learn/clf-c02/32-compute-pricing-models",
+              "covers": [
+                "On-Demand",
+                "Reserved Instances",
+                "Spot",
+                "Savings Plans",
+                "Dedicated Hosts",
+                "Dedicated Instances",
+                "Capacity Reservations"
+              ]
+            },
+            {
+              "id": "t4-1-2",
+              "title": "Reserved Instance flexibility",
+              "detail": "Explain standard vs convertible and size flexibility.",
+              "meta": "Lesson 32",
+              "href": "/learn/clf-c02/32-compute-pricing-models",
+              "covers": []
+            },
+            {
+              "id": "t4-1-3",
+              "title": "Reserved Instances in AWS Organizations",
+              "detail": "Know that reservations share across an organization's accounts.",
+              "meta": "Lesson 32",
+              "href": "/learn/clf-c02/32-compute-pricing-models",
+              "covers": []
+            },
+            {
+              "id": "t4-1-4",
+              "title": "Incoming and outgoing data transfer costs",
+              "detail": "Say which transfers are free and which are charged.",
+              "meta": "Lesson 33",
+              "href": "/learn/clf-c02/33-data-transfer-and-storage-pricing",
+              "covers": []
+            },
+            {
+              "id": "t4-1-5",
+              "title": "Pricing for storage options and tiers",
+              "detail": "Say what drives the cost of each storage option.",
+              "meta": "Lesson 33",
+              "href": "/learn/clf-c02/33-data-transfer-and-storage-pricing",
+              "covers": []
+            }
+          ]
+        },
+        {
+          "id": "task-4-2",
+          "title": "Task 4.2 · Understand resources for billing, budget and cost management",
+          "summary": "Knowledge of: Billing support; pricing information; AWS Organizations; cost allocation tags.",
+          "meta": "4 skills",
+          "items": [
+            {
+              "id": "t4-2-1",
+              "title": "AWS Budgets and AWS Cost Explorer",
+              "detail": "Tell an alert on a budget from an analysis of spend.",
+              "meta": "Lesson 34",
+              "href": "/learn/clf-c02/34-cost-management-tools",
+              "covers": [
+                "AWS Budgets",
+                "AWS Cost Explorer"
+              ]
+            },
+            {
+              "id": "t4-2-2",
+              "title": "AWS Pricing Calculator",
+              "detail": "Know when to estimate with the Pricing Calculator.",
+              "meta": "Lesson 34",
+              "href": "/learn/clf-c02/34-cost-management-tools",
+              "covers": [
+                "AWS Pricing Calculator"
+              ]
+            },
+            {
+              "id": "t4-2-3",
+              "title": "Consolidated billing in AWS Organizations",
+              "detail": "Explain one bill and volume discounts across accounts.",
+              "meta": "Lesson 34",
+              "href": "/learn/clf-c02/34-cost-management-tools",
+              "covers": [
+                "AWS Organizations"
+              ]
+            },
+            {
+              "id": "t4-2-4",
+              "title": "Cost allocation tags and billing reports",
+              "detail": "Tell AWS-generated tags from user-defined ones and link them to the Cost and Usage Report.",
+              "meta": "Lesson 34",
+              "href": "/learn/clf-c02/34-cost-management-tools",
+              "covers": [
+                "AWS Cost and Usage Report"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "task-4-3",
+          "title": "Task 4.3 · Identify AWS technical resources and AWS Support options",
+          "summary": "Knowledge of: Official AWS resources and documentation; Support plans; the AWS Partner Network; AWS Support Center.",
+          "meta": "9 skills",
+          "items": [
+            {
+              "id": "t4-3-1",
+              "title": "Whitepapers, blogs and documentation",
+              "detail": "Know where official AWS writing lives.",
+              "meta": "Lesson 35",
+              "href": "/learn/clf-c02/35-support-plans-and-resources",
+              "covers": []
+            },
+            {
+              "id": "t4-3-2",
+              "title": "AWS technical resources",
+              "detail": "Know what Prescriptive Guidance, Knowledge Center and re:Post offer.",
+              "meta": "Lesson 35",
+              "href": "/learn/clf-c02/35-support-plans-and-resources",
+              "covers": [
+                "AWS Prescriptive Guidance",
+                "AWS Knowledge Center",
+                "AWS re:Post"
+              ]
+            },
+            {
+              "id": "t4-3-3",
+              "title": "AWS Support options",
+              "detail": "Compare Basic, Business Support+, Enterprise and Unified Operations.",
+              "meta": "Lesson 35",
+              "href": "/learn/clf-c02/35-support-plans-and-resources",
+              "covers": [
+                "Basic Support",
+                "AWS Business Support+",
+                "AWS Enterprise Support",
+                "AWS Unified Operations"
+              ]
+            },
+            {
+              "id": "t4-3-4",
+              "title": "Trusted Advisor, Health Dashboard and Health API",
+              "detail": "Know what each reports and how it helps with cost and operations.",
+              "meta": "Lesson 35",
+              "href": "/learn/clf-c02/35-support-plans-and-resources",
+              "covers": [
+                "AWS Trusted Advisor",
+                "AWS Health Dashboard",
+                "AWS Health API"
+              ]
+            },
+            {
+              "id": "t4-3-5",
+              "title": "Reporting abuse of AWS resources",
+              "detail": "Know that the AWS Trust and Safety team handles abuse reports.",
+              "meta": "Lesson 35",
+              "href": "/learn/clf-c02/35-support-plans-and-resources",
+              "covers": [
+                "AWS Trust and Safety"
+              ]
+            },
+            {
+              "id": "t4-3-6",
+              "title": "The role of AWS Partners",
+              "detail": "Explain ISVs, system integrators and Marketplace.",
+              "meta": "Lesson 35",
+              "href": "/learn/clf-c02/35-support-plans-and-resources",
+              "covers": [
+                "AWS Marketplace",
+                "independent software vendors",
+                "system integrators"
+              ]
+            },
+            {
+              "id": "t4-3-7",
+              "title": "Benefits of being an AWS Partner",
+              "detail": "List partner training and certification, events and volume discounts.",
+              "meta": "Lesson 35",
+              "href": "/learn/clf-c02/35-support-plans-and-resources",
+              "covers": []
+            },
+            {
+              "id": "t4-3-8",
+              "title": "What AWS Marketplace offers",
+              "detail": "Know Marketplace's cost management, governance and entitlement features.",
+              "meta": "Lesson 35",
+              "href": "/learn/clf-c02/35-support-plans-and-resources",
+              "covers": []
+            },
+            {
+              "id": "t4-3-9",
+              "title": "Technical assistance at AWS",
+              "detail": "Know when AWS Professional Services or solutions architects help.",
+              "meta": "Lesson 35",
+              "href": "/learn/clf-c02/35-support-plans-and-resources",
+              "covers": [
+                "AWS Professional Services",
+                "AWS solutions architects"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

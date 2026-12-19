@@ -11,8 +11,9 @@ import "../../bpe-lab.css";
 import "../../subword-algorithms.css";
 import "../../tokenizer-evaluation.css";
 import "../../visual-kit.css";
+import "../../cloud-kit.css";
 import { renderMarkdown, collectHeadings } from "@/lib/markdown";
-import { exerciseHref, getLessonExerciseSummary } from "@/lib/exercises";
+import { exerciseHref, getLessonExerciseSummary, readExamRoom } from "@/lib/exercises";
 import { guides } from "@/lib/site";
 import {
   breadcrumbSchema,
@@ -47,6 +48,8 @@ import { SubwordAlgorithmLabsEnhancer } from "@/components/subword-algorithm-lab
 import { TokenizerEvaluationLabsEnhancer } from "@/components/tokenizer-evaluation-labs";
 import { VisualKitEnhancer } from "@/components/visual-kit";
 import { usesVisualKit } from "@/lib/lesson-blocks/visual-kit";
+import { CloudKitEnhancer } from "@/components/cloud-kit";
+import { usesCloudKit } from "@/lib/lesson-blocks/cloud-kit";
 import { getAccessibleLessonWithContext } from "@/lib/learn-access";
 
 type Props = { params: Promise<{ course: string; lesson: string }> };
@@ -88,7 +91,11 @@ export default async function LessonPage({ params }: Props) {
     ? {
         href: exerciseHref(course, lesson),
         questionCount: exercise.questionCount,
-        estimatedMinutes: exercise.estimatedMinutes,
+        estimatedMinutes:
+          exercise.examRoom && exercise.timeLimitMinutes
+            ? exercise.timeLimitMinutes
+            : exercise.estimatedMinutes,
+        exam: Boolean(exercise.examRoom),
       }
     : null;
   const html = await renderMarkdown(current.content);
@@ -121,6 +128,10 @@ export default async function LessonPage({ params }: Props) {
     current.content.includes("```vocab-surgery");
 
   const hasVisualKit = usesVisualKit(current.content);
+  const hasCloudKit = usesCloudKit(current.content);
+  // Guides run as exam prep keep a mistake bank and a readiness meter.
+  const hasMistakeBank = Boolean(readExamRoom(course));
+  const reviewHref = hasMistakeBank ? `/learn/${course}/review` : null;
 
   const lessonMeta = {
     index,
@@ -141,6 +152,7 @@ export default async function LessonPage({ params }: Props) {
       headings={headings}
       exercise={sidebarExercise}
       topicsHref={topicsHref}
+      reviewHref={reviewHref}
       current={lessonMeta}
     />
   );
@@ -167,6 +179,7 @@ export default async function LessonPage({ params }: Props) {
           lessonCount={data.lessonCount}
           exercise={sidebarExercise}
           topicsHref={topicsHref}
+          reviewHref={reviewHref}
           current={lessonMeta}
           variant="drawer"
         />
@@ -217,6 +230,11 @@ export default async function LessonPage({ params }: Props) {
             ) : null}
             {hasAgentConceptLab ? <AgentConceptLabEnhancer /> : null}
             {hasVisualKit ? <VisualKitEnhancer /> : null}
+            {hasCloudKit ? (
+              <CloudKitEnhancer
+                bank={hasMistakeBank ? { course, lesson: current.slug } : null}
+              />
+            ) : null}
             <PronunciationPracticeEnhancer glossary={exercise?.glossary ?? []} />
             <ArticleHighlighter storageKey={`learn/${course}/${lesson}`} />
 

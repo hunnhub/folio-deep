@@ -31,6 +31,7 @@ import { rehypeBpeLabs } from "./lesson-blocks/bpe";
 import { rehypeSubwordAlgorithmLabs } from "./lesson-blocks/subword-algorithms";
 import { rehypeTokenizerEvaluationLabs } from "./lesson-blocks/tokenizer-evaluation";
 import { rehypeVisualKit } from "./lesson-blocks/visual-kit";
+import { rehypeCloudKit } from "./lesson-blocks/cloud-kit";
 
 export type Heading = {
   depth: 2 | 3;
@@ -1924,6 +1925,7 @@ const processor = unified()
   // The OOP guide's visual kit. Its blocks emit Java <pre> elements that
   // rehype-pretty-code highlights further down, so it must run before it.
   .use(rehypeVisualKit)
+  .use(rehypeCloudKit)
   .use(rehypeAiHistoryLabs)
   .use(rehypeAiRequestFlows)
   .use(rehypeAiEngineeringIntroLabs)

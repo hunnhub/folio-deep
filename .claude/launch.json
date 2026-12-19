@@ -8,6 +8,12 @@
       "port": 3210
     },
     {
+      "name": "blog-all",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "set LEARN_VISIBILITY=all&& npx next start -p 3210"],
+      "port": 3210
+    },
+    {
       "name": "dev",
       "runtimeExecutable": "npx",
       "runtimeArgs": ["next", "dev", "-p", "3211"],

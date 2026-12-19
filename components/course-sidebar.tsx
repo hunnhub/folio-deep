@@ -13,12 +13,16 @@ import {
   CircleIcon,
   ClipboardCheckIcon,
   ListIcon,
+  RotateCcwIcon,
 } from "@/components/learn-icons";
+import { useDueCount } from "@/components/review/study-store";
 
 type SidebarExercise = {
   href: string;
   questionCount: number;
   estimatedMinutes: number;
+  /** The course runs practice sets as exam simulations. */
+  exam?: boolean;
 };
 
 /**
@@ -111,6 +115,7 @@ export function CourseSidebar({
   headings = [],
   exercise = null,
   topicsHref = null,
+  reviewHref = null,
   current,
 }: {
   courseSlug: string;
@@ -125,6 +130,8 @@ export function CourseSidebar({
   exercise?: SidebarExercise | null;
   /** Checklist page for this guide, pinned above the lessons when it exists. */
   topicsHref?: string | null;
+  /** The mistake bank and readiness page of an exam-prep guide. */
+  reviewHref?: string | null;
   /** Position + length of the current lesson, for the header meta. */
   current?: { index: number; total: number; readingTime: number };
 }) {
@@ -225,12 +232,12 @@ export function CourseSidebar({
           >
             <span className="flex items-center gap-2 text-[0.82rem] font-medium text-ink transition-colors group-hover:text-accent">
               <ClipboardCheckIcon className="h-3.5 w-3.5 shrink-0" />
-              <span>Attempt exercise</span>
+              <span>{exercise.exam ? "Exam simulation" : "Attempt exercise"}</span>
               <PendingDot />
             </span>
             <span className="mt-1.5 block font-mono text-[0.58rem] text-faint">
               {exercise.questionCount} questions · {exercise.estimatedMinutes}{" "}
-              min
+              min{exercise.exam ? " on the clock" : ""}
             </span>
           </Link>
         </div>
@@ -280,6 +287,15 @@ export function CourseSidebar({
                 </Link>
               </li>
             </ul>
+          )}
+
+          {reviewHref && (
+            <ReviewLink
+              afterTopics={Boolean(topicsHref)}
+              courseSlug={courseSlug}
+              drawer={drawer}
+              href={reviewHref}
+            />
           )}
 
           {sections.map((section) => (
@@ -362,5 +378,51 @@ export function CourseSidebar({
         </button>
       )}
     </div>
+  );
+}
+
+/**
+ * The review page, pinned under Topics, with how many saved questions are due
+ * now. The count reads the mistake bank in this browser, so it appears after
+ * hydration and stays quiet when nothing is due.
+ */
+function ReviewLink({
+  afterTopics,
+  courseSlug,
+  drawer,
+  href,
+}: {
+  /** Sits right under the Topics link, as one pinned group. */
+  afterTopics: boolean;
+  courseSlug: string;
+  drawer: boolean;
+  href: string;
+}) {
+  const pathname = usePathname();
+  const due = useDueCount(courseSlug);
+  const active = pathname === href;
+  return (
+    <ul className={afterTopics ? "-mx-2 -mt-4" : "-mx-2"}>
+      <li>
+        <Link
+          href={href}
+          aria-current={active ? "page" : undefined}
+          className={`group relative flex items-start gap-2.5 rounded-md leading-snug transition-colors ${
+            drawer ? "px-2.5 py-2.5 text-[0.9rem]" : "px-2 py-1.5 text-[0.8rem]"
+          } ${active ? "bg-surface text-ink" : "text-muted hover:bg-surface/60 hover:text-ink"}`}
+        >
+          <span aria-hidden className="grid w-5 shrink-0 place-items-center text-faint">
+            <RotateCcwIcon className="h-3.5 w-3.5" />
+          </span>
+          <span className="min-w-0 flex-1">Review</span>
+          {due !== null && due > 0 && (
+            <span className="shrink-0 rounded-full bg-accent px-1.5 py-px font-mono text-[0.62rem] leading-4 text-paper">
+              {due}
+              <span className="sr-only"> due</span>
+            </span>
+          )}
+        </Link>
+      </li>
+    </ul>
   );
 }

@@ -1,0 +1,70 @@
+<svg viewBox="0 0 960 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three scenarios, each split into two pillars by its goal. Traffic triples on launch day: staying up and recovering is reliability, staying fast for the resources used is performance efficiency. Idle servers are switched off: for a smaller bill it is cost optimization, for less energy it is sustainability. A failure at 3 a.m.: how people detect, respond and learn is operational excellence, how the system heals itself is reliability.">
+  <defs>
+    <marker id="f05p-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7c7468" />
+    </marker>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="630" fill="#f7f5ef" />
+  <rect x="12" y="12" width="936" height="606" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="48" y="60" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="24" letter-spacing="2" fill="#26221c">SAME SCENARIO, TWO PILLARS</text>
+  <text x="48" y="94" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" fill="#9c3b27">The goal stated in the question decides which one.</text>
+
+  <!-- Arrows, drawn first so the boxes sit on top -->
+  <g stroke="#7c7468" stroke-width="2" fill="none" marker-end="url(#f05p-arrow)">
+    <path d="M348 190 L436 150" />
+    <path d="M348 190 L436 230" />
+    <path d="M348 358 L436 318" />
+    <path d="M348 358 L436 398" />
+    <path d="M348 526 L436 486" />
+    <path d="M348 526 L436 566" />
+  </g>
+
+  <!-- Scenarios -->
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#26221c">
+    <rect x="48" y="142" width="300" height="96" rx="9" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+    <text x="72" y="182">Traffic triples</text>
+    <text x="72" y="210">on launch day</text>
+
+    <rect x="48" y="310" width="300" height="96" rx="9" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+    <text x="72" y="350">Idle servers are</text>
+    <text x="72" y="378">switched off</text>
+
+    <rect x="48" y="478" width="300" height="96" rx="9" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+    <text x="72" y="518">A failure</text>
+    <text x="72" y="546">at 3 a.m.</text>
+  </g>
+
+  <!-- Pillar boxes -->
+  <g fill="#fdfcfa" stroke="#d3c8b4" stroke-width="1.6">
+    <rect x="440" y="116" width="472" height="68" rx="9" />
+    <rect x="440" y="196" width="472" height="68" rx="9" />
+    <rect x="440" y="284" width="472" height="68" rx="9" />
+    <rect x="440" y="364" width="472" height="68" rx="9" />
+    <rect x="440" y="452" width="472" height="68" rx="9" />
+    <rect x="440" y="532" width="472" height="68" rx="9" />
+  </g>
+
+  <!-- Pillar names -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" letter-spacing="1.5" fill="#345f7a">
+    <text x="462" y="144">RELIABILITY</text>
+    <text x="462" y="224">PERFORMANCE EFFICIENCY</text>
+    <text x="462" y="312">COST OPTIMIZATION</text>
+    <text x="462" y="392">SUSTAINABILITY</text>
+    <text x="462" y="480">OPERATIONAL EXCELLENCE</text>
+    <text x="462" y="560">RELIABILITY</text>
+  </g>
+
+  <!-- The deciding question for each -->
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">
+    <text x="462" y="172">Does it stay up and recover?</text>
+    <text x="462" y="252">Does it stay fast for what it uses?</text>
+    <text x="462" y="340">The goal is a smaller bill.</text>
+    <text x="462" y="420">The goal is less energy used.</text>
+    <text x="462" y="508">How people detect, respond and learn</text>
+    <text x="462" y="588">How the system heals itself</text>
+  </g>
+</svg>

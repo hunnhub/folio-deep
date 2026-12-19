@@ -8,6 +8,8 @@ import {
 import { guides } from "@/lib/site";
 import { ExerciseFocusChrome } from "@/components/exercises/exercise-focus-chrome";
 import { ExerciseRunner } from "@/components/exercises/exercise-runner";
+import { ExamRoom } from "@/components/exam-room/exam-room";
+import "../../../exam-room.css";
 import { getAccessibleLessonWithContext } from "@/lib/learn-access";
 
 type Props = { params: Promise<{ course: string; lesson: string }> };
@@ -57,12 +59,21 @@ export default async function ExercisePage({ params }: Props) {
           </Link>
         </div>
       </noscript>
-      <ExerciseRunner
-        backHref={backHref}
-        courseTitle={ctx.course.title}
-        exercise={exercise}
-        lessonTitle={ctx.lesson.title}
-      />
+      {exercise.examRoom ? (
+        <ExamRoom
+          backHref={backHref}
+          courseTitle={ctx.course.title}
+          exercise={exercise}
+          room={exercise.examRoom}
+        />
+      ) : (
+        <ExerciseRunner
+          backHref={backHref}
+          courseTitle={ctx.course.title}
+          exercise={exercise}
+          lessonTitle={ctx.lesson.title}
+        />
+      )}
     </div>
   );
 }

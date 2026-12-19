@@ -1,0 +1,411 @@
+{
+  "title": "Practice set: threat detection and protection",
+  "description": "Twelve exam-style questions on matching AWS Shield, AWS WAF, AWS Firewall Manager, Amazon GuardDuty, Amazon Detective, Amazon Inspector, Amazon Macie and AWS Security Hub to the problem each one solves, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statements 2.2 and 2.4, and its in-scope and out-of-scope service lists",
+    "AWS WAF, AWS Firewall Manager, and AWS Shield Developer Guide: AWS Shield Standard overview, AWS Shield Advanced overview, List of AWS resources that AWS Shield Advanced protects, Managed DDoS event response with Shield Response Team (SRT) support",
+    "AWS Shield product, features and pricing pages (aws.amazon.com/shield)",
+    "AWS WAF Developer Guide: What is AWS WAF, Using match rule statements in AWS WAF, Using rate-based rule statements in AWS WAF",
+    "AWS Firewall Manager Developer Guide: AWS Firewall Manager, AWS Firewall Manager prerequisites",
+    "Amazon GuardDuty User Guide: What is Amazon GuardDuty, GuardDuty foundational data sources",
+    "Amazon Inspector User Guide: What is Amazon Inspector",
+    "Amazon Macie User Guide: What is Amazon Macie",
+    "Amazon Detective User Guide: What is Amazon Detective",
+    "AWS Security Hub User Guide: Introduction to AWS Security Hub, Introduction to AWS Security Hub CSPM",
+    "AWS What's New, 2 December 2025: AWS Security Hub is now generally available with near real-time risk analytics"
+  ],
+  "questions": [
+    {
+      "id": "q01-shield-advanced",
+      "type": "single-choice",
+      "skill": "Task 2.4",
+      "title": "Attacks during every tournament",
+      "prompt": "An online gaming company is targeted by large DDoS attacks during every tournament. It wants AWS DDoS specialists available around the clock while an attack is under way, and it does not want to pay for the extra capacity its resources scale up to while absorbing an attack. Which option meets these requirements?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Shield Standard",
+          "feedback": "Shield Standard protects every customer against common attacks at no additional charge, but it includes neither access to the Shield Response Team nor DDoS cost protection."
+        },
+        {
+          "id": "b",
+          "text": "AWS Shield Advanced",
+          "feedback": "Correct. Shield Advanced adds 24/7 access to the AWS Shield Response Team and DDoS cost protection, which credits the scaling charges an attack causes."
+        },
+        {
+          "id": "c",
+          "text": "AWS WAF with rate-based rules",
+          "feedback": "Rate-based rules slow down sources that send too many requests, but WAF comes with no response team and no protection against scaling charges."
+        },
+        {
+          "id": "d",
+          "text": "Amazon GuardDuty",
+          "feedback": "GuardDuty detects threats in account activity. It does not mitigate DDoS attacks or credit their costs."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Around-the-clock DDoS specialists and cost protection are the two features that separate Shield Advanced from the free Shield Standard."
+    },
+    {
+      "id": "q02-block-countries",
+      "type": "single-choice",
+      "skill": "Task 2.4",
+      "title": "Only three countries",
+      "prompt": "A film streaming company is licensed to show its catalog only in Canada, Mexico and the United States. Its site is delivered through Amazon CloudFront, and it wants to block web requests from every other country. Which AWS service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Shield Standard",
+          "feedback": "Shield Standard absorbs common DDoS floods. It has no rules about where a request comes from."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Macie",
+          "feedback": "Macie finds sensitive data in Amazon S3. It does not see or block web requests."
+        },
+        {
+          "id": "c",
+          "text": "AWS WAF",
+          "feedback": "Correct. A WAF rule can match a request's country of origin and block it, and WAF runs on CloudFront distributions."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Inspector",
+          "feedback": "Inspector scans workloads for software vulnerabilities. It does not decide who can reach a website."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Blocking web requests by country, IP address or content is a job for AWS WAF rules."
+    },
+    {
+      "id": "q03-leaked-key",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "A key on a public repository",
+      "prompt": "A developer accidentally published an IAM access key in a public code repository. The company has deactivated the key, and now wants to be alerted automatically whenever credentials in its account are used in unusual ways, such as API calls from unfamiliar locations. Which AWS service provides this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon GuardDuty",
+          "feedback": "Correct. GuardDuty reads CloudTrail management events and flags unusual API activity and signs of compromised credentials, with no agents to install."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Inspector",
+          "feedback": "Inspector scans software for vulnerabilities. Misused credentials are activity, not a software flaw."
+        },
+        {
+          "id": "c",
+          "text": "AWS Firewall Manager",
+          "feedback": "Firewall Manager applies firewall rules across accounts. It does not watch how credentials are used."
+        },
+        {
+          "id": "d",
+          "text": "AWS Shield Advanced",
+          "feedback": "Shield Advanced protects against DDoS attacks. Unusual API calls are not a flood of traffic."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Compromised credentials and unusual API calls are threats in account activity, which is what GuardDuty detects."
+    },
+    {
+      "id": "q04-image-scanning",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "Images before they ship",
+      "prompt": "A team builds container images and stores them in Amazon ECR. It wants every image scanned automatically for known software vulnerabilities, and scanned again when a new vulnerability is published, without running its own scanning tools. Which AWS service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon GuardDuty",
+          "feedback": "GuardDuty watches activity such as API calls and network traffic for threats. It does not list the vulnerable packages inside an image."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Detective",
+          "feedback": "Detective investigates the root cause of security findings. It does not scan software."
+        },
+        {
+          "id": "c",
+          "text": "AWS Security Hub",
+          "feedback": "Security Hub collects and ranks findings from other services, including Inspector's. It is not the scanner itself."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Inspector",
+          "feedback": "Correct. Inspector scans container images in Amazon ECR, as well as EC2 instances and Lambda functions, and rescans them when a new CVE affects them."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Software vulnerabilities in EC2 instances, container images or Lambda functions are Inspector's job."
+    },
+    {
+      "id": "q05-card-numbers",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "Before the audit",
+      "prompt": "Before a payment card audit, an online retailer must find out which of its 400 Amazon S3 buckets contain credit card numbers or customers' home addresses. Which AWS service is designed for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon GuardDuty",
+          "feedback": "GuardDuty can watch for suspicious access to S3 buckets, but it does not read objects to find out what data they hold."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Macie",
+          "feedback": "Correct. Macie uses machine learning and pattern matching to find sensitive data, such as financial and personal data, in S3 objects."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Inspector",
+          "feedback": "Inspector scans EC2 instances, container images and Lambda functions for vulnerabilities. It does not classify data in S3."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Detective",
+          "feedback": "Detective investigates security findings. It does not search buckets for sensitive data."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Finding sensitive or personal data in Amazon S3 is Macie."
+    },
+    {
+      "id": "q06-instance-history",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "How did it begin?",
+      "prompt": "GuardDuty reports that an Amazon EC2 instance is communicating with an IP address on a threat list. Before cleaning up, the security team wants to see the instance's network traffic and related API activity over the past months, laid out visually, to find out how the compromise began. Which AWS service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Security Hub",
+          "feedback": "Security Hub would show this finding alongside others, but it is a place to collect and rank findings, not to trace one incident back to its start."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Inspector",
+          "feedback": "Inspector might show which vulnerability was exploited, but it does not lay out months of network and API activity."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Detective",
+          "feedback": "Correct. Detective builds visualizations from VPC Flow Logs, CloudTrail activity and GuardDuty findings, with up to a year of history, to find the root cause."
+        },
+        {
+          "id": "d",
+          "text": "AWS WAF",
+          "feedback": "WAF filters incoming web requests. It keeps no history of an instance's activity to investigate."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Investigating the root cause and scope of a finding is Detective; raising the finding is GuardDuty."
+    },
+    {
+      "id": "q07-new-accounts",
+      "type": "single-choice",
+      "skill": "Task 2.4",
+      "title": "Every new account protected",
+      "prompt": "A company with 60 AWS accounts in AWS Organizations wants every account, including each new one, to receive the company's standard security group rules and to be subscribed to AWS Shield Advanced automatically. Which service meets this requirement with the LEAST operational effort?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Firewall Manager",
+          "feedback": "Correct. Firewall Manager can subscribe member accounts to Shield Advanced and apply security group rules across an organization, and it does both automatically for accounts that join later."
+        },
+        {
+          "id": "b",
+          "text": "AWS Security Hub",
+          "feedback": "Security Hub reports findings across accounts but does not apply rules or subscriptions to them."
+        },
+        {
+          "id": "c",
+          "text": "Amazon GuardDuty",
+          "feedback": "GuardDuty can be enabled across an organization, but it detects threats. It does not set security group rules or Shield subscriptions."
+        },
+        {
+          "id": "d",
+          "text": "AWS WAF",
+          "feedback": "WAF filters web requests where it is attached. It neither writes security group rules nor manages subscriptions across accounts."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Central, organization-wide management of firewall protections (WAF rules, Shield Advanced, security groups) is Firewall Manager."
+    },
+    {
+      "id": "q08-one-view",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "Three consoles, twelve accounts",
+      "prompt": "A security lead reviews findings by opening the GuardDuty, Inspector and Macie consoles one by one in each of the company's 12 accounts. She wants a single place that collects these findings from all accounts and helps her decide which ones to handle first. Which AWS service should she use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Detective",
+          "feedback": "Detective investigates a finding in depth. It is not where findings from all services are collected and ranked."
+        },
+        {
+          "id": "b",
+          "text": "AWS Firewall Manager",
+          "feedback": "Firewall Manager applies firewall rules across accounts. It does not collect findings from detection services."
+        },
+        {
+          "id": "c",
+          "text": "Amazon GuardDuty",
+          "feedback": "GuardDuty shows its own findings. Inspector's and Macie's would still be somewhere else."
+        },
+        {
+          "id": "d",
+          "text": "AWS Security Hub",
+          "feedback": "Correct. Security Hub aggregates findings from GuardDuty, Inspector, Macie and other services across accounts and Regions, and helps prioritize them."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "One place for security findings from many services and accounts is Security Hub."
+    },
+    {
+      "id": "q09-front-door-pair",
+      "type": "multi-choice",
+      "skill": "Task 2.4",
+      "title": "Guards at the front door",
+      "prompt": "A company runs a public web application behind Amazon CloudFront and an Application Load Balancer. It wants to protect the application against DDoS floods and against malicious requests such as cross-site scripting. Which AWS services should it use? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Shield",
+          "feedback": "Correct. Shield protects against DDoS attacks: Standard automatically, Advanced with wider coverage and a response team."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Macie",
+          "feedback": "Macie finds sensitive data in Amazon S3. It does not protect a web application from incoming traffic."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Detective",
+          "feedback": "Detective investigates findings after the fact. It does not stand in front of the application."
+        },
+        {
+          "id": "d",
+          "text": "AWS WAF",
+          "feedback": "Correct. WAF inspects each web request and can block cross-site scripting and other malicious patterns at CloudFront or the load balancer."
+        },
+        {
+          "id": "e",
+          "text": "Amazon Inspector",
+          "feedback": "Inspector scans the servers behind the application for software vulnerabilities. It does not filter incoming traffic."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "d"
+      ],
+      "explanation": "At the front door, Shield absorbs floods and WAF filters requests by what they contain. They are often used together."
+    },
+    {
+      "id": "q10-data-and-software",
+      "type": "multi-choice",
+      "skill": "Task 2.2",
+      "title": "Data in S3, software on EC2",
+      "prompt": "A company stores customer records in Amazon S3 and runs its application on Amazon EC2. An auditor asks it to find any personal data stored in S3 and any EC2 instances running software with known vulnerabilities. Which AWS services should it use? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Firewall Manager",
+          "feedback": "Firewall Manager manages firewall rules across accounts. It neither reads S3 objects nor scans software."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Macie",
+          "feedback": "Correct. Macie finds sensitive data, including personal data, in S3 objects."
+        },
+        {
+          "id": "c",
+          "text": "Amazon GuardDuty",
+          "feedback": "GuardDuty detects suspicious activity. It does not report what data a bucket holds or which vulnerable software an instance runs."
+        },
+        {
+          "id": "d",
+          "text": "AWS Shield",
+          "feedback": "Shield protects against DDoS attacks, which neither request is about."
+        },
+        {
+          "id": "e",
+          "text": "Amazon Inspector",
+          "feedback": "Correct. Inspector scans EC2 instances for software vulnerabilities and unintended network exposure."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "e"
+      ],
+      "explanation": "Sensitive data in S3 is Macie; vulnerable software on EC2 is Inspector."
+    },
+    {
+      "id": "q11-rate-limit",
+      "type": "single-choice",
+      "skill": "Task 2.4",
+      "title": "Too many requests from a few addresses",
+      "prompt": "A concert ticket website slows down every time tickets go on sale, because a few IP addresses run scripts that send thousands of requests a minute. The company wants to limit how many requests any single IP address can send in a five-minute window. Which option should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Shield Standard, which is already turned on",
+          "feedback": "Shield Standard absorbs large network and transport layer floods. It does not let you set your own request limit per IP address."
+        },
+        {
+          "id": "b",
+          "text": "An AWS WAF rate-based rule",
+          "feedback": "Correct. A WAF rate-based rule counts requests from each source over a time window and rate limits those that come too fast."
+        },
+        {
+          "id": "c",
+          "text": "Amazon GuardDuty findings",
+          "feedback": "GuardDuty detects threats and reports them. It does not limit or block requests."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Inspector",
+          "feedback": "Inspector finds vulnerable software and unintended network exposure. It does not count or limit incoming requests."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "A request limit per IP address that you set yourself is a WAF rate-based rule. A flood from thousands of machines that threatens availability points to Shield."
+    },
+    {
+      "id": "q12-s3-malicious-ip",
+      "type": "single-choice",
+      "skill": "Task 2.4",
+      "title": "S3 does not always mean Macie",
+      "prompt": "A company's Amazon S3 bucket of invoices is suddenly being read at 3 a.m. by an IAM role that never normally touches it, from an IP address on a known threat list. Which AWS service is designed to detect this activity?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Macie",
+          "feedback": "Macie finds sensitive data inside S3 objects and checks bucket settings. Who is reading the bucket, and from where, is activity, which it does not watch."
+        },
+        {
+          "id": "b",
+          "text": "AWS WAF",
+          "feedback": "WAF filters web requests to resources such as CloudFront and load balancers. It does not watch API calls to S3 for threats."
+        },
+        {
+          "id": "c",
+          "text": "Amazon GuardDuty",
+          "feedback": "Correct. GuardDuty compares activity, including S3 data access with its S3 Protection plan, against threat intelligence such as lists of malicious IP addresses, and reports unusual behavior."
+        },
+        {
+          "id": "d",
+          "text": "AWS Shield Advanced",
+          "feedback": "Shield Advanced protects against DDoS attacks on resources such as CloudFront and load balancers. A few unusual reads are not a flood."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "S3 in a question does not automatically mean Macie. Macie looks at what is in the data; GuardDuty looks at who is doing what."
+    }
+  ]
+}

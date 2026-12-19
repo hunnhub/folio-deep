@@ -61,7 +61,10 @@ function normalizeAttempt(value: unknown): ExerciseAttempt | null {
   const exerciseTitle = stringValue(raw.exerciseTitle);
   const variantId = stringValue(raw.variantId);
   const variantTitle = stringValue(raw.variantTitle);
-  const mode = raw.mode === "practice" || raw.mode === "timed" ? raw.mode : null;
+  const mode =
+    raw.mode === "practice" || raw.mode === "timed" || raw.mode === "exam"
+      ? raw.mode
+      : null;
 
   if (
     !id ||

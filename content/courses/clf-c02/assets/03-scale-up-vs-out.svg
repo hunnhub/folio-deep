@@ -1,0 +1,94 @@
+<svg viewBox="0 0 960 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels. Left, scale up: a small server is replaced by one large server; it has a size limit, resizing means a restart, and it is still a single point of failure. Right, scale out: a load balancer spreads requests across four servers of the same size, one of them just added; servers are added or removed while the app runs, and if one fails the others carry on.">
+  <defs>
+    <marker id="f03s-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="500" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="468" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <line x1="480" y1="44" x2="480" y2="456" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Left: scale up -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+    <text x="48" y="72" font-size="26" letter-spacing="2" fill="#26221c">SCALE UP</text>
+    <text x="48" y="102" font-size="18" fill="#7c7468">vertical · reverse: scale down</text>
+
+    <!-- small server -->
+    <rect x="90" y="210" width="72" height="90" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2.5" />
+    <rect x="102" y="226" width="48" height="10" rx="2" fill="#3a6b8a" fill-opacity="0.25" />
+    <rect x="102" y="244" width="48" height="10" rx="2" fill="#3a6b8a" fill-opacity="0.25" />
+    <rect x="102" y="262" width="48" height="10" rx="2" fill="#3a6b8a" fill-opacity="0.25" />
+
+    <line x1="180" y1="255" x2="250" y2="255" stroke="#26221c" stroke-width="2.5" marker-end="url(#f03s-arrow)" />
+
+    <!-- large server -->
+    <rect x="270" y="136" width="150" height="164" rx="10" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2.5" />
+    <rect x="286" y="154" width="118" height="12" rx="2" fill="#3a6b8a" fill-opacity="0.25" />
+    <rect x="286" y="176" width="118" height="12" rx="2" fill="#3a6b8a" fill-opacity="0.25" />
+    <rect x="286" y="198" width="118" height="12" rx="2" fill="#3a6b8a" fill-opacity="0.25" />
+    <rect x="286" y="220" width="118" height="12" rx="2" fill="#3a6b8a" fill-opacity="0.25" />
+    <rect x="286" y="242" width="118" height="12" rx="2" fill="#3a6b8a" fill-opacity="0.25" />
+    <rect x="286" y="264" width="118" height="12" rx="2" fill="#3a6b8a" fill-opacity="0.25" />
+
+    <text x="126" y="332" font-size="18" text-anchor="middle" fill="#7c7468">small</text>
+    <text x="345" y="332" font-size="18" text-anchor="middle" fill="#7c7468">large</text>
+
+    <rect x="52" y="370" width="11" height="11" fill="#3a6b8a" />
+    <text x="76" y="381" font-size="18" fill="#26221c">one machine, with a size limit</text>
+    <rect x="52" y="406" width="11" height="11" fill="#3a6b8a" />
+    <text x="76" y="417" font-size="18" fill="#26221c">resizing means a restart</text>
+    <rect x="52" y="442" width="11" height="11" fill="#9c3b27" />
+    <text x="76" y="453" font-size="18" fill="#9c3b27">still a single point of failure</text>
+  </g>
+
+  <!-- Right: scale out -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+    <text x="512" y="72" font-size="26" letter-spacing="2" fill="#26221c">SCALE OUT</text>
+    <text x="512" y="102" font-size="18" fill="#7c7468">horizontal · reverse: scale in</text>
+
+    <!-- load balancer -->
+    <rect x="600" y="128" width="230" height="48" rx="24" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+    <text x="715" y="158" font-size="18" text-anchor="middle" fill="#26221c">load balancer</text>
+
+    <!-- requests fan out -->
+    <g stroke="#26221c" stroke-width="2" marker-end="url(#f03s-arrow)">
+      <line x1="690" y1="178" x2="586" y2="204" />
+      <line x1="706" y1="178" x2="672" y2="204" />
+      <line x1="724" y1="178" x2="758" y2="204" />
+      <line x1="740" y1="178" x2="844" y2="204" />
+    </g>
+
+    <!-- four servers of the same size; the last one was just added -->
+    <rect x="548" y="210" width="60" height="90" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2.5" />
+    <rect x="558" y="226" width="40" height="10" rx="2" fill="#3a6b8a" fill-opacity="0.25" />
+    <rect x="558" y="244" width="40" height="10" rx="2" fill="#3a6b8a" fill-opacity="0.25" />
+    <rect x="558" y="262" width="40" height="10" rx="2" fill="#3a6b8a" fill-opacity="0.25" />
+
+    <rect x="640" y="210" width="60" height="90" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2.5" />
+    <rect x="650" y="226" width="40" height="10" rx="2" fill="#3a6b8a" fill-opacity="0.25" />
+    <rect x="650" y="244" width="40" height="10" rx="2" fill="#3a6b8a" fill-opacity="0.25" />
+    <rect x="650" y="262" width="40" height="10" rx="2" fill="#3a6b8a" fill-opacity="0.25" />
+
+    <rect x="732" y="210" width="60" height="90" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2.5" />
+    <rect x="742" y="226" width="40" height="10" rx="2" fill="#3a6b8a" fill-opacity="0.25" />
+    <rect x="742" y="244" width="40" height="10" rx="2" fill="#3a6b8a" fill-opacity="0.25" />
+    <rect x="742" y="262" width="40" height="10" rx="2" fill="#3a6b8a" fill-opacity="0.25" />
+
+    <rect x="824" y="210" width="60" height="90" rx="8" fill="#fdfcfa" stroke="#2f7e63" stroke-width="2.5" stroke-dasharray="7 5" />
+    <rect x="834" y="226" width="40" height="10" rx="2" fill="#2f7e63" fill-opacity="0.25" />
+    <rect x="834" y="244" width="40" height="10" rx="2" fill="#2f7e63" fill-opacity="0.25" />
+    <rect x="834" y="262" width="40" height="10" rx="2" fill="#2f7e63" fill-opacity="0.25" />
+
+    <text x="670" y="332" font-size="18" text-anchor="middle" fill="#7c7468">same size, more of them</text>
+    <text x="854" y="332" font-size="18" text-anchor="middle" fill="#2f7e63">added</text>
+
+    <rect x="516" y="370" width="11" height="11" fill="#3a6b8a" />
+    <text x="540" y="381" font-size="18" fill="#26221c">add or remove while it runs</text>
+    <rect x="516" y="406" width="11" height="11" fill="#3a6b8a" />
+    <text x="540" y="417" font-size="18" fill="#26221c">no practical size limit</text>
+    <rect x="516" y="442" width="11" height="11" fill="#2f7e63" />
+    <text x="540" y="453" font-size="18" fill="#2f7e63">one fails, the others carry on</text>
+  </g>
+</svg>

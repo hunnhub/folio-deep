@@ -1,0 +1,133 @@
+<svg viewBox="0 0 960 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How AWS infrastructure nests. On the left, one Region, for example Europe (Frankfurt), holds three Availability Zones. Each zone is one or more data centers, here two, one and three, with its own power, cooling and network. The zones are linked by redundant, low-latency fiber, are many kilometers apart but within about 100 kilometers, and every Region has at least three. On the right, outside every Region, edge locations in many more cities than there are Regions, where CloudFront caches content and Route 53 answers DNS, joined to the Regions by the AWS backbone. Below them, another Region, isolated: nothing is copied there unless you copy it.">
+  <defs>
+    <!-- One data center building -->
+    <g id="f08m-dc">
+      <rect x="0" y="0" width="40" height="52" rx="3" fill="#3a6b8a" />
+      <rect x="7" y="9" width="26" height="5" rx="1" fill="#fdfcfa" fill-opacity="0.55" />
+      <rect x="7" y="19" width="26" height="5" rx="1" fill="#fdfcfa" fill-opacity="0.55" />
+      <rect x="7" y="29" width="26" height="5" rx="1" fill="#fdfcfa" fill-opacity="0.55" />
+      <rect x="7" y="39" width="26" height="5" rx="1" fill="#fdfcfa" fill-opacity="0.55" />
+    </g>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="580" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="548" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Title -->
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="3" fill="#26221c">HOW THE PIECES NEST</text>
+
+  <!-- Region -->
+  <rect x="40" y="82" width="572" height="420" rx="12" fill="#fbfaf6" stroke="#26221c" stroke-width="2" />
+  <text x="60" y="114" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" letter-spacing="1" fill="#26221c">REGION</text>
+  <text x="150" y="114" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">for example, Europe (Frankfurt)</text>
+
+  <!-- Three Availability Zones -->
+  <g fill="#fdfcfa" stroke="#a99c81" stroke-width="2" stroke-dasharray="6 4">
+    <rect x="60" y="134" width="164" height="232" rx="8" />
+    <rect x="244" y="134" width="164" height="232" rx="8" />
+    <rect x="428" y="134" width="164" height="232" rx="8" />
+  </g>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27" text-anchor="middle">
+    <text x="142" y="164">AZ a</text>
+    <text x="326" y="164">AZ b</text>
+    <text x="510" y="164">AZ c</text>
+  </g>
+
+  <!-- Data centers: one or more per zone -->
+  <use href="#f08m-dc" x="97" y="182" />
+  <use href="#f08m-dc" x="147" y="182" />
+  <use href="#f08m-dc" x="306" y="182" />
+  <use href="#f08m-dc" x="440" y="182" />
+  <use href="#f08m-dc" x="490" y="182" />
+  <use href="#f08m-dc" x="540" y="182" />
+
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">
+    <text x="142" y="262">2 data centers</text>
+    <text x="326" y="262">1 data center</text>
+    <text x="510" y="262">3 data centers</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#7c7468">
+    <text x="142" y="298">own power</text>
+    <text x="142" y="320">own cooling</text>
+    <text x="142" y="342">own network</text>
+    <text x="326" y="298">own power</text>
+    <text x="326" y="320">own cooling</text>
+    <text x="326" y="342">own network</text>
+    <text x="510" y="298">own power</text>
+    <text x="510" y="320">own cooling</text>
+    <text x="510" y="342">own network</text>
+  </g>
+
+  <!-- Fiber between the zones -->
+  <g stroke="#3a6b8a" stroke-width="2.5" fill="none">
+    <line x1="142" y1="366" x2="142" y2="394" />
+    <line x1="326" y1="366" x2="326" y2="394" />
+    <line x1="510" y1="366" x2="510" y2="394" />
+    <line x1="142" y1="388" x2="510" y2="388" />
+    <line x1="142" y1="394" x2="510" y2="394" />
+  </g>
+  <g fill="#3a6b8a">
+    <circle cx="142" cy="391" r="5" />
+    <circle cx="326" cy="391" r="5" />
+    <circle cx="510" cy="391" r="5" />
+  </g>
+  <text x="326" y="426" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">redundant, low-latency fiber</text>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#7c7468">
+    <text x="326" y="454">zones many km apart, within about 100 km</text>
+    <text x="326" y="480">at least three zones in every Region</text>
+  </g>
+
+  <!-- Edge locations: outside every Region -->
+  <text x="640" y="114" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" letter-spacing="1" fill="#3a6b8a">EDGE LOCATIONS</text>
+  <polyline points="612,150 664,150 726,176 796,146 856,170 904,144" fill="none" stroke="#3a6b8a" stroke-width="2" />
+  <g fill="none" stroke="#3a6b8a" stroke-width="1.5" stroke-opacity="0.45">
+    <circle cx="664" cy="150" r="15" />
+    <circle cx="726" cy="176" r="15" />
+    <circle cx="796" cy="146" r="15" />
+    <circle cx="856" cy="170" r="15" />
+    <circle cx="904" cy="144" r="15" />
+  </g>
+  <g fill="#3a6b8a">
+    <circle cx="664" cy="150" r="8" />
+    <circle cx="726" cy="176" r="8" />
+    <circle cx="796" cy="146" r="8" />
+    <circle cx="856" cy="170" r="8" />
+    <circle cx="904" cy="144" r="8" />
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">
+    <text x="640" y="228">in many more cities</text>
+    <text x="640" y="252">than there are Regions</text>
+    <text x="640" y="288">CloudFront caches content</text>
+    <text x="640" y="312">Route 53 answers DNS</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">
+    <text x="640" y="342">joined to the Regions by</text>
+    <text x="640" y="364">the AWS backbone</text>
+  </g>
+
+  <!-- Another Region, isolated -->
+  <rect x="640" y="392" width="280" height="110" rx="12" fill="#fbfaf6" stroke="#26221c" stroke-width="2" />
+  <text x="656" y="420" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" letter-spacing="1" fill="#26221c">ANOTHER REGION</text>
+  <g fill="none" stroke="#a99c81" stroke-width="2" stroke-dasharray="4 3">
+    <rect x="852" y="404" width="16" height="20" rx="2" />
+    <rect x="874" y="404" width="16" height="20" rx="2" />
+    <rect x="896" y="404" width="16" height="20" rx="2" />
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">
+    <text x="656" y="454">isolated: nothing is copied</text>
+    <text x="656" y="478">here unless you copy it</text>
+  </g>
+
+  <!-- Legend -->
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">
+    <rect x="48" y="528" width="28" height="18" rx="3" fill="none" stroke="#26221c" stroke-width="2" />
+    <text x="84" y="543">Region</text>
+    <rect x="178" y="528" width="28" height="18" rx="3" fill="none" stroke="#a99c81" stroke-width="2" stroke-dasharray="6 4" />
+    <text x="214" y="543">Availability Zone</text>
+    <rect x="400" y="525" width="14" height="22" rx="2" fill="#3a6b8a" />
+    <text x="424" y="543">data center</text>
+    <circle cx="564" cy="537" r="7" fill="#3a6b8a" />
+    <text x="580" y="543">edge location</text>
+  </g>
+</svg>

@@ -1,0 +1,115 @@
+<svg viewBox="0 0 960 584" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four services side by side, Amazon EC2, Amazon RDS, AWS Lambda and Amazon S3, with seven rows from data at the top to hardware and buildings at the bottom. Data and access are yours in every column; virtualization and hardware are AWS's in every column. On EC2 the line sits low: you also manage your app, the software you add and the guest operating system. On RDS and Lambda it sits higher: AWS runs the database engine or language runtime and the operating system, and you keep your schema and queries or your function code. On S3 it sits highest: AWS runs the whole storage service, and you keep your objects and bucket policies.">
+  <defs>
+    <pattern id="f10s-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="1.4" fill="#d3c8b4" fill-opacity="0.5" />
+    </pattern>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="584" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="552" fill="url(#f10s-grid)" />
+  <rect x="16" y="16" width="928" height="552" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Title -->
+  <text x="40" y="60" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="3" fill="#26221c">WHERE THE LINE SITS</text>
+  <text x="920" y="60" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">more for AWS →</text>
+
+  <!-- Column heads: service, then what it is -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" fill="#26221c" text-anchor="middle">
+    <text x="322" y="104">Amazon EC2</text>
+    <text x="494" y="104">Amazon RDS</text>
+    <text x="666" y="104">AWS Lambda</text>
+    <text x="838" y="104">Amazon S3</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468" text-anchor="middle">
+    <text x="322" y="130">virtual servers</text>
+    <text x="494" y="130">managed database</text>
+    <text x="666" y="130">functions</text>
+    <text x="838" y="130">object storage</text>
+  </g>
+
+  <!-- Row names -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">
+    <text x="40" y="178">Data</text>
+    <text x="40" y="228">Access</text>
+    <text x="40" y="278">Code</text>
+    <text x="40" y="328">Platform</text>
+    <text x="40" y="378">Operating system</text>
+    <text x="40" y="428">Virtualization</text>
+    <text x="40" y="478">Hardware, sites</text>
+  </g>
+
+  <!-- Cells you manage -->
+  <g fill="#f4e3dc" stroke="#9c3b27" stroke-width="1.5">
+    <rect x="240" y="150" width="164" height="44" rx="6" />
+    <rect x="412" y="150" width="164" height="44" rx="6" />
+    <rect x="584" y="150" width="164" height="44" rx="6" />
+    <rect x="756" y="150" width="164" height="44" rx="6" />
+
+    <rect x="240" y="200" width="164" height="44" rx="6" />
+    <rect x="412" y="200" width="164" height="44" rx="6" />
+    <rect x="584" y="200" width="164" height="44" rx="6" />
+    <rect x="756" y="200" width="164" height="44" rx="6" />
+
+    <rect x="240" y="250" width="164" height="44" rx="6" />
+    <rect x="412" y="250" width="164" height="44" rx="6" />
+    <rect x="584" y="250" width="164" height="44" rx="6" />
+
+    <rect x="240" y="300" width="164" height="44" rx="6" />
+  </g>
+  <rect x="240" y="350" width="164" height="44" rx="6" fill="#f4e3dc" stroke="#9c3b27" stroke-width="3" />
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#9c3b27" text-anchor="middle">
+    <text x="322" y="178">your files</text>
+    <text x="494" y="178">your tables</text>
+    <text x="666" y="178">data it handles</text>
+    <text x="838" y="178">your objects</text>
+
+    <text x="322" y="228">IAM, key pairs</text>
+    <text x="494" y="228">IAM, DB users</text>
+    <text x="666" y="228">IAM permissions</text>
+    <text x="838" y="228">bucket policies</text>
+
+    <text x="322" y="278">your app</text>
+    <text x="494" y="278">schema, queries</text>
+    <text x="666" y="278">function code</text>
+
+    <text x="322" y="328">software you add</text>
+    <text x="322" y="378" font-weight="700">guest OS</text>
+  </g>
+
+  <!-- Cells AWS manages -->
+  <g fill="#e6eef3" stroke="#b9cddb" stroke-width="1.2">
+    <rect x="412" y="300" width="164" height="44" rx="6" />
+    <rect x="584" y="300" width="164" height="44" rx="6" />
+    <rect x="412" y="350" width="164" height="44" rx="6" />
+    <rect x="584" y="350" width="164" height="44" rx="6" />
+    <!-- S3: one service, run by AWS from the code down -->
+    <rect x="756" y="250" width="164" height="144" rx="6" />
+    <!-- The same in every column -->
+    <rect x="240" y="400" width="680" height="44" rx="6" />
+    <rect x="240" y="450" width="680" height="44" rx="6" />
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#345f7a" text-anchor="middle">
+    <text x="494" y="328">database engine</text>
+    <text x="666" y="328">language runtime</text>
+    <text x="494" y="378">operating system</text>
+    <text x="666" y="378">operating system</text>
+    <text x="838" y="316">the S3 service</text>
+    <text x="838" y="342">itself</text>
+    <text x="580" y="428">host operating system and virtualization layer</text>
+    <text x="580" y="478">servers, disks, global network, data centers</text>
+  </g>
+
+  <!-- The line, at a different height for each kind of service -->
+  <polyline points="240,397 408,397 408,297 752,297 752,247 920,247" fill="none" stroke="#9c3b27" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+
+  <!-- Legend -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">
+    <rect x="40" y="524" width="28" height="20" rx="4" fill="#f4e3dc" stroke="#9c3b27" stroke-width="1.5" />
+    <text x="78" y="540">you manage</text>
+    <rect x="232" y="524" width="28" height="20" rx="4" fill="#e6eef3" stroke="#b9cddb" stroke-width="1.2" />
+    <text x="270" y="540">AWS manages</text>
+    <line x1="436" y1="534" x2="476" y2="534" stroke="#9c3b27" stroke-width="3" stroke-linecap="round" />
+    <text x="488" y="540">the shared responsibility line</text>
+  </g>
+</svg>
