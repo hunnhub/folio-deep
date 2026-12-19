@@ -222,3 +222,12 @@ Team questions often come as multiple response: one correct option picks the too
   "rule": "Several people with the same job means a group, and least privilege means the group's policy allows only what that job needs."
 }
 ```
+
+## Key takeaways
+
+- IAM controls who is authenticated and authorized to do what to which resource in an AWS account; it is global and offered at no additional charge.
+- An IAM user is one person or application with long-term credentials; a group gathers users who share a job, cannot sign in and cannot be nested; a role is assumed for a while and hands out temporary credentials.
+- A policy is a JSON document whose statements set an Effect, Actions, Resources and an optional Condition; a resource-based policy, such as an S3 bucket policy, also names its Principal.
+- Every request starts denied, a matching Allow grants it, and an explicit Deny beats every Allow.
+- AWS managed policies are written and updated by AWS but are broad; customer managed (custom) policies are yours to fit and reuse; inline policies belong to exactly one identity.
+- Least privilege means granting only what each job needs: one identity per person, groups for shared jobs, and a role, never stored access keys, for applications on EC2.
