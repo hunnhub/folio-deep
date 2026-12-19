@@ -109,3 +109,46 @@ The rule has three parts. Everything starts denied: a new user with no policies 
 Now follow four requests from an accountant. Downloading an invoice from the office: no Deny matches and the first statement allows it, so it is allowed. The same download from a café: the Condition is false, the Allow does not apply, and the request falls back to the default deny. Deleting an invoice: the second statement denies it. Listing what is in the bucket: nothing denies it, but `s3:ListBucket` is not in the policy, so nothing allows it either.
 
 Why write that Deny at all, when delete was never allowed? Because permissions from several policies add up. If someone later attaches a broad policy to the Accountants group that allows every S3 action, accountants could suddenly delete invoices. The explicit Deny is a guardrail that holds whatever else gets attached.
+
+## Where a policy sits, and who writes it
+
+Policies differ in two ways the exam asks about: what they are attached to, and who writes them.
+
+An **identity-based policy** is attached to a user, group or role and says what that identity can do. Everything so far has been identity-based. A **resource-based policy** is attached to a resource and says who can use it. The standard example is an S3 **bucket policy**. Because it sits on the resource, it must name its principal in a `Principal` element, and that principal can be in another AWS account:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::111122223333:role/Auditor" },
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::example-invoices/*"
+    }
+  ]
+}
+```
+
+This bucket policy lets a role called Auditor, in the external auditors' account 111122223333, download invoices. Across accounts, both sides must agree: the auditors' own account must also allow that role to read the bucket. Inside one account, an Allow in either kind of policy is enough, and an explicit Deny in either still wins.
+
+| | Identity-based policy | Resource-based policy |
+| --- | --- | --- |
+| Attached to | a user, group or role | a resource, such as an S3 bucket |
+| Answers | what can this identity do? | who can use this resource? |
+| Names a principal | no: the principal is whoever it is attached to | yes, always |
+| Example | the accountants' policy above | an S3 bucket policy |
+
+The second question is who writes the policy. Identity-based policies come in three kinds:
+
+| Kind | Who writes it | Can you edit it? | Attached to | When it fits |
+| --- | --- | --- | --- | --- |
+| **AWS managed policy** | AWS | no, AWS updates it | many identities | a quick start for common jobs: AdministratorAccess, ReadOnlyAccess, DatabaseAdministrator |
+| **Customer managed policy** | you | yes, in one place | many identities | permissions fitted to your own resources, the exam's "custom policy" |
+| **Inline policy** | you | yes, on that identity | exactly one identity | a permission that must never reach anyone else, deleted with its identity |
+
+AWS managed policies are the quick start, and AWS keeps them current: when a new service launches, AWS adds it to ReadOnlyAccess, for example. The price of that convenience is breadth. They are written for every AWS customer at once, so AWS itself says they don't grant least privilege for your particular needs.
+
+Customer managed policies are where least privilege is built: your actions, your bucket, your conditions, written once and attached to every identity that needs them. Change the policy and every identity it is attached to changes with it. That is why AWS recommends managed policies over inline ones in most cases, and keeps inline policies for a permission that must belong to one identity only.
+
+Watch the words. Both AWS managed and customer managed policies are "managed", meaning standalone and reusable. When a question contrasts a managed policy with a custom one, it means a policy AWS wrote against one you wrote for your own resources.
