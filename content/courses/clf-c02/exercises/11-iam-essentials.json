@@ -1,0 +1,206 @@
+{
+  "title": "Practice set: IAM users, groups, roles and policies",
+  "description": "Twelve exam-style questions on IAM users, groups and roles, how policies decide a request, AWS managed, customer managed and inline policies, and least privilege, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statement 2.3 (defining groups, users, custom policies and managed policies in compliance with the principle of least privilege), docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain2.html",
+    "CLF-C02 exam guide v1.3, In-Scope AWS Services: AWS Identity and Access Management (IAM) under Security, Identity, and Compliance",
+    "IAM User Guide: What is IAM? (authentication and authorization; IAM offered at no additional charge), docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+    "IAM User Guide: IAM users (no permissions by default), IAM user groups (not a principal, cannot be nested), IAM roles (temporary credentials, who can assume a role)",
+    "IAM User Guide: Policies and permissions in IAM (JSON policy document structure, grant least privilege), Identity-based policies and resource-based policies",
+    "IAM User Guide: Managed policies and inline policies, Choose between managed policies and inline policies, AWS managed policies for job functions",
+    "IAM User Guide: Policy evaluation logic, and How AWS enforcement code logic evaluates requests to allow or deny access (implicit deny, explicit deny overrides allow)",
+    "IAM User Guide: Use an IAM role to grant permissions to applications running on Amazon EC2 instances; Security best practices in IAM; IAM identifiers (IAM resources are global)"
+  ],
+  "questions": [
+    {
+      "id": "q01-new-developer",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "A new developer",
+      "prompt": "A software company already has an IAM group named Developers with the permissions its developers need. A new developer joins next week. Which approach gives her the right access with the LEAST administrative effort while following AWS best practices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Share the IAM user credentials of an existing developer with her.",
+          "feedback": "Shared credentials make it impossible to tell who did what, and her actions would look like her colleague's. Every person needs their own identity."
+        },
+        {
+          "id": "b",
+          "text": "Create an IAM user for her and add it to the Developers group.",
+          "feedback": "Correct. One identity per person, and the group gives her exactly the team's permissions in one step. When her job changes, she moves to another group."
+        },
+        {
+          "id": "c",
+          "text": "Create an IAM user for her and copy each of the group's policies onto her user as inline policies.",
+          "feedback": "She would get the right permissions, but as private copies that must each be edited by hand later. Adding her to the group is less work and keeps the team consistent."
+        },
+        {
+          "id": "d",
+          "text": "Create a new IAM group just for her and attach the AdministratorAccess policy to it.",
+          "feedback": "A group of one with full administrator access misses both points: groups are for people who share a job, and administrator access is far beyond what a developer needs."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "A new person gets their own IAM user, and an existing group for their job gives them the team's permissions without editing any policy."
+    },
+    {
+      "id": "q02-lambda-to-dynamodb",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "A function that writes orders",
+      "prompt": "A company runs an AWS Lambda function that writes order records to an Amazon DynamoDB table. What is the MOST secure way to give the function permission to write to the table?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give the function an IAM role whose policy allows writing to that table.",
+          "feedback": "Correct. Lambda assumes the role and receives temporary credentials automatically, and the policy limits the function to the one table it needs."
+        },
+        {
+          "id": "b",
+          "text": "Store the access keys of an IAM user in the function's code.",
+          "feedback": "Keys in code end up in source control and deployment packages, and they never expire on their own. Long-term keys are exactly what roles replace."
+        },
+        {
+          "id": "c",
+          "text": "Add the Lambda function to an IAM group that has DynamoDB permissions.",
+          "feedback": "Groups contain IAM users only. A function cannot be a group member."
+        },
+        {
+          "id": "d",
+          "text": "Let the function use the credentials of the developer who deployed it.",
+          "feedback": "The function would carry a person's long-term credentials and permissions, usually far more than writing to one table, and it would break when that person's access changes."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Whenever an AWS service such as Lambda or EC2 needs to reach another service, the answer is an IAM role with only the permissions it needs."
+    },
+    {
+      "id": "q03-allow-all-but-one",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "Everything except one action",
+      "prompt": "An IAM user has one policy attached. Its first statement allows all Amazon S3 actions (s3:*) on a bucket named media-archive and its objects. Its second statement denies the s3:DeleteBucket action on the same bucket. Which statement describes what the user can do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Everything on the bucket, including deleting it, because s3:* includes s3:DeleteBucket.",
+          "feedback": "s3:* does include deleting the bucket, but the explicit Deny for that one action overrides the Allow."
+        },
+        {
+          "id": "b",
+          "text": "Nothing on the bucket, because the policy contains a Deny.",
+          "feedback": "A Deny applies only to the actions it names. Every other S3 action on the bucket is still allowed."
+        },
+        {
+          "id": "c",
+          "text": "Every S3 action on the bucket except deleting the bucket itself.",
+          "feedback": "Correct. The Allow grants all S3 actions, and the explicit Deny removes exactly one. A matching explicit Deny always wins."
+        },
+        {
+          "id": "d",
+          "text": "It depends on which statement appears first in the policy.",
+          "feedback": "Statement order does not matter. AWS evaluates all statements together, and a matching Deny wins wherever it is written."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "An explicit Deny overrides any Allow, but only for the actions and resources it matches. Everything else the Allow grants still works."
+    },
+    {
+      "id": "q04-no-policies",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "A user with no policies",
+      "prompt": "An administrator creates a new IAM user for a contractor but does not attach any policies or add the user to any group. The contractor signs in and tries to view the list of Amazon EC2 instances. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The request is allowed, because viewing is a read-only action.",
+          "feedback": "No action is allowed by default, read-only or not. Viewing needs an Allow like any other action."
+        },
+        {
+          "id": "b",
+          "text": "The request is allowed, because the user belongs to the same AWS account as the instances.",
+          "feedback": "Being in the account grants nothing by itself. Permissions come only from policies."
+        },
+        {
+          "id": "c",
+          "text": "The request is denied, because an AWS managed policy explicitly denies new users.",
+          "feedback": "AWS attaches no policy to a new user on its own. The request fails for a simpler reason: nothing allows it."
+        },
+        {
+          "id": "d",
+          "text": "The request is denied, because every request is denied unless a policy allows it.",
+          "feedback": "Correct. A new IAM user starts with no permissions. Without a matching Allow, the default (implicit) deny decides."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "IAM denies every request by default. A new user can do nothing until a policy, on the user or on one of its groups, allows it."
+    },
+    {
+      "id": "q05-name-the-principle",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "Only what the work requires",
+      "prompt": "A company's security rules state that each employee and each application may perform only the actions its work requires, and nothing more. Which security principle does this describe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The shared responsibility model",
+          "feedback": "That model divides security duties between AWS and the customer. It says nothing about how many permissions an identity should have."
+        },
+        {
+          "id": "b",
+          "text": "The principle of least privilege",
+          "feedback": "Correct. Granting only the permissions needed for a task is the principle of least privilege, the rule behind every IAM decision."
+        },
+        {
+          "id": "c",
+          "text": "Elasticity",
+          "feedback": "Elasticity is capacity growing and shrinking with demand. It has nothing to do with permissions."
+        },
+        {
+          "id": "d",
+          "text": "High availability",
+          "feedback": "High availability keeps a workload running when parts of it fail. It is not about who may do what."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Only the actions the work requires, and nothing more, is the principle of least privilege."
+    },
+    {
+      "id": "q06-interns-subset",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "Interns and developers",
+      "prompt": "A company wants its interns to have a small subset of the permissions its Developers group has. An administrator suggests placing the Interns group inside the Developers group. What should the company do instead?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Attach a policy with only the interns' permissions to the Interns group, because IAM groups cannot contain other groups.",
+          "feedback": "Correct. Groups hold users only, so nesting is not possible. A separate policy on the Interns group gives interns exactly their subset, which is least privilege."
+        },
+        {
+          "id": "b",
+          "text": "Add every intern's IAM user to the Developers group as well.",
+          "feedback": "This works technically, but interns would get every developer permission, not a small subset."
+        },
+        {
+          "id": "c",
+          "text": "Create one IAM user named interns and share its password among the interns.",
+          "feedback": "A shared login hides who did what and outlives every intern who leaves. Each intern needs their own identity."
+        },
+        {
+          "id": "d",
+          "text": "Turn the Interns group into an IAM role that each intern signs in to with a password.",
+          "feedback": "Roles have no password and are not a container for people. People who share a job belong in a group."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "IAM groups cannot be nested. Give each group its own policy with the permissions its job needs."
+    }
+  ]
+}
