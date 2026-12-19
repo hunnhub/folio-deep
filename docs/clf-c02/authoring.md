@@ -59,3 +59,30 @@ JSON fences rendered on the server; a block that fails validation fails the page
 - `capacity-lab`: demand against paid-for capacity, by strategy; the numbers are computed from `demand`. Lesson 01 has one.
 - `exam-blueprint`: the exam's shape. Lesson 00 only.
 - `scene`: drawn artwork, but each scene is code in `scene.ts`. Do not use it; draw an SVG figure instead.
+
+## Figures
+
+Draw one to three SVG figures per lesson, each earning its place: a stack, a timeline, a comparison, a decision. Put them in `content/courses/clf-c02/assets/` named `<NN>-<what>.svg` (for example `02-responsibility-stack.svg`) and place them in the text as:
+
+```markdown
+![Alt text that describes what the figure shows, in a sentence or two, so it reads well without the picture.](/learn/clf-c02/02-responsibility-stack.svg)
+```
+
+The figure is shown at the width of the reading column (about 670 pixels, and 350 on a phone), so draw for that:
+
+- `viewBox="0 0 960 H"`, with H up to about 600. `role="img"` and an `aria-label` on the `<svg>`.
+- Text at `font-size` 18 or more, headings 22 to 26, few words per label. Real `<text>`, never outlined paths.
+- The guide's paper look, as on `assets/cover.svg`: plate `#f7f5ef` with a `#e4dfd4` frame, ink `#26221c`, muted text `#7c7468`, boxes `#fdfcfa`, steel `#3a6b8a` for the neutral parts, terracotta `#9c3b27` for the one thing that matters, green `#2f7e63` for correct or saved, ochre `#bf7034` for waste. Font `ui-monospace, 'SF Mono', Menlo, monospace` for labels; `ui-sans-serif, system-ui, sans-serif` is fine for longer text.
+- No gradients, no shadows, no clip art. Arrows with a small marker. Give ids a per-figure prefix (`f02-arrow`) so two figures on a page never clash.
+- Look at what you drew: render each SVG to a PNG in your scratchpad with the project's own `sharp` (already in `node_modules`, e.g. `node -e "require('sharp')('in.svg',{density:144}).png().toFile('out.png')"`) and read the PNG. Fix overlaps, clipped text and crowded labels before you report.
+
+## The practice set
+
+Every concept lesson has `content/courses/clf-c02/exercises/<lesson-slug>.json`, sat in the exam room. Copy the structure of `exercises/01-why-the-cloud-exists.json` exactly:
+
+- `title` ("Practice set: ..."), `description`, `level` "CLF-C02", `estimatedMinutes` and `timeLimitMinutes` both `round(questions x 90 / 65)` (12 questions: 17), `passingScorePercent` 80, `sourceBasis` (the exam guide task statements and the AWS pages used).
+- 12 questions for a concept lesson (10 to 15 allowed), 20 for a checkpoint. Each has `id` like `q01-iaas-vs-paas`, `type` `single-choice` (exactly 4 options, `correctOptionId`) or `multi-choice` (5 or more options, `correctOptionIds` with 2 or 3, prompt ending "(Select TWO.)"), `skill` like "Task 1.4", `title`, `prompt`, `options` with `id` (a, b, c, ...), `text` and `feedback`, and `explanation`.
+- At least one multi-choice question per set. Spread the correct letter; no letter is right more than about a third of the time.
+- Write questions the way AWS does: a short scenario (a company, a requirement, a constraint), one requirement word that decides it ("most cost-effective", "least operational overhead", "highly available"), and distractors that are real AWS things which fail that requirement. No trivia, no "which is NOT", no "all of the above".
+- The correct option's `feedback` starts with "Correct." and says why; every wrong option's `feedback` says why it fails this scenario.
+- Do not reuse a question from the lesson.
