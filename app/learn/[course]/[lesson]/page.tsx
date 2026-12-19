@@ -11,6 +11,7 @@ import "../../bpe-lab.css";
 import "../../subword-algorithms.css";
 import "../../tokenizer-evaluation.css";
 import "../../visual-kit.css";
+import "../../cloud-kit.css";
 import { renderMarkdown, collectHeadings } from "@/lib/markdown";
 import { exerciseHref, getLessonExerciseSummary } from "@/lib/exercises";
 import { guides } from "@/lib/site";
@@ -47,6 +48,8 @@ import { SubwordAlgorithmLabsEnhancer } from "@/components/subword-algorithm-lab
 import { TokenizerEvaluationLabsEnhancer } from "@/components/tokenizer-evaluation-labs";
 import { VisualKitEnhancer } from "@/components/visual-kit";
 import { usesVisualKit } from "@/lib/lesson-blocks/visual-kit";
+import { CloudKitEnhancer } from "@/components/cloud-kit";
+import { usesCloudKit } from "@/lib/lesson-blocks/cloud-kit";
 import { getAccessibleLessonWithContext } from "@/lib/learn-access";
 
 type Props = { params: Promise<{ course: string; lesson: string }> };
@@ -121,6 +124,7 @@ export default async function LessonPage({ params }: Props) {
     current.content.includes("```vocab-surgery");
 
   const hasVisualKit = usesVisualKit(current.content);
+  const hasCloudKit = usesCloudKit(current.content);
 
   const lessonMeta = {
     index,
@@ -217,6 +221,7 @@ export default async function LessonPage({ params }: Props) {
             ) : null}
             {hasAgentConceptLab ? <AgentConceptLabEnhancer /> : null}
             {hasVisualKit ? <VisualKitEnhancer /> : null}
+            {hasCloudKit ? <CloudKitEnhancer /> : null}
             <PronunciationPracticeEnhancer glossary={exercise?.glossary ?? []} />
             <ArticleHighlighter storageKey={`learn/${course}/${lesson}`} />
 
