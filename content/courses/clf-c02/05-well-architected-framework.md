@@ -189,3 +189,12 @@ The cost and sustainability pair often comes as multiple response. Look for acti
   "rule": "Using fewer resources for the same work is sustainability. Paying less for the same resources is cost optimization."
 }
 ```
+
+## Key takeaways
+
+- The Well-Architected Framework is AWS's set of best practices for designing, running and reviewing a workload, and a review is a constructive conversation, not an audit.
+- The six pillars, in AWS's words, are operational excellence, security, reliability, performance efficiency, cost optimization and sustainability.
+- When two pillars fit, the stated goal decides: surviving failure is reliability, speed for the resources used is performance efficiency, a smaller bill is cost optimization, less energy is sustainability, and people and process are operational excellence.
+- Security and operational excellence are generally not traded off against the other pillars.
+- The AWS Well-Architected Tool is a console service, at no additional charge, that reviews one workload against the framework and lists high and medium risk issues with an improvement plan.
+- Well-Architected is about building and reviewing a workload; the Cloud Adoption Framework is about an organization planning its move to the cloud.
