@@ -1,0 +1,207 @@
+{
+  "title": "Practice set: Regions, Availability Zones and edge locations",
+  "description": "Twelve exam-style questions on how Regions, Availability Zones and edge locations relate, high availability across zones, when to use more than one Region, choosing a Region, and Local Zones, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statements 3.2 and 1.1",
+    "AWS Global Infrastructure, Regions and Availability Zones (aws.amazon.com/about-aws/global-infrastructure/regions_az)",
+    "AWS Regions and Availability Zones User Guide: AWS Regions, AWS Availability Zones",
+    "Amazon EC2 User Guide: Regions and Zones",
+    "AWS Fault Isolation Boundaries whitepaper: Availability Zones, Points of presence, Global services",
+    "Disaster Recovery of Workloads on AWS whitepaper: Disaster recovery options in the cloud",
+    "AWS Well-Architected, COST07-BP02 Choose Regions based on cost",
+    "AWS Local Zones User Guide: What is AWS Local Zones?",
+    "Amazon CloudFront Developer Guide: What is Amazon CloudFront?"
+  ],
+  "questions": [
+    {
+      "id": "q01-az-definition",
+      "type": "single-choice",
+      "skill": "Task 3.2",
+      "title": "Name the layer",
+      "prompt": "A cloud architect describes part of the AWS global infrastructure as \"one or more discrete data centers with redundant power, networking, and connectivity\" inside a larger geographic area. Which part is the architect describing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An AWS Region",
+          "feedback": "A Region is the larger geographic area. It contains at least three of the units the architect is describing."
+        },
+        {
+          "id": "b",
+          "text": "An edge location",
+          "feedback": "Edge locations are sites outside the Regions that cache content and answer DNS close to users. The quoted definition is of something inside a Region."
+        },
+        {
+          "id": "c",
+          "text": "An Availability Zone",
+          "feedback": "Correct. This is AWS's own definition of an Availability Zone: one or more discrete data centers with redundant power, networking, and connectivity in a Region."
+        },
+        {
+          "id": "d",
+          "text": "An AWS Outposts rack",
+          "feedback": "An Outposts rack is AWS hardware installed in a customer's own building, not a group of AWS data centers inside a Region."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Data centers make up Availability Zones, and at least three zones make up a Region. Edge locations sit outside the Regions, close to users."
+    },
+    {
+      "id": "q02-separate-power",
+      "type": "single-choice",
+      "skill": "Task 3.2",
+      "title": "One zone loses power",
+      "prompt": "A utility company that is considering AWS asks what stops a power failure in one Availability Zone from also taking down the other zones in the same Region. Which answer is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each zone has its own redundant power, and zones do not share generators or cooling equipment.",
+          "feedback": "Correct. AWS designs zones so that common points of failure are not shared, and supplies them from different power substations."
+        },
+        {
+          "id": "b",
+          "text": "All zones in a Region share one large power plant with battery backup.",
+          "feedback": "That would be a single point of failure for the whole Region, which is exactly what zones are designed to avoid."
+        },
+        {
+          "id": "c",
+          "text": "AWS moves every running instance to another Region as soon as a zone loses power.",
+          "feedback": "AWS does not move your instances between Regions. Surviving a zone failure depends on already having instances in other zones."
+        },
+        {
+          "id": "d",
+          "text": "The zones are separate floors of the same building, each with its own fuse box.",
+          "feedback": "Zones are separate facilities many kilometers apart, so a fire or flood at one site cannot reach the others."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Availability Zones do not share single points of failure: separate facilities many kilometers apart, separate power substations, no shared generators or cooling, and redundant network links between them."
+    },
+    {
+      "id": "q03-two-countries",
+      "type": "single-choice",
+      "skill": "Task 3.2",
+      "title": "Two countries, two laws",
+      "prompt": "A payroll software company serves employers in Japan and in Brazil. Regulations in each country require that payroll data about its citizens stays inside that country. How should the company deploy on AWS?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run everything in one Region halfway between the two countries to balance latency.",
+          "feedback": "Distance is not the issue. Wherever that one Region is, at least one country's data would be stored outside that country."
+        },
+        {
+          "id": "b",
+          "text": "Store Japanese customers' data in a Region in Japan and Brazilian customers' data in a Region in Brazil.",
+          "feedback": "Correct. Data sovereignty is one of the reasons to use more than one Region: each country's data stays in a Region inside that country."
+        },
+        {
+          "id": "c",
+          "text": "Use one Region in Japan and serve Brazilian customers through CloudFront edge locations in Brazil.",
+          "feedback": "Edge locations cache content for speed. The Brazilian payroll records would still be stored in Japan."
+        },
+        {
+          "id": "d",
+          "text": "Use one Region and spread the data across all of its Availability Zones.",
+          "feedback": "All the zones of a Region are in the same geographic area, so this improves availability without changing the country where the data is stored."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "When several countries each require their data to stay at home, the answer is a Region in each country. Data stays in the Region where you put it."
+    },
+    {
+      "id": "q04-same-zone-pair",
+      "type": "single-choice",
+      "skill": "Task 3.2",
+      "title": "Two servers, one zone",
+      "prompt": "A company runs its online store on two Amazon EC2 instances behind a load balancer. Both instances are in the same Availability Zone. A power problem in that zone takes the whole store offline. Which change would have kept the store running?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add two more instances in the same Availability Zone.",
+          "feedback": "More instances in the same zone still share that zone's fate. When the zone fails, all of them fail."
+        },
+        {
+          "id": "b",
+          "text": "Replace the two instances with one larger instance.",
+          "feedback": "One instance is a single point of failure, wherever it runs, and it would still be in the failed zone."
+        },
+        {
+          "id": "c",
+          "text": "Serve the store through Amazon CloudFront edge locations.",
+          "feedback": "CloudFront can cache pages and images, but the store's checkout still needs running servers. It does not replace a failed zone."
+        },
+        {
+          "id": "d",
+          "text": "Run the instances in two different Availability Zones behind the load balancer.",
+          "feedback": "Correct. Zones do not share points of failure, so when one zone has a problem, the load balancer sends customers to the instance in the other zone."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Two servers in one zone are not highly available against a zone failure. High availability on AWS means spreading instances across at least two Availability Zones."
+    },
+    {
+      "id": "q05-region-outage",
+      "type": "single-choice",
+      "skill": "Task 3.2",
+      "title": "When the whole Region fails",
+      "prompt": "A stock trading platform already runs across three Availability Zones in one AWS Region. The business now requires that customers can keep trading with minimal interruption even if that entire Region becomes unavailable. What should the company do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a fourth Availability Zone in the same Region.",
+          "feedback": "Every zone of the Region is affected when the Region is. More zones there cannot protect against losing the Region itself."
+        },
+        {
+          "id": "b",
+          "text": "Move to larger instance types in each Availability Zone.",
+          "feedback": "Bigger instances add capacity inside the same Region, and they become unavailable with it."
+        },
+        {
+          "id": "c",
+          "text": "Also run the platform in a second Region, ready to take traffic if the first Region fails.",
+          "feedback": "Correct. Surviving the loss of a whole Region needs the workload in another Region. This is business continuity, one of the reasons to use more than one Region."
+        },
+        {
+          "id": "d",
+          "text": "Put Amazon CloudFront in front of the platform.",
+          "feedback": "CloudFront caches content close to users. Trades must still be processed by the platform, which would be down with its Region."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Multiple Availability Zones survive a failed data center or zone. Only a second Region survives the loss of an entire Region."
+    },
+    {
+      "id": "q06-static-videos",
+      "type": "single-choice",
+      "skill": "Task 3.2",
+      "title": "Slow videos far away",
+      "prompt": "An online course company runs its platform in the Europe (Ireland) Region. Students in Southeast Asia say the course videos take a long time to start. The videos never change once they are published. What is the MOST cost-effective way to improve their experience?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deliver the videos through Amazon CloudFront so that they are cached at edge locations near the students.",
+          "feedback": "Correct. Content that does not change is ideal for caching. After the first request, students get the videos from a nearby edge location instead of from Ireland."
+        },
+        {
+          "id": "b",
+          "text": "Deploy a full copy of the platform in a Region in Southeast Asia.",
+          "feedback": "This would also cut latency, but running a second copy of the whole platform costs far more than caching videos that never change."
+        },
+        {
+          "id": "c",
+          "text": "Spread the platform across more Availability Zones in the Ireland Region.",
+          "feedback": "All of those zones are in Ireland, so the distance to Southeast Asia, and the delay, stay the same."
+        },
+        {
+          "id": "d",
+          "text": "Move the platform to larger Amazon EC2 instances.",
+          "feedback": "Bigger servers do not shorten the distance between Ireland and Southeast Asia."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Slow delivery of cacheable content to users far away points to edge locations through CloudFront. A second Region is for when the application itself must run closer."
+    }
+  ]
+}
