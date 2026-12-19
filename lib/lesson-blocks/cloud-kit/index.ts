@@ -3,6 +3,7 @@ import { visit } from "unist-util-visit";
 import { fenceSource } from "../hast";
 import { capacityLab } from "./capacity-lab";
 import { conceptCards } from "./concept-cards";
+import { groupQuestionDecks } from "./deck";
 import { definitionBlock } from "./definition";
 import { examBlueprint } from "./exam-blueprint";
 import { examQuestion } from "./exam-question";
@@ -16,6 +17,9 @@ import { examQuestion } from "./exam-question";
  *   ```concept-cards   a set of named ideas with their exam trigger words
  *   ```definition      a definition taken apart, phrase by phrase
  *   ```exam-blueprint  the shape of the exam: questions, time, domains
+ *
+ * Two or more exam-style questions in a row become a deck (deck.ts): one
+ * card at a time, unlocked by answering, with a score card at the end.
  *
  * Like the visual kit, a block that fails validation throws with every
  * problem listed by path, so a broken block fails the page and `next build`
@@ -96,5 +100,7 @@ export function rehypeCloudKit() {
         `Cloud kit: ${problems.length} invalid block${problems.length === 1 ? "" : "s"}\n\n${problems.join("\n\n")}`
       );
     }
+
+    groupQuestionDecks(tree);
   };
 }
