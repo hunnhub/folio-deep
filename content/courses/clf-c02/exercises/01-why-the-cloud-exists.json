@@ -133,6 +133,138 @@
       ],
       "correctOptionId": "a",
       "explanation": "Avoiding large upfront spending and paying only for use is trading fixed (capital) expense for variable expense."
+    },
+    {
+      "id": "q05-focus",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "Where the effort goes",
+      "prompt": "A bank's IT team spends much of its budget on electricity, cooling and physical security for its server rooms. Which advantage of the AWS Cloud addresses this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop guessing capacity",
+          "feedback": "The scenario is about running the facility, not about how many servers to buy."
+        },
+        {
+          "id": "b",
+          "text": "Stop spending money running and maintaining data centers",
+          "feedback": "Correct. Power, cooling and physical security are data center costs that become AWS's job, so the team can focus on the bank's own products."
+        },
+        {
+          "id": "c",
+          "text": "Increase speed and agility",
+          "feedback": "This is about getting resources quickly to experiment. Nothing in the scenario is about speed."
+        },
+        {
+          "id": "d",
+          "text": "Go global in minutes",
+          "feedback": "Nothing in the scenario is about reaching users in other countries."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Electricity, cooling and physical security are the costs of running data centers. Moving to AWS hands that undifferentiated heavy lifting to AWS."
+    },
+    {
+      "id": "q06-agility",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "Weeks to minutes",
+      "prompt": "Developers at a company used to wait six weeks for a new test server. On AWS they can start one in minutes and delete it when the test is done, so they try more ideas. Which advantage of the AWS Cloud is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go global in minutes",
+          "feedback": "The minutes here are about time to get a server, not about deploying around the world."
+        },
+        {
+          "id": "b",
+          "text": "Benefit from massive economies of scale",
+          "feedback": "This is about lower prices, not about how fast developers can get resources."
+        },
+        {
+          "id": "c",
+          "text": "Increase speed and agility",
+          "feedback": "Correct. Resources in minutes instead of weeks make experiments cheap, so teams try more ideas and deliver faster."
+        },
+        {
+          "id": "d",
+          "text": "Trade fixed expense for variable expense",
+          "feedback": "Deleting the server does stop its cost, but the stated benefit is speed of experimenting, not the shape of the bill."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Waiting weeks versus minutes, and more experiments as a result, is the speed and agility advantage."
+    },
+    {
+      "id": "q07-global",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "Users far away",
+      "prompt": "An online learning company in Canada finds that its website is slow for its new students in Australia. Which advantage of the AWS Cloud helps the company fix this quickly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go global in minutes",
+          "feedback": "Correct. The company can deploy its site in an AWS Region near Australia in minutes, which cuts latency for those students."
+        },
+        {
+          "id": "b",
+          "text": "Stop guessing capacity",
+          "feedback": "The problem is distance, not too few servers. More servers in Canada would still be far from Australia."
+        },
+        {
+          "id": "c",
+          "text": "Trade fixed expense for variable expense",
+          "feedback": "This is about how the company pays, not about where its website runs."
+        },
+        {
+          "id": "d",
+          "text": "Increase speed and agility",
+          "feedback": "Speed here means fast for faraway users, which is about geography and latency, not about provisioning time."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A website that is slow for users far away needs to run closer to them. AWS Regions around the world make that a deployment, not a construction project."
+    },
+    {
+      "id": "q08-advantages",
+      "type": "multi-choice",
+      "skill": "Task 1.1",
+      "title": "Name the advantages",
+      "prompt": "Which of the following are advantages of cloud computing as AWS lists them? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop guessing capacity",
+          "feedback": "Correct. This is one of AWS's six advantages."
+        },
+        {
+          "id": "b",
+          "text": "AWS takes full responsibility for application security",
+          "feedback": "Not an advantage, and not true. Under the shared responsibility model, securing your data and access stays your job."
+        },
+        {
+          "id": "c",
+          "text": "Benefit from massive economies of scale",
+          "feedback": "Correct. This is one of AWS's six advantages."
+        },
+        {
+          "id": "d",
+          "text": "Every workload costs less than it would on premises",
+          "feedback": "Not true and not on the list. A resource left running when it isn't needed can cost more than owning it."
+        },
+        {
+          "id": "e",
+          "text": "Backups are no longer needed",
+          "feedback": "Not true. You still decide what to back up and keep. AWS offers services such as AWS Backup to help."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "The six advantages are: trade fixed for variable expense, economies of scale, stop guessing capacity, increase speed and agility, stop spending money running and maintaining data centers, and go global in minutes."
     }
   ]
 }
