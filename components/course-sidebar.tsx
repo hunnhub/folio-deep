@@ -19,6 +19,8 @@ type SidebarExercise = {
   href: string;
   questionCount: number;
   estimatedMinutes: number;
+  /** The course runs practice sets as exam simulations. */
+  exam?: boolean;
 };
 
 /**
@@ -225,12 +227,12 @@ export function CourseSidebar({
           >
             <span className="flex items-center gap-2 text-[0.82rem] font-medium text-ink transition-colors group-hover:text-accent">
               <ClipboardCheckIcon className="h-3.5 w-3.5 shrink-0" />
-              <span>Attempt exercise</span>
+              <span>{exercise.exam ? "Exam simulation" : "Attempt exercise"}</span>
               <PendingDot />
             </span>
             <span className="mt-1.5 block font-mono text-[0.58rem] text-faint">
               {exercise.questionCount} questions · {exercise.estimatedMinutes}{" "}
-              min
+              min{exercise.exam ? " on the clock" : ""}
             </span>
           </Link>
         </div>
