@@ -78,3 +78,78 @@ Guards at the front door cannot see a stolen key being used, a flaw in your soft
 > Detection is not protection. GuardDuty, Detective, Inspector and Macie report problems; none of them blocks traffic or fixes anything by itself. A question that asks to block or stop something wants a guard, such as Shield, WAF or a security group. A question that asks to find or detect something wants a detector.
 
 One trap deserves its own sentence: S3 in a question does not automatically mean Macie. Macie looks at what is in a bucket. Someone reading the bucket at 3 a.m. from an IP address on a threat list is activity, and activity is GuardDuty.
+
+## One view of every finding: Security Hub
+
+By now the startup has findings in four consoles, in every account and Region it uses. **AWS Security Hub** is the one place they come together. It collects findings from GuardDuty, Inspector, Macie and other AWS services and partner products, across accounts and Regions, puts them in one format and helps rank them, so the security team starts with what matters most. It also runs automated checks of your accounts against security standards, such as AWS Foundational Security Best Practices and the CIS benchmark, and reports each setting that falls short. How closely your settings match those practices is called your security **posture**.
+
+Apart from those checks, Security Hub does not go looking for problems itself. It neither watches activity like GuardDuty nor investigates like Detective: it is where you see, sort and act on what the others report.
+
+> [!NOTE]
+> Exam guide v1.3 says AWS Security Hub, and it means the service described above: one place for findings, plus automated best-practice checks. In the console you will meet two names. In 2025 AWS renamed the original service AWS Security Hub CSPM (cloud security posture management), which runs the best-practice checks, and launched a new AWS Security Hub, generally available since December 2025, that gathers findings from Security Hub CSPM, GuardDuty, Inspector and Macie and correlates them to rank the most urgent risks. On the exam, answer AWS Security Hub.
+
+Here are all eight services, one card each. The "Exam says" line on every card holds the words that will point at it.
+
+```concept-cards
+{
+  "title": "Eight security services, one job each",
+  "cards": [
+    {
+      "tag": "Front door",
+      "name": "AWS Shield",
+      "body": "Protects against DDoS attacks. Shield Standard is automatic and at no additional charge for every customer. Shield Advanced is paid and adds wider coverage, a 24/7 response team and cost protection.",
+      "cues": ["DDoS", "flood of traffic", "Shield Response Team", "DDoS cost protection"],
+      "not": "AWS WAF, which reads each web request against your rules."
+    },
+    {
+      "tag": "Front door",
+      "name": "AWS WAF",
+      "body": "A web application firewall: filters HTTP and HTTPS requests by rules such as SQL injection, cross-site scripting, IP addresses, countries and request rates. Runs on CloudFront, Application Load Balancers and API Gateway.",
+      "cues": ["SQL injection", "cross-site scripting", "block countries or IP addresses", "rate limit"],
+      "not": "AWS Shield, the DDoS service."
+    },
+    {
+      "tag": "Across accounts",
+      "name": "AWS Firewall Manager",
+      "body": "Sets WAF rules, Shield Advanced protection and security group rules once, and applies them across the accounts of an AWS Organizations organization, including accounts added later.",
+      "cues": ["many accounts", "centrally manage firewall rules", "AWS Organizations", "new accounts automatically"],
+      "not": "AWS WAF itself, which filters requests where it is attached."
+    },
+    {
+      "tag": "Activity",
+      "name": "Amazon GuardDuty",
+      "body": "Threat detection: reads CloudTrail management events, VPC Flow Logs and DNS logs, compares them with threat intelligence and machine learning, and reports malicious or unusual activity. Nothing to install.",
+      "cues": ["malicious activity", "compromised credentials", "unusual API calls", "cryptocurrency mining"],
+      "not": "Amazon Inspector, which looks for weak software, not suspicious behavior."
+    },
+    {
+      "tag": "Activity",
+      "name": "Amazon Detective",
+      "body": "Investigates findings: links up to a year of CloudTrail activity, VPC Flow Logs and GuardDuty findings into visualizations that show what happened, since when, and what it touched.",
+      "cues": ["root cause", "investigate a finding", "visualize", "security incident"],
+      "not": "Amazon GuardDuty, which raises the finding that Detective investigates."
+    },
+    {
+      "tag": "Workloads",
+      "name": "Amazon Inspector",
+      "body": "Vulnerability management: discovers EC2 instances, container images in Amazon ECR and Lambda functions, and keeps scanning them for software vulnerabilities and unintended network exposure.",
+      "cues": ["software vulnerabilities", "CVEs", "unintended network exposure", "scan container images"],
+      "not": "Amazon GuardDuty, which watches activity rather than installed software."
+    },
+    {
+      "tag": "Data",
+      "name": "Amazon Macie",
+      "body": "Finds sensitive data in Amazon S3, such as personal data, financial data and credentials, with machine learning and pattern matching, and flags buckets that become publicly accessible.",
+      "cues": ["sensitive data", "personal data", "PII", "S3 buckets"],
+      "not": "Amazon GuardDuty, which watches who reads a bucket, not what is in it."
+    },
+    {
+      "tag": "One view",
+      "name": "AWS Security Hub",
+      "body": "Collects and ranks findings from GuardDuty, Inspector, Macie and other services across accounts and Regions, and checks your accounts against security standards such as AWS Foundational Security Best Practices.",
+      "cues": ["single view of findings", "aggregate findings", "security posture", "security standards"],
+      "not": "Amazon Detective, which investigates one finding in depth."
+    }
+  ]
+}
+```
