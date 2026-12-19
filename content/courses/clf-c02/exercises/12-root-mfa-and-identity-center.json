@@ -1,0 +1,220 @@
+{
+  "title": "Practice set: the root user, MFA and IAM Identity Center",
+  "description": "Twelve exam-style questions on the root user and how to protect it, MFA, password policies, access keys, Secrets Manager and Parameter Store, IAM Identity Center, federation and cross-account roles, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statement 2.3 (access keys, password policies and credential storage; authentication methods such as MFA, IAM Identity Center and cross-account IAM roles; tasks only the root user can perform; root user protection; types of identity management such as federated), docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain2.html",
+    "CLF-C02 exam guide v1.3, In-Scope AWS Services: IAM, AWS IAM Identity Center, AWS Secrets Manager, Amazon Cognito, AWS Directory Service, AWS Systems Manager",
+    "IAM User Guide: AWS account root user, including Tasks that require root user credentials and Centrally manage root access for member accounts, docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+    "IAM User Guide: Root user best practices for your AWS account (MFA, no root access keys, group email address, administrative user for everyday tasks, monitoring)",
+    "IAM User Guide: AWS Multi-factor authentication in IAM, and Multi-factor authentication for AWS account root user (passkeys and security keys, virtual authenticator applications, hardware TOTP tokens; up to eight devices; SMS MFA no longer supported; MFA required for all account types within 14 days)",
+    "AWS What's New, 17 June 2025: AWS IAM now enforces MFA for root users across all account types (management accounts May 2024, standalone accounts June 2024, centralized root access November 2024)",
+    "IAM User Guide: Set an account password policy for IAM users (default and custom options; does not apply to the root user or access keys; no lockout policy)",
+    "IAM User Guide: Manage access keys for IAM users, Update access keys, and Programmatic access with AWS security credentials (alternatives to long-term access keys)",
+    "AWS Secrets Manager User Guide: What is AWS Secrets Manager? and Rotate AWS Secrets Manager secrets",
+    "AWS Systems Manager User Guide: AWS Systems Manager Parameter Store (comparison with Secrets Manager: rotation none, standard tier at no additional charge)",
+    "AWS IAM Identity Center User Guide: What is IAM Identity Center?; IAM Identity Center FAQs (offered at no extra charge)",
+    "IAM User Guide: Identity providers and federation into AWS (SAML 2.0, OIDC, IAM Identity Center, Amazon Cognito), and IAM tutorial: Delegate access across AWS accounts using IAM roles",
+    "Amazon Cognito Developer Guide: What is Amazon Cognito?; AWS Directory Service Administration Guide: What is AWS Directory Service?",
+    "AWS Billing User Guide: Overview of managing access permissions (Activate IAM Access is a root user setting); AWS Support User Guide: Change AWS Support Plans (IAM permissions)"
+  ],
+  "questions": [
+    {
+      "id": "q01-root-only-tasks",
+      "type": "multi-choice",
+      "skill": "Task 2.3",
+      "title": "Still a job for root",
+      "prompt": "A company runs one standalone AWS account. Its administrators sign in through IAM with full administrator permissions. Which tasks still require someone to sign in as the root user? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Creating IAM users for new employees",
+          "feedback": "Any identity with IAM permissions can create users. This is everyday administration, exactly what the root user should not be used for."
+        },
+        {
+          "id": "b",
+          "text": "Changing the email address of the root user",
+          "feedback": "Correct. In a standalone account, the root user's email address, password and access keys can be changed only by the root user."
+        },
+        {
+          "id": "c",
+          "text": "Launching Amazon EC2 instances in a new Region",
+          "feedback": "An IAM identity with EC2 permissions can launch instances in any enabled Region. No root credentials are needed."
+        },
+        {
+          "id": "d",
+          "text": "Closing the AWS account",
+          "feedback": "Correct. A standalone account can be closed only by its root user. In AWS Organizations, the management account can also close member accounts."
+        },
+        {
+          "id": "e",
+          "text": "Setting a password policy for IAM users",
+          "feedback": "Setting the account password policy needs only an IAM permission, such as iam:UpdateAccountPasswordPolicy."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "The root user's jobs are about the account itself: its own credentials, closing it, and getting back in when no administrator can. Everything an administrator can be given permission for should be done by an administrator."
+    },
+    {
+      "id": "q02-founder-daily-root",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "Root every day",
+      "prompt": "The founder of a small company signs in as the root user every day to deploy applications and manage the account. A security consultant says this is risky. What should the founder do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete the root user and work only with IAM users.",
+          "feedback": "A standalone account's root user cannot be deleted: it exists as long as the account does. The aim is to stop using it, not to remove it."
+        },
+        {
+          "id": "b",
+          "text": "Attach an IAM policy to the root user that allows only deployments.",
+          "feedback": "No IAM policy in the account can limit the root user. Protection has to come from MFA, no access keys and rare use."
+        },
+        {
+          "id": "c",
+          "text": "Create an administrative identity for daily work, protect the root user with MFA, and use the root user only for tasks that require it.",
+          "feedback": "Correct. This is AWS's root user advice: everyday work, administration included, moves to an identity that policies can limit."
+        },
+        {
+          "id": "d",
+          "text": "Share the root password with a second employee so the account is never locked.",
+          "feedback": "Sharing the most powerful credential doubles the ways it can leak, and the founder would still be using root every day."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Keep the root user for root-only tasks, protect it with MFA and no access keys, and do daily work through an administrative identity."
+    },
+    {
+      "id": "q03-stolen-passwords",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "After the phishing email",
+      "prompt": "Several employees of a company typed their AWS console passwords into a fake sign-in page linked from a phishing email. The company wants to make sure that a stolen password alone is no longer enough to sign in to AWS. Which control should it require?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multi-factor authentication (MFA) for every identity",
+          "feedback": "Correct. MFA asks for a second kind of proof, something the user has, so a password on its own no longer signs anyone in."
+        },
+        {
+          "id": "b",
+          "text": "A password policy that makes passwords expire every 30 days",
+          "feedback": "A stolen password still works until it expires, which could be weeks. Expiry shortens the window but does not close it."
+        },
+        {
+          "id": "c",
+          "text": "Least-privilege policies for every IAM user",
+          "feedback": "Least privilege limits what a thief can do after signing in. It does not stop the sign-in."
+        },
+        {
+          "id": "d",
+          "text": "Rotating every IAM user's access keys",
+          "feedback": "Access keys are for the CLI, SDKs and API. Rotating them does nothing about stolen console passwords."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A password is something you know, and it can be stolen. MFA adds something you have, so a stolen password alone is not enough."
+    },
+    {
+      "id": "q04-phishing-resistant",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "MFA that resists phishing",
+      "prompt": "A bank's security team wants the MFA used by its AWS root users and administrators to resist phishing. Which type of MFA should the team choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A virtual authenticator app on each administrator's phone",
+          "feedback": "The app shows a code that the user types. A fake sign-in page can ask for that code too, so it is not phishing-resistant."
+        },
+        {
+          "id": "b",
+          "text": "A hardware TOTP token that shows a six-digit code",
+          "feedback": "A physical device, but it still produces a code to type, which a fake page can capture and reuse."
+        },
+        {
+          "id": "c",
+          "text": "One-time codes sent to administrators by SMS text message",
+          "feedback": "AWS no longer lets you set up SMS MFA, and a code in a text message can be phished like any other code."
+        },
+        {
+          "id": "d",
+          "text": "FIDO security keys or passkeys",
+          "feedback": "Correct. Passkeys and security keys use public key cryptography tied to the real sign-in address, and AWS recommends them as phishing-resistant MFA."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "AWS supports passkeys and security keys, virtual authenticator apps and hardware TOTP tokens. Only the first kind is phishing-resistant, which is why AWS recommends it."
+    },
+    {
+      "id": "q05-password-rules",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "Rules for passwords",
+      "prompt": "A company's auditors require that every IAM user's console password has at least 14 characters, includes a symbol, and expires after 90 days. How can the company enforce these rules?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn on automatic rotation in AWS Secrets Manager for each IAM user's password.",
+          "feedback": "Secrets Manager rotates secrets that applications use, such as database credentials. Rules for IAM users' console passwords are set in IAM."
+        },
+        {
+          "id": "b",
+          "text": "Set a custom password policy for IAM users in the account.",
+          "feedback": "Correct. An account password policy sets minimum length, required character types, expiration and reuse rules for every IAM user's password."
+        },
+        {
+          "id": "c",
+          "text": "Register an MFA device for every IAM user.",
+          "feedback": "MFA adds a second factor at sign-in, which is wise, but it sets no rules for what the password must look like."
+        },
+        {
+          "id": "d",
+          "text": "Attach the IAMUserChangePassword AWS managed policy to every user.",
+          "feedback": "That policy lets users change their own password. It does not set the length, character or expiry rules the auditors require."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Length, character types, expiration and reuse rules for IAM users' passwords come from the account password policy. It does not apply to the root user or to access keys."
+    },
+    {
+      "id": "q06-leaked-key",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "A key in a public repository",
+      "prompt": "A developer discovers that the access key of an IAM user was committed to a public code repository an hour ago. What should the company do FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Change the IAM user's console password.",
+          "feedback": "The console password and the access key are separate credentials. Changing the password leaves the leaked key working."
+        },
+        {
+          "id": "b",
+          "text": "Make the repository private.",
+          "feedback": "The key has been public for an hour and copies may already exist. Hiding the repository does not stop anyone who copied it."
+        },
+        {
+          "id": "c",
+          "text": "Deactivate the exposed access key, then replace it with a new one.",
+          "feedback": "Correct. Deactivating the key stops every request signed with it at once. The application then moves to a new key, or better, to temporary credentials."
+        },
+        {
+          "id": "d",
+          "text": "Turn on MFA for the IAM user.",
+          "feedback": "MFA protects sign-in. Requests signed with the leaked access key are not asked for MFA unless policies were written to require it, so the key keeps working."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "An access key works until it is deactivated or deleted. When one leaks, turn it off first, then replace it, and keep keys out of code from then on."
+    }
+  ]
+}
