@@ -1,6 +1,7 @@
 import type { Element, Root } from "hast";
 import { visit } from "unist-util-visit";
 import { fenceSource } from "../hast";
+import { conceptCards } from "./concept-cards";
 import { examQuestion } from "./exam-question";
 
 /**
@@ -8,6 +9,7 @@ import { examQuestion } from "./exam-question";
  * a JSON fence in a lesson and rendered to semantic HTML on the server.
  *
  *   ```exam-question   an exam-style question with every option explained
+ *   ```concept-cards   a set of named ideas with their exam trigger words
  *
  * Like the visual kit, a block that fails validation throws with every
  * problem listed by path, so a broken block fails the page and `next build`
@@ -18,6 +20,7 @@ type Builder = (source: string, index: number) => Element;
 
 const BUILDERS = {
   "exam-question": examQuestion,
+  "concept-cards": conceptCards,
 } satisfies Record<string, Builder>;
 
 type CloudKind = keyof typeof BUILDERS;
