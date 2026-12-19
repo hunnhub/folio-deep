@@ -115,3 +115,61 @@ A recovery plan is described by two targets. The **Recovery Time Objective** (RT
 
 > [!NOTE]
 > The exam guide asks you to understand high availability, and to know that disaster recovery is one reason to use several Regions. It does not list RTO, RPO or AWS's four DR strategies: backup and restore, pilot light, warm standby and multi-site active/active, which run from cheapest and slowest to recover to most expensive and fastest. Recognize the names; you will not be asked to design one.
+
+## Agility, and the six words side by side
+
+**Agility** is how quickly an organization can change: try an idea, launch it, measure it, and drop it if it fails. AWS describes it as easy access to a broad range of technologies so that you can innovate faster. Lesson 01 met it as one of the six advantages, increase speed and agility, where a server arrives in minutes instead of weeks. What that speed buys is cheap failure. When a test costs an afternoon and a few dollars instead of a purchase order and two months, teams try more ideas, and the good ones reach customers sooner. The delivery app's grocery trial is a week of work, and deleting it if nobody orders costs almost nothing.
+
+Agility and elasticity both sound like speed, which is why the exam pairs them. Elasticity is the system reacting to load, by itself, minute by minute. Agility is people changing what the system is: a new feature, a new database, a new experiment. If the scenario is about traffic, it is elasticity. If it is about trying something new, it is agility.
+
+Here are all six words, each with the phrases that point at it and the neighbour it is mistaken for.
+
+```concept-cards
+{
+  "title": "Six words the exam keeps apart",
+  "cards": [
+    {
+      "tag": "Grow",
+      "name": "Scalability",
+      "body": "The ability to grow to handle more demand, with bigger machines (up) or more machines (out). It says nothing about shrinking back.",
+      "cues": ["handle growth", "support more users", "increase capacity"],
+      "not": "Elasticity, which also gives capacity back when demand falls, automatically."
+    },
+    {
+      "tag": "Follow demand",
+      "name": "Elasticity",
+      "body": "Acquire resources as demand rises and release them as it falls, automatically on AWS, so capacity and cost follow demand.",
+      "cues": ["add and remove automatically", "match capacity to demand", "unpredictable traffic", "pay only for what is needed"],
+      "not": "Scalability, which only promises growth."
+    },
+    {
+      "tag": "Stay up",
+      "name": "High availability",
+      "body": "Keeps working when a part fails, perhaps slower for a moment. Built from more than one server across Availability Zones, behind a load balancer.",
+      "cues": ["minimize downtime", "remain available", "multiple Availability Zones", "no single point of failure"],
+      "not": "Fault tolerance, where users notice nothing at all."
+    },
+    {
+      "tag": "No interruption",
+      "name": "Fault tolerance",
+      "body": "Withstands a component failure with no loss of service, because spare capacity is already running to take over all the work.",
+      "cues": ["continue operating", "without interruption", "if a component fails"],
+      "not": "High availability, which accepts a brief degradation and costs less."
+    },
+    {
+      "tag": "Come back",
+      "name": "Disaster recovery",
+      "body": "Prepares for and recovers from a disaster, such as losing a Region or your data, with point-in-time backups or a copy of the whole workload elsewhere.",
+      "cues": ["another Region", "recover after a disaster", "RTO and RPO", "point-in-time backup"],
+      "not": "High availability, which keeps parts running but copies every mistake too."
+    },
+    {
+      "tag": "Change",
+      "name": "Agility",
+      "body": "Changes quickly and cheaply: new resources in minutes, a broad range of technologies to try, and experiments that cost little to throw away.",
+      "cues": ["experiment", "innovate faster", "try new ideas", "faster time to market"],
+      "not": "Elasticity, which is the system reacting to load, not people trying something new."
+    }
+  ]
+}
+```
