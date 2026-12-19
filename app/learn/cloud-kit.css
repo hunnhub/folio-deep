@@ -1981,3 +1981,83 @@
 .prose .ck-scene .sc-box-label {
   fill: var(--sc-box-label);
 }
+
+/* The cast */
+
+.prose .ck-scene .sc-shirt {
+  fill: var(--sc-shirt);
+}
+
+.prose .ck-scene .sc-arm {
+  fill: none;
+  stroke: var(--sc-shirt);
+  stroke-linecap: round;
+  stroke-width: 11;
+}
+
+.prose .ck-scene .sc-pants {
+  fill: var(--sc-pants);
+}
+
+.prose .ck-scene .sc-shoe {
+  fill: var(--sc-shoe);
+}
+
+.prose .ck-scene .sc-skin {
+  fill: var(--sc-skin);
+}
+
+.prose .ck-scene .sc-hair {
+  fill: var(--sc-hair);
+}
+
+.prose .ck-scene .sc-eye {
+  fill: var(--sc-face);
+}
+
+.prose .ck-scene .sc-mouth {
+  fill: none;
+  stroke: var(--sc-face);
+  stroke-linecap: round;
+  stroke-width: 1.6;
+}
+
+.prose .ck-scene .sc-worker {
+  animation: sc-trudge 1.6s ease-in-out infinite;
+}
+
+@keyframes sc-trudge {
+  50% {
+    transform: translateY(2.5px);
+  }
+}
+
+.prose .ck-scene .sc-sweat {
+  fill: #7fb6d6;
+  opacity: 0;
+  animation: sc-drip 2.2s ease-in var(--d, 0s) infinite;
+}
+
+@keyframes sc-drip {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.prose .ck-scene .sc-sitter {
+  animation: sc-breathe 4s ease-in-out infinite;
+}
+
+@keyframes sc-breathe {
+  50% {
+    transform: translateY(-1.2px);
+  }
+}
