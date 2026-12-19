@@ -213,3 +213,12 @@ The Beanstalk question turns the same pair around. This time the company wants t
   "rule": "Hand over code and want it running: Elastic Beanstalk. Write down exactly which resources should exist: CloudFormation."
 }
 ```
+
+## Key takeaways
+
+- Every way of using AWS ends in a call to the same API, so the console, the CLI, the SDKs and CloudFormation produce the same resources; they differ in who makes the call and how repeatable it is.
+- The console is for people working visually: exploring, learning and one-off tasks with no code.
+- The CLI runs commands in a terminal and turns repeated operational work into scripts; the SDKs let application code call AWS in its own language; both are programmatic access and need credentials.
+- AWS CloudFormation is infrastructure as code: a template in a text file builds a stack the same way every time, can be reviewed and versioned like code, and removes everything when the stack is deleted.
+- Automate a task when it will happen again, must come out identical, must be reviewed, or must be rebuilt fast; otherwise the console is the right tool.
+- AWS Elastic Beanstalk deploys application code without managing the infrastructure, while CloudFormation builds exactly the infrastructure you describe.
