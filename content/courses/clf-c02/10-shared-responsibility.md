@@ -143,3 +143,52 @@ Multiple-response questions often list tasks and ask which belong to AWS. Sort e
 - Patch management, configuration management, and awareness and training are shared controls that each side performs in its own layer, while physical and environmental controls are inherited from AWS.
 - On Amazon EC2 you patch the guest operating system and write the security group rules; on Amazon RDS AWS patches the operating system and the database engine; on AWS Lambda AWS runs the operating system and the runtime; on Amazon S3 AWS runs the whole storage service.
 - A more managed service moves more work to AWS, but it never moves your data or the decision about who can reach it.
+
+## Check yourself
+
+Three questions, one at a time. The exam simulation under this lesson has twelve more.
+
+```exam-question
+{
+  "task": "2.1",
+  "stem": "A team moves a nightly reporting job from an Amazon EC2 instance to AWS Lambda. Which security task does the team still own after the move?",
+  "cues": ["AWS Lambda", "still own"],
+  "options": [
+    { "text": "Applying security patches to the operating system that runs the function", "why": "Lambda manages the servers and their operating system, including patching. That moved to AWS with the job." },
+    { "text": "Giving the function only the permissions it needs to read the report data", "correct": true, "why": "The function's permissions, set in IAM, are the customer's on every service, along with its code and its data." },
+    { "text": "Replacing failed hardware in the servers that Lambda runs on", "why": "Hardware is always AWS's, on EC2 as much as on Lambda." },
+    { "text": "Adding servers when the number of reports grows", "why": "Lambda provisions capacity and scales by itself. There are no servers for the team to add." }
+  ],
+  "rule": "With Lambda, AWS runs the servers, the operating system and the runtime. Your code, its permissions and your data stay yours."
+}
+```
+
+```exam-question
+{
+  "task": "2.1",
+  "stem": "An employee at a retail company gave away a password in reply to a phishing email. The company's managers say AWS should have trained their staff, because the company runs on AWS. How does the AWS shared responsibility model treat awareness and training?",
+  "cues": ["trained their staff", "awareness and training"],
+  "options": [
+    { "text": "It is an inherited control: AWS provides security training for every customer's employees.", "why": "AWS's example of an inherited control is physical and environmental controls. Training a customer's staff is never AWS's responsibility." },
+    { "text": "It is AWS's responsibility, because the password belonged to an AWS account.", "why": "The company's users, and how they behave, are security in the cloud. The account being on AWS does not move that." },
+    { "text": "It is a customer-specific control in which AWS has no part.", "why": "AWS does do half of it, by training its own employees. That makes it shared, not customer-specific." },
+    { "text": "It is a shared control: AWS trains its own employees, and the company trains its own.", "correct": true, "why": "This is how AWS describes awareness and training: the same kind of work, done by each side for its own people." }
+  ],
+  "rule": "Shared controls are split by whose people or systems they touch: AWS trains AWS staff, you train yours."
+}
+```
+
+```exam-question
+{
+  "task": "2.1",
+  "stem": "A media company stores millions of video files in Amazon S3. Under the AWS shared responsibility model, which task is AWS's responsibility?",
+  "cues": ["Amazon S3", "AWS's responsibility"],
+  "options": [
+    { "text": "Keeping the disks, servers and software that run the S3 service secure and patched", "correct": true, "why": "S3 is an abstracted service: AWS operates the infrastructure, the operating system and the platform." },
+    { "text": "Writing the bucket policies that decide who can read the videos", "why": "Access to the company's data is always the customer's to set, with IAM and bucket policies." },
+    { "text": "Choosing which kind of encryption protects the videos at rest", "why": "S3 encrypts new objects by default, but choosing or changing the kind of encryption is the customer's setting." },
+    { "text": "Deciding which employees may delete videos", "why": "Who may do what is an IAM permission, and permissions are always the customer's." }
+  ],
+  "rule": "S3 is AWS's machinery from end to end. What is stored in it and who may touch it are yours."
+}
+```
