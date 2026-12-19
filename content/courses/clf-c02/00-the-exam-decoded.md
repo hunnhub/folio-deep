@@ -152,3 +152,48 @@ Do two things on the first day. Turn on multi-factor authentication (MFA) for th
 - Security and Technology make up 64% of the scored questions.
 - Wrong answers are usually real services that do something nearby, so learn what each service does not do.
 - Guessing costs nothing, so never leave a question blank.
+
+## Check yourself
+
+Three questions, one at a time. Answer each before you read why.
+
+```exam-question
+{
+  "stem": "Question 23 looks unusually hard, and you suspect it is one of the 15 unscored questions. What should you do?",
+  "cues": ["unscored"],
+  "options": [
+    { "text": "Skip it, since it probably doesn't count.", "correct": false, "why": "Unscored questions are unmarked and look exactly like scored ones. A hard question is just as likely to count, and a blank one scores zero." },
+    { "text": "Answer it with your best guess, flag it, and move on.", "correct": true, "why": "You can't tell which questions are unscored, and a guess costs nothing. Flag it and come back if time is left over." },
+    { "text": "Spend extra time on it, because hard questions are worth more.", "correct": false, "why": "Every scored question counts the same. Minutes sunk into one question are taken from easier ones." },
+    { "text": "Ask the proctor whether the question is scored.", "correct": false, "why": "Nobody at the test center knows which questions are unscored, and the clock keeps running while you ask." }
+  ],
+  "rule": "Treat every question as scored: answer, flag if unsure, move on."
+}
+```
+
+```exam-question
+{
+  "stem": "A question says (Select TWO.) You pick one correct option and one wrong option. What do you score for that question?",
+  "cues": ["(Select TWO.)"],
+  "options": [
+    { "text": "Half the point.", "correct": false, "why": "AWS gives no partial credit. Both picks must be correct." },
+    { "text": "A penalty, because one pick was wrong.", "correct": false, "why": "Wrong answers are never penalized; they simply score zero." },
+    { "text": "Nothing.", "correct": true, "why": "A multiple-response question scores only when every option you pick is correct." },
+    { "text": "The full point, because one pick was correct.", "correct": false, "why": "One correct pick isn't enough. The question is all or nothing." }
+  ],
+  "rule": "Multiple response is all or nothing, so make sure of both picks."
+}
+```
+
+```exam-question
+{
+  "stem": "You are strong in security and technology but weak in billing and support. Can you still pass?",
+  "options": [
+    { "text": "Yes. Only the overall score has to reach 700.", "correct": true, "why": "Scoring is compensatory. Billing and support are 12% of the scored questions, so strength elsewhere can carry you, though it is cheap to learn too." },
+    { "text": "No. You must reach 700 in every domain.", "correct": false, "why": "There is no per-domain minimum. The score report shows how you did per domain, but the pass mark applies to the whole exam." },
+    { "text": "Only if billing and support is above 50%.", "correct": false, "why": "There is no threshold for any single domain. Only the overall scaled score decides." },
+    { "text": "Only if you answer every billing question.", "correct": false, "why": "Answering every question is wise because blanks score zero, but no rule ties passing to one domain." }
+  ],
+  "rule": "One overall score decides: 700 out of 1,000, no minimum per domain."
+}
+```
