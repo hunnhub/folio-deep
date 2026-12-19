@@ -215,6 +215,200 @@
       ],
       "correctOptionId": "c",
       "explanation": "An access key works until it is deactivated or deleted. When one leaks, turn it off first, then replace it, and keep keys out of code from then on."
+    },
+    {
+      "id": "q07-cli-laptops",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "Keys on laptops",
+      "prompt": "Developers at a company keep long-term IAM access keys on their laptops to use the AWS CLI. The company uses AWS Organizations and wants people to stop using long-term credentials. Which approach meets this goal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rotate every developer's access keys every 90 days.",
+          "feedback": "Rotation shortens how long a leaked key works, but the keys are still long-term credentials, which is what the company wants to end."
+        },
+        {
+          "id": "b",
+          "text": "Store the access keys in AWS Systems Manager Parameter Store as SecureStrings.",
+          "feedback": "The keys would be stored more safely, but they would still be long-term keys that developers fetch and use."
+        },
+        {
+          "id": "c",
+          "text": "Give every developer the root user's access keys so that only one key must be managed.",
+          "feedback": "This is the worst option: the root user should have no access keys, and sharing one gives every developer complete access to the account."
+        },
+        {
+          "id": "d",
+          "text": "Have developers sign in through IAM Identity Center and use the temporary credentials it provides for the CLI.",
+          "feedback": "Correct. Identity Center gives people short-term credentials for the console and the CLI, so no long-term keys are needed on laptops."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "AWS recommends temporary credentials over long-term access keys. For people, IAM Identity Center provides them; for code on AWS, roles do."
+    },
+    {
+      "id": "q08-api-key-rotation",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "A third-party API key",
+      "prompt": "An AWS Lambda function calls a shipping company's API with an API key that is written in the function's code. The security team requires the key to be stored encrypted, retrieved at runtime, and replaced automatically on a regular schedule. Which AWS service should the company use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Secrets Manager",
+          "feedback": "Correct. Secrets Manager stores API keys and other secrets encrypted, returns them at runtime, and rotates them on a schedule, using a Lambda function for secrets of this kind."
+        },
+        {
+          "id": "b",
+          "text": "AWS Systems Manager Parameter Store",
+          "feedback": "Parameter Store can keep the key encrypted as a SecureString, but it has no automatic rotation, which the team requires."
+        },
+        {
+          "id": "c",
+          "text": "AWS IAM Identity Center",
+          "feedback": "Identity Center signs people in to AWS accounts and applications. It does not store an application's secrets."
+        },
+        {
+          "id": "d",
+          "text": "An IAM role attached to the function",
+          "feedback": "A role gives the function temporary credentials for calling AWS services. The shipping company's API key is not an AWS credential, so a role cannot replace it."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A role removes the need for AWS credentials, but secrets for other systems still have to live somewhere. Encrypted storage plus automatic rotation is Secrets Manager."
+    },
+    {
+      "id": "q09-config-values",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "Configuration in one place",
+      "prompt": "A platform team wants one central place to store approved AMI IDs, endpoint URLs and other configuration values that many applications read at runtime. The values are not secret, and the team wants to avoid additional cost. Which service should the team use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Secrets Manager",
+          "feedback": "Secrets Manager is built for secrets and is billed per secret per month. For plain configuration values it costs more and adds nothing the team needs."
+        },
+        {
+          "id": "b",
+          "text": "AWS Systems Manager Parameter Store",
+          "feedback": "Correct. Parameter Store is a central store for configuration values, organized in a hierarchy of names, and standard parameters come at no additional charge."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Cognito",
+          "feedback": "Cognito signs in the customers of web and mobile apps. It does not store application configuration."
+        },
+        {
+          "id": "d",
+          "text": "AWS Directory Service",
+          "feedback": "Directory Service runs or connects Microsoft Active Directory, a directory of users, groups and computers, not a store for configuration values."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Configuration values that many applications share belong in Parameter Store. Secrets that must rotate belong in Secrets Manager."
+    },
+    {
+      "id": "q10-existing-idp",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "Identities the company already has",
+      "prompt": "A company already manages 2,000 employees in a corporate identity provider that supports SAML 2.0. It wants employees to reach AWS with the identities they already have, instead of receiving new AWS credentials. Which approach meets this requirement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create an IAM user for each employee with the same user name as in the corporate directory.",
+          "feedback": "This hands every employee a second set of long-term credentials to manage, which is exactly what the company wants to avoid."
+        },
+        {
+          "id": "b",
+          "text": "Federate the corporate identity provider with AWS, for example through IAM Identity Center.",
+          "feedback": "Correct. With federation, the corporate identity provider proves who the employee is, and AWS grants temporary credentials, with no new AWS passwords."
+        },
+        {
+          "id": "c",
+          "text": "Create an Amazon Cognito user pool and ask the employees to sign up.",
+          "feedback": "Cognito is built for the customers of an application, and signing up creates new identities rather than reusing the corporate ones."
+        },
+        {
+          "id": "d",
+          "text": "Create one IAM user per department and share its credentials within the department.",
+          "feedback": "Shared logins make actions untraceable to a person and survive every employee who leaves. They are never the answer."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Using an existing identity provider instead of creating identities in AWS is federation, and for a workforce AWS recommends doing it through IAM Identity Center."
+    },
+    {
+      "id": "q11-identity-center-traits",
+      "type": "multi-choice",
+      "skill": "Task 2.3",
+      "title": "What Identity Center does",
+      "prompt": "A company is evaluating AWS IAM Identity Center for its workforce. Which statements describe IAM Identity Center? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "It adds sign-up and sign-in for the customers of the company's mobile apps.",
+          "feedback": "That describes Amazon Cognito. Identity Center is for a company's own workforce."
+        },
+        {
+          "id": "b",
+          "text": "It stores database credentials and rotates them automatically.",
+          "feedback": "That describes AWS Secrets Manager, which keeps application secrets. Identity Center manages who can sign in."
+        },
+        {
+          "id": "c",
+          "text": "Employees sign in once to an access portal and reach the AWS accounts and applications assigned to them.",
+          "feedback": "Correct. The AWS access portal shows each person the accounts and applications they have been given, opened with temporary credentials."
+        },
+        {
+          "id": "d",
+          "text": "It gives every employee long-term access keys for the AWS CLI.",
+          "feedback": "The opposite: Identity Center provides temporary credentials, which is one reason AWS recommends it over IAM users with access keys."
+        },
+        {
+          "id": "e",
+          "text": "It can use an existing identity provider, such as Microsoft Entra ID or Okta, as the source of its users.",
+          "feedback": "Correct. Identity Center can keep users in its own directory, connect to Active Directory, or federate with an external identity provider."
+        }
+      ],
+      "correctOptionIds": [
+        "c",
+        "e"
+      ],
+      "explanation": "IAM Identity Center is one sign-in for a workforce to many AWS accounts and applications, with users from its own directory, Active Directory or an external identity provider."
+    },
+    {
+      "id": "q12-cross-account",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "Work in another account",
+      "prompt": "A company's data engineers sign in to its analytics account. Once a week they must update files in an Amazon S3 bucket in the company's marketing account. The company does not want to create IAM users for them in the marketing account. What should the company do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a role in the marketing account that trusts the analytics account and allows updating that bucket, and let the engineers switch to it.",
+          "feedback": "Correct. A cross-account role gives the engineers temporary credentials for exactly what the role allows, with no IAM users or passwords in the marketing account."
+        },
+        {
+          "id": "b",
+          "text": "Add the engineers' IAM users from the analytics account to an IAM group in the marketing account.",
+          "feedback": "An IAM group can contain only IAM users from its own account, so users from the analytics account cannot join it."
+        },
+        {
+          "id": "c",
+          "text": "Copy the engineers' access keys into the marketing account.",
+          "feedback": "Access keys belong to one IAM user in one account and cannot be moved to another. Passing keys around also spreads long-term credentials."
+        },
+        {
+          "id": "d",
+          "text": "Give the engineers the marketing account's root user password.",
+          "feedback": "Root access is complete access to the whole account, far beyond updating one bucket, and the root user is never for daily work."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Access from one AWS account to another, without creating users in the second account, is a cross-account IAM role that the first account's people switch to."
     }
   ]
 }
