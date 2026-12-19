@@ -90,3 +90,22 @@ The policy covers neither the root user's password nor access keys, and IAM cann
 The CLI and SDKs from [lesson 09](/learn/clf-c02/09-ways-to-use-aws) can't type a password. They send an **access key** with every request: an access key ID (like a user name) and a secret access key (like a password), used together. Access keys for an IAM user or the root user are long-term: they work until someone deactivates or deletes them. AWS shows the secret only once, when the key is created, and each IAM user can have two keys.
 
 The second key exists for **rotation**, replacing an old credential with a new one: create the second key, move every application to it, deactivate the old key, check that nothing broke, then delete it. Better still is having no long-term keys at all. Temporary credentials expire on their own, so a leaked copy soon stops working. That is why lesson 11 gave the invoicing app on EC2 a role, and why people who use the CLI should sign in, through IAM Identity Center for example, instead of keeping keys on their laptops.
+
+## Where secrets belong
+
+The founders' worst mistake was where the keys ended up. Applications need secrets, such as a database password or a payment provider's API key, and every copy written into code or a configuration file can be read by anyone who can read that file.
+
+![A decision with three branches from one question: your code needs a value, which kind? AWS credentials for code running on AWS lead to an IAM role, with nothing to store. A secret, such as a database password or an API key, leads to AWS Secrets Manager: encrypted with KMS, rotates automatically, priced per secret. Configuration, such as an AMI ID, a URL or a setting, leads to Parameter Store: part of Systems Manager, SecureString to encrypt, no extra cost, no rotation. A strip below says never in source code, a repository or a file on the server.](/learn/clf-c02/12-where-secrets-belong.svg)
+
+For AWS credentials, the answer is to store none: give the code a role. A secret belongs in **AWS Secrets Manager**, which stores database credentials, API keys, OAuth tokens and other secrets, encrypted with a key from AWS Key Management Service (AWS KMS), the subject of lesson 13. The application fetches the secret when it needs it, so nothing sensitive sits in the code.
+
+Its headline feature is automatic rotation. On a schedule you set, Secrets Manager changes the secret both where it is stored and in the database or service it opens, so the password changes without anyone editing the application. It works natively with databases such as Amazon RDS and rotates other secrets with a Lambda function. It is billed per secret per month and per API call.
+
+Configuration, such as an AMI ID, an endpoint URL or a feature setting, belongs in **AWS Systems Manager Parameter Store**, part of Systems Manager (lesson 30). Values sit in a tree of names such as `/prod/web/api-url`, as plain text or as an encrypted SecureString, and standard parameters cost nothing extra. What Parameter Store lacks is rotation, so AWS recommends Secrets Manager for credentials, API keys and tokens.
+
+| | AWS Secrets Manager | Systems Manager Parameter Store |
+| --- | --- | --- |
+| Built for | Secrets: database credentials, API keys, tokens | Configuration: AMI IDs, URLs, settings |
+| Encryption | Always, with AWS KMS | Optional, as a SecureString |
+| Automatic rotation | Yes | No |
+| Cost | Per secret per month, plus API calls | Standard parameters at no extra charge |
