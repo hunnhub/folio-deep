@@ -38,3 +38,11 @@ Fifteen of the 65 questions don't count. AWS is trying out questions for future 
 There are only two kinds of question. **Multiple choice** has one correct answer out of four. **Multiple response** says "(Select TWO.)" and gives five or more options. You get the point only if every option you pick is correct: one right and one wrong earns nothing. There is no partial credit.
 
 Ninety minutes for 65 questions is about 83 seconds each. That is comfortable, because most questions are three or four sentences long. If one stumps you, pick your best guess, flag it, and move on. The exam lets you come back to flagged questions before you submit.
+
+## How the score works
+
+Your result is a **scaled score** between 100 and 1,000, and 700 passes. Scaled means AWS converts your raw result so that every version of the exam is equally hard to pass. Because of that conversion, 700 is not exactly 70% correct, and AWS does not publish the formula. The practical target in this guide is **80% or more on the mock exams**, which leaves you a safe margin.
+
+The scoring is **compensatory**: there is no minimum per domain, only one overall score. A weak spot in billing can be paid for with strength in security. Look at the domain split in the picture again, though. Security and Technology together are 64% of the scored questions, so that is where an hour of study buys the most points.
+
+A wrong answer and a blank one score the same: zero. There is no penalty for guessing, so never leave a question unanswered, even with ten seconds left.
