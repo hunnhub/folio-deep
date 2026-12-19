@@ -908,3 +908,58 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
+
+/* Dialogs */
+
+.er-dialog {
+  /* Tailwind's reset zeroes margins, which un-centers a modal dialog. */
+  margin: auto;
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--er-frame);
+  border-radius: 14px;
+  background: var(--er-card);
+  color: var(--ink);
+  box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.5);
+}
+
+.er-dialog::backdrop {
+  background: rgba(20, 19, 17, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.er-dialog[open] {
+  animation: er-pop 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.er-dialog__eyebrow {
+  margin: 0;
+  font-family: var(--font-code);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.er-dialog__title {
+  margin: 0.35rem 0 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.er-dialog__body {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.er-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
