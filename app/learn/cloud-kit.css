@@ -1758,3 +1758,132 @@
     display: none;
   }
 }
+
+/* ── Scene: drawn artwork with a small cast ───────────────────────────────
+ * lib/lesson-blocks/cloud-kit/scene.ts. Colours are classes so the art
+ * follows the theme; motion is slow and small, and stops for reduced motion.
+ */
+
+.prose .ck-scene {
+  --sc-wall-warm: #efe6d6;
+  --sc-wall-cool: #e9f0f2;
+  --sc-floor: rgba(31, 30, 27, 0.06);
+  --sc-line: rgba(31, 30, 27, 0.12);
+  --sc-rack: #2f3a42;
+  --sc-slot: #3e4b55;
+  --sc-vent: #5a6a75;
+  --sc-paper: #fdfcfa;
+  --sc-box: #cfa274;
+  --sc-tape: #b3864f;
+  --sc-box-label: #f5ecdc;
+  --sc-shirt: var(--ck-ochre);
+  --sc-pants: #34475a;
+  --sc-shoe: #2a2724;
+  --sc-skin: #d6a07a;
+  --sc-hair: #3a2a20;
+  --sc-face: #2a2724;
+  --sc-cloud: #ffffff;
+  --sc-cloud-line: #c3d5e0;
+  --sc-screen: #f4f8fa;
+  --sc-laptop: #46525c;
+  --sc-desk: #b28659;
+  --sc-desk-leg: #8e6a46;
+  --sc-chair: #5b656e;
+  --sc-leaf: #5d9a74;
+  --sc-pot: #b5643f;
+  margin: 1.6rem 0 2rem;
+}
+
+[data-theme="dark"] .prose .ck-scene {
+  --sc-wall-warm: #2b2621;
+  --sc-wall-cool: #1d2529;
+  --sc-floor: rgba(255, 255, 255, 0.04);
+  --sc-line: rgba(255, 255, 255, 0.08);
+  --sc-rack: #141a1f;
+  --sc-slot: #222c33;
+  --sc-vent: #3a4851;
+  --sc-paper: #2f2d29;
+  --sc-box: #9c7a55;
+  --sc-tape: #82633f;
+  --sc-box-label: #c9b796;
+  --sc-cloud: #25313a;
+  --sc-cloud-line: #4a6a7f;
+  --sc-screen: #182127;
+  --sc-laptop: #5d6b76;
+  --sc-desk: #7d5f40;
+  --sc-desk-leg: #634a32;
+  --sc-chair: #6c767f;
+  --sc-leaf: #5f9c78;
+}
+
+.prose .ck-scene__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.prose .ck-scene__labels {
+  display: grid;
+  grid-template-columns: repeat(var(--panels, 2), minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-family: var(--font-code);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.prose .ck-scene__labels span {
+  padding-left: 0.2rem;
+}
+
+.prose .ck-scene__caption {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.prose .ck-scene :where(rect, path, circle) {
+  transform-box: fill-box;
+}
+
+.prose .ck-scene .sc-wall {
+  fill: var(--sc-wall-warm);
+}
+
+.prose .ck-scene .sc-wall--light {
+  fill: var(--sc-wall-cool);
+}
+
+.prose .ck-scene .sc-floor {
+  fill: var(--sc-floor);
+}
+
+.prose .ck-scene .sc-line {
+  fill: none;
+  stroke: var(--sc-line);
+  stroke-width: 1.5;
+}
+
+.prose .ck-scene .sc-frame {
+  fill: none;
+  stroke: var(--ck-frame-strong);
+  stroke-width: 1.5;
+}
+
+.prose .ck-scene .sc-badge {
+  fill: var(--ck-card);
+  stroke: var(--ck-frame-strong);
+  stroke-width: 1.5;
+}
+
+.prose .ck-scene .sc-badge-arrow {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
