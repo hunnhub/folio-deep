@@ -40,3 +40,53 @@ The checklist on the right starts with MFA, which AWS no longer leaves optional.
 The root user should have no access keys: they would be long-term credentials with complete access, exactly what the founders leaked, and root tasks are done in the console anyway. Its password is strong and unshared, and its email address is a mailbox the business controls, so the account survives someone leaving. Daily work happens through an administrative identity, which AWS recommends creating in IAM Identity Center, and an alert on any root sign-in (lesson 15) catches the rest.
 
 Since November 2024, AWS Organizations (lesson 15) can go further for its member accounts: it can remove their root passwords, access keys and MFA altogether, leaving nothing to steal, and perform the rare root-only task from the management account instead.
+
+## MFA, password policies and access keys
+
+A password is something you know, and anyone who learns it, from a phishing email or a breach of another site where it was reused, becomes you. **Multi-factor authentication (MFA)** asks for a second kind of proof at sign-in, usually something you have, such as a phone or a security key, so a stolen password alone gets the thief nowhere. AWS supports three kinds, for the root user and IAM users alike, and each identity can register up to eight devices, so a lost phone locks nobody out.
+
+```concept-cards
+{
+  "title": "The MFA types AWS supports",
+  "cards": [
+    {
+      "tag": "Recommended",
+      "name": "Passkeys and security keys",
+      "body": "Based on FIDO standards. A security key is a small device you touch, such as a YubiKey; a synced passkey lives in a credential manager from Apple, Google, Microsoft or a password manager and opens with a fingerprint, face or PIN.",
+      "cues": ["phishing-resistant", "FIDO", "passkey", "security key"],
+      "not": "A hardware TOTP token, which shows a code you type, so a fake sign-in page can capture it."
+    },
+    {
+      "tag": "App on a phone",
+      "name": "Virtual authenticator app",
+      "body": "An app on a phone or other device that shows a short-lived code, a time-based one-time password (TOTP). Cheap and quick to set up; AWS suggests it while you wait for a security key.",
+      "cues": ["virtual MFA device", "authenticator app", "smartphone"],
+      "not": "Codes sent by text message: AWS no longer lets you set up SMS MFA."
+    },
+    {
+      "tag": "Physical code",
+      "name": "Hardware TOTP token",
+      "body": "A key fob or card that shows a six-digit code based on the time. It must come from the suppliers AWS lists. If you want a physical device, AWS now recommends a security key instead.",
+      "cues": ["hardware MFA device", "key fob", "token"],
+      "not": "A security key, which you touch instead of typing a code, and which resists phishing."
+    }
+  ]
+}
+```
+
+AWS recommends passkeys and security keys, an option since June 2024, because they are phishing-resistant: a passkey is tied to the real AWS sign-in address, so a fake page gets nothing it can reuse. A six-digit code can be typed into a fake page as easily as a password.
+
+For IAM users, an administrator can also set an account **password policy**: the rules every IAM user's console password must follow. Without one, AWS's default asks for at least 8 characters, three of the four character types, and no expiry.
+
+| A custom policy sets | Choices |
+| --- | --- |
+| Minimum length | 6 to 128 characters |
+| Required characters | uppercase, lowercase, numbers, symbols |
+| Expiration | after 1 to 1,095 days |
+| Prevent reuse | the last 1 to 24 passwords |
+
+The policy covers neither the root user's password nor access keys, and IAM cannot lock a user out after failed attempts, one more reason AWS pairs it with MFA.
+
+The CLI and SDKs from [lesson 09](/learn/clf-c02/09-ways-to-use-aws) can't type a password. They send an **access key** with every request: an access key ID (like a user name) and a secret access key (like a password), used together. Access keys for an IAM user or the root user are long-term: they work until someone deactivates or deletes them. AWS shows the secret only once, when the key is created, and each IAM user can have two keys.
+
+The second key exists for **rotation**, replacing an old credential with a new one: create the second key, move every application to it, deactivate the old key, check that nothing broke, then delete it. Better still is having no long-term keys at all. Temporary credentials expire on their own, so a leaked copy soon stops working. That is why lesson 11 gave the invoicing app on EC2 a role, and why people who use the CLI should sign in, through IAM Identity Center for example, instead of keeping keys on their laptops.
