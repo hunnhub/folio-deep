@@ -177,6 +177,135 @@
   color: var(--er-sel);
 }
 
+/* ── Readiness ────────────────────────────────────────────────────────── */
+
+.rv-ready {
+  animation: rv-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both;
+}
+
+.rv-ready:empty {
+  min-height: 18rem;
+}
+
+.rv-ready__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+
+.rv-ready__head .er-panel__lead {
+  margin-bottom: 0;
+}
+
+.rv-ready__dial {
+  --tone: var(--er-bad);
+}
+
+.rv-ready__dial[data-pass] {
+  --tone: var(--er-good);
+}
+
+.rv-domains {
+  margin-top: 1.6rem;
+}
+
+.rv-weight {
+  margin-left: 0.6rem;
+  font-family: var(--font-code);
+  font-size: 0.66rem;
+  font-weight: 450;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.er-badge[data-state="few"],
+.er-badge[data-state="none"] {
+  border-color: var(--er-frame);
+  background: var(--er-panel);
+  color: var(--muted);
+}
+
+.rv-domain[data-state="none"] .er-domain__bar span {
+  display: none;
+}
+
+.rv-domain[data-state="few"] .er-domain__bar span {
+  background: color-mix(in srgb, var(--muted) 55%, transparent);
+}
+
+.rv-focus {
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--er-warn) 14%, transparent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--er-warn);
+}
+
+.rv-weak {
+  margin-top: 1.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--er-frame);
+}
+
+.rv-weak__title {
+  margin: 0 0 0.7rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.rv-weak ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rv-weak li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+}
+
+.rv-weak__task {
+  font-family: var(--font-code);
+  font-size: 0.74rem;
+}
+
+.rv-weak__bar {
+  position: relative;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--er-panel);
+  overflow: hidden;
+}
+
+.rv-weak__bar::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--p) * 1%);
+  border-radius: inherit;
+  background: var(--er-bad);
+  content: "";
+}
+
+.rv-weak__score {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.rv-note {
+  margin: 1.4rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--faint);
+}
+
 /* ── A review session ─────────────────────────────────────────────────── */
 
 .rv-progress {
