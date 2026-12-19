@@ -34,3 +34,43 @@ Notice that the top layer never changes hands. Even with SaaS, your data and who
 
 > [!NOTE]
 > On EC2 the operating system comes ready-installed in the image you launch, so it can look like AWS's job. It isn't. Once the server runs, updating and patching that operating system is yours, and the exam likes to test it.
+
+## Choosing a service model
+
+Moving right on the stack trades control for convenience. Every layer the provider takes is one fewer for you to patch, scale and keep running at 3 a.m., and also one fewer you can tune. Neither end is better. The right model depends on what you need to control.
+
+```concept-cards
+{
+  "title": "The cloud service models",
+  "cards": [
+    {
+      "tag": "Most control",
+      "name": "Infrastructure as a service (IaaS)",
+      "body": "You rent servers, storage and networking. AWS runs the hardware and the virtualization; you manage the operating system and everything above it. Example: Amazon EC2.",
+      "cues": ["control of the operating system", "install custom software", "virtual servers"],
+      "not": "PaaS, where AWS also runs the operating system and you bring only your code."
+    },
+    {
+      "tag": "Bring your code",
+      "name": "Platform as a service (PaaS)",
+      "body": "AWS runs the servers, the operating system and the runtime, including scaling and updates. You deploy your code and manage your data. Example: AWS Elastic Beanstalk.",
+      "cues": ["upload the code", "without managing servers", "focus on the application"],
+      "not": "SaaS, where the application itself belongs to the provider, not to you."
+    },
+    {
+      "tag": "Just use it",
+      "name": "Software as a service (SaaS)",
+      "body": "A finished application, run and managed by the provider. You manage only your data and who can use it. Examples: web-based email, Quick Sight dashboards.",
+      "cues": ["ready-to-use application", "no code to write", "pay per user"],
+      "not": "PaaS, which still runs code that you wrote."
+    }
+  ]
+}
+```
+
+The exam rarely asks you to name a model outright. More often it asks which option has the **least operational overhead**: the least ongoing work to run, patch and scale. The answer is usually the option highest up the stack that still meets the requirement. The reverse holds too: if a requirement says the company must control the operating system, or install its own software on the server, only IaaS will do.
+
+Many AWS services sit high on the stack without carrying a label. Amazon RDS runs a database for you, including installing and patching the database software. AWS Lambda runs your code with no servers for you to manage. Lessons 20 and 23 cover them; for now, notice that they win "least operational overhead" questions for the same reason PaaS does.
+
+> [!NOTE]
+> Exam guide v1.3 lists deployment models as a skill, but it never names IaaS, PaaS or SaaS. Learn the stack for what it explains: every "least operational overhead" question, and the shared responsibility model in lesson 10.
