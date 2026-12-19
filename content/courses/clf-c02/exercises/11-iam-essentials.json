@@ -201,6 +201,208 @@
       ],
       "correctOptionId": "a",
       "explanation": "IAM groups cannot be nested. Give each group its own policy with the permissions its job needs."
+    },
+    {
+      "id": "q07-job-function-policy",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "A policy AWS maintains",
+      "prompt": "A small company wants to give its database administrators permissions quickly, using a policy that AWS writes and keeps up to date as database services add features. The company does not want to maintain the policy itself. Which type of policy fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A customer managed policy",
+          "feedback": "The company would write and update it itself, which is what it wants to avoid."
+        },
+        {
+          "id": "b",
+          "text": "An inline policy on each administrator's IAM user",
+          "feedback": "Inline policies are written by the customer and belong to one identity each, so they mean more maintenance, not less."
+        },
+        {
+          "id": "c",
+          "text": "An AWS managed policy for the job function, such as DatabaseAdministrator",
+          "feedback": "Correct. AWS writes job function policies and updates them as services change. The trade-off is breadth: they are a starting point, not least privilege."
+        },
+        {
+          "id": "d",
+          "text": "An S3 bucket policy",
+          "feedback": "A bucket policy is a resource-based policy on one bucket. It does not give people database permissions."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Written and maintained by AWS, for a common job, points to an AWS managed policy. Tighter, company-specific permissions would come from a customer managed policy."
+    },
+    {
+      "id": "q08-one-identity-only",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "A permission for one role only",
+      "prompt": "A security engineer is granting a special permission to a single IAM role. The permission must never be attached to any other identity by mistake, and it must be removed automatically if the role is deleted. Which type of policy meets these requirements?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An AWS managed policy",
+          "feedback": "AWS managed policies are shared by many identities and cannot be edited. They are the opposite of one-to-one."
+        },
+        {
+          "id": "b",
+          "text": "A customer managed policy",
+          "feedback": "A customer managed policy is standalone and can be attached to any number of identities, which is the risk the engineer wants to rule out."
+        },
+        {
+          "id": "c",
+          "text": "A policy attached to an IAM group",
+          "feedback": "Roles cannot be group members, and a group policy is shared by every member of the group, not tied to one identity."
+        },
+        {
+          "id": "d",
+          "text": "An inline policy",
+          "feedback": "Correct. An inline policy is embedded in one identity, cannot be attached to another, and is deleted together with the identity."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "A strict one-to-one link between a policy and an identity, deleted with it, is what inline policies are for. In most other cases AWS recommends managed policies."
+    },
+    {
+      "id": "q09-policy-facts",
+      "type": "multi-choice",
+      "skill": "Task 2.3",
+      "title": "Identity-based and resource-based",
+      "prompt": "A team is learning how IAM policies work before it writes its first one. Which statements are correct? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "An identity-based policy must include a Principal element.",
+          "feedback": "It is the other way around. An identity-based policy cannot name a principal: the principal is whoever the policy is attached to."
+        },
+        {
+          "id": "b",
+          "text": "An identity-based policy is attached to an IAM user, group or role.",
+          "feedback": "Correct. It says what that identity can do."
+        },
+        {
+          "id": "c",
+          "text": "Resource-based policies can be AWS managed and shared across many buckets.",
+          "feedback": "Resource-based policies are always inline, written on the one resource they protect. Only identity-based policies come as managed policies."
+        },
+        {
+          "id": "d",
+          "text": "An IAM group can be named as the principal in a bucket policy.",
+          "feedback": "A group is not a principal: it never makes requests and cannot be named in a Principal element. Its users can be."
+        },
+        {
+          "id": "e",
+          "text": "A resource-based policy, such as an S3 bucket policy, names the principal it applies to.",
+          "feedback": "Correct. Because it sits on the resource, it must say who may use it, and that principal can be in another AWS account."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "e"
+      ],
+      "explanation": "Identity-based policies attach to users, groups and roles and never name a principal. Resource-based policies attach to resources, such as S3 buckets, and always name one."
+    },
+    {
+      "id": "q10-who-deleted-it",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "Who deleted it?",
+      "prompt": "Five operations engineers share the credentials of a single IAM user. After a resource is deleted by mistake, the company cannot tell which engineer deleted it. What should the company do so that every action can be traced to one person?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Change the shared user's password every week.",
+          "feedback": "A new password is still shared by all five, so their actions still look identical."
+        },
+        {
+          "id": "b",
+          "text": "Remove the permission to delete resources from the shared user.",
+          "feedback": "That may prevent one kind of mistake, but every action is still made by the same shared identity."
+        },
+        {
+          "id": "c",
+          "text": "Give each engineer an individual identity, and grant their shared permissions through a group.",
+          "feedback": "Correct. One identity per person makes every action traceable, and a group keeps their identical permissions easy to manage."
+        },
+        {
+          "id": "d",
+          "text": "Ask the engineers to note in a shared document whenever they sign in.",
+          "feedback": "A manual log is incomplete and easy to forget. AWS records actions against identities, so each person needs their own."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Never share a login. One identity per person makes actions traceable, and groups give people with the same job the same permissions."
+    },
+    {
+      "id": "q11-role-traits",
+      "type": "multi-choice",
+      "skill": "Task 2.3",
+      "title": "What a role is",
+      "prompt": "A company is deciding where to use IAM users and where to use IAM roles. Which statements describe IAM roles? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "A role provides temporary security credentials to whoever assumes it.",
+          "feedback": "Correct. The credentials expire on their own, so there is nothing long-lived to leak."
+        },
+        {
+          "id": "b",
+          "text": "A role has a permanent password that one person uses to sign in.",
+          "feedback": "Roles have no password or long-term access keys. That describes an IAM user."
+        },
+        {
+          "id": "c",
+          "text": "AWS services, such as Amazon EC2, can assume a role to act on the company's behalf.",
+          "feedback": "Correct. This is how an application on an EC2 instance, or a Lambda function, gets permissions without stored keys."
+        },
+        {
+          "id": "d",
+          "text": "A role can contain IAM users, in the same way a group does.",
+          "feedback": "Only groups contain users. A role is an identity that is assumed, not a container."
+        },
+        {
+          "id": "e",
+          "text": "A role works only in the AWS Region where it was created.",
+          "feedback": "IAM is global. A role, like every IAM identity and policy, applies in every Region."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "Roles are assumed, not signed in to: they hand out temporary credentials, and AWS services, other accounts and federated users can assume them."
+    },
+    {
+      "id": "q12-too-much-access",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "An administrator who isn't one",
+      "prompt": "A security review finds that a developer's IAM user has the AdministratorAccess policy attached. The developer only deploys AWS Lambda functions and reads their logs. Which change BEST follows the principle of least privilege?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace AdministratorAccess with a policy that allows only deploying Lambda functions and reading their logs.",
+          "feedback": "Correct. Least privilege starts from what the job needs. A mistake or a stolen password can then only do what the job allowed."
+        },
+        {
+          "id": "b",
+          "text": "Keep AdministratorAccess and add an explicit Deny for IAM actions.",
+          "feedback": "This blocks one area, but the developer can still change or delete almost any resource. Least privilege is what is needed, not everything minus a little."
+        },
+        {
+          "id": "c",
+          "text": "Move the developer into a group that has AdministratorAccess attached.",
+          "feedback": "The permissions are exactly the same, only attached differently. Groups make permissions easier to manage; they do not reduce them."
+        },
+        {
+          "id": "d",
+          "text": "Keep AdministratorAccess and ask the developer to be careful.",
+          "feedback": "Care is not a control. A mistake or a stolen password could still do anything in the account."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Least privilege means granting only what the task needs. Replace broad policies with ones that allow just the actions the job uses."
     }
   ]
 }
