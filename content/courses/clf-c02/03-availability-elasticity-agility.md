@@ -79,3 +79,18 @@ Look at the first strategy again. It runs on AWS, and it is scalable: tomorrow i
 The 20% to spare has a reason. A new server takes a little while to start, so automatic scaling keeps some headroom to carry the climb into lunch and dinner while more servers come online.
 
 On AWS, the feature that does this for virtual servers is Amazon EC2 Auto Scaling: it adds EC2 instances (AWS's virtual servers) when demand rises and removes them when it falls. Lesson 19 covers it.
+
+## Scaling up or scaling out
+
+When the delivery app needs more capacity, there are two ways to get it, and the exam names both.
+
+![Two panels. Left, scale up: a small server is replaced by one large server; it has a size limit, resizing means a restart, and it is still a single point of failure. Right, scale out: a load balancer spreads requests across four servers of the same size, one just added; servers can be added or removed while the app runs, and if one fails the others carry on.](/learn/clf-c02/03-scale-up-vs-out.svg)
+
+**Vertical scaling**, or **scaling up**, means moving to a bigger machine: more processors, more memory. Going back to a smaller one is scaling down. It is simple, because the application does not change. The left panel shows its three limits. There is a largest machine, so growth stops somewhere. Resizing means a restart: on Amazon EC2 you must stop an instance before you change its instance type (its size), and AWS tells you to plan for the downtime. And it is still one machine. A part whose failure takes the whole system down is a **single point of failure**, and a bigger single server is still one.
+
+**Horizontal scaling**, or **scaling out**, means adding more machines of the same size and sharing the work between them. Removing machines again is scaling in. A **load balancer** sits in front: it receives every request and passes each one to a server that is healthy. Servers can be added or removed while the application runs, there is no practical ceiling, and if one fails, the others carry on.
+
+That last point is why scaling out matters for more than capacity. Elasticity needs machines you can add and remove one at a time, and high availability needs more than one machine. The two AWS examples, both covered in lesson 19: Amazon EC2 Auto Scaling adds and removes instances, and Elastic Load Balancing spreads incoming traffic across them and sends it only to the healthy ones.
+
+> [!TIP]
+> Learn the words in pairs. Up and down are vertical: one machine changes size. Out and in are horizontal: the number of machines changes. If the scenario resized one server, any option that says "scale out" is wrong.
