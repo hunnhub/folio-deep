@@ -115,3 +115,24 @@ One Region with several zones covers most workloads. The exam guide names four r
 ```
 
 Because Regions are isolated, a second Region is always your choice and your work: you decide what to copy there and how. It also costs more, which is why the exam reaches for it only when one of these four reasons is in the question.
+
+## Closer to users: edge locations, Local Zones and Outposts
+
+A Region is a large, central place. Sometimes users, or the law, need AWS closer still. Three kinds of site sit beyond the Regions, and the exam tells them apart by what runs there and whose building it is.
+
+| Site | Where it is | Whose building | What runs there | Choose it when |
+| --- | --- | --- | --- | --- |
+| Edge location | Many cities worldwide | AWS's | CloudFront's cache, Route 53's DNS | Content and DNS answers should reach users everywhere quickly |
+| Local Zone | A large city, as an extension of a parent Region | AWS's | Compute, storage, databases and other select services | Your own servers must run very close to users in that city |
+| AWS Outposts | Your data center or site | Yours; the hardware is AWS's, run by AWS | Amazon EC2 and other AWS services | Data or processing must stay on your premises |
+
+**Amazon CloudFront** is AWS's content delivery network. Each request goes to the edge location with the lowest latency for that user. If the content is cached there, it comes straight back; if not, CloudFront fetches it from your **origin**, for example an S3 bucket in your Region, and keeps a copy for the next user. **Amazon Route 53** is AWS's DNS service, and answering from edge locations makes looking up your domain fast for everyone. Lesson 25 covers both, with AWS Global Accelerator, which also uses edge locations to bring user traffic onto AWS's network sooner.
+
+Edge locations would make the startup's festival pages fast in Australia: pictures, scripts and pages come from a nearby cache. Buying a ticket, though, still travels to Frankfurt, because the app and its data live in the Region. If that part is too slow, the answer is a Region closer to Australia, and that brings the compliance question back.
+
+**Local Zones** place compute, storage, database and other select AWS services close to large population and industry centers. Each one extends a parent Region, so your resources there work with the Region's services over AWS's network. They suit real-time gaming, live streaming and virtual workstations when the nearest Region is too far away, and some companies use them to keep data in a particular state or city.
+
+**AWS Outposts** you met in [lesson 02](/learn/clf-c02/02-service-and-deployment-models): AWS's hardware in your building, owned, run and managed by AWS as part of a Region. It is the only one of the three inside your own walls, so it answers "the data must not leave our site."
+
+> [!NOTE]
+> AWS Wavelength, which puts AWS compute at the edge of telecom carriers' 5G networks, is on the exam guide's out-of-scope list. You will not be tested on it.
