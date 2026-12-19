@@ -88,3 +88,81 @@ The exam guide also names four business outcomes that the CAF helps a company re
 
 > [!NOTE]
 > The CAF whitepaper also describes four transformation domains (technology, process, organization, product) and four journey phases (envision, align, launch, scale). The exam guide does not list them, so recognize the names and spend your time on the perspectives.
+
+## What happens to each application: the 7 Rs
+
+Once the company is ready, every application needs a decision. AWS Prescriptive Guidance names seven **migration strategies**, known as the **7 Rs**: retire, retain, rehost, relocate, repurchase, replatform and refactor. The easiest way to keep them apart is to ask one question about each: how much of the application changes?
+
+![The 7 Rs in rows, each with a five-square gauge of how much of the application changes. Retire and retain change nothing, relocate and rehost one square, replatform three, refactor all five. Repurchase sits below a dashed line, marked swapped: the application is replaced by a product you buy. Rehost, replatform and refactor are drawn in terracotta as the trio the exam mixes up.](/learn/clf-c02/06-seven-rs.svg)
+
+Read the figure from top to bottom. Retire and retain move nothing: one switches the application off, the other leaves it where it is. Relocate and rehost move it without changing it. Replatform changes a little, and refactor changes the design itself. Repurchase sits apart because it doesn't change the application at all: it throws it away and buys a different product.
+
+More change means more effort and time, and in return more of the cloud's benefits, such as automatic scaling or no servers to patch. That trade-off is why AWS recommends, for large migrations, moving first with rehost, relocate or replatform, and modernizing afterwards.
+
+```concept-cards
+{
+  "title": "The 7 migration strategies",
+  "cards": [
+    {
+      "tag": "Not moved",
+      "name": "Retire",
+      "body": "Switch the application off. Nobody uses it, it has no business value left, or another system already does its job, so decommissioning it is cheaper than moving it.",
+      "cues": ["decommission", "no longer used", "shut down", "duplicate functionality"],
+      "not": "Retain, where the application is still needed but stays where it is."
+    },
+    {
+      "tag": "Not moved",
+      "name": "Retain",
+      "body": "Keep the application where it is, for now. Typical reasons: data residency or compliance, specialized hardware, a recent upgrade, or it simply isn't ready. It may be revisited later.",
+      "cues": ["keep on premises", "not ready to migrate", "revisit later", "recently upgraded"],
+      "not": "Retire, which ends the application for good."
+    },
+    {
+      "tag": "Moved as is",
+      "name": "Relocate",
+      "body": "Move a whole platform of servers, such as a VMware environment, to a cloud version of the same platform in one go, with no new hardware, no rewriting and no change to how it is operated.",
+      "cues": ["VMware", "hypervisor-level", "same platform in the cloud", "no change to operations"],
+      "not": "Rehost, which moves individual servers onto Amazon EC2."
+    },
+    {
+      "tag": "Moved as is",
+      "name": "Rehost",
+      "body": "Lift and shift: move servers to Amazon EC2 without changing the application. The fastest way to leave a data center at scale; optimizing comes after the move.",
+      "cues": ["lift and shift", "without changes", "as quickly as possible", "move servers as they are"],
+      "not": "Replatform, which makes a few changes on the way, such as a managed database."
+    },
+    {
+      "tag": "Moved, a few changes",
+      "name": "Replatform",
+      "body": "Lift and reshape: move the application and make a few optimizations without changing its core architecture, for example moving its database to Amazon RDS so AWS handles patching and backups.",
+      "cues": ["lift and reshape", "managed database", "a few optimizations", "keep the core architecture"],
+      "not": "Rehost, which changes nothing, and refactor, which changes the design."
+    },
+    {
+      "tag": "Rebuilt",
+      "name": "Refactor",
+      "body": "Re-architect: redesign the application to be cloud-native, for example splitting a monolith into microservices on serverless services. The most effort and cost, for the most agility and scale.",
+      "cues": ["re-architect", "cloud-native", "microservices", "serverless"],
+      "not": "Replatform, which changes the platform under the application, not its design."
+    },
+    {
+      "tag": "Replaced",
+      "name": "Repurchase",
+      "body": "Drop and shop: replace the application with a different product, usually software as a service (SaaS) or the vendor's newer cloud version. You move the data, not the code.",
+      "cues": ["drop and shop", "SaaS", "commercial product", "replace the license"],
+      "not": "Refactor, where you rebuild your own application instead of buying one."
+    }
+  ]
+}
+```
+
+**Rehost, replatform or refactor?** These three cause most of the mistakes, because all three move the application to AWS. Take one web shop: an application server and a MySQL database, each on its own machine. **Amazon RDS** is a managed database: AWS runs the server, the patches and the backups, and you keep the data and the queries. **Microservices** are small, independent pieces that together make up an application, and AWS Lambda runs code without any servers for you to manage. Lessons 20 and 23 cover these services properly.
+
+| | Rehost | Replatform | Refactor |
+| --- | --- | --- | --- |
+| Application server | Copied to Amazon EC2 as it is | Copied to Amazon EC2 as it is | Split into microservices on AWS Lambda |
+| Database | Copied to EC2 as it is | Moved to Amazon RDS | Redesigned, for example on Amazon DynamoDB |
+| Code changes | None | None, or a few | Many |
+| Effort | Least | A little more | Most |
+
+Ask what changed. Nothing: rehost. The platform under the code, such as a managed database, a newer operating system or containers: replatform. The design of the application itself: refactor. When part of an application moves unchanged and part changes, name the strategy by the biggest change.
