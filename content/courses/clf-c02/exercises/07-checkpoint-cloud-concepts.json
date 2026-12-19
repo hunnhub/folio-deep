@@ -1,0 +1,346 @@
+{
+  "title": "Checkpoint: Cloud Concepts",
+  "description": "Twenty new exam-style questions across all four Domain 1 task statements, sat in one go at the real exam's pace. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 28,
+  "timeLimitMinutes": 28,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, Content Domain 1: task statements 1.1 (benefits of the AWS Cloud), 1.2 (design principles), 1.3 (migration benefits and strategies) and 1.4 (cloud economics): https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html",
+    "CLF-C02 exam guide v1.3, in-scope services list: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "Overview of Amazon Web Services whitepaper, Six advantages of cloud computing, and Types of cloud computing (cloud, hybrid, on-premises): https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+    "AWS, What is cloud computing? (agility as easy access to a broad range of technologies, elasticity): https://aws.amazon.com/what-is-cloud-computing/",
+    "AWS, Types of Cloud Computing (IaaS, PaaS, SaaS and the deployment models): https://aws.amazon.com/types-of-cloud-computing/",
+    "AWS Well-Architected Framework: Definitions (scalability, elasticity, availability), the general design principles, and the pillar design principles (reliability: automatically recover from failure; security: maintain traceability; sustainability: anticipate and adopt new, more efficient hardware and software offerings): https://docs.aws.amazon.com/wellarchitected/latest/framework/",
+    "Availability and Beyond: Understanding and Improving the Resilience of Distributed Systems on AWS (fault tolerance), and Disaster Recovery of Workloads on AWS whitepapers",
+    "AWS Well-Architected Tool user guide (workload reviews, high and medium risk issues, milestones) and AWS Trusted Advisor documentation (automated account checks for cost and security)",
+    "An Overview of the AWS Cloud Adoption Framework whitepaper (perspectives) and the AWS Cloud Adoption Framework page (business outcomes): https://aws.amazon.com/cloud-adoption-framework/",
+    "AWS Prescriptive Guidance, Guide for AWS large migrations: About the migration strategies (replatform includes upgrading the operating system to the latest version): https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
+    "What is AWS Application Discovery Service? (Application Discovery Service User Guide), and AWS Database Migration Service FAQs (ongoing replication while the source stays operational; AWS SCT for heterogeneous migrations)",
+    "AWS Microsoft licensing page (license included and bring your own license on Amazon EC2): https://aws.amazon.com/windows/resources/licensing/",
+    "AWS Right Sizing page and AWS Compute Optimizer product page (over-provisioned instances): https://aws.amazon.com/aws-cost-management/aws-cost-optimization/right-sizing/",
+    "AWS CloudFormation User Guide (deleting a stack deletes the resources it created) and AWS Lambda product page (run code without managing servers)"
+  ],
+  "questions": [
+    {
+      "id": "q01-capacity-and-reach",
+      "type": "multi-choice",
+      "skill": "Task 1.1",
+      "title": "Unknown audience, fans worldwide",
+      "prompt": "A sports streaming startup will show its first season of matches next spring. It has no idea whether 20,000 or 2 million fans will subscribe, and fans in 30 countries must be able to watch with little delay. The startup owns no data centers. Which advantages of the AWS Cloud address these two concerns? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Benefit from massive economies of scale",
+          "feedback": "AWS's size lowers the price per unit, but cheap capacity still has to be sized somehow, and a low price does nothing for fans far away. Neither concern in the stem is about unit prices."
+        },
+        {
+          "id": "b",
+          "text": "Stop guessing capacity",
+          "feedback": "Correct. Not knowing whether 20,000 or 2 million fans will come is the capacity guess. On AWS the startup scales with the real audience instead of buying for a forecast."
+        },
+        {
+          "id": "c",
+          "text": "Trade fixed expense for variable expense",
+          "feedback": "Paying per use is a real benefit, but the stem names two other concerns: the unknown audience size and distant fans. Nothing in it is about upfront spending or the shape of the bill."
+        },
+        {
+          "id": "d",
+          "text": "Go global in minutes",
+          "feedback": "Correct. Fans in 30 countries watching with little delay is about distance and latency. AWS Regions around the world let the startup run close to them without building anything."
+        },
+        {
+          "id": "e",
+          "text": "Increase speed and agility",
+          "feedback": "Agility is about how quickly teams can get resources and try ideas. The concerns here are audience size and distance, not the speed of change."
+        }
+      ],
+      "correctOptionIds": ["b", "d"],
+      "explanation": "Uncertain demand points to stop guessing capacity, and users in many countries who need low latency point to go global in minutes. Economies of scale and variable expense are about money, and agility is about how fast you can change."
+    },
+    {
+      "id": "q02-scalability-only",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "Grow without a redesign",
+      "prompt": "A project management software company signs new business customers every month, and its number of users has doubled each year. Usage is steady through the day and never drops back. The architects require that the system can grow to handle ten times today's users without a redesign. Which characteristic are the architects asking for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Scalability",
+          "feedback": "Correct. Scalability is a system's ability to grow to accommodate an increase in demand. Steady, ever-growing usage that never needs to shrink calls for exactly that."
+        },
+        {
+          "id": "b",
+          "text": "Elasticity",
+          "feedback": "Elasticity also releases capacity, automatically, when demand falls. The stem says usage never drops back, and the requirement is only about growing."
+        },
+        {
+          "id": "c",
+          "text": "High availability",
+          "feedback": "High availability keeps a system running when a component fails. The requirement is about handling more users, not about surviving failures."
+        },
+        {
+          "id": "d",
+          "text": "Agility",
+          "feedback": "Agility is how quickly people can change things and experiment. The requirement is about how far the system itself can grow."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Scalability is the ability to grow. Elasticity adds the way back down, automatically, which matters only when demand also falls. When a stem talks only about growth, the answer is scalability."
+    },
+    {
+      "id": "q03-zone-failure-full-capacity",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "No slowdown when a zone fails",
+      "prompt": "An airline's booking system needs 6 servers at its busiest hour. The airline requires that bookings continue at full capacity, with no slowdown, even if an entire Availability Zone fails. Which design meets this requirement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run 3 servers in each of two Availability Zones behind a load balancer.",
+          "feedback": "This design is highly available: it survives a zone failure, but only 3 servers are left, half the capacity needed, so bookings slow down until replacements start."
+        },
+        {
+          "id": "b",
+          "text": "Run 1 large server in one Availability Zone, with nightly backups copied to another Region.",
+          "feedback": "A single server is a single point of failure. The backups support disaster recovery, which brings service back after an outage instead of avoiding one."
+        },
+        {
+          "id": "c",
+          "text": "Run 6 servers in each of two Availability Zones behind a load balancer.",
+          "feedback": "Correct. Either zone alone can carry the full load, so losing one still leaves 6 servers and customers notice nothing. That is fault tolerance, paid for with spare capacity that sits idle until something breaks."
+        },
+        {
+          "id": "d",
+          "text": "Run 6 servers in one Availability Zone with Amazon EC2 Auto Scaling.",
+          "feedback": "Auto Scaling matches capacity to demand, but every server is in the same zone. If that zone fails, all 6 servers fail with it."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Full capacity with no slowdown through a zone failure is fault tolerance: enough spare capacity already running in each zone to take over all the work. Splitting only the minimum across zones is high availability, which may degrade for a while."
+    },
+    {
+      "id": "q04-agility-managed-service",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "A one-week experiment",
+      "prompt": "A retailer wants to find out whether product recommendations would raise its online sales. Instead of hiring specialists and buying hardware, two developers build a test version in a week with a managed AWS machine learning service. The retailer plans to switch it off if sales do not rise within a month. Which benefit of the AWS Cloud does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Elasticity",
+          "feedback": "Elasticity is capacity following demand, up and down. Nothing in the scenario is about traffic rising or falling."
+        },
+        {
+          "id": "b",
+          "text": "Benefit from massive economies of scale",
+          "feedback": "Economies of scale lower AWS's unit prices. The point here is how quickly and cheaply the retailer can try an idea, not the price per unit."
+        },
+        {
+          "id": "c",
+          "text": "Fault tolerance",
+          "feedback": "Fault tolerance keeps full service when a component fails. The scenario is about testing a new idea."
+        },
+        {
+          "id": "d",
+          "text": "Agility",
+          "feedback": "Correct. AWS describes agility as easy access to a broad range of technologies so you can innovate faster. A managed service turns a long project into a cheap one-week experiment that can be thrown away."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Trying something new quickly, with technology the company could not easily build itself, and dropping it cheaply if it fails, is agility."
+    },
+    {
+      "id": "q05-least-overhead-small-code",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "Code that runs a few times an hour",
+      "prompt": "A company has written a small piece of code that creates a thumbnail whenever a customer uploads a photo. Uploads arrive a few times an hour, and none arrive at night. The company wants to run its code on AWS with the LEAST operational overhead: no servers or operating systems to manage. Which option meets these requirements?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run the code on an Amazon EC2 instance that the company configures and patches",
+          "feedback": "EC2 is infrastructure as a service: the operating system, its patches and the scaling are all the company's work. That is the most overhead of the AWS options."
+        },
+        {
+          "id": "b",
+          "text": "Run the code as an AWS Lambda function that runs only when a photo is uploaded",
+          "feedback": "Correct. Lambda runs code with no servers or operating systems for the company to manage, and only when an upload arrives. For a small piece of the company's own code, nothing sits higher on the stack."
+        },
+        {
+          "id": "c",
+          "text": "Deploy the code with AWS Elastic Beanstalk",
+          "feedback": "Beanstalk takes the operating system off the company's hands, but it still runs EC2 instances in the company's account around the clock, which the company sizes and configures. Lambda leaves less to manage."
+        },
+        {
+          "id": "d",
+          "text": "Subscribe to a software as a service (SaaS) photo editing product",
+          "feedback": "SaaS is the least work in general, but the company wants to run the code it wrote. A SaaS product would be someone else's software."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Least operational overhead points to the option highest up the stack that still meets the requirement. Keeping its own code rules out SaaS, and of the rest, Lambda leaves no servers to manage."
+    },
+    {
+      "id": "q06-cloud-deployment-goals",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "Three goals for IT",
+      "prompt": "A company's board sets three goals for IT: stop buying hardware up front, stop guessing how much capacity to buy, and stop running a data center at all. Which deployment model meets all three goals?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hybrid deployment, connected to AWS with AWS Direct Connect",
+          "feedback": "Hybrid keeps part of the systems in the company's own data center, so the company still runs one and still buys hardware for that part."
+        },
+        {
+          "id": "b",
+          "text": "On-premises deployment with virtualization, sometimes called a private cloud",
+          "feedback": "A private cloud hands out virtual machines on request, but the company still buys the hardware up front, guesses its capacity and runs the building. AWS notes it gives few of the cloud's benefits."
+        },
+        {
+          "id": "c",
+          "text": "Hybrid deployment with AWS Outposts racks in the company's data center",
+          "feedback": "Outposts hardware belongs to AWS, but it sits in the company's building, which still needs space, power and network from the company. The data center stays."
+        },
+        {
+          "id": "d",
+          "text": "Cloud deployment",
+          "feedback": "Correct. Every part of the application runs in AWS, so there is no hardware to buy, capacity follows demand, and there is no data center to run. It is the model that gets all of the cloud's advantages."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "A cloud deployment runs everything in the cloud and gets every advantage. Hybrid keeps a data center for part of the work, and a private cloud is on premises with virtualization added, so it keeps the upfront purchases and the capacity guess."
+    },
+    {
+      "id": "q07-automatic-recovery",
+      "type": "single-choice",
+      "skill": "Task 1.2",
+      "title": "Replaced without waking anyone",
+      "prompt": "A company's web application runs on several Amazon EC2 instances. The company configures health checks so that any instance that stops responding is replaced automatically, without waiting for an engineer, so that customers can keep placing orders when an instance fails. Which pillar of the AWS Well-Architected Framework does this design MOST directly support?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reliability",
+          "feedback": "Correct. Automatically recover from failure is a reliability design principle. The workload heals itself and keeps doing its job when a component fails."
+        },
+        {
+          "id": "b",
+          "text": "Operational excellence",
+          "feedback": "Tempting, because the fix is automated. But operational excellence is how people and processes run and improve the workload. The goal here is the workload itself recovering so it keeps serving customers."
+        },
+        {
+          "id": "c",
+          "text": "Performance efficiency",
+          "feedback": "Performance efficiency is about using the right resources to stay fast. Replacing a failed instance restores service; it does not make the application faster."
+        },
+        {
+          "id": "d",
+          "text": "Cost optimization",
+          "feedback": "Nothing in the design is about spending. Replacing failed instances keeps the same capacity and the same bill."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "When the goal is that the workload keeps working through a failure, the pillar is reliability, even when automation does the work. Operational excellence is about the people and processes that run the workload."
+    },
+    {
+      "id": "q08-traceability",
+      "type": "single-choice",
+      "skill": "Task 1.2",
+      "title": "Who changed what",
+      "prompt": "After a former contractor's access key was used to change several resources, a company wants every action on its AWS resources recorded with who did it and when, and an alert whenever a security setting changes. Which pillar of the AWS Well-Architected Framework does this requirement belong to?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Operational excellence",
+          "feedback": "Operational excellence watches how a workload behaves so the team can run it well. Recording who did what, and alerting on security setting changes, is traceability, a principle of another pillar."
+        },
+        {
+          "id": "b",
+          "text": "Reliability",
+          "feedback": "Reliability is about the workload surviving and recovering from failures. Knowing who made a change is about accountability and protection."
+        },
+        {
+          "id": "c",
+          "text": "Security",
+          "feedback": "Correct. Maintain traceability is a security design principle: monitor, alert on and audit actions and changes, so every change can be tied to a person."
+        },
+        {
+          "id": "d",
+          "text": "Performance efficiency",
+          "feedback": "Performance efficiency is about choosing resources to stay fast. Recording actions changes neither the resources nor the speed."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Recording who did what and alerting on security changes is traceability, a design principle of the security pillar (older versions of the framework call it enable traceability)."
+    },
+    {
+      "id": "q09-efficient-hardware",
+      "type": "single-choice",
+      "skill": "Task 1.2",
+      "title": "Newer chips, less energy",
+      "prompt": "A company runs large nightly data processing jobs on AWS. To meet a company-wide target for cutting its energy use, the team moves the jobs to a newer instance type that uses less energy for the same work. The jobs finish in the same time as before, and the monthly bill stays about the same. Which pillar of the AWS Well-Architected Framework does this change support?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cost optimization",
+          "feedback": "The bill stays about the same, so the change is not about spending. Less energy for the same work belongs to another pillar."
+        },
+        {
+          "id": "b",
+          "text": "Sustainability",
+          "feedback": "Correct. Anticipate and adopt new, more efficient hardware and software offerings is a sustainability design principle. The stated goal is less energy for the same work."
+        },
+        {
+          "id": "c",
+          "text": "Performance efficiency",
+          "feedback": "Performance efficiency also involves choosing instance types, but its goal is meeting performance requirements. The jobs run no faster, and the stated goal is energy."
+        },
+        {
+          "id": "d",
+          "text": "Reliability",
+          "feedback": "Nothing in the change is about surviving or recovering from failures."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "When the stated goal is energy or environmental impact, the pillar is sustainability, even if the action involves choosing instance types or could also affect cost."
+    },
+    {
+      "id": "q10-review-and-checks",
+      "type": "multi-choice",
+      "skill": "Task 1.2",
+      "title": "A design review and account checks",
+      "prompt": "A company wants two things on AWS. Its architects want to review the design of a new claims application against AWS best practices, pillar by pillar, and save milestones as they fix the risks they find. Its operations team wants automated checks across the whole AWS account that flag idle resources and security settings left open. Which AWS services meet these needs? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Well-Architected Tool",
+          "feedback": "Correct. It walks a team through the framework's questions for one workload, lists high and medium risk issues with an improvement plan, and saves milestones to track progress."
+        },
+        {
+          "id": "b",
+          "text": "AWS Compute Optimizer",
+          "feedback": "Compute Optimizer recommends instance sizes from usage data. It does not check security settings or review a workload's design."
+        },
+        {
+          "id": "c",
+          "text": "AWS Cloud Adoption Framework (AWS CAF)",
+          "feedback": "The CAF is guidance for preparing an organization to adopt the cloud. It is not a service, and it neither reviews one application nor checks an account."
+        },
+        {
+          "id": "d",
+          "text": "AWS Trusted Advisor",
+          "feedback": "Correct. Trusted Advisor runs automated checks across the account and flags specific problems, such as underused resources and open security settings, with no questions to answer."
+        },
+        {
+          "id": "e",
+          "text": "Migration Evaluator",
+          "feedback": "Migration Evaluator builds a business case for moving on-premises servers to AWS. It does neither a design review nor account checks."
+        }
+      ],
+      "correctOptionIds": ["a", "d"],
+      "explanation": "A guided review of one workload against the six pillars is the Well-Architected Tool. Automated checks across the whole account are Trusted Advisor."
+    }
+  ]
+}
