@@ -110,3 +110,20 @@ A few principles sit where you would not expect them, and the exam uses exactly 
 - Use managed services appears in three pillars. The stated goal picks one: less to operate is operational excellence, specialist technology delivered as a service is performance efficiency, lower cost is cost optimization.
 - Go global in minutes (now "deploy workloads closer to your customers") is performance efficiency, because the point is lower latency.
 - Maximize utilization is sustainability: one server at 60% busy uses less energy than two at 30%.
+
+## Telling look-alike pillars apart
+
+Most pillar questions are easy until two pillars both fit. Usually the action in the scenario serves several pillars at once, and the goal decides. These are the three pairs the exam leans on.
+
+![Three scenarios, each split into two pillars by its goal. Traffic triples on launch day: staying up and recovering is reliability, staying fast for the resources used is performance efficiency. Idle servers switched off: for a smaller bill it is cost optimization, for less energy it is sustainability. A failure at 3 a.m.: how people detect, respond and learn is operational excellence, how the system heals itself is reliability.](/learn/clf-c02/05-pillar-pairs.svg)
+
+**Reliability or performance efficiency?** Both come up when traffic grows. Reliability asks whether the workload keeps doing its job and recovers when something breaks: no single point of failure, automatic recovery, tested backups. Performance efficiency asks whether it stays fast for the resources it uses: the right instance type, caching, serving users from nearby. Failure, outage, recovery or availability in the stem means reliability. Latency, speed or choosing a resource type means performance efficiency. Lesson 03 explains high availability, fault tolerance and elasticity, the concepts the reliability pillar builds on.
+
+**Cost optimization or sustainability?** Switching off idle servers or picking a smaller one saves money and energy at the same time, so read the goal. A lower bill, paying only for use, or charging costs back to teams is cost optimization. Environmental impact, energy, emissions or fewer resources per transaction is sustainability. A pricing discount is pure cost optimization: the servers run, and draw power, exactly as before. Lesson 04 covers the economics behind the bill; here cost optimization is a set of design principles.
+
+**Operational excellence or reliability?** Both care about failure. Operational excellence is people and process: how the team deploys, watches, responds and learns, with runbooks, small reversible changes and lessons shared after each incident. Reliability is the system: how the workload itself survives and recovers. "Engineers follow a runbook" is operational excellence; "the application keeps running when a server fails" is reliability.
+
+Security is rarely confused, because its trigger words are distinctive: least privilege, encryption, traceability. The security services themselves come in lessons 10 to 16; for this exam objective, its principles are enough.
+
+> [!TIP]
+> When two pillars fit, find the phrase that states what the company wants. "To reduce costs" and "to reduce its environmental impact" can describe the same action, and they have different answers.
