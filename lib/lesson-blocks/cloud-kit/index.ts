@@ -7,6 +7,7 @@ import { groupQuestionDecks } from "./deck";
 import { definitionBlock } from "./definition";
 import { examBlueprint } from "./exam-blueprint";
 import { examQuestion } from "./exam-question";
+import { scene } from "./scene";
 
 /**
  * The cloud kit: the blocks the CLF-C02 guide is built from, each written as
@@ -17,6 +18,7 @@ import { examQuestion } from "./exam-question";
  *   ```concept-cards   a set of named ideas with their exam trigger words
  *   ```definition      a definition taken apart, phrase by phrase
  *   ```exam-blueprint  the shape of the exam: questions, time, domains
+ *   ```scene           drawn artwork with a small cast, picked by name
  *
  * Two or more exam-style questions in a row become a deck (deck.ts): one
  * card at a time, unlocked by answering, with a score card at the end.
@@ -34,6 +36,7 @@ const BUILDERS = {
   "concept-cards": conceptCards,
   definition: definitionBlock,
   "exam-blueprint": examBlueprint,
+  scene,
 } satisfies Record<string, Builder>;
 
 type CloudKind = keyof typeof BUILDERS;
