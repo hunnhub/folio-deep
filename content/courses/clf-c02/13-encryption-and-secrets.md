@@ -60,3 +60,18 @@ Many services now encrypt at rest without being asked, but not all of them, and 
 | Amazon DynamoDB | Yes, always, with an AWS owned key | An AWS managed or customer managed key instead |
 | Amazon EBS | Only after you turn on encryption by default, a setting per Region | Turning it on, and which KMS key: `aws/ebs` or your own |
 | Amazon RDS | Only if you choose encryption when you create the database | Choosing it at creation; an unencrypted database needs an encrypted copy |
+
+## AWS CloudHSM: a key vault of your own
+
+KMS is one service that AWS runs for all its customers, which suits most companies. Some cannot accept that: a bank's regulator or a payment network's rules may require keys to live in a hardware security module that the company alone controls, with no other customer on the device.
+
+**AWS CloudHSM** gives you dedicated HSMs in the AWS Cloud. Each HSM is single-tenant, and it appears as a network resource inside your own VPC, the private network inside AWS that [lesson 02](/learn/clf-c02/02-service-and-deployment-models) introduced. You create the users on the HSM and the keys in it, outside IAM. AWS provisions the hardware, manages its firmware and takes encrypted backups, but AWS states that no AWS personnel have access to your keys, and that it has no way to recover them if you lose your credentials.
+
+![AWS KMS and AWS CloudHSM side by side. Left, AWS KMS, a managed key service: one HSM fleet run by AWS holds the keys of many customers, yours among them; it is shared, you manage keys and key policies, AWS runs the HSMs and their uptime, it works with S3, EBS, RDS and more, and it bills per key and per request. Right, AWS CloudHSM: two HSMs inside your VPC, in two zones, holding only your keys; it is single-tenant and dedicated, you manage the HSM users and keys, AWS runs the hardware and backups, it works with your own apps, and it bills per HSM per hour. At the bottom: both keep keys in HSMs validated at FIPS Level 3, so tell them apart by tenancy and by who manages the HSM.](/learn/clf-c02/13-kms-vs-cloudhsm.svg)
+
+On the left, AWS runs everything except your keys and their policies, and S3, EBS and RDS use those keys straight from their settings. On the right the hardware is yours alone, and control comes with work: you manage the HSM's users and keys, and you add HSMs in more than one Availability Zone so that one failure doesn't take your keys offline. Applications reach the HSM through standard interfaces such as PKCS #11, the same ones an on-premises HSM offers, so applications moving from a data center need few changes. KMS bills per key and per request, CloudHSM an hourly fee for each HSM.
+
+So the rule is KMS, unless the scenario demands dedicated hardware: "dedicated", "single-tenant" and "the company manages the HSM" point to CloudHSM, and every other key requirement points to KMS, which does the same job with far less to run.
+
+> [!WARNING]
+> Older prep material separates the two by a number, KMS at FIPS 140-2 Level 2 and CloudHSM at Level 3, and it is out of date. AWS's pages now give the KMS HSMs FIPS 140-3 Security Level 3, and CloudHSM's HSMs FIPS 140-2 or 140-3 Level 3, depending on the HSM type. A level alone no longer tells them apart; tenancy does. If an older question offers "FIPS 140-2 Level 3" as its only clue, it was written with CloudHSM in mind.
