@@ -13,7 +13,7 @@ import "../../tokenizer-evaluation.css";
 import "../../visual-kit.css";
 import "../../cloud-kit.css";
 import { renderMarkdown, collectHeadings } from "@/lib/markdown";
-import { exerciseHref, getLessonExerciseSummary } from "@/lib/exercises";
+import { exerciseHref, getLessonExerciseSummary, readExamRoom } from "@/lib/exercises";
 import { guides } from "@/lib/site";
 import {
   breadcrumbSchema,
@@ -129,6 +129,9 @@ export default async function LessonPage({ params }: Props) {
 
   const hasVisualKit = usesVisualKit(current.content);
   const hasCloudKit = usesCloudKit(current.content);
+  // Guides run as exam prep keep a mistake bank and a readiness meter.
+  const hasMistakeBank = Boolean(readExamRoom(course));
+  const reviewHref = hasMistakeBank ? `/learn/${course}/review` : null;
 
   const lessonMeta = {
     index,
@@ -149,6 +152,7 @@ export default async function LessonPage({ params }: Props) {
       headings={headings}
       exercise={sidebarExercise}
       topicsHref={topicsHref}
+      reviewHref={reviewHref}
       current={lessonMeta}
     />
   );
@@ -175,6 +179,7 @@ export default async function LessonPage({ params }: Props) {
           lessonCount={data.lessonCount}
           exercise={sidebarExercise}
           topicsHref={topicsHref}
+          reviewHref={reviewHref}
           current={lessonMeta}
           variant="drawer"
         />
@@ -225,7 +230,11 @@ export default async function LessonPage({ params }: Props) {
             ) : null}
             {hasAgentConceptLab ? <AgentConceptLabEnhancer /> : null}
             {hasVisualKit ? <VisualKitEnhancer /> : null}
-            {hasCloudKit ? <CloudKitEnhancer /> : null}
+            {hasCloudKit ? (
+              <CloudKitEnhancer
+                bank={hasMistakeBank ? { course, lesson: current.slug } : null}
+              />
+            ) : null}
             <PronunciationPracticeEnhancer glossary={exercise?.glossary ?? []} />
             <ArticleHighlighter storageKey={`learn/${course}/${lesson}`} />
 
