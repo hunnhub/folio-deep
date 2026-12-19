@@ -58,11 +58,17 @@ function SecondaryLabel({ label }: { label: string }) {
  * The panel sits at z-65: above the course drawer (z-61) so it wins if both
  * are open, below the search palette (z-70) so Ctrl+K still covers everything.
  */
+const hiddenFrom = {
+  sm: "sm:hidden",
+  lg: "lg:hidden",
+} as const;
+
 export function MobileNav({
   heading,
   items,
   secondary,
   labels = { open: "Open menu", close: "Close menu" },
+  hideFrom = "sm",
 }: {
   /** Label shown at the top of the panel, e.g. "Menu" or "Deepak Guides". */
   heading: string;
@@ -71,6 +77,8 @@ export function MobileNav({
   secondary?: { label: string; items: readonly MobileNavItem[] };
   /** Accessible names for the open and close buttons. */
   labels?: { open: string; close: string };
+  /** The breakpoint where the header's inline links take over. */
+  hideFrom?: keyof typeof hiddenFrom;
 }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -154,14 +162,14 @@ export function MobileNav({
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label={labels.open}
-        className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:text-ink sm:hidden"
+        className={`grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-ink focus-visible:text-ink ${hiddenFrom[hideFrom]}`}
       >
         <MenuIcon className="h-4 w-4" />
       </button>
 
       {/* `contents`: see the note in course-nav-drawer. Both children are
           position:fixed, so this wrapper should never take part in layout. */}
-      <div className="contents sm:hidden" aria-hidden={!open}>
+      <div className={`contents ${hiddenFrom[hideFrom]}`} aria-hidden={!open}>
         {/* Backdrop */}
         <div
           onClick={() => setOpen(false)}

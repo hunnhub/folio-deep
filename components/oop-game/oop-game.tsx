@@ -17,6 +17,9 @@ import s from "./oop-game.module.css";
 const TownMission = dynamic(() => import("./town-mission").then((module) => module.TownMission), {
   loading: () => <div className={s.travel} role="status">Opening the workshop…</div>,
 });
+const QuarterMission = dynamic(() => import("./quarter-mission").then((module) => module.QuarterMission), {
+  loading: () => <div className={s.travel} role="status">Arriving in Festival Quarter…</div>,
+});
 
 const STORAGE_KEY = "object-grove:progress:v1";
 const PROGRESS_EVENT = "object-grove:progress";
@@ -72,6 +75,7 @@ export function OopGame() {
   const [levelIndex, setLevelIndex] = useState(0);
   const [view, setView] = useState<"map" | "mission">("map");
   const [missionIndex, setMissionIndex] = useState(0);
+  const [mapFocusIndex, setMapFocusIndex] = useState<number | undefined>();
   const [commands, setCommands] = useState<Command[]>([]);
   const [selectedRef, setSelectedRef] = useState<ReferenceName>("pip");
   const [result, setResult] = useState<ProgramResult | null>(null);
@@ -187,6 +191,7 @@ export function OopGame() {
     enableAudio("tap");
     setPlaying(false);
     setMissionIndex(index);
+    setMapFocusIndex(index);
     setView("mission");
     const next = MISSIONS[index];
     setLevelIndex(next.kind === "robot" ? next.levelIndex : 0);
@@ -216,13 +221,14 @@ export function OopGame() {
               ? <Link href="/learn/oop-java" className={s.exit} aria-label="Exit game and return to the OOP guide" title="Return to the OOP guide"><span aria-hidden="true">←</span><span>Exit</span></Link>
               : <button className={s.exit} onClick={openMap} aria-label="Return to adventure map" title="Adventure map"><span aria-hidden="true">←</span><span>Map</span></button>}
             <span className={s.brandBot} aria-hidden="true"><RobotPortrait color="gold" size={37} /></span>
-            <div><h1 className={s.title}>Object <span>Grove.</span></h1><p className={s.brandNote}>{view === "map" ? "Your OOP adventure, from garden to town." : `Mission ${mission.number} · ${mission.concept}`}</p></div>
+            <div><h1 className={s.title}>Object <span>Grove.</span></h1><p className={s.brandNote}>{view === "map" ? "An OOP adventure across two worlds." : `Mission ${mission.number} · ${mission.concept}`}</p></div>
           </div>
           <GameControls gameRef={gameRef} soundOn={soundOn} musicOn={musicOn} motionOff={motionOff} onSound={toggleSound} onMusic={toggleMusic} onMotion={() => setMotionOff(!motionOff)} />
         </header>
 
-        {view === "map" ? <AdventureMap missions={MISSIONS} completed={completed} onSelect={chooseMission} onSound={() => enableAudio("tap")} motionOff={motionOff} />
+        {view === "map" ? <AdventureMap missions={MISSIONS} completed={completed} initialMissionIndex={mapFocusIndex} onSelect={chooseMission} onSound={() => enableAudio("tap")} motionOff={motionOff} />
           : mission.kind === "town" ? <TownMission key={mission.id} missionId={mission.townId} onComplete={recordCompletion} onSound={playSound} onInteraction={() => enableAudio()} onMap={openMap} onNext={missionIndex < MISSIONS.length - 1 ? () => chooseMission(missionIndex + 1) : undefined} motionOff={motionOff} />
+          : mission.kind === "quarter" ? <QuarterMission key={mission.id} missionId={mission.quarterId} onComplete={recordCompletion} onSound={playSound} onInteraction={() => enableAudio()} onMap={openMap} onNext={missionIndex < MISSIONS.length - 1 ? () => chooseMission(missionIndex + 1) : undefined} motionOff={motionOff} />
           : <div className={s.workspace}>
           <div className={s.adventure}>
             <section className={s.world} ref={boardRef} aria-label="Garden game board">

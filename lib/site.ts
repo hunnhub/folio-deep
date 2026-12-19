@@ -31,11 +31,11 @@ export const site = {
 
   /** A short, specific line that sits under the name. Not marketing copy. */
   tagline:
-    "Software engineer in Siegen, Germany, building full-stack products and AI systems.",
+    "Software engineer in Siegen, Germany, who learns how things work before building with them.",
 
   /** Used for meta descriptions and the home intro. Written, not generated-sounding. */
   description:
-    "Deepak Kumar Khatri (Deepak Khatri) is a software engineer in Siegen, Germany, building full-stack web and AI systems. M.Sc. Computer Science at the University of Siegen.",
+    "Deepak Kumar Khatri (Deepak Khatri) is a software engineer in Siegen, Germany, who builds software end to end: interfaces, services, data and AI. M.Sc. Computer Science at the University of Siegen.",
 
   /** Default social card language. German pages use `de_DE`; see lib/i18n. */
   locale: "en_US",
@@ -50,12 +50,6 @@ export const site = {
     jobTitle: "Software Engineer",
     github: "DeepakKumarKhatri",
   },
-
-  /** Always-public navigation. Gated sections are added by lib/navigation. */
-  nav: [
-    { href: "/writing", label: "Writing" },
-    { href: "/about", label: "About" },
-  ] as const,
 
   /** External links surfaced in the footer and About page. */
   social: [

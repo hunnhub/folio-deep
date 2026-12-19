@@ -12,8 +12,15 @@ const defaultLabels = {
 
 export function ThemeToggle({
   labels = defaultLabels,
+  animate = false,
 }: {
   labels?: typeof defaultLabels;
+  /**
+   * Spread the new theme out from the button as a circle (a view
+   * transition) instead of switching in place. The portfolio opts in; its
+   * stylesheet holds the animation (app/folio.css, "Theme change").
+   */
+  animate?: boolean;
 }) {
   const theme = useSyncExternalStore(
     subscribeTheme,
@@ -21,14 +28,44 @@ export function ThemeToggle({
     getServerThemeSnapshot
   );
 
-  function toggle() {
+  function toggle(event: React.MouseEvent<HTMLButtonElement>) {
     const next: Theme = theme === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      /* storage may be unavailable; the attribute still applies for the session */
+    const apply = () => {
+      document.documentElement.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        /* storage may be unavailable; the attribute still applies for the session */
+      }
+    };
+
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!animate || calm || typeof document.startViewTransition !== "function") {
+      apply();
+      return;
     }
+
+    // Grow from the button to the farthest corner of the screen.
+    const root = document.documentElement;
+    const box = event.currentTarget.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const reach = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+    root.style.setProperty("--vt-x", `${x}px`);
+    root.style.setProperty("--vt-y", `${y}px`);
+    root.style.setProperty("--vt-r", `${Math.ceil(reach)}px`);
+    root.dataset.vt = "theme";
+
+    const transition = document.startViewTransition(apply);
+    transition.ready.catch(() => {});
+    transition.finished
+      .catch(() => {})
+      .finally(() => {
+        delete root.dataset.vt;
+      });
   }
 
   const isDark = theme === "dark";

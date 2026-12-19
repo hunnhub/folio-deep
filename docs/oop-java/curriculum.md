@@ -664,7 +664,7 @@ The stack-and-heap picture that every later lesson builds on.
 
 ### Part 11 · Low-level design interviews
 
-Each case study adds one new design pressure, and every one uses the same layout. The class diagram builds up step by step, a sequence or state view covers the key flow, the full solution is a single runnable Java file (≤ 250 lines), and it ends with "what the interviewer asks next" and how the design absorbs it.
+Each case study adds one new design pressure, and every one uses the same layout. The class diagram builds up step by step, a sequence or state view covers the key flow, the full solution is one runnable program with a tab per main type (≤ 250 lines in all), and it ends with "what the interviewer asks next" and how the design absorbs it.
 
 #### 61 · The LLD interview, step by step
 `61-the-lld-interview` · **Core** · 15 min · timeline table + class diagram (stepped)

@@ -7,6 +7,11 @@ const markdownAcceptHeader = {
 };
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // React's <ViewTransition> for page changes in the portfolio
+    // (components/folio/route-transition.tsx).
+    viewTransition: true,
+  },
   async headers() {
     return [
       {

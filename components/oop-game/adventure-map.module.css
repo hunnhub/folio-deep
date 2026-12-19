@@ -23,6 +23,17 @@
 .worldNumber { display: inline-block; color: #c6dab1; font-size: 9px; letter-spacing: 3px; font-weight: 800; }
 .mapHeading h2 { margin: 8px 0 5px; color: #f5f1d8; font-size: clamp(19px, 1.8vw, 27px); font-weight: 750; letter-spacing: -.8px; line-height: 1.15; }
 .mapHeading p { margin: 0; color: #a8c1b6; font-size: 11px; line-height: 1.5; }
+.world[data-world="2"] { background: radial-gradient(ellipse at 45% 50%, #50645c 0%, #29444d 65%, #243b46 100%); border-color: #667969; }
+.worldSwitcher { position: absolute; z-index: 4; top: 24px; right: 25px; display: flex; gap: 7px; }
+.worldButton { display: flex; align-items: center; gap: 8px; min-height: 47px; padding: 8px 11px; border: 1px solid #57756b; border-radius: 10px; color: #b5ccba; background: #1b3e46e8; cursor: pointer; text-align: left; font-family: inherit; transition: background 150ms, border-color 150ms; }
+.worldButton:hover { background: #31564e; border-color: #9bb493; }
+.worldButton[aria-pressed="true"] { border-color: #c9ca99; color: #f4edc9; background: #4b6856f2; box-shadow: 0 2px 0 #152f3540; }
+.worldButton:focus-visible { outline: 3px solid #f8e6a7; outline-offset: 4px; }
+.worldButtonNumber { display: grid; place-items: center; width: 24px; height: 27px; border: 1px solid #a2b39466; border-radius: 6px; color: #dddfa9; font: 750 10px ui-monospace, monospace; }
+.worldButtonName { display: block; font-size: 10px; font-weight: 750; line-height: 1.3; }
+.worldButtonName small { display: block; margin-top: 3px; color: #a6beaa; font-size: 8px; font-weight: 500; }
+.worldButton[aria-pressed="true"] small { color: #d1d9b6; }
+.worldButton svg { width: 13px; height: 13px; color: #d3e5aa; }
 .mapCanvas { position: relative; width: min(100%, 150cqh); aspect-ratio: 3 / 2; flex-shrink: 0; }
 .landscape, .mobileLandscape { display: block; width: 100%; height: 100%; overflow: visible; }
 .mobileLandscape { display: none; }
@@ -92,6 +103,9 @@
 .postcard[data-area="town"] { background: #668d91; border-color: #8eab9e; }
 .postcard[data-area="town"]::before { background: #83a59b; }
 .postcard[data-area="town"]::after { background: #a3b89b; }
+.postcard[data-area="quarter"] { background: #aa806e; border-color: #ba9a7f; }
+.postcard[data-area="quarter"]::before { background: #bda17c; }
+.postcard[data-area="quarter"]::after { background: #c3b18a; }
 .postcard > span { position: relative; z-index: 1; font-size: 11px; font-weight: 750; letter-spacing: .5px; }
 .missionEmblem { z-index: 1; display: grid; place-items: center; width: 65px; height: 65px; border: 1px solid #e4e7b78c; border-radius: 18px; color: #fff0bd; background: #365f594d; transform: rotate(-5deg); box-shadow: 3px 3px 0 #355d4f20; }
 .missionEmblem svg { width: 37px; height: 37px; transform: rotate(5deg); }
@@ -121,6 +135,7 @@
 @keyframes copyArrival { from { opacity: .4; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 @media (min-width: 1000px) and (max-height: 790px) {
   .mapHeading { top: 18px; left: 22px; }
+  .worldSwitcher { top: 18px; right: 22px; }
   .mapHeading h2 { font-size: 21px; }
   .world { min-height: 0; }
   .postcard { height: 105px; gap: 6px; }
@@ -137,6 +152,10 @@
   .root { grid-template-columns: minmax(0, 1fr) 245px; gap: 12px; }
   .mapHeading h2 { font-size: 20px; }
   .mapHeading p { max-width: 160px; font-size: 10px; }
+  .worldSwitcher { right: 17px; gap: 5px; }
+  .worldButton { gap: 6px; padding: 7px 8px; }
+  .worldButtonName { font-size: 9px; }
+  .worldButtonNumber { width: 20px; height: 25px; font-size: 9px; }
   .node { width: 33px; height: 33px; font-size: 11px; }
   .node svg { width: 19px; height: 19px; }
   .placeName { top: 40px; font-size: 8px; padding: 4px 6px; }
@@ -154,6 +173,11 @@
   .mapHeading h2 { margin-top: 7px; font-size: 23px; }
   .mapHeading p { max-width: none; font-size: 11px; }
   .worldNumber { font-size: 8px; letter-spacing: 2.5px; }
+  .worldSwitcher { position: relative; top: auto; right: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 20px 0; }
+  .worldButton { min-width: 0; min-height: 47px; gap: 8px; padding: 8px 10px; }
+  .worldButtonName { font-size: 10px; }
+  .worldButtonNumber { width: 23px; height: 27px; flex-shrink: 0; font-size: 10px; }
+  .worldButton svg { margin-left: auto; }
   .stop { left: var(--mx); top: var(--my); }
   .node { width: 36px; height: 36px; font-size: 12px; }
   .placeName { top: 42px; max-width: 100px; padding: 4px 7px; font-size: 9px; }
@@ -183,6 +207,10 @@
   .mapHeading h2 { font-size: 20px; }
   .mapHeading p { font-size: 10px; }
   .mapHeading { padding: 16px 18px 0; }
+  .worldSwitcher { margin: 12px 17px 0; gap: 6px; }
+  .worldButton { padding: 7px 8px; gap: 6px; }
+  .worldButtonName { font-size: 9px; }
+  .worldButtonNumber { width: 20px; height: 25px; font-size: 9px; }
   .node { width: 32px; height: 32px; font-size: 11px; }
   .placeName { top: 38px; font-size: 8px; }
   .traveler { right: 33px; }

@@ -1,5 +1,5 @@
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
+import "./folio.css";
+import { FolioShell } from "@/components/folio/folio-shell";
 import { NotFoundView } from "@/components/views/not-found-view";
 
 /**
@@ -10,12 +10,8 @@ import { NotFoundView } from "@/components/views/not-found-view";
  */
 export default function NotFound() {
   return (
-    <>
-      <SiteHeader />
-      <main id="main" className="flex-1">
-        <NotFoundView locale="en" />
-      </main>
-      <SiteFooter />
-    </>
+    <FolioShell>
+      <NotFoundView locale="en" />
+    </FolioShell>
   );
 }

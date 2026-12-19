@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { getAllPosts, getPostsByTag, type PostMeta } from "@/lib/posts";
 import { getYear } from "@/lib/format";
 import { localizePath, type Locale } from "@/lib/i18n/config";
@@ -17,34 +18,45 @@ function groupByYear(posts: PostMeta[]): [number, PostMeta[]][] {
   return [...groups.entries()].sort((a, b) => b[0] - a[0]);
 }
 
+/** The top of both lists: what it is, then one line about it. */
+function ListHead({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <header className="grid gap-6 pb-[clamp(2.5rem,5vw,4.5rem)] pt-[clamp(3rem,7vw,6.5rem)]">
+      <h1 className="text-[clamp(3rem,8vw,7rem)] font-semibold leading-[0.95] !tracking-[-0.045em]">
+        {title}
+      </h1>
+      {children}
+    </header>
+  );
+}
+
 export function WritingView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).writing;
   const posts = getAllPosts();
   const years = groupByYear(posts);
 
   return (
-    <div className="mx-auto max-w-5xl px-6">
-      <header className="border-b border-line py-16 sm:py-20">
-        <h1 className="font-display text-5xl font-medium tracking-tight">
-          {t.title}
-        </h1>
-        <p className="mt-4 max-w-2xl font-serif text-lg leading-relaxed text-muted">
+    <div className="folio-wrap">
+      <ListHead title={t.title}>
+        <p className="f-prose">
           {countEssays(posts.length, locale)}, {t.intro}
         </p>
-        <EnglishNote text={t.inEnglish} className="mt-5" />
-      </header>
+        <EnglishNote text={t.inEnglish} />
+      </ListHead>
 
-      <div className="py-10">
+      <div className="grid gap-16 pb-[clamp(4rem,9vw,8rem)]">
         {years.map(([year, yearPosts]) => (
-          <section key={year} className="pt-12 first:pt-2">
-            <div className="mb-3 flex items-baseline gap-3">
-              <h2 className="font-display text-3xl font-medium text-ink">
-                {year}
-              </h2>
-              <span className="label">
-                {countEssays(yearPosts.length, locale)}
-              </span>
-            </div>
+          <section
+            key={year}
+            aria-labelledby={`year-${year}`}
+            className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,10fr)] lg:gap-10"
+          >
+            <h2
+              id={`year-${year}`}
+              className="text-2xl font-semibold lg:sticky lg:top-24 lg:self-start lg:pt-7"
+            >
+              {year}
+            </h2>
             <PostList posts={yearPosts} locale={locale} />
           </section>
         ))}
@@ -69,23 +81,17 @@ export function TagView({
   const posts = getPostsByTag(tag);
 
   return (
-    <div className="mx-auto max-w-5xl px-6">
-      <header className="border-b border-line py-16 sm:py-20">
-        <Link
-          href={localizePath("/writing", locale)}
-          className="label inline-flex items-center gap-1.5 transition-colors hover:text-ink"
-        >
-          <span aria-hidden>←</span> {t.allWriting}
-        </Link>
-        <h1 className="mt-6 font-display text-4xl font-medium tracking-tight sm:text-5xl">
-          <span className="text-faint">#</span> {tag}
-        </h1>
-        <p className="mt-4 font-serif text-lg text-muted">
+    <div className="folio-wrap">
+      <ListHead title={tag}>
+        <p className="f-prose">
           {countEssays(posts.length, locale)} {t.onSubject}
         </p>
-      </header>
+        <Link href={localizePath("/writing", locale)} className="f-more justify-self-start">
+          {t.allWriting}
+        </Link>
+      </ListHead>
 
-      <div className="py-10">
+      <div className="pb-[clamp(4rem,9vw,8rem)]">
         <PostList posts={posts} locale={locale} />
       </div>
     </div>

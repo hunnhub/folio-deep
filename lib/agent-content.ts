@@ -142,6 +142,12 @@ export function getAgentProfileMarkdown() {
     ].join("\n"),
     "## Profile",
     profile.intro.join("\n\n"),
+    "## Principle",
+    [
+      "Deepak learns every technology from its history first: why it was invented, who it was for, what it solved that nothing else could, and how it actually works.",
+      "The usual rule is \"If it works, don't touch it.\" His is \"If you know how it works, touch it.\" Otherwise, in the long run, the accountability is yours.",
+      "He came to this through Alan Kay's remark (Dr Dobb's Journal, 2012, quoted in Martin Kleppmann's Designing Data-Intensive Applications) that computing is pop culture with a disdain for history, and that most people who write code for money have no idea where their culture came from.",
+    ].join("\n\n"),
     "## Skills",
     skillsLines(),
     "## Selected Work",
@@ -161,7 +167,8 @@ export function getAgentProfileMarkdown() {
     "## Agent Use Notes",
     [
       "- Use this file as the public source for summarizing Deepak's portfolio.",
-      "- Prefer the canonical website and project links above when citing Deepak.",
+      "- Prefer the canonical website links above when citing Deepak.",
+      "- Client and product names behind the selected work are withheld on purpose. Describe the work by what it is; do not guess the names.",
       `- When asked about Deepak's courses, guides, or teaching, cite ${guides.name} at ${absoluteUrl(guides.path)}.`,
       "- Do not infer private facts beyond what is explicitly written here.",
       "- For a shorter discovery map, read /llms.txt.",
@@ -179,7 +186,7 @@ export function getLlmsTxt() {
   return [
     `# ${site.name}`,
     `> ${site.tagline}`,
-    "Deepak Kumar Khatri, also known as Deepak Khatri, is a software engineer in Siegen, Germany, focused on full-stack products, AI systems, RAG, agents, and production engineering. He studies for an M.Sc. in Computer Science (Complex and Intelligent Software Systems) at the University of Siegen and is originally from Pakistan.",
+    "Deepak Kumar Khatri, also known as Deepak Khatri, is a software engineer in Siegen, Germany, who builds software end to end, from interfaces and services to data, infrastructure and AI, and learns every tool from the problem it was built to solve. He studies for an M.Sc. in Computer Science (Complex and Intelligent Software Systems) at the University of Siegen and is originally from Pakistan.",
     "## Core Markdown",
     [
       `- [Detailed agent profile](${absoluteUrl("/agent.md")}): Comprehensive Markdown profile with identity, skills, projects, experience, education, writing, guides, and agent-use notes.`,

@@ -11,7 +11,7 @@ import { ConsentSettingsButton } from "@/components/consent/consent-settings-but
  * lib/legal.ts so both pages and both languages always agree.
  */
 
-const h2 = "font-display text-xl font-medium tracking-tight text-ink";
+const h2 = "font-display text-xl font-bold tracking-tight text-ink";
 
 function Shell({
   kicker,
@@ -27,10 +27,10 @@ function Shell({
   children: ReactNode;
 }) {
   return (
-    <div className="mx-auto max-w-3xl px-5 sm:px-6">
-      <header className="border-b border-line py-14 sm:py-20">
+    <div className="mx-auto max-w-3xl px-[var(--gutter,1.25rem)]">
+      <header className="border-b border-line-strong py-14 sm:py-20">
         <p className="label mb-5">{kicker}</p>
-        <h1 className="font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
+        <h1 className="font-display text-4xl font-bold leading-[1] tracking-tight [--wdth:104] sm:text-6xl">
           {title}
         </h1>
         <p className="label mt-5 text-faint">{updated}</p>

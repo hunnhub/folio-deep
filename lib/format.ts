@@ -90,7 +90,7 @@ export function formatCvDate(value: CvDate, locale: Locale = "en"): string {
 
 /**
  * "Jan 2025 - Present" in English. German uses its own convention, an
- * en-dash range ending in "heute": "Jan. 2025 – heute".
+ * range in words, "Jan. 2025 bis heute".
  */
 export function formatPeriod(
   start: CvDate,
@@ -98,7 +98,7 @@ export function formatPeriod(
   locale: Locale = "en"
 ): string {
   const to = end === null ? present[locale] : formatCvDate(end, locale);
-  const separator = locale === "de" ? " – " : " - ";
+  const separator = locale === "de" ? " bis " : " - ";
   return `${formatCvDate(start, locale)}${separator}${to}`;
 }
 

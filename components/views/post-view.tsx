@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getAdjacentPosts, type Post } from "@/lib/posts";
 import { renderMarkdown, collectHeadings } from "@/lib/markdown";
@@ -64,9 +65,9 @@ export async function PostView({
             <header>
               <Link
                 href={writing}
-                className="label inline-flex items-center gap-1.5 transition-colors hover:text-ink"
+                className="f-more !text-base"
               >
-                <span aria-hidden>←</span> {t.back}
+                {t.back}
               </Link>
 
               {post.tags.length > 0 && (
@@ -75,47 +76,29 @@ export async function PostView({
 
               <h1
                 lang={essayLang}
-                className="mt-5 text-balance font-display text-[2.2rem] font-semibold leading-[1.08] tracking-tight sm:text-[2.9rem]"
+                className="mt-6 text-balance text-[clamp(2.3rem,4.6vw,3.6rem)] font-semibold leading-[1.04] !tracking-[-0.035em]"
               >
                 {post.title}
               </h1>
 
               <p
                 lang={essayLang}
-                className="mt-5 text-balance font-serif text-xl leading-relaxed text-muted"
+                className="mt-5 text-pretty text-xl leading-relaxed text-muted"
               >
                 {post.description}
               </p>
 
-              <div className="label mt-7 flex flex-wrap items-center gap-x-3 gap-y-2">
-                <span className="text-ink">
-                  {t.by} {site.author.name}
-                </span>
-                <span aria-hidden className="text-faint">
-                  /
-                </span>
+              <p className="label mt-7 text-muted">
+                {t.by} {site.author.name},{" "}
                 <time dateTime={toISODate(post.date)}>
                   {formatDate(post.date, locale)}
                 </time>
-                <span aria-hidden className="text-faint">
-                  /
-                </span>
-                <span>
-                  {post.readingTime} {t.minRead}
-                </span>
-                {post.updated && (
-                  <>
-                    <span aria-hidden className="text-faint">
-                      /
-                    </span>
-                    <span>
-                      {t.updated} {formatDate(post.updated, locale)}
-                    </span>
-                  </>
-                )}
-              </div>
+                , {post.readingTime} {t.minRead}
+                {post.updated &&
+                  `. ${t.updated} ${formatDate(post.updated, locale)}`}
+              </p>
 
-              <EnglishNote text={t.inEnglish} className="mt-5" />
+              <EnglishNote text={t.inEnglish} className="mt-3" />
             </header>
 
             <hr className="rule mt-10" />
@@ -132,8 +115,15 @@ export async function PostView({
             <ArticleHighlighter storageKey={`writing/${slug}`} />
 
             {/* Sign-off */}
-            <div className="mt-16 border-t border-line pt-8">
-              <p className="font-serif text-muted">
+            <div className="f-byline mt-16 border-t border-line pt-8">
+              <Image
+                src="/photos/deepak-byline.webp"
+                alt=""
+                width={176}
+                height={176}
+                sizes="5.5rem"
+              />
+              <p className="leading-relaxed text-muted">
                 {t.thanks} {site.author.name}. {t.thanksMore}{" "}
                 <Link href={writing} className="link">
                   {t.archive}
@@ -150,17 +140,17 @@ export async function PostView({
             {(newer || older) && (
               <nav
                 aria-label={t.more}
-                className="mt-12 grid gap-px overflow-hidden rounded-lg border border-line sm:grid-cols-2"
+                className="mt-12 grid gap-8 border-t border-line pt-8 sm:grid-cols-2"
               >
                 {newer ? (
                   <Link
                     href={localizePath(`/writing/${newer.slug}`, locale)}
-                    className="group bg-paper p-5 transition-colors hover:bg-surface"
+                    className="group"
                   >
-                    <span className="label">← {t.newer}</span>
+                    <span className="label text-faint">{t.newer}</span>
                     <span
                       lang={essayLang}
-                      className="mt-2 block font-display text-lg leading-snug text-ink group-hover:text-accent"
+                      className="mt-1 block text-xl font-semibold leading-[1.2] text-ink group-hover:text-accent"
                     >
                       {newer.title}
                     </span>
@@ -171,12 +161,12 @@ export async function PostView({
                 {older ? (
                   <Link
                     href={localizePath(`/writing/${older.slug}`, locale)}
-                    className="group bg-paper p-5 text-right transition-colors hover:bg-surface"
+                    className="group sm:text-right"
                   >
-                    <span className="label">{t.older} →</span>
+                    <span className="label text-faint">{t.older}</span>
                     <span
                       lang={essayLang}
-                      className="mt-2 block font-display text-lg leading-snug text-ink group-hover:text-accent"
+                      className="mt-1 block text-xl font-semibold leading-[1.2] text-ink group-hover:text-accent"
                     >
                       {older.title}
                     </span>

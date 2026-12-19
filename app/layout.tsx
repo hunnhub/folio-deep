@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { absoluteUrl, site } from "@/lib/site";
 import { ThemeScript } from "@/components/theme-script";
@@ -14,20 +13,6 @@ import {
   personSchema,
   websiteSchema,
 } from "@/lib/structured-data";
-
-// One readable sans does the work for both headings and body; JetBrains Mono
-// stays for the technical register (labels, dates, code).
-const hanken = Hanken_Grotesk({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-hanken",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-jetbrains",
-});
 
 const defaultTitle = `${site.name} · ${getDictionary("en").meta.title}`;
 
@@ -135,11 +120,13 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang={site.lang}
-      suppressHydrationWarning
-      className={`${hanken.variable} ${jetbrainsMono.variable}`}
-    >
+    // No font classes here: the portfolio and the guides each load their own
+    // families in their layouts (see lib/fonts), so neither preloads the
+    // other's fonts.
+    //
+    // data-scroll-behavior: globals.css scrolls smoothly for in-page anchors,
+    // and this tells Next to jump, not glide, to the top of a new page.
+    <html lang={site.lang} data-scroll-behavior="smooth" suppressHydrationWarning>
       {/* Browser extensions such as Grammarly may add body attributes before React hydrates. */}
       <body suppressHydrationWarning className="flex min-h-dvh flex-col">
         <ThemeScript />

@@ -14,12 +14,12 @@ export function TagList({
   if (tags.length === 0) return null;
 
   return (
-    <ul className={`flex flex-wrap gap-2 ${className}`}>
+    <ul className={`flex flex-wrap gap-x-4 gap-y-1 ${className}`}>
       {tags.map((tag) => (
         <li key={tag}>
           <Link
             href={localizePath(`/tags/${tagSlug(tag)}`, locale)}
-            className="label inline-block rounded-full border border-line px-2.5 py-1 text-[0.66rem] leading-none transition-colors hover:border-accent hover:text-accent"
+            className="label text-muted transition-colors hover:text-accent hover:underline"
           >
             {tag}
           </Link>

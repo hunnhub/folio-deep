@@ -23,8 +23,8 @@ function slugify(value: string) {
     .replace(/^-|-$/g, "");
 }
 
-function projectId(name: string) {
-  return `${site.url}/#project-${slugify(name)}`;
+function projectId(id: string) {
+  return `${site.url}/#project-${slugify(id)}`;
 }
 
 const skillNames = [...new Set(profile.skills.flatMap((group) => group.items))];
@@ -37,7 +37,7 @@ export function personSchema() {
     alternateName: site.aliases,
     description: site.description,
     disambiguatingDescription:
-      "Deepak Kumar Khatri, also known as Deepak Khatri, is a full-stack and AI systems software engineer in Siegen, Germany, originally from Pakistan. He is an M.Sc. Computer Science student at the University of Siegen and a BS Computer Science graduate of COMSATS University Islamabad.",
+      "Deepak Kumar Khatri, also known as Deepak Khatri, is a software engineer in Siegen, Germany, originally from Pakistan. He is an M.Sc. Computer Science student at the University of Siegen and a BS Computer Science graduate of COMSATS University Islamabad.",
     url: site.url,
     image: absoluteUrl("/deepak-kumar.jpg"),
     email: site.author.email,
@@ -98,7 +98,7 @@ export function personSchema() {
       addressCountry: profile.countryCode,
     },
     knowsAbout: [
-      "Full-stack software engineering",
+      "Software engineering",
       "AI systems",
       "Retrieval augmented generation",
       "System design",
@@ -107,7 +107,7 @@ export function personSchema() {
     ],
     sameAs: [`https://github.com/${site.author.github}`],
     workExample: profile.projects.map((project) => ({
-      "@id": projectId(project.name),
+      "@id": projectId(project.id),
     })),
     subjectOf: [
       {
@@ -153,7 +153,7 @@ export function websiteSchema() {
 function projectSchema(project: (typeof profile.projects)[number]) {
   return {
     "@type": "CreativeWork",
-    "@id": projectId(project.name),
+    "@id": projectId(project.id),
     name: project.name,
     description: project.description,
     applicationCategory: project.kind,

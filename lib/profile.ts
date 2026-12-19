@@ -12,12 +12,24 @@
 
 import type { CvDate } from "./format";
 
+export type ProjectFact = {
+  /** Short and set large: a number, or a word or two. */
+  value: string;
+  label: string;
+};
+
 export type Project = {
+  /** Stable key for the German text and the project's visual. */
+  id: string;
+  /** What the work is, not who it was for: client and product names stay
+   *  private, so this is a plain description, never a brand. */
   name: string;
   kind: string;
   description: string;
   stack: string[];
   url: string | null;
+  /** Two headline facts for the case panel, drawn from the description. */
+  facts?: ProjectFact[];
 };
 
 export type Role = {
@@ -26,6 +38,8 @@ export type Role = {
   /** `null` while the role is running. */
   end: CvDate | null;
   bullets: string[];
+  /** Indexes into `bullets` shown before "Show all"; the rest stay folded. */
+  featured?: number[];
 };
 
 export type Job = {
@@ -82,7 +96,7 @@ export type Profile = {
 
 export const profile: Profile = {
   role: "Software Engineer",
-  focus: "Full-Stack & AI Systems",
+  focus: "Software systems, end to end",
   location: "Siegen, Germany",
   locationLong: "Siegen, North Rhine-Westphalia, Germany",
   city: "Siegen",
@@ -95,8 +109,8 @@ export const profile: Profile = {
 
   /** Two short paragraphs for the hero. Plain-spoken, specific, no fluff. */
   intro: [
-    "I'm Deepak Kumar Khatri, a software engineer in Siegen, Germany. I build full-stack products and the AI systems behind them, and I'm taking that further with an M.Sc. in Computer Science at the University of Siegen, specializing in Complex and Intelligent Software Systems. Over the last couple of years I've shipped SaaS platforms used by tens of thousands of people, from real-time trading terminals to enterprise ERPs, owning them end to end from architecture to deployment.",
-    "I'm equally at home on both sides of the stack: React and Next.js up front, Node, FastAPI and Spring on the back, and increasingly the LLM layer in between. Off the clock I'm usually reading, new tooling, systems internals, and a steady diet of AI research papers, which is most of what this notebook is about.",
+    "I'm Deepak Kumar Khatri, a software engineer in Siegen, Germany. I design and build software end to end, and I'm taking that further with an M.Sc. in Computer Science at the University of Siegen, specializing in Complex and Intelligent Software Systems. Over the last couple of years I've shipped platforms used by tens of thousands of people, from real-time trading to enterprise operations and AI products, owning each one from architecture to deployment.",
+    "I'm not tied to a stack. I've shipped with React and Next.js, Node, FastAPI and Spring, SQL and NoSQL databases, and large language models, and I'll learn whatever the next problem needs, because I learn every tool from the problem it was built to solve. Off the clock I'm usually reading: systems internals, the history behind the tools I use, and a steady diet of research papers, which is most of what this notebook is about.",
   ],
 
   skills: [
@@ -130,28 +144,43 @@ export const profile: Profile = {
 
   projects: [
     {
-      name: "CoinProp",
-      kind: "Crypto prop-trading platform",
+      id: "trading",
+      name: "Trading terminal",
+      kind: "Fintech / crypto prop trading",
       description:
-        "Built the CPX trading terminal from scratch, real-time candlestick charts, order books and execution panels on TradingView, fed by live Bybit WebSocket data across 500+ assets. Serves funded traders globally with up to $200K in simulated capital.",
+        "Built a trading terminal from scratch: real-time candlestick charts, order books and execution panels on TradingView, fed by live Bybit WebSocket data across 500+ assets. It serves funded traders worldwide with up to $200K in simulated capital.",
       stack: ["Next.js", "MERN", "Redis", "TradingView", "WebSockets", "AWS"],
-      url: "https://coinprop.io",
+      url: null,
+      facts: [
+        { value: "500+", label: "assets streamed live over WebSockets" },
+        { value: "$200K", label: "simulated capital per trader, at most" },
+      ],
     },
     {
-      name: "Desert Tigers ERP",
-      kind: "Enterprise ERP & operations platform",
+      id: "erp",
+      name: "Enterprise ERP",
+      kind: "Enterprise / operations",
       description:
-        "A full ERP/CRM built from the ground up: HR, payroll, procurement with approval workflows, and document management, with an AI suggestion engine for smart alerts, anomaly detection and report generation.",
+        "A full ERP and CRM built from the ground up: HR, payroll, procurement with approval workflows, and document management, with an AI suggestion engine for smart alerts, anomaly detection and report generation.",
       stack: ["Next.js", "PostgreSQL", "MongoDB", "Redis", "Docker", "OpenAI"],
       url: null,
+      facts: [
+        { value: "ERP+CRM", label: "built from the ground up" },
+        { value: "AI", label: "alerts, anomaly detection and reports" },
+      ],
     },
     {
-      name: "BizzHub",
-      kind: "AI-driven SaaS business platform",
+      id: "commerce",
+      name: "Commerce platform",
+      kind: "Commerce / AI",
       description:
         "Microservices automating POS, e-commerce, inventory and payments for 10,000+ concurrent users, with a fine-tuned Llama 30B and a RAG pipeline for support automation and company-specific knowledge querying.",
       stack: ["Next.js", "Spring Boot", "LangChain", "Pinecone", "OpenAI", "AWS"],
       url: null,
+      facts: [
+        { value: "10K+", label: "concurrent users" },
+        { value: "30B", label: "parameter Llama, fine-tuned" },
+      ],
     },
   ],
 
@@ -166,6 +195,7 @@ export const profile: Profile = {
           role: "Software Engineer II",
           start: "2026-04",
           end: "2026-09",
+          featured: [0, 5, 2],
           bullets: [
             "Led the design and development of scalable systems for prop firm platforms and CRM products, adapting to increasing user load and evolving business needs.",
             "Made architecture decisions, from structuring backend services and databases to keeping frontend systems maintainable as they grew.",
@@ -182,6 +212,7 @@ export const profile: Profile = {
           role: "Software Engineer I",
           start: "2025-01",
           end: "2026-04",
+          featured: [1, 3, 5],
           bullets: [
             "Worked across the full MERN stack and Next.js, building and maintaining prop firm platforms and internal CRM systems used in daily operations.",
             "Took ownership of frontend development for multiple products, building interfaces from scratch and stepping into existing codebases to clean things up and improve performance.",
@@ -206,8 +237,9 @@ export const profile: Profile = {
           role: "Artificial Intelligence Engineer",
           start: "2025-01",
           end: "2026-01",
+          featured: [0, 1, 2],
           bullets: [
-            "Led R&D and production implementation of Post Gen, a GenAI SaaS tool leveraging Anthropic Claude for text generation and Stable Diffusion 3.5 Ultra for social media post image generation.",
+            "Led R&D and production implementation of a GenAI SaaS tool leveraging Anthropic Claude for text generation and Stable Diffusion 3.5 Ultra for social media post image generation.",
             "Built a prompt-chaining pipeline for multimodal content creation across text and image, supporting user-configurable tone, themes, and hashtags.",
             "Developed automatic brand-aligned visual generation pipelines using color and logo analysis with OpenCV and PIL.",
             "Designed and evaluated AI agent experiments using prompt engineering and Retrieval-Augmented Generation (RAG) to improve output accuracy and relevance.",
@@ -250,7 +282,7 @@ export const profile: Profile = {
       start: "2021",
       end: "2025",
       summary:
-        "Computer Science foundation from COMSATS University Islamabad, with the portfolio work focused on full-stack systems, AI products, and production engineering.",
+        "Computer Science foundation from COMSATS University Islamabad, the base under everything in this portfolio.",
     },
   ],
 };

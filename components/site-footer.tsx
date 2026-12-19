@@ -1,87 +1,93 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { getPrimaryNav } from "@/lib/navigation";
 import { localizePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { getProfile } from "@/lib/i18n/profile";
-import { GermanFlag } from "./german-flag";
 import { ConsentSettingsButton } from "./consent/consent-settings-button";
-import { Monogram } from "./monogram";
+import { CopyEmail } from "./folio/copy-email";
 
+const linkClass = "text-muted transition-colors hover:text-ink";
+
+/**
+ * Every portfolio page ends the same way: the same town late in the evening,
+ * with the address to write to beside it, then the links and the legal line.
+ */
 export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
   const t = getDictionary(locale);
   const profile = getProfile(locale);
   const now = new Date().getUTCFullYear();
   const years = now > site.startYear ? `${site.startYear}-${now}` : `${now}`;
 
-  const navigate = [
-    { href: localizePath("/", locale), label: t.nav.home },
-    ...getPrimaryNav(locale),
+  const home = localizePath("/", locale);
+  const explore = [
+    { href: home, label: t.nav.home },
+    { href: `${home}#work`, label: t.nav.work },
+    { href: "/learn", label: t.nav.guides },
+    { href: localizePath("/writing", locale), label: t.nav.writing },
+    { href: localizePath("/about", locale), label: t.nav.about },
   ];
   const elsewhere = [
-    ...site.social.map((item) =>
-      item.label === "Email" ? { ...item, label: t.footer.email } : item
-    ),
+    { href: `https://github.com/${site.author.github}`, label: "GitHub" },
+    { href: `mailto:${site.author.email}`, label: t.footer.email },
     { href: "/agent.md", label: t.footer.agentMarkdown },
     { href: "/llms.txt", label: "llms.txt" },
     { href: "/feed.xml", label: "RSS" },
   ];
 
   return (
-    <footer className="mt-24 border-t border-line bg-surface/45 sm:mt-32">
-      <div className="mx-auto max-w-5xl px-5 sm:px-6">
-        <div className="grid gap-8 border-b border-line py-12 sm:grid-cols-[1.35fr_0.9fr] sm:items-center sm:py-16">
-          <div>
-            <p className="label mb-3">{t.footer.available}</p>
-            <h2 className="max-w-2xl text-balance font-display text-3xl font-medium leading-tight tracking-tight text-ink sm:text-4xl">
-              {t.footer.pitch}
-            </h2>
-          </div>
-          <div className="space-y-4 sm:justify-self-end">
+    <footer className="folio-stage">
+      <section
+        id="contact"
+        aria-labelledby="contact-title"
+        className="f-split scroll-mt-14"
+      >
+        <div className="f-split__text f-contact__text">
+          <h2 id="contact-title" className="f-contact__title">
+            {t.footer.pitch}
+          </h2>
+          <p className="f-prose">
+            {t.footer.based} {profile.location}. {t.footer.basedRest}
+          </p>
+          <a href={`mailto:${site.author.email}`} className="f-contact__mail">
+            {site.author.email}
+          </a>
+          <div className="flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${site.author.email}`}
-              className="inline-flex w-full items-center justify-between gap-4 rounded-md border border-line-strong bg-paper px-4 py-3 font-display text-ink transition-colors hover:border-accent sm:w-72"
+              className="folio-btn folio-btn--signal"
             >
-              <span>{t.footer.cta}</span>
-              <span aria-hidden className="text-accent">
-                -&gt;
-              </span>
+              {t.footer.cta}
             </a>
-            <p className="max-w-xs text-sm leading-relaxed text-muted">
-              <span className="inline-flex items-center gap-1.5 text-ink">
-                <GermanFlag className="w-3.5" />
-                {t.footer.based} {profile.location}.
-              </span>{" "}
-              {t.footer.basedRest}
-            </p>
+            <CopyEmail
+              email={site.author.email}
+              labels={{ copy: t.footer.copy, copied: t.footer.copied }}
+            />
           </div>
         </div>
+        <div className="f-split__photo">
+          <Image
+            src="/photos/deepak-at-night.webp"
+            alt={`${t.home.portrait} ${site.name}`}
+            fill
+            sizes="(min-width: 1024px) 42vw, 100vw"
+          />
+        </div>
+      </section>
 
-        <div className="grid gap-10 py-10 sm:grid-cols-[1.4fr_1fr_1fr] sm:py-12">
-          <div>
-            <div className="mb-4 flex items-center gap-3">
-              <Monogram className="h-9 w-9" />
-              <div>
-                <p className="font-display text-lg font-medium text-ink">
-                  {site.name}
-                </p>
-                <p className="label text-faint">{profile.role}</p>
-              </div>
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-muted">
-              {t.meta.tagline}
-            </p>
+      <div className="folio-wrap grid gap-12 border-t border-line pb-8 pt-12 sm:pt-16">
+        <div className="grid grid-cols-2 gap-10 lg:grid-cols-[minmax(0,6fr)_repeat(3,minmax(0,2fr))]">
+          <div className="col-span-2 max-w-sm lg:col-span-1">
+            <p className="text-lg font-semibold">{site.name}</p>
+            <p className="mt-2 leading-relaxed text-muted">{t.meta.tagline}</p>
           </div>
 
           <nav aria-label={t.footer.explore}>
-            <p className="label mb-4">{t.footer.explore}</p>
-            <ul className="grid grid-cols-2 gap-x-5 gap-y-2.5 text-sm text-muted sm:grid-cols-1">
-              {navigate.map((item) => (
+            <p className="mb-3 font-semibold">{t.footer.explore}</p>
+            <ul className="grid gap-2">
+              {explore.map((item) => (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="transition-colors hover:text-ink"
-                  >
+                  <Link href={item.href} className={linkClass}>
                     {item.label}
                   </Link>
                 </li>
@@ -90,13 +96,13 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
           </nav>
 
           <div>
-            <p className="label mb-4">{t.footer.connect}</p>
-            <ul className="grid grid-cols-2 gap-x-5 gap-y-2.5 text-sm text-muted sm:grid-cols-1">
+            <p className="mb-3 font-semibold">{t.footer.connect}</p>
+            <ul className="grid gap-2">
               {elsewhere.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="transition-colors hover:text-ink"
+                    className={linkClass}
                     rel="me noopener noreferrer"
                   >
                     {item.label}
@@ -105,42 +111,33 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
               ))}
             </ul>
           </div>
-        </div>
 
-        <div className="flex flex-col gap-4 border-t border-line py-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1">
-            <p>
-              &copy; {years} {site.name}. {t.footer.rights}
-            </p>
-            <p>{t.footer.colophon}</p>
-          </div>
           <nav aria-label={t.footer.legal}>
-            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-muted">
+            <p className="mb-3 font-semibold">{t.footer.legal}</p>
+            <ul className="grid gap-2">
               <li>
-                <Link
-                  href={localizePath("/imprint", locale)}
-                  className="transition-colors hover:text-ink"
-                >
+                <Link href={localizePath("/imprint", locale)} className={linkClass}>
                   {t.footer.imprint}
                 </Link>
               </li>
               <li>
-                <Link
-                  href={localizePath("/privacy", locale)}
-                  className="transition-colors hover:text-ink"
-                >
+                <Link href={localizePath("/privacy", locale)} className={linkClass}>
                   {t.footer.privacy}
                 </Link>
               </li>
               <li>
                 <ConsentSettingsButton
                   label={t.footer.privacySettings}
-                  className="cursor-pointer transition-colors hover:text-ink"
+                  className={`cursor-pointer text-left ${linkClass}`}
                 />
               </li>
             </ul>
           </nav>
         </div>
+
+        <p className="label text-faint">
+          &copy; {years} {site.name}. {t.footer.rights}
+        </p>
       </div>
     </footer>
   );

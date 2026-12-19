@@ -15,8 +15,8 @@ export function PlayGameCard() {
           Big object ideas.
         </h2>
         <p className={styles.description}>
-          Explore Object Grove, from a floating garden to a bustling little town.
-          Six playable missions turn objects, constructors, encapsulation, and polymorphism into things you can do.
+          Explore Object Grove, from floating gardens to the colorful Festival Quarter.
+          Nine playable missions turn OOP into things you can build, grow, deliver, and discover.
         </p>
         <div className={styles.actions}>
           <Link
@@ -29,7 +29,7 @@ export function PlayGameCard() {
             </svg>
             Play Game
           </Link>
-          <span className={styles.note}>6 missions · Explore the adventure map</span>
+          <span className={styles.note}>9 missions · Two worlds to explore</span>
         </div>
       </div>
       <div className={styles.art} aria-hidden="true">

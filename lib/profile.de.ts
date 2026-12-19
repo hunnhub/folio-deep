@@ -1,13 +1,19 @@
 /**
  * The German text of the portfolio. Only prose is here; dates, stacks, links
  * and order come from `profile.ts`, and every entry is matched to its English
- * original by name (projects, companies, roles) or id (education). Anything
+ * original by id (projects, education) or name (companies, roles). Anything
  * missing falls back to English, so adding a project never breaks /de.
  */
 
 import type { Profile } from "./profile";
 
-type ProjectText = { kind?: string; description?: string };
+type ProjectText = {
+  name?: string;
+  kind?: string;
+  description?: string;
+  /** Labels only, in the order of the English facts; values stay. */
+  facts?: string[];
+};
 type RoleText = { role?: string; bullets?: string[] };
 type JobText = {
   employmentType?: string;
@@ -39,7 +45,7 @@ export type ProfileTranslation = Partial<
 > & {
   /** Skill group names, keyed by the English name. */
   skillGroups?: Record<string, string>;
-  /** Keyed by project name. */
+  /** Keyed by project id. */
   projects?: Record<string, ProjectText>;
   /** Keyed by company, then role title. */
   experience?: Record<string, JobText>;
@@ -49,7 +55,7 @@ export type ProfileTranslation = Partial<
 
 export const profileDe: ProfileTranslation = {
   role: "Software Engineer",
-  focus: "Full-Stack & KI-Systeme",
+  focus: "Softwaresysteme, durchgängig",
   location: "Siegen, Deutschland",
   locationLong: "Siegen, Nordrhein-Westfalen, Deutschland",
   region: "Nordrhein-Westfalen",
@@ -58,8 +64,8 @@ export const profileDe: ProfileTranslation = {
     "Masterstudent M.Sc. Computer Science (Complex and Intelligent Software Systems) an der Universität Siegen",
 
   intro: [
-    "Ich bin Deepak Kumar Khatri, Softwareentwickler in Siegen. Ich entwickle Full-Stack-Produkte und die KI-Systeme dahinter und vertiefe genau das im M.Sc. Computer Science an der Universität Siegen, mit dem Schwerpunkt Complex and Intelligent Software Systems. In den letzten Jahren habe ich SaaS-Plattformen ausgeliefert, die Zehntausende Menschen nutzen, von Echtzeit-Trading-Terminals bis zu Enterprise-ERPs, jeweils von der Architektur bis zum Deployment in eigener Verantwortung.",
-    "Auf beiden Seiten des Stacks bin ich gleichermaßen zu Hause: vorne React und Next.js, hinten Node, FastAPI und Spring und zunehmend die LLM-Schicht dazwischen. Nach Feierabend lese ich meistens, über neue Tools, über die Interna von Systemen und regelmäßig aktuelle KI-Forschung. Genau darum geht es in diesem Notizbuch größtenteils.",
+    "Ich bin Deepak Kumar Khatri, Softwareentwickler in Siegen. Ich entwerfe und baue Software durchgängig und vertiefe das im M.Sc. Computer Science an der Universität Siegen, mit dem Schwerpunkt Complex and Intelligent Software Systems. In den letzten Jahren habe ich Plattformen ausgeliefert, die Zehntausende Menschen nutzen, vom Echtzeit-Trading über den Unternehmensbetrieb bis zu KI-Produkten, jeweils von der Architektur bis zum Deployment in eigener Verantwortung.",
+    "Auf einen Stack festgelegt bin ich nicht. Ausgeliefert habe ich mit React und Next.js, Node, FastAPI und Spring, SQL- und NoSQL-Datenbanken und großen Sprachmodellen, und ich lerne, was das nächste Problem braucht, denn jedes Tool lerne ich von dem Problem her, für das es gebaut wurde. Nach Feierabend lese ich meistens: über die Interna von Systemen, die Geschichte hinter meinen Tools und regelmäßig aktuelle Forschung. Genau darum geht es in diesem Notizbuch größtenteils.",
   ],
 
   skillGroups: {
@@ -68,18 +74,27 @@ export const profileDe: ProfileTranslation = {
   },
 
   projects: {
-    CoinProp: {
-      kind: "Krypto-Prop-Trading-Plattform",
+    trading: {
+      name: "Trading-Terminal",
+      kind: "Fintech / Krypto-Prop-Trading",
+      facts: [
+        "Assets, live über WebSockets gestreamt",
+        "simuliertes Kapital pro Trader, maximal",
+      ],
       description:
-        "Das CPX-Trading-Terminal von Grund auf gebaut: Candlestick-Charts in Echtzeit, Orderbücher und Ausführungspanels auf Basis von TradingView, gespeist von Live-WebSocket-Daten von Bybit für über 500 Assets. Im Einsatz für Funded Trader weltweit mit bis zu 200.000 US-Dollar simuliertem Kapital.",
+        "Ein Trading-Terminal von Grund auf gebaut: Candlestick-Charts in Echtzeit, Orderbücher und Ausführungspanels auf Basis von TradingView, gespeist von Live-WebSocket-Daten von Bybit für über 500 Assets. Im Einsatz für Funded Trader weltweit mit bis zu 200.000 US-Dollar simuliertem Kapital.",
     },
-    "Desert Tigers ERP": {
-      kind: "Enterprise-ERP und Betriebsplattform",
+    erp: {
+      name: "Enterprise-ERP",
+      kind: "Unternehmen / Betrieb",
+      facts: ["von Grund auf entwickelt", "Hinweise, Anomalieerkennung und Berichte"],
       description:
         "Ein vollständiges ERP/CRM, von Grund auf entwickelt: Personalwesen, Lohnabrechnung, Beschaffung mit Freigabe-Workflows und Dokumentenmanagement, dazu eine KI-Engine für intelligente Hinweise, Anomalieerkennung und automatische Berichte.",
     },
-    BizzHub: {
-      kind: "KI-gestützte SaaS-Plattform für Unternehmen",
+    commerce: {
+      name: "Commerce-Plattform",
+      kind: "Handel / KI",
+      facts: ["gleichzeitige Nutzer", "Parameter, feinabgestimmtes Llama"],
       description:
         "Microservices, die Kassensystem, E-Commerce, Lagerverwaltung und Zahlungen für über 10.000 gleichzeitige Nutzer automatisieren, mit einem feinabgestimmten Llama 30B und einer RAG-Pipeline für Support-Automatisierung und Abfragen von unternehmensspezifischem Wissen.",
     },
@@ -122,7 +137,7 @@ export const profileDe: ProfileTranslation = {
       roles: {
         "Artificial Intelligence Engineer": {
           bullets: [
-            "Leitung von Forschung, Entwicklung und produktiver Umsetzung von Post Gen, einem GenAI-SaaS-Tool, das Anthropic Claude für Texte und Stable Diffusion 3.5 Ultra für Bilder zu Social-Media-Posts nutzt.",
+            "Leitung von Forschung, Entwicklung und produktiver Umsetzung eines GenAI-SaaS-Tools, das Anthropic Claude für Texte und Stable Diffusion 3.5 Ultra für Bilder zu Social-Media-Posts nutzt.",
             "Aufbau einer Prompt-Chaining-Pipeline für multimodale Inhalte aus Text und Bild, mit konfigurierbarer Tonalität, Themen und Hashtags.",
             "Entwicklung automatischer, markenkonformer Pipelines zur Bildgenerierung auf Basis von Farb- und Logoanalyse mit OpenCV und PIL.",
             "Konzeption und Auswertung von Experimenten mit KI-Agenten mittels Prompt Engineering und Retrieval-Augmented Generation (RAG), um Genauigkeit und Relevanz der Ergebnisse zu verbessern.",
@@ -149,7 +164,7 @@ export const profileDe: ProfileTranslation = {
     "comsats-bs": {
       location: "Islamabad, Pakistan",
       summary:
-        "Das Informatik-Fundament von der COMSATS University Islamabad, auf dem die Arbeit in diesem Portfolio aufbaut: Full-Stack-Systeme, KI-Produkte und Software, die im Produktivbetrieb besteht.",
+        "Das Informatik-Fundament von der COMSATS University Islamabad, auf dem alles in diesem Portfolio aufbaut.",
     },
   },
 };
