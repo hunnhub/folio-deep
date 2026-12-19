@@ -222,3 +222,52 @@ The Beanstalk question turns the same pair around. This time the company wants t
 - AWS CloudFormation is infrastructure as code: a template in a text file builds a stack the same way every time, can be reviewed and versioned like code, and removes everything when the stack is deleted.
 - Automate a task when it will happen again, must come out identical, must be reviewed, or must be rebuilt fast; otherwise the console is the right tool.
 - AWS Elastic Beanstalk deploys application code without managing the infrastructure, while CloudFormation builds exactly the infrastructure you describe.
+
+## Check yourself
+
+Three questions, one at a time. The exam simulation under this lesson has twelve more.
+
+```exam-question
+{
+  "task": "3.1",
+  "stem": "A company's billing service, written in Java, creates a PDF invoice for each order. The service must store every invoice in Amazon S3 the moment it is created. Which way of accessing AWS should the developers use?",
+  "cues": ["written in Java", "the moment it is created"],
+  "options": [
+    { "text": "The AWS Management Console", "why": "The console needs a person to click. Every invoice, the moment it is created, would need someone to upload it by hand." },
+    { "text": "AWS CloudFormation", "why": "CloudFormation creates infrastructure, such as the bucket itself. It does not put each new file into the bucket while the application runs." },
+    { "text": "The AWS CLI, run by an administrator each evening", "why": "An evening run would store invoices hours late, and the work belongs inside the application that creates them, not in a separate terminal session." },
+    { "text": "The AWS SDK for Java, called from the billing service's code", "correct": true, "why": "The SDK lets the application call S3 in its own language as part of its normal work, with request signing and retries handled for it." }
+  ],
+  "rule": "AWS called from inside an application's own code means an SDK."
+}
+```
+
+```exam-question
+{
+  "task": "3.1",
+  "stem": "An operations engineer spends most of her day in a terminal. Every Monday she runs the same six commands to list the resources in five AWS Regions and save the results to a file. She wants a scheduled job to run them for her. Which tool should the job use?",
+  "cues": ["in a terminal", "the same six commands", "scheduled job"],
+  "options": [
+    { "text": "The AWS Management Console", "why": "The console is clicked by a person in a browser. A scheduled job cannot click through it." },
+    { "text": "The AWS CLI, with the commands saved in a script", "correct": true, "why": "The CLI runs AWS commands from a terminal, and a script of them runs the same way every time, on a schedule, with nobody watching." },
+    { "text": "AWS CloudFormation", "why": "CloudFormation creates and updates resources from a template. Listing what exists and saving a report is not building infrastructure." },
+    { "text": "AWS Elastic Beanstalk", "why": "Beanstalk deploys and runs web applications. It has nothing to do with a weekly list of resources." }
+  ],
+  "rule": "Commands, a terminal or a script point to the AWS CLI."
+}
+```
+
+```exam-question
+{
+  "task": "3.1",
+  "stem": "A company is deciding which of its AWS tasks to automate. Which tasks call for a repeatable process rather than a one-time operation in the console?",
+  "options": [
+    { "text": "Creating the same network and servers for each new development team, about twice a month", "correct": true, "why": "The same build, again and again, must come out the same each time. A template does that; clicking from memory does not." },
+    { "text": "Looking once at the settings of one Amazon S3 bucket to answer an auditor's question", "why": "A single look changes nothing and will not be repeated. The console is the quickest way to do it." },
+    { "text": "Trying a new AWS service for an afternoon to see whether it fits a project", "why": "Exploring is what the console is for. Automating an experiment that may be thrown away is effort with no payoff." },
+    { "text": "Checking every night which servers are missing the company's required tags, and listing them in a report", "correct": true, "why": "A nightly check is the same work every time, which is what a script run on a schedule is for. Doing it by hand every night invites missed nights and mistakes." },
+    { "text": "Renaming one tag on a test server that will be deleted next week", "why": "One small change on a short-lived server is a one-time operation. Automating it would cost more effort than doing it." }
+  ],
+  "rule": "Automate what happens again, must come out identical, or must be rebuilt fast. One-off looks, experiments and single changes stay in the console."
+}
+```
