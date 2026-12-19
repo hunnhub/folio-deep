@@ -6,3 +6,16 @@ order: 7
 ---
 
 You have now read every lesson on Domain 1. This checkpoint tells you whether it stuck, before Day 3 moves on to how AWS is built. It is twenty new questions in the exam room under this page, written the way AWS writes them: a short scenario, one requirement word that decides it, and wrong answers that are real cloud ideas sitting next to the right one.
+
+## What it covers
+
+Exam guide v1.3 splits Domain 1 into four task statements. Cloud economics lists six skills and the others two each, but the benefits of the AWS Cloud take three lessons to teach, so both get six questions.
+
+| Task statement, in the exam guide's words | Questions | Taught in |
+| --- | --- | --- |
+| 1.1 Define the benefits of the AWS Cloud. | 6 | [lesson 01](/learn/clf-c02/01-why-the-cloud-exists), [lesson 02](/learn/clf-c02/02-service-and-deployment-models), [lesson 03](/learn/clf-c02/03-availability-elasticity-agility) |
+| 1.2 Identify design principles of the AWS Cloud. | 4 | [lesson 05](/learn/clf-c02/05-well-architected-framework) |
+| 1.3 Understand the benefits of and strategies for migration to the AWS Cloud. | 4 | [lesson 06](/learn/clf-c02/06-migration-and-caf) |
+| 1.4 Understand concepts of cloud economics. | 6 | [lesson 04](/learn/clf-c02/04-cloud-economics), [lesson 01](/learn/clf-c02/01-why-the-cloud-exists) |
+
+Four of the twenty are multiple response, marked "(Select TWO.)". The traps are the ones the lessons warned you about: advantages that sound alike, scalability against elasticity, high availability against fault tolerance, least operational overhead, look-alike pillars, the Well-Architected Tool against Trusted Advisor, rehost against replatform, and BYOL against license included.
