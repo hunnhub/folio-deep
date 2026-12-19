@@ -77,3 +77,33 @@ Staff time does not fall to zero. Someone still designs, secures and runs the ap
 Why can AWS's prices absorb all that power, space and hardware? Economies of scale, from lesson 01: AWS buys for hundreds of thousands of customers at once, so it pays less per server and per kilowatt than any single company can, and passes that on as lower prices. Keep it apart from variable cost: scale explains how much each unit costs, variable cost explains when and how you pay for it.
 
 To build this comparison from a company's real servers, AWS offers **Migration Evaluator**, a service at no charge that inventories what runs on premises, measures how busy it is, and produces a business case comparing today's costs with AWS, license options included. Lesson 06 places it among the migration tools.
+
+## Licenses: bring your own, or included
+
+A lot of business software is licensed: Microsoft Windows Server, Microsoft SQL Server, Oracle Database. Moving to AWS does not make those licenses go away, but it gives you two ways to pay for them.
+
+```concept-cards
+{
+  "title": "Two ways to license software on AWS",
+  "cards": [
+    {
+      "tag": "Reuse",
+      "name": "Bring your own license (BYOL)",
+      "body": "Use licenses the company already owns, under the software vendor's terms. AWS charges only for the infrastructure, so software already paid for is not bought twice. Some licenses may only move to servers dedicated to you.",
+      "cues": ["already owns licenses", "existing licenses", "reuse licenses"],
+      "not": "License included, where the license is rented with the instance and the company owns nothing."
+    },
+    {
+      "tag": "Rent",
+      "name": "License included",
+      "body": "The license cost is built into the hourly price of the Amazon EC2 instance or Amazon RDS database. There is nothing to buy or track, and when the instance stops, the license charge stops with it.",
+      "cues": ["no existing licenses", "no licenses to manage", "license in the hourly price"],
+      "not": "BYOL, which only saves money when the company already holds licenses it is allowed to move."
+    }
+  ]
+}
+```
+
+The choice turns on one question: does the company already own licenses it is allowed to bring? If it does, BYOL avoids paying twice for the same software. If it does not, or the workload is short-lived or changes size often, license included is simpler and needs no upfront purchase.
+
+The vendor's terms decide what can move. Some licenses may run only on a **Dedicated Host**, a physical EC2 server reserved for one customer; lesson 32 compares the dedicated options. To stay within the terms, **AWS License Manager** tracks how many licenses are in use against how many the company owns, and can block launches that would go over the limit.
