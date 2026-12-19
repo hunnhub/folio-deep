@@ -195,3 +195,77 @@ The figure also shows when SCT is needed. Moving MySQL to Amazon RDS for MySQL i
 
 > [!NOTE]
 > Older prep material pairs database replication with AWS Snowball, a rugged storage device AWS shipped to you so you could send terabytes to AWS by courier when the network was too slow. Exam guide v1.3 mentions only database replication, and the Snow Family is on neither of its service lists. AWS closed Snowball to new customers in November 2025 and ends support in commercial Regions on 31 December 2026; Snowmobile, the truck, was retired in 2024. If an old-style question asks how to move huge amounts of data offline, Snowball is the answer it expects.
+
+## How the exam asks it
+
+Questions on this lesson describe a situation and ask for a perspective, an outcome, a strategy or a tool. These words decide most of them:
+
+| The question says | The answer is | The trap |
+| --- | --- | --- |
+| skills, training, culture, organization structure | People perspective | Operations |
+| benefits, risk, cloud spend, program management | Governance perspective | Security |
+| architecture, hybrid environment, CI/CD | Platform perspective | Operations |
+| monitoring, incidents, service levels, patching | Operations perspective | Platform |
+| sustainability, carbon, transparency | Improved ESG performance | Governance perspective |
+| no changes, as quickly as possible, lift and shift | Rehost | Replatform |
+| managed database, a few optimizations | Replatform | Rehost |
+| microservices, serverless, cloud-native | Refactor | Replatform |
+| replace with SaaS, commercial product | Repurchase | Refactor |
+| no users, duplicates another system | Retire | Retain |
+| still needed, not ready, specialized hardware | Retain | Retire |
+| database must stay online, minimal downtime | AWS DMS | Application Migration Service |
+| different database engine | AWS SCT, then AWS DMS | DMS alone |
+| business case, projected costs | Migration Evaluator | Application Discovery Service |
+| servers, utilization, dependencies | Application Discovery Service | Migration Hub |
+
+The classic strategy question gives you an application where part moves unchanged and part changes. Name it by the biggest change.
+
+```exam-question
+{
+  "task": "1.3",
+  "stem": "A company is moving an application to AWS. It will copy the application servers to Amazon EC2 as they are, but move its self-managed MySQL database to Amazon RDS so that AWS handles patching and backups. The application code will not change. Which migration strategy is this?",
+  "cues": ["to Amazon RDS", "code will not change"],
+  "options": [
+    { "text": "Rehost", "why": "Rehost moves everything as it is. Moving the database onto a managed service changes the platform under the code, so this is more than lift and shift." },
+    { "text": "Replatform", "correct": true, "why": "The code stays the same while the database moves to a managed service. A few optimizations without a redesign is replatform, lift and reshape." },
+    { "text": "Refactor", "why": "Refactor redesigns the application, for example into microservices. Here the design and the code stay as they are." },
+    { "text": "Repurchase", "why": "Repurchase replaces the application with a different product, such as SaaS. The company keeps its own application." }
+  ],
+  "rule": "Nothing changes: rehost. The platform under the code changes, such as a managed database: replatform. The design changes: refactor."
+}
+```
+
+Perspective questions describe a worry and the people who have it. Match the worry, not the job titles, since several perspectives share owners.
+
+```exam-question
+{
+  "task": "1.3",
+  "stem": "A bank has started moving to AWS. Its leaders report that many employees lack cloud skills and resist the new ways of working, and that the IT department's structure no longer fits how teams will work. Which perspective of the AWS Cloud Adoption Framework (AWS CAF) addresses these concerns?",
+  "cues": ["lack cloud skills", "resist the new ways of working", "structure"],
+  "options": [
+    { "text": "Governance", "why": "Governance steers the cloud program: benefits, risk and spend. It does not build skills or change culture." },
+    { "text": "Operations", "why": "Operations runs cloud services at the level the business needs. Skills and culture are not its focus." },
+    { "text": "People", "correct": true, "why": "Skills, culture, leadership and organization structure are the People perspective, the bridge between technology and business." },
+    { "text": "Business", "why": "Business ties the cloud to the company's strategy and outcomes. Training and change management belong to People." }
+  ],
+  "rule": "Skills, training, culture or organization structure in a CAF question means the People perspective."
+}
+```
+
+Database questions often come as Select TWO, pairing the two database tools.
+
+```exam-question
+{
+  "task": "1.3",
+  "stem": "A company wants to migrate its on-premises Oracle database to Amazon Aurora PostgreSQL. The database must keep serving the company's applications during the migration. Which AWS services should the company use?",
+  "cues": ["Oracle", "Aurora PostgreSQL", "keep serving"],
+  "options": [
+    { "text": "AWS Schema Conversion Tool (AWS SCT)", "correct": true, "why": "Oracle and PostgreSQL are different engines, so the tables, views and stored code must be converted for the new engine first. SCT does that conversion." },
+    { "text": "AWS Application Migration Service", "why": "It copies whole servers to EC2 as they are. It does not convert a database from one engine to another." },
+    { "text": "AWS Database Migration Service (AWS DMS)", "correct": true, "why": "DMS copies the data and keeps replicating changes while the source stays live, so the applications keep working until the cutover." },
+    { "text": "Migration Evaluator", "why": "Migration Evaluator builds a business case with projected costs before a migration. It moves nothing." },
+    { "text": "AWS Application Discovery Service", "why": "It inventories servers and their dependencies to plan a migration. It does not convert or copy a database." }
+  ],
+  "rule": "Same engine: DMS alone. Different engines: SCT converts the schema, then DMS moves the data and keeps it in sync."
+}
+```
