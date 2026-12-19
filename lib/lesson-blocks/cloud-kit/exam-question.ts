@@ -1,6 +1,7 @@
 import type { Element, ElementContent } from "hast";
 import { element, text } from "../hast";
 import { Reader, parseJson } from "../visual-kit/read";
+import { stemHash } from "../../question-ids";
 
 /**
  * An exam-style question, written the way the CLF-C02 exam writes them: a
@@ -22,9 +23,9 @@ const TASKS: Record<string, number> = { "1": 4, "2": 4, "3": 8, "4": 3 };
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
 const COUNT_WORDS = ["", "ONE", "TWO", "THREE"];
 
-type QuestionOption = { text: string; correct: boolean; why: string };
+export type QuestionOption = { text: string; correct: boolean; why: string };
 
-type QuestionSpec = {
+export type QuestionSpec = {
   /** The exam guide task statement; leave it out for a question about the exam itself. */
   task?: string;
   stem: string;
@@ -35,7 +36,7 @@ type QuestionSpec = {
 };
 
 /** Parse and validate one fence. Also used to serve the question for review. */
-function parseQuestion(source: string): QuestionSpec {
+export function parseQuestion(source: string): QuestionSpec {
   const reader = new Reader();
   const root = reader.object(parseJson(source), "block", [
     "task",
@@ -269,6 +270,7 @@ export function examQuestion(source: string, index: number): Element {
       id,
       "data-ck": "exam-question",
       // With the lesson's slug, this names the question in the mistake bank.
+      "data-ck-qid": stemHash(spec.stem),
       "data-ck-choose": String(spec.choose),
       "data-ck-state": "open",
       "aria-label": spec.task ? `Exam-style question, task ${spec.task}` : "Quick check",
