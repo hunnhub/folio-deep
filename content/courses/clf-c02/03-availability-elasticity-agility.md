@@ -234,3 +234,52 @@ Elasticity questions often come as multiple response. Each correct option is one
 - High availability keeps a system running through a failure, perhaps briefly degraded; fault tolerance keeps full service through it, at the price of spare capacity.
 - Disaster recovery restores the entire workload after a larger event, such as losing a Region or data, and needs point-in-time backups because replication copies mistakes too.
 - Agility is how fast people can change and experiment; if the scenario is about traffic it is elasticity, and if it is about trying something new it is agility.
+
+## Check yourself
+
+Three questions, one at a time. The exam simulation under this lesson has twelve more.
+
+```exam-question
+{
+  "task": "1.1",
+  "stem": "A company runs its reporting database on a single Amazon EC2 instance. As the data grows, the team changes the instance to a type with twice the memory and processing power. What is this an example of?",
+  "cues": ["single Amazon EC2 instance", "twice the memory and processing power"],
+  "options": [
+    { "text": "Horizontal scaling", "why": "Horizontal scaling adds more instances. Here the number stays at one; only its size changes." },
+    { "text": "Vertical scaling", "correct": true, "why": "A bigger machine with more memory and processing power is scaling up, also called vertical scaling." },
+    { "text": "Elasticity", "why": "Elasticity adds and releases capacity as demand changes, usually automatically. A one-time manual resize that never shrinks is not elastic." },
+    { "text": "High availability", "why": "It is still a single instance, so it is still a single point of failure. A bigger one fails just the same." }
+  ],
+  "rule": "Bigger machine: vertical, scale up. More machines: horizontal, scale out. Neither is elastic unless capacity also shrinks with demand."
+}
+```
+
+```exam-question
+{
+  "task": "1.1",
+  "stem": "Before moving to AWS, a media company's developers waited two months for hardware to test a new search feature. Now they build a test environment in an afternoon, run the experiment for two days, and delete it if the idea fails. Which benefit of the AWS Cloud does this show?",
+  "cues": ["in an afternoon", "delete it if the idea fails"],
+  "options": [
+    { "text": "Elasticity", "why": "Tempting because it sounds fast, but elasticity is capacity reacting to load. Nothing here is about traffic rising or falling." },
+    { "text": "High availability", "why": "Nothing in the scenario is about staying up when something fails." },
+    { "text": "Fault tolerance", "why": "Fault tolerance is about keeping full service when a component fails, not about trying new ideas." },
+    { "text": "Agility", "correct": true, "why": "Resources in an afternoon instead of months make experiments cheap, so ideas can be tried and thrown away. That is agility." }
+  ],
+  "rule": "If the scenario is about trying something new quickly, it is agility. If it is about traffic going up and down, it is elasticity."
+}
+```
+
+```exam-question
+{
+  "task": "1.1",
+  "stem": "A company stores its order data in a database that is copied continuously to a second Availability Zone. A faulty script deletes a day of orders, and the deletion is copied to the second zone within seconds. What would have let the company get the orders back?",
+  "cues": ["copied continuously", "deletes a day of orders"],
+  "options": [
+    { "text": "Point-in-time backups kept separately, as part of a disaster recovery plan", "correct": true, "why": "A backup taken before the script ran is untouched by the deletion. AWS stresses that replication for availability does not replace point-in-time backups." },
+    { "text": "A third copy of the database in another Availability Zone", "why": "Continuous copying would have deleted the orders in the third zone too. More copies of the same data do not undo a deletion." },
+    { "text": "Automatic scaling to add capacity when the database is busy", "why": "Scaling changes capacity to match demand. It does nothing for data that is already deleted." },
+    { "text": "A larger instance type for the database", "why": "A bigger machine is vertical scaling. It changes capacity, not which data exists." }
+  ],
+  "rule": "High availability copies every change, mistakes included. Getting data back after deletion or corruption needs point-in-time backups: disaster recovery."
+}
+```
