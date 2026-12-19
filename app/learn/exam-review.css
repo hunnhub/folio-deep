@@ -1,0 +1,178 @@
+/*
+ * The review page of an exam-prep guide (components/review/exam-review.tsx):
+ * the mistake bank and the readiness meter. Built on the exam room's tokens
+ * and pieces (exam-room.css: the top bar, buttons, panels, dial, domain
+ * rows), so the two read as one product.
+ */
+
+.rv {
+  --tone: var(--er-bad);
+}
+
+.rv-body {
+  max-width: 62rem;
+}
+
+/* ── Mistake bank ─────────────────────────────────────────────────────── */
+
+.rv-bank {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+  gap: 1.5rem 2.5rem;
+  animation: rv-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.rv-bank__title {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.rv-bank[data-due] .rv-bank__title {
+  color: var(--er-sel);
+}
+
+.rv-bank__meta {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-code);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.rv-bank__lead {
+  max-width: 34rem;
+  margin: 0.9rem 0 1.3rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.rv-bank__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.rv-error {
+  margin: 0.8rem 0 0;
+  font-size: 0.85rem;
+  color: var(--er-bad);
+}
+
+.rv-bank__side {
+  display: grid;
+  align-content: start;
+  gap: 1.2rem;
+}
+
+.rv-forecast {
+  margin: 0;
+  padding: 0.9rem 1rem 0.75rem;
+  border: 1px solid var(--er-frame);
+  border-radius: 12px;
+  background: var(--er-panel);
+}
+
+.rv-forecast figcaption {
+  font-family: var(--font-code);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rv-forecast ol {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.35rem;
+  height: 6.2rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rv-forecast li {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-items: end;
+  justify-items: center;
+  gap: 0.25rem;
+}
+
+.rv-forecast__n {
+  min-height: 1em;
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.rv-forecast__bar {
+  width: 100%;
+  max-width: 1.6rem;
+  height: calc(var(--h) * 100%);
+  min-height: 3px;
+  border-radius: 5px 5px 2px 2px;
+  background: color-mix(in srgb, var(--er-sel) 38%, var(--er-panel));
+  transform-origin: bottom;
+  animation: er-grow-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 0.15s);
+}
+
+.rv-forecast__bar[data-today] {
+  background: var(--er-sel);
+}
+
+.rv-forecast__day {
+  font-family: var(--font-code);
+  font-size: 0.6rem;
+  color: var(--muted);
+}
+
+@keyframes er-grow-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.rv-lessons {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rv-lessons li {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--er-frame);
+  font-size: 0.82rem;
+}
+
+.rv-lessons__n {
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.rv-lessons__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rv-lessons__count {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.rv-lessons__count b {
+  font-weight: 600;
+  color: var(--er-sel);
+}
