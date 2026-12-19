@@ -265,6 +265,146 @@
         "c"
       ],
       "explanation": "The six advantages are: trade fixed for variable expense, economies of scale, stop guessing capacity, increase speed and agility, stop spending money running and maintaining data centers, and go global in minutes."
+    },
+    {
+      "id": "q09-payg",
+      "type": "multi-choice",
+      "skill": "Task 1.4",
+      "title": "Pay as you go",
+      "prompt": "Which statements about AWS pay-as-you-go pricing are true? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "You can stop paying for a resource by stopping or deleting it.",
+          "feedback": "Correct. Charges follow use, so turning a resource off ends its usage charge."
+        },
+        {
+          "id": "b",
+          "text": "Your bill is the same every month.",
+          "feedback": "The opposite. A pay-as-you-go bill follows usage, so it changes from month to month."
+        },
+        {
+          "id": "c",
+          "text": "No long-term contract is required to start.",
+          "feedback": "Correct. You can start and stop at any time. Commitments exist only as optional discounts."
+        },
+        {
+          "id": "d",
+          "text": "You must pay for a year of capacity in advance.",
+          "feedback": "That describes buying hardware, or an optional upfront commitment. Pay-as-you-go needs nothing in advance."
+        },
+        {
+          "id": "e",
+          "text": "Only storage is billed; compute is free.",
+          "feedback": "Compute is billed too, for the time it runs."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "Pay-as-you-go means paying for what you use, while you use it, with no long-term contract needed."
+    },
+    {
+      "id": "q10-on-prem",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "On premises",
+      "prompt": "Which statement describes an on-premises deployment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The company runs its applications on hardware it owns and operates in its own facilities.",
+          "feedback": "Correct. On premises means your hardware, in your building or in space you rent, run by you."
+        },
+        {
+          "id": "b",
+          "text": "The company runs its applications on AWS in a Region close to its office.",
+          "feedback": "Running on AWS is a cloud deployment, wherever the Region is."
+        },
+        {
+          "id": "c",
+          "text": "The company uses a software product over the internet and pays per user.",
+          "feedback": "That describes software as a service, a cloud model covered in lesson 02."
+        },
+        {
+          "id": "d",
+          "text": "The company rents servers by the second from a cloud provider.",
+          "feedback": "Renting by the second is the cloud's pay-as-you-go model, the opposite of on premises."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "On premises is the model the exam compares the cloud with: hardware you buy, house and run yourself."
+    },
+    {
+      "id": "q11-not-cheaper",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "When the cloud costs more",
+      "prompt": "A company moved to AWS but its bill is higher than expected. It runs 40 servers all month, although it needs 40 only on Fridays and 10 on other days. What is the main cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS charges extra for servers that sit idle.",
+          "feedback": "There is no idle surcharge. The company simply pays for every server that runs, busy or not."
+        },
+        {
+          "id": "b",
+          "text": "Capacity is not following demand: the company pays for servers it doesn't need most of the week.",
+          "feedback": "Correct. Pay-as-you-go saves money only when capacity follows demand. Running Friday's capacity all week wastes most of it."
+        },
+        {
+          "id": "c",
+          "text": "Cloud computing is always more expensive than on premises.",
+          "feedback": "Not true. It depends on how well capacity follows demand, which here it doesn't."
+        },
+        {
+          "id": "d",
+          "text": "The company must buy its servers before it can turn them off.",
+          "feedback": "Nothing on AWS has to be bought before it can be stopped. Stopping unneeded servers is exactly the fix."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "You pay for what runs, not for what you need. Matching capacity to demand, by hand or automatically with Auto Scaling, is what makes the cloud cheaper."
+    },
+    {
+      "id": "q12-migration-benefits",
+      "type": "multi-choice",
+      "skill": "Task 1.1",
+      "title": "Benefits of moving to AWS",
+      "prompt": "A retail company plans to move its online store from its own data center to the AWS Cloud. Which benefits will the company gain from the move? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "New servers can be ready in minutes instead of weeks.",
+          "feedback": "Correct. Provisioning in minutes is the speed and agility advantage, and it applies the moment the store runs on AWS."
+        },
+        {
+          "id": "b",
+          "text": "AWS becomes responsible for patching the store's application code.",
+          "feedback": "Your own application code is always your responsibility, on premises or in the cloud. Lesson 10 draws this line exactly."
+        },
+        {
+          "id": "c",
+          "text": "The company pays for computing capacity only while it uses it.",
+          "feedback": "Correct. This is trading fixed expense for variable expense: no hardware bought up front, a bill that follows use."
+        },
+        {
+          "id": "d",
+          "text": "The store will be available 100% of the time without any design work.",
+          "feedback": "AWS gives you the building blocks for high availability, but no service promises 100%, and a single server in one place can still fail. Availability is something you design for (lesson 03)."
+        },
+        {
+          "id": "e",
+          "text": "The company's monthly IT bill becomes a fixed amount that never changes.",
+          "feedback": "The opposite of pay as you go. A bill that follows use changes as traffic changes."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "Moving to AWS brings the advantages the exam lists, here speed and agility plus variable instead of fixed expense. It does not move your application security or your architecture decisions to AWS."
     }
   ]
 }
