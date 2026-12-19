@@ -186,3 +186,12 @@ Licensing questions hang on one detail in the stem: whether the company already 
   "rule": "Owns licenses that may move: BYOL. No licenses, or no wish to manage them: license included."
 }
 ```
+
+## Key takeaways
+
+- Running your own data center means capital expense on hardware plus operating costs that are mostly fixed; AWS turns both into a variable expense that follows use.
+- The server price is a small part of on-premises cost: power, cooling, space, network gear, licenses, hardware refresh, repairs, idle capacity and staff make up the rest.
+- Total cost of ownership compares everything it costs to own and run IT yourself with everything the same work costs on AWS, including the move, and Migration Evaluator builds that business case at no charge.
+- Bring your own license reuses licenses the company already owns; license included rents the license inside the hourly price.
+- Rightsizing matches instance size to real use, takes minutes on AWS, and AWS Compute Optimizer recommends the sizes.
+- Automation cuts cost by switching off what nobody uses, scaling with demand, and saving staff time and mistakes through templates and managed services.
