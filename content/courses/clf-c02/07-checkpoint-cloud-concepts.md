@@ -19,3 +19,14 @@ Exam guide v1.3 splits Domain 1 into four task statements. Cloud economics lists
 | 1.4 Understand concepts of cloud economics. | 6 | [lesson 04](/learn/clf-c02/04-cloud-economics), [lesson 01](/learn/clf-c02/01-why-the-cloud-exists) |
 
 Four of the twenty are multiple response, marked "(Select TWO.)". The traps are the ones the lessons warned you about: advantages that sound alike, scalability against elasticity, high availability against fault tolerance, least operational overhead, look-alike pillars, the Well-Architected Tool against Trusted Advisor, rehost against replatform, and BYOL against license included.
+
+## How to sit it
+
+Sit it in one go, the way you will sit the real exam:
+
+- **28 minutes** for 20 questions, the real exam's pace of 90 minutes for 65. The clock does not pause.
+- **No notes**, and no lesson open in another tab. You are measuring what you can recall, not what you can look up.
+- **Answer every question.** A blank scores the same as a wrong answer. If one stumps you, pick your best guess, flag it and move on, then come back to the flagged ones if time is left.
+- **Multiple response is all or nothing**: both picks must be right.
+
+Like the exam, the room shows no feedback until you submit.
