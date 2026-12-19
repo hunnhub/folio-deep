@@ -129,3 +129,55 @@ Two look-alikes need one line each:
 
 > [!TIP]
 > If you opened the practice account from [lesson 00](/learn/clf-c02/00-the-exam-decoded), check it against the root user checklist now: MFA registered, no root access keys, and a separate administrative identity for daily work.
+
+## How the exam asks it
+
+Questions on this lesson name a need and ask which tool or practice meets it. These words decide them:
+
+| The question says | The answer is | The trap |
+| --- | --- | --- |
+| "only the root user can", "requires root user credentials" | Close the account, change the root email or password, restore a locked-out administrator | Tasks any administrator can do, such as creating IAM users |
+| "protect the root user" | MFA, no access keys, use it only for root-only tasks | An IAM policy that limits the root user |
+| "a second factor", "stolen password" | MFA; a passkey or security key if "phishing-resistant" | A stricter password policy |
+| "store database credentials", "rotate automatically" | AWS Secrets Manager | Parameter Store, which has no rotation |
+| "configuration values", "no additional cost" | Systems Manager Parameter Store | Secrets Manager, billed per secret |
+| "employees sign in once", "many AWS accounts" | IAM Identity Center | An IAM user per person in every account |
+| "existing corporate identities", "SAML 2.0" | Federation, usually through IAM Identity Center | Creating IAM users for everyone |
+| "customers of a mobile app", "sign in with Google" | Amazon Cognito | IAM Identity Center, which is for the workforce |
+| "access resources in another AWS account" | A cross-account IAM role | Sharing access keys between accounts |
+| "long-term credentials", "access keys in code" | A role or other temporary credentials | Rotating the keys more often |
+
+Here is the classic root question. Two options sound like they could work.
+
+```exam-question
+{
+  "task": "2.3",
+  "stem": "The only IAM administrator in a company's AWS account accidentally detached the AdministratorAccess policy from their own IAM user. No other IAM user can manage IAM. How can the company restore the administrator's permissions?",
+  "cues": ["only IAM administrator", "their own IAM user"],
+  "options": [
+    { "text": "Open a case with AWS Support and ask AWS to reattach the policy.", "why": "AWS does not manage the identities and permissions in your account; that is your side of the shared responsibility model. The account already holds an identity that can fix it." },
+    { "text": "Sign in as the root user and reattach the policy to the administrator's IAM user.", "correct": true, "why": "Restoring IAM permissions when the only administrator is locked out is one of the tasks AWS lists for the root user, which no policy can limit." },
+    { "text": "Have the administrator sign in again, because detaching a policy takes effect only after a day.", "why": "Policy changes take effect quickly. Signing in again does not bring back a policy that is no longer attached." },
+    { "text": "Ask a developer to attach the policy, because every IAM user can manage their colleagues' permissions.", "why": "A new IAM user can do nothing until a policy allows it. Managing other users' permissions needs IAM permissions that no remaining user has." }
+  ],
+  "rule": "When every administrator is locked out of IAM, the root user restores the permissions. It is one of the few jobs that need root."
+}
+```
+
+Protection questions often come as multiple response. Each correct option is on the checklist.
+
+```exam-question
+{
+  "task": "2.3",
+  "stem": "A security review of a company's standalone AWS account finds that the root user has an active access key and that the founders sign in as the root user every day. Which actions follow AWS best practices for protecting the root user?",
+  "cues": ["active access key", "every day"],
+  "options": [
+    { "text": "Delete the root user's access key and do not create a new one.", "correct": true, "why": "Root access keys are long-term credentials with complete access. AWS recommends never having them; root tasks are done in the console." },
+    { "text": "Attach an IAM policy to the root user that allows only billing actions.", "why": "No IAM policy in the account can limit the root user. Protection comes from MFA, no keys and rare use, not from a policy." },
+    { "text": "Register a passkey or security key as MFA for the root user, and create an administrative identity for daily work.", "correct": true, "why": "MFA is required for root users and phishing-resistant MFA is AWS's recommendation. Daily work then moves to an identity that policies can limit." },
+    { "text": "Share the root password with every administrator so the account is never locked.", "why": "Sharing the most powerful credential multiplies the ways it can leak. AWS advises against sharing it except where there is a strict business need." },
+    { "text": "Rotate the root user's access key every 90 days and keep using it in scripts.", "why": "Rotation shortens how long a leaked key works, but the key still has complete access. The best practice is no root access key at all." }
+  ],
+  "rule": "Protect the root user with MFA, no access keys, and an administrator identity for everything else. No policy can do it for you."
+}
+```
