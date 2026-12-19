@@ -101,3 +101,66 @@ Buying for the peak never fails a customer, but 59% of what you paid for sits id
 Notice what happened to the price. Owning was the cheaper way to get *a server*. Renting was the cheaper way to get *the servers you needed*. That is the whole economic case for the cloud: on premises you pay for your guess, in the cloud you pay for what actually happened. The prices here are invented to keep the arithmetic simple, but the shape is real, and it sits behind most exam questions about cost.
 
 Two terms come out of this picture. A server bought up front is a **capital expense** (CapEx): a large, fixed payment for something you own. Renting is an **operating expense** (OpEx): paid as you go, and it rises and falls with use. And capacity that grows and shrinks with demand, as in the third strategy, is called **elastic**. Lesson 03 is about elasticity, and lesson 04 about the money.
+
+## The six advantages, in AWS's words
+
+AWS sums up the case for the cloud as six advantages. The exam uses their names almost word for word, and a common question describes one in a scenario and asks you to name it. Read each card's "Exam says" line: those are the phrases that will point at it.
+
+```concept-cards
+{
+  "title": "The six advantages of cloud computing",
+  "cards": [
+    {
+      "tag": "Cost",
+      "name": "Trade fixed expense for variable expense",
+      "body": "Instead of paying for data centers and servers before you know how you will use them, you pay only when you use computing resources, and only for how much you use.",
+      "cues": ["pay only for what you use", "no upfront investment", "avoid capital expense"],
+      "not": "Economies of scale, which is about AWS's lower price per unit, not about when and how you pay."
+    },
+    {
+      "tag": "Cost",
+      "name": "Benefit from massive economies of scale",
+      "body": "AWS buys hardware, power and bandwidth for hundreds of thousands of customers at once. That lowers its costs, and it passes them on as lower pay-as-you-go prices.",
+      "cues": ["lower prices", "aggregated usage", "AWS's size"],
+      "not": "Trade fixed for variable expense, which is about paying per use."
+    },
+    {
+      "tag": "Capacity",
+      "name": "Stop guessing capacity",
+      "body": "Scale up or down within minutes as demand changes, instead of committing to a number of servers in advance and ending up with idle machines or too few.",
+      "cues": ["unpredictable demand", "avoid over-provisioning", "scale as needed"],
+      "not": "Increase speed and agility, which is about how fast you can try new things."
+    },
+    {
+      "tag": "Speed",
+      "name": "Increase speed and agility",
+      "body": "New resources are a click away, so the time to get a server drops from weeks to minutes. Experiments become cheap, so teams try more ideas and ship sooner.",
+      "cues": ["experiment", "faster time to market", "minutes instead of weeks"],
+      "not": "Go global in minutes, which is about reaching distant users, not about speed of change."
+    },
+    {
+      "tag": "Focus",
+      "name": "Stop spending money running and maintaining data centers",
+      "body": "Racking, stacking and powering servers becomes AWS's job, so your people spend their time on the projects that make your business different.",
+      "cues": ["focus on customers", "no data center maintenance", "undifferentiated heavy lifting"],
+      "not": "Trade fixed for variable expense. This one is about effort and focus, not the shape of the bill."
+    },
+    {
+      "tag": "Reach",
+      "name": "Go global in minutes",
+      "body": "Deploy your application in AWS Regions around the world with a few clicks, so users far away get lower latency and a better experience, at little extra cost.",
+      "cues": ["customers in other countries", "lower latency worldwide", "multiple Regions"],
+      "not": "Increase speed and agility, which is about time, not distance."
+    }
+  ]
+}
+```
+
+Two pairs cause most of the mistakes, so separate them now.
+
+**Variable expense or economies of scale?** Both are about money. Variable expense is about *how* you pay: only for what you use, with nothing up front. Economies of scale is about *how much* each unit costs: AWS buys for so many customers that its costs, and so your prices, are lower. If the scenario talks about upfront costs or paying for use, it is variable expense. If it talks about lower prices because AWS is big, it is economies of scale.
+
+**Speed and agility, or go global?** Both sound fast. Agility is about time: a server in minutes instead of weeks, so you can experiment. Going global is about distance: serving users in other countries with low latency. **Latency** is the delay between a user's request and the response, and it grows with distance. If the scenario mentions other countries or latency, it is going global.
+
+> [!WARNING]
+> The cloud is not automatically cheaper. You pay for what you leave running, not for what you meant to use, so a server left on all month is billed all month. Pay-as-you-go saves money only when your capacity actually follows your demand.
