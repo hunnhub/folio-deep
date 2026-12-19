@@ -1887,3 +1887,97 @@
   stroke-linejoin: round;
   stroke-width: 2;
 }
+
+/* The server room */
+
+.prose .ck-scene .sc-rack {
+  fill: var(--sc-rack);
+}
+
+.prose .ck-scene .sc-slot {
+  fill: var(--sc-slot);
+}
+
+.prose .ck-scene .sc-vent {
+  fill: var(--sc-vent);
+}
+
+.prose .ck-scene .sc-led {
+  animation: sc-blink 2.6s steps(2, jump-none) var(--d, 0s) infinite;
+}
+
+.prose .ck-scene .sc-led--green {
+  fill: #6fd39a;
+}
+
+.prose .ck-scene .sc-led--amber {
+  fill: #f2b14e;
+}
+
+@keyframes sc-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.prose .ck-scene .sc-wave {
+  fill: none;
+  stroke: var(--ck-ochre);
+  stroke-linecap: round;
+  stroke-width: 2.2;
+  opacity: 0;
+  animation: sc-rise 3s ease-out var(--d, 0s) infinite;
+}
+
+@keyframes sc-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  35% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+.prose .ck-scene .sc-paper {
+  fill: var(--sc-paper);
+  stroke: var(--ck-frame-strong);
+}
+
+.prose .ck-scene .sc-cal-head {
+  fill: var(--ck-bad);
+}
+
+.prose .ck-scene .sc-cal-text {
+  fill: #fdfcfa;
+  font-family: var(--font-code);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.prose .ck-scene .sc-day {
+  fill: var(--ck-frame);
+}
+
+.prose .ck-scene .sc-ring {
+  fill: none;
+  stroke: var(--ck-bad);
+  stroke-width: 2.2;
+}
+
+.prose .ck-scene .sc-box {
+  fill: var(--sc-box);
+}
+
+.prose .ck-scene .sc-tape {
+  fill: var(--sc-tape);
+}
+
+.prose .ck-scene .sc-box-label {
+  fill: var(--sc-box-label);
+}
