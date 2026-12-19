@@ -31,3 +31,22 @@ Every concept lesson has the same shape, so a reader always knows where they are
 5. **Check yourself**: two or three `exam-question` blocks in a row (they render as a deck, one card at a time; `task` may be left out for a "Quick check" about the exam itself), then the lesson's practice set (an exercise JSON of 10 to 15 exam-style questions, sat in the exam room launched from the card under the lesson).
 
 Checkpoints and mock exams are short pages whose weight is the exercise: a checkpoint is 20 questions on one domain, a mock is 65 questions in 90 minutes weighted like the real exam.
+
+## The 12-day plan
+
+About two hours a day. Days 1 to 9 teach, days 10 to 12 are exam practice.
+
+| Day | Lessons | Practice |
+| --- | --- | --- |
+| 1 | 00, 01, 02, 03 | practice sets 01 to 03 |
+| 2 | 04, 05, 06 | 07 Checkpoint: Cloud Concepts |
+| 3 | 08, 09, 10, 11 | practice sets |
+| 4 | 12, 13, 14 | practice sets |
+| 5 | 15, 16 | 17 Checkpoint: Security |
+| 6 | 18, 19, 20, 21 | practice sets |
+| 7 | 22, 23, 24, 25 | practice sets |
+| 8 | 26, 27, 28, 29, 30 | 31 Checkpoint: Technology |
+| 9 | 32, 33, 34, 35 | 36 Checkpoint: Billing and Support |
+| 10 | 37 | 40 Mock exam 1, then review every miss |
+| 11 | 38 | 41 Mock exam 2, then review every miss |
+| 12 | 39 | 42 Mock exam 3 in the morning, light review, early night |
