@@ -91,7 +91,11 @@ export default async function LessonPage({ params }: Props) {
     ? {
         href: exerciseHref(course, lesson),
         questionCount: exercise.questionCount,
-        estimatedMinutes: exercise.estimatedMinutes,
+        estimatedMinutes:
+          exercise.examRoom && exercise.timeLimitMinutes
+            ? exercise.timeLimitMinutes
+            : exercise.estimatedMinutes,
+        exam: Boolean(exercise.examRoom),
       }
     : null;
   const html = await renderMarkdown(current.content);
