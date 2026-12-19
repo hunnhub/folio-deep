@@ -145,3 +145,23 @@ Read down the right-hand column and you have the operational case for infrastruc
 > One habit undoes all of this: changing a stack's resources by hand in the console. The template stops describing what really exists. CloudFormation calls this drift and can detect it, but the cure is discipline: change the template, never the resource.
 
 If you would rather write infrastructure in TypeScript or Python than in YAML, the AWS Cloud Development Kit (CDK) turns code into CloudFormation templates. It appears in neither of the exam's service lists, so on the exam infrastructure as code means CloudFormation. Lesson 30 returns to CloudFormation among the tools for managing AWS.
+
+## One-time or repeatable: choosing the tool
+
+The exam guide's second skill for this task is deciding between one-time operations and repeatable processes. The useful question is not which tool is best, but whether the task will happen again and must come out the same.
+
+![A decision path for choosing a tool, asked in order. A one-off task, such as exploring, checking or one change: the console. Something the application does while it runs: an SDK. Infrastructure that must come out the same every time: a CloudFormation template, built as a stack. Anything else that repeats, such as reports and routine checks: an AWS CLI script. A note at the bottom: if you only need a web app running, AWS Elastic Beanstalk runs your code with the servers handled for you.](/learn/clf-c02/09-one-time-or-repeatable.svg)
+
+Walk the bakery's three jobs through it. Monday's bucket was a one-off, so the console was right: quick, visual, nothing to write, and it shows options you didn't know existed. Writing a template for something you will do once is effort with no payoff. The exception is a resource that belongs to a stack: change its template instead.
+
+Tuesday's uploads are work the application does while it runs, for its customers, so they belong in its code through an SDK.
+
+March's test copy is infrastructure that must match the original, so it belongs in a CloudFormation template. The same holds for a copy in another Region, for anything that must be reviewed before it changes, and for anything that must be rebuilt quickly after a disaster.
+
+Everything else that repeats, such as a weekly report of what is running or a routine check, fits a CLI script that a person or a schedule can rerun.
+
+So a task should be automated when it will happen again (on a schedule, or for each new customer, team or environment), when it must come out identical, when it must be reviewed or audited, or when it must be rebuilt fast. When none of these holds, the console is the right tool, and automating would cost more effort than it saves.
+
+The note at the bottom of the picture is a different kind of answer. AWS Elastic Beanstalk, the platform as a service example from [lesson 02](/learn/clf-c02/02-service-and-deployment-models), deploys an application rather than describing infrastructure. You upload your code, and Beanstalk provisions the servers, configures load balancing, sets up health monitoring and scales the environment. There is no template to write and no infrastructure to design. Like CloudFormation, it adds no charge of its own: you pay for the resources it runs.
+
+Beanstalk and CloudFormation both build resources for you, which is why the exam pairs them. Tell them apart by what the company hands over. If it hands over application code and wants it running, that is Beanstalk. If it writes down exactly which resources should exist and wants them built the same way every time, that is CloudFormation. Lesson 20 places Beanstalk among the other ways to run code.
