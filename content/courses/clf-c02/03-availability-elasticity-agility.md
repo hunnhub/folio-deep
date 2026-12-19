@@ -225,3 +225,12 @@ Elasticity questions often come as multiple response. Each correct option is one
   "rule": "Elasticity is both directions, automatically: add when demand rises, release when it falls. Failures are availability; one bigger server is vertical scaling."
 }
 ```
+
+## Key takeaways
+
+- Scalability is the ability to grow; elasticity is acquiring resources as demand rises and releasing them as it falls, which AWS can do automatically.
+- Running on AWS does not make an application elastic: fixed capacity in the cloud is scalable but not elastic, and it pays for idle servers.
+- Scaling up (vertical) makes one machine bigger, with a size ceiling, a restart and a single point of failure; scaling out (horizontal) adds machines behind a load balancer.
+- High availability keeps a system running through a failure, perhaps briefly degraded; fault tolerance keeps full service through it, at the price of spare capacity.
+- Disaster recovery restores the entire workload after a larger event, such as losing a Region or data, and needs point-in-time backups because replication copies mistakes too.
+- Agility is how fast people can change and experiment; if the scenario is about traffic it is elasticity, and if it is about trying something new it is agility.
