@@ -165,3 +165,51 @@ So a task should be automated when it will happen again (on a schedule, or for e
 The note at the bottom of the picture is a different kind of answer. AWS Elastic Beanstalk, the platform as a service example from [lesson 02](/learn/clf-c02/02-service-and-deployment-models), deploys an application rather than describing infrastructure. You upload your code, and Beanstalk provisions the servers, configures load balancing, sets up health monitoring and scales the environment. There is no template to write and no infrastructure to design. Like CloudFormation, it adds no charge of its own: you pay for the resources it runs.
 
 Beanstalk and CloudFormation both build resources for you, which is why the exam pairs them. Tell them apart by what the company hands over. If it hands over application code and wants it running, that is Beanstalk. If it writes down exactly which resources should exist and wants them built the same way every time, that is CloudFormation. Lesson 20 places Beanstalk among the other ways to run code.
+
+## How the exam asks it
+
+Questions on this lesson describe a task and ask which way of using AWS fits it. These words decide them:
+
+| The question says | The answer is | The trap |
+| --- | --- | --- |
+| "repeatable", "consistent environments", "version control", "template", "infrastructure as code" | AWS CloudFormation | The console, where a person repeats every click |
+| "from application code", "its Java application calls AWS" | An AWS SDK | The CLI, which runs in a terminal outside the application |
+| "script", "command line", "terminal", "shell" | The AWS CLI | An SDK, which lives inside application code |
+| "visual", "web browser", "occasional", "no programming experience" | The AWS Management Console | CloudFormation, which means writing a template first |
+| "programmatic access" | APIs, SDKs or the CLI | The console, which is a person clicking |
+| "deploy an application without managing servers", "upload the code" | AWS Elastic Beanstalk | CloudFormation, which builds what you describe but leaves the describing to you |
+| "one time", "a single change", "try a service" | The console, no automation | A template for work that will never repeat |
+
+Here is the infrastructure as code question in its usual form. Two of the wrong options are tools that could build the environment, just not the way the requirements demand.
+
+```exam-question
+{
+  "task": "3.1",
+  "stem": "A company is expanding into three AWS Regions. Each Region needs the same network, servers and database, configured identically. The security team requires every infrastructure change to be reviewed in the company's version control system before it is applied. Which approach meets these requirements?",
+  "cues": ["configured identically", "version control system"],
+  "options": [
+    { "text": "Build each Region in the AWS Management Console, following a written checklist", "why": "A checklist still relies on a person repeating every click, three times over, and changes made in the console never pass through version control." },
+    { "text": "Have an administrator type the AWS CLI commands for each Region", "why": "Commands typed by hand are as hard to repeat exactly as clicks, and nothing about them is reviewed in version control before they run." },
+    { "text": "Describe the environment in an AWS CloudFormation template and create a stack in each Region", "correct": true, "why": "One template builds identical stacks in all three Regions, and because it is a text file it lives in version control, where every change is reviewed before it is applied." },
+    { "text": "Deploy the application with AWS Elastic Beanstalk in each Region", "why": "Beanstalk deploys application code without you managing the infrastructure. Describing and reviewing the network, servers and database themselves as code is CloudFormation's job." }
+  ],
+  "rule": "Identical environments plus version control or review means infrastructure as code: AWS CloudFormation."
+}
+```
+
+The Beanstalk question turns the same pair around. This time the company wants to describe nothing.
+
+```exam-question
+{
+  "task": "3.1",
+  "stem": "A small team has written a web application in Node.js. They want to upload the code and have AWS handle capacity provisioning, load balancing, scaling and health monitoring. Nobody on the team wants to design or describe the infrastructure. Which AWS service should they use?",
+  "cues": ["upload the code", "Nobody on the team wants to design or describe the infrastructure"],
+  "options": [
+    { "text": "AWS Elastic Beanstalk", "correct": true, "why": "Beanstalk takes the code and builds and runs what it needs: servers, load balancing, scaling and health monitoring. There is no infrastructure for the team to design." },
+    { "text": "AWS CloudFormation", "why": "CloudFormation builds exactly what a template describes, so the team would first have to design the servers, load balancer and scaling and write them down." },
+    { "text": "The AWS CLI", "why": "The CLI makes individual API calls from a terminal. The team would still decide on and create every resource itself, command by command." },
+    { "text": "An AWS SDK", "why": "SDKs let application code call AWS services. They do not deploy or run the application." }
+  ],
+  "rule": "Hand over code and want it running: Elastic Beanstalk. Write down exactly which resources should exist: CloudFormation."
+}
+```
