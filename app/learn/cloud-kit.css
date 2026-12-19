@@ -2209,3 +2209,9 @@
     opacity: 0;
   }
 }
+
+/* A wrong first answer, saved to the mistake bank (components/cloud-kit.tsx). */
+.prose .ck-q__banked {
+  color: var(--muted);
+  font-weight: 450;
+}
