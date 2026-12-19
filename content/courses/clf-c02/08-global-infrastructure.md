@@ -189,3 +189,12 @@ Multi-Region questions often come as multiple response. Each correct option is o
   "rule": "A second Region answers a lost Region, slow responses for users on another continent, or data sovereignty. A failed data center is multi-AZ; slow cacheable content is edge locations."
 }
 ```
+
+## Key takeaways
+
+- A Region is a geographic area with at least three isolated Availability Zones, and each zone is one or more discrete data centers with redundant power, networking and connectivity.
+- Zones are many kilometers apart, share no generators, cooling or power substations, and are linked by low-latency fiber, so one building's failure does not reach the others.
+- High availability means spreading across several Availability Zones in one Region; a second Region is for disaster recovery, business continuity, users on other continents or data sovereignty.
+- Regions are isolated: resources stay in the Region where you created them, and nothing is copied to another Region unless you copy it.
+- Choose a Region by compliance first, then latency to users, then the services and features offered there, then price.
+- Edge locations cache content (CloudFront) and answer DNS (Route 53) close to users, Local Zones run AWS services in a city near users, and Outposts runs them in your own building.
