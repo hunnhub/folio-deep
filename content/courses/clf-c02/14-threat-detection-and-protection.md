@@ -207,3 +207,12 @@ Detection questions often come as multiple response, with each correct option lo
   "rule": "Suspicious behavior is GuardDuty; weak software is Inspector. Both can watch the same EC2 instance, from different angles."
 }
 ```
+
+## Key takeaways
+
+- AWS Shield protects against DDoS attacks: Shield Standard is automatic and at no additional charge for every customer, and Shield Advanced is a paid subscription that adds 24/7 access to the Shield Response Team, DDoS cost protection and wider coverage.
+- AWS WAF filters web requests by rules, such as SQL injection, cross-site scripting, IP addresses, countries and request rates, on CloudFront, Application Load Balancers and API Gateway.
+- AWS Firewall Manager applies WAF rules, Shield Advanced protection and security group rules across the accounts of an AWS Organizations organization, including accounts added later.
+- Amazon GuardDuty detects threats in account activity, Amazon Detective investigates their root cause, Amazon Inspector scans workloads for software vulnerabilities, and Amazon Macie finds sensitive data in Amazon S3.
+- AWS Security Hub collects the other services' findings in one place and checks your accounts against security standards.
+- Detection services report problems but block nothing; blocking is the job of Shield, WAF and security groups.
