@@ -127,3 +127,15 @@ Security is rarely confused, because its trigger words are distinctive: least pr
 
 > [!TIP]
 > When two pillars fit, find the phrase that states what the company wants. "To reduce costs" and "to reduce its environmental impact" can describe the same action, and they have different answers.
+
+## The AWS Well-Architected Tool
+
+The framework is a document. The **AWS Well-Architected Tool** is the AWS service for applying it: a service in the AWS Management Console, at no additional charge, where you review a workload against the framework's best practices.
+
+![The review loop in the AWS Well-Architected Tool: describe the workload, answer the framework's questions pillar by pillar, get a list of high and medium risk issues, then follow the improvement plan and save a milestone. After changes the review repeats, and milestones show the progress.](/learn/clf-c02/05-review-loop.svg)
+
+You describe a workload, then answer the framework's questions for each pillar. The Tool compares your answers with the best practices and lists the gaps as **high risk issues**, choices that could significantly harm the business, and medium risk issues, which matter less, then builds an improvement plan to fix them. After making changes you save a **milestone**, a snapshot of the workload's state, so the next review can show progress.
+
+The questions come from a lens: the AWS Well-Architected Framework Lens is applied to every workload, and you can add AWS's lenses for particular kinds of workload or write custom lenses for your own standards.
+
+The usual distractor is AWS Trusted Advisor. Trusted Advisor runs automated checks across your whole account and flags specific problems, such as idle resources or security settings left open. The Well-Architected Tool is a guided review of one workload, where people answer questions about its design. Lessons 30 and 35 return to both.
