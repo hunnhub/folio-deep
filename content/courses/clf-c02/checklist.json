@@ -446,6 +446,468 @@
           ]
         }
       ]
+    },
+    {
+      "id": "d3",
+      "title": "Domain 3 · Cloud Technology and Services",
+      "summary": "34% of the scored content, about 17 of the 50 scored questions. The widest domain: what each core service does and which one a scenario needs.",
+      "sections": [
+        {
+          "id": "task-3-1",
+          "title": "Task 3.1 · Define methods of deploying and operating in the AWS Cloud",
+          "summary": "Knowledge of: Ways of provisioning and operating; ways to access AWS services; types of cloud deployment models.",
+          "meta": "3 skills",
+          "items": [
+            {
+              "id": "t3-1-1",
+              "title": "Programmatic access, the console, or infrastructure as code",
+              "detail": "Choose between APIs, SDKs, the CLI, the console and IaC for a task.",
+              "meta": "Lesson 09",
+              "href": "/learn/clf-c02/09-ways-to-use-aws",
+              "covers": [
+                "APIs",
+                "SDKs",
+                "AWS CLI",
+                "AWS Management Console",
+                "AWS CloudFormation"
+              ]
+            },
+            {
+              "id": "t3-1-2",
+              "title": "One-time operations or repeatable processes",
+              "detail": "Decide when a task should be automated.",
+              "meta": "Lesson 09",
+              "href": "/learn/clf-c02/09-ways-to-use-aws",
+              "covers": []
+            },
+            {
+              "id": "t3-1-3",
+              "title": "Deployment models",
+              "detail": "Tell cloud, hybrid and on-premises deployments apart.",
+              "meta": "Lesson 02",
+              "href": "/learn/clf-c02/02-service-and-deployment-models",
+              "covers": [
+                "cloud",
+                "hybrid",
+                "on-premises"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "task-3-2",
+          "title": "Task 3.2 · Define the AWS global infrastructure",
+          "summary": "Knowledge of: Regions, Availability Zones and edge locations; high availability; multiple Regions; benefits of edge locations.",
+          "meta": "4 skills",
+          "items": [
+            {
+              "id": "t3-2-1",
+              "title": "How Regions, Availability Zones and edge locations relate",
+              "detail": "Draw how they nest and what each is for.",
+              "meta": "Lesson 08",
+              "href": "/learn/clf-c02/08-global-infrastructure",
+              "covers": []
+            },
+            {
+              "id": "t3-2-2",
+              "title": "High availability across Availability Zones",
+              "detail": "Explain how several AZs give high availability.",
+              "meta": "Lesson 08",
+              "href": "/learn/clf-c02/08-global-infrastructure",
+              "covers": []
+            },
+            {
+              "id": "t3-2-3",
+              "title": "Availability Zones share no single point of failure",
+              "detail": "Say what keeps one AZ's failure from spreading to another.",
+              "meta": "Lesson 08",
+              "href": "/learn/clf-c02/08-global-infrastructure",
+              "covers": []
+            },
+            {
+              "id": "t3-2-4",
+              "title": "When to use multiple Regions",
+              "detail": "Name the reasons: disaster recovery, business continuity, low latency for end users, data sovereignty.",
+              "meta": "Lesson 08",
+              "href": "/learn/clf-c02/08-global-infrastructure",
+              "covers": []
+            }
+          ]
+        },
+        {
+          "id": "task-3-3",
+          "title": "Task 3.3 · Identify AWS compute services",
+          "summary": "Knowledge of: AWS compute services.",
+          "meta": "5 skills",
+          "items": [
+            {
+              "id": "t3-3-1",
+              "title": "EC2 instance types",
+              "detail": "Match a workload to an instance family.",
+              "meta": "Lesson 18",
+              "href": "/learn/clf-c02/18-ec2-fundamentals",
+              "covers": [
+                "compute optimized",
+                "storage optimized",
+                "memory optimized"
+              ]
+            },
+            {
+              "id": "t3-3-2",
+              "title": "Container options",
+              "detail": "Choose between ECS and EKS.",
+              "meta": "Lesson 20",
+              "href": "/learn/clf-c02/20-containers-and-serverless",
+              "covers": [
+                "Amazon ECS",
+                "Amazon EKS",
+                "Amazon ECR"
+              ]
+            },
+            {
+              "id": "t3-3-3",
+              "title": "Serverless compute options",
+              "detail": "Choose between Fargate and Lambda.",
+              "meta": "Lesson 20",
+              "href": "/learn/clf-c02/20-containers-and-serverless",
+              "covers": [
+                "AWS Fargate",
+                "AWS Lambda"
+              ]
+            },
+            {
+              "id": "t3-3-4",
+              "title": "Auto scaling provides elasticity",
+              "detail": "Explain how Auto Scaling makes a fleet elastic.",
+              "meta": "Lesson 19",
+              "href": "/learn/clf-c02/19-scaling-and-load-balancing",
+              "covers": [
+                "AWS Auto Scaling"
+              ]
+            },
+            {
+              "id": "t3-3-5",
+              "title": "The purpose of load balancers",
+              "detail": "Say what a load balancer does and which kind fits.",
+              "meta": "Lesson 19",
+              "href": "/learn/clf-c02/19-scaling-and-load-balancing",
+              "covers": [
+                "Elastic Load Balancing"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "task-3-4",
+          "title": "Task 3.4 · Identify AWS database services",
+          "summary": "Knowledge of: AWS database services; database migration.",
+          "meta": "5 skills",
+          "items": [
+            {
+              "id": "t3-4-1",
+              "title": "EC2-hosted or AWS managed databases",
+              "detail": "Decide when to run your own database on EC2.",
+              "meta": "Lesson 23",
+              "href": "/learn/clf-c02/23-databases",
+              "covers": []
+            },
+            {
+              "id": "t3-4-2",
+              "title": "Relational databases",
+              "detail": "Recognize RDS and Aurora.",
+              "meta": "Lesson 23",
+              "href": "/learn/clf-c02/23-databases",
+              "covers": [
+                "Amazon RDS",
+                "Amazon Aurora"
+              ]
+            },
+            {
+              "id": "t3-4-3",
+              "title": "NoSQL databases",
+              "detail": "Recognize DynamoDB and the other non-relational options.",
+              "meta": "Lesson 23",
+              "href": "/learn/clf-c02/23-databases",
+              "covers": [
+                "Amazon DynamoDB",
+                "Amazon DocumentDB",
+                "Amazon Neptune"
+              ]
+            },
+            {
+              "id": "t3-4-4",
+              "title": "Memory-based databases",
+              "detail": "Recognize ElastiCache.",
+              "meta": "Lesson 23",
+              "href": "/learn/clf-c02/23-databases",
+              "covers": [
+                "Amazon ElastiCache"
+              ]
+            },
+            {
+              "id": "t3-4-5",
+              "title": "Database migration tools",
+              "detail": "Tell DMS apart from SCT.",
+              "meta": "Lesson 23",
+              "href": "/learn/clf-c02/23-databases",
+              "covers": [
+                "AWS DMS",
+                "AWS SCT"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "task-3-5",
+          "title": "Task 3.5 · Identify AWS network services",
+          "summary": "Knowledge of: AWS network services.",
+          "meta": "4 skills",
+          "items": [
+            {
+              "id": "t3-5-1",
+              "title": "Components of a VPC",
+              "detail": "Name subnets, gateways and route tables and what each does.",
+              "meta": "Lesson 24",
+              "href": "/learn/clf-c02/24-vpc-and-network-security",
+              "covers": [
+                "subnets",
+                "internet gateway",
+                "NAT gateway"
+              ]
+            },
+            {
+              "id": "t3-5-2",
+              "title": "Security in a VPC",
+              "detail": "Tell security groups from network ACLs.",
+              "meta": "Lesson 24",
+              "href": "/learn/clf-c02/24-vpc-and-network-security",
+              "covers": [
+                "security groups",
+                "network ACLs",
+                "Amazon Inspector"
+              ]
+            },
+            {
+              "id": "t3-5-3",
+              "title": "The purpose of Route 53",
+              "detail": "Say what Route 53 does.",
+              "meta": "Lesson 25",
+              "href": "/learn/clf-c02/25-connectivity-dns-and-edge",
+              "covers": [
+                "Amazon Route 53"
+              ]
+            },
+            {
+              "id": "t3-5-4",
+              "title": "Network connectivity to AWS",
+              "detail": "Choose between a VPN and Direct Connect.",
+              "meta": "Lesson 25",
+              "href": "/learn/clf-c02/25-connectivity-dns-and-edge",
+              "covers": [
+                "AWS VPN",
+                "AWS Direct Connect"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "task-3-6",
+          "title": "Task 3.6 · Identify AWS storage services",
+          "summary": "Knowledge of: AWS storage services.",
+          "meta": "7 skills",
+          "items": [
+            {
+              "id": "t3-6-1",
+              "title": "Uses for object storage",
+              "detail": "Say what S3 is for.",
+              "meta": "Lesson 21",
+              "href": "/learn/clf-c02/21-s3-and-storage-classes",
+              "covers": [
+                "Amazon S3"
+              ]
+            },
+            {
+              "id": "t3-6-2",
+              "title": "S3 storage classes",
+              "detail": "Pick the right S3 storage class.",
+              "meta": "Lesson 21",
+              "href": "/learn/clf-c02/21-s3-and-storage-classes",
+              "covers": [
+                "S3 Glacier"
+              ]
+            },
+            {
+              "id": "t3-6-3",
+              "title": "Block storage",
+              "detail": "Tell EBS from instance store.",
+              "meta": "Lesson 22",
+              "href": "/learn/clf-c02/22-block-file-and-hybrid-storage",
+              "covers": [
+                "Amazon EBS",
+                "instance store"
+              ]
+            },
+            {
+              "id": "t3-6-4",
+              "title": "File services",
+              "detail": "Tell EFS from FSx.",
+              "meta": "Lesson 22",
+              "href": "/learn/clf-c02/22-block-file-and-hybrid-storage",
+              "covers": [
+                "Amazon EFS",
+                "Amazon FSx"
+              ]
+            },
+            {
+              "id": "t3-6-5",
+              "title": "Cached file systems",
+              "detail": "Know what Storage Gateway does.",
+              "meta": "Lesson 22",
+              "href": "/learn/clf-c02/22-block-file-and-hybrid-storage",
+              "covers": [
+                "AWS Storage Gateway"
+              ]
+            },
+            {
+              "id": "t3-6-6",
+              "title": "Lifecycle policies",
+              "detail": "Say when a lifecycle policy saves money.",
+              "meta": "Lesson 21",
+              "href": "/learn/clf-c02/21-s3-and-storage-classes",
+              "covers": []
+            },
+            {
+              "id": "t3-6-7",
+              "title": "AWS Backup",
+              "detail": "Know what AWS Backup centralizes.",
+              "meta": "Lesson 22",
+              "href": "/learn/clf-c02/22-block-file-and-hybrid-storage",
+              "covers": [
+                "AWS Backup"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "task-3-7",
+          "title": "Task 3.7 · Identify AWS AI/ML services and analytics services",
+          "summary": "Knowledge of: AWS AI/ML services; AWS analytics services.",
+          "meta": "2 skills",
+          "items": [
+            {
+              "id": "t3-7-1",
+              "title": "AI/ML services and their tasks",
+              "detail": "Match each AI service to the task it does.",
+              "meta": "Lesson 27",
+              "href": "/learn/clf-c02/27-ai-and-ml-services",
+              "covers": [
+                "Amazon SageMaker AI",
+                "Amazon Lex",
+                "Amazon Q",
+                "Amazon Rekognition"
+              ]
+            },
+            {
+              "id": "t3-7-2",
+              "title": "Data analytics services",
+              "detail": "Match each analytics service to its job.",
+              "meta": "Lesson 26",
+              "href": "/learn/clf-c02/26-analytics-services",
+              "covers": [
+                "Amazon Athena",
+                "Amazon Kinesis",
+                "AWS Glue",
+                "Amazon Quick"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "task-3-8",
+          "title": "Task 3.8 · Identify services from other in-scope categories",
+          "summary": "Knowledge of: Application integration, business applications, customer enablement, developer tools, end-user computing, frontend web and mobile, IoT.",
+          "meta": "7 skills",
+          "items": [
+            {
+              "id": "t3-8-1",
+              "title": "Messages, alerts and notifications",
+              "detail": "Choose between SQS, SNS and EventBridge.",
+              "meta": "Lesson 28",
+              "href": "/learn/clf-c02/28-application-integration",
+              "covers": [
+                "Amazon SQS",
+                "Amazon SNS",
+                "Amazon EventBridge"
+              ]
+            },
+            {
+              "id": "t3-8-2",
+              "title": "Business application needs",
+              "detail": "Know Amazon Connect and Amazon SES.",
+              "meta": "Lesson 28",
+              "href": "/learn/clf-c02/28-application-integration",
+              "covers": [
+                "Amazon Connect",
+                "Amazon SES"
+              ]
+            },
+            {
+              "id": "t3-8-3",
+              "title": "Business support assistance",
+              "detail": "Pick the right AWS Support option.",
+              "meta": "Lesson 35",
+              "href": "/learn/clf-c02/35-support-plans-and-resources",
+              "covers": [
+                "AWS Support"
+              ]
+            },
+            {
+              "id": "t3-8-4",
+              "title": "Tools to develop, deploy and troubleshoot",
+              "detail": "Know CodeBuild, CodePipeline and X-Ray.",
+              "meta": "Lesson 29",
+              "href": "/learn/clf-c02/29-dev-tools-end-user-and-iot",
+              "covers": [
+                "AWS CodeBuild",
+                "AWS CodePipeline",
+                "AWS X-Ray"
+              ]
+            },
+            {
+              "id": "t3-8-5",
+              "title": "Virtual desktops and streamed apps",
+              "detail": "Know which services present VMs on end-user machines.",
+              "meta": "Lesson 29",
+              "href": "/learn/clf-c02/29-dev-tools-end-user-and-iot",
+              "covers": [
+                "Amazon AppStream 2.0",
+                "Amazon WorkSpaces",
+                "Amazon WorkSpaces Secure Browser"
+              ]
+            },
+            {
+              "id": "t3-8-6",
+              "title": "Frontend and mobile services",
+              "detail": "Know what Amplify builds.",
+              "meta": "Lesson 29",
+              "href": "/learn/clf-c02/29-dev-tools-end-user-and-iot",
+              "covers": [
+                "AWS Amplify"
+              ]
+            },
+            {
+              "id": "t3-8-7",
+              "title": "Managing IoT devices",
+              "detail": "Know what IoT Core does.",
+              "meta": "Lesson 29",
+              "href": "/learn/clf-c02/29-dev-tools-end-user-and-iot",
+              "covers": [
+                "AWS IoT Core"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
