@@ -38,3 +38,42 @@ A variable cost only helps if your usage can actually follow demand. In the clou
 
 > [!NOTE]
 > Variable does not always mean smaller. A server that runs flat out every hour of the year gains little from paying by the hour, and AWS offers discounts for committing to steady use. Lesson 32 covers those pricing models. The difference is that on AWS a commitment is your choice, not the entry price.
+
+## What a server really costs
+
+The warehouse quote showed only the servers. Here is everything else a company pays to keep servers running in its own building.
+
+![An iceberg. Above the waterline, a small tip labelled server price, the number on the quote. Below the waterline, a much larger mass: power, cooling, space and racks, network gear, licenses, hardware refresh, repairs and spares, idle capacity, and the people to run it all. A bracket spanning the whole iceberg is labelled total cost of ownership.](/learn/clf-c02/04-cost-iceberg.svg)
+
+Each item below the waterline is a real bill:
+
+- **Power and cooling.** Servers turn electricity into heat, and the air conditioning that removes the heat runs on electricity too. Both run around the clock.
+- **Space and racks.** A room with racks, raised floors and fire suppression, or rented space in someone else's data center, paid for whether the racks are full or empty.
+- **Network gear.** Switches, firewalls, cabling and the internet lines into the building.
+- **Licenses.** Operating systems, databases and management tools, often priced per server or per processor core.
+- **Hardware refresh.** Servers wear out and fall behind, so every few years they are replaced and the purchase starts again.
+- **Repairs and spares.** Maintenance contracts, replacement disks and power supplies.
+- **Idle capacity.** As lesson 01's capacity lab showed, servers bought for the peak sit idle much of the year, and every cost above is paid for them too.
+- **People.** Administrators, network engineers, technicians, and someone on call at 3 a.m. when a disk fails, paid every month the servers exist.
+
+Adding all of it up gives the **total cost of ownership** (TCO): every cost of buying, running and eventually replacing something over its whole life, not only its price. A fair comparison puts the on-premises TCO next to the full cost of the same work on AWS, including the one-time cost of moving. Here is the warehouse system again, with illustrative numbers over five years.
+
+| Five years, for illustration | Own data center | AWS |
+| --- | --- | --- |
+| Servers, storage and network gear | $220,000 | none bought |
+| Pay-as-you-go usage: compute, storage, data transfer | none | $250,000 |
+| Power and cooling | $90,000 | in AWS's prices |
+| Space and racks | $60,000 | in AWS's prices |
+| Repairs, spares and maintenance contracts | $50,000 | in AWS's prices |
+| Software licenses | $70,000 | $70,000 |
+| Staff time spent on infrastructure | $300,000 | $120,000 |
+| Moving to AWS and training, one time | none | $40,000 |
+| Total cost of ownership | $790,000 | $480,000 |
+
+Read only the first two rows and AWS looks more expensive: $250,000 of usage against $220,000 of hardware. That is the classic mistake, comparing the cloud bill with the server quote. The AWS bill already contains the power, cooling, space and repairs, because AWS pays for them and builds them into its prices. Compare the totals and the answer reverses.
+
+Staff time does not fall to zero. Someone still designs, secures and runs the application and the AWS account. What disappears is the hardware work: racking servers, swapping disks, planning the next refresh.
+
+Why can AWS's prices absorb all that power, space and hardware? Economies of scale, from lesson 01: AWS buys for hundreds of thousands of customers at once, so it pays less per server and per kilowatt than any single company can, and passes that on as lower prices. Keep it apart from variable cost: scale explains how much each unit costs, variable cost explains when and how you pay for it.
+
+To build this comparison from a company's real servers, AWS offers **Migration Evaluator**, a service at no charge that inventories what runs on premises, measures how busy it is, and produces a business case comparing today's costs with AWS, license options included. Lesson 06 places it among the migration tools.
