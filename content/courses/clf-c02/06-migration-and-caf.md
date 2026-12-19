@@ -166,3 +166,32 @@ More change means more effort and time, and in return more of the cloud's benefi
 | Effort | Least | A little more | Most |
 
 Ask what changed. Nothing: rehost. The platform under the code, such as a managed database, a newer operating system or containers: replatform. The design of the application itself: refactor. When part of an application moves unchanged and part changes, name the strategy by the biggest change.
+
+## The tools that do the moving
+
+AWS splits a migration into three phases: assess (is it worth it, and what do we have?), mobilize (plan the work and get ready), and migrate (move each application, then modernize). Each migration service helps with one step, so the exam's job is to match a need to a tool.
+
+| You need to | Use | Not to be confused with |
+| --- | --- | --- |
+| Build a business case: what would our servers cost on AWS? | Migration Evaluator | A mover; it only informs the decision |
+| List servers, their usage, and which servers talk to which | AWS Application Discovery Service | Migration Hub, which shows that data but doesn't collect it |
+| Track every application's migration in one place | AWS Migration Hub | The tools that actually move things |
+| Copy servers to Amazon EC2 without changing them (rehost) | AWS Application Migration Service | DMS, which moves databases, not whole servers |
+| Move a database while it keeps running | AWS Database Migration Service (AWS DMS) | Application Migration Service |
+| Convert a database schema to a different engine | AWS Schema Conversion Tool (AWS SCT) | DMS, which moves the data once SCT has converted the schema |
+
+Migration Evaluator is where migration meets money: it studies how your servers are actually used and projects what they would cost on AWS, including whether to bring your own licenses. Lesson 04 explains total cost of ownership (TCO) and licensing.
+
+**Database replication** is the migration strategy the exam guide names, and it is what DMS does. A database is the hardest part to move because it never stops changing: orders keep arriving while you copy it. DMS handles this in two steps.
+
+![AWS DMS sits between an Oracle database on premises, which users keep writing to, and Amazon Aurora PostgreSQL on AWS. DMS first does a full load, then copies every new change. Above it, AWS SCT converts the schema first, which is needed only because the engines differ. Below, the cutover points the application at Aurora with minutes of downtime.](/learn/clf-c02/06-database-replication.svg)
+
+First, a full load copies everything. Then DMS keeps replicating every new change from the source to the target, while the source stays fully operational and users notice nothing. When the copy has caught up, you point the application at the new database. The downtime is that switch: minutes, instead of the hours a backup and restore would keep the database offline.
+
+The figure also shows when SCT is needed. Moving MySQL to Amazon RDS for MySQL is a **homogeneous** migration, the same engine on both sides, and DMS can do it alone. Moving Oracle to Amazon Aurora PostgreSQL is **heterogeneous**: the engines speak different dialects, so SCT first converts the schema (the tables, views and stored code) for the new engine, and then DMS moves the data.
+
+> [!NOTE]
+> AWS has changed several of these services, but exam guide v1.3 still uses the names above, so answer with those. In the console you will find that AWS Migration Hub stopped accepting new customers in November 2025 and retires, together with Application Discovery Service, on 31 March 2027; new projects go to AWS Transform, an AI-driven migration service launched in May 2025. AWS Application Migration Service was renamed AWS Transform MGN in June 2026.
+
+> [!NOTE]
+> Older prep material pairs database replication with AWS Snowball, a rugged storage device AWS shipped to you so you could send terabytes to AWS by courier when the network was too slow. Exam guide v1.3 mentions only database replication, and the Snow Family is on neither of its service lists. AWS closed Snowball to new customers in November 2025 and ends support in commercial Regions on 31 December 2026; Snowmobile, the truck, was retired in 2024. If an old-style question asks how to move huge amounts of data offline, Snowball is the answer it expects.
