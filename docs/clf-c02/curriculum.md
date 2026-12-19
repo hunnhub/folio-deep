@@ -146,3 +146,23 @@ VPC, subnets (public, private), internet gateway, NAT gateway, route tables, sec
 
 #### 25 · Connectivity, DNS and the edge
 Route 53, CloudFront, Global Accelerator, Direct Connect, Site-to-Site VPN, Client VPN, Transit Gateway, PrivateLink, API Gateway. Task 3.5.
+
+### Part 7 · Data, AI and the other services (Domain 3)
+
+#### 26 · Analytics services
+Athena, Kinesis, Glue, EMR, Redshift, OpenSearch Service, Amazon Quick. Task 3.7.
+
+#### 27 · AI and ML services
+SageMaker AI, Lex, Polly, Transcribe, Translate, Comprehend, Rekognition, Textract, Amazon Q; Bedrock as context only. Task 3.7. Visual: input-to-output map (text, speech, images, documents).
+
+#### 28 · Application integration and business apps
+SQS, SNS, EventBridge, Step Functions; SES and Connect. Task 3.8. Trap: SQS vs SNS vs EventBridge.
+
+#### 29 · Developer tools, end-user computing and IoT
+CLI, CodeBuild, CodePipeline, X-Ray; AppStream 2.0, WorkSpaces, WorkSpaces Secure Browser; Amplify; IoT Core. Task 3.8.
+
+#### 30 · Managing and operating AWS
+Systems Manager, CloudFormation recap, Service Catalog, License Manager, Service Quotas, Compute Optimizer, Health Dashboard, Well-Architected Tool, Auto Scaling, Control Tower recap. In-scope management services.
+
+#### 31 · Checkpoint: Technology
+20 questions across Domain 3.
