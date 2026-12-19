@@ -109,3 +109,23 @@ Configuration, such as an AMI ID, an endpoint URL or a feature setting, belongs 
 | Encryption | Always, with AWS KMS | Optional, as a SecureString |
 | Automatic rotation | Yes | No |
 | Cost | Per secret per month, plus API calls | Standard parameters at no extra charge |
+
+## Signing in a whole company
+
+Back to lesson 11's accounting firm, three years on: 300 staff, five AWS accounts, and a corporate directory, Microsoft Entra ID, where everyone already has a login with MFA. An IAM user per person per account would mean up to 1,500 IAM users, and five to delete every time someone leaves.
+
+**AWS IAM Identity Center** is AWS's answer: one place where a workforce signs in once and reaches every AWS account and application assigned to them. People sign in to the **AWS access portal**, see what they have been given, and open it with temporary credentials, in the console or the CLI. Administrators grant access with **permission sets**: the permissions for a job, such as administrator or read-only, assigned to users and groups in the accounts they choose. Identity Center is offered at no extra charge, and AWS recommends it over IAM users for people. Until 2022 it was called AWS Single Sign-On, so "single sign-on" in a question points at it.
+
+Its users can live in its own directory, in Active Directory, or in an external identity provider such as Entra ID or Okta. That last choice is **federation**: AWS trusts an identity provider (IdP) outside AWS to say who someone is, instead of keeping its own identity for them. The IdP checks the password and the MFA, sends its answer in a standard format such as SAML 2.0 or OpenID Connect (OIDC), and AWS grants temporary credentials through a role. Disable a leaver in the directory and their AWS sign-in stops too. Federation can also go straight into IAM for a single account, but for a workforce across accounts AWS recommends Identity Center.
+
+![Four rows: who signs in, through what, and what they reach. The root user, one per account, signs in with an email, a password and MFA, and reaches the whole account for root-only tasks. Employees from a company directory sign in once through IAM Identity Center and reach many AWS accounts and business apps. Code on AWS, such as EC2 and Lambda, assumes an IAM role and reaches other AWS services. App customers sign in through Amazon Cognito, with Google or Apple too, and reach your own app, never the AWS console. A note keeps IAM users, with long-term passwords and keys, for the few cases that still need them.](/learn/clf-c02/12-who-signs-in-where.svg)
+
+The exam asks you to match a scenario to one of these rows. Access between AWS accounts has a tool of its own: a **cross-account role**, a role in the account that owns the resources, whose trust policy names another account. People in that account switch to the role (Switch Role in the console) and get temporary credentials for exactly what it allows, with no IAM user in the account they visit.
+
+Two look-alikes need one line each:
+
+- **Amazon Cognito** adds sign-up and sign-in to your own web and mobile apps, for your customers, including sign-in with Google, Apple or Facebook. Identity Center is for your employees; Cognito is for your app's users.
+- **AWS Directory Service** runs Microsoft Active Directory for you in AWS (AWS Managed Microsoft AD), or connects AWS to the one you already run (AD Connector).
+
+> [!TIP]
+> If you opened the practice account from [lesson 00](/learn/clf-c02/00-the-exam-decoded), check it against the root user checklist now: MFA registered, no root access keys, and a separate administrative identity for daily work.
