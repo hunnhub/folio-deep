@@ -2019,3 +2019,41 @@
     transition: none !important;
   }
 }
+
+/* The report's link to the mistake bank (components/exam-room/exam-report.tsx). */
+.er-banked {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--er-sel) 35%, var(--er-frame));
+  border-radius: 14px;
+  background: var(--er-sel-soft);
+  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-decoration: none;
+  animation: er-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both;
+  transition: border-color 0.2s ease;
+}
+
+.er-banked:hover {
+  border-color: var(--er-sel);
+}
+
+.er-banked > .er-icon {
+  color: var(--er-sel);
+}
+
+.er-banked b {
+  font-weight: 650;
+}
+
+.er-banked__go {
+  transition: transform 0.2s ease;
+}
+
+.er-banked:hover .er-banked__go {
+  transform: translateX(3px);
+}
