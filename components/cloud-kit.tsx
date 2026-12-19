@@ -5,7 +5,8 @@ import { useEffect } from "react";
 /**
  * Progressive enhancement for the cloud kit (lib/lesson-blocks/cloud-kit).
  * Everything is already rendered on the server; this grades exam-style
- * questions. Renders nothing and attaches one delegated listener.
+ * questions and switches the capacity lab's strategy. Renders nothing and
+ * attaches one delegated listener.
  */
 
 const WORDS = ["", "one", "two", "three"];
@@ -106,6 +107,35 @@ function pickOption(question: HTMLElement, button: HTMLButtonElement) {
   setStatus(question, "");
 }
 
+function pickStrategy(lab: HTMLElement, k: number) {
+  lab.dataset.ckActive = String(k);
+  lab.querySelectorAll<HTMLButtonElement>("[data-ck-pick]").forEach((b) => {
+    b.setAttribute("aria-pressed", b.dataset.ckPick === String(k) ? "true" : "false");
+  });
+  lab.querySelectorAll<HTMLElement>("li[data-ck-v]").forEach((col) => {
+    const values = (col.dataset.ckV ?? "").split("|")[k];
+    if (!values) return;
+    const [s, i, u, c] = values.split(",");
+    col.style.setProperty("--s", s);
+    col.style.setProperty("--i", i);
+    col.style.setProperty("--u", u);
+    col.style.setProperty("--c", c);
+  });
+  lab.querySelectorAll<HTMLElement>("[data-ck-strategy]").forEach((note) => {
+    note.toggleAttribute("data-ck-off", note.dataset.ckStrategy !== String(k));
+  });
+  lab.querySelectorAll<HTMLElement>("tr[data-ck-row]").forEach((row) => {
+    if (row.dataset.ckRow === String(k)) row.setAttribute("aria-current", "true");
+    else row.removeAttribute("aria-current");
+  });
+  const chart = lab.querySelector<HTMLElement>("[data-ck-labels]");
+  const label = chart?.dataset.ckLabels?.split("|")[k];
+  if (chart && label) {
+    const base = chart.getAttribute("aria-label")?.split(". ")[0] ?? "";
+    chart.setAttribute("aria-label", `${base}. ${label}`);
+  }
+}
+
 export function CloudKitEnhancer() {
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
@@ -129,6 +159,11 @@ export function CloudKitEnhancer() {
         const question = retry.closest<HTMLElement>("[data-ck='exam-question']");
         if (question) reset(question);
         return;
+      }
+      const pick = target.closest<HTMLButtonElement>("[data-ck-pick]");
+      if (pick) {
+        const lab = pick.closest<HTMLElement>("[data-ck='capacity-lab']");
+        if (lab) pickStrategy(lab, Number(pick.dataset.ckPick ?? 0));
       }
     };
 
