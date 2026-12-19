@@ -9,6 +9,15 @@ Picture an online shop in 2005. Before it can sell anything, it needs servers. I
 
 Buy too few, and the site falls over on the busiest day of the year. Buy too many, and the extra machines sit idle for eleven months, already paid for. Every company that ran software had this problem, and almost all of them solved it the same expensive way. The cloud exists to make that guess unnecessary.
 
+```scene
+{
+  "art": "then-and-now",
+  "alt": "Two panels. Left, 2005: an engineer carries another box of servers into a hot server room, with December circled on the calendar. Right, today: the same engineer sits at a laptop whose chart shows capacity following demand, while a cloud above adds and removes servers.",
+  "labels": ["2005 · the shop's own server room", "Today · the same shop on AWS"],
+  "caption": "Same shop, same engineer. In 2005 the servers are bought for one busy day in December and kept running by hand all year. Today capacity follows demand, and the bill follows capacity."
+}
+```
+
 > [!IDEA]
 > The cloud turns servers from something you buy in advance into something you rent by the second, so you pay for what you actually used instead of what you guessed.
 
