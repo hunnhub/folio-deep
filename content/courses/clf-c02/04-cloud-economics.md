@@ -137,3 +137,52 @@ Automation saves money in more places than a schedule:
 
 > [!WARNING]
 > Rightsize before you commit. A discount for committing to an instance for years is a discount on whatever size you commit to, so committing to an oversized instance locks the waste in.
+
+## How the exam asks it
+
+Questions on cloud economics describe a cost problem and ask which idea, option or service fits. Read the stem for these phrases:
+
+| The question says | The answer is | The trap |
+| --- | --- | --- |
+| "pay only for what is used", "costs that follow usage", "no upfront investment" | Variable expense: trade fixed expense for variable expense | Economies of scale, which is about lower unit prices |
+| "power, cooling, floor space, hardware refresh, data center staff" | On-premises costs that belong in a TCO comparison | Putting AWS charges, such as data transfer, on the on-premises side |
+| "compare the full cost of our data center with AWS", "business case" | Total cost of ownership; Migration Evaluator builds the business case | Comparing the server quote with the AWS bill |
+| "already owns licenses", "reuse existing licenses" | Bring your own license (BYOL) | License included, which pays for the license again |
+| "no licenses to buy or track", "license cost in the hourly price" | License included | BYOL, which needs licenses you own |
+| "low CPU utilization", "oversized", "match the instance to the workload" | Rightsizing; Compute Optimizer recommends sizes | Auto Scaling, which changes the number of instances, not their size |
+| "repeatable", "fewer manual errors", "switch off outside business hours" | Automation: templates such as CloudFormation, and schedules | Buying a bigger instance |
+| "lower prices because AWS is so large" | Economies of scale | Variable expense, which is about when you pay |
+
+Here is the TCO question in its most common form. One option is the trap from the table.
+
+```exam-question
+{
+  "task": "1.4",
+  "stem": "A finance manager compares the purchase price of 20 new servers with an estimate of the AWS bill for running the same workload for five years, and concludes that buying the servers is cheaper. What is the main flaw in this comparison?",
+  "cues": ["purchase price", "concludes that buying the servers is cheaper"],
+  "options": [
+    { "text": "It should compare AWS's prices with other cloud providers' prices instead.", "why": "Comparing providers answers a different question. The flaw is in what was counted on the on-premises side." },
+    { "text": "It leaves out on-premises costs such as power, cooling, space, repairs and staff, which AWS's prices already include.", "correct": true, "why": "A fair comparison uses the total cost of ownership. The server price is only the tip, while the AWS bill already covers the power, buildings and hardware work." },
+    { "text": "It should add the cost of building AWS's data centers to the AWS estimate.", "why": "AWS pays for its own data centers and builds that into its prices. Adding it again would count it twice." },
+    { "text": "It should use the value of the servers after depreciation.", "why": "Depreciation only spreads the purchase price over the years in the accounts. It still leaves out every running cost." }
+  ],
+  "rule": "Compare the AWS bill with the total cost of ownership on premises, never with the price of the servers alone."
+}
+```
+
+Licensing questions hang on one detail in the stem: whether the company already owns licenses.
+
+```exam-question
+{
+  "task": "1.4",
+  "stem": "A company runs Microsoft SQL Server in its data center and owns licenses that its vendor terms allow it to use on AWS. It is moving the database to Amazon EC2 and wants to avoid paying for SQL Server licenses twice. Which approach should it choose?",
+  "cues": ["owns licenses", "avoid paying for SQL Server licenses twice"],
+  "options": [
+    { "text": "License-included Amazon EC2 instances", "why": "The hourly price would include a new SQL Server license, so the company would pay again for software it already owns." },
+    { "text": "Reserved Instances for the database servers", "why": "That is a discount on compute for steady use. It does not change who pays for the SQL Server license." },
+    { "text": "AWS License Manager, to obtain the licenses from AWS at no charge", "why": "License Manager tracks how many licenses are in use against how many you own. It does not hand out licenses." },
+    { "text": "Bring your own license (BYOL)", "correct": true, "why": "BYOL reuses the licenses the company already owns, so AWS charges only for the infrastructure." }
+  ],
+  "rule": "Owns licenses that may move: BYOL. No licenses, or no wish to manage them: license included."
+}
+```
