@@ -75,3 +75,25 @@ So the rule is KMS, unless the scenario demands dedicated hardware: "dedicated",
 
 > [!WARNING]
 > Older prep material separates the two by a number, KMS at FIPS 140-2 Level 2 and CloudHSM at Level 3, and it is out of date. AWS's pages now give the KMS HSMs FIPS 140-3 Security Level 3, and CloudHSM's HSMs FIPS 140-2 or 140-3 Level 3, depending on the HSM type. A level alone no longer tells them apart; tenancy does. If an older question offers "FIPS 140-2 Level 3" as its only clue, it was written with CloudHSM in mind.
+
+## AWS Certificate Manager: the padlock that renews itself
+
+Back to the café. The patient's connection is safe only while the site presents a valid certificate, and certificates expire. Anyone who has run a website remembers a morning when the certificate lapsed and every browser showed a full-page warning.
+
+**AWS Certificate Manager (ACM)** creates, stores and renews SSL/TLS certificates for your AWS websites and applications. Three things about it are tested:
+
+- Public certificates are free: they come at no additional charge, and you pay only for the resources that run your site.
+- It installs them for you. ACM is integrated with Elastic Load Balancing, Amazon CloudFront, Amazon API Gateway and other services: you pick the certificate in their settings, and ACM puts it in place. ACM can now also issue public certificates that you export to servers you run yourself.
+- It renews them for you. ACM automatically renews the certificates it issues when you validate the domain through DNS (with email validation it sends reminders instead), and the renewed certificate stays in place on the services that use it. A certificate you import from another certificate authority is not renewed by ACM: that stays your job.
+
+AWS's own Secrets Manager guide sorts secrets this way; learn the table as one picture:
+
+| The secret | Where it belongs | Lesson |
+| --- | --- | --- |
+| Keys that encrypt your data | AWS KMS | 13 |
+| Keys that must sit in single-tenant HSMs you control | AWS CloudHSM | 13 |
+| TLS certificates for HTTPS | AWS Certificate Manager | 13 |
+| Database passwords, API keys and tokens, rotated automatically | AWS Secrets Manager | 12 |
+| Access for an application running on AWS | An IAM role, never a stored access key | 11 |
+
+The fourth row is the trap. A database password is a secret but not an encryption key, so it doesn't go in KMS: AWS Secrets Manager stores it, hands it to your application at run time, and can change it on a schedule (lesson 12). The two are easy to confuse because Secrets Manager encrypts every secret with a KMS key.
