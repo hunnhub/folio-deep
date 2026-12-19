@@ -154,3 +154,11 @@ Service-model questions usually hide behind a requirement word. Find the word, t
   "rule": "Least operational overhead means the highest option on the stack that still meets the requirement. Keeping your own code rules out SaaS, so the answer is PaaS."
 }
 ```
+
+## Key takeaways
+
+- IaaS, PaaS and SaaS differ in how much of the stack you still manage: everything from the operating system up with IaaS, your code and data with PaaS, and only your data and access with SaaS.
+- Amazon EC2 is the standard IaaS example and AWS Elastic Beanstalk the PaaS example; on EC2, patching the operating system is always the customer's job.
+- "Least operational overhead" points to the option highest up the stack that still meets the requirement.
+- Exam guide v1.3 names three deployment models: cloud (everything in AWS), hybrid (cloud connected to resources outside it, usually your data center) and on premises (your own data center, sometimes called a private cloud).
+- Site-to-Site VPN is an encrypted link over the internet that is quick to set up, Direct Connect is a dedicated private line with consistent performance, and Outposts runs AWS hardware, managed by AWS, inside your building.
