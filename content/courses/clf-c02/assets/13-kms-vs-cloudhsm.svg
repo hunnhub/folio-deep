@@ -1,0 +1,114 @@
+<svg viewBox="0 0 960 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AWS KMS and AWS CloudHSM side by side. Left, AWS KMS, a managed key service: one HSM fleet run by AWS holds the keys of many customers, yours among them. It is shared by many customers, you manage keys and key policies, AWS runs the HSMs, it works with S3, EBS, RDS and more, and it bills per key and per request. Right, AWS CloudHSM: two HSMs inside your VPC, in two Availability Zones, holding only your keys. It is single-tenant and dedicated, you manage the HSM users and keys, AWS runs the hardware, firmware and backups, it works with your own applications through standard interfaces, and it bills per HSM per hour. At the bottom: both use HSMs validated at FIPS Level 3, so tell them apart by tenancy and by who manages the HSM.">
+  <defs>
+    <g id="f13h-key">
+      <circle cx="6" cy="6" r="5" fill="none" stroke-width="2.2" />
+      <path d="M11,6 h15 M21,6 v5 M26,6 v4" fill="none" stroke-width="2.2" />
+    </g>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="620" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="588" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <line x1="480" y1="40" x2="480" y2="510" stroke="#d3c8b4" stroke-width="1.5" stroke-dasharray="6 6" />
+
+  <!-- Headings -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="24" fill="#26221c">
+    <text x="60" y="66">AWS KMS</text>
+    <text x="520" y="66">AWS CloudHSM</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">
+    <text x="60" y="94">a managed key service</text>
+    <text x="520" y="94">HSMs dedicated to you</text>
+  </g>
+
+  <!-- KMS: one fleet, many customers' keys -->
+  <rect x="60" y="112" width="380" height="156" rx="10" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="80" y="140" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">HSM fleet run by AWS</text>
+  <g stroke="#b9cddb">
+    <use href="#f13h-key" x="84" y="160" />
+    <use href="#f13h-key" x="128" y="160" />
+    <use href="#f13h-key" x="172" y="160" />
+    <use href="#f13h-key" x="216" y="160" />
+    <use href="#f13h-key" x="260" y="160" />
+    <use href="#f13h-key" x="304" y="160" />
+    <use href="#f13h-key" x="348" y="160" />
+    <use href="#f13h-key" x="392" y="160" />
+    <use href="#f13h-key" x="84" y="192" />
+    <use href="#f13h-key" x="128" y="192" />
+    <use href="#f13h-key" x="216" y="192" />
+    <use href="#f13h-key" x="260" y="192" />
+    <use href="#f13h-key" x="304" y="192" />
+    <use href="#f13h-key" x="348" y="192" />
+    <use href="#f13h-key" x="392" y="192" />
+    <use href="#f13h-key" x="84" y="224" />
+    <use href="#f13h-key" x="128" y="224" />
+    <use href="#f13h-key" x="172" y="224" />
+    <use href="#f13h-key" x="216" y="224" />
+    <use href="#f13h-key" x="260" y="224" />
+    <use href="#f13h-key" x="304" y="224" />
+    <use href="#f13h-key" x="348" y="224" />
+    <use href="#f13h-key" x="392" y="224" />
+  </g>
+  <use href="#f13h-key" x="172" y="192" stroke="#9c3b27" />
+  <text x="60" y="296" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">your key among many customers' keys</text>
+
+  <!-- CloudHSM: your VPC, your HSMs -->
+  <rect x="520" y="112" width="380" height="156" rx="10" fill="none" stroke="#3a6b8a" stroke-width="2" stroke-dasharray="7 5" />
+  <text x="540" y="140" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">your VPC</text>
+  <g fill="#fdfcfa" stroke="#26221c" stroke-width="1.5">
+    <rect x="540" y="154" width="160" height="98" rx="6" />
+    <rect x="720" y="154" width="160" height="98" rx="6" />
+  </g>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c" text-anchor="middle">
+    <text x="620" y="182">HSM</text>
+    <text x="800" y="182">HSM</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468" text-anchor="middle">
+    <text x="620" y="240">zone a</text>
+    <text x="800" y="240">zone b</text>
+  </g>
+  <g stroke="#9c3b27">
+    <use href="#f13h-key" x="572" y="196" />
+    <use href="#f13h-key" x="612" y="196" />
+    <use href="#f13h-key" x="752" y="196" />
+    <use href="#f13h-key" x="792" y="196" />
+  </g>
+  <text x="520" y="296" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">single-tenant: only your keys</text>
+
+  <!-- Facts, side by side -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">
+    <text x="60" y="346">Tenancy</text>
+    <text x="60" y="380">You manage</text>
+    <text x="60" y="414">AWS runs</text>
+    <text x="60" y="448">Works with</text>
+    <text x="60" y="482">Billing</text>
+    <text x="520" y="346">Tenancy</text>
+    <text x="520" y="380">You manage</text>
+    <text x="520" y="414">AWS runs</text>
+    <text x="520" y="448">Works with</text>
+    <text x="520" y="482">Billing</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">
+    <text x="190" y="346">shared, many customers</text>
+    <text x="190" y="380">keys, key policies</text>
+    <text x="190" y="414">the HSMs and uptime</text>
+    <text x="190" y="448">S3, EBS, RDS, more</text>
+    <text x="190" y="482">per key, per request</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#9c3b27">
+    <text x="650" y="346">single-tenant, dedicated</text>
+    <text x="650" y="380">HSM users and keys</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">
+    <text x="650" y="414">hardware, backups</text>
+    <text x="650" y="448">your own apps</text>
+    <text x="650" y="482">per HSM, per hour</text>
+  </g>
+
+  <!-- What they share, and what tells them apart -->
+  <line x1="40" y1="526" x2="920" y2="526" stroke="#e4dfd4" stroke-width="1.5" />
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">
+    <text x="40" y="558">Both keep keys in HSMs validated at FIPS Level 3.</text>
+    <text x="40" y="586">Tell them apart by tenancy, and by who manages the HSM.</text>
+  </g>
+</svg>
