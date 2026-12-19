@@ -35,3 +35,27 @@ The nesting also explains why the exam sometimes asks where a service lives. Eve
 | Global | Not tied to any one Region | IAM, Amazon Route 53, Amazon CloudFront |
 
 Most services are Regional, which is why the console asks for a Region before anything else.
+
+## Availability Zones and high availability
+
+Why three zones instead of one very large data center? Because buildings fail. A power line goes down, a construction crew cuts a fiber cable, a cooling system breaks, a river floods. AWS designs the zones of a Region so that one such event cannot take out two of them:
+
+- **Distance.** Zones are a meaningful distance apart, many kilometers, so one fire, flood or storm is unlikely to reach two. AWS keeps them within about 100 km (60 miles) of each other.
+- **Nothing shared.** AWS states that common points of failure, like generators and cooling equipment, are not shared across zones, and zones are supplied by different power substations. AWS even deploys its own software updates to the zones of a Region at different times, so a bad update cannot hit them all at once.
+- **Fast links.** Zones are joined by redundant, dedicated fiber with high throughput and low latency, fast enough for **synchronous replication**: every write reaches a copy in the other zone before it is confirmed, so the copy is never behind.
+
+This is the exam skill "Availability Zones do not share single points of failure." Lesson 03 called a part whose failure takes the whole system down a single point of failure. A zone is built so that it is never one for its neighbours.
+
+[Lesson 03](/learn/clf-c02/03-availability-elasticity-agility) told high availability, fault tolerance and disaster recovery apart. Here is where each one physically sits:
+
+| What fails | What keeps the app running | Where the copies sit | The word |
+| --- | --- | --- | --- |
+| One server | Other servers behind a load balancer | The same zone or another | Scaling out |
+| A data center or a whole zone | Servers and data in another zone | Two or more zones of one Region | High availability, or fault tolerance with full spare capacity |
+| A whole Region | A copy of the workload elsewhere | A second Region | Disaster recovery, business continuity |
+| Data deleted or corrupted | A point-in-time backup | Kept apart from the live data, often in a second Region | Disaster recovery |
+
+None of this happens by itself for servers you run. An EC2 instance is launched into one zone, and ten instances in the same zone share that zone's fate as surely as one. High availability comes from choosing at least two zones: Auto Scaling spreads instances across them (lesson 19), and a managed database can keep a standby in a second zone (lesson 23). Some Regional services, such as Amazon S3 and Amazon DynamoDB, keep copies across zones for you.
+
+> [!WARNING]
+> "Highly available" on the exam means several Availability Zones. A second Region would also survive a zone failure, but it costs more and adds work, so when a question asks only for high availability, multi-AZ is the answer. Multi-Region answers different questions, which come next.
