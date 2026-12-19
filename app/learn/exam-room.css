@@ -70,3 +70,110 @@
   text-transform: uppercase;
   color: var(--muted);
 }
+
+/* ── Buttons ──────────────────────────────────────────────────────────── */
+
+.er-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.6rem;
+  padding: 0.55rem 1.05rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--er-card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s,
+    transform 0.1s,
+    opacity 0.15s;
+}
+
+.er-btn:hover:not(:disabled) {
+  border-color: var(--faint);
+}
+
+.er-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.er-btn:focus-visible {
+  outline: 2px solid var(--er-sel);
+  outline-offset: 2px;
+}
+
+.er-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.er-btn--primary {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.er-btn--primary:hover:not(:disabled) {
+  border-color: var(--ink);
+  opacity: 0.88;
+}
+
+.er-btn--quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+
+.er-btn--quiet:hover:not(:disabled) {
+  border-color: var(--er-frame);
+  background: var(--er-panel);
+  color: var(--ink);
+}
+
+.er-btn--end {
+  border-color: var(--er-bad);
+  background: var(--er-bad);
+  color: #fff;
+}
+
+[data-theme="dark"] .er-btn--end {
+  color: #1a1916;
+}
+
+.er-btn--end:hover:not(:disabled) {
+  border-color: var(--er-bad);
+  opacity: 0.88;
+}
+
+.er-btn--big {
+  min-height: 3rem;
+  padding: 0.7rem 1.4rem;
+  font-size: 1rem;
+}
+
+.er-btn--block {
+  width: 100%;
+}
+
+.er-btn__meta {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-code);
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: var(--faint);
+}
+
+.er-btn--primary .er-btn__meta {
+  color: color-mix(in srgb, var(--paper) 68%, transparent);
+}
