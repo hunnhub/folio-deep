@@ -1,0 +1,72 @@
+/*
+ * The exam room (components/exam-room): a practice set run like the real
+ * test. It deliberately looks like exam software rather than a lesson: a dark
+ * top bar with the clock, one question at a time, a fixed footer. Selection
+ * is steel blue so nothing reads as right or wrong until the report, where
+ * green and rust come in.
+ */
+
+.er,
+.er-brief-wrap,
+.er-report {
+  --er-sel: #3a6b8a;
+  --er-sel-ink: #ffffff;
+  --er-sel-soft: color-mix(in srgb, #3a6b8a 8%, var(--paper));
+  --er-good: #2f7e63;
+  --er-bad: #9c3b27;
+  --er-warn: #b0621f;
+  --er-bar: #1d1c19;
+  --er-bar-ink: #f3f1ea;
+  --er-bar-muted: #a8a397;
+  --er-bar-line: #363430;
+  --er-card: #fdfcfa;
+  --er-panel: #f6f4ee;
+  --er-frame: #e4dfd4;
+  --er-shadow: 0 1px 0 rgba(31, 30, 27, 0.03), 0 14px 34px -22px rgba(31, 30, 27, 0.32);
+  color: var(--ink);
+  background: var(--paper);
+}
+
+[data-theme="dark"] .er,
+[data-theme="dark"] .er-brief-wrap,
+[data-theme="dark"] .er-report {
+  --er-sel: #7fb0d0;
+  --er-sel-ink: #11171c;
+  --er-sel-soft: color-mix(in srgb, #7fb0d0 12%, var(--paper));
+  --er-good: #7cc4a6;
+  --er-bad: #e0875c;
+  --er-warn: #e3a35f;
+  --er-bar: #0f0e0c;
+  --er-bar-ink: #ecebe5;
+  --er-bar-muted: #8f8b82;
+  --er-bar-line: #2c2a26;
+  --er-card: #201f1c;
+  --er-panel: #1c1b18;
+  --er-frame: #34322d;
+  --er-shadow: 0 14px 34px -22px rgba(0, 0, 0, 0.7);
+}
+
+.er-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.er-icon,
+.er-btn__icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.er-eyebrow {
+  margin: 0;
+  font-family: var(--font-code);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
