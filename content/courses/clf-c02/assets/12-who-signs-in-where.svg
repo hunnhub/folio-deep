@@ -1,0 +1,85 @@
+<svg viewBox="0 0 960 548" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four rows: who signs in, through what, and what they reach. The root user, one per account, signs in with an email, a password and MFA, and reaches the whole account, only for root-only tasks. Employees, from a company directory, sign in once through IAM Identity Center and reach many AWS accounts and business apps. Code on AWS, such as EC2 and Lambda, assumes an IAM role and reaches other AWS services such as S3 and DynamoDB. App customers, such as players and shoppers, sign in through Amazon Cognito, with Google or Apple too, and reach your own app, not the AWS console. A note says IAM users, with long-term passwords and keys, are only for the few cases that still need them.">
+  <defs>
+    <marker id="f12a-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="548" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="516" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Column headers -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" letter-spacing="2" fill="#7c7468">
+    <text x="40" y="56">WHO</text>
+    <text x="360" y="56">SIGNS IN THROUGH</text>
+    <text x="680" y="56">AND REACHES</text>
+  </g>
+
+  <!-- Row boxes -->
+  <rect x="40" y="76" width="280" height="84" rx="8" fill="#f4e3dc" stroke="#9c3b27" stroke-width="2" />
+  <g fill="#fdfcfa" stroke="#3a6b8a" stroke-width="1.5">
+    <rect x="40" y="180" width="280" height="84" rx="8" />
+    <rect x="40" y="284" width="280" height="84" rx="8" />
+    <rect x="40" y="388" width="280" height="84" rx="8" />
+  </g>
+  <g fill="#fdfcfa" stroke="#26221c" stroke-width="1.5">
+    <rect x="360" y="76" width="280" height="84" rx="8" />
+    <rect x="360" y="284" width="280" height="84" rx="8" />
+    <rect x="360" y="388" width="280" height="84" rx="8" />
+  </g>
+  <rect x="360" y="180" width="280" height="84" rx="8" fill="#e6f1ec" stroke="#2f7e63" stroke-width="2" />
+  <g fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5">
+    <rect x="680" y="76" width="240" height="84" rx="8" />
+    <rect x="680" y="180" width="240" height="84" rx="8" />
+    <rect x="680" y="284" width="240" height="84" rx="8" />
+    <rect x="680" y="388" width="240" height="84" rx="8" />
+  </g>
+
+  <!-- Arrows -->
+  <g stroke="#26221c" stroke-width="2" marker-end="url(#f12a-arrow)">
+    <line x1="322" y1="118" x2="356" y2="118" />
+    <line x1="642" y1="118" x2="676" y2="118" />
+    <line x1="322" y1="222" x2="356" y2="222" />
+    <line x1="642" y1="222" x2="676" y2="222" />
+    <line x1="322" y1="326" x2="356" y2="326" />
+    <line x1="642" y1="326" x2="676" y2="326" />
+    <line x1="322" y1="430" x2="356" y2="430" />
+    <line x1="642" y1="430" x2="676" y2="430" />
+  </g>
+
+  <!-- Names -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20">
+    <text x="60" y="110" fill="#9c3b27">Root user</text>
+    <text x="60" y="214" fill="#26221c">Employees</text>
+    <text x="60" y="318" fill="#26221c">Code on AWS</text>
+    <text x="60" y="422" fill="#26221c">App customers</text>
+    <text x="380" y="110" fill="#26221c">email, password</text>
+    <text x="380" y="214" fill="#2f7e63">IAM Identity Center</text>
+    <text x="380" y="318" fill="#26221c">IAM role</text>
+    <text x="380" y="422" fill="#26221c">Amazon Cognito</text>
+    <text x="700" y="110" fill="#26221c">whole account</text>
+    <text x="700" y="214" fill="#26221c">many accounts</text>
+    <text x="700" y="318" fill="#26221c">AWS services</text>
+    <text x="700" y="422" fill="#26221c">your own app</text>
+  </g>
+
+  <!-- Details -->
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">
+    <text x="60" y="142">one per account</text>
+    <text x="60" y="246">from a company directory</text>
+    <text x="60" y="350">EC2, Lambda</text>
+    <text x="60" y="454">players, shoppers</text>
+    <text x="380" y="142">and MFA</text>
+    <text x="380" y="246" fill="#2f7e63">sign in once</text>
+    <text x="380" y="350">assumed automatically</text>
+    <text x="380" y="454">with Google or Apple too</text>
+    <text x="700" y="142">for root-only tasks</text>
+    <text x="700" y="246">and business apps</text>
+    <text x="700" y="350">such as S3, DynamoDB</text>
+    <text x="700" y="454">not the AWS console</text>
+  </g>
+
+  <!-- Note -->
+  <text x="40" y="508" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">IAM users, with long-term passwords and keys: only for the few cases that still need them.</text>
+</svg>
