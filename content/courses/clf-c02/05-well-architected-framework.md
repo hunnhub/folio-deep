@@ -34,3 +34,79 @@ Before any pillar, the framework lists six general design principles for good de
 "Stop guessing your capacity needs" should sound familiar: it is also one of the six advantages in [lesson 01](/learn/clf-c02/01-why-the-cloud-exists), the same idea in a second place.
 
 The exam also likes to put this framework next to another one with six parts. The Well-Architected Framework is about how to build and review a workload: technical, one system at a time. The **AWS Cloud Adoption Framework** (CAF) is about how an organization plans its move to the cloud: business, people, governance, across the whole company. A question about a system's design points to Well-Architected; a question about an organization getting ready for the cloud points to the CAF. Lesson 06 covers the CAF.
+
+## The six pillars and their design principles
+
+Each pillar is one question you ask about a workload. In AWS's order they are operational excellence, security, reliability, performance efficiency, cost optimization and sustainability, and the exam uses exactly these names. Sustainability was added in December 2021, so older material lists only five. Read each card's "Exam says" line: those phrases point at the pillar.
+
+```concept-cards
+{
+  "title": "The six pillars of the AWS Well-Architected Framework",
+  "cards": [
+    {
+      "tag": "Run it",
+      "name": "Operational excellence",
+      "body": "Running the workload well and getting better at it: observe how it behaves, define operations as code, ship small reversible changes, respond to events with runbooks, and learn from every incident.",
+      "cues": ["operations as code", "small, reversible changes", "runbooks", "learn from operational events"],
+      "not": "Reliability. Operational excellence is how people and processes run the workload; reliability is how the workload itself survives failure."
+    },
+    {
+      "tag": "Protect it",
+      "name": "Security",
+      "body": "Protecting data, systems and assets: control who can access what and under which conditions, keep a trace of every action, encrypt data, apply controls at every layer, and be ready for security events.",
+      "cues": ["least privilege", "traceability", "encryption in transit and at rest", "security at all layers"],
+      "not": "Reliability. Keeping the wrong people out is security; surviving a failed server is reliability."
+    },
+    {
+      "tag": "Keep it up",
+      "name": "Reliability",
+      "body": "The workload does its job correctly and consistently, and recovers from failures with minimal impact: no single point of failure, automatic recovery, tested restore procedures, changes made through automation.",
+      "cues": ["recover from failure", "test recovery procedures", "scale horizontally", "no single point of failure"],
+      "not": "Performance efficiency. Reliability asks whether it stays up; performance efficiency asks whether it stays fast for what it uses."
+    },
+    {
+      "tag": "Keep it fast",
+      "name": "Performance efficiency",
+      "body": "Use computing resources efficiently to meet requirements, and keep that efficiency as demand and technology change: pick the right resource type, use managed services, deploy close to users, experiment often.",
+      "cues": ["right instance type", "lower latency", "experiment more often", "mechanical sympathy"],
+      "not": "Cost optimization. The right resource for speed is performance efficiency; the cheapest resource that meets the need is cost optimization."
+    },
+    {
+      "tag": "Spend well",
+      "name": "Cost optimization",
+      "body": "Deliver business value at the lowest price point: pay only for what you consume, measure cost against business outcomes, attribute spending to the teams that cause it, and remove cost that no longer earns its place.",
+      "cues": ["lowest price point", "consumption model", "cost allocation", "Cloud Financial Management"],
+      "not": "Sustainability. Switching off idle servers saves money and energy; the goal stated in the question decides."
+    },
+    {
+      "tag": "Use less",
+      "name": "Sustainability",
+      "body": "Reduce the energy and resources a workload consumes, and the impact of running it: measure your impact, set goals, maximize utilization, adopt more efficient hardware, and keep only the data you need.",
+      "cues": ["environmental impact", "energy consumption", "maximize utilization", "carbon footprint"],
+      "not": "Cost optimization, which is about the bill. Sustainability is about energy and resources, even when the bill stays the same."
+    }
+  ]
+}
+```
+
+Each pillar has its own design principles, and the exam quotes them in stems such as "Which design principle of the reliability pillar...". You don't need them word for word; you need to know which pillar each belongs to.
+
+> [!NOTE]
+> AWS reorganized the framework on November 16, 2026, and reworded or replaced several principles. Exam guide 1.3 came out before that, so questions may use the older names in the right-hand column. Old and new names point at the same pillar.
+
+| Pillar | Design principles, as AWS names them now | Older names you may meet |
+| --- | --- | --- |
+| Operational excellence | Implement observability for actionable insights; safely automate where possible; make frequent, small, reversible changes; refine operations frequently; anticipate failure; learn from all operational events and metrics; use managed services | Perform operations as code; organize teams around business outcomes |
+| Security | Implement a strong identity foundation; maintain traceability; apply security at all layers; automate security best practices; protect data in transit and at rest; keep people away from data; prepare for security events | Enable traceability |
+| Reliability | Automatically recover from failure; test recovery procedures; scale horizontally to increase aggregate workload availability; stop guessing capacity; manage change through automation | Manage change in automation |
+| Performance efficiency | Use managed services to reduce operational complexity; deploy workloads closer to your customers; build scalable architectures; experiment more often; consider mechanical sympathy; design for change and variable demand | Democratize advanced technologies; go global in minutes; use serverless architectures |
+| Cost optimization | Implement Cloud Financial Management; adopt a consumption model; measure business outcomes relative to costs; use managed services and automation; implement granular cost allocation | Measure overall efficiency; stop spending money on undifferentiated heavy lifting; analyze and attribute expenditure |
+| Sustainability | Understand your impact; establish sustainability goals; maximize utilization; anticipate and adopt new, more efficient hardware and software offerings; align computational approach to problem complexity; minimize the footprint of data and its processing | Use managed services; reduce the downstream impact of your cloud workloads |
+
+A few principles sit where you would not expect them, and the exam uses exactly those:
+
+- Anticipate failure sounds like reliability, but it is operational excellence: the team rehearses failure scenarios and tests its own response.
+- Stop guessing capacity appears twice: as a general principle, and in reliability, because running out of capacity is a common cause of failure.
+- Use managed services appears in three pillars. The stated goal picks one: less to operate is operational excellence, specialist technology delivered as a service is performance efficiency, lower cost is cost optimization.
+- Go global in minutes (now "deploy workloads closer to your customers") is performance efficiency, because the point is lower latency.
+- Maximize utilization is sustainability: one server at 60% busy uses less energy than two at 30%.
