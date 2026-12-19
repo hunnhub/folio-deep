@@ -90,3 +90,58 @@ The second line, `aws s3 ls`, lists the buckets in the account, so you can see t
 > The exam never asks for command or template syntax. The code here only shows what each tool feels like, so that the words in a question ("script", "template", "application code") call up the right picture.
 
 Two more names you may meet. The **AWS Console Mobile Application**, for iOS and Android, shows a select set of resources, alarms, health and billing on a phone, for checking on things away from a desk. AWS CloudShell, a terminal inside the console with the CLI ready to use, is out of scope for the exam in 2026: you will not be tested on it.
+
+## Infrastructure as code with AWS CloudFormation
+
+Now March, and the test copy. In the console, someone repeats every click from memory and hopes nothing was missed. A CLI script does better, but a script is a list of steps: it says what to do, not what should exist, and running it a second time may fail halfway or create duplicates.
+
+**Infrastructure as code** (IaC) means describing your infrastructure in text files and letting a service build it from them. On AWS that service is **AWS CloudFormation**. You write a **template**, a YAML or JSON text file listing the resources you want and their settings. CloudFormation builds a **stack** from it: the set of resources created from one template, managed as a single unit. It works out the order, makes the API calls (the same ones as every other tool), and reports when the stack is ready. If something fails partway, it rolls back what it created.
+
+Here is the bucket as a template:
+
+```yaml title="order-photos.yaml"
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Order photo storage for the bakery
+Resources:
+  OrderPhotos:
+    Type: AWS::S3::Bucket
+    Properties:
+      VersioningConfiguration:
+        Status: Enabled
+```
+
+Line by line:
+
+- `AWSTemplateFormatVersion` names the template format. `2010-09-09` is the only valid value, so templates start the same way.
+- `Description` is a note for the people who read the template.
+- `Resources` lists what to build. It is the one section every template must have.
+- `OrderPhotos` is a name you choose, used to refer to this resource inside the template.
+- `Type: AWS::S3::Bucket` says what to build. Every kind of AWS resource has a type name like this.
+- `Properties` holds its settings. Here versioning is on, so S3 keeps earlier versions of every photo (lesson 21).
+
+The template gives the bucket no name, so CloudFormation generates a unique one. That small choice lets the same file build a second copy, and a third, without the names clashing.
+
+Compare the two ways of building the bakery's environment:
+
+| | Built by hand in the console | Built from a CloudFormation template |
+| --- | --- | --- |
+| A second copy, for test or another Region | Repeat every click from memory or notes | Create another stack from the same file |
+| What exists, and how it is set up | Found by looking around the console | Written down in the template |
+| A change | Made directly, seen by nobody first | Edited in the file, reviewed, previewed before it runs |
+| Who changed what, and when | Pieced together from logs | The template's version history |
+| Mistakes | Easy to miss one step out of forty | The same steps every time |
+| Removing it all | Find and delete each resource | Delete the stack and its resources go with it |
+
+Read down the right-hand column and you have the operational case for infrastructure as code:
+
+- Consistency: test, staging and production come from one file, so they match. The bug that appears only in production because of one forgotten setting stops happening.
+- Speed: a whole environment (network, servers and database) is one operation instead of days of clicking, in any Region, by anyone allowed to create the stack.
+- Fewer human errors: a template does not get tired on step 37.
+- Review and history: a template is a text file, so it lives in version control next to the application code. Changes go through the same review, CloudFormation can show a preview of what an update will change (a change set), and going back means deploying the previous version.
+
+[Lesson 04](/learn/clf-c02/04-cloud-economics) showed the money side of the same idea: environments deleted when nobody needs them, nothing forgotten and still billing. The exam asks about both sides. CloudFormation itself adds no charge for AWS resources; you pay only for the resources it creates.
+
+> [!WARNING]
+> One habit undoes all of this: changing a stack's resources by hand in the console. The template stops describing what really exists. CloudFormation calls this drift and can detect it, but the cure is discipline: change the template, never the resource.
+
+If you would rather write infrastructure in TypeScript or Python than in YAML, the AWS Cloud Development Kit (CDK) turns code into CloudFormation templates. It appears in neither of the exam's service lists, so on the exam infrastructure as code means CloudFormation. Lesson 30 returns to CloudFormation among the tools for managing AWS.
