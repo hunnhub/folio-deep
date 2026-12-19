@@ -3,6 +3,7 @@ import { visit } from "unist-util-visit";
 import { fenceSource } from "../hast";
 import { capacityLab } from "./capacity-lab";
 import { conceptCards } from "./concept-cards";
+import { definitionBlock } from "./definition";
 import { examBlueprint } from "./exam-blueprint";
 import { examQuestion } from "./exam-question";
 
@@ -13,6 +14,7 @@ import { examQuestion } from "./exam-question";
  *   ```exam-question   an exam-style question with every option explained
  *   ```capacity-lab    demand against paid-for capacity, by strategy
  *   ```concept-cards   a set of named ideas with their exam trigger words
+ *   ```definition      a definition taken apart, phrase by phrase
  *   ```exam-blueprint  the shape of the exam: questions, time, domains
  *
  * Like the visual kit, a block that fails validation throws with every
@@ -26,6 +28,7 @@ const BUILDERS = {
   "exam-question": examQuestion,
   "capacity-lab": capacityLab,
   "concept-cards": conceptCards,
+  definition: definitionBlock,
   "exam-blueprint": examBlueprint,
 } satisfies Record<string, Builder>;
 
