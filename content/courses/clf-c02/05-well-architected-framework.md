@@ -198,3 +198,52 @@ The cost and sustainability pair often comes as multiple response. Look for acti
 - Security and operational excellence are generally not traded off against the other pillars.
 - The AWS Well-Architected Tool is a console service, at no additional charge, that reviews one workload against the framework and lists high and medium risk issues with an improvement plan.
 - Well-Architected is about building and reviewing a workload; the Cloud Adoption Framework is about an organization planning its move to the cloud.
+
+## Check yourself
+
+Three questions, one at a time. The exam simulation under this lesson has twelve more.
+
+```exam-question
+{
+  "task": "1.2",
+  "stem": "After every incident, a company's operations team writes down what happened, why it happened and what to change, then shares the lessons with all of its engineering teams. Which pillar of the AWS Well-Architected Framework does this practice support?",
+  "cues": ["writes down what happened", "shares the lessons"],
+  "options": [
+    { "text": "Operational excellence", "correct": true, "why": "Learning from all operational events and sharing the lessons across teams is an operational excellence design principle. It is about how people improve the way they run workloads." },
+    { "text": "Reliability", "why": "Tempting, because incidents are involved. But the practice is a team's learning process, not a design that keeps the workload running through a failure." },
+    { "text": "Security", "why": "Security incidents deserve the same treatment, but nothing here is about access, data protection or traceability." },
+    { "text": "Performance efficiency", "why": "Performance efficiency is about using resources efficiently to stay fast. Writing up incidents changes no resources." }
+  ],
+  "rule": "People and process (runbooks, reviews, lessons learned) point to operational excellence, even when the trigger is a failure."
+}
+```
+
+```exam-question
+{
+  "task": "1.2",
+  "stem": "A company wants to review its new payment application against the best practices of the AWS Well-Architected Framework, record the risks it finds, and track its progress across later reviews. Which AWS service should the company use?",
+  "cues": ["review its new payment application", "track its progress across later reviews"],
+  "options": [
+    { "text": "AWS Trusted Advisor", "why": "Trusted Advisor runs automated checks across the account, such as idle resources or open security settings. It does not walk through the framework's questions for one workload or keep milestones." },
+    { "text": "AWS Config", "why": "Config records how resources are configured and checks those settings against rules. It does not review a workload's design pillar by pillar." },
+    { "text": "AWS Cloud Adoption Framework", "why": "The CAF is guidance for an organization planning its move to the cloud. It is not a service, and it does not review one application." },
+    { "text": "AWS Well-Architected Tool", "correct": true, "why": "The Tool reviews a workload against the framework's questions, lists high and medium risk issues with an improvement plan, and saves milestones to track progress." }
+  ],
+  "rule": "Reviewing a workload against the six pillars is the Well-Architected Tool. Automated checks across the account are Trusted Advisor."
+}
+```
+
+```exam-question
+{
+  "task": "1.2",
+  "stem": "A company wants to test its application at full production size before launch. On premises, buying that much hardware for two weeks of testing was never affordable. Which design principle of the AWS Well-Architected Framework does the cloud make possible here?",
+  "cues": ["full production size", "two weeks of testing"],
+  "options": [
+    { "text": "Stop guessing your capacity needs", "why": "This is about sizing the live workload to real demand. The scenario is about a temporary test environment." },
+    { "text": "Test systems at production scale", "correct": true, "why": "In the cloud you can build a production-size test environment on demand, run the tests and delete it, paying only while it runs." },
+    { "text": "Improve through game days", "why": "Game days simulate events such as failures so teams can practice their response. They are not about the size of a test environment." },
+    { "text": "Drive architectures using data", "why": "This is about measuring how design choices affect the workload. It does not solve the cost of a full-size test." }
+  ],
+  "rule": "A full-size environment for a short test, paid for only while it runs, is test systems at production scale."
+}
+```
