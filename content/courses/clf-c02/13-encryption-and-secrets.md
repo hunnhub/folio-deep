@@ -157,3 +157,52 @@ Requirements often name both kinds of encryption at once, and the question comes
 - AWS CloudHSM gives you dedicated, single-tenant HSMs in your own VPC, where you manage the users and keys; choose it only when a requirement demands dedicated hardware.
 - AWS Certificate Manager provides public SSL/TLS certificates at no additional charge, installs them on services such as Elastic Load Balancing and CloudFront, and renews the ones it issued automatically.
 - Passwords and API keys belong in AWS Secrets Manager, not KMS, and deciding what to encrypt, and how, is always the customer's responsibility.
+
+## Check yourself
+
+Three questions, one at a time. The exam simulation under this lesson has twelve more.
+
+```exam-question
+{
+  "task": "2.2",
+  "stem": "A company stores sensitive reports in Amazon S3. Its security team must decide which roles can use the encryption key, turn on automatic key rotation, and be able to disable the key at once if it suspects a breach. The team wants the LEAST operational overhead. What should it use?",
+  "cues": ["decide which roles can use the encryption key", "disable the key", "LEAST operational overhead"],
+  "options": [
+    { "text": "The default S3 encryption, with keys that S3 manages (SSE-S3)", "why": "The objects are encrypted, but S3 manages those keys. The team gets no key policy to write and no key it can disable." },
+    { "text": "The AWS managed key for S3 in AWS KMS", "why": "The team could view this key and audit its use, but it cannot change the key policy or the rotation, or disable the key." },
+    { "text": "A cluster of HSMs in AWS CloudHSM", "why": "It would give control, but the team would run the HSMs, their users and their availability. That is far more work than the requirement needs." },
+    { "text": "A customer managed key in AWS KMS, set as the bucket's default encryption", "correct": true, "why": "The team writes the key policy, can turn on automatic rotation and can disable the key, while KMS runs everything underneath." }
+  ],
+  "rule": "Control over who uses a key, its rotation and its life is a customer managed key in KMS. CloudHSM only when dedicated hardware is required."
+}
+```
+
+```exam-question
+{
+  "task": "2.2",
+  "stem": "A news site is served through Amazon CloudFront. Last year its TLS certificate expired over a weekend, and readers saw browser warnings until Monday. The company wants certificates for its domain to be provided and renewed automatically, without paying for the certificates themselves. Which AWS service should it use?",
+  "cues": ["TLS certificate expired", "renewed automatically", "without paying for the certificates"],
+  "options": [
+    { "text": "AWS Key Management Service (AWS KMS)", "why": "KMS creates and controls the keys that encrypt data. It does not issue or renew the certificates that browsers check." },
+    { "text": "AWS Certificate Manager (ACM)", "correct": true, "why": "ACM issues public certificates at no additional charge, puts them in place on CloudFront, and renews the certificates it issued automatically." },
+    { "text": "AWS Secrets Manager", "why": "Secrets Manager stores and rotates secrets such as passwords and API keys. It does not issue certificates or install them on CloudFront." },
+    { "text": "AWS CloudHSM", "why": "CloudHSM provides dedicated HSMs for keys you manage yourself. It issues no public certificates and renews nothing for you." }
+  ],
+  "rule": "A TLS certificate, HTTPS, or automatic certificate renewal points to ACM."
+}
+```
+
+```exam-question
+{
+  "task": "2.2",
+  "stem": "A research lab will store genome files in Amazon S3. Its funding agreement requires that the data never reach AWS in readable form, not even for the moment it takes S3 to write it to disk. What should the lab do?",
+  "cues": ["never reach AWS in readable form"],
+  "options": [
+    { "text": "Rely on the default S3 encryption, which encrypts every new object.", "why": "That is server-side encryption: S3 receives the readable data and encrypts it before writing it to disk." },
+    { "text": "Upload the files over HTTPS.", "why": "TLS protects the files on the network, but the connection is decrypted when it reaches S3, so S3 receives readable data." },
+    { "text": "Encrypt the files in the lab's own application before uploading them.", "correct": true, "why": "This is client-side encryption. S3 only ever receives ciphertext, and the lab manages the encryption process and the keys itself." },
+    { "text": "Set a customer managed KMS key as the bucket's default encryption.", "why": "This changes which key S3 uses, but it is still server-side encryption: S3 receives the readable data first." }
+  ],
+  "rule": "If the service must never see readable data, the answer is client-side encryption. Server-side encryption, with any key, starts from plaintext."
+}
+```
