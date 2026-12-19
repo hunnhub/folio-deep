@@ -202,6 +202,208 @@
       ],
       "correctOptionId": "a",
       "explanation": "Slow delivery of cacheable content to users far away points to edge locations through CloudFront. A second Region is for when the application itself must run closer."
+    },
+    {
+      "id": "q07-edge-services",
+      "type": "multi-choice",
+      "skill": "Task 3.2",
+      "title": "What runs at the edge",
+      "prompt": "A company with customers on every continent wants to use AWS edge locations to make its website faster for them. Which AWS services serve users from edge locations? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon RDS",
+          "feedback": "Amazon RDS runs databases in a Region's Availability Zones. It does not serve users from edge locations."
+        },
+        {
+          "id": "b",
+          "text": "Amazon CloudFront",
+          "feedback": "Correct. CloudFront caches content at edge locations and delivers it from the one with the lowest latency for each user."
+        },
+        {
+          "id": "c",
+          "text": "AWS Outposts",
+          "feedback": "Outposts puts AWS hardware in a customer's own building. It is not part of the edge network."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EC2 Auto Scaling",
+          "feedback": "Auto Scaling adds and removes EC2 instances in a Region's zones. It does not run at edge locations."
+        },
+        {
+          "id": "e",
+          "text": "Amazon Route 53",
+          "feedback": "Correct. Route 53 answers DNS queries from AWS's global network of edge locations, so lookups are fast wherever users are."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "e"
+      ],
+      "explanation": "Edge locations host Amazon CloudFront (cached content) and Amazon Route 53 (DNS), along with AWS Global Accelerator. Databases and EC2 instances run in Regions."
+    },
+    {
+      "id": "q08-local-zone",
+      "type": "single-choice",
+      "skill": "Task 3.2",
+      "title": "Live video in a distant city",
+      "prompt": "A media company streams live sports to viewers in a large metropolitan area that is hundreds of kilometers from the nearest AWS Region. It wants to run its live video servers close to those viewers and keep the rest of its application in that Region. It does not want to provide a building, power or space for any hardware. Which option meets these requirements?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Direct Connect between the city and the nearest Region",
+          "feedback": "Direct Connect is a private network line to AWS. The servers would still run in the distant Region, so the distance stays the same."
+        },
+        {
+          "id": "b",
+          "text": "AWS Outposts in a building the company rents in the city",
+          "feedback": "Outposts runs in a site the customer provides, with its space, power and network. The company does not want to provide any of that."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EC2 instances in a larger Region on another continent",
+          "feedback": "A Region on another continent is even farther from the viewers, so latency gets worse, not better."
+        },
+        {
+          "id": "d",
+          "text": "An AWS Local Zone in that metropolitan area",
+          "feedback": "Correct. A Local Zone extends a parent Region into a large metro area, in AWS's building, so latency-sensitive servers sit close to users while the rest stays in the Region."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "AWS services running in a city close to users, in AWS's building and tied to a parent Region, is a Local Zone. Outposts is for your own building."
+    },
+    {
+      "id": "q09-console-regions",
+      "type": "single-choice",
+      "skill": "Task 3.2",
+      "title": "Where did the instances go",
+      "prompt": "A developer launches three Amazon EC2 instances in the US East (Ohio) Region. Later she switches the AWS Management Console to the Europe (Frankfurt) Region and sees no instances at all. What explains this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Switching Regions in the console stops and deletes the instances in the previous Region.",
+          "feedback": "Changing the Region in the console only changes what you are looking at. The instances keep running in Ohio."
+        },
+        {
+          "id": "b",
+          "text": "Resources belong to the Region they were created in, and AWS does not copy them to other Regions automatically.",
+          "feedback": "Correct. Regions are isolated from each other, so the console shows only the resources of the Region you have selected."
+        },
+        {
+          "id": "c",
+          "text": "Instances in US Regions are hidden from European Regions for data residency reasons.",
+          "feedback": "Nothing is hidden. The Frankfurt view is empty because the instances were never created there."
+        },
+        {
+          "id": "d",
+          "text": "The instances were moved to an edge location when she changed Regions.",
+          "feedback": "EC2 instances do not move to edge locations. Edge locations serve CloudFront and Route 53."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Regions are isolated: each Region holds only what you create in it. Copying anything to another Region is always your choice."
+    },
+    {
+      "id": "q10-new-markets",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "Five new countries",
+      "prompt": "A retail company plans to open online stores in five new countries this year. When it expanded on premises, each new country meant months of building and equipping server rooms. How does the AWS global infrastructure change this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS installs Outposts racks in each new country at no charge.",
+          "feedback": "Outposts is a paid service for running AWS in your own building. Entering a new market does not need it."
+        },
+        {
+          "id": "b",
+          "text": "Edge locations host the entire store in every country, so no Region is needed.",
+          "feedback": "Edge locations cache content and answer DNS. The store's application and data still run in a Region."
+        },
+        {
+          "id": "c",
+          "text": "The company can deploy its store in existing AWS Regions near each market within minutes, paying only for what it uses.",
+          "feedback": "Correct. AWS has already built Regions around the world, so expansion becomes a deployment instead of a construction project: speed of deployment and global reach."
+        },
+        {
+          "id": "d",
+          "text": "AWS guarantees that a single Region serves every country with the same low latency.",
+          "feedback": "Latency grows with distance. That is why AWS has Regions on several continents."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "The benefits of global infrastructure are speed of deployment and global reach: Regions near new customers already exist, so deploying there takes minutes, not months."
+    },
+    {
+      "id": "q11-zone-distance",
+      "type": "single-choice",
+      "skill": "Task 3.2",
+      "title": "Not too close, not too far",
+      "prompt": "A database team plans to keep a standby copy of its database in a second Availability Zone, with every write copied to the standby synchronously. One manager worries that both zones could be hit by the same flood. Another worries that the zones are too far apart for fast copying. Which statement about Availability Zones answers both concerns?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The zones of a Region are in different countries, so one flood cannot affect two of them.",
+          "feedback": "All the zones of a Region are in the same geographic area. Different countries means different Regions."
+        },
+        {
+          "id": "b",
+          "text": "Zones are many kilometers apart, within about 100 km of each other, and linked by low-latency fiber that supports synchronous replication.",
+          "feedback": "Correct. The distance keeps one flood or fire from reaching two zones, and the fast links let every write reach the standby before it is confirmed."
+        },
+        {
+          "id": "c",
+          "text": "Zones are in the same building, so copying between them is instant.",
+          "feedback": "That would remove the protection against a single disaster. Zones are separate facilities many kilometers apart."
+        },
+        {
+          "id": "d",
+          "text": "Zones are connected only over the public internet, so synchronous copying is not possible.",
+          "feedback": "Zones are linked by redundant, dedicated fiber with high throughput and low latency, built for exactly this kind of copying."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Availability Zones are far enough apart to avoid shared disasters and close enough for synchronous replication. That balance is what makes multi-AZ designs work."
+    },
+    {
+      "id": "q12-tie-break",
+      "type": "multi-choice",
+      "skill": "Task 3.2",
+      "title": "Breaking the tie",
+      "prompt": "A startup has narrowed its choice to two AWS Regions. Both meet its data residency requirements, and both are close to its users. Which factors should decide between them? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether each Region offers every service and feature the application needs",
+          "feedback": "Correct. Not every service or feature is available in every Region, so this can rule a Region out."
+        },
+        {
+          "id": "b",
+          "text": "Whether IAM users created in one Region can sign in to the other",
+          "feedback": "IAM is a global service. Its users are not tied to a Region, so this cannot separate the two."
+        },
+        {
+          "id": "c",
+          "text": "Whether Amazon CloudFront can deliver content from each Region",
+          "feedback": "CloudFront can use origins in any Region, so this does not separate them either."
+        },
+        {
+          "id": "d",
+          "text": "The price of the resources the application will use in each Region",
+          "feedback": "Correct. Prices differ by Region because land, electricity and taxes differ, so with everything else equal, price breaks the tie."
+        },
+        {
+          "id": "e",
+          "text": "Which Region the AWS Management Console showed first when the account was created",
+          "feedback": "The console's starting Region is only a display setting. It says nothing about which Region suits the workload."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "d"
+      ],
+      "explanation": "Choose a Region by compliance, then latency, then the services and features offered, then price. With the first two equal, services and price decide."
     }
   ]
 }
