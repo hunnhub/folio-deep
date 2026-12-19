@@ -152,3 +152,23 @@ AWS managed policies are the quick start, and AWS keeps them current: when a new
 Customer managed policies are where least privilege is built: your actions, your bucket, your conditions, written once and attached to every identity that needs them. Change the policy and every identity it is attached to changes with it. That is why AWS recommends managed policies over inline ones in most cases, and keeps inline policies for a permission that must belong to one identity only.
 
 Watch the words. Both AWS managed and customer managed policies are "managed", meaning standalone and reusable. When a question contrasts a managed policy with a custom one, it means a policy AWS wrote against one you wrote for your own resources.
+
+## Least privilege ties it together
+
+The **principle of least privilege** means granting only the permissions a task needs, and nothing more. It is the rule behind every choice above. [Lesson 05](/learn/clf-c02/05-well-architected-framework) listed "implement a strong identity foundation" as a design principle of the security pillar, and least privilege, applied through IAM, is at the heart of it.
+
+AWS's advice is to start with the minimum and add permissions as they are needed, because that is safer than starting broad and trying to tighten later. In practice it looks like this:
+
+| Instead of | Do this | Why |
+| --- | --- | --- |
+| One shared admin login | One identity per person | Every action traces back to one person, and leavers lose access the day they leave |
+| Policies attached to each person, one by one | A group per job, with the policy on the group | One change updates the whole team |
+| AdministratorAccess "to save time" | A customer managed policy with only the needed actions | A mistake or a stolen password can only do what the job allowed |
+| Access keys saved in a file on an EC2 instance | An IAM role attached to the instance | Temporary credentials, renewed automatically, nothing long-lived to leak |
+
+The last row is the most tested answer here. An application on EC2 that calls other AWS services needs credentials. The tempting shortcut is to create an IAM user and copy its access keys onto the server. Those keys never expire on their own, they sit on disk for anyone who gets into the server, and changing them means touching every instance. A role attached to the instance gives the application temporary credentials that AWS renews automatically, and the AWS SDK finds them without any credential code. The same holds for a Lambda function and any AWS service that needs to reach another: the answer is a role.
+
+All of this sits on your side of the shared responsibility model, which lesson 10 lays out: AWS runs IAM itself, but who gets which permissions is always the customer's decision. [Lesson 02](/learn/clf-c02/02-service-and-deployment-models) showed the same thing as the one layer that never changes hands: your data, and who can reach it.
+
+> [!WARNING]
+> A role is not a group. A group is a list of users who share a job, so you can give them permissions in one place. A role is an identity that someone or something takes on for a while. Users are never "in" a role, and an EC2 instance is never in a group.
