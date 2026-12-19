@@ -162,3 +162,52 @@ Service-model questions usually hide behind a requirement word. Find the word, t
 - "Least operational overhead" points to the option highest up the stack that still meets the requirement.
 - Exam guide v1.3 names three deployment models: cloud (everything in AWS), hybrid (cloud connected to resources outside it, usually your data center) and on premises (your own data center, sometimes called a private cloud).
 - Site-to-Site VPN is an encrypted link over the internet that is quick to set up, Direct Connect is a dedicated private line with consistent performance, and Outposts runs AWS hardware, managed by AWS, inside your building.
+
+## Check yourself
+
+Three questions, one at a time. The exam simulation under this lesson has twelve more.
+
+```exam-question
+{
+  "task": "1.1",
+  "stem": "A company is moving an application to AWS. Its security team must install a monitoring agent inside the operating system of every server and decide exactly when operating system patches are applied. Which cloud service model gives the company this control?",
+  "cues": ["inside the operating system", "decide exactly when operating system patches are applied"],
+  "options": [
+    { "text": "Software as a service (SaaS)", "why": "With SaaS the provider runs the whole application and everything below it. The company never sees an operating system." },
+    { "text": "Platform as a service (PaaS)", "why": "Taking the operating system off your hands is the point of PaaS. The provider keeps the platform patched, so there is no operating system for the team to manage." },
+    { "text": "Serverless functions, such as AWS Lambda", "why": "Lambda runs your code with no server or operating system for you to manage, so there is nowhere to install the agent." },
+    { "text": "Infrastructure as a service (IaaS)", "correct": true, "why": "With IaaS, such as Amazon EC2, the operating system is the customer's to manage, so the company can install agents and schedule patches itself." }
+  ],
+  "rule": "Any requirement to control or change the operating system points to IaaS, which on AWS means Amazon EC2."
+}
+```
+
+```exam-question
+{
+  "task": "3.1",
+  "stem": "A manufacturer's robots need responses from an application within a few milliseconds, and the factory's production data must not leave the building. The company wants to run the application with the same AWS services, APIs and tools it already uses in an AWS Region. Which AWS service meets these requirements?",
+  "cues": ["within a few milliseconds", "must not leave the building", "same AWS services, APIs and tools"],
+  "options": [
+    { "text": "AWS Outposts", "correct": true, "why": "Outposts puts AWS-managed hardware in the factory, so the application runs on site with low latency, the data stays local, and it works like AWS." },
+    { "text": "AWS Direct Connect", "why": "Direct Connect is a private line to AWS. The application would still run in a Region, so the data would leave the building." },
+    { "text": "AWS Site-to-Site VPN", "why": "A VPN connects the factory to AWS over the internet. Nothing runs on site, and the data would travel to the Region." },
+    { "text": "Amazon EC2 instances in the nearest AWS Region", "why": "Even a nearby Region is outside the building, so the data leaves it and every response makes a round trip." }
+  ],
+  "rule": "AWS services running inside your own building means Outposts. Direct Connect and VPN only connect you to AWS; they run nothing on site."
+}
+```
+
+```exam-question
+{
+  "task": "3.1",
+  "stem": "A consultant is explaining deployment models to a company that runs everything in its own data center today. Which statements are correct?",
+  "options": [
+    { "text": "A hybrid deployment connects cloud resources with resources outside the cloud, most often an on-premises data center.", "correct": true, "why": "This is AWS's definition of hybrid. The most common case links the cloud with a company's existing data center." },
+    { "text": "Running the company's applications in an Amazon VPC would make it a private cloud deployment.", "why": "A VPC is a private network inside AWS, so applications there are a cloud deployment. The name is a trap." },
+    { "text": "Virtualization software in the company's own data center can be described as a private cloud.", "correct": true, "why": "AWS says an on-premises deployment that uses virtualization and resource management tools is sometimes called the private cloud." },
+    { "text": "A cloud deployment requires keeping a copy of every application on premises.", "why": "A cloud deployment runs every part of the application in the cloud. Nothing has to stay on premises." },
+    { "text": "Installing AWS Outposts would make the deployment fully on premises, with no link to AWS.", "why": "An Outpost is AWS hardware, managed by AWS as part of a Region and connected back to it. That makes the deployment hybrid." }
+  ],
+  "rule": "Private cloud means your own data center. Anything running in AWS, VPC included, is cloud; the two connected together is hybrid."
+}
+```
