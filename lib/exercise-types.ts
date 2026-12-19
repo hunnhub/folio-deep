@@ -9,6 +9,8 @@ export type ExerciseMode = "practice" | "timed" | "exam";
 export type ExamRoomDomain = {
   code: string;
   title: string;
+  /** Share of the real exam in percent, for the readiness meter. */
+  weight?: number;
 };
 
 export type ExamRoomConfig = {
@@ -17,6 +19,8 @@ export type ExamRoomConfig = {
   /** What the report calls a group of questions, e.g. "Domain". */
   sectionLabel: string;
   domains: ExamRoomDomain[];
+  /** Rough share of correct answers needed to pass; the readiness meter's line. Default 70. */
+  passPercent?: number;
   /** The real exam's pace, for the briefing: e.g. 65 questions in 90 minutes. */
   pace?: { questions: number; minutes: number };
 };
