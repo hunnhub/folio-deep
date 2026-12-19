@@ -63,3 +63,49 @@ Roles also let people from another AWS account work in yours, and they are how *
 
 > [!NOTE]
 > AWS's current advice is that the people in a company sign in through IAM Identity Center with temporary credentials, keeping IAM users for the few cases that need long-term ones. Lesson 12 covers Identity Center. The exam still asks about users and groups, and the ideas are the same either way: one identity per person, permissions given by job.
+
+## Reading a policy, line by line
+
+A **policy** is a JSON document that lists which actions are allowed or denied on which resources. Here is one the firm attaches to its Accountants group. It is about Amazon S3, which stores files (objects) in containers called buckets; lesson 21 covers it. Accountants may download and upload invoices from the office network, and may never delete one.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject"],
+      "Resource": "arn:aws:s3:::example-invoices/*",
+      "Condition": {
+        "IpAddress": { "aws:SourceIp": "203.0.113.0/24" }
+      }
+    },
+    {
+      "Effect": "Deny",
+      "Action": "s3:DeleteObject",
+      "Resource": "arn:aws:s3:::example-invoices/*"
+    }
+  ]
+}
+```
+
+| Element | In this policy | What it means |
+| --- | --- | --- |
+| `Version` | `2012-10-17` | The current version of the policy language. It is not the date the policy was written. |
+| `Statement` | two statements | Each statement is one permission. A policy can hold several. |
+| `Effect` | `Allow`, then `Deny` | Whether the statement grants the actions or forbids them. |
+| `Action` | `s3:GetObject`, `s3:PutObject` | The operations, written as service:operation. These two download and upload an object. |
+| `Resource` | `arn:aws:s3:::example-invoices/*` | Which resources, by **Amazon Resource Name (ARN)**, the name that identifies one resource across all of AWS. The `/*` means every object in the bucket. |
+| `Condition` | the office's IP range | Optional. The statement applies only when this is true: here, when the request comes from the office network. |
+
+Notice what the policy never says: who it is for. Whoever it is attached to, here each member of Accountants, is the principal. The next section shows the kind of policy that does name its principal.
+
+Every request is checked against every policy that applies to it, always in this order:
+
+![A flow in three steps. A request arrives with a starting answer of deny. Step 1: does a Deny match? If yes, the request is denied, because an explicit Deny always wins, for example s3:DeleteObject. If no, step 2: does an Allow match? If yes, the request is allowed, for example s3:GetObject from the office. If no, it is denied because nothing allowed it, for example s3:ListBucket. A note defines explicit deny as a policy saying Deny, and implicit deny as no policy saying Allow.](/learn/clf-c02/11-request-evaluation.svg)
+
+The rule has three parts. Everything starts denied: a new user with no policies can do nothing at all, which AWS calls an **implicit deny**. An Allow that matches the request grants it. And an **explicit deny**, a matching statement whose Effect is Deny, beats any number of Allows, in any policy, attached anywhere. The one identity outside the default deny is the root user, created with the account, which has full access; lesson 12 covers it.
+
+Now follow four requests from an accountant. Downloading an invoice from the office: no Deny matches and the first statement allows it, so it is allowed. The same download from a café: the Condition is false, the Allow does not apply, and the request falls back to the default deny. Deleting an invoice: the second statement denies it. Listing what is in the bucket: nothing denies it, but `s3:ListBucket` is not in the policy, so nothing allows it either.
+
+Why write that Deny at all, when delete was never allowed? Because permissions from several policies add up. If someone later attaches a broad policy to the Accountants group that allows every S3 action, accountants could suddenly delete invoices. The explicit Deny is a guardrail that holds whatever else gets attached.
