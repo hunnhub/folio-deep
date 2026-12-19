@@ -210,6 +210,216 @@
       ],
       "correctOptionId": "d",
       "explanation": "Consistency is the first operational benefit of infrastructure as code: setups built from the same file cannot quietly differ."
+    },
+    {
+      "id": "q07-iac-benefits",
+      "type": "multi-choice",
+      "skill": "Task 3.1",
+      "title": "What templates give you",
+      "prompt": "A company is considering managing its infrastructure with AWS CloudFormation templates instead of building it by hand. Which benefits will it gain? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS becomes responsible for securing the resources that the templates create.",
+          "feedback": "Templates change how resources are built, not who secures them. Securing what you build stays the customer's job."
+        },
+        {
+          "id": "b",
+          "text": "Infrastructure changes can be reviewed and tracked in version control, like application code.",
+          "feedback": "Correct. A template is a text file, so changes to it go through the same review and history as the application's code."
+        },
+        {
+          "id": "c",
+          "text": "The resources that CloudFormation creates are free of charge.",
+          "feedback": "CloudFormation adds no charge of its own for AWS resources, but every resource it creates is billed as usual."
+        },
+        {
+          "id": "d",
+          "text": "Engineers no longer need permissions to create resources.",
+          "feedback": "CloudFormation still needs permission to create each resource, and the people who create stacks still need permissions too."
+        },
+        {
+          "id": "e",
+          "text": "The same template can create the same set of resources again, in another Region or account.",
+          "feedback": "Correct. Describe the resources once, then build the same stack wherever it is needed."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "e"
+      ],
+      "explanation": "A template is a text file: it can be reviewed and versioned like code, and it builds the same stack wherever it is used. It changes neither who secures the resources nor what they cost."
+    },
+    {
+      "id": "q08-beanstalk-vs-cloudformation",
+      "type": "single-choice",
+      "skill": "Task 3.1",
+      "title": "Two services that build things",
+      "prompt": "A team lead is explaining two AWS services to new developers. Which statement correctly describes the difference between AWS Elastic Beanstalk and AWS CloudFormation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Elastic Beanstalk deploys application code and provisions what it needs to run; CloudFormation builds whatever resources a template describes.",
+          "feedback": "Correct. With Beanstalk you hand over code; with CloudFormation you write down exactly which resources should exist."
+        },
+        {
+          "id": "b",
+          "text": "Elastic Beanstalk builds any AWS resource from a template; CloudFormation runs only web applications.",
+          "feedback": "This swaps the two. Templates belong to CloudFormation; running uploaded application code is what Beanstalk does."
+        },
+        {
+          "id": "c",
+          "text": "Both services charge a fee on top of the resources they create.",
+          "feedback": "Neither adds a charge of its own for AWS resources. You pay for the resources each one creates."
+        },
+        {
+          "id": "d",
+          "text": "CloudFormation can be used only from the AWS Management Console.",
+          "feedback": "CloudFormation is available through the console, the CLI, the SDKs and its API, like other services."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Both services build resources for you. Beanstalk starts from your application code and decides the infrastructure; CloudFormation starts from your description of the infrastructure."
+    },
+    {
+      "id": "q09-rebuild-elsewhere",
+      "type": "single-choice",
+      "skill": "Task 3.1",
+      "title": "Rebuilding in another Region",
+      "prompt": "A company's production environment was built by hand in the console over three years. Its new disaster recovery plan requires the company to rebuild the whole environment quickly and exactly in another AWS Region if the main Region becomes unavailable. What should the company do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep screenshots of every console page so that engineers can repeat the setup.",
+          "feedback": "Rebuilding three years of clicks from screenshots, under pressure, is slow and error-prone: the opposite of quick and exact."
+        },
+        {
+          "id": "b",
+          "text": "Describe the environment in AWS CloudFormation templates, so that a stack can be created in the other Region when needed.",
+          "feedback": "Correct. A template that matches production builds it in another Region as a stack, the same way every time, without anyone remembering steps."
+        },
+        {
+          "id": "c",
+          "text": "Install the AWS Console Mobile Application so that engineers can rebuild from anywhere.",
+          "feedback": "The mobile app shows a select set of resources and alarms. It is not a tool for rebuilding an environment."
+        },
+        {
+          "id": "d",
+          "text": "Move to larger instances in the main Region so that it is less likely to fail.",
+          "feedback": "Bigger instances do not protect against a whole Region being unavailable, and they rebuild nothing elsewhere."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Anything that must be rebuilt fast and exactly belongs in infrastructure as code. A template turns a rebuild from weeks of memory work into creating a stack."
+    },
+    {
+      "id": "q10-first-try",
+      "type": "single-choice",
+      "skill": "Task 3.1",
+      "title": "Trying a service once",
+      "prompt": "A data analyst wants to try Amazon Rekognition, an AWS service that analyzes images, for the first time. She will upload a few photos to see what it detects before her team decides whether to use it. Which approach is MOST appropriate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write an AWS CloudFormation template for the test first.",
+          "feedback": "A template pays off when something must be built again. For an experiment that may be thrown away, it is effort with no return."
+        },
+        {
+          "id": "b",
+          "text": "Build a small application with an AWS SDK before trying the service.",
+          "feedback": "Writing an application before knowing whether the service fits puts the work in the wrong order."
+        },
+        {
+          "id": "c",
+          "text": "Try the service once in the AWS Management Console.",
+          "feedback": "Correct. Exploring a service for the first time is a one-time task, and the console shows its options visually, with nothing to write."
+        },
+        {
+          "id": "d",
+          "text": "Schedule an AWS CLI script to run the test every night.",
+          "feedback": "Nothing here repeats. A nightly schedule for a one-time experiment adds work and keeps running after the question is answered."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "One-time work, especially exploring, belongs in the console. Automate once a task is going to repeat."
+    },
+    {
+      "id": "q11-programmatic-access",
+      "type": "multi-choice",
+      "skill": "Task 3.1",
+      "title": "Without clicking",
+      "prompt": "A company wants its developers' build scripts and applications to work with AWS services without anyone clicking in a browser. Which options give this programmatic access? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The AWS CLI",
+          "feedback": "Correct. The CLI calls AWS from commands and scripts, which is programmatic access."
+        },
+        {
+          "id": "b",
+          "text": "The AWS Management Console",
+          "feedback": "The console is the alternative to programmatic access: a person clicking in a browser."
+        },
+        {
+          "id": "c",
+          "text": "The AWS SDKs",
+          "feedback": "Correct. The SDKs let application code call AWS services in its own language."
+        },
+        {
+          "id": "d",
+          "text": "The AWS Console Mobile Application",
+          "feedback": "The mobile app is for a person tapping on a phone, not for scripts or code calling AWS."
+        },
+        {
+          "id": "e",
+          "text": "Amazon WorkSpaces",
+          "feedback": "WorkSpaces provides virtual desktops for staff. It is not a way for code to call AWS services."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "Exam guide v1.3 gives APIs, SDKs and the CLI as examples of programmatic access. The console and its mobile app are for people working visually."
+    },
+    {
+      "id": "q12-task-and-tool",
+      "type": "multi-choice",
+      "skill": "Task 3.1",
+      "title": "Matching tasks to tools",
+      "prompt": "A company is matching its tasks to the right way of working with AWS. Which pairings are appropriate? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "A consulting firm must build the same 40-resource environment for every new client project: the AWS Management Console",
+          "feedback": "Forty resources rebuilt by hand for every project invite small differences. Infrastructure that must come out the same each time is a job for a CloudFormation template."
+        },
+        {
+          "id": "b",
+          "text": "An application written in Python must read a file from Amazon S3 for every request: the AWS SDK for Python",
+          "feedback": "Correct. The application calls S3 from its own code, in its own language, which is what an SDK is for."
+        },
+        {
+          "id": "c",
+          "text": "An analyst who does not program wants to look at last month's resources once: AWS CloudFormation",
+          "feedback": "CloudFormation builds resources from templates. A one-time look by someone who does not program is a console task."
+        },
+        {
+          "id": "d",
+          "text": "A web developer wants to deploy an application without managing servers, load balancing or scaling: AWS Elastic Beanstalk",
+          "feedback": "Correct. Beanstalk takes the code and runs it, with provisioning, load balancing and scaling handled."
+        },
+        {
+          "id": "e",
+          "text": "An administrator wants a nightly job that lists the running instances: AWS Elastic Beanstalk",
+          "feedback": "Beanstalk deploys applications. A nightly list of instances is a CLI script run on a schedule."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "Application code calls AWS through an SDK, identical infrastructure comes from CloudFormation, scheduled commands are CLI scripts, one-time visual work is the console, and deploying code without managing servers is Elastic Beanstalk."
     }
   ]
 }
