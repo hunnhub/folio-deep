@@ -202,6 +202,208 @@
       ],
       "correctOptionId": "b",
       "explanation": "All parts of the application in the cloud, nothing on premises: that is a cloud deployment."
+    },
+    {
+      "id": "q07-private-cloud",
+      "type": "single-choice",
+      "skill": "Task 3.1",
+      "title": "Virtual machines in its own building",
+      "prompt": "A bank runs virtualization software on servers in its own data center, so its teams can request virtual machines through a self-service portal. None of its systems run with a cloud provider. Which deployment model is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cloud deployment",
+          "feedback": "Self-service virtual machines feel cloud-like, but nothing runs with a cloud provider. The bank still owns and runs every layer."
+        },
+        {
+          "id": "b",
+          "text": "Hybrid deployment",
+          "feedback": "Hybrid needs resources in the cloud connected to resources outside it. The bank has nothing in the cloud."
+        },
+        {
+          "id": "c",
+          "text": "On-premises deployment, sometimes called a private cloud",
+          "feedback": "Correct. Virtualization and resource management tools in your own data center are what AWS calls a private cloud, which is an on-premises deployment."
+        },
+        {
+          "id": "d",
+          "text": "Software as a service (SaaS)",
+          "feedback": "SaaS is a service model: a finished application run by a provider. It does not describe the bank's own data center."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "A private cloud is on premises: your own hardware, virtualized. It gives dedicated resources but misses most cloud benefits, such as paying only for what you use."
+    },
+    {
+      "id": "q08-hybrid-reasons",
+      "type": "multi-choice",
+      "skill": "Task 3.1",
+      "title": "When hybrid makes sense",
+      "prompt": "Which situations are good reasons for a company to choose a hybrid deployment? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The company wants to close its data center and run every application on AWS.",
+          "feedback": "That is a cloud deployment. Hybrid means some resources stay outside the cloud."
+        },
+        {
+          "id": "b",
+          "text": "Regulations require some customer data to stay in the company's own data center, while its website runs on AWS.",
+          "feedback": "Correct. Data that must stay on site, connected to applications in AWS, is a classic hybrid case."
+        },
+        {
+          "id": "c",
+          "text": "The company wants AWS to take responsibility for its application code.",
+          "feedback": "No deployment model hands your application code to AWS. That stays with the customer."
+        },
+        {
+          "id": "d",
+          "text": "The company is moving to AWS in stages over 18 months and must connect old and new systems in the meantime.",
+          "feedback": "Correct. During a staged migration, systems on premises and in AWS run side by side and must talk to each other."
+        },
+        {
+          "id": "e",
+          "text": "The company wants to keep all of its systems away from any cloud provider.",
+          "feedback": "That is an on-premises deployment, with nothing in the cloud to connect to."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "Hybrid fits when some systems must, or for a while will, stay outside the cloud and need to work with systems in AWS."
+    },
+    {
+      "id": "q09-direct-connect",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "A private line to AWS",
+      "prompt": "A company with a hybrid deployment moves several terabytes between its data center and AWS every day. It needs a dedicated connection that does not travel over the public internet and gives consistent network performance. Which AWS service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Direct Connect",
+          "feedback": "Correct. Direct Connect is a dedicated network connection over private lines, so the traffic bypasses the public internet and performance is more predictable."
+        },
+        {
+          "id": "b",
+          "text": "AWS Site-to-Site VPN",
+          "feedback": "A Site-to-Site VPN is encrypted, but it travels over the internet, so its performance depends on internet conditions."
+        },
+        {
+          "id": "c",
+          "text": "Amazon CloudFront",
+          "feedback": "CloudFront delivers content to users from edge locations. It does not connect a data center to AWS."
+        },
+        {
+          "id": "d",
+          "text": "AWS Outposts",
+          "feedback": "Outposts runs AWS hardware inside the data center. The requirement is a connection between two places, not compute on site."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Dedicated, private, not over the internet, and consistent performance are the trigger words for AWS Direct Connect."
+    },
+    {
+      "id": "q10-vpn-quick",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "Connected by Friday",
+      "prompt": "A small company must connect its office network to its resources in AWS by the end of the week. The traffic must be encrypted, and the company wants to use the internet connection it already has. Which option meets these requirements?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Direct Connect",
+          "feedback": "Direct Connect uses a dedicated private line instead of the existing internet connection, and a new physical circuit can take a long time to arrange."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Route 53",
+          "feedback": "Route 53 is AWS's DNS service, which turns names into addresses. It does not create a network connection."
+        },
+        {
+          "id": "c",
+          "text": "AWS Site-to-Site VPN",
+          "feedback": "Correct. It creates an encrypted connection over the company's existing internet connection, and it can be set up quickly."
+        },
+        {
+          "id": "d",
+          "text": "AWS Client VPN",
+          "feedback": "Client VPN connects individual users' devices, such as remote workers' laptops. The requirement is to connect a whole office network."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Encrypted, over the existing internet connection, and quick to set up point to AWS Site-to-Site VPN."
+    },
+    {
+      "id": "q11-outposts-hybrid",
+      "type": "single-choice",
+      "skill": "Task 3.1",
+      "title": "AWS racks in the warehouse",
+      "prompt": "A retailer installs AWS Outposts racks in its warehouses and runs Amazon EC2 instances on them, managed from the same AWS console it uses for its AWS Region. Which deployment model is the retailer using?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On-premises deployment, because the hardware is in the warehouses",
+          "feedback": "The racks sit on site, but they are AWS hardware, operated by AWS as part of a Region. That is not the retailer's own on-premises infrastructure."
+        },
+        {
+          "id": "b",
+          "text": "Hybrid deployment",
+          "feedback": "Correct. Outposts extends AWS into the retailer's buildings and stays connected to its Region, so cloud and on-site resources work together."
+        },
+        {
+          "id": "c",
+          "text": "Cloud deployment, because AWS owns the hardware",
+          "feedback": "A cloud deployment runs everything in the cloud. Here part of the workload runs in the retailer's own buildings."
+        },
+        {
+          "id": "d",
+          "text": "Software as a service, because AWS manages the racks",
+          "feedback": "SaaS is a service model for finished applications. The retailer runs its own EC2 instances on the racks."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "AWS Outposts is the exam's standard example of hybrid: AWS infrastructure on site, managed by AWS and connected to an AWS Region."
+    },
+    {
+      "id": "q12-three-models-at-once",
+      "type": "multi-choice",
+      "skill": "Task 1.1",
+      "title": "Three models in one company",
+      "prompt": "A company runs one application on Amazon EC2 instances it configures itself, deploys a second application with AWS Elastic Beanstalk, and gives its staff a web-based email product. Which statements are correct? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The company patches the operating system of its EC2 instances.",
+          "feedback": "Correct. EC2 is IaaS, and the guest operating system is the customer's to manage and patch."
+        },
+        {
+          "id": "b",
+          "text": "AWS maintains the code of the application deployed with Elastic Beanstalk.",
+          "feedback": "Beanstalk runs the platform, but the application code is always the customer's."
+        },
+        {
+          "id": "c",
+          "text": "The company manages the virtualization layer on the EC2 hosts.",
+          "feedback": "Virtualization sits below the operating system and is AWS's job, even with IaaS."
+        },
+        {
+          "id": "d",
+          "text": "The company must install updates to the web-based email software.",
+          "feedback": "The email product is SaaS. Its provider runs and updates the software."
+        },
+        {
+          "id": "e",
+          "text": "The email provider runs and maintains the mail servers.",
+          "feedback": "Correct. In SaaS the provider manages everything except your data and who can access it."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "e"
+      ],
+      "explanation": "One company can use all three models at once. What it manages depends on the model: the operating system and up on EC2, the code on Elastic Beanstalk, and only data and access with SaaS."
     }
   ]
 }
