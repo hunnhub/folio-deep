@@ -190,3 +190,52 @@ Protection questions often come as multiple response. Each correct option is on 
 - Access keys are long-term credentials for the CLI, SDKs and API: keep them out of code, rotate them, and prefer roles and other temporary credentials.
 - Secrets Manager stores secrets such as database credentials and rotates them automatically; Parameter Store keeps configuration values, can encrypt them, and has no rotation.
 - IAM Identity Center signs a workforce in once to many AWS accounts and apps, through federation when the company already has an identity provider; Amazon Cognito signs in an app's customers.
+
+## Check yourself
+
+Three questions, one at a time. The exam simulation under this lesson has twelve more.
+
+```exam-question
+{
+  "task": "2.3",
+  "stem": "A company is building a mobile game. Players must be able to create accounts and sign in, including with their existing Google or Apple identities. Which AWS service should the company use?",
+  "cues": ["mobile game", "Players", "Google or Apple"],
+  "options": [
+    { "text": "AWS IAM Identity Center", "why": "Identity Center signs in a company's own workforce to AWS accounts and business apps. Players of a game are customers, not employees." },
+    { "text": "IAM users, one for each player", "why": "IAM users are identities in the company's AWS account. Players should never get credentials to the company's AWS account, and millions of IAM users is not a sign-in system." },
+    { "text": "Amazon Cognito", "correct": true, "why": "Cognito adds sign-up and sign-in to web and mobile apps for their users, including sign-in through social identity providers such as Google and Apple." },
+    { "text": "AWS Directory Service", "why": "Directory Service runs or connects Microsoft Active Directory, a directory for a company's employees and computers, not the players of an app." }
+  ],
+  "rule": "Customers signing in to your app is Cognito. Employees signing in to AWS is IAM Identity Center."
+}
+```
+
+```exam-question
+{
+  "task": "2.3",
+  "stem": "An application on Amazon EC2 connects to an Amazon RDS database with a user name and password. The security team requires that the password is not stored in the application's code and that it changes automatically every 30 days. Which AWS service meets these requirements?",
+  "cues": ["not stored in the application's code", "changes automatically"],
+  "options": [
+    { "text": "AWS Systems Manager Parameter Store", "why": "Parameter Store can keep the password out of the code, encrypted as a SecureString, but it has no automatic rotation." },
+    { "text": "An encrypted file in Amazon S3 that the application downloads at startup", "why": "The password leaves the code, but nothing changes it. Someone would have to update both the file and the database by hand every month." },
+    { "text": "AWS Key Management Service (AWS KMS)", "why": "KMS creates and manages encryption keys. It encrypts secrets but does not store or rotate a database password." },
+    { "text": "AWS Secrets Manager", "correct": true, "why": "Secrets Manager stores the credentials, hands them to the application at runtime, and rotates them on a schedule, changing the password in the database too." }
+  ],
+  "rule": "Database credentials plus automatic rotation is always Secrets Manager."
+}
+```
+
+```exam-question
+{
+  "task": "2.3",
+  "stem": "A company has 12 AWS accounts in AWS Organizations and manages its 800 employees in Okta. It wants employees to sign in once with their existing Okta credentials and reach only the AWS accounts they are assigned. What should the company do?",
+  "cues": ["12 AWS accounts", "sign in once", "existing Okta credentials"],
+  "options": [
+    { "text": "Use IAM Identity Center with Okta as its identity source, and assign permission sets to employees in each account.", "correct": true, "why": "This is federation through Identity Center: Okta proves who the employee is, and the access portal opens each assigned account with temporary credentials." },
+    { "text": "Create an IAM user for every employee in each of the 12 accounts, with MFA.", "why": "This creates thousands of new long-term identities and ignores the Okta logins the employees already have." },
+    { "text": "Set up an Amazon Cognito user pool for the employees.", "why": "Cognito is built for the customers of an application. Workforce access to many AWS accounts is Identity Center's job." },
+    { "text": "Deploy AD Connector from AWS Directory Service.", "why": "AD Connector links AWS to an existing Microsoft Active Directory. The employees here are in Okta, not Active Directory, and the need is sign-in across many accounts." }
+  ],
+  "rule": "Employees, many accounts, an existing identity provider: federate it through IAM Identity Center."
+}
+```
