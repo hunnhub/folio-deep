@@ -213,6 +213,200 @@
       ],
       "correctOptionId": "d",
       "explanation": "Replacing your own software with a commercial SaaS product is repurchase."
+    },
+    {
+      "id": "q07-monolith-to-microservices",
+      "type": "single-choice",
+      "skill": "Task 1.3",
+      "title": "Built for the cloud",
+      "prompt": "A media company's main application is a large monolith that slows down every release. The company wants to break it into microservices running on serverless services, so that teams can release features independently and each part can scale on its own. Which migration strategy is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Refactor",
+          "feedback": "Correct. Refactor, or re-architect, redesigns the application to be cloud-native. It takes the most effort, in exchange for the most agility and scalability."
+        },
+        {
+          "id": "b",
+          "text": "Replatform",
+          "feedback": "Replatform makes a few optimizations without changing the core architecture. Splitting a monolith into microservices changes the architecture itself."
+        },
+        {
+          "id": "c",
+          "text": "Relocate",
+          "feedback": "Relocate moves a whole platform to the cloud unchanged. The company wants a different design."
+        },
+        {
+          "id": "d",
+          "text": "Rehost",
+          "feedback": "Rehost moves the monolith as it is, which would keep the slow releases."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Microservices, serverless and a cloud-native redesign are refactor."
+    },
+    {
+      "id": "q08-retire-candidates",
+      "type": "multi-choice",
+      "skill": "Task 1.3",
+      "title": "What to switch off",
+      "prompt": "A company's migration assessment lists five applications. Which applications are the best candidates for the retire strategy? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "An internal reporting tool that nobody has opened in the last 90 days",
+          "feedback": "Correct. An application with no users has no business value left, so switching it off is cheaper than moving it."
+        },
+        {
+          "id": "b",
+          "text": "A plant-control system that depends on specialized hardware with no cloud equivalent",
+          "feedback": "Still needed, but tied to hardware: that is retain, keeping it where it is for now."
+        },
+        {
+          "id": "c",
+          "text": "A customer website that must scale up for holiday traffic",
+          "feedback": "The business depends on it, so it moves, perhaps by rehost or refactor, rather than being switched off."
+        },
+        {
+          "id": "d",
+          "text": "A legacy ordering app whose functions are now fully covered by the company's new ERP system",
+          "feedback": "Correct. When another system already does its job, keeping the duplicate running only costs money, so it is retired."
+        },
+        {
+          "id": "e",
+          "text": "A payroll system the company upgraded on premises three months ago",
+          "feedback": "A recent investment is a reason to retain the system until its next refresh, not to switch it off."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "d"
+      ],
+      "explanation": "Retire is for applications with no business value left: unused, or duplicated by another system. Applications that are still needed but should not move yet are retained."
+    },
+    {
+      "id": "q09-rehost-service",
+      "type": "single-choice",
+      "skill": "Task 1.3",
+      "title": "The lift-and-shift tool",
+      "prompt": "A company wants to move 80 physical and virtual servers from its data center to Amazon EC2 without changing them. It wants continuous replication so that the final cutover takes minutes. Which AWS service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Database Migration Service (AWS DMS)",
+          "feedback": "DMS migrates databases. It does not replicate whole servers with their operating systems and applications."
+        },
+        {
+          "id": "b",
+          "text": "AWS Schema Conversion Tool (AWS SCT)",
+          "feedback": "SCT converts a database schema from one engine to another. It does not move servers."
+        },
+        {
+          "id": "c",
+          "text": "AWS Application Migration Service",
+          "feedback": "Correct. It continuously replicates source servers, whether physical, virtual or in another cloud, and converts them into EC2 instances for a short cutover. It is AWS's rehost tool."
+        },
+        {
+          "id": "d",
+          "text": "AWS Migration Hub",
+          "feedback": "Migration Hub tracks migrations in one place. The replication itself is done by tools such as Application Migration Service."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Lift and shift of servers to EC2 with minimal downtime is AWS Application Migration Service. AWS renamed it AWS Transform MGN in June 2026; exam guide v1.3 still uses the old name."
+    },
+    {
+      "id": "q10-database-replication",
+      "type": "single-choice",
+      "skill": "Task 1.3",
+      "title": "A database that cannot stop",
+      "prompt": "A company will move its 2 TB production MySQL database from its data center to Amazon RDS for MySQL. Customers place orders around the clock, so the database must stay available during the migration, with only a short pause when the application switches to the new database. Which approach meets this requirement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop the database, export a full backup, upload it to Amazon S3, and restore it into Amazon RDS.",
+          "feedback": "This moves the data, but the database is offline for the whole export, upload and restore, so no orders can be taken. That breaks the requirement."
+        },
+        {
+          "id": "b",
+          "text": "Use AWS DMS to copy the data and replicate ongoing changes, then switch the application to Amazon RDS.",
+          "feedback": "Correct. DMS does a full load and then keeps replicating changes while the source stays fully operational, so the only pause is the final switch."
+        },
+        {
+          "id": "c",
+          "text": "Use AWS Schema Conversion Tool (AWS SCT) to convert the database schema.",
+          "feedback": "Both ends are MySQL, so there is nothing to convert. SCT also does not copy data or replicate changes."
+        },
+        {
+          "id": "d",
+          "text": "Use AWS Application Discovery Service to collect the database server's configuration.",
+          "feedback": "Discovery Service helps plan a migration. It moves no data."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Database replication with AWS DMS keeps the source live during the copy, which is how a database migrates with minimal downtime."
+    },
+    {
+      "id": "q11-business-case",
+      "type": "single-choice",
+      "skill": "Task 1.3",
+      "title": "Is the move worth it?",
+      "prompt": "Before deciding whether to migrate, a company's leadership wants a data-driven business case that compares the cost of its current on-premises servers with their projected cost on AWS, based on how the servers are actually used. Which AWS offering is designed for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Migration Evaluator",
+          "feedback": "Correct. Migration Evaluator analyzes the current environment and builds a business case with projected AWS costs, including licensing options. Lesson 04 explains total cost of ownership."
+        },
+        {
+          "id": "b",
+          "text": "AWS Application Migration Service",
+          "feedback": "It moves servers once the decision has been made. It does not build a business case."
+        },
+        {
+          "id": "c",
+          "text": "AWS Migration Hub",
+          "feedback": "Migration Hub tracks migrations that are under way. It does not compare costs to support the decision."
+        },
+        {
+          "id": "d",
+          "text": "AWS Application Discovery Service",
+          "feedback": "Discovery Service collects server inventory and dependencies to plan the migration. Building the business case with projected costs is Migration Evaluator's job."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A business case with projected AWS costs, made before the decision to migrate, points to Migration Evaluator."
+    },
+    {
+      "id": "q12-track-progress",
+      "type": "single-choice",
+      "skill": "Task 1.3",
+      "title": "One place to watch",
+      "prompt": "A company is migrating 50 applications with several AWS and partner tools at the same time. Its migration lead wants a single place to see the status of every application's migration. Which AWS service is designed for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Application Discovery Service",
+          "feedback": "It collects data about on-premises servers before the move. It does not track migration status across tools."
+        },
+        {
+          "id": "b",
+          "text": "AWS Migration Hub",
+          "feedback": "Correct. Migration Hub gives one place to track the progress of migrations across AWS and partner tools. AWS closed it to new customers in November 2025 and points new projects to AWS Transform, but exam guide v1.3 still names it."
+        },
+        {
+          "id": "c",
+          "text": "Migration Evaluator",
+          "feedback": "It builds the business case before the move, not a progress view during it."
+        },
+        {
+          "id": "d",
+          "text": "AWS Schema Conversion Tool (AWS SCT)",
+          "feedback": "SCT converts database schemas. It has no view of the whole migration portfolio."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Tracking the status of many migrations in one place is AWS Migration Hub."
     }
   ]
 }
