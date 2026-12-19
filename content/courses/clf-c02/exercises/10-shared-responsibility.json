@@ -1,0 +1,213 @@
+{
+  "title": "Practice set: the shared responsibility model",
+  "description": "Twelve exam-style questions on security of the cloud and in the cloud, inherited and shared controls, and how the line moves for EC2, RDS, Lambda and S3, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statement 2.1",
+    "AWS Shared Responsibility Model: security of and in the cloud, inherited, shared and customer-specific controls, the EC2 guest operating system and security groups, abstracted services such as Amazon S3 and Amazon DynamoDB (https://aws.amazon.com/compliance/shared-responsibility-model/)",
+    "Amazon EC2 User Guide, Security in Amazon EC2 (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html)",
+    "Amazon RDS User Guide, comparison of responsibilities with Amazon EC2 and on-premises deployments (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html) and Security in Amazon RDS (https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html)",
+    "AWS Lambda Developer Guide, What is AWS Lambda (https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) and the shared responsibility model for Lambda runtime management (https://docs.aws.amazon.com/lambda/latest/dg/runtime-management-shared.html)",
+    "Amazon S3 User Guide, Security in Amazon S3 (https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.html) and Protecting data with encryption (https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html)",
+    "AWS data center controls, media decommissioning (https://aws.amazon.com/compliance/data-center/controls/)"
+  ],
+  "questions": [
+    {
+      "id": "q01-of-and-in",
+      "type": "single-choice",
+      "skill": "Task 2.1",
+      "title": "The model in one sentence",
+      "prompt": "A company's chief information security officer must summarize the AWS shared responsibility model in one sentence for the board. Which summary is accurate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS is responsible for all security once the company's workloads run in the AWS Cloud.",
+          "feedback": "AWS secures the cloud itself. What the company stores, configures and gives access to stays the company's to secure."
+        },
+        {
+          "id": "b",
+          "text": "The company is responsible for the physical security of the AWS data centers it uses.",
+          "feedback": "Physical security of the facilities is always AWS's. It is part of security of the cloud."
+        },
+        {
+          "id": "c",
+          "text": "AWS is responsible for security of the cloud, and the company is responsible for security in the cloud, which depends on the services it uses.",
+          "feedback": "Correct. This is AWS's own split. The customer's part grows or shrinks with the services it chooses."
+        },
+        {
+          "id": "d",
+          "text": "The split of responsibilities is the same for every AWS service.",
+          "feedback": "The split moves with the service: on Amazon EC2 the customer manages the guest operating system, on Amazon S3 AWS runs the whole service."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "AWS protects the infrastructure that runs all of its services (security of the cloud). The customer's responsibility (security in the cloud) is determined by the services it uses."
+    },
+    {
+      "id": "q02-windows-patch",
+      "type": "single-choice",
+      "skill": "Task 2.1",
+      "title": "A Windows update on EC2",
+      "prompt": "A company runs Microsoft Windows Server on Amazon EC2 instances that it launched from license-included images provided by AWS. Microsoft releases a critical security update for Windows Server. Who is responsible for installing the update on the instances?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The company, because the guest operating system on EC2 is the customer's to update and patch.",
+          "feedback": "Correct. On EC2 the customer manages the guest operating system and the software on it, including updates and security patches."
+        },
+        {
+          "id": "b",
+          "text": "AWS, because the image the instances started from was provided by AWS.",
+          "feedback": "AWS supplies the starting image, but once an instance runs, its guest operating system is the customer's to keep patched."
+        },
+        {
+          "id": "c",
+          "text": "AWS, because the Windows license is included in the price of the instances.",
+          "feedback": "License included means the license cost is part of the EC2 price. It does not move patching to AWS."
+        },
+        {
+          "id": "d",
+          "text": "AWS Support, once the company opens a support case asking for the update.",
+          "feedback": "A support case can get advice, but it does not hand the guest operating system to AWS. Patching it stays the company's job."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Whoever provided the image and whoever pays for the license, the guest operating system of a running EC2 instance is the customer's, including its security patches."
+    },
+    {
+      "id": "q03-rds-moves",
+      "type": "single-choice",
+      "skill": "Task 2.1",
+      "title": "What moves with the database",
+      "prompt": "A company runs its own MySQL database on Amazon EC2 instances. It plans to move the database to Amazon RDS for MySQL. Which security task will move from the company to AWS?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Creating database users and granting them permissions",
+          "feedback": "Database users and what they may do stay with the customer on RDS, just as on EC2."
+        },
+        {
+          "id": "b",
+          "text": "Choosing which IP addresses and instances can connect to the database, with security groups",
+          "feedback": "Network access rules are the customer's on RDS. AWS provides the security group; the company writes its rules."
+        },
+        {
+          "id": "c",
+          "text": "Deciding whether the database storage is encrypted at rest",
+          "feedback": "Encryption is a setting the customer chooses on RDS. The decision about its data stays with the company."
+        },
+        {
+          "id": "d",
+          "text": "Installing patches for the database software and the operating system underneath it",
+          "feedback": "Correct. AWS's RDS guide lists database software patching and operating system patching as the customer's on EC2 and AWS's on RDS."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Moving from EC2 to RDS hands the installation and patching of the operating system and the database engine to AWS. Users, network access, encryption settings and the data stay with the customer."
+    },
+    {
+      "id": "q04-lambda-tasks",
+      "type": "multi-choice",
+      "skill": "Task 2.1",
+      "title": "Running an API on Lambda",
+      "prompt": "A startup runs its API on AWS Lambda functions. Which tasks are the startup's responsibility under the AWS shared responsibility model? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Applying security patches to the operating system of the servers that run the functions",
+          "feedback": "Lambda manages the servers and their operating system, including patching. That is AWS's."
+        },
+        {
+          "id": "b",
+          "text": "Updating an open-source library with a known flaw that the startup packaged with its function code",
+          "feedback": "Correct. The function code and the libraries packaged with it are the customer's, on every service."
+        },
+        {
+          "id": "c",
+          "text": "Adding server capacity before a marketing campaign",
+          "feedback": "Lambda provisions capacity and scales by itself. There is no server capacity for the startup to add."
+        },
+        {
+          "id": "d",
+          "text": "Limiting each function's permissions, set in IAM, to what the function needs",
+          "feedback": "Correct. Who can do what, including what each function may access, is always the customer's to decide."
+        },
+        {
+          "id": "e",
+          "text": "Securing the data center network that the functions run on",
+          "feedback": "The physical network inside AWS data centers is security of the cloud, so it is AWS's."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "With Lambda, AWS runs the servers, the operating system, the runtime and the scaling. The customer keeps its code and libraries, its IAM permissions and its data."
+    },
+    {
+      "id": "q05-public-bucket",
+      "type": "single-choice",
+      "skill": "Task 2.1",
+      "title": "The public bucket",
+      "prompt": "A startup keeps customer invoices in an Amazon S3 bucket. An employee turns off the bucket's Block Public Access setting and adds a bucket policy that lets anyone read the files. Weeks later, the invoices are found on the internet. Under the AWS shared responsibility model, who was responsible for preventing this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS, because Amazon S3 is a managed service.",
+          "feedback": "Managed means AWS runs the storage service. Who may read the data is still the customer's setting."
+        },
+        {
+          "id": "b",
+          "text": "The startup, because controlling access to its data in S3 is security in the cloud.",
+          "feedback": "Correct. Bucket policies and Block Public Access are the customer's settings. AWS even blocked public access by default, and the startup's employee turned that off."
+        },
+        {
+          "id": "c",
+          "text": "AWS, because the files were stored in AWS data centers.",
+          "feedback": "AWS protects the facilities and hardware, and nobody broke into them. The startup's own policy allowed anyone to read the files."
+        },
+        {
+          "id": "d",
+          "text": "Both equally, because data protection is a shared control.",
+          "feedback": "The shared controls AWS names are patch management, configuration management, and awareness and training. Access to the customer's data is the customer's alone."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "On S3, AWS runs the service from the disks to the software. The objects, and the policies that decide who can read them, are the customer's."
+    },
+    {
+      "id": "q06-disk-disposal",
+      "type": "single-choice",
+      "skill": "Task 2.1",
+      "title": "Old disks",
+      "prompt": "A bank's auditors ask how storage devices that held the bank's data are made unreadable when they reach the end of their life in AWS data centers. Under the AWS shared responsibility model, who is responsible for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bank, because the data on the devices belongs to the bank.",
+          "feedback": "The data is the bank's, but the physical devices sit in AWS facilities, where the bank never touches them."
+        },
+        {
+          "id": "b",
+          "text": "The bank, which must ask AWS to ship old devices back for destruction.",
+          "feedback": "Storage devices do not leave AWS's control until they have been securely decommissioned. Nothing is shipped to customers."
+        },
+        {
+          "id": "c",
+          "text": "AWS, which securely decommissions storage devices as part of security of the cloud.",
+          "feedback": "Correct. AWS decommissions media using techniques detailed in NIST 800-88 before it leaves AWS's control. Hardware is always AWS's side of the line."
+        },
+        {
+          "id": "d",
+          "text": "Both, as a shared control: the bank wipes the data and AWS destroys the device.",
+          "feedback": "Device disposal is not one of the shared controls, and the bank cannot reach the hardware. It is AWS's alone."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Everything physical, from buildings to disks at the end of their life, is security of the cloud and belongs to AWS."
+    }
+  ]
+}
