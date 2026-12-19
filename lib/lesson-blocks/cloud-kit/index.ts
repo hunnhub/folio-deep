@@ -3,6 +3,7 @@ import { visit } from "unist-util-visit";
 import { fenceSource } from "../hast";
 import { capacityLab } from "./capacity-lab";
 import { conceptCards } from "./concept-cards";
+import { examBlueprint } from "./exam-blueprint";
 import { examQuestion } from "./exam-question";
 
 /**
@@ -12,6 +13,7 @@ import { examQuestion } from "./exam-question";
  *   ```exam-question   an exam-style question with every option explained
  *   ```capacity-lab    demand against paid-for capacity, by strategy
  *   ```concept-cards   a set of named ideas with their exam trigger words
+ *   ```exam-blueprint  the shape of the exam: questions, time, domains
  *
  * Like the visual kit, a block that fails validation throws with every
  * problem listed by path, so a broken block fails the page and `next build`
@@ -24,6 +26,7 @@ const BUILDERS = {
   "exam-question": examQuestion,
   "capacity-lab": capacityLab,
   "concept-cards": conceptCards,
+  "exam-blueprint": examBlueprint,
 } satisfies Record<string, Builder>;
 
 type CloudKind = keyof typeof BUILDERS;
