@@ -1,0 +1,812 @@
+{
+  "title": "Negation with nicht and kein Practice",
+  "description": "Practice choosing nicht, kein, keine, and keinen and placing the negative word correctly in simple A1 sentences.",
+  "level": "A1",
+  "estimatedMinutes": 14,
+  "timeLimitMinutes": 12,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level practice for German noun, verb, adjective, and detail negation; not copied from exam papers.",
+    "The tasks use familiar A1 settings and only the existing reusable exercise interactions."
+  ],
+  "glossary": [
+    { "term": "müde", "meaning": "tired" },
+    { "term": "fertig", "meaning": "finished / ready" },
+    { "term": "freundlich", "meaning": "friendly" },
+    { "term": "Geschwister", "meaning": "siblings" },
+    { "term": "Schlüssel", "meaning": "key" },
+    { "term": "Bahnhof", "meaning": "train station" },
+    { "term": "sondern", "meaning": "but rather / but instead" },
+    { "term": "mehr", "meaning": "more; with nicht/kein: anymore / any more" },
+    { "term": "Ahnung", "meaning": "idea / knowledge" },
+    { "term": "aufstehen", "meaning": "to get up" },
+    { "term": "ankommen", "meaning": "to arrive" },
+    { "term": "Ärztin", "meaning": "female doctor" }
+  ],
+  "questions": [
+    {
+      "id": "q01-kein-neuter",
+      "type": "single-choice",
+      "skill": "Choosing kein",
+      "title": "Negate an indefinite noun",
+      "context": "You want to say: I do not have a car.",
+      "prompt": "Ich habe ___ Auto.",
+      "options": [
+        {
+          "id": "a",
+          "text": "kein",
+          "feedback": "Correct. Auto is a neuter noun, and the positive phrase is ein Auto."
+        },
+        {
+          "id": "b",
+          "text": "nicht",
+          "feedback": "Use kein when a simple noun phrase would use ein: ein Auto becomes kein Auto."
+        },
+        {
+          "id": "c",
+          "text": "keinen",
+          "feedback": "Keinen is masculine accusative. Auto is neuter, so use kein."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Kein is the negative partner of ein. Das Auto takes kein in the accusative."
+    },
+    {
+      "id": "q02-keinen-masculine",
+      "type": "fill-blank",
+      "skill": "Kein endings",
+      "title": "Use masculine accusative",
+      "context": "Kaffee is masculine: der Kaffee.",
+      "prompt": "Ich trinke ___ Kaffee.",
+      "placeholder": "Type one word",
+      "acceptedAnswers": ["keinen"],
+      "explanation": "Kaffee is a masculine accusative noun, so kein takes -en: keinen Kaffee."
+    },
+    {
+      "id": "q03-keine-feminine",
+      "type": "single-choice",
+      "skill": "Kein endings",
+      "title": "Negate a feminine noun",
+      "context": "You are busy and have no time.",
+      "prompt": "Ich habe ___ Zeit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "keine",
+          "feedback": "Correct. Die Zeit is feminine, so use keine."
+        },
+        {
+          "id": "b",
+          "text": "kein",
+          "feedback": "Kein without an ending fits neuter nouns here, not feminine Zeit."
+        },
+        {
+          "id": "c",
+          "text": "nicht",
+          "feedback": "Zeit is a noun with no article in the positive phrase, so use keine."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Die Zeit becomes keine Zeit when the noun is negative."
+    },
+    {
+      "id": "q04-keine-plural",
+      "type": "fill-blank",
+      "skill": "Plural negation",
+      "title": "Negate a plural noun",
+      "context": "The person has no siblings.",
+      "prompt": "Er hat ___ Geschwister.",
+      "placeholder": "Type one word",
+      "acceptedAnswers": ["keine"],
+      "explanation": "Plural nouns use keine: keine Geschwister."
+    },
+    {
+      "id": "q05-nicht-adjective",
+      "type": "single-choice",
+      "skill": "Nicht with adjectives",
+      "title": "Negate a description",
+      "context": "Müde is an adjective.",
+      "prompt": "Wir sind ___ müde.",
+      "options": [
+        {
+          "id": "a",
+          "text": "nicht",
+          "feedback": "Correct. Use nicht directly before an adjective."
+        },
+        {
+          "id": "b",
+          "text": "keine",
+          "feedback": "Keine belongs to a feminine or plural noun, but müde is an adjective."
+        },
+        {
+          "id": "c",
+          "text": "nein",
+          "feedback": "Nein answers a question. Nicht negates the adjective inside the sentence."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Nicht does not change form and stands before the adjective: nicht müde."
+    },
+    {
+      "id": "q06-nicht-whole-action",
+      "type": "single-choice",
+      "skill": "Nicht position",
+      "title": "Negate the whole action",
+      "context": "The whole action of working today is negative.",
+      "prompt": "Which sentence is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich arbeite heute nicht.",
+          "feedback": "Correct. With a simple verb, nicht normally goes late when the whole action is negative."
+        },
+        {
+          "id": "b",
+          "text": "Ich nicht arbeite heute.",
+          "feedback": "The conjugated verb must remain in second position in this normal statement."
+        },
+        {
+          "id": "c",
+          "text": "Ich arbeite kein heute.",
+          "feedback": "Kein negates nouns. Heute is a time word, so use nicht."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "For whole-action negation with a one-part verb, place nicht late: Ich arbeite heute nicht."
+    },
+    {
+      "id": "q07-definite-article",
+      "type": "single-choice",
+      "skill": "Nicht with noun phrases",
+      "title": "Keep the definite article",
+      "context": "The noun phrase already has das.",
+      "prompt": "Das ist ___ das Hotel.",
+      "options": [
+        {
+          "id": "a",
+          "text": "nicht",
+          "feedback": "Correct. Use nicht before a noun phrase with der, die, or das."
+        },
+        {
+          "id": "b",
+          "text": "kein",
+          "feedback": "Kein cannot be combined with das. Keep das and use nicht."
+        },
+        {
+          "id": "c",
+          "text": "keine",
+          "feedback": "Keine cannot sit beside the definite article das."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A definite article remains in the phrase: nicht das Hotel."
+    },
+    {
+      "id": "q08-possessive-word",
+      "type": "fill-blank",
+      "skill": "Nicht with noun phrases",
+      "title": "Negate a possessive noun phrase",
+      "context": "The key belongs to someone else.",
+      "prompt": "Das ist ___ mein Schlüssel.",
+      "placeholder": "Type one word",
+      "acceptedAnswers": ["nicht"],
+      "explanation": "Mein is already an article-like word, so use nicht: nicht mein Schlüssel."
+    },
+    {
+      "id": "q09-modal-position",
+      "type": "single-choice",
+      "skill": "Nicht position",
+      "title": "Place nicht with an infinitive",
+      "context": "You cannot come today.",
+      "prompt": "Which sentence has the natural A1 word order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich kann heute nicht kommen.",
+          "feedback": "Correct. Nicht stands before the final infinitive kommen."
+        },
+        {
+          "id": "b",
+          "text": "Ich nicht kann heute kommen.",
+          "feedback": "The conjugated modal verb kann must stay in second position."
+        },
+        {
+          "id": "c",
+          "text": "Ich kann nicht heute kommen.",
+          "feedback": "This strongly contrasts today with another time. The prompt negates the ability to come today, so heute nicht kommen is the neutral pattern."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "With a modal verb, place nicht before the infinitive: kann heute nicht kommen."
+    },
+    {
+      "id": "q10-specific-time",
+      "type": "single-choice",
+      "skill": "Focused negation",
+      "title": "Correct one detail",
+      "context": "The visit is tomorrow, not today.",
+      "prompt": "Which sentence makes the time contrast clear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich komme nicht heute, sondern morgen.",
+          "feedback": "Correct. Nicht stands directly before the time being corrected."
+        },
+        {
+          "id": "b",
+          "text": "Ich komme kein heute, sondern morgen.",
+          "feedback": "Heute is not a noun, so kein cannot negate it."
+        },
+        {
+          "id": "c",
+          "text": "Ich nicht komme heute, sondern morgen.",
+          "feedback": "The verb komme must remain in second position."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Place nicht directly before a specific time, place, person, or object that is being corrected."
+    },
+    {
+      "id": "q11-correct-sentences",
+      "type": "multi-choice",
+      "skill": "Nicht or kein review",
+      "title": "Find all correct negatives",
+      "context": "More than one sentence is correct.",
+      "prompt": "Which sentences use negation correctly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mia ist keine Ärztin.",
+          "feedback": "Correct. Ärztin is a feminine profession noun."
+        },
+        {
+          "id": "b",
+          "text": "Mia ist nicht freundlich.",
+          "feedback": "Correct. Freundlich is an adjective, so use nicht."
+        },
+        {
+          "id": "c",
+          "text": "Mia hat nicht eine Schwester.",
+          "feedback": "For the simple meaning ‘does not have a sister,’ use keine Schwester."
+        },
+        {
+          "id": "d",
+          "text": "Das ist kein mein Handy.",
+          "feedback": "Mein is already present, so the correct phrase is nicht mein Handy."
+        }
+      ],
+      "correctOptionIds": ["a", "b"],
+      "explanation": "Use kein with a simple noun such as Ärztin and nicht with an adjective such as freundlich."
+    },
+    {
+      "id": "q12-sort-negation-jobs",
+      "type": "sort",
+      "skill": "Choosing the negation word",
+      "title": "Sort phrases by negation type",
+      "context": "Look at the word after the blank.",
+      "prompt": "Put each phrase under nicht or a form of kein.",
+      "buckets": [
+        { "id": "nicht", "label": "nicht" },
+        { "id": "kein", "label": "kein / keine / keinen" }
+      ],
+      "items": [
+        {
+          "id": "muedigkeit",
+          "text": "___ müde",
+          "bucketId": "nicht",
+          "note": "Müde is an adjective."
+        },
+        {
+          "id": "mein-buch",
+          "text": "___ mein Buch",
+          "bucketId": "nicht",
+          "note": "Mein is already an article-like word."
+        },
+        {
+          "id": "in-berlin",
+          "text": "___ in Berlin",
+          "bucketId": "nicht",
+          "note": "This is a place phrase."
+        },
+        {
+          "id": "auto",
+          "text": "___ Auto",
+          "bucketId": "kein",
+          "note": "The positive phrase is ein Auto."
+        },
+        {
+          "id": "freunde",
+          "text": "___ Freunde",
+          "bucketId": "kein",
+          "note": "Plural nouns use keine."
+        },
+        {
+          "id": "kaffee",
+          "text": "___ Kaffee",
+          "bucketId": "kein",
+          "note": "Masculine accusative uses keinen in Ich trinke keinen Kaffee."
+        }
+      ],
+      "explanation": "Use nicht for descriptions, details, and possessive phrases. Use a form of kein for simple indefinite or article-free nouns."
+    },
+    {
+      "id": "q13-not-yet",
+      "type": "single-choice",
+      "skill": "Useful negative expressions",
+      "title": "Say not yet",
+      "context": "You are still working and are not finished yet.",
+      "prompt": "Ich bin ___ fertig.",
+      "options": [
+        {
+          "id": "a",
+          "text": "noch nicht",
+          "feedback": "Correct. Noch nicht means not yet."
+        },
+        {
+          "id": "b",
+          "text": "kein mehr",
+          "feedback": "Fertig is an adjective, not a noun, and kein mehr does not mean not yet."
+        },
+        {
+          "id": "c",
+          "text": "nein",
+          "feedback": "Nein is an answer word; it does not negate fertig inside the sentence."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Noch nicht describes something that has not happened yet: noch nicht fertig."
+    },
+    {
+      "id": "q14-no-more",
+      "type": "single-choice",
+      "skill": "Useful negative expressions",
+      "title": "Say no more bread",
+      "context": "All the bread is gone.",
+      "prompt": "Wir haben ___ Brot mehr.",
+      "options": [
+        {
+          "id": "a",
+          "text": "kein",
+          "feedback": "Correct. Kein Brot mehr means no more bread."
+        },
+        {
+          "id": "b",
+          "text": "nicht",
+          "feedback": "The negative belongs to the neuter noun Brot, so use kein."
+        },
+        {
+          "id": "c",
+          "text": "keinen",
+          "feedback": "Keinen is masculine accusative, but Brot is neuter."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Use kein + noun + mehr for no more of a noun: kein Brot mehr."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh examples with school, home, transport, and food.",
+      "estimatedMinutes": 10,
+      "timeLimitMinutes": 9,
+      "questions": [
+        {
+          "id": "v2-q01-keinen-stift",
+          "type": "single-choice",
+          "skill": "Kein endings",
+          "title": "Choose the pen form",
+          "context": "Stift is masculine and receives the action.",
+          "prompt": "Ich brauche ___ Stift.",
+          "options": [
+            {
+              "id": "a",
+              "text": "keinen",
+              "feedback": "Correct. Masculine accusative uses keinen."
+            },
+            {
+              "id": "b",
+              "text": "kein",
+              "feedback": "Stift is masculine, so the accusative form needs -en."
+            },
+            {
+              "id": "c",
+              "text": "nicht",
+              "feedback": "A simple indefinite noun uses kein, with the correct ending."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Einen Stift becomes keinen Stift."
+        },
+        {
+          "id": "v2-q02-keine-banane",
+          "type": "fill-blank",
+          "skill": "Kein endings",
+          "title": "Negate a banana",
+          "context": "The positive phrase is eine Banane.",
+          "prompt": "Sie kauft ___ Banane.",
+          "placeholder": "Type one word",
+          "acceptedAnswers": ["keine"],
+          "explanation": "Eine Banane becomes keine Banane."
+        },
+        {
+          "id": "v2-q03-nicht-expensive",
+          "type": "single-choice",
+          "skill": "Nicht with adjectives",
+          "title": "Negate a price description",
+          "context": "Teuer is an adjective.",
+          "prompt": "Das Ticket ist ___ teuer.",
+          "options": [
+            {
+              "id": "a",
+              "text": "nicht",
+              "feedback": "Correct. Use nicht before the adjective teuer."
+            },
+            {
+              "id": "b",
+              "text": "kein",
+              "feedback": "Kein must belong to a noun, but teuer is an adjective."
+            },
+            {
+              "id": "c",
+              "text": "keine",
+              "feedback": "Keine is a form used with nouns, not adjectives."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Adjectives are negated with nicht: nicht teuer."
+        },
+        {
+          "id": "v2-q04-bus-contrast",
+          "type": "single-choice",
+          "skill": "Focused negation",
+          "title": "Choose different transport",
+          "context": "You are taking the train, not the bus.",
+          "prompt": "Ich nehme ___ den Bus, sondern den Zug.",
+          "options": [
+            {
+              "id": "a",
+              "text": "nicht",
+              "feedback": "Correct. The definite noun phrase den Bus is specifically contrasted."
+            },
+            {
+              "id": "b",
+              "text": "keinen",
+              "feedback": "The prompt already contains den, so keep it and put nicht before the phrase."
+            },
+            {
+              "id": "c",
+              "text": "nein",
+              "feedback": "Nein answers a question; it does not create this contrast."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Use nicht before a definite noun phrase that is corrected: nicht den Bus, sondern den Zug."
+        },
+        {
+          "id": "v2-q05-separable-verb",
+          "type": "single-choice",
+          "skill": "Nicht position",
+          "title": "Place nicht with a separable verb",
+          "context": "The person is not getting up early on Sunday.",
+          "prompt": "Which sentence is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Am Sonntag stehe ich nicht früh auf.",
+              "feedback": "Correct. Nicht comes before the detail and final prefix group früh auf."
+            },
+            {
+              "id": "b",
+              "text": "Am Sonntag nicht stehe ich früh auf.",
+              "feedback": "The conjugated verb stehe must be the second sentence element."
+            },
+            {
+              "id": "c",
+              "text": "Am Sonntag stehe ich früh auf nicht.",
+              "feedback": "The separated prefix auf remains at the end; nicht comes before the final verb group."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "With aufstehen, keep auf at the end and place nicht before the final verb group."
+        },
+        {
+          "id": "v2-q06-negative-answer",
+          "type": "single-choice",
+          "skill": "Nein, nicht, and kein",
+          "title": "Give a complete answer",
+          "context": "Question: Hast du ein Fahrrad?",
+          "prompt": "Which complete answer is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nein, ich habe kein Fahrrad.",
+              "feedback": "Correct. Nein answers the question, and kein negates Fahrrad."
+            },
+            {
+              "id": "b",
+              "text": "Nicht, ich habe nein Fahrrad.",
+              "feedback": "Use Nein as the answer word and kein before Fahrrad."
+            },
+            {
+              "id": "c",
+              "text": "Nein, ich kein habe Fahrrad.",
+              "feedback": "The verb habe stays in second position, and kein belongs directly before Fahrrad."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "A complete negative answer can contain both Nein and kein: Nein, ich habe kein Fahrrad."
+        },
+        {
+          "id": "v2-q07-not-anymore",
+          "type": "fill-blank",
+          "skill": "Useful negative expressions",
+          "title": "Say not anymore",
+          "context": "The person lived in Bonn before, but not now.",
+          "prompt": "Ich wohne ___ in Bonn.",
+          "placeholder": "Type two words",
+          "acceptedAnswers": ["nicht mehr"],
+          "explanation": "Nicht mehr means not anymore: Ich wohne nicht mehr in Bonn."
+        },
+        {
+          "id": "v2-q08-match-positive-negative",
+          "type": "matching",
+          "skill": "Positive and negative pairs",
+          "title": "Match each positive phrase to its negative",
+          "context": "Match the article pattern, not only the English meaning.",
+          "prompt": "Match each positive phrase to the correct negative phrase.",
+          "pairs": [
+            {
+              "id": "auto",
+              "left": "ein Auto",
+              "right": "kein Auto",
+              "explanation": "Neuter ein becomes kein."
+            },
+            {
+              "id": "tasche",
+              "left": "eine Tasche",
+              "right": "keine Tasche",
+              "explanation": "Feminine eine becomes keine."
+            },
+            {
+              "id": "bruder",
+              "left": "einen Bruder",
+              "right": "keinen Bruder",
+              "explanation": "Masculine accusative einen becomes keinen."
+            },
+            {
+              "id": "freunde",
+              "left": "Freunde",
+              "right": "keine Freunde",
+              "explanation": "An article-free plural noun uses keine when negative."
+            }
+          ],
+          "explanation": "Kein follows the same gender, number, and case pattern as ein."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Fresh examples with people, appointments, places, and common negative expressions.",
+      "estimatedMinutes": 10,
+      "timeLimitMinutes": 9,
+      "questions": [
+        {
+          "id": "v3-q01-profession-noun",
+          "type": "single-choice",
+          "skill": "Noun or adjective",
+          "title": "Negate a profession",
+          "context": "Lehrer is a masculine profession noun after sein.",
+          "prompt": "Tobias ist ___ Lehrer.",
+          "options": [
+            {
+              "id": "a",
+              "text": "kein",
+              "feedback": "Correct. Lehrer is a masculine nominative noun, so use kein."
+            },
+            {
+              "id": "b",
+              "text": "keinen",
+              "feedback": "After sein, Lehrer identifies the subject and is nominative, not accusative."
+            },
+            {
+              "id": "c",
+              "text": "nicht",
+              "feedback": "For the simple profession meaning ‘not a teacher,’ use kein with the noun."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "A profession noun after sein uses a nominative form of kein: kein Lehrer."
+        },
+        {
+          "id": "v3-q02-no-tickets",
+          "type": "fill-blank",
+          "skill": "Plural negation",
+          "title": "Negate plural tickets",
+          "context": "There are no tickets available.",
+          "prompt": "Wir haben ___ Tickets.",
+          "placeholder": "Type one word",
+          "acceptedAnswers": ["keine"],
+          "explanation": "Plural nouns use keine: keine Tickets."
+        },
+        {
+          "id": "v3-q03-not-my-jacket",
+          "type": "single-choice",
+          "skill": "Nicht with noun phrases",
+          "title": "Negate a possessive phrase",
+          "context": "The jacket is not yours.",
+          "prompt": "Das ist ___ deine Jacke.",
+          "options": [
+            {
+              "id": "a",
+              "text": "nicht",
+              "feedback": "Correct. Deine is already present, so use nicht."
+            },
+            {
+              "id": "b",
+              "text": "keine",
+              "feedback": "Kein cannot be combined with the possessive word deine."
+            },
+            {
+              "id": "c",
+              "text": "kein",
+              "feedback": "Besides the wrong gender, kein cannot sit beside deine."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Possessive noun phrases are negated with nicht: nicht deine Jacke."
+        },
+        {
+          "id": "v3-q04-place-contrast",
+          "type": "single-choice",
+          "skill": "Focused negation",
+          "title": "Correct the city",
+          "context": "Lina lives in Hamburg, not Berlin.",
+          "prompt": "Lina wohnt ___ in Berlin, sondern in Hamburg.",
+          "options": [
+            {
+              "id": "a",
+              "text": "nicht",
+              "feedback": "Correct. Nicht stands before the place being corrected."
+            },
+            {
+              "id": "b",
+              "text": "kein",
+              "feedback": "In Berlin is a place phrase, not an indefinite noun."
+            },
+            {
+              "id": "c",
+              "text": "nein",
+              "feedback": "Nein is an answer word and does not fit inside this statement."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Put nicht directly before the contrasted place phrase: nicht in Berlin."
+        },
+        {
+          "id": "v3-q05-not-yet-ticket",
+          "type": "single-choice",
+          "skill": "Useful negative expressions",
+          "title": "Say no ticket yet",
+          "context": "You plan to buy a ticket later.",
+          "prompt": "Ich habe ___ Ticket.",
+          "options": [
+            {
+              "id": "a",
+              "text": "noch kein",
+              "feedback": "Correct. Noch kein Ticket means no ticket yet."
+            },
+            {
+              "id": "b",
+              "text": "nicht mehr",
+              "feedback": "Nicht mehr means not anymore and does not negate this noun correctly."
+            },
+            {
+              "id": "c",
+              "text": "noch nicht ein",
+              "feedback": "For the normal A1 noun phrase, use noch kein Ticket."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Use noch + a form of kein with a noun: noch kein Ticket."
+        },
+        {
+          "id": "v3-q06-fixed-phrases",
+          "type": "matching",
+          "skill": "Fixed negative phrases",
+          "title": "Match useful negative phrases",
+          "context": "These short phrases are common in daily German.",
+          "prompt": "Match each German phrase to its meaning.",
+          "pairs": [
+            {
+              "id": "problem",
+              "left": "Kein Problem.",
+              "right": "No problem.",
+              "explanation": "Problem is a neuter noun, so the phrase uses kein."
+            },
+            {
+              "id": "ahnung",
+              "left": "Keine Ahnung.",
+              "right": "No idea.",
+              "explanation": "Ahnung is feminine, so the phrase uses keine."
+            },
+            {
+              "id": "leider",
+              "left": "Leider nicht.",
+              "right": "Unfortunately not.",
+              "explanation": "Leider nicht is a useful short response."
+            },
+            {
+              "id": "wissen",
+              "left": "Ich weiß nicht.",
+              "right": "I do not know.",
+              "explanation": "Nicht negates the action of knowing."
+            }
+          ],
+          "explanation": "Learning common negative expressions as complete chunks makes everyday answers easier."
+        },
+        {
+          "id": "v3-q07-find-errors",
+          "type": "multi-choice",
+          "skill": "Error recognition",
+          "title": "Select the sentences that need correction",
+          "context": "Choose every sentence that is incorrect.",
+          "prompt": "Which sentences need correction?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ich bin kein müde.",
+              "feedback": "Correct selection. Müde is an adjective, so it should be nicht müde."
+            },
+            {
+              "id": "b",
+              "text": "Ich habe keinen Bruder.",
+              "feedback": "This sentence is already correct: Bruder is masculine accusative."
+            },
+            {
+              "id": "c",
+              "text": "Das ist kein mein Buch.",
+              "feedback": "Correct selection. Mein is already present, so use nicht mein Buch."
+            },
+            {
+              "id": "d",
+              "text": "Wir haben keine Kinder.",
+              "feedback": "This sentence is already correct: plural Kinder uses keine."
+            }
+          ],
+          "correctOptionIds": ["a", "c"],
+          "explanation": "Adjectives use nicht, and possessive noun phrases also use nicht. Simple indefinite or article-free nouns use a form of kein."
+        },
+        {
+          "id": "v3-q08-arrival-position",
+          "type": "single-choice",
+          "skill": "Nicht position",
+          "title": "Negate a separable verb",
+          "context": "The train is not arriving today.",
+          "prompt": "Which sentence is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Der Zug kommt heute nicht an.",
+              "feedback": "Correct. Nicht stands before the separated prefix an."
+            },
+            {
+              "id": "b",
+              "text": "Der Zug nicht kommt heute an.",
+              "feedback": "The conjugated verb kommt must stay in second position."
+            },
+            {
+              "id": "c",
+              "text": "Der Zug kommt heute an nicht.",
+              "feedback": "The separated prefix an stays at the end, so nicht comes before it."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "With ankommen, the prefix an is final and nicht comes before it: kommt heute nicht an."
+        }
+      ]
+    }
+  ]
+}

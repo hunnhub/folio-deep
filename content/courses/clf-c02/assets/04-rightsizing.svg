@@ -1,0 +1,58 @@
+<svg viewBox="0 0 960 530" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rightsizing one instance. Before: 8 CPUs and 32 GB of memory, with the CPU never above 18% and memory never above 30%, for about $280 a month. After resizing to half the size, 4 CPUs and 16 GB: the CPU peaks at 36% and memory at 60%, for about $140 a month. Same work, half the bill.">
+  <defs>
+    <marker id="f04b-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#26221c" />
+    </marker>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="530" fill="#f7f5ef" />
+  <rect x="20" y="20" width="920" height="490" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+    <!-- Header -->
+    <text x="56" y="70" font-size="24" letter-spacing="3" fill="#26221c">RIGHTSIZING ONE INSTANCE</text>
+    <text x="904" y="70" text-anchor="end" font-size="18" fill="#7c7468">prices for illustration</text>
+
+    <!-- Before -->
+    <rect x="56" y="104" width="380" height="330" rx="10" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+    <text x="80" y="140" font-size="18" letter-spacing="3" fill="#7c7468">BEFORE</text>
+    <text x="80" y="176" font-size="22" fill="#26221c">8 CPUs, 32 GB memory</text>
+
+    <text x="80" y="226" font-size="18" fill="#26221c">CPU at its busiest: 18%</text>
+    <rect x="80" y="238" width="332" height="32" fill="#bf7034" fill-opacity="0.22" />
+    <rect x="80" y="238" width="60" height="32" fill="#3a6b8a" />
+
+    <text x="80" y="304" font-size="18" fill="#26221c">Memory at its busiest: 30%</text>
+    <rect x="80" y="316" width="332" height="32" fill="#bf7034" fill-opacity="0.22" />
+    <rect x="80" y="316" width="100" height="32" fill="#3a6b8a" />
+
+    <text x="80" y="402" font-size="22" fill="#26221c">about $280 a month</text>
+
+    <!-- The change -->
+    <line x1="444" y1="270" x2="512" y2="270" stroke="#26221c" stroke-width="2" marker-end="url(#f04b-arrow)" />
+    <text x="478" y="254" text-anchor="middle" font-size="18" fill="#26221c">resize</text>
+
+    <!-- After -->
+    <rect x="524" y="104" width="380" height="330" rx="10" fill="#fdfcfa" stroke="#2f7e63" stroke-width="2" />
+    <text x="548" y="140" font-size="18" letter-spacing="3" fill="#7c7468">AFTER</text>
+    <text x="548" y="176" font-size="22" fill="#26221c">4 CPUs, 16 GB memory</text>
+
+    <text x="548" y="226" font-size="18" fill="#26221c">CPU at its busiest: 36%</text>
+    <rect x="548" y="238" width="332" height="32" fill="#bf7034" fill-opacity="0.22" />
+    <rect x="548" y="238" width="120" height="32" fill="#3a6b8a" />
+
+    <text x="548" y="304" font-size="18" fill="#26221c">Memory at its busiest: 60%</text>
+    <rect x="548" y="316" width="332" height="32" fill="#bf7034" fill-opacity="0.22" />
+    <rect x="548" y="316" width="199" height="32" fill="#3a6b8a" />
+
+    <text x="548" y="402" font-size="22" fill="#2f7e63">about $140 a month</text>
+
+    <!-- Legend -->
+    <rect x="56" y="464" width="18" height="18" fill="#3a6b8a" />
+    <text x="84" y="479" font-size="18" fill="#7c7468">used at the busiest hour</text>
+    <rect x="372" y="464" width="18" height="18" fill="#bf7034" fill-opacity="0.22" />
+    <text x="400" y="479" font-size="18" fill="#7c7468">paid for, idle</text>
+    <text x="904" y="479" text-anchor="end" font-size="18" fill="#2f7e63">same work, half the bill</text>
+  </g>
+</svg>

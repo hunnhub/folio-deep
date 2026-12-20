@@ -1,0 +1,1274 @@
+{
+  "title": "Verbs with the Dative Practice",
+  "description": "Practice the most useful A1 dative-verb patterns, dative articles and pronouns, viewpoint verbs such as gefallen, and important accusative contrasts.",
+  "level": "A1",
+  "estimatedMinutes": 18,
+  "timeLimitMinutes": 16,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1 practice written for this course; no exam or textbook questions are copied.",
+    "The Goethe Deutsch Online A1 grammar overview and vocabulary list informed the selection of common dative pronouns, verbs, and everyday situations.",
+    "The Goethe-Zertifikat A1 Start Deutsch 1 vocabulary inventory informed the beginner scope and familiar contexts.",
+    "IDS Grammis verb-valency references informed the dative patterns; Duden informed the contrast with jemanden willkommen heißen."
+  ],
+  "glossary": [
+    {
+      "term": "Wem",
+      "meaning": "who or whom in the dative; English may or may not use to or for"
+    },
+    {
+      "term": "jemandem",
+      "meaning": "someone in the dative; a grammar placeholder"
+    },
+    {
+      "term": "jemanden",
+      "meaning": "someone as an accusative object"
+    },
+    {
+      "term": "helfen",
+      "meaning": "to help; the person is dative"
+    },
+    {
+      "term": "antworten",
+      "meaning": "to answer someone; the person is dative"
+    },
+    {
+      "term": "glauben",
+      "meaning": "to believe someone; the person believed is dative"
+    },
+    {
+      "term": "danken",
+      "meaning": "to thank; the person is dative"
+    },
+    {
+      "term": "gratulieren",
+      "meaning": "to congratulate; the person is dative"
+    },
+    {
+      "term": "zuhören",
+      "meaning": "to listen to someone; a separable verb with a dative person"
+    },
+    {
+      "term": "folgen",
+      "meaning": "to follow; the person followed is dative"
+    },
+    {
+      "term": "gefallen",
+      "meaning": "to be pleasing to someone; the person who likes it is dative"
+    },
+    {
+      "term": "schmecken",
+      "meaning": "to taste good or bad to someone; the person is dative"
+    },
+    {
+      "term": "passen",
+      "meaning": "to fit or suit; the person is dative"
+    },
+    {
+      "term": "gehören",
+      "meaning": "to belong to someone; the owner is dative"
+    },
+    {
+      "term": "fehlen",
+      "meaning": "to be missing or be missed; the affected person is dative"
+    },
+    {
+      "term": "passieren",
+      "meaning": "to happen; the affected person can be dative"
+    },
+    {
+      "term": "wünschen",
+      "meaning": "to wish someone something; person dative, wish accusative"
+    },
+    {
+      "term": "willkommen heißen",
+      "meaning": "to welcome someone; the person is accusative, not dative"
+    },
+    {
+      "term": "Nachbar",
+      "meaning": "male neighbor"
+    },
+    {
+      "term": "Nachbarin",
+      "meaning": "female neighbor"
+    },
+    {
+      "term": "Ärztin",
+      "meaning": "female doctor"
+    },
+    {
+      "term": "Schüler",
+      "meaning": "male learner or school student"
+    },
+    {
+      "term": "Geburtstag",
+      "meaning": "birthday"
+    },
+    {
+      "term": "Hilfe",
+      "meaning": "help"
+    },
+    {
+      "term": "Geschenk",
+      "meaning": "present or gift"
+    },
+    {
+      "term": "Pullover",
+      "meaning": "sweater"
+    },
+    {
+      "term": "Schlüssel",
+      "meaning": "key"
+    },
+    {
+      "term": "Reise",
+      "meaning": "trip or journey"
+    },
+    {
+      "term": "Glück",
+      "meaning": "luck"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01-help-article",
+      "type": "single-choice",
+      "skill": "Helfen with a dative noun",
+      "title": "Help the neighbor",
+      "context": "Nachbarin is feminine: die Nachbarin.",
+      "prompt": "Mia hilft ___ Nachbarin.",
+      "options": [
+        {
+          "id": "a",
+          "text": "die",
+          "feedback": "Die is nominative or accusative feminine. Helfen requires the person in dative."
+        },
+        {
+          "id": "b",
+          "text": "der",
+          "feedback": "Correct. Feminine die changes to der in dative."
+        },
+        {
+          "id": "c",
+          "text": "dem",
+          "feedback": "Dem is masculine or neuter dative. Nachbarin is feminine."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Learn jemandem helfen. The feminine phrase die Nachbarin becomes der Nachbarin in dative."
+    },
+    {
+      "id": "q02-match-core-verbs",
+      "type": "matching",
+      "skill": "Core dative-verb chunks",
+      "title": "Match five everyday patterns",
+      "context": "Each German sentence contains one dative person.",
+      "prompt": "Match the verb pattern to its example.",
+      "pairs": [
+        {
+          "id": "help",
+          "left": "jemandem helfen",
+          "right": "Kannst du mir helfen?",
+          "explanation": "Mir is the dative person receiving help."
+        },
+        {
+          "id": "answer",
+          "left": "jemandem antworten",
+          "right": "Ich antworte dir heute.",
+          "explanation": "Dir is the familiar dative person receiving the answer."
+        },
+        {
+          "id": "believe",
+          "left": "jemandem glauben",
+          "right": "Wir glauben dem Kind.",
+          "explanation": "Dem Kind is the dative person whose words are believed."
+        },
+        {
+          "id": "thank",
+          "left": "jemandem danken",
+          "right": "Sie dankt ihrer Freundin.",
+          "explanation": "Ihrer Freundin is the feminine dative person being thanked."
+        },
+        {
+          "id": "listen",
+          "left": "jemandem zuhören",
+          "right": "Wir hören dem Lehrer zu.",
+          "explanation": "Dem Lehrer is dative; zu moves to the end because zuhören is separable."
+        }
+      ],
+      "explanation": "Learn each verb with jemandem. The real person then appears as mir, dir, dem Kind, ihrer Freundin, or another dative form."
+    },
+    {
+      "id": "q03-sort-dative-articles",
+      "type": "sort",
+      "skill": "Dative articles",
+      "title": "Choose dem, der, or den",
+      "context": "Every sentence already has a dative-verb trigger.",
+      "prompt": "Sort each sentence under the dative article that correctly fills its blank.",
+      "buckets": [
+        {
+          "id": "dem",
+          "label": "dem"
+        },
+        {
+          "id": "der",
+          "label": "der"
+        },
+        {
+          "id": "den",
+          "label": "den + plural noun"
+        }
+      ],
+      "items": [
+        {
+          "id": "man",
+          "text": "Wir antworten ___ Mann.",
+          "bucketId": "dem",
+          "note": "Der Mann becomes dem Mann."
+        },
+        {
+          "id": "child",
+          "text": "Paul glaubt ___ Kind.",
+          "bucketId": "dem",
+          "note": "Das Kind becomes dem Kind."
+        },
+        {
+          "id": "doctor",
+          "text": "Ich danke ___ Ärztin.",
+          "bucketId": "der",
+          "note": "Die Ärztin becomes der Ärztin."
+        },
+        {
+          "id": "friend",
+          "text": "Mia hilft ___ Freundin.",
+          "bucketId": "der",
+          "note": "Die Freundin becomes der Freundin."
+        },
+        {
+          "id": "parents",
+          "text": "Wir hören ___ Eltern zu.",
+          "bucketId": "den",
+          "note": "Eltern is plural and already ends in -n."
+        },
+        {
+          "id": "students",
+          "text": "Die Lehrerin gratuliert ___ Schülern.",
+          "bucketId": "den",
+          "note": "Plural Schüler adds -n: den Schülern."
+        }
+      ],
+      "explanation": "The dative definite-article rhythm is dem for masculine, der for feminine, dem for neuter, and den for plural."
+    },
+    {
+      "id": "q04-answer-dir",
+      "type": "single-choice",
+      "skill": "Dative pronouns",
+      "title": "Answer one friend",
+      "context": "You are speaking to one familiar person.",
+      "prompt": "Ich antworte ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "du",
+          "feedback": "Du is the subject form. The person receiving the answer is dative."
+        },
+        {
+          "id": "b",
+          "text": "dich",
+          "feedback": "Dich is accusative. It works with fragen: Ich frage dich."
+        },
+        {
+          "id": "c",
+          "text": "dir",
+          "feedback": "Correct. Antworten uses the familiar dative pronoun dir."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "The pattern is jemandem antworten. Du changes to dir in dative."
+    },
+    {
+      "id": "q05-correct-core-verbs",
+      "type": "multi-choice",
+      "skill": "Dative-verb accuracy",
+      "title": "Find every correct sentence",
+      "context": "Check both the verb pattern and the form of the person.",
+      "prompt": "Select all grammatically correct sentences.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wir helfen dem Nachbarn.",
+          "feedback": "Correct. Helfen uses the masculine dative phrase dem Nachbarn."
+        },
+        {
+          "id": "b",
+          "text": "Ich glaube dir.",
+          "feedback": "Correct. A person whose words are believed is dative."
+        },
+        {
+          "id": "c",
+          "text": "Mia dankt ihren Lehrer.",
+          "feedback": "Danken needs dative. Say ihrem Lehrer, not accusative ihren Lehrer."
+        },
+        {
+          "id": "d",
+          "text": "Hört ihr den Kindern zu?",
+          "feedback": "Correct. Zuhören takes dative, and plural is den Kindern."
+        },
+        {
+          "id": "e",
+          "text": "Er antwortet mich.",
+          "feedback": "Antworten needs dative. Say Er antwortet mir."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "Helfen, glauben, zuhören, danken, and antworten use a dative person in these meanings."
+    },
+    {
+      "id": "q06-gefallen-viewpoint",
+      "type": "single-choice",
+      "skill": "Gefallen viewpoint",
+      "title": "Say that she likes the bag",
+      "context": "The blue bag is the liked thing; she is the experiencer.",
+      "prompt": "Which sentence means 'She likes the blue bag'?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sie gefällt die blaue Tasche.",
+          "feedback": "This makes sie the subject and does not use the required dative experiencer."
+        },
+        {
+          "id": "b",
+          "text": "Die blaue Tasche gefällt sie.",
+          "feedback": "The bag can be the subject, but the woman must be dative ihr, not sie."
+        },
+        {
+          "id": "c",
+          "text": "Die blaue Tasche gefällt ihr.",
+          "feedback": "Correct. The bag is the subject; ihr is the dative person who likes it."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "With gefallen, the liked thing is the nominative subject and the person who likes it is dative."
+    },
+    {
+      "id": "q07-match-reaction-verbs",
+      "type": "matching",
+      "skill": "Experience and ownership verbs",
+      "title": "Match the German viewpoint",
+      "context": "The English translation often starts with the person, but German often starts with the thing.",
+      "prompt": "Match each German sentence to its natural English meaning.",
+      "pairs": [
+        {
+          "id": "taste",
+          "left": "Die Suppe schmeckt mir.",
+          "right": "The soup tastes good to me.",
+          "explanation": "Die Suppe is the subject; mir is the dative taster."
+        },
+        {
+          "id": "fit",
+          "left": "Der Pullover passt ihm.",
+          "right": "The sweater fits him.",
+          "explanation": "Der Pullover is the subject; ihm is the dative person the sweater fits."
+        },
+        {
+          "id": "belong",
+          "left": "Das Fahrrad gehört ihr.",
+          "right": "The bicycle belongs to her.",
+          "explanation": "Das Fahrrad is the subject; ihr is the dative owner."
+        },
+        {
+          "id": "miss",
+          "left": "Du fehlst uns.",
+          "right": "We miss you.",
+          "explanation": "Du is the missed person and subject; uns is the dative experiencer."
+        },
+        {
+          "id": "happen",
+          "left": "Was ist dir passiert?",
+          "right": "What happened to you?",
+          "explanation": "Dir is the dative person affected by the event."
+        }
+      ],
+      "explanation": "Schmecken, passen, gehören, fehlen, and passieren connect a subject or event to a dative person."
+    },
+    {
+      "id": "q08-wem-belongs",
+      "type": "single-choice",
+      "skill": "Gehören with a dative owner",
+      "title": "Name the owner",
+      "context": "Your brother owns the key.",
+      "prompt": "Wem gehört der Schlüssel? — ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mein Bruder",
+          "feedback": "Mein Bruder is nominative. Gehören asks for a dative owner."
+        },
+        {
+          "id": "b",
+          "text": "Meinen Bruder",
+          "feedback": "Meinen Bruder is accusative. The question Wem? requires dative."
+        },
+        {
+          "id": "c",
+          "text": "Meinem Bruder",
+          "feedback": "Correct. Masculine dative is meinem Bruder."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "The pattern is etwas gehört jemandem. Mein Bruder becomes meinem Bruder in dative."
+    },
+    {
+      "id": "q09-wish-dir",
+      "type": "fill-blank",
+      "skill": "Dative receiver and accusative wish",
+      "title": "Wish a friend a good day",
+      "context": "The familiar friend receives the wish; einen schönen Tag is the wished thing.",
+      "prompt": "Ich wünsche ___ einen schönen Tag.",
+      "acceptedAnswers": [
+        "dir"
+      ],
+      "placeholder": "one dative pronoun",
+      "explanation": "The pattern is jemandem etwas wünschen. Dir is the dative person; einen schönen Tag is the accusative wish."
+    },
+    {
+      "id": "q10-congratulate-friend",
+      "type": "single-choice",
+      "skill": "Gratulieren with a dative person",
+      "title": "Congratulate our friend",
+      "context": "The person is unsere Freundin. Zum Geburtstag names the occasion.",
+      "prompt": "Wir gratulieren ___ zum Geburtstag.",
+      "options": [
+        {
+          "id": "a",
+          "text": "unsere Freundin",
+          "feedback": "Unsere Freundin is nominative or accusative. Gratulieren needs dative."
+        },
+        {
+          "id": "b",
+          "text": "unserer Freundin",
+          "feedback": "Correct. Feminine dative uses unserer Freundin."
+        },
+        {
+          "id": "c",
+          "text": "unseren Freundin",
+          "feedback": "The ending -en does not fit one feminine dative noun. Use -er."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Gratulieren selects a dative person: unserer Freundin. Zum is zu dem and marks the occasion."
+    },
+    {
+      "id": "q11-thank-for",
+      "type": "multi-choice",
+      "skill": "Danken plus für",
+      "title": "Thank a person for something",
+      "context": "The person after danken is dative; the reason after für is accusative.",
+      "prompt": "Select all correct sentences.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich danke dir für die Hilfe.",
+          "feedback": "Correct. Dir is dative, and die Hilfe follows für in accusative."
+        },
+        {
+          "id": "b",
+          "text": "Wir danken dem Lehrer für den Kurs.",
+          "feedback": "Correct. Dem Lehrer is dative; für den Kurs is accusative."
+        },
+        {
+          "id": "c",
+          "text": "Sie dankt ihren Freunden für das Geschenk.",
+          "feedback": "Correct. Ihren Freunden is dative plural, and das Geschenk is accusative."
+        },
+        {
+          "id": "d",
+          "text": "Ich danke dich für die Hilfe.",
+          "feedback": "Dich is accusative. The person after danken must be dative dir."
+        },
+        {
+          "id": "e",
+          "text": "Er dankt der Frau für dem Kaffee.",
+          "feedback": "Der Frau is correct dative, but für requires accusative: für den Kaffee."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "Two triggers create two roles: danken makes the person dative, while für makes the reason accusative."
+    },
+    {
+      "id": "q12-what-happened",
+      "type": "single-choice",
+      "skill": "Passieren with a dative person",
+      "title": "Ask what happened",
+      "context": "Passieren means 'to happen.' You are speaking to one familiar person about a past event.",
+      "prompt": "Which question is natural German?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Was ist dir passiert?",
+          "feedback": "Correct. Passieren uses sein in the perfect and dir for the affected person."
+        },
+        {
+          "id": "b",
+          "text": "Was hat dich passiert?",
+          "feedback": "Passieren does not use haben or accusative dich in this pattern."
+        },
+        {
+          "id": "c",
+          "text": "Was bist du passiert?",
+          "feedback": "Du is not the subject of passieren here. The event is the subject, and the person is dative."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Learn the complete A1 question Was ist dir passiert? The affected person is dative."
+    },
+    {
+      "id": "q13-sort-person-case",
+      "type": "sort",
+      "skill": "Dative versus accusative verb patterns",
+      "title": "Learn the case with the verb",
+      "context": "The English word 'someone' does not reveal the German case.",
+      "prompt": "Sort each verb pattern by the case of the person.",
+      "buckets": [
+        {
+          "id": "dative",
+          "label": "Dative person: jemandem"
+        },
+        {
+          "id": "accusative",
+          "label": "Accusative person: jemanden"
+        }
+      ],
+      "items": [
+        {
+          "id": "help",
+          "text": "helfen",
+          "bucketId": "dative",
+          "note": "jemandem helfen: Ich helfe dir."
+        },
+        {
+          "id": "answer",
+          "text": "antworten",
+          "bucketId": "dative",
+          "note": "jemandem antworten: Ich antworte dir."
+        },
+        {
+          "id": "believe",
+          "text": "glauben, believe what a person says",
+          "bucketId": "dative",
+          "note": "jemandem glauben: Ich glaube dir."
+        },
+        {
+          "id": "congratulate",
+          "text": "gratulieren",
+          "bucketId": "dative",
+          "note": "jemandem gratulieren: Ich gratuliere dir."
+        },
+        {
+          "id": "ask",
+          "text": "fragen",
+          "bucketId": "accusative",
+          "note": "jemanden fragen: Ich frage dich."
+        },
+        {
+          "id": "call",
+          "text": "anrufen",
+          "bucketId": "accusative",
+          "note": "jemanden anrufen: Ich rufe dich an."
+        },
+        {
+          "id": "visit",
+          "text": "besuchen",
+          "bucketId": "accusative",
+          "note": "jemanden besuchen: Ich besuche dich."
+        },
+        {
+          "id": "welcome",
+          "text": "willkommen heißen",
+          "bucketId": "accusative",
+          "note": "jemanden willkommen heißen: Wir heißen dich willkommen."
+        }
+      ],
+      "explanation": "Memorize jemandem with dative verbs and jemanden with accusative verbs. Willkommen heißen takes accusative, not dative."
+    },
+    {
+      "id": "q14-fix-passen",
+      "type": "single-choice",
+      "skill": "Passen viewpoint",
+      "title": "Repair the clothing sentence",
+      "context": "A learner writes: Ich passe der Pullover.",
+      "prompt": "Which correction means 'The sweater fits me'?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Der Pullover passt mir.",
+          "feedback": "Correct. The sweater is the subject; mir is the dative person it fits."
+        },
+        {
+          "id": "b",
+          "text": "Der Pullover passt mich.",
+          "feedback": "The sweater can be the subject, but the person it fits must be dative mir."
+        },
+        {
+          "id": "c",
+          "text": "Ich passe dem Pullover.",
+          "feedback": "This reverses the roles. The clothing is the subject in this meaning."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The pattern is etwas passt jemandem. Der Pullover is nominative; mir is dative."
+    },
+    {
+      "id": "q15-listen-plural",
+      "type": "fill-blank",
+      "skill": "Dative plural nouns",
+      "title": "Listen to the children",
+      "context": "Zuhören requires dative. The base plural is die Kinder.",
+      "prompt": "Wir hören den ___ zu. (the children)",
+      "acceptedAnswers": [
+        "Kindern"
+      ],
+      "placeholder": "plural noun",
+      "explanation": "Dative plural uses den, and Kinder adds -n: den Kindern."
+    },
+    {
+      "id": "q16-mixed-final",
+      "type": "multi-choice",
+      "skill": "Mixed dative-verb transfer",
+      "title": "Final mixed check",
+      "context": "Some sentences need a dative person; willkommen heißen does not.",
+      "prompt": "Select all grammatically correct sentences.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kannst du mir helfen?",
+          "feedback": "Correct. Helfen uses the dative pronoun mir."
+        },
+        {
+          "id": "b",
+          "text": "Der Kuchen schmeckt meinen Kindern.",
+          "feedback": "Correct. Meinen Kindern is dative plural."
+        },
+        {
+          "id": "c",
+          "text": "Ich wünsche dich viel Glück.",
+          "feedback": "The receiver of the wish must be dative: Ich wünsche dir viel Glück."
+        },
+        {
+          "id": "d",
+          "text": "Das rote Kleid gefällt ihr.",
+          "feedback": "Correct. The dress is the subject; ihr is the dative experiencer."
+        },
+        {
+          "id": "e",
+          "text": "Wir heißen dem neuen Schüler willkommen.",
+          "feedback": "Willkommen heißen takes an accusative person: den neuen Schüler."
+        },
+        {
+          "id": "f",
+          "text": "Meiner Schwester fehlt ein Stift.",
+          "feedback": "Correct. Ein Stift is the subject; meiner Schwester is dative."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d",
+        "f"
+      ],
+      "explanation": "The correct sentences apply four different patterns: helfen, schmecken, gefallen, and fehlen. Wünschen needs dir, while willkommen heißen needs accusative."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2: Family and school",
+      "description": "Fresh dative-verb practice with family, school, food, clothing, and one important welcome contrast.",
+      "estimatedMinutes": 10,
+      "timeLimitMinutes": 9,
+      "questions": [
+        {
+          "id": "v2-q01-help-child",
+          "type": "single-choice",
+          "skill": "Neuter dative",
+          "title": "Help the child",
+          "context": "Kind is neuter: das Kind.",
+          "prompt": "Die Ärztin hilft ___ Kind.",
+          "options": [
+            {
+              "id": "a",
+              "text": "das",
+              "feedback": "Das is nominative or accusative neuter. Helfen requires dative."
+            },
+            {
+              "id": "b",
+              "text": "dem",
+              "feedback": "Correct. Neuter dative uses dem Kind."
+            },
+            {
+              "id": "c",
+              "text": "der",
+              "feedback": "Der is feminine dative here. Kind is neuter."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The pattern is jemandem helfen. Das Kind becomes dem Kind in dative."
+        },
+        {
+          "id": "v2-q02-answer-brother",
+          "type": "fill-blank",
+          "skill": "Possessive dative phrase",
+          "title": "Answer my brother",
+          "context": "Mein Bruder is masculine and receives the answer.",
+          "prompt": "Ich antworte ___. (my brother)",
+          "acceptedAnswers": [
+            "meinem Bruder"
+          ],
+          "placeholder": "two-word phrase",
+          "explanation": "Antworten uses a dative person. Mein Bruder becomes meinem Bruder."
+        },
+        {
+          "id": "v2-q03-match-everyday",
+          "type": "matching",
+          "skill": "Everyday viewpoint verbs",
+          "title": "Match five family situations",
+          "context": "Find the natural English meaning of each German dative pattern.",
+          "prompt": "Match each sentence to its meaning.",
+          "pairs": [
+            {
+              "id": "salad",
+              "left": "Der Salat schmeckt uns.",
+              "right": "The salad tastes good to us.",
+              "explanation": "Der Salat is the subject; uns is the dative experiencer."
+            },
+            {
+              "id": "jacket",
+              "left": "Die Jacke passt dir.",
+              "right": "The jacket fits you.",
+              "explanation": "Dir is the dative person the jacket fits."
+            },
+            {
+              "id": "book",
+              "left": "Das Buch gehört ihm.",
+              "right": "The book belongs to him.",
+              "explanation": "Ihm is the dative owner."
+            },
+            {
+              "id": "grandma",
+              "left": "Mia fehlt ihrer Oma.",
+              "right": "Mia's grandma misses Mia.",
+              "explanation": "Mia is the missed subject; ihrer Oma is the dative experiencer."
+            },
+            {
+              "id": "event",
+              "left": "Das ist mir passiert.",
+              "right": "That happened to me.",
+              "explanation": "Mir is the dative person affected by the event."
+            }
+          ],
+          "explanation": "In these examples, the subject or event comes first; the connected person is dative. German can also begin with the dative person."
+        },
+        {
+          "id": "v2-q04-correct-cases",
+          "type": "multi-choice",
+          "skill": "Mixed dative and accusative verbs",
+          "title": "Find the correct case patterns",
+          "context": "Three sentences are correct.",
+          "prompt": "Select all grammatically correct sentences.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Der Lehrer glaubt dem Schüler.",
+              "feedback": "Correct. The person believed is dative."
+            },
+            {
+              "id": "b",
+              "text": "Wir gratulieren unserem Vater.",
+              "feedback": "Correct. Gratulieren uses the masculine dative phrase unserem Vater."
+            },
+            {
+              "id": "c",
+              "text": "Hört ihr die Lehrerin zu?",
+              "feedback": "Zuhören takes dative. Say der Lehrerin."
+            },
+            {
+              "id": "d",
+              "text": "Ich frage meinem Freund.",
+              "feedback": "Fragen takes accusative. Say meinen Freund."
+            },
+            {
+              "id": "e",
+              "text": "Anna antwortet ihrer Mutter.",
+              "feedback": "Correct. Antworten uses the feminine dative phrase ihrer Mutter."
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "b",
+            "e"
+          ],
+          "explanation": "Glauben, gratulieren, zuhören, and antworten use dative people here; fragen takes accusative."
+        },
+        {
+          "id": "v2-q05-happened-mir",
+          "type": "single-choice",
+          "skill": "Passieren pronoun",
+          "title": "Say it happened to me",
+          "context": "The event affected the speaker yesterday.",
+          "prompt": "Das ist ___ gestern passiert.",
+          "options": [
+            {
+              "id": "a",
+              "text": "ich",
+              "feedback": "Ich is the subject form. Das is already the subject of passiert."
+            },
+            {
+              "id": "b",
+              "text": "mich",
+              "feedback": "Mich is accusative. Passieren uses a dative affected person."
+            },
+            {
+              "id": "c",
+              "text": "mir",
+              "feedback": "Correct. Mir is the dative person affected."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "The pattern is etwas passiert jemandem: Das ist mir passiert."
+        },
+        {
+          "id": "v2-q06-wish-friends",
+          "type": "fill-blank",
+          "skill": "Dative plural receiver",
+          "title": "Wish our friends good luck",
+          "context": "Unsere Freunde receive the wish.",
+          "prompt": "Wir wünschen ___ viel Glück. (our friends)",
+          "acceptedAnswers": [
+            "unseren Freunden"
+          ],
+          "placeholder": "two-word phrase",
+          "explanation": "Wünschen uses a dative receiver. Plural becomes unseren Freunden, including the extra noun -n."
+        },
+        {
+          "id": "v2-q07-sort-sentence-pattern",
+          "type": "sort",
+          "skill": "Two dative-verb viewpoints",
+          "title": "Who or what is the subject?",
+          "context": "Some verbs have an acting person as subject; with others, what is liked, tasted, owned, or missing is the subject.",
+          "prompt": "Sort the verbs by their beginner sentence pattern.",
+          "buckets": [
+            {
+              "id": "person-acts",
+              "label": "A person acts; another person is dative"
+            },
+            {
+              "id": "thing-subject",
+              "label": "What is liked, tasted, owned, or missing is the subject; the connected person is dative"
+            }
+          ],
+          "items": [
+            {
+              "id": "help",
+              "text": "helfen",
+              "bucketId": "person-acts",
+              "note": "Ich helfe dir."
+            },
+            {
+              "id": "answer",
+              "text": "antworten",
+              "bucketId": "person-acts",
+              "note": "Ich antworte dir."
+            },
+            {
+              "id": "thank",
+              "text": "danken",
+              "bucketId": "person-acts",
+              "note": "Ich danke dir."
+            },
+            {
+              "id": "congratulate",
+              "text": "gratulieren",
+              "bucketId": "person-acts",
+              "note": "Ich gratuliere dir."
+            },
+            {
+              "id": "like",
+              "text": "gefallen",
+              "bucketId": "thing-subject",
+              "note": "Das Buch gefällt mir."
+            },
+            {
+              "id": "taste",
+              "text": "schmecken",
+              "bucketId": "thing-subject",
+              "note": "Die Suppe schmeckt mir."
+            },
+            {
+              "id": "belong",
+              "text": "gehören",
+              "bucketId": "thing-subject",
+              "note": "Das Buch gehört mir."
+            },
+            {
+              "id": "missing",
+              "text": "fehlen",
+              "bucketId": "thing-subject",
+              "note": "Der Schlüssel fehlt mir."
+            }
+          ],
+          "explanation": "Both groups use a dative person. In the second group, what is liked, tasted, owned, or missing is nominative; the experiencer or owner is dative."
+        },
+        {
+          "id": "v2-q08-welcome-pronoun",
+          "type": "single-choice",
+          "skill": "Accusative welcome contrast",
+          "title": "Welcome Paul",
+          "context": "Replace Paul in: Die Klasse heißt Paul willkommen.",
+          "prompt": "Die Klasse heißt ___ willkommen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "er",
+              "feedback": "Er is nominative. Die Klasse is already the subject."
+            },
+            {
+              "id": "b",
+              "text": "ihn",
+              "feedback": "Correct. Willkommen heißen takes an accusative person: ihn."
+            },
+            {
+              "id": "c",
+              "text": "ihm",
+              "feedback": "Ihm is dative, but willkommen heißen is not a dative pattern."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The pattern is jemanden willkommen heißen. Masculine Paul becomes accusative ihn."
+        },
+        {
+          "id": "v2-q09-miss-friend",
+          "type": "single-choice",
+          "skill": "Fehlen viewpoint",
+          "title": "Say that we miss our friend",
+          "context": "Our male friend is the missed person; we experience the feeling.",
+          "prompt": "Which sentence means 'We miss our friend'?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Unser Freund fehlt uns.",
+              "feedback": "Correct. Unser Freund is the subject; uns is the dative experiencer."
+            },
+            {
+              "id": "b",
+              "text": "Wir fehlen unseren Freund.",
+              "feedback": "This reverses the roles and also uses the wrong form of unseren Freund."
+            },
+            {
+              "id": "c",
+              "text": "Unser Freund fehlt wir.",
+              "feedback": "Wir is nominative. The people who miss him need dative uns."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "With fehlen, the missed person is the subject and the person who misses them is dative."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3: Conversations and reactions",
+      "description": "Fresh dative-verb practice with messages, birthdays, polite help, reactions, and fixed everyday expressions.",
+      "estimatedMinutes": 10,
+      "timeLimitMinutes": 9,
+      "questions": [
+        {
+          "id": "v3-q01-believe-you",
+          "type": "single-choice",
+          "skill": "Glauben pronoun",
+          "title": "Believe one friend",
+          "context": "You believe what one familiar person says.",
+          "prompt": "Ich glaube ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "du",
+              "feedback": "Du is nominative. Ich is already the subject."
+            },
+            {
+              "id": "b",
+              "text": "dich",
+              "feedback": "Dich is accusative. For believing what a person says, use dative."
+            },
+            {
+              "id": "c",
+              "text": "dir",
+              "feedback": "Correct. Jemandem glauben uses the dative pronoun dir."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Ich glaube dir means I believe what you say. Ich glaube an dich is the separate pattern I believe in you."
+        },
+        {
+          "id": "v3-q02-thank-friend",
+          "type": "fill-blank",
+          "skill": "Feminine possessive dative",
+          "title": "Thank my friend",
+          "context": "Meine Freundin is the person being thanked.",
+          "prompt": "Ich danke ___ für die E-Mail. (my female friend)",
+          "acceptedAnswers": [
+            "meiner Freundin"
+          ],
+          "placeholder": "two-word phrase",
+          "explanation": "Danken uses dative. Feminine meine Freundin becomes meiner Freundin."
+        },
+        {
+          "id": "v3-q03-match-complements",
+          "type": "matching",
+          "skill": "Dative people with extra phrases",
+          "title": "Match four complete patterns",
+          "context": "The person is dative, while the extra thing or phrase follows its own rule.",
+          "prompt": "Match each German example to its pattern.",
+          "pairs": [
+            {
+              "id": "help",
+              "left": "Kann ich dir helfen?",
+              "right": "help someone",
+              "explanation": "Dir is the dative person receiving help."
+            },
+            {
+              "id": "congratulate",
+              "left": "Wir gratulieren ihr zum Geburtstag.",
+              "right": "congratulate someone on something",
+              "explanation": "Ihr is dative because of gratulieren; zum is zu dem."
+            },
+            {
+              "id": "thank",
+              "left": "Ich danke ihm für das Geschenk.",
+              "right": "thank someone for something",
+              "explanation": "Ihm is dative; für das Geschenk is accusative."
+            },
+            {
+              "id": "wish",
+              "left": "Ich wünsche euch eine gute Reise.",
+              "right": "wish someone something",
+              "explanation": "Euch is the dative receiver; eine gute Reise is the accusative wish."
+            }
+          ],
+          "explanation": "A sentence can contain more than one case trigger. Check each phrase separately."
+        },
+        {
+          "id": "v3-q04-reactions",
+          "type": "multi-choice",
+          "skill": "Reaction and ownership verbs",
+          "title": "Find the correct reactions",
+          "context": "The noun phrase at the start is the nominative subject in every option.",
+          "prompt": "Select all grammatically correct sentences.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Der Kaffee schmeckt meinem Vater.",
+              "feedback": "Correct. Meinem Vater is the dative taster."
+            },
+            {
+              "id": "b",
+              "text": "Meine Schuhe passen mir.",
+              "feedback": "Correct. Plural Schuhe controls passen; mir is dative."
+            },
+            {
+              "id": "c",
+              "text": "Das Handy gehört ihn.",
+              "feedback": "Gehören needs a dative owner: ihm, not accusative ihn."
+            },
+            {
+              "id": "d",
+              "text": "Deine Freunde fehlen dir.",
+              "feedback": "Correct. Deine Freunde is the plural subject; dir is the dative experiencer."
+            },
+            {
+              "id": "e",
+              "text": "Die Musik gefällt dich.",
+              "feedback": "Gefallen needs the dative experiencer dir, not accusative dich."
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "b",
+            "d"
+          ],
+          "explanation": "Schmecken, passen, gehören, fehlen, and gefallen connect a nominative subject to a dative person."
+        },
+        {
+          "id": "v3-q05-sort-case",
+          "type": "sort",
+          "skill": "Dative and accusative person patterns",
+          "title": "Sort the verbs by person case",
+          "context": "Learn the placeholder with the verb.",
+          "prompt": "Does this verb use jemandem or jemanden for the person in this meaning?",
+          "buckets": [
+            {
+              "id": "dative",
+              "label": "Dative person: jemandem"
+            },
+            {
+              "id": "accusative",
+              "label": "Accusative person: jemanden"
+            }
+          ],
+          "items": [
+            {
+              "id": "follow",
+              "text": "folgen",
+              "bucketId": "dative",
+              "note": "Folgen Sie mir."
+            },
+            {
+              "id": "listen",
+              "text": "zuhören",
+              "bucketId": "dative",
+              "note": "Hör mir bitte zu."
+            },
+            {
+              "id": "fit",
+              "text": "passen",
+              "bucketId": "dative",
+              "note": "Die Jacke passt mir."
+            },
+            {
+              "id": "taste",
+              "text": "schmecken",
+              "bucketId": "dative",
+              "note": "Die Suppe schmeckt mir."
+            },
+            {
+              "id": "see",
+              "text": "sehen",
+              "bucketId": "accusative",
+              "note": "Ich sehe dich."
+            },
+            {
+              "id": "ask",
+              "text": "fragen",
+              "bucketId": "accusative",
+              "note": "Ich frage dich."
+            },
+            {
+              "id": "visit",
+              "text": "besuchen",
+              "bucketId": "accusative",
+              "note": "Ich besuche dich."
+            },
+            {
+              "id": "call",
+              "text": "anrufen",
+              "bucketId": "accusative",
+              "note": "Ich rufe dich an."
+            }
+          ],
+          "explanation": "The German verb pattern, not the English translation, decides the case of the person."
+        },
+        {
+          "id": "v3-q06-follow-me",
+          "type": "single-choice",
+          "skill": "Folgen with polite speech",
+          "title": "Follow the employee",
+          "context": "A station employee speaks politely to a traveler.",
+          "prompt": "Bitte folgen Sie ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "ich",
+              "feedback": "Ich is nominative. Sie is already the subject."
+            },
+            {
+              "id": "b",
+              "text": "mich",
+              "feedback": "Mich is accusative. Folgen uses a dative person."
+            },
+            {
+              "id": "c",
+              "text": "mir",
+              "feedback": "Correct. Folgen takes the dative pronoun mir."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "The pattern is jemandem folgen: Bitte folgen Sie mir."
+        },
+        {
+          "id": "v3-q07-thank-teachers",
+          "type": "fill-blank",
+          "skill": "Dative plural ending",
+          "title": "Thank the teachers",
+          "context": "The normal plural is die Lehrer.",
+          "prompt": "Wir danken den ___. (teachers)",
+          "acceptedAnswers": [
+            "Lehrern"
+          ],
+          "placeholder": "plural noun",
+          "explanation": "Dative plural uses den, and Lehrer adds -n: den Lehrern."
+        },
+        {
+          "id": "v3-q08-formal-help",
+          "type": "single-choice",
+          "skill": "Polite dative pronoun",
+          "title": "Offer polite help",
+          "context": "You address Frau Klein with polite Sie.",
+          "prompt": "Frau Klein, kann ich ___ helfen?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ihnen",
+              "feedback": "Correct. Capital Ihnen is polite dative you."
+            },
+            {
+              "id": "b",
+              "text": "ihnen",
+              "feedback": "Lowercase ihnen means to them. Frau Klein is being addressed politely."
+            },
+            {
+              "id": "c",
+              "text": "Sie",
+              "feedback": "Sie is nominative or accusative. Helfen requires dative Ihnen."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Polite Sie becomes capital Ihnen in dative: Kann ich Ihnen helfen?"
+        },
+        {
+          "id": "v3-q09-sorry",
+          "type": "single-choice",
+          "skill": "Fixed dative expression",
+          "title": "Make a simple apology",
+          "context": "Choose the normal fixed expression for 'I am sorry.'",
+          "prompt": "Which sentence is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Es tut mir leid.",
+              "feedback": "Correct. Learn Es tut mir leid as one fixed dative expression."
+            },
+            {
+              "id": "b",
+              "text": "Es tut mich leid.",
+              "feedback": "Mich is accusative. The fixed expression uses dative mir."
+            },
+            {
+              "id": "c",
+              "text": "Ich tue es leid.",
+              "feedback": "This changes the fixed sentence structure. Use Es tut mir leid."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Es tut mir leid is the standard A1 apology. Mir is dative."
+        }
+      ]
+    }
+  ]
+}

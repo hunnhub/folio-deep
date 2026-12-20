@@ -1,0 +1,403 @@
+{
+  "title": "AIF-C01 mastery map",
+  "description": "One progress surface for the exam guide, domain objectives, service scope, and revision notes. Each topic opens the merged reference now and can point to a deeper content page later.",
+  "storageKey": "course-topic-progress:aif-c01",
+  "groups": [
+    {
+      "id": "exam-map",
+      "title": "Exam map",
+      "summary": "Know what the exam measures before memorizing services.",
+      "accent": "#9c3b27",
+      "topics": [
+        {
+          "id": "exam-format-scoring",
+          "title": "Exam format, scoring, and question types",
+          "description": "Understand scored and unscored questions, the 700 passing score, and the question styles AWS can use.",
+          "href": "/learn/aif-c01/01-aif-c01-study-hub#exam-format-and-scoring",
+          "status": "Merged reference; future page can become an exam-day checklist.",
+          "objectives": [
+            "Know multiple choice, multiple response, ordering, and matching questions.",
+            "Remember that unanswered questions are incorrect and guessing has no penalty.",
+            "Remember 50 scored questions, 15 unscored questions, and a 100-1000 scaled score.",
+            "Understand the compensatory scoring model: pass the exam overall, not every section."
+          ]
+        },
+        {
+          "id": "candidate-profile",
+          "title": "Candidate profile and boundaries",
+          "description": "Use the target candidate profile to decide how deep to go and what not to study.",
+          "href": "/learn/aif-c01/01-aif-c01-study-hub#candidate-and-boundaries",
+          "status": "Merged reference; future page can become a scope calibration guide.",
+          "objectives": [
+            "Target up to 6 months of AI/ML exposure on AWS.",
+            "Know core AWS services, shared responsibility, IAM, and pricing basics.",
+            "Avoid deep coding, data engineering, hyperparameter tuning, and model optimization rabbit holes.",
+            "Keep focus on selecting, explaining, and responsibly using AI/ML and GenAI solutions."
+          ],
+          "services": [
+            "Amazon EC2",
+            "Amazon S3",
+            "AWS Lambda",
+            "Amazon Bedrock",
+            "Amazon SageMaker AI",
+            "IAM"
+          ]
+        },
+        {
+          "id": "study-operating-system",
+          "title": "Study operating system",
+          "description": "Turn the official outline into a repeatable loop: learn the objective, attach services, test recall, then mark done.",
+          "href": "/learn/aif-c01/01-aif-c01-study-hub#study-operating-system",
+          "status": "Custom roadmap; future page can hold daily plans and quizzes.",
+          "objectives": [
+            "Map every task statement to a concrete recall prompt.",
+            "Attach AWS services only where they solve the task.",
+            "Use the revision log as a warning list for newly emphasized topics.",
+            "Track completion at topic level rather than file level."
+          ]
+        },
+        {
+          "id": "revision-log",
+          "title": "Version 1.1 revision awareness",
+          "description": "Prioritize the changes AWS added in April 2026, especially agentic AI, Bedrock AgentCore, and governance/security additions.",
+          "href": "/learn/aif-c01/01-aif-c01-study-hub#revision-log",
+          "status": "Merged reference; future page can become a last-week review.",
+          "objectives": [
+            "Know that version 1.0 was published March 26, 2026 and version 1.1 on April 30, 2026.",
+            "Watch the objectives that gained agentic AI, asynchronous/serverless inference, and model distillation.",
+            "Review the newly added objectives across Domains 1, 2, 3, and 5.",
+            "Review services added to the in-scope list."
+          ],
+          "services": [
+            "Amazon Bedrock AgentCore",
+            "Kiro",
+            "Strands Agents",
+            "Amazon Q",
+            "Amazon SageMaker JumpStart",
+            "AWS Transform"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domains",
+      "title": "Content domains",
+      "summary": "The scored task statements from the AWS exam guide.",
+      "accent": "#2f7e63",
+      "topics": [
+        {
+          "id": "domain-1-1-ai-terms",
+          "title": "1.1 Basic AI concepts and terminology",
+          "description": "Define the foundation vocabulary: AI, ML, deep learning, neural networks, NLP, bias, fairness, LLMs, GenAI, and agentic AI.",
+          "href": "/learn/aif-c01/01-aif-c01-study-hub#task-statement-11-explain-basic-ai-concepts-and-terminology",
+          "weight": "Domain 1 / 20%",
+          "status": "Merged official objectives.",
+          "objectives": [
+            "Define basic AI terms and distinguish related concepts.",
+            "Compare AI, ML, GenAI, deep learning, and agentic AI.",
+            "Describe batch, real-time, asynchronous, and serverless inferencing.",
+            "Recognize labeled, unlabeled, tabular, time-series, image, text, structured, and unstructured data.",
+            "Describe supervised, unsupervised, and reinforcement learning."
+          ]
+        },
+        {
+          "id": "domain-1-2-ai-use-cases",
+          "title": "1.2 Practical AI use cases",
+          "description": "Decide where AI/ML creates value, where it does not, and which AWS services or techniques fit the use case.",
+          "href": "/learn/aif-c01/01-aif-c01-study-hub#task-statement-12-identify-practical-use-cases-for-ai",
+          "weight": "Domain 1 / 20%",
+          "status": "Merged official objectives.",
+          "objectives": [
+            "Recognize AI value in decision support, scale, and automation.",
+            "Identify when AI/ML is not appropriate.",
+            "Choose regression, classification, clustering, traditional ML, or foundation models based on the scenario.",
+            "Recognize computer vision, NLP, speech, recommendations, fraud detection, forecasting, knowledge bases, and agentic AI.",
+            "Explain managed AI/ML service capabilities."
+          ],
+          "services": [
+            "Amazon SageMaker AI",
+            "Amazon Transcribe",
+            "Amazon Translate",
+            "Amazon Comprehend",
+            "Amazon Lex",
+            "Amazon Polly"
+          ]
+        },
+        {
+          "id": "domain-1-3-ml-lifecycle",
+          "title": "1.3 AI/ML development lifecycle",
+          "description": "Follow the pipeline from data and experimentation to deployment, monitoring, retraining, and business evaluation.",
+          "href": "/learn/aif-c01/01-aif-c01-study-hub#task-statement-13-describe-the-aiml-development-lifecycle",
+          "weight": "Domain 1 / 20%",
+          "status": "Merged official objectives.",
+          "objectives": [
+            "Describe AI/ML pipeline components.",
+            "Describe FM sources such as open source pre-trained models and custom training.",
+            "Describe production use through managed APIs or self-hosted APIs.",
+            "Map AWS services and features to each lifecycle stage.",
+            "Describe MLOps, model metrics, and business metrics."
+          ],
+          "services": [
+            "Amazon Bedrock",
+            "Amazon Q",
+            "Kiro",
+            "Amazon SageMaker AI"
+          ]
+        },
+        {
+          "id": "domain-2-1-genai-concepts",
+          "title": "2.1 Core GenAI concepts",
+          "description": "Explain tokens, embeddings, vectors, prompt engineering, transformers, foundation models, multi-modal models, diffusion, and agents.",
+          "href": "/learn/aif-c01/01-aif-c01-study-hub#task-statement-21-explain-basic-generative-ai-concepts",
+          "weight": "Domain 2 / 24%",
+          "status": "Merged official objectives.",
+          "objectives": [
+            "Define tokens, chunking, embeddings, vectors, prompts, transformers, FMs, multi-modal models, and diffusion models.",
+            "Identify GenAI use cases such as generation, summarization, assistants, translation, code, service agents, search, and recommendations.",
+            "Describe the FM lifecycle from data selection to feedback.",
+            "Explain token-based pricing and its effect on cost and performance.",
+            "Define context engineering and agentic AI concepts."
+          ]
+        },
+        {
+          "id": "domain-2-2-genai-business-fit",
+          "title": "2.2 GenAI business fit and limits",
+          "description": "Evaluate advantages, disadvantages, model selection factors, business value, and measurable outcomes.",
+          "href": "/learn/aif-c01/01-aif-c01-study-hub#task-statement-22-understand-genai-capabilities-and-limitations",
+          "weight": "Domain 2 / 24%",
+          "status": "Merged official objectives.",
+          "objectives": [
+            "Describe GenAI advantages such as adaptability and conversational capability.",
+            "Identify disadvantages such as hallucination, inaccuracy, nondeterminism, and interpretability challenges.",
+            "Consider model type, performance, compliance, cost, latency, and complexity.",
+            "Use business metrics such as ROI, efficiency, conversion rate, ARPU, accuracy, and customer lifetime value."
+          ]
+        },
+        {
+          "id": "domain-2-3-aws-genai-infra",
+          "title": "2.3 AWS GenAI infrastructure",
+          "description": "Know the AWS services, infrastructure benefits, and cost tradeoffs for building GenAI applications.",
+          "href": "/learn/aif-c01/01-aif-c01-study-hub#task-statement-23-describe-aws-infrastructure-for-genai-applications",
+          "weight": "Domain 2 / 24%",
+          "status": "Merged official objectives.",
+          "objectives": [
+            "Identify services and features for GenAI application development.",
+            "Describe accessibility, lower barrier to entry, efficiency, cost effectiveness, and speed to market.",
+            "Describe AWS benefits for security, compliance, responsibility, and safety.",
+            "Explain cost tradeoffs around responsiveness, availability, redundancy, performance, region coverage, token pricing, provisioned throughput, and custom models."
+          ],
+          "services": [
+            "Amazon Bedrock",
+            "Amazon SageMaker AI",
+            "SageMaker JumpStart",
+            "Amazon Q",
+            "Kiro",
+            "Strands Agents",
+            "Amazon Bedrock AgentCore"
+          ]
+        },
+        {
+          "id": "domain-3-1-fm-design",
+          "title": "3.1 FM application design",
+          "description": "Choose foundation models and application patterns using cost, modality, latency, customization, RAG, vector stores, and agents.",
+          "href": "/learn/aif-c01/01-aif-c01-study-hub#task-statement-31-describe-fm-application-design-considerations",
+          "weight": "Domain 3 / 28%",
+          "status": "Merged official objectives.",
+          "objectives": [
+            "Identify FM selection criteria.",
+            "Describe inference parameters such as temperature and input/output length.",
+            "Define RAG and its business applications.",
+            "Identify AWS services for storing embeddings in vector databases.",
+            "Explain customization cost tradeoffs and the role of AI agents."
+          ],
+          "services": [
+            "Amazon Bedrock Knowledge Bases",
+            "Amazon OpenSearch Service",
+            "Amazon Aurora",
+            "Amazon Neptune",
+            "Amazon RDS for PostgreSQL"
+          ]
+        },
+        {
+          "id": "domain-3-2-prompt-engineering",
+          "title": "3.2 Prompt engineering",
+          "description": "Use prompt concepts, patterns, benefits, risks, and Bedrock Prompt Management to improve model responses.",
+          "href": "/learn/aif-c01/01-aif-c01-study-hub#task-statement-32-choose-effective-prompt-engineering-techniques",
+          "weight": "Domain 3 / 28%",
+          "status": "Merged official objectives.",
+          "objectives": [
+            "Define context, instruction, and negative prompts.",
+            "Recognize zero-shot, single-shot, few-shot, chain-of-thought, and prompt templates.",
+            "Use best practices such as specificity, concision, experimentation, and guardrails.",
+            "Identify risks such as exposure, poisoning, hijacking, and jailbreaking.",
+            "Describe prompt versioning and management with Amazon Bedrock Prompt Management."
+          ],
+          "services": ["Amazon Bedrock Prompt Management"]
+        },
+        {
+          "id": "domain-3-3-fm-training",
+          "title": "3.3 FM training and fine-tuning",
+          "description": "Describe pre-training, fine-tuning, continuous pre-training, distillation, data preparation, and RLHF.",
+          "href": "/learn/aif-c01/01-aif-c01-study-hub#task-statement-33-describe-fm-training-and-fine-tuning",
+          "weight": "Domain 3 / 28%",
+          "status": "Merged official objectives.",
+          "objectives": [
+            "Describe pre-training, fine-tuning, continuous pre-training, and distillation.",
+            "Define instruction tuning, transfer learning, and adapting models for specific domains.",
+            "Describe data curation, governance, data size, labeling, representativeness, and RLHF."
+          ]
+        },
+        {
+          "id": "domain-3-4-fm-evaluation",
+          "title": "3.4 FM and application evaluation",
+          "description": "Evaluate foundation models and FM applications with human review, benchmarks, model evaluation tools, and business alignment.",
+          "href": "/learn/aif-c01/01-aif-c01-study-hub#task-statement-34-describe-methods-to-evaluate-fm-performance",
+          "weight": "Domain 3 / 28%",
+          "status": "Merged official objectives.",
+          "objectives": [
+            "Choose human-in-the-loop evaluation, benchmarks, and Amazon Bedrock Model Evaluation.",
+            "Recognize ROUGE, BLEU, BERTScore, and LLM-as-a-judge.",
+            "Judge whether the FM meets business objectives.",
+            "Evaluate RAG, agents, and workflows.",
+            "Use task completion rate, user satisfaction, and cost per interaction."
+          ],
+          "services": ["Amazon Bedrock Model Evaluation"]
+        },
+        {
+          "id": "domain-4-1-responsible-ai",
+          "title": "4.1 Responsible AI systems",
+          "description": "Recognize responsible AI features, bias detection, legal risks, datasets, and monitoring tools.",
+          "href": "/learn/aif-c01/01-aif-c01-study-hub#task-statement-41-explain-responsible-ai-systems",
+          "weight": "Domain 4 / 14%",
+          "status": "Merged official objectives.",
+          "objectives": [
+            "Identify bias, fairness, inclusivity, robustness, safety, and veracity.",
+            "Use tools such as Amazon Bedrock Guardrails.",
+            "Recognize legal risks such as IP claims, biased outputs, loss of trust, end-user risk, and hallucinations.",
+            "Evaluate dataset inclusivity, diversity, curated sources, and balance.",
+            "Detect and monitor bias, trustworthiness, and truthfulness."
+          ],
+          "services": [
+            "Amazon Bedrock Guardrails",
+            "Amazon SageMaker Clarify",
+            "SageMaker Model Monitor",
+            "Amazon Augmented AI"
+          ]
+        },
+        {
+          "id": "domain-4-2-explainability",
+          "title": "4.2 Transparency and explainability",
+          "description": "Know transparent versus explainable models, safety tradeoffs, model cards, and human-centered explainability.",
+          "href": "/learn/aif-c01/01-aif-c01-study-hub#task-statement-42-recognize-transparent-and-explainable-models",
+          "weight": "Domain 4 / 14%",
+          "status": "Merged official objectives.",
+          "objectives": [
+            "Differentiate transparent, explainable, and opaque models.",
+            "Use model cards, SageMaker Clarify, Bedrock Model Evaluations, open source models, data, and licensing.",
+            "Identify tradeoffs between model safety, interpretability, and performance.",
+            "Describe human-centered design, user feedback, and AI decision transparency."
+          ],
+          "services": [
+            "Amazon SageMaker Model Cards",
+            "Amazon SageMaker Clarify",
+            "Amazon Bedrock Model Evaluations"
+          ]
+        },
+        {
+          "id": "domain-5-1-secure-ai",
+          "title": "5.1 Securing AI systems",
+          "description": "Secure AI systems with IAM, encryption, private connectivity, data lineage, privacy controls, prompt defenses, and grounding.",
+          "href": "/learn/aif-c01/01-aif-c01-study-hub#task-statement-51-explain-methods-to-secure-ai-systems",
+          "weight": "Domain 5 / 14%",
+          "status": "Merged official objectives.",
+          "objectives": [
+            "Identify services and features for securing AI systems.",
+            "Describe source citation, data origins, lineage, cataloging, and model cards.",
+            "Describe secure data engineering practices.",
+            "Recognize prompt injection, data leakage, output filtering, validation, audit trails, toxicity, and encryption concerns.",
+            "Use grounding, validation, and confidence scoring for hallucination detection."
+          ],
+          "services": [
+            "IAM",
+            "Amazon Macie",
+            "AWS PrivateLink",
+            "Amazon Bedrock AgentCore Identity",
+            "Amazon Bedrock Guardrails",
+            "Amazon SageMaker Model Cards"
+          ]
+        },
+        {
+          "id": "domain-5-2-governance-compliance",
+          "title": "5.2 Governance and compliance",
+          "description": "Recognize governance tools, data lifecycle controls, logging, residency, retention, policies, and review cadence.",
+          "href": "/learn/aif-c01/01-aif-c01-study-hub#task-statement-52-recognize-governance-and-compliance-regulations",
+          "weight": "Domain 5 / 14%",
+          "status": "Merged official objectives.",
+          "objectives": [
+            "Identify services and features for governance and compliance.",
+            "Describe data lifecycle, logging, residency, monitoring, observation, and retention.",
+            "Follow governance protocols such as policies, review cadence, review strategies, frameworks, transparency standards, and team training."
+          ],
+          "services": [
+            "AWS Config",
+            "Amazon Inspector",
+            "AWS Audit Manager",
+            "AWS Artifact",
+            "AWS CloudTrail",
+            "AWS Trusted Advisor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "service-scope",
+      "title": "Service scope",
+      "summary": "Services to know, and services to consciously ignore.",
+      "accent": "#3a6b8a",
+      "topics": [
+        {
+          "id": "in-scope-services",
+          "title": "In-scope AWS services",
+          "description": "Know the service names by category and connect the high-signal AI, ML, governance, security, storage, database, and analytics services to exam scenarios.",
+          "href": "/learn/aif-c01/01-aif-c01-study-hub#in-scope-aws-services",
+          "status": "Merged official service list.",
+          "objectives": [
+            "Review Analytics, Cloud Financial Management, Compute, Containers, Database, Developer Tools, Machine Learning, Management and Governance, Networking, Security, and Storage.",
+            "Prioritize Bedrock, SageMaker AI, core AI services, governance services, and security services.",
+            "Use service categories to answer elimination questions."
+          ],
+          "services": [
+            "Amazon Bedrock",
+            "Amazon SageMaker AI",
+            "Amazon Q",
+            "Amazon OpenSearch Service",
+            "Amazon S3",
+            "AWS CloudTrail",
+            "IAM",
+            "AWS KMS"
+          ]
+        },
+        {
+          "id": "out-of-scope-services",
+          "title": "Out-of-scope AWS services",
+          "description": "Avoid wasting study time on services AWS lists as outside the AIF-C01 target role.",
+          "href": "/learn/aif-c01/01-aif-c01-study-hub#out-of-scope-aws-services",
+          "status": "Merged official service list.",
+          "objectives": [
+            "Recognize services that are outside the guide scope.",
+            "Use the out-of-scope list to avoid overstudying unrelated AWS domains.",
+            "Remember the list is non-exhaustive and can change."
+          ],
+          "services": [
+            "AWS App Runner",
+            "AWS Amplify",
+            "Amazon Cognito",
+            "Amazon GuardDuty",
+            "AWS WAF",
+            "AWS Backup"
+          ]
+        }
+      ]
+    }
+  ]
+}

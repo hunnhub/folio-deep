@@ -1,0 +1,53 @@
+<svg viewBox="0 0 1200 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The estimation pipeline. Start with daily users (about 250 million), multiply by posts per user (about 2) to get posts per day (about 500 million), divide by 100,000 seconds in a day to get about 5,000 per second, then multiply by a peak factor (about 3) to get the number you size for, about 15,000 per second.">
+  <defs>
+    <marker id="pl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="460" fill="#f7f5ef" />
+  <rect x="28" y="28" width="1144" height="404" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <text x="64" y="84" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="28" letter-spacing="0.5" fill="#26221c">Every estimate is the same pipeline</text>
+  <text x="64" y="116" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#6e675b">decompose into guesses, multiply across, then divide by time</text>
+
+  <!-- arrows -->
+  <g>
+    <line x1="274" y1="246" x2="351" y2="246" stroke="#26221c" stroke-width="2" marker-end="url(#pl-arrow)" />
+    <line x1="561" y1="246" x2="638" y2="246" stroke="#26221c" stroke-width="2" marker-end="url(#pl-arrow)" />
+    <line x1="848" y1="246" x2="925" y2="246" stroke="#26221c" stroke-width="2" marker-end="url(#pl-arrow)" />
+  </g>
+
+  <!-- operation labels -->
+  <g text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+    <text x="312" y="214" font-size="12" fill="#6e675b">posts / user</text>
+    <text x="312" y="236" font-size="17" fill="#9c3b27">× 2</text>
+    <text x="599" y="214" font-size="12" fill="#6e675b">seconds / day</text>
+    <text x="599" y="236" font-size="17" fill="#9c3b27">÷ 100k</text>
+    <text x="886" y="214" font-size="12" fill="#6e675b">peak burst</text>
+    <text x="886" y="236" font-size="17" fill="#9c3b27">× 3</text>
+  </g>
+
+  <!-- value boxes -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">
+    <rect x="64"  y="200" width="210" height="92" rx="13" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="1.8" />
+    <text x="169"  y="240" font-size="16" fill="#26221c">Daily users</text>
+    <text x="169"  y="270" font-size="18" fill="#3a6b8a">≈ 250 M</text>
+
+    <rect x="351" y="200" width="210" height="92" rx="13" fill="#fdfcfa" stroke="#2f7a6e" stroke-width="1.8" />
+    <text x="456"  y="240" font-size="16" fill="#26221c">Posts per day</text>
+    <text x="456"  y="270" font-size="18" fill="#2f7a6e">≈ 500 M</text>
+
+    <rect x="638" y="200" width="210" height="92" rx="13" fill="#fdfcfa" stroke="#9a8638" stroke-width="1.8" />
+    <text x="743"  y="240" font-size="16" fill="#26221c">Per second</text>
+    <text x="743"  y="270" font-size="18" fill="#9a8638">≈ 5,000</text>
+
+    <rect x="925" y="200" width="210" height="92" rx="13" fill="#fcf2ef" stroke="#9c3b27" stroke-width="2.2" />
+    <text x="1030" y="240" font-size="16" fill="#26221c">Size for peak</text>
+    <text x="1030" y="270" font-size="18" fill="#9c3b27">≈ 15,000 / s</text>
+  </g>
+
+  <line x1="64" y1="336" x2="1136" y2="336" stroke="#e4dfd4" stroke-width="1" />
+  <text x="64" y="366" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#6e675b">You are guessing the inputs, not the answer.</text>
+  <text x="64" y="392" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#26221c">The multiply and divide is just bookkeeping. Spend your care on the guesses.</text>
+</svg>

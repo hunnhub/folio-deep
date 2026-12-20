@@ -1,0 +1,108 @@
+<svg viewBox="0 0 960 590" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One request through a web app, in two bands. In transit, at the top: the browser connects over HTTPS (TLS) to a load balancer that presents an ACM certificate, and the load balancer connects to the app on Amazon EC2 over TLS. At rest, at the bottom: the app saves data to an EBS volume, an RDS database and an S3 bucket, and each store is encrypted with a key from AWS KMS. A note says that bytes stolen from the network or from storage are useless without the key.">
+  <defs>
+    <marker id="f13t-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+    <!-- A small key, drawn once and reused -->
+    <g id="f13t-key">
+      <circle cx="7" cy="7" r="6" fill="none" stroke="#9c3b27" stroke-width="2.4" />
+      <path d="M13,7 h16 M24,7 v6 M29,7 v5" fill="none" stroke="#9c3b27" stroke-width="2.4" />
+    </g>
+    <!-- A small padlock -->
+    <g id="f13t-lock">
+      <path d="M4,9 v-3 a6,6 0 0 1 12,0 v3" fill="none" stroke="#2f7e63" stroke-width="2.4" />
+      <rect x="0" y="9" width="20" height="14" rx="2" fill="#2f7e63" />
+    </g>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="590" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="558" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Band labels -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" letter-spacing="2" fill="#7c7468">
+    <text x="40" y="56">IN TRANSIT · moving over a network</text>
+    <text x="40" y="314">AT REST · stored on disk</text>
+  </g>
+  <line x1="40" y1="282" x2="920" y2="282" stroke="#d3c8b4" stroke-width="1.5" stroke-dasharray="6 6" />
+
+  <!-- Top row: browser, load balancer, app -->
+  <g fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2">
+    <rect x="40" y="80" width="180" height="104" rx="8" />
+    <rect x="370" y="80" width="220" height="104" rx="8" />
+    <rect x="735" y="80" width="180" height="104" rx="8" />
+  </g>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c" text-anchor="middle">
+    <text x="130" y="118">Browser</text>
+    <text x="480" y="118">Load balancer</text>
+    <text x="825" y="118">App</text>
+  </g>
+  <use href="#f13t-lock" x="64" y="140" />
+  <text x="94" y="160" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#2f7e63">https://</text>
+  <rect x="386" y="138" width="188" height="32" rx="5" fill="#f4e3dc" stroke="#9c3b27" stroke-width="1.5" />
+  <text x="480" y="160" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">ACM certificate</text>
+  <text x="825" y="160" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">on Amazon EC2</text>
+
+  <!-- Encrypted connections -->
+  <g stroke="#2f7e63" stroke-width="2.5" marker-end="url(#f13t-arrow)">
+    <line x1="222" y1="132" x2="366" y2="132" />
+    <line x1="592" y1="132" x2="731" y2="132" />
+  </g>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c" text-anchor="middle">
+    <text x="295" y="118">HTTPS (TLS)</text>
+    <text x="662" y="118">TLS</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468" text-anchor="middle">
+    <text x="295" y="158">ciphertext</text>
+    <text x="662" y="158">ciphertext</text>
+  </g>
+
+  <!-- From the app down to the stores -->
+  <g fill="none" stroke="#26221c" stroke-width="2">
+    <path d="M825,186 V246" />
+    <path d="M385,246 H825" />
+  </g>
+  <g stroke="#26221c" stroke-width="2" marker-end="url(#f13t-arrow)">
+    <line x1="385" y1="246" x2="385" y2="332" />
+    <line x1="605" y1="246" x2="605" y2="332" />
+    <line x1="825" y1="246" x2="825" y2="332" />
+  </g>
+  <text x="400" y="236" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">the app saves data</text>
+
+  <!-- Bottom row: KMS and the three stores -->
+  <rect x="40" y="336" width="200" height="104" rx="8" fill="#f4e3dc" stroke="#9c3b27" stroke-width="2" />
+  <text x="140" y="374" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" fill="#9c3b27">AWS KMS</text>
+  <text x="140" y="404" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">holds the keys</text>
+  <use href="#f13t-key" x="122" y="414" />
+
+  <g fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2">
+    <rect x="290" y="336" width="190" height="104" rx="8" />
+    <rect x="510" y="336" width="190" height="104" rx="8" />
+    <rect x="730" y="336" width="190" height="104" rx="8" />
+  </g>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c" text-anchor="middle">
+    <text x="385" y="372">EBS volume</text>
+    <text x="605" y="372">RDS database</text>
+    <text x="825" y="372">S3 bucket</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468" text-anchor="middle">
+    <text x="385" y="400">the server's disk</text>
+    <text x="605" y="400">tables, backups</text>
+    <text x="825" y="400">objects</text>
+  </g>
+  <use href="#f13t-key" x="368" y="414" />
+  <use href="#f13t-key" x="588" y="414" />
+  <use href="#f13t-key" x="808" y="414" />
+
+  <!-- Keys from KMS to every store -->
+  <g fill="none" stroke="#9c3b27" stroke-width="2" stroke-dasharray="6 5">
+    <path d="M140,442 V478 H825" />
+    <path d="M385,442 V478" />
+    <path d="M605,442 V478" />
+    <path d="M825,442 V478" />
+  </g>
+  <text x="290" y="510" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#9c3b27">each store is encrypted with a key from KMS</text>
+
+  <!-- Note -->
+  <text x="40" y="552" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">Stolen from the wire or from storage, the bytes are useless without the key.</text>
+</svg>

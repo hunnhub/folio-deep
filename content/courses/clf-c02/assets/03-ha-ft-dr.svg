@@ -1,0 +1,123 @@
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four setups compared by what they survive, what users notice and what they cost. One server in one Availability Zone survives nothing: a failure is an outage. High availability, two servers in each of two zones, survives a server or a whole zone failing, with a short blip. Fault tolerance, four servers in each zone with half of them spare, survives the same failures and users notice nothing, at a higher cost. Disaster recovery, a backup copy in another Region, survives losing a Region or data, with an outage and some lost data bounded by the RTO and RPO, at a cost from low to the highest.">
+  <defs>
+    <marker id="f03r-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="600" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="568" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Column headers -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" letter-spacing="2">
+    <text x="48" y="56" fill="#7c7468">SETUP</text>
+    <text x="300" y="56" fill="#7c7468">SURVIVES</text>
+    <text x="560" y="56" fill="#9c3b27">USERS NOTICE</text>
+    <text x="812" y="56" fill="#7c7468">COST</text>
+  </g>
+
+  <!-- Row backgrounds -->
+  <g fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5">
+    <rect x="32" y="76" width="896" height="104" rx="10" />
+    <rect x="32" y="192" width="896" height="104" rx="10" />
+    <rect x="32" y="308" width="896" height="104" rx="10" />
+    <rect x="32" y="424" width="896" height="104" rx="10" />
+  </g>
+
+  <!-- Names -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" letter-spacing="1" fill="#26221c">
+    <text x="48" y="106">ONE SERVER</text>
+    <text x="48" y="222">HIGH AVAILABILITY</text>
+    <text x="48" y="338">FAULT TOLERANCE</text>
+    <text x="48" y="454">DISASTER RECOVERY</text>
+  </g>
+
+  <!-- Row 1: one server in one zone -->
+  <rect x="48" y="120" width="100" height="46" rx="6" fill="none" stroke="#a99c81" stroke-width="2" stroke-dasharray="6 4" />
+  <rect x="60" y="129" width="18" height="28" rx="3" fill="#3a6b8a" />
+
+  <!-- Row 2: two servers in each of two zones -->
+  <rect x="48" y="236" width="100" height="46" rx="6" fill="none" stroke="#a99c81" stroke-width="2" stroke-dasharray="6 4" />
+  <rect x="162" y="236" width="100" height="46" rx="6" fill="none" stroke="#a99c81" stroke-width="2" stroke-dasharray="6 4" />
+  <g fill="#3a6b8a">
+    <rect x="60" y="245" width="18" height="28" rx="3" />
+    <rect x="84" y="245" width="18" height="28" rx="3" />
+    <rect x="174" y="245" width="18" height="28" rx="3" />
+    <rect x="198" y="245" width="18" height="28" rx="3" />
+  </g>
+
+  <!-- Row 3: four in each zone, half of them spare -->
+  <rect x="48" y="352" width="100" height="46" rx="6" fill="none" stroke="#a99c81" stroke-width="2" stroke-dasharray="6 4" />
+  <rect x="162" y="352" width="100" height="46" rx="6" fill="none" stroke="#a99c81" stroke-width="2" stroke-dasharray="6 4" />
+  <g fill="#3a6b8a">
+    <rect x="56" y="361" width="18" height="28" rx="3" />
+    <rect x="78" y="361" width="18" height="28" rx="3" />
+    <rect x="170" y="361" width="18" height="28" rx="3" />
+    <rect x="192" y="361" width="18" height="28" rx="3" />
+  </g>
+  <g fill="#fdfcfa" stroke="#bf7034" stroke-width="2">
+    <rect x="101" y="362" width="16" height="26" rx="3" />
+    <rect x="123" y="362" width="16" height="26" rx="3" />
+    <rect x="215" y="362" width="16" height="26" rx="3" />
+    <rect x="237" y="362" width="16" height="26" rx="3" />
+  </g>
+
+  <!-- Row 4: the workload in one Region, a backup copy in another -->
+  <rect x="48" y="468" width="90" height="46" rx="6" fill="none" stroke="#26221c" stroke-width="2" />
+  <g fill="#3a6b8a">
+    <rect x="60" y="477" width="18" height="28" rx="3" />
+    <rect x="84" y="477" width="18" height="28" rx="3" />
+    <rect x="108" y="477" width="18" height="28" rx="3" />
+  </g>
+  <line x1="142" y1="491" x2="170" y2="491" stroke="#26221c" stroke-width="2" marker-end="url(#f03r-arrow)" />
+  <rect x="176" y="468" width="90" height="46" rx="6" fill="none" stroke="#26221c" stroke-width="2" />
+  <g fill="none" stroke="#3a6b8a" stroke-width="2" stroke-dasharray="4 3">
+    <rect x="189" y="478" width="16" height="26" rx="3" />
+    <rect x="213" y="478" width="16" height="26" rx="3" />
+    <rect x="237" y="478" width="16" height="26" rx="3" />
+  </g>
+
+  <!-- What each survives -->
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" fill="#26221c">
+    <text x="300" y="134">nothing</text>
+    <text x="300" y="238">a server, or a whole</text>
+    <text x="300" y="266">Availability Zone</text>
+    <text x="300" y="366">the same failures</text>
+    <text x="300" y="470">a lost Region, or</text>
+    <text x="300" y="498">deleted data</text>
+  </g>
+
+  <!-- What users notice -->
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" fill="#26221c">
+    <text x="560" y="122">an outage until</text>
+    <text x="560" y="150">it is fixed</text>
+    <text x="560" y="238">a short blip, or</text>
+    <text x="560" y="266">slower for a while</text>
+    <text x="560" y="366" fill="#2f7e63" font-weight="600">nothing</text>
+    <text x="560" y="470">an outage (RTO) and</text>
+    <text x="560" y="498">lost data (RPO)</text>
+  </g>
+
+  <!-- What it costs -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">
+    <text x="812" y="136">$</text>
+    <text x="812" y="252">$$</text>
+    <text x="812" y="368">$$$</text>
+    <text x="812" y="484">$ to $$$$</text>
+  </g>
+
+  <!-- Legend -->
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">
+    <rect x="48" y="548" width="28" height="18" rx="3" fill="none" stroke="#a99c81" stroke-width="2" stroke-dasharray="6 4" />
+    <text x="84" y="563">Availability Zone</text>
+    <rect x="262" y="548" width="28" height="18" rx="3" fill="none" stroke="#26221c" stroke-width="2" />
+    <text x="298" y="563">Region</text>
+    <rect x="384" y="546" width="13" height="20" rx="2" fill="#3a6b8a" />
+    <text x="406" y="563">server</text>
+    <rect x="489" y="547" width="12" height="18" rx="2" fill="#fdfcfa" stroke="#bf7034" stroke-width="2" />
+    <text x="510" y="563">spare, idle until needed</text>
+    <rect x="759" y="547" width="12" height="18" rx="2" fill="none" stroke="#3a6b8a" stroke-width="2" stroke-dasharray="4 3" />
+    <text x="780" y="563">backup copy</text>
+  </g>
+</svg>

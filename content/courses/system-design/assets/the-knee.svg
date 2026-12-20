@@ -1,0 +1,54 @@
+<svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A line chart of response time against load. The line stays flat and low as load grows, then bends sharply upward at a point labelled the knee, crossing a dashed latency budget line into an overload zone.">
+  <defs>
+    <marker id="k-ax" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+    <linearGradient id="k-curve" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="1000" y2="0">
+      <stop offset="0" stop-color="#2f7e63" />
+      <stop offset="0.5" stop-color="#6f8a4a" />
+      <stop offset="0.72" stop-color="#9a8638" />
+      <stop offset="0.88" stop-color="#b04e2c" />
+      <stop offset="1" stop-color="#9c3b27" />
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="720" fill="#f7f5ef" />
+  <rect x="28" y="28" width="1144" height="664" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <text x="70" y="86" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="28" letter-spacing="0.5" fill="#26221c">Systems do not slow down. They fall over.</text>
+  <text x="70" y="118" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#6e675b">response time as load climbs</text>
+
+  <!-- healthy headroom -->
+  <rect x="150" y="150" width="670" height="450" fill="#2f7e63" fill-opacity="0.05" />
+  <text x="172" y="182" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" letter-spacing="2" fill="#2f7e63">HEALTHY</text>
+
+  <!-- overload zone -->
+  <rect x="900" y="150" width="190" height="450" fill="#9c3b27" fill-opacity="0.08" />
+  <text x="995" y="182" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" letter-spacing="2" fill="#9c3b27">OVERLOAD</text>
+
+  <!-- axes -->
+  <line x1="150" y1="600" x2="1090" y2="600" stroke="#26221c" stroke-width="2" marker-end="url(#k-ax)" />
+  <line x1="150" y1="600" x2="150" y2="150" stroke="#26221c" stroke-width="2" marker-end="url(#k-ax)" />
+
+  <!-- latency budget -->
+  <line x1="150" y1="320" x2="1090" y2="320" stroke="#9c3b27" stroke-width="1.8" stroke-dasharray="6 7" opacity="0.7" />
+  <text x="1082" y="308" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#9c3b27">latency budget</text>
+
+  <!-- the curve -->
+  <path d="M160,556 C 430,549 620,542 720,520 C 775,508 800,500 820,476 C 855,440 885,388 910,332 C 928,294 952,210 980,156"
+        fill="none" stroke="url(#k-curve)" stroke-width="3.6" stroke-linecap="round" />
+
+  <!-- knee marker -->
+  <circle cx="820" cy="476" r="7" fill="#9a8638" />
+  <line x1="820" y1="476" x2="690" y2="402" stroke="#a99c81" stroke-width="1.4" />
+  <text x="684" y="392" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#26221c">the knee</text>
+  <text x="684" y="414" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" fill="#6e675b">a little more traffic,</text>
+  <text x="684" y="432" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" fill="#6e675b">a lot more latency</text>
+
+  <!-- budget crossing -->
+  <circle cx="916" cy="320" r="6" fill="#9c3b27" />
+
+  <!-- axis labels -->
+  <text x="620" y="652" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#6e675b">Load  (requests per second)</text>
+  <text x="98" y="378" text-anchor="middle" transform="rotate(-90 98 378)" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#6e675b">Response time</text>
+</svg>

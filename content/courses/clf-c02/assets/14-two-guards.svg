@@ -1,0 +1,70 @@
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three kinds of traffic meet two guards on the way to an app. A flood from thousands of machines is absorbed by Shield. A request hiding SQL injection passes Shield, because it is a single request, and WAF blocks it with an HTTP 403 response. A normal order from one customer passes both and reaches the app. WAF runs on CloudFront, Application Load Balancers, API Gateway and more.">
+  <defs>
+    <marker id="f14g-arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9c3b27" />
+    </marker>
+    <marker id="f14g-arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f7e63" />
+    </marker>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="480" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="448" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Title -->
+  <text x="40" y="56" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="3" fill="#26221c">TWO GUARDS AT THE FRONT DOOR</text>
+
+  <!-- Guard heads -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c" text-anchor="middle">
+    <text x="392" y="100">Shield</text>
+    <text x="612" y="100">WAF</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468" text-anchor="middle">
+    <text x="392" y="124">absorbs floods</text>
+    <text x="612" y="124">reads each request</text>
+  </g>
+
+  <!-- Guard walls -->
+  <g fill="#e6eef3" stroke="#3a6b8a" stroke-width="2">
+    <rect x="372" y="140" width="40" height="264" rx="6" />
+    <rect x="592" y="140" width="40" height="264" rx="6" />
+  </g>
+
+  <!-- The app -->
+  <rect x="770" y="140" width="150" height="264" rx="10" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c" text-anchor="middle">
+    <text x="845" y="266">Your</text>
+    <text x="845" y="292">app</text>
+  </g>
+
+  <!-- Sources -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18">
+    <text x="40" y="178" fill="#9c3b27">a flood</text>
+    <text x="40" y="268" fill="#9c3b27">' OR 1=1 --</text>
+    <text x="40" y="358" fill="#2f7e63">a normal order</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">
+    <text x="40" y="204">thousands of machines</text>
+    <text x="40" y="294">SQL injection</text>
+    <text x="40" y="384">one customer</text>
+  </g>
+
+  <!-- Row 1: the flood stops at Shield -->
+  <g stroke="#9c3b27" stroke-width="2.5" marker-end="url(#f14g-arrow-red)">
+    <line x1="250" y1="170" x2="368" y2="170" />
+    <line x1="250" y1="186" x2="368" y2="186" />
+    <line x1="250" y1="202" x2="368" y2="202" />
+  </g>
+  <text x="426" y="192" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#9c3b27">absorbed</text>
+
+  <!-- Row 2: the injection passes Shield, stops at WAF -->
+  <line x1="250" y1="276" x2="588" y2="276" stroke="#9c3b27" stroke-width="2.5" marker-end="url(#f14g-arrow-red)" />
+  <text x="646" y="282" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#9c3b27">blocked: 403</text>
+
+  <!-- Row 3: the order passes both -->
+  <line x1="250" y1="366" x2="766" y2="366" stroke="#2f7e63" stroke-width="2.5" marker-end="url(#f14g-arrow-green)" />
+
+  <!-- Where WAF runs -->
+  <text x="40" y="440" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">WAF runs on CloudFront, Application Load Balancers, API Gateway and more.</text>
+</svg>

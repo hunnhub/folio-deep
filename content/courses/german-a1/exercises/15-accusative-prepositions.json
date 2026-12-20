@@ -1,0 +1,840 @@
+{
+  "title": "Accusative Prepositions Practice",
+  "description": "Focused A1 practice for durch, für, gegen, ohne, and um with accusative articles and pronouns.",
+  "level": "A1",
+  "estimatedMinutes": 12,
+  "timeLimitMinutes": 10,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level grammar practice for fixed accusative prepositions in short everyday phrases. No exam or textbook questions were copied.",
+    "Scope is informed by the Council of Europe CEFR A1 global scale for familiar everyday expressions and very basic phrases."
+  ],
+  "glossary": [
+    { "term": "Akkusativ", "meaning": "accusative case" },
+    { "term": "Präposition", "meaning": "preposition; a small linking word such as for or without" },
+    { "term": "durch", "meaning": "through" },
+    { "term": "für", "meaning": "for" },
+    { "term": "gegen", "meaning": "against; about when used with time" },
+    { "term": "ohne", "meaning": "without" },
+    { "term": "um", "meaning": "around or at" },
+    { "term": "bis", "meaning": "until; as far as" },
+    { "term": "Geschenk", "meaning": "gift" },
+    { "term": "Ticket", "meaning": "ticket" },
+    { "term": "Brief", "meaning": "letter" },
+    { "term": "Kurs", "meaning": "course or class" },
+    { "term": "Vater", "meaning": "father" },
+    { "term": "Mutter", "meaning": "mother" },
+    { "term": "Bruder", "meaning": "brother" },
+    { "term": "Schwester", "meaning": "sister" },
+    { "term": "Freund", "meaning": "male friend" },
+    { "term": "Freundin", "meaning": "female friend" },
+    { "term": "Freunde", "meaning": "friends" },
+    { "term": "Lehrer", "meaning": "male teacher" },
+    { "term": "Lehrerin", "meaning": "female teacher" },
+    { "term": "Klasse", "meaning": "class" },
+    { "term": "Kind", "meaning": "child" },
+    { "term": "Kinder", "meaning": "children" },
+    { "term": "Park", "meaning": "park" },
+    { "term": "Tisch", "meaning": "table" },
+    { "term": "Stuhl", "meaning": "chair" },
+    { "term": "Tür", "meaning": "door" },
+    { "term": "Wand", "meaning": "wall" },
+    { "term": "Haus", "meaning": "house" },
+    { "term": "Stadt", "meaning": "city" },
+    { "term": "Schule", "meaning": "school" },
+    { "term": "Zimmer", "meaning": "room" },
+    { "term": "Schlüssel", "meaning": "key" },
+    { "term": "Stift", "meaning": "pen or pencil" },
+    { "term": "Buch", "meaning": "book" },
+    { "term": "Tasche", "meaning": "bag" },
+    { "term": "Ball", "meaning": "ball" },
+    { "term": "Hund", "meaning": "dog" },
+    { "term": "fliegt", "meaning": "flies" },
+    { "term": "sitzen", "meaning": "sit" },
+    { "term": "gehen", "meaning": "go" },
+    { "term": "kommt", "meaning": "comes" },
+    { "term": "beginnt", "meaning": "begins" },
+    { "term": "fährt", "meaning": "drives or goes by vehicle" }
+  ],
+  "questions": [
+    {
+      "id": "q01-fixed-group",
+      "type": "single-choice",
+      "skill": "Accusative preposition group",
+      "title": "Choose the group",
+      "context": "You are learning the common prepositions that always take the accusative.",
+      "prompt": "Which group belongs to this lesson?",
+      "options": [
+        {
+          "id": "a",
+          "text": "durch, für, gegen, ohne, um",
+          "feedback": "Correct. These prepositions always use the accusative."
+        },
+        {
+          "id": "b",
+          "text": "ich, du, er, sie, es",
+          "feedback": "These are subject pronouns, not prepositions."
+        },
+        {
+          "id": "c",
+          "text": "bin, bist, ist, sind, seid",
+          "feedback": "These are forms of sein, not prepositions."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The A1 accusative prepositions in this lesson are durch, für, gegen, ohne, and um."
+    },
+    {
+      "id": "q02-fuer-den-vater",
+      "type": "fill-blank",
+      "skill": "Preposition choice",
+      "title": "Choose the preposition",
+      "context": "The gift is for the father.",
+      "prompt": "Das Geschenk ist ___ den Vater.",
+      "placeholder": "Type für",
+      "acceptedAnswers": ["für", "fuer"],
+      "explanation": "Für means for. Vater is masculine, so the phrase is für den Vater."
+    },
+    {
+      "id": "q03-for-the-man",
+      "type": "single-choice",
+      "skill": "Masculine article after für",
+      "title": "Choose the article",
+      "context": "The phrase means for the man.",
+      "prompt": "Das ist für ___ Mann.",
+      "options": [
+        {
+          "id": "a",
+          "text": "der",
+          "feedback": "Der is nominative masculine. After für, use accusative den."
+        },
+        {
+          "id": "b",
+          "text": "den",
+          "feedback": "Correct. Für takes the accusative, and der Mann becomes den Mann."
+        },
+        {
+          "id": "c",
+          "text": "dem",
+          "feedback": "Dem is dative. Für does not take the dative."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "After für, masculine der changes to den: für den Mann."
+    },
+    {
+      "id": "q04-for-me",
+      "type": "fill-blank",
+      "skill": "Accusative pronoun",
+      "title": "Fill in the pronoun",
+      "context": "The ticket is for me.",
+      "prompt": "Das Ticket ist für ___.",
+      "placeholder": "Type mich",
+      "acceptedAnswers": ["mich"],
+      "explanation": "After für, use the accusative pronoun. Ich becomes mich."
+    },
+    {
+      "id": "q05-without-you",
+      "type": "single-choice",
+      "skill": "Accusative pronoun after ohne",
+      "title": "Choose the pronoun",
+      "context": "You mean without you, speaking to one familiar person.",
+      "prompt": "Ich komme ohne ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "du",
+          "feedback": "Du is the subject form. After ohne, use dich."
+        },
+        {
+          "id": "b",
+          "text": "dich",
+          "feedback": "Correct. Ohne takes an accusative pronoun."
+        },
+        {
+          "id": "c",
+          "text": "dir",
+          "feedback": "Dir is dative. Ohne takes the accusative."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Du becomes dich after accusative prepositions: ohne dich."
+    },
+    {
+      "id": "q06-match-meanings",
+      "type": "matching",
+      "skill": "Preposition meanings",
+      "title": "Match the meaning",
+      "context": "Match each German preposition to its simple English meaning.",
+      "prompt": "Choose the correct meaning.",
+      "pairs": [
+        {
+          "id": "fuer",
+          "left": "für",
+          "right": "for",
+          "explanation": "Für means for."
+        },
+        {
+          "id": "ohne",
+          "left": "ohne",
+          "right": "without",
+          "explanation": "Ohne means without."
+        },
+        {
+          "id": "durch",
+          "left": "durch",
+          "right": "through",
+          "explanation": "Durch means through."
+        },
+        {
+          "id": "um",
+          "left": "um",
+          "right": "around or at",
+          "explanation": "Um can mean around, and it is also used for clock time."
+        }
+      ],
+      "explanation": "These short meanings help you read the preposition before choosing the accusative form."
+    },
+    {
+      "id": "q07-through-park",
+      "type": "fill-blank",
+      "skill": "Masculine article after durch",
+      "title": "Fill in the article",
+      "context": "The park is masculine: der Park.",
+      "prompt": "Wir gehen durch ___ Park.",
+      "placeholder": "Type den",
+      "acceptedAnswers": ["den"],
+      "explanation": "Durch takes the accusative. Der Park becomes den Park."
+    },
+    {
+      "id": "q08-around-table",
+      "type": "single-choice",
+      "skill": "Masculine article after um",
+      "title": "Choose the article",
+      "context": "The table is masculine: der Tisch.",
+      "prompt": "Wir sitzen um ___ Tisch.",
+      "options": [
+        {
+          "id": "a",
+          "text": "der",
+          "feedback": "Der is nominative. After um, use den for a masculine noun."
+        },
+        {
+          "id": "b",
+          "text": "den",
+          "feedback": "Correct. Um takes the accusative, so der Tisch becomes den Tisch."
+        },
+        {
+          "id": "c",
+          "text": "dem",
+          "feedback": "Dem is dative. Um takes the accusative."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Um den Tisch means around the table."
+    },
+    {
+      "id": "q09-correct-phrases",
+      "type": "multi-choice",
+      "skill": "Phrase recognition",
+      "title": "Choose all correct phrases",
+      "context": "Select the phrases with correct accusative forms after the preposition.",
+      "prompt": "Which phrases are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "für den Bruder",
+          "feedback": "Correct. Bruder is masculine, so use den after für."
+        },
+        {
+          "id": "b",
+          "text": "ohne das Buch",
+          "feedback": "Correct. Buch is neuter, so das stays das."
+        },
+        {
+          "id": "c",
+          "text": "durch die Tür",
+          "feedback": "Correct. Tür is feminine, so die stays die."
+        },
+        {
+          "id": "d",
+          "text": "gegen der Tisch",
+          "feedback": "Tisch is masculine. After gegen, use gegen den Tisch."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "After accusative prepositions, masculine der changes to den. Feminine die and neuter das stay the same."
+    },
+    {
+      "id": "q10-match-pronouns",
+      "type": "matching",
+      "skill": "Accusative pronouns",
+      "title": "Match the pronoun form",
+      "context": "Match the subject form to the form used after für, ohne, durch, gegen, or um.",
+      "prompt": "Choose the accusative pronoun.",
+      "pairs": [
+        {
+          "id": "ich",
+          "left": "ich",
+          "right": "mich",
+          "explanation": "Ich becomes mich after these prepositions."
+        },
+        {
+          "id": "du",
+          "left": "du",
+          "right": "dich",
+          "explanation": "Du becomes dich after these prepositions."
+        },
+        {
+          "id": "er",
+          "left": "er",
+          "right": "ihn",
+          "explanation": "Er becomes ihn after these prepositions."
+        },
+        {
+          "id": "wir",
+          "left": "wir",
+          "right": "uns",
+          "explanation": "Wir becomes uns after these prepositions."
+        }
+      ],
+      "explanation": "Accusative prepositions need accusative pronouns."
+    },
+    {
+      "id": "q11-error-lehrer",
+      "type": "single-choice",
+      "skill": "Error correction",
+      "title": "Fix the phrase",
+      "context": "A learner writes: Das ist für der Lehrer.",
+      "prompt": "Which correction is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Das ist für den Lehrer.",
+          "feedback": "Correct. Lehrer is masculine, and für takes the accusative."
+        },
+        {
+          "id": "b",
+          "text": "Das ist für dem Lehrer.",
+          "feedback": "Dem is dative. Für takes the accusative."
+        },
+        {
+          "id": "c",
+          "text": "Das ist für die Lehrer.",
+          "feedback": "Die Lehrer means the teachers, plural. The original phrase has one teacher."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Der Lehrer becomes den Lehrer after für."
+    },
+    {
+      "id": "q12-time-with-um",
+      "type": "single-choice",
+      "skill": "Um with time",
+      "title": "Choose the time phrase",
+      "context": "The class starts at eight o'clock.",
+      "prompt": "Der Kurs beginnt ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "um acht Uhr",
+          "feedback": "Correct. Um is used for clock time, often without an article."
+        },
+        {
+          "id": "b",
+          "text": "um den acht Uhr",
+          "feedback": "Do not add den in this time phrase."
+        },
+        {
+          "id": "c",
+          "text": "ohne acht Uhr",
+          "feedback": "Ohne means without, not at a clock time."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Um acht Uhr means at eight o'clock."
+    },
+    {
+      "id": "q13-without-key",
+      "type": "fill-blank",
+      "skill": "Preposition choice",
+      "title": "Choose the preposition",
+      "context": "You come without the key.",
+      "prompt": "Ich komme ___ den Schlüssel.",
+      "placeholder": "Type ohne",
+      "acceptedAnswers": ["ohne"],
+      "explanation": "Ohne means without. Schlüssel is masculine, so the full phrase is ohne den Schlüssel."
+    },
+    {
+      "id": "q14-against-door",
+      "type": "single-choice",
+      "skill": "Feminine article after gegen",
+      "title": "Choose the article",
+      "context": "The door is feminine: die Tür.",
+      "prompt": "Der Ball fliegt gegen ___ Tür.",
+      "options": [
+        {
+          "id": "a",
+          "text": "die",
+          "feedback": "Correct. Tür is feminine, so die stays die after gegen."
+        },
+        {
+          "id": "b",
+          "text": "den",
+          "feedback": "Den is for masculine singular nouns. Tür is feminine."
+        },
+        {
+          "id": "c",
+          "text": "dem",
+          "feedback": "Dem is dative. Gegen takes the accusative."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Gegen takes the accusative, but feminine die stays die: gegen die Tür."
+    },
+    {
+      "id": "q15-for-us",
+      "type": "single-choice",
+      "skill": "Accusative pronoun",
+      "title": "Choose the pronoun",
+      "context": "The room is for us.",
+      "prompt": "Das Zimmer ist für ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "wir",
+          "feedback": "Wir is the subject form. After für, use uns."
+        },
+        {
+          "id": "b",
+          "text": "uns",
+          "feedback": "Correct. Wir becomes uns after für."
+        },
+        {
+          "id": "c",
+          "text": "euch",
+          "feedback": "Euch means you all, not us."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Für uns means for us."
+    },
+    {
+      "id": "q16-match-sentences",
+      "type": "matching",
+      "skill": "Meaning and phrase form",
+      "title": "Match English and German",
+      "context": "Match each English idea to the correct German phrase.",
+      "prompt": "Choose the correct German phrase.",
+      "pairs": [
+        {
+          "id": "for-my-father",
+          "left": "for my father",
+          "right": "für meinen Vater",
+          "explanation": "Vater is masculine, so use meinen after für."
+        },
+        {
+          "id": "without-the-book",
+          "left": "without the book",
+          "right": "ohne das Buch",
+          "explanation": "Buch is neuter, so das stays das."
+        },
+        {
+          "id": "through-the-city",
+          "left": "through the city",
+          "right": "durch die Stadt",
+          "explanation": "Stadt is feminine, so die stays die."
+        },
+        {
+          "id": "around-the-house",
+          "left": "around the house",
+          "right": "um das Haus",
+          "explanation": "Haus is neuter, so das stays das."
+        }
+      ],
+      "explanation": "The preposition chooses the accusative. Then the noun type chooses the article form."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh school, home, and family examples.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-for-mother",
+          "type": "fill-blank",
+          "skill": "Feminine article after für",
+          "title": "Fill in the article",
+          "context": "The mother is feminine: die Mutter.",
+          "prompt": "Das Foto ist für ___ Mutter.",
+          "placeholder": "Type die",
+          "acceptedAnswers": ["die"],
+          "explanation": "Für takes the accusative, and feminine die stays die."
+        },
+        {
+          "id": "v2-q02-without-dog",
+          "type": "single-choice",
+          "skill": "Masculine article after ohne",
+          "title": "Choose the phrase",
+          "context": "The dog is masculine: der Hund.",
+          "prompt": "Wir gehen ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "ohne der Hund",
+              "feedback": "Der Hund is nominative. After ohne, use den Hund."
+            },
+            {
+              "id": "b",
+              "text": "ohne den Hund",
+              "feedback": "Correct. Ohne takes the accusative."
+            },
+            {
+              "id": "c",
+              "text": "ohne dem Hund",
+              "feedback": "Dem is dative. Ohne takes the accusative."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Der Hund becomes den Hund after ohne."
+        },
+        {
+          "id": "v2-q03-for-you",
+          "type": "fill-blank",
+          "skill": "Accusative pronoun",
+          "title": "Fill in the pronoun",
+          "context": "The letter is for you, speaking to one familiar person.",
+          "prompt": "Der Brief ist für ___.",
+          "placeholder": "Type dich",
+          "acceptedAnswers": ["dich"],
+          "explanation": "After für, du becomes dich."
+        },
+        {
+          "id": "v2-q04-through-school",
+          "type": "single-choice",
+          "skill": "Feminine article after durch",
+          "title": "Choose the article",
+          "context": "The school is feminine: die Schule.",
+          "prompt": "Wir gehen durch ___ Schule.",
+          "options": [
+            {
+              "id": "a",
+              "text": "die",
+              "feedback": "Correct. Schule is feminine, so die stays die."
+            },
+            {
+              "id": "b",
+              "text": "den",
+              "feedback": "Den is masculine singular. Schule is feminine."
+            },
+            {
+              "id": "c",
+              "text": "dem",
+              "feedback": "Dem is dative. Durch takes the accusative."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Durch takes the accusative, and feminine die stays die."
+        },
+        {
+          "id": "v2-q05-around-house",
+          "type": "fill-blank",
+          "skill": "Neuter article after um",
+          "title": "Fill in the article",
+          "context": "The house is neuter: das Haus.",
+          "prompt": "Die Kinder laufen um ___ Haus.",
+          "placeholder": "Type das",
+          "acceptedAnswers": ["das"],
+          "explanation": "Um takes the accusative, and neuter das stays das."
+        },
+        {
+          "id": "v2-q06-correct-phrases",
+          "type": "multi-choice",
+          "skill": "Mixed phrase check",
+          "title": "Choose all correct phrases",
+          "context": "Select the correct accusative preposition phrases.",
+          "prompt": "Which phrases are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "für die Lehrerin",
+              "feedback": "Correct. Lehrerin is feminine."
+            },
+            {
+              "id": "b",
+              "text": "ohne einen Stift",
+              "feedback": "Correct. Stift is masculine, so ein becomes einen."
+            },
+            {
+              "id": "c",
+              "text": "um das Zimmer",
+              "feedback": "Correct. Zimmer is neuter."
+            },
+            {
+              "id": "d",
+              "text": "durch dem Park",
+              "feedback": "Park is masculine and durch takes accusative, so use durch den Park."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Für, ohne, um, and durch all take the accusative."
+        },
+        {
+          "id": "v2-q07-match-pronouns",
+          "type": "matching",
+          "skill": "Accusative pronouns",
+          "title": "Match the form",
+          "context": "Match the subject pronoun to the form used after ohne.",
+          "prompt": "Choose the accusative form.",
+          "pairs": [
+            {
+              "id": "ich",
+              "left": "ich",
+              "right": "mich",
+              "explanation": "Ich becomes mich."
+            },
+            {
+              "id": "du",
+              "left": "du",
+              "right": "dich",
+              "explanation": "Du becomes dich."
+            },
+            {
+              "id": "er",
+              "left": "er",
+              "right": "ihn",
+              "explanation": "Er becomes ihn."
+            },
+            {
+              "id": "ihr",
+              "left": "ihr",
+              "right": "euch",
+              "explanation": "Ihr becomes euch."
+            }
+          ],
+          "explanation": "Ohne takes accusative pronouns: mich, dich, ihn, euch."
+        },
+        {
+          "id": "v2-q08-error-table",
+          "type": "single-choice",
+          "skill": "Error correction",
+          "title": "Fix the sentence",
+          "context": "A learner writes: Wir sitzen um der Tisch.",
+          "prompt": "Which correction is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wir sitzen um den Tisch.",
+              "feedback": "Correct. Tisch is masculine and um takes the accusative."
+            },
+            {
+              "id": "b",
+              "text": "Wir sitzen um dem Tisch.",
+              "feedback": "Dem is dative. Um takes the accusative."
+            },
+            {
+              "id": "c",
+              "text": "Wir sitzen um die Tisch.",
+              "feedback": "Tisch is masculine, not feminine."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Der Tisch becomes den Tisch after um."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Different friend, object, and time examples.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-for-friend",
+          "type": "single-choice",
+          "skill": "Masculine article after für",
+          "title": "Choose the article",
+          "context": "The friend is masculine: der Freund.",
+          "prompt": "Das Geschenk ist für ___ Freund.",
+          "options": [
+            {
+              "id": "a",
+              "text": "der",
+              "feedback": "Der is nominative. After für, use den."
+            },
+            {
+              "id": "b",
+              "text": "den",
+              "feedback": "Correct. Für takes the accusative."
+            },
+            {
+              "id": "c",
+              "text": "dem",
+              "feedback": "Dem is dative. Für takes the accusative."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Der Freund becomes den Freund after für."
+        },
+        {
+          "id": "v3-q02-without-bag",
+          "type": "fill-blank",
+          "skill": "Feminine article after ohne",
+          "title": "Fill in the article",
+          "context": "The bag is feminine: die Tasche.",
+          "prompt": "Ich gehe ohne ___ Tasche.",
+          "placeholder": "Type die",
+          "acceptedAnswers": ["die"],
+          "explanation": "Ohne takes the accusative, and feminine die stays die."
+        },
+        {
+          "id": "v3-q03-against-wall",
+          "type": "single-choice",
+          "skill": "Feminine article after gegen",
+          "title": "Choose the phrase",
+          "context": "The wall is feminine: die Wand.",
+          "prompt": "Der Ball fliegt ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "gegen die Wand",
+              "feedback": "Correct. Wand is feminine, so die stays die."
+            },
+            {
+              "id": "b",
+              "text": "gegen den Wand",
+              "feedback": "Den is masculine singular. Wand is feminine."
+            },
+            {
+              "id": "c",
+              "text": "gegen der Wand",
+              "feedback": "Der is not the accusative feminine article here."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Gegen takes the accusative, and feminine die stays die."
+        },
+        {
+          "id": "v3-q04-through-city",
+          "type": "fill-blank",
+          "skill": "Feminine article after durch",
+          "title": "Fill in the article",
+          "context": "The city is feminine: die Stadt.",
+          "prompt": "Der Bus fährt durch ___ Stadt.",
+          "placeholder": "Type die",
+          "acceptedAnswers": ["die"],
+          "explanation": "Durch takes the accusative, and feminine die stays die."
+        },
+        {
+          "id": "v3-q05-for-him",
+          "type": "single-choice",
+          "skill": "Accusative pronoun",
+          "title": "Choose the pronoun",
+          "context": "The ticket is for him.",
+          "prompt": "Das Ticket ist für ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "er",
+              "feedback": "Er is the subject form. After für, use ihn."
+            },
+            {
+              "id": "b",
+              "text": "ihn",
+              "feedback": "Correct. Er becomes ihn after für."
+            },
+            {
+              "id": "c",
+              "text": "ihm",
+              "feedback": "Ihm is dative. Für takes the accusative."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Für ihn means for him."
+        },
+        {
+          "id": "v3-q06-time",
+          "type": "fill-blank",
+          "skill": "Um with clock time",
+          "title": "Fill in the preposition",
+          "context": "The course begins at ten o'clock.",
+          "prompt": "Der Kurs beginnt ___ zehn Uhr.",
+          "placeholder": "Type um",
+          "acceptedAnswers": ["um"],
+          "explanation": "Use um for clock time: um zehn Uhr."
+        },
+        {
+          "id": "v3-q07-match-meanings",
+          "type": "matching",
+          "skill": "Meaning and form",
+          "title": "Match the phrase",
+          "context": "Match each English phrase to the German phrase.",
+          "prompt": "Choose the correct phrase.",
+          "pairs": [
+            {
+              "id": "for-sister",
+              "left": "for the sister",
+              "right": "für die Schwester",
+              "explanation": "Schwester is feminine, so die stays die."
+            },
+            {
+              "id": "without-pen",
+              "left": "without a pen",
+              "right": "ohne einen Stift",
+              "explanation": "Stift is masculine, so ein becomes einen."
+            },
+            {
+              "id": "around-chair",
+              "left": "around the chair",
+              "right": "um den Stuhl",
+              "explanation": "Stuhl is masculine, so der becomes den."
+            },
+            {
+              "id": "through-room",
+              "left": "through the room",
+              "right": "durch das Zimmer",
+              "explanation": "Zimmer is neuter, so das stays das."
+            }
+          ],
+          "explanation": "Use the preposition first, then choose the accusative article for the noun."
+        },
+        {
+          "id": "v3-q08-correct-sentences",
+          "type": "multi-choice",
+          "skill": "Sentence check",
+          "title": "Choose all correct sentences",
+          "context": "Select all sentences with correct accusative preposition phrases.",
+          "prompt": "Which sentences are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ich komme ohne dich.",
+              "feedback": "Correct. Du becomes dich after ohne."
+            },
+            {
+              "id": "b",
+              "text": "Das ist für mich.",
+              "feedback": "Correct. Ich becomes mich after für."
+            },
+            {
+              "id": "c",
+              "text": "Wir gehen durch den Park.",
+              "feedback": "Correct. Park is masculine, so der becomes den."
+            },
+            {
+              "id": "d",
+              "text": "Der Brief ist für ich.",
+              "feedback": "After für, use mich, not ich."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Accusative prepositions use accusative articles and pronouns."
+        }
+      ]
+    }
+  ]
+}

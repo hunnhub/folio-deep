@@ -1,0 +1,410 @@
+{
+  "title": "Practice set: cloud economics",
+  "description": "Twelve exam-style questions on fixed and variable costs, the hidden costs of on premises, TCO, licensing, rightsizing, automation and economies of scale, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, Content Domain 1, task statement 1.4: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html",
+    "CLF-C02 in-scope services list (Migration Evaluator, AWS Compute Optimizer, AWS License Manager, AWS CloudFormation, AWS Auto Scaling, Amazon RDS, AWS Backup): https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "Overview of Amazon Web Services whitepaper, Six advantages of cloud computing: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+    "AWS, What is the difference between cloud and on premises (upfront hardware, licenses and facilities; power, cooling and staffing): https://aws.amazon.com/what-is/cloud-vs-on-premises/",
+    "AWS Right Sizing page (definition, an ongoing process, Cost Explorer and Compute Optimizer recommendations): https://aws.amazon.com/aws-cost-management/aws-cost-optimization/right-sizing/",
+    "AWS Compute Optimizer product page (over-provisioned and under-provisioned resources): https://aws.amazon.com/compute-optimizer/",
+    "AWS Microsoft licensing page (license included with Amazon EC2 and Amazon RDS, bring your own license, Dedicated Hosts, AWS License Manager): https://aws.amazon.com/windows/resources/licensing/",
+    "Migration Evaluator product page (data-driven business case, BYOL and license-included cost comparison, over-provisioned servers): https://aws.amazon.com/migration-evaluator/",
+    "AWS Prescriptive Guidance, Migration Evaluator (pricing model: no charge; on-premises TCO covers servers, storage, licenses, rack, power and real estate): https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-tools/business-case-migration-evaluator.html",
+    "How AWS Pricing Works whitepaper, AWS Pricing/TCO Tools: https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/aws-pricingtco-tools.html"
+  ],
+  "questions": [
+    {
+      "id": "q01-capex-to-opex",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "From CapEx to OpEx",
+      "prompt": "A company's chief financial officer says that moving to AWS will shift IT spending from capital expenditure to operating expenditure. What does this mean for the company?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Instead of buying hardware up front, it pays for IT resources as an ongoing cost while it uses them.",
+          "feedback": "Correct. Capital expenditure buys assets such as servers before they are used. On AWS that purchase becomes an operating expense paid as you go."
+        },
+        {
+          "id": "b",
+          "text": "It pays AWS one large fee up front and nothing after that.",
+          "feedback": "One large payment up front is what a capital purchase looks like. On AWS you pay month by month for what you used."
+        },
+        {
+          "id": "c",
+          "text": "Its IT costs become the same fixed amount every month.",
+          "feedback": "Operating expense on AWS is variable: it follows usage. A fixed monthly cost is the pattern of an owned data center."
+        },
+        {
+          "id": "d",
+          "text": "It buys its servers from AWS and depreciates them over several years.",
+          "feedback": "Buying servers and depreciating them is capital expenditure, the very thing the move replaces."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "CapEx is money spent up front on assets you own; OpEx is the cost of running day to day. AWS's pay-as-you-go pricing replaces the hardware purchase with an operating expense that follows use."
+    },
+    {
+      "id": "q02-seasonal-demand",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "Busy three months a year",
+      "prompt": "A tax-preparation company's application is busy for three months each year and nearly idle for the other nine. The company owns enough servers for the busy season. Which change is MOST cost-effective?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buy newer, faster servers sized for the busy season.",
+          "feedback": "This is still a capital purchase sized for the peak, and the servers would sit idle for nine months a year."
+        },
+        {
+          "id": "b",
+          "text": "Commit to three years of AWS capacity sized for the busy season.",
+          "feedback": "A commitment sized for the peak keeps paying for it during the nine quiet months. Commitments suit steady use, not seasonal spikes."
+        },
+        {
+          "id": "c",
+          "text": "Run the application on AWS and pay only for the capacity it uses each month.",
+          "feedback": "Correct. A variable cost follows the season: high for three months, low for nine, with nothing paid for idle servers."
+        },
+        {
+          "id": "d",
+          "text": "Move the owned servers to a cheaper colocation facility.",
+          "feedback": "Cheaper space trims one hidden cost, but the company still owns and pays for peak capacity all year."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Seasonal demand is where variable cost wins most clearly. On premises you pay for the peak all year; on AWS the bill follows the season."
+    },
+    {
+      "id": "q03-data-center-side",
+      "type": "multi-choice",
+      "skill": "Task 1.4",
+      "title": "Which side of the comparison",
+      "prompt": "A company is building a total cost of ownership (TCO) comparison between its own data center and AWS. Which costs belong on the data center side of the comparison? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EC2 hourly charges",
+          "feedback": "This is a cost of running on AWS, so it belongs on the AWS side."
+        },
+        {
+          "id": "b",
+          "text": "Rent and electricity for the server room",
+          "feedback": "Correct. Space and power are costs of running your own data center, and they are easy to forget because they never appear on a server quote."
+        },
+        {
+          "id": "c",
+          "text": "Charges for data transferred out of AWS to the internet",
+          "feedback": "Data transfer out is an AWS charge, so it belongs on the AWS side."
+        },
+        {
+          "id": "d",
+          "text": "Replacing servers when they reach the end of their life",
+          "feedback": "Correct. Owned hardware has to be refreshed every few years, and a five-year TCO must include that purchase."
+        },
+        {
+          "id": "e",
+          "text": "Fees for an AWS Support plan",
+          "feedback": "A Support plan is something you buy from AWS, so it belongs on the AWS side."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "The data center side of a TCO comparison holds everything it takes to own and run servers: hardware and its refresh, space, power, cooling, network gear, licenses, repairs and staff. AWS charges go on the other side."
+    },
+    {
+      "id": "q04-name-the-comparison",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "Every cost, five years",
+      "prompt": "Before deciding on a migration, a CIO wants to compare every cost of owning and running the company's data center over five years, including hardware, facilities, licenses and staff, with the cost of running the same workloads on AWS. What is this kind of comparison called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rightsizing",
+          "feedback": "Rightsizing matches one resource's size to its workload. It does not compare the full cost of two environments."
+        },
+        {
+          "id": "b",
+          "text": "Economies of scale",
+          "feedback": "Economies of scale explains why AWS's prices are low. It is a reason for the result, not the comparison itself."
+        },
+        {
+          "id": "c",
+          "text": "The AWS shared responsibility model",
+          "feedback": "The shared responsibility model divides security duties between AWS and the customer. It says nothing about costs."
+        },
+        {
+          "id": "d",
+          "text": "A total cost of ownership (TCO) analysis",
+          "feedback": "Correct. TCO counts every cost of owning and running something over its life, not only its purchase price, and compares it with the alternative."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "A TCO analysis puts every on-premises cost, visible or hidden, next to the full cost of the same work on AWS, including the move."
+    },
+    {
+      "id": "q05-business-case",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "A business case from real servers",
+      "prompt": "A company wants help building a data-driven business case for moving its 400 on-premises servers to AWS. The business case must reflect how busy the servers really are and compare the cost of reusing the company's existing licenses. Which AWS service should the company use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Compute Optimizer",
+          "feedback": "Compute Optimizer recommends sizes for resources already running on AWS. It does not build a business case for servers still on premises."
+        },
+        {
+          "id": "b",
+          "text": "Migration Evaluator",
+          "feedback": "Correct. Migration Evaluator inventories on-premises servers and their utilization, then produces a business case comparing today's costs with AWS, including BYOL and license-included options, at no charge."
+        },
+        {
+          "id": "c",
+          "text": "AWS Budgets",
+          "feedback": "Budgets alerts you when AWS spending crosses a threshold you set. It watches an existing AWS bill and builds no comparison."
+        },
+        {
+          "id": "d",
+          "text": "AWS License Manager",
+          "feedback": "License Manager tracks how many licenses are in use against how many you own. It does not model the cost of a migration."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Migration Evaluator is AWS's no-charge service for a data-driven migration business case: on-premises inventory and utilization in, a cost comparison with AWS out."
+    },
+    {
+      "id": "q06-short-project",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "No licenses to bring",
+      "prompt": "A startup with no existing Microsoft licenses will run a Windows Server application on Amazon EC2 for a four-month project. It does not want to buy licenses or keep track of them. Which licensing option fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bring your own license (BYOL)",
+          "feedback": "BYOL reuses licenses the company already owns. The startup has none to bring."
+        },
+        {
+          "id": "b",
+          "text": "Buy Windows Server licenses before the project starts",
+          "feedback": "That is an upfront purchase for a four-month project, and the startup would have to track the licenses itself."
+        },
+        {
+          "id": "c",
+          "text": "License-included Amazon EC2 instances",
+          "feedback": "Correct. The license cost is part of the hourly price, there is nothing to buy or track, and the charge ends when the instances stop."
+        },
+        {
+          "id": "d",
+          "text": "BYOL on an Amazon EC2 Dedicated Host",
+          "feedback": "A Dedicated Host is for licenses that must run on a server reserved for you. The startup owns no licenses, and a whole dedicated server costs more."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "No licenses owned, a short project, and no wish to manage licenses all point to license included: the license is rented inside the hourly price."
+    },
+    {
+      "id": "q07-license-limits",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "Staying within the license count",
+      "prompt": "A company uses bring your own license (BYOL) for SQL Server on Amazon EC2. Its auditors require that the company never runs more copies than it has licenses for. Which AWS service helps the company track and enforce this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS License Manager",
+          "feedback": "Correct. License Manager tracks license use against the number the company owns, and can block launches that would exceed the limit."
+        },
+        {
+          "id": "b",
+          "text": "AWS Artifact",
+          "feedback": "Artifact provides AWS's own compliance reports and agreements. It does not count the company's software licenses."
+        },
+        {
+          "id": "c",
+          "text": "AWS Compute Optimizer",
+          "feedback": "Compute Optimizer recommends instance sizes from utilization. It does not track license counts."
+        },
+        {
+          "id": "d",
+          "text": "AWS CloudTrail",
+          "feedback": "CloudTrail records who called which AWS API. It does not compare license use with what the company owns."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "BYOL comes with the duty to stay within the vendor's terms. AWS License Manager tracks license use against entitlements and can enforce the limit."
+    },
+    {
+      "id": "q08-copied-sizes",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "Sizes copied from the data center",
+      "prompt": "A company moved its servers to Amazon EC2 and gave each instance the same size as the physical server it replaced. A month later, most instances have never used more than 20% of their CPU. What is the MOST cost-effective next step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buy commitment discounts for the current instance sizes.",
+          "feedback": "A discount on oversized instances locks the waste in for years. Rightsize first, then commit."
+        },
+        {
+          "id": "b",
+          "text": "Add Auto Scaling groups so more instances start at busy times.",
+          "feedback": "Auto Scaling changes how many instances run. These instances are each too big for their work, so more of them would not help."
+        },
+        {
+          "id": "c",
+          "text": "Move the workloads back to the data center.",
+          "feedback": "The servers there were just as oversized, and the company would pay again for power, space and hardware."
+        },
+        {
+          "id": "d",
+          "text": "Rightsize the instances to smaller sizes that match their actual use.",
+          "feedback": "Correct. Smaller sizes that still cover each instance's busiest hour cut the bill, and on AWS the change takes minutes."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Servers copied size for size from a data center are usually oversized, because they were bought for the peak. Rightsizing after a move is one of the quickest savings."
+    },
+    {
+      "id": "q09-size-recommendations",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "Who recommends the size",
+      "prompt": "An operations team wants an AWS service that analyzes the past utilization of its Amazon EC2 instances and recommends which ones should be smaller or larger. Which service meets this requirement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS CloudTrail",
+          "feedback": "CloudTrail records API activity: who did what, and when. It does not analyze utilization."
+        },
+        {
+          "id": "b",
+          "text": "AWS Compute Optimizer",
+          "feedback": "Correct. Compute Optimizer studies how resources are actually used and marks each as over-provisioned, under-provisioned or optimized, with recommended sizes."
+        },
+        {
+          "id": "c",
+          "text": "AWS Config",
+          "feedback": "Config records how resources are configured and how that changes. It does not recommend instance sizes."
+        },
+        {
+          "id": "d",
+          "text": "AWS CloudFormation",
+          "feedback": "CloudFormation builds resources from templates. It does not analyze how busy they are."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Rightsizing recommendations from real utilization data come from AWS Compute Optimizer (AWS Cost Explorer offers similar ones)."
+    },
+    {
+      "id": "q10-database-chores",
+      "type": "multi-choice",
+      "skill": "Task 1.4",
+      "title": "Less work for the administrators",
+      "prompt": "A company runs its own database software on Amazon EC2 instances. Its two administrators spend most of their week patching the database and taking backups by hand. Which changes would reduce this operational work? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the database to a larger Amazon EC2 instance.",
+          "feedback": "A larger instance adds capacity, but the patching and backups still have to be done by hand."
+        },
+        {
+          "id": "b",
+          "text": "Buy commitment discounts for the database instances.",
+          "feedback": "A discount lowers the compute price. It does not save the administrators any time."
+        },
+        {
+          "id": "c",
+          "text": "Move the database to Amazon RDS, where AWS patches the database software and takes backups.",
+          "feedback": "Correct. Amazon RDS is a managed service: AWS runs these routine operations, so staff hours go to other work."
+        },
+        {
+          "id": "d",
+          "text": "Switch to license-included instances.",
+          "feedback": "This changes how the software license is paid for. It does not remove any patching or backup work."
+        },
+        {
+          "id": "e",
+          "text": "Schedule and automate the backups with AWS Backup.",
+          "feedback": "Correct. Automating backups on a schedule replaces manual work, and with it the staff time and the risk of a forgotten backup."
+        }
+      ],
+      "correctOptionIds": [
+        "c",
+        "e"
+      ],
+      "explanation": "Managed services and automation both shrink the staff line of the bill: AWS or a schedule does the routine work that people used to do by hand."
+    },
+    {
+      "id": "q11-fixed-costs",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "Half the demand, same bill",
+      "prompt": "Demand for a company's application falls by half for a whole year, and the application still runs in the company's own data center. What happens to most of the company's infrastructure costs that year?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They fall by half, because the servers do half the work.",
+          "feedback": "Idle servers still have to be powered, cooled, housed and looked after. The work halves; the costs do not."
+        },
+        {
+          "id": "b",
+          "text": "They stay about the same, because hardware, space, power and staff are mostly fixed costs.",
+          "feedback": "Correct. A data center costs nearly the same whether its servers are busy or idle. That is the fixed expense the cloud trades for variable expense."
+        },
+        {
+          "id": "c",
+          "text": "They fall to zero, because idle servers are not billed.",
+          "feedback": "That is closer to the AWS pattern, where stopped resources stop their usage charges. Owned servers are already paid for, and their running costs continue."
+        },
+        {
+          "id": "d",
+          "text": "They rise, because the company must buy more servers.",
+          "feedback": "Demand fell, so no new servers are needed. The problem is paying for the ones that now sit idle."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "On premises most costs are fixed, so they barely move when demand changes. On AWS a variable bill would have fallen with the demand."
+    },
+    {
+      "id": "q12-why-cheaper",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "Why AWS pays less per server",
+      "prompt": "A small company runs one server room. Its IT manager asks how AWS can charge less for compute, with power, cooling and buildings included, than the company pays to run its own servers. Which concept explains this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rightsizing",
+          "feedback": "Rightsizing lowers your bill by using smaller resources. It does not explain why each unit costs AWS less."
+        },
+        {
+          "id": "b",
+          "text": "Trade fixed expense for variable expense",
+          "feedback": "This is about when and how you pay, per use instead of up front. It does not explain AWS's lower unit costs."
+        },
+        {
+          "id": "c",
+          "text": "Bring your own license (BYOL)",
+          "feedback": "BYOL is about reusing software licenses. It has nothing to do with the cost of power or buildings."
+        },
+        {
+          "id": "d",
+          "text": "Benefit from massive economies of scale",
+          "feedback": "Correct. AWS buys hardware, power and buildings for hundreds of thousands of customers, which lowers its cost per unit and so its prices."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Economies of scale explain how much each unit costs: AWS's size lowers its costs and its prices. Variable expense explains when and how you pay."
+    }
+  ]
+}

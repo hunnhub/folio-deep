@@ -1,0 +1,86 @@
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A decision path for choosing a tool, asked in order. A one-off task, such as exploring, checking or a single change: use the console. Something your application does while it runs: use an SDK. Infrastructure that must come out identical every time: use a CloudFormation template, built as a stack. Anything else you repeat, such as reports and routine checks: script it with the AWS CLI. A note at the bottom: if you only need a web application running, AWS Elastic Beanstalk runs your code with no infrastructure to manage.">
+  <defs>
+    <marker id="f09d-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7c7468" />
+    </marker>
+    <marker id="f09d-arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2f7e63" />
+    </marker>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="600" fill="#f7f5ef" />
+  <rect x="20" y="20" width="920" height="560" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="56" y="70" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="24" letter-spacing="3" fill="#26221c">ONCE, OR AGAIN AND AGAIN?</text>
+  <text x="56" y="102" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">Ask in order. The first yes picks the tool.</text>
+
+  <!-- Question boxes -->
+  <g fill="#fdfcfa" stroke="#d3c8b4" stroke-width="2">
+    <rect x="56" y="124" width="430" height="76" rx="9" />
+    <rect x="56" y="230" width="430" height="76" rx="9" />
+    <rect x="56" y="336" width="430" height="76" rx="9" />
+    <rect x="56" y="442" width="430" height="76" rx="9" stroke-dasharray="6 5" />
+  </g>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">
+    <text x="76" y="156">A one-off task?</text>
+    <text x="76" y="262">Done by your application?</text>
+    <text x="76" y="368">Infrastructure, same each time?</text>
+    <text x="76" y="474">Anything else you repeat</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">
+    <text x="76" y="186">exploring, checking, one change</text>
+    <text x="76" y="292">while it runs, for its users</text>
+    <text x="76" y="398">environments, Regions, reviews</text>
+    <text x="76" y="504">reports, checks, routine changes</text>
+  </g>
+
+  <!-- No: down to the next question -->
+  <g stroke="#7c7468" stroke-width="2" fill="none" marker-end="url(#f09d-arrow)">
+    <path d="M110 200 L110 222" />
+    <path d="M110 306 L110 328" />
+    <path d="M110 412 L110 434" />
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">
+    <text x="122" y="220">no</text>
+    <text x="122" y="326">no</text>
+    <text x="122" y="432">no</text>
+  </g>
+
+  <!-- Yes: across to the tool -->
+  <g stroke="#2f7e63" stroke-width="2" fill="none" marker-end="url(#f09d-arrow-green)">
+    <path d="M486 162 L586 162" />
+    <path d="M486 268 L586 268" />
+    <path d="M486 374 L586 374" />
+  </g>
+  <path d="M486 480 L586 480" stroke="#7c7468" stroke-width="2" fill="none" marker-end="url(#f09d-arrow)" />
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#2f7e63" text-anchor="middle">
+    <text x="536" y="152">yes</text>
+    <text x="536" y="258">yes</text>
+    <text x="536" y="364">yes</text>
+  </g>
+
+  <!-- Tool boxes -->
+  <g fill="#fdfcfa" stroke-width="2">
+    <rect x="594" y="124" width="310" height="76" rx="9" stroke="#3a6b8a" />
+    <rect x="594" y="230" width="310" height="76" rx="9" stroke="#3a6b8a" />
+    <rect x="594" y="336" width="310" height="76" rx="9" stroke="#9c3b27" stroke-width="2.5" />
+    <rect x="594" y="442" width="310" height="76" rx="9" stroke="#3a6b8a" />
+  </g>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" letter-spacing="1">
+    <text x="614" y="156" fill="#345f7a">CONSOLE</text>
+    <text x="614" y="262" fill="#345f7a">SDK</text>
+    <text x="614" y="368" fill="#9c3b27">CLOUDFORMATION</text>
+    <text x="614" y="474" fill="#345f7a">AWS CLI SCRIPT</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">
+    <text x="614" y="186">visual, no code to write</text>
+    <text x="614" y="292">calls in the app's own code</text>
+    <text x="614" y="398">a versioned template, a stack</text>
+    <text x="614" y="504">commands a schedule can rerun</text>
+  </g>
+
+  <!-- The shortcut for web apps -->
+  <text x="56" y="558" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">Only need a web app running? AWS Elastic Beanstalk runs your code, servers handled for you.</text>
+</svg>

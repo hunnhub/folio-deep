@@ -1,0 +1,913 @@
+{
+  "title": "Alphabet and Spelling Practice",
+  "description": "A focused A1 exercise for German letter names, spelling names and cities, umlauts, repair phrases, and email symbols.",
+  "level": "A1",
+  "estimatedMinutes": 12,
+  "timeLimitMinutes": 10,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level practice for alphabet recognition, spelling personal details, asking for repetition, and reading simple email/address spelling.",
+    "Scope is informed by Goethe-Institut A1 Start Deutsch 1 information: A1 checks simple personal communication, introductions, and basic questions; the official test description includes spelling difficult words, asking for spelling, asking for repetition, and asking someone to speak more slowly.",
+    "No exam or textbook questions were copied."
+  ],
+  "glossary": [
+    { "term": "Alphabet", "meaning": "alphabet" },
+    { "term": "Buchstabe", "meaning": "letter of the alphabet" },
+    { "term": "buchstabieren", "meaning": "to spell" },
+    { "term": "Ich buchstabiere", "meaning": "I spell; I will spell it" },
+    { "term": "Wie schreibt man das?", "meaning": "How do you write/spell that?" },
+    { "term": "Buchstabieren Sie bitte", "meaning": "Please spell it, formal" },
+    { "term": "Kannst du das bitte buchstabieren?", "meaning": "Can you spell that, please? familiar" },
+    { "term": "Name", "meaning": "name" },
+    { "term": "Vorname", "meaning": "first name" },
+    { "term": "Familienname", "meaning": "family name; surname" },
+    { "term": "Stadt", "meaning": "city" },
+    { "term": "Straße", "meaning": "street" },
+    { "term": "E-Mail-Adresse", "meaning": "email address" },
+    { "term": "Umlaut", "meaning": "the mark on ä, ö, or ü" },
+    { "term": "Eszett", "meaning": "the letter ß" },
+    { "term": "scharfes S", "meaning": "another name for ß" },
+    { "term": "Punkt", "meaning": "dot; period" },
+    { "term": "Bindestrich", "meaning": "hyphen" },
+    { "term": "Unterstrich", "meaning": "underscore" },
+    { "term": "at", "meaning": "at sign in an email address" },
+    { "term": "Wie bitte?", "meaning": "Pardon? Sorry?" },
+    { "term": "Noch einmal bitte", "meaning": "One more time, please" },
+    { "term": "Langsam bitte", "meaning": "Slowly, please" },
+    { "term": "langsam", "meaning": "slow; slowly" },
+    { "term": "Meyer", "meaning": "a family name" },
+    { "term": "Müller", "meaning": "a family name with ü" },
+    { "term": "Schmidt", "meaning": "a family name" },
+    { "term": "Schneider", "meaning": "a family name" },
+    { "term": "Köln", "meaning": "Cologne" },
+    { "term": "München", "meaning": "Munich" },
+    { "term": "Leipzig", "meaning": "Leipzig" },
+    { "term": "Beispiel", "meaning": "example" }
+  ],
+  "questions": [
+    {
+      "id": "q01-match-basic-letter-names",
+      "type": "matching",
+      "skill": "Letter names",
+      "title": "Match common letter names",
+      "context": "Match the German letter to the rough English helper for its letter name.",
+      "prompt": "Choose the matching letter name.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "A",
+          "right": "ah",
+          "explanation": "German A is called ah."
+        },
+        {
+          "id": "b",
+          "left": "B",
+          "right": "beh",
+          "explanation": "German B is called beh, not English bee."
+        },
+        {
+          "id": "e",
+          "left": "E",
+          "right": "eh",
+          "explanation": "German E sounds like eh."
+        },
+        {
+          "id": "i",
+          "left": "I",
+          "right": "ee",
+          "explanation": "German I sounds like English ee."
+        }
+      ],
+      "explanation": "These four letter names are especially useful because E and I can confuse English speakers."
+    },
+    {
+      "id": "q02-j-letter-name",
+      "type": "single-choice",
+      "skill": "Letter names",
+      "title": "Recognize J",
+      "context": "In German spelling, the letter J is called yot.",
+      "prompt": "Which letter is yot?",
+      "options": [
+        {
+          "id": "a",
+          "text": "J",
+          "feedback": "Correct. German J is called yot."
+        },
+        {
+          "id": "b",
+          "text": "Y",
+          "feedback": "Y is called Ypsilon, not yot."
+        },
+        {
+          "id": "c",
+          "text": "G",
+          "feedback": "G is called geh."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "German J is called yot. This is important in names and email addresses."
+    },
+    {
+      "id": "q03-spell-lina",
+      "type": "single-choice",
+      "skill": "Name spelling",
+      "title": "Spell a first name",
+      "context": "You want to spell the name Lina.",
+      "prompt": "Which spelling is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L-I-N-A",
+          "feedback": "Correct. Lina is L-I-N-A."
+        },
+        {
+          "id": "b",
+          "text": "L-E-N-A",
+          "feedback": "This spells Lena, not Lina."
+        },
+        {
+          "id": "c",
+          "text": "L-Y-N-A",
+          "feedback": "This changes i to y."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The name Lina uses the letter I: L-I-N-A."
+    },
+    {
+      "id": "q04-ich-buchstabiere",
+      "type": "fill-blank",
+      "skill": "Spelling phrase",
+      "title": "Say I will spell it",
+      "context": "You want to say: I will spell it: A-L-I.",
+      "prompt": "Ich ___: A-L-I.",
+      "placeholder": "Type buchstabiere",
+      "acceptedAnswers": ["buchstabiere"],
+      "explanation": "Ich buchstabiere means I spell or I will spell it."
+    },
+    {
+      "id": "q05-formal-spelling-request",
+      "type": "single-choice",
+      "skill": "Spelling request",
+      "title": "Ask politely for spelling",
+      "context": "You are speaking formally and want someone to spell a name.",
+      "prompt": "Which phrase fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buchstabieren Sie bitte.",
+          "feedback": "Correct. This is a polite/formal request to spell something."
+        },
+        {
+          "id": "b",
+          "text": "Wie geht es Ihnen?",
+          "feedback": "This asks How are you?, not Please spell it."
+        },
+        {
+          "id": "c",
+          "text": "Ich komme aus Berlin.",
+          "feedback": "This says where you come from. It does not ask for spelling."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Use Buchstabieren Sie bitte when you want a formal/polite spelling request."
+    },
+    {
+      "id": "q06-match-special-letters",
+      "type": "matching",
+      "skill": "Special letters",
+      "title": "Match special German letters",
+      "context": "Match the special letter to a useful spelling name or keyboard replacement.",
+      "prompt": "Choose the correct match.",
+      "pairs": [
+        {
+          "id": "ae",
+          "left": "ä",
+          "right": "A-Umlaut / ae",
+          "explanation": "ä can be described as A-Umlaut and can become ae if needed."
+        },
+        {
+          "id": "oe",
+          "left": "ö",
+          "right": "O-Umlaut / oe",
+          "explanation": "ö can be described as O-Umlaut and can become oe if needed."
+        },
+        {
+          "id": "ue",
+          "left": "ü",
+          "right": "U-Umlaut / ue",
+          "explanation": "ü can be described as U-Umlaut and can become ue if needed."
+        },
+        {
+          "id": "ss",
+          "left": "ß",
+          "right": "Eszett / ss",
+          "explanation": "ß is called Eszett or scharfes S and can become ss if needed."
+        }
+      ],
+      "explanation": "The useful keyboard replacements are ä = ae, ö = oe, ü = ue, and ß = ss."
+    },
+    {
+      "id": "q07-mueller-keyboard",
+      "type": "single-choice",
+      "skill": "Keyboard alternatives",
+      "title": "Write ü without the special key",
+      "context": "A form does not allow the letter ü.",
+      "prompt": "Which spelling can replace Müller?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mueller",
+          "feedback": "Correct. ü can become ue when the special letter is not available."
+        },
+        {
+          "id": "b",
+          "text": "Muller",
+          "feedback": "This drops the umlaut. Use ue as the replacement."
+        },
+        {
+          "id": "c",
+          "text": "Moller",
+          "feedback": "This changes the vowel to o."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Müller can be written Mueller when ü is not available."
+    },
+    {
+      "id": "q08-repeat-phrase",
+      "type": "fill-blank",
+      "skill": "Repair phrase",
+      "title": "Ask for repetition",
+      "context": "You want to say: One more time, please.",
+      "prompt": "Noch ___ bitte.",
+      "placeholder": "Type einmal",
+      "acceptedAnswers": ["einmal"],
+      "explanation": "Noch einmal bitte means One more time, please."
+    },
+    {
+      "id": "q09-email-dot",
+      "type": "single-choice",
+      "skill": "Email symbols",
+      "title": "Understand Punkt",
+      "context": "You hear an email address: lina Punkt meyer at beispiel Punkt D-E.",
+      "prompt": "What does Punkt mean in an email address?",
+      "options": [
+        {
+          "id": "a",
+          "text": "dot",
+          "feedback": "Correct. Punkt means dot or period."
+        },
+        {
+          "id": "b",
+          "text": "hyphen",
+          "feedback": "Hyphen is Bindestrich."
+        },
+        {
+          "id": "c",
+          "text": "underscore",
+          "feedback": "Underscore is Unterstrich."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Punkt is the word for dot in email addresses and web addresses."
+    },
+    {
+      "id": "q10-match-email-symbols",
+      "type": "matching",
+      "skill": "Email symbols",
+      "title": "Match email symbols",
+      "context": "Match each symbol with the word used when reading an email address.",
+      "prompt": "Choose the correct German word.",
+      "pairs": [
+        {
+          "id": "at",
+          "left": "@",
+          "right": "at",
+          "explanation": "@ is often read as at in email addresses."
+        },
+        {
+          "id": "punkt",
+          "left": ".",
+          "right": "Punkt",
+          "explanation": "Punkt means dot."
+        },
+        {
+          "id": "bindestrich",
+          "left": "-",
+          "right": "Bindestrich",
+          "explanation": "Bindestrich means hyphen."
+        },
+        {
+          "id": "unterstrich",
+          "left": "_",
+          "right": "Unterstrich",
+          "explanation": "Unterstrich means underscore."
+        }
+      ],
+      "explanation": "These four symbols are enough for many beginner email spelling situations."
+    },
+    {
+      "id": "q11-read-email-part",
+      "type": "single-choice",
+      "skill": "Email spelling",
+      "title": "Read an email part",
+      "context": "Email part: anna-schmidt",
+      "prompt": "How do you read the symbol between anna and schmidt?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bindestrich",
+          "feedback": "Correct. The symbol - is Bindestrich."
+        },
+        {
+          "id": "b",
+          "text": "Punkt",
+          "feedback": "Punkt is the dot symbol, not the hyphen."
+        },
+        {
+          "id": "c",
+          "text": "Unterstrich",
+          "feedback": "Unterstrich is the underscore symbol."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The hyphen in anna-schmidt is read as Bindestrich."
+    },
+    {
+      "id": "q12-repair-phrases",
+      "type": "multi-choice",
+      "skill": "Repair phrases",
+      "title": "Choose useful repair phrases",
+      "context": "You did not understand the spelling.",
+      "prompt": "Which phrases can help you ask for help or repetition?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wie bitte?",
+          "feedback": "Correct. This means Pardon? or Sorry?"
+        },
+        {
+          "id": "b",
+          "text": "Noch einmal bitte.",
+          "feedback": "Correct. This asks for one more repetition."
+        },
+        {
+          "id": "c",
+          "text": "Langsam bitte.",
+          "feedback": "Correct. This asks the person to speak slowly."
+        },
+        {
+          "id": "d",
+          "text": "Tschüss.",
+          "feedback": "Tschüss is a goodbye, not a repair phrase."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Wie bitte?, Noch einmal bitte, and Langsam bitte are useful when you need help understanding."
+    },
+    {
+      "id": "q13-how-do-you-spell",
+      "type": "fill-blank",
+      "skill": "Spelling question",
+      "title": "Ask how to spell it",
+      "context": "You want to ask: How do you spell that?",
+      "prompt": "Wie ___ man das?",
+      "placeholder": "Type schreibt",
+      "acceptedAnswers": ["schreibt"],
+      "explanation": "Wie schreibt man das? means How do you write/spell that?"
+    },
+    {
+      "id": "q14-spell-koeln",
+      "type": "single-choice",
+      "skill": "City spelling",
+      "title": "Spell a city with ö",
+      "context": "The city is Köln.",
+      "prompt": "Which spelling is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "K-Ö-L-N",
+          "feedback": "Correct. Köln is K-Ö-L-N."
+        },
+        {
+          "id": "b",
+          "text": "K-O-L-N",
+          "feedback": "This drops the umlaut. Köln uses Ö."
+        },
+        {
+          "id": "c",
+          "text": "K-U-L-N",
+          "feedback": "This changes ö to u."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Köln uses the special letter ö: K-Ö-L-N."
+    },
+    {
+      "id": "q15-special-letter-replacements",
+      "type": "multi-choice",
+      "skill": "Keyboard alternatives",
+      "title": "Choose correct replacements",
+      "context": "Select all correct simple keyboard replacements.",
+      "prompt": "Which replacements are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ä -> ae",
+          "feedback": "Correct. ä can become ae."
+        },
+        {
+          "id": "b",
+          "text": "ö -> oe",
+          "feedback": "Correct. ö can become oe."
+        },
+        {
+          "id": "c",
+          "text": "ü -> ue",
+          "feedback": "Correct. ü can become ue."
+        },
+        {
+          "id": "d",
+          "text": "ß -> sz",
+          "feedback": "This is not the beginner replacement taught here. Use ss."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Use ae, oe, ue, and ss when special German letters are not available."
+    },
+    {
+      "id": "q16-v-and-w",
+      "type": "single-choice",
+      "skill": "Confusing letter names",
+      "title": "Recognize W",
+      "context": "German W is called weh.",
+      "prompt": "Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "W is called double-u in German.",
+          "feedback": "That is the English letter name. In German, W is called weh."
+        },
+        {
+          "id": "b",
+          "text": "W is called weh in German.",
+          "feedback": "Correct. German W is called weh."
+        },
+        {
+          "id": "c",
+          "text": "V is called weh in German.",
+          "feedback": "V is called fau. W is called weh."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Remember the pair: V = fau, W = weh."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh spelling, special-letter, and email-symbol examples.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-c-letter",
+          "type": "single-choice",
+          "skill": "Letter names",
+          "title": "Recognize C",
+          "context": "In German spelling, the letter C is called tseh.",
+          "prompt": "Which letter is tseh?",
+          "options": [
+            {
+              "id": "a",
+              "text": "C",
+              "feedback": "Correct. German C is called tseh."
+            },
+            {
+              "id": "b",
+              "text": "Z",
+              "feedback": "Z is called tsett."
+            },
+            {
+              "id": "c",
+              "text": "S",
+              "feedback": "S is called ess."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "C and Z are easy to mix up in German spelling. C = tseh, Z = tsett."
+        },
+        {
+          "id": "v2-q02-spell-omar",
+          "type": "single-choice",
+          "skill": "Name spelling",
+          "title": "Spell Omar",
+          "context": "You want to spell the name Omar.",
+          "prompt": "Which spelling is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "O-M-A-R",
+              "feedback": "Correct. Omar is O-M-A-R."
+            },
+            {
+              "id": "b",
+              "text": "A-M-A-R",
+              "feedback": "This starts with A, not O."
+            },
+            {
+              "id": "c",
+              "text": "O-N-A-R",
+              "feedback": "This changes m to n."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Omar is spelled O-M-A-R."
+        },
+        {
+          "id": "v2-q03-slowly",
+          "type": "single-choice",
+          "skill": "Repair phrase",
+          "title": "Ask for slower speech",
+          "context": "The person spells too fast.",
+          "prompt": "Which phrase means Slowly, please?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Langsam bitte.",
+              "feedback": "Correct. Langsam bitte means Slowly, please."
+            },
+            {
+              "id": "b",
+              "text": "Danke schön.",
+              "feedback": "This means thank you very much."
+            },
+            {
+              "id": "c",
+              "text": "Guten Abend.",
+              "feedback": "This is an evening greeting."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Use Langsam bitte when someone speaks or spells too fast."
+        },
+        {
+          "id": "v2-q04-email-symbols",
+          "type": "matching",
+          "skill": "Email symbols",
+          "title": "Match more email symbols",
+          "context": "Match the symbol to its spoken word.",
+          "prompt": "Choose the correct match.",
+          "pairs": [
+            {
+              "id": "dot",
+              "left": ".",
+              "right": "Punkt",
+              "explanation": "Punkt means dot."
+            },
+            {
+              "id": "at",
+              "left": "@",
+              "right": "at",
+              "explanation": "@ is read as at."
+            },
+            {
+              "id": "hyphen",
+              "left": "-",
+              "right": "Bindestrich",
+              "explanation": "Bindestrich means hyphen."
+            },
+            {
+              "id": "underscore",
+              "left": "_",
+              "right": "Unterstrich",
+              "explanation": "Unterstrich means underscore."
+            }
+          ],
+          "explanation": "Email spelling often uses Punkt, at, Bindestrich, and Unterstrich."
+        },
+        {
+          "id": "v2-q05-weiss",
+          "type": "single-choice",
+          "skill": "Keyboard alternatives",
+          "title": "Replace ß",
+          "context": "A form does not allow ß.",
+          "prompt": "Which spelling can replace Weiß?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Weiss",
+              "feedback": "Correct. ß can become ss."
+            },
+            {
+              "id": "b",
+              "text": "Weiz",
+              "feedback": "This changes the final sound and spelling."
+            },
+            {
+              "id": "c",
+              "text": "Weis",
+              "feedback": "This drops one s from the replacement."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "When ß is not available, use ss: Weiß -> Weiss."
+        },
+        {
+          "id": "v2-q06-leipzig",
+          "type": "single-choice",
+          "skill": "City spelling",
+          "title": "Spell Leipzig",
+          "context": "The city is Leipzig.",
+          "prompt": "Which spelling is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "L-E-I-P-Z-I-G",
+              "feedback": "Correct. Leipzig is L-E-I-P-Z-I-G."
+            },
+            {
+              "id": "b",
+              "text": "L-I-E-P-Z-I-G",
+              "feedback": "This switches E and I near the start."
+            },
+            {
+              "id": "c",
+              "text": "L-E-I-P-S-I-G",
+              "feedback": "This uses S where Leipzig has Z."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Leipzig has E-I near the start and Z near the end: L-E-I-P-Z-I-G."
+        },
+        {
+          "id": "v2-q07-spelling-question",
+          "type": "fill-blank",
+          "skill": "Spelling question",
+          "title": "Complete the spelling question",
+          "context": "You want to ask: How do you spell that?",
+          "prompt": "Wie schreibt man ___?",
+          "placeholder": "Type das",
+          "acceptedAnswers": ["das"],
+          "explanation": "Wie schreibt man das? means How do you write/spell that?"
+        },
+        {
+          "id": "v2-q08-useful-spelling-lines",
+          "type": "multi-choice",
+          "skill": "Spelling phrases",
+          "title": "Choose useful spelling lines",
+          "context": "Select the lines that help with spelling.",
+          "prompt": "Which lines are useful and correct for spelling practice?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ich buchstabiere: M-E-Y-E-R.",
+              "feedback": "Correct. This is a clear spelling line."
+            },
+            {
+              "id": "b",
+              "text": "Buchstabieren Sie bitte.",
+              "feedback": "Correct. This politely asks someone to spell."
+            },
+            {
+              "id": "c",
+              "text": "Noch einmal bitte.",
+              "feedback": "Correct. This asks for repetition."
+            },
+            {
+              "id": "d",
+              "text": "Ich heiße ist Meyer.",
+              "feedback": "This mixes words incorrectly. Use Ich heiße Meyer or Ich buchstabiere..."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Spelling practice uses Ich buchstabiere..., spelling requests, and repair phrases."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Different names, cities, confusing letters, and repair phrases.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-z-letter",
+          "type": "single-choice",
+          "skill": "Letter names",
+          "title": "Recognize Z",
+          "context": "In German spelling, the letter Z is called tsett.",
+          "prompt": "Which letter is tsett?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Z",
+              "feedback": "Correct. German Z is called tsett."
+            },
+            {
+              "id": "b",
+              "text": "C",
+              "feedback": "C is called tseh."
+            },
+            {
+              "id": "c",
+              "text": "S",
+              "feedback": "S is called ess."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "German Z is called tsett, not English zee."
+        },
+        {
+          "id": "v3-q02-spell-nora",
+          "type": "single-choice",
+          "skill": "Name spelling",
+          "title": "Spell Nora",
+          "context": "You want to spell the name Nora.",
+          "prompt": "Which spelling is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "N-O-R-A",
+              "feedback": "Correct. Nora is N-O-R-A."
+            },
+            {
+              "id": "b",
+              "text": "M-O-R-A",
+              "feedback": "This starts with M, not N."
+            },
+            {
+              "id": "c",
+              "text": "N-U-R-A",
+              "feedback": "This changes o to u."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Nora is spelled N-O-R-A."
+        },
+        {
+          "id": "v3-q03-muenchen",
+          "type": "single-choice",
+          "skill": "City spelling",
+          "title": "Replace ü in München",
+          "context": "A keyboard does not have ü.",
+          "prompt": "Which spelling can replace München?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Muenchen",
+              "feedback": "Correct. ü can become ue."
+            },
+            {
+              "id": "b",
+              "text": "Munchen",
+              "feedback": "This drops the umlaut. Use ue if the special letter is not available."
+            },
+            {
+              "id": "c",
+              "text": "Moenchen",
+              "feedback": "This uses oe, which replaces ö, not ü."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "München can be written Muenchen when ü is not available."
+        },
+        {
+          "id": "v3-q04-match-confusing-pairs",
+          "type": "matching",
+          "skill": "Confusing letter names",
+          "title": "Match confusing letters",
+          "context": "Match each German letter to its reminder.",
+          "prompt": "Choose the correct reminder.",
+          "pairs": [
+            {
+              "id": "e",
+              "left": "E",
+              "right": "eh",
+              "explanation": "German E sounds like eh."
+            },
+            {
+              "id": "i",
+              "left": "I",
+              "right": "ee",
+              "explanation": "German I sounds like English ee."
+            },
+            {
+              "id": "v",
+              "left": "V",
+              "right": "fau",
+              "explanation": "German V is called fau."
+            },
+            {
+              "id": "w",
+              "left": "W",
+              "right": "weh",
+              "explanation": "German W is called weh."
+            }
+          ],
+          "explanation": "E/I and V/W are two pairs that English speakers often mix up."
+        },
+        {
+          "id": "v3-q05-polite-repeat",
+          "type": "fill-blank",
+          "skill": "Repair phrase",
+          "title": "Complete a repeat request",
+          "context": "You want to say: One more time, please.",
+          "prompt": "Noch einmal ___.",
+          "placeholder": "Type bitte",
+          "acceptedAnswers": ["bitte"],
+          "explanation": "Noch einmal bitte means One more time, please."
+        },
+        {
+          "id": "v3-q06-schneider",
+          "type": "single-choice",
+          "skill": "Name spelling",
+          "title": "Spell Schneider",
+          "context": "The family name is Schneider.",
+          "prompt": "Which spelling is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "S-C-H-N-E-I-D-E-R",
+              "feedback": "Correct. Schneider is S-C-H-N-E-I-D-E-R."
+            },
+            {
+              "id": "b",
+              "text": "S-C-H-N-I-E-D-E-R",
+              "feedback": "This switches E and I."
+            },
+            {
+              "id": "c",
+              "text": "S-C-H-M-E-I-D-E-R",
+              "feedback": "This changes n to m."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Schneider has E-I in the middle: S-C-H-N-E-I-D-E-R."
+        },
+        {
+          "id": "v3-q07-email-punkt",
+          "type": "single-choice",
+          "skill": "Email spelling",
+          "title": "Read an email dot",
+          "context": "Email part: info@beispiel.de",
+          "prompt": "Which word reads the dot before de?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Punkt",
+              "feedback": "Correct. The dot is Punkt."
+            },
+            {
+              "id": "b",
+              "text": "Bindestrich",
+              "feedback": "Bindestrich is a hyphen."
+            },
+            {
+              "id": "c",
+              "text": "Unterstrich",
+              "feedback": "Unterstrich is an underscore."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Read .de as Punkt D-E."
+        },
+        {
+          "id": "v3-q08-correct-help-phrases",
+          "type": "multi-choice",
+          "skill": "Repair phrases",
+          "title": "Choose correct help phrases",
+          "context": "You need help understanding a spelled word.",
+          "prompt": "Which phrases are useful and correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wie bitte?",
+              "feedback": "Correct. This asks the person to repeat or clarify."
+            },
+            {
+              "id": "b",
+              "text": "Bitte ein bisschen langsamer.",
+              "feedback": "Correct. This asks the person to speak a little more slowly."
+            },
+            {
+              "id": "c",
+              "text": "Wie schreibt man das?",
+              "feedback": "Correct. This asks how to spell or write something."
+            },
+            {
+              "id": "d",
+              "text": "Guten Morgen.",
+              "feedback": "This is a greeting, not a help phrase for spelling."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "These phrases let you ask for repetition, slower speech, or spelling."
+        }
+      ]
+    }
+  ]
+}

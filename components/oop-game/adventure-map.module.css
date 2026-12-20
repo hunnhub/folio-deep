@@ -1,0 +1,227 @@
+.root {
+  --map-ink: #173c43;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(255px, 300px);
+  gap: 18px;
+  height: 100%;
+  min-height: 0;
+  color: #f1efda;
+}
+.world {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #42625f;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 45% 50%, #275854 0%, #183e47 65%, #173943 100%);
+  container-type: size;
+}
+.mapHeading { position: absolute; top: 24px; left: 28px; z-index: 2; padding: 12px 14px; border: 1px solid #5d80704d; border-radius: 13px; background: linear-gradient(120deg, #173c46f2, #173c46d9); box-shadow: 0 5px 18px #102f3520; pointer-events: none; }
+.worldNumber { display: inline-block; color: #c6dab1; font-size: 9px; letter-spacing: 3px; font-weight: 800; }
+.mapHeading h2 { margin: 8px 0 5px; color: #f5f1d8; font-size: clamp(19px, 1.8vw, 27px); font-weight: 750; letter-spacing: -.8px; line-height: 1.15; }
+.mapHeading p { margin: 0; color: #a8c1b6; font-size: 11px; line-height: 1.5; }
+.world[data-world="2"] { background: radial-gradient(ellipse at 45% 50%, #50645c 0%, #29444d 65%, #243b46 100%); border-color: #667969; }
+.worldSwitcher { position: absolute; z-index: 4; top: 24px; right: 25px; display: flex; gap: 7px; }
+.worldButton { display: flex; align-items: center; gap: 8px; min-height: 47px; padding: 8px 11px; border: 1px solid #57756b; border-radius: 10px; color: #b5ccba; background: #1b3e46e8; cursor: pointer; text-align: left; font-family: inherit; transition: background 150ms, border-color 150ms; }
+.worldButton:hover { background: #31564e; border-color: #9bb493; }
+.worldButton[aria-pressed="true"] { border-color: #c9ca99; color: #f4edc9; background: #4b6856f2; box-shadow: 0 2px 0 #152f3540; }
+.worldButton:focus-visible { outline: 3px solid #f8e6a7; outline-offset: 4px; }
+.worldButtonNumber { display: grid; place-items: center; width: 24px; height: 27px; border: 1px solid #a2b39466; border-radius: 6px; color: #dddfa9; font: 750 10px ui-monospace, monospace; }
+.worldButtonName { display: block; font-size: 10px; font-weight: 750; line-height: 1.3; }
+.worldButtonName small { display: block; margin-top: 3px; color: #a6beaa; font-size: 8px; font-weight: 500; }
+.worldButton[aria-pressed="true"] small { color: #d1d9b6; }
+.worldButton svg { width: 13px; height: 13px; color: #d3e5aa; }
+.mapCanvas { position: relative; width: min(100%, 150cqh); aspect-ratio: 3 / 2; flex-shrink: 0; }
+.landscape, .mobileLandscape { display: block; width: 100%; height: 100%; overflow: visible; }
+.mobileLandscape { display: none; }
+.route { animation: pathArrival 1.2s ease-out 1 both; }
+.stop { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); z-index: 3; }
+.node {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  padding: 0;
+  border: 2px solid #fff0bd;
+  border-radius: 50%;
+  color: #3a503f;
+  background: #f2d47e;
+  box-shadow: 0 4px 0 #8b8252, 0 6px 12px #163e4933;
+  font: 850 13px/1 ui-monospace, monospace;
+  cursor: pointer;
+  transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+.node::after { position: absolute; inset: -6px; border-radius: 50%; content: ''; }
+.node svg { width: 23px; height: 23px; }
+.node:hover { background: #ffe59e; transform: translateY(-2px); box-shadow: 0 6px 0 #8b8252, 0 8px 14px #163e4940; }
+.node:focus-visible { outline: 3px solid #fff9db; outline-offset: 6px; }
+.stop[data-selected] .node { outline: 3px solid #fff3b3; outline-offset: 5px; }
+.stop[data-completed] .node { background: #548f74; border-color: #d7edba; color: #f4f5d6; box-shadow: 0 4px 0 #386452, 0 6px 12px #163e4933; }
+.stop[data-locked] .node { color: #718274; background: #c5cead; border-color: #dce2c2; box-shadow: 0 4px 0 #879c7f, 0 6px 12px #163e4920; }
+.stop[data-locked] .node:hover { background: #d9dfbc; }
+.placeName {
+  position: absolute;
+  left: 50%;
+  top: 46px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 125px;
+  padding: 5px 9px;
+  border: 1px solid #47695b;
+  border-radius: 7px;
+  color: #f4efd4;
+  background: #284f43;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.15;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 2px 3px #153d421a;
+}
+.stop[data-locked] .placeName { color: #e2e6ca; background: #5f8066; border-color: #709074; }
+.stop[data-selected] .placeName { color: #3d533f; background: #f4e9b7; border-color: #bdbb88; }
+.completeFlag { position: absolute; right: -12px; top: -10px; padding: 3px 5px; border: 1px solid #c5d7a1; border-radius: 5px; color: #4a6d50; background: #e6efbf; font-size: 7px; font-weight: 850; text-transform: uppercase; transform: rotate(9deg); pointer-events: none; }
+.traveler { position: absolute; right: 45px; bottom: -5px; display: flex; align-items: center; pointer-events: none; }
+.traveler svg { flex-shrink: 0; filter: drop-shadow(0 3px 0 #4b7c6633); }
+.traveler span { position: absolute; bottom: -12px; left: 50%; width: 61px; transform: translateX(-50%) rotate(-5deg); padding: 3px 4px; border-radius: 5px; color: #3c5442; background: #fff0b6; font-size: 8px; font-weight: 850; text-align: center; box-shadow: 0 2px 0 #a6ab75; }
+.mapFooter { position: absolute; right: 25px; bottom: 20px; left: 25px; display: flex; gap: 16px; align-items: center; color: #b3cbba; font-size: 10px; }
+.mapFooter > span { display: flex; align-items: center; gap: 6px; }
+.mapFooter i { display: inline-block; width: 8px; height: 8px; border: 1px solid #f4e3a4; border-radius: 50%; }
+.readyDot { background: #efcf7c; }
+.doneDot { background: #75b08b; }
+.mapFooter .explored { margin-left: auto; color: #d7dfbf; font-weight: 750; letter-spacing: .2px; }
+.detail { display: flex; flex-direction: column; gap: 0; min-width: 0; min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: #b8c0a1 transparent; border: 1px solid #54715f; border-radius: 20px; background: #f0ebd4; color: var(--map-ink); box-shadow: 0 8px 28px #072b3420; }
+.detailTop { display: flex; justify-content: space-between; gap: 10px; padding: 17px 19px; color: #65745c; font-size: 10px; font-weight: 750; }
+.detailTop > span:last-child { color: #7e876a; font: 650 10px ui-monospace, monospace; }
+.postcard { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 11px; flex-shrink: 0; height: 145px; margin: 0 13px; overflow: hidden; border: 1px solid #9ab48c; border-radius: 12px; color: #f6f1cc; background: #659577; }
+.postcard::before { position: absolute; bottom: -41px; left: -20%; width: 100%; height: 100px; border-radius: 50%; background: #7da47c; content: ''; transform: rotate(-9deg); }
+.postcard::after { position: absolute; right: -30%; bottom: -59px; width: 100%; height: 120px; border-radius: 50%; background: #93b587; content: ''; transform: rotate(10deg); }
+.postcard[data-area="town"] { background: #668d91; border-color: #8eab9e; }
+.postcard[data-area="town"]::before { background: #83a59b; }
+.postcard[data-area="town"]::after { background: #a3b89b; }
+.postcard[data-area="quarter"] { background: #aa806e; border-color: #ba9a7f; }
+.postcard[data-area="quarter"]::before { background: #bda17c; }
+.postcard[data-area="quarter"]::after { background: #c3b18a; }
+.postcard > span { position: relative; z-index: 1; font-size: 11px; font-weight: 750; letter-spacing: .5px; }
+.missionEmblem { z-index: 1; display: grid; place-items: center; width: 65px; height: 65px; border: 1px solid #e4e7b78c; border-radius: 18px; color: #fff0bd; background: #365f594d; transform: rotate(-5deg); box-shadow: 3px 3px 0 #355d4f20; }
+.missionEmblem svg { width: 37px; height: 37px; transform: rotate(5deg); }
+.postcardStars i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #d8dfb1; opacity: .7; }
+.postcardStars i:nth-child(1) { left: 19%; top: 28px; }
+.postcardStars i:nth-child(2) { right: 17%; top: 44px; width: 3px; height: 3px; }
+.postcardStars i:nth-child(3) { right: 27%; top: 18px; width: 4px; height: 4px; }
+.missionCopy { padding: 22px 21px 15px; animation: copyArrival 160ms ease-out 1 both; }
+.missionStatus { margin: 0 0 9px; color: #758061; font-size: 8px; font-weight: 850; letter-spacing: 1.5px; }
+.missionCopy h2 { margin: 0 0 12px; color: #244c48; font-size: clamp(21px, 1.8vw, 27px); font-weight: 800; line-height: 1.12; letter-spacing: -.8px; }
+.description { margin: 0; color: #667461; font-size: 12px; line-height: 1.7; }
+.concept { margin-top: 20px; padding-top: 15px; border-top: 1px dashed #c8cdb0; }
+.concept span { display: block; margin-bottom: 5px; color: #85876c; font-size: 9px; }
+.concept strong { display: block; color: #536f59; font-size: 11px; font-weight: 750; line-height: 1.55; }
+.reward { display: flex; align-items: center; gap: 8px; margin-top: 17px; color: #84805b; font-size: 10px; line-height: 1.5; }
+.reward svg { width: 18px; height: 18px; flex-shrink: 0; color: #ae8d4d; }
+.detailActions { margin-top: auto; padding: 14px 18px 18px; }
+.play { display: flex; align-items: center; justify-content: center; gap: 17px; width: 100%; min-height: 45px; padding: 10px 14px; border: 1px solid #b99142; border-radius: 10px; color: #454e36; background: #f0ce78; box-shadow: 0 3px 0 #bf9d54; font-family: inherit; font-size: 12px; font-weight: 800; line-height: 1.4; cursor: pointer; transition: background 150ms, transform 150ms, box-shadow 150ms; }
+.play svg { width: 18px; height: 18px; flex-shrink: 0; }
+.play:hover:enabled { background: #f9db8d; transform: translateY(-1px); box-shadow: 0 4px 0 #bf9d54; }
+.play:active:enabled { transform: translateY(2px); box-shadow: 0 1px 0 #bf9d54; }
+.play:focus-visible { outline: 3px solid #3b7466; outline-offset: 4px; }
+.play:disabled { color: #869078; background: #d7dcc1; border-color: #b9c3a5; box-shadow: 0 3px 0 #b9c3a5; font-size: 10px; cursor: default; }
+.detailActions > p { margin: 11px 2px 0; color: #909077; font-size: 9px; line-height: 1.65; text-align: center; }
+.root[data-motion-off] *, .root[data-motion-off] *::before, .root[data-motion-off] *::after { animation: none !important; transition: none !important; }
+@keyframes pathArrival { from { opacity: 0; stroke-dashoffset: 28; } to { opacity: 1; stroke-dashoffset: 0; } }
+@keyframes copyArrival { from { opacity: .4; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+@media (min-width: 1000px) and (max-height: 790px) {
+  .mapHeading { top: 18px; left: 22px; }
+  .worldSwitcher { top: 18px; right: 22px; }
+  .mapHeading h2 { font-size: 21px; }
+  .world { min-height: 0; }
+  .postcard { height: 105px; gap: 6px; }
+  .missionEmblem { width: 50px; height: 50px; border-radius: 14px; }
+  .missionEmblem svg { width: 30px; height: 30px; }
+  .missionCopy { padding: 16px 20px 8px; }
+  .missionCopy h2 { font-size: 23px; margin-bottom: 9px; }
+  .description { font-size: 11px; line-height: 1.6; }
+  .concept { margin-top: 12px; padding-top: 10px; }
+  .reward { margin-top: 11px; }
+  .detailActions { padding-top: 10px; }
+}
+@media (max-width: 1050px) {
+  .root { grid-template-columns: minmax(0, 1fr) 245px; gap: 12px; }
+  .mapHeading h2 { font-size: 20px; }
+  .mapHeading p { max-width: 160px; font-size: 10px; }
+  .worldSwitcher { right: 17px; gap: 5px; }
+  .worldButton { gap: 6px; padding: 7px 8px; }
+  .worldButtonName { font-size: 9px; }
+  .worldButtonNumber { width: 20px; height: 25px; font-size: 9px; }
+  .node { width: 33px; height: 33px; font-size: 11px; }
+  .node svg { width: 19px; height: 19px; }
+  .placeName { top: 40px; font-size: 8px; padding: 4px 6px; }
+  .traveler { right: 37px; }
+  .traveler svg { width: 41px; height: 41px; }
+  .missionCopy { padding-right: 17px; padding-left: 17px; }
+}
+@media (max-width: 760px) {
+  .root { height: auto; grid-template-columns: 1fr; gap: 12px; }
+  .world { display: block; min-height: 0; container-type: normal; }
+  .mapCanvas { width: 100%; aspect-ratio: 4 / 5; }
+  .landscape { display: none; }
+  .mobileLandscape { display: block; }
+  .mapHeading { position: relative; top: auto; left: auto; padding: 18px 20px 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .mapHeading h2 { margin-top: 7px; font-size: 23px; }
+  .mapHeading p { max-width: none; font-size: 11px; }
+  .worldNumber { font-size: 8px; letter-spacing: 2.5px; }
+  .worldSwitcher { position: relative; top: auto; right: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 20px 0; }
+  .worldButton { min-width: 0; min-height: 47px; gap: 8px; padding: 8px 10px; }
+  .worldButtonName { font-size: 10px; }
+  .worldButtonNumber { width: 23px; height: 27px; flex-shrink: 0; font-size: 10px; }
+  .worldButton svg { margin-left: auto; }
+  .stop { left: var(--mx); top: var(--my); }
+  .node { width: 36px; height: 36px; font-size: 12px; }
+  .placeName { top: 42px; max-width: 100px; padding: 4px 7px; font-size: 9px; }
+  .traveler { right: 40px; bottom: -3px; }
+  .traveler svg { width: 45px; height: 45px; }
+  .traveler span { width: 53px; font-size: 7px; }
+  .mapFooter { bottom: 16px; right: 20px; left: 20px; gap: 12px; font-size: 9px; }
+  .detail { display: grid; grid-template-columns: 120px minmax(0, 1fr); grid-template-rows: auto 1fr auto; column-gap: 15px; padding: 16px; overflow: visible; }
+  .detailTop { grid-column: 1 / -1; padding: 0 0 14px; }
+  .postcard { height: 142px; margin: 0; grid-row: 2; border-radius: 10px; }
+  .postcard > span { width: 90%; font-size: 9px; text-align: center; }
+  .missionEmblem { width: 55px; height: 55px; border-radius: 14px; }
+  .missionEmblem svg { width: 32px; height: 32px; }
+  .missionCopy { padding: 2px 0 0; grid-column: 2; grid-row: 2; }
+  .missionStatus { font-size: 7px; letter-spacing: 1px; margin-bottom: 7px; }
+  .missionCopy h2 { font-size: 22px; margin-bottom: 9px; }
+  .description { font-size: 11px; line-height: 1.65; }
+  .concept { margin-top: 12px; padding-top: 9px; }
+  .concept span { margin-bottom: 3px; font-size: 8px; }
+  .concept strong { font-size: 10px; }
+  .reward { display: none; }
+  .detailActions { grid-column: 1 / -1; grid-row: 3; padding: 17px 0 0; }
+  .play { min-height: 43px; }
+  .detailActions > p { font-size: 9px; margin-top: 9px; }
+}
+@media (max-width: 390px) {
+  .mapHeading h2 { font-size: 20px; }
+  .mapHeading p { font-size: 10px; }
+  .mapHeading { padding: 16px 18px 0; }
+  .worldSwitcher { margin: 12px 17px 0; gap: 6px; }
+  .worldButton { padding: 7px 8px; gap: 6px; }
+  .worldButtonName { font-size: 9px; }
+  .worldButtonNumber { width: 20px; height: 25px; font-size: 9px; }
+  .node { width: 32px; height: 32px; font-size: 11px; }
+  .placeName { top: 38px; font-size: 8px; }
+  .traveler { right: 33px; }
+  .traveler svg { width: 39px; height: 39px; }
+  .mapFooter { font-size: 8px; gap: 9px; left: 16px; right: 16px; }
+  .mapFooter i { width: 6px; height: 6px; }
+  .detail { grid-template-columns: 96px minmax(0, 1fr); gap: 0 12px; padding: 14px; }
+  .postcard { height: 137px; }
+  .missionCopy h2 { font-size: 20px; }
+  .description { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root *, .root *::before, .root *::after { animation: none !important; transition: none !important; }
+}

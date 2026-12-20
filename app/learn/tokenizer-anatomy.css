@@ -1,0 +1,1077 @@
+/*
+ * Tokenizers section labs: the five-stage pipeline walk, the normalization
+ * comparison, and the token-boundary comparison.
+ *
+ * Colour is semantic, never decorative. Three hues carry meaning across all
+ * three labs and nothing else is tinted:
+ *   steel  a stage that holds a plain string, or an input left untouched
+ *   green  a stage that cuts text into pieces, or a safe, common outcome
+ *   gold   the stage that frames pieces for the model, or a rarer outcome
+ *   rust   information destroyed, or an input the model rarely saw
+ */
+
+.prose :where(.tok-lab) {
+  --tok-string: #356f8c;
+  --tok-split: #2f7e63;
+  --tok-frame: #8a7530;
+  --tok-loss: #9c3b27;
+  --tok-family: var(--tok-string);
+  width: min(58rem, calc(100vw - 3rem));
+  max-width: none;
+  margin: 2.5rem 50%;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 17px;
+  background:
+    radial-gradient(
+      circle at 94% 6%,
+      color-mix(in srgb, var(--accent) 7%, transparent),
+      transparent 30%
+    ),
+    var(--paper);
+  box-shadow: 0 18px 46px color-mix(in srgb, var(--ink) 8%, transparent);
+  transform: translateX(-50%);
+}
+
+[data-theme="dark"] .prose :where(.tok-lab) {
+  --tok-string: #83b7d2;
+  --tok-split: #8fc3a5;
+  --tok-frame: #c9b26a;
+  --tok-loss: #e0875c;
+}
+
+.prose .tok-lab :where(p, ol, ul, dl, dd, dt, h3, h4) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.prose .tok-lab ol {
+  padding-left: 0;
+  list-style: none;
+}
+
+/* ------------------------------------------------------------ shared type */
+
+.prose :where(
+    .tok-lab__label,
+    .tok-lab__control-label,
+    .tok-lab__eyebrow,
+    .tok-pipe__io-label,
+    .norm-lab__cell-label,
+    .bound-lab__facts dt
+  ) {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.prose .tok-lab__label {
+  color: var(--accent);
+}
+
+.prose .tok-lab__eyebrow {
+  color: var(--tok-family);
+}
+
+.prose .tok-lab__header {
+  padding: 1.35rem 1.5rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+  background-color: color-mix(in srgb, var(--surface) 58%, transparent);
+}
+
+.prose .tok-lab__title {
+  margin-top: 0.36rem;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.prose .tok-lab__instruction {
+  max-width: 48rem;
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.prose .tok-lab__note {
+  padding: 0.85rem 1.5rem 1.05rem;
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  line-height: 1.6;
+}
+
+.prose .tok-lab__status {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.025em;
+  line-height: 1.45;
+}
+
+/* Every clickable control in these labs shares one resting style. */
+.prose .tok-lab button {
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background-color: var(--paper);
+  color: var(--muted);
+  text-align: left;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+.prose .tok-lab button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.prose .tok-lab button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.prose .tok-lab button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.prose .tok-flow-arrow {
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--tok-family);
+  opacity: 0.75;
+}
+
+/* ---------------------------------------------------------- token tiles */
+
+.prose .tok-view__pieces {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.34rem;
+  margin: 0;
+}
+
+.prose .tok-piece {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 1.9rem;
+  justify-items: center;
+  border: 1px solid color-mix(in srgb, var(--tok-family) 42%, var(--line));
+  border-radius: 7px 9px 6px 8px;
+  padding: 0.34rem 0.44rem;
+  background-color: color-mix(in srgb, var(--tok-family) 8%, var(--paper));
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--tok-family) 13%, var(--line));
+  animation: tok-piece-arrive 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--piece-order, 0) * 22ms);
+}
+
+.prose .tok-piece__label {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: pre;
+}
+
+.prose .tok-piece__id {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+/* A pre-tokenizer chunk is provisional, so it is drawn as a dashed cut. */
+.prose .tok-piece[data-piece-kind="chunk"] {
+  border-style: dashed;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* A special token is added by the tokenizer, not typed by the user. */
+.prose .tok-piece[data-piece-kind="special"] {
+  border-color: var(--accent);
+  border-style: dashed;
+  background-color: color-mix(in srgb, var(--accent) 9%, var(--paper));
+  box-shadow: none;
+}
+
+.prose .tok-piece[data-piece-kind="special"] .tok-piece__label {
+  color: var(--accent);
+}
+
+/* A piece that swallowed the space in front of it gets a visible left edge. */
+.prose .tok-piece[data-leading="true"] {
+  border-left-width: 3px;
+  border-left-color: var(--tok-family);
+}
+
+.prose .tok-view__count {
+  margin-top: 0.5rem;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.prose .tok-view__count strong {
+  color: var(--tok-family);
+  font-size: 0.78rem;
+}
+
+.prose .tok-view__string {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: clamp(0.78rem, 1.7vw, 0.9rem);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.prose .tok-view__codes {
+  margin-top: 0.4rem;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================================== pipeline */
+
+.prose .tok-pipe__panel[data-family="string"],
+.prose .tok-pipe__rail-button[data-family="string"] {
+  --tok-family: var(--tok-string);
+}
+
+.prose .tok-pipe__panel[data-family="split"],
+.prose .tok-pipe__rail-button[data-family="split"] {
+  --tok-family: var(--tok-split);
+}
+
+.prose .tok-pipe__panel[data-family="frame"],
+.prose .tok-pipe__rail-button[data-family="frame"] {
+  --tok-family: var(--tok-frame);
+}
+
+.prose .tok-pipe__samples {
+  padding: 1.1rem 1.4rem 1.15rem;
+  border-bottom: 1px solid var(--line);
+  background-color: color-mix(in srgb, var(--surface) 34%, transparent);
+}
+
+.prose .tok-pipe__sample-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.42rem;
+  margin-top: 0.5rem;
+}
+
+.prose .tok-pipe__sample {
+  display: grid;
+  gap: 0.22rem;
+  min-width: 0;
+  padding: 0.55rem 0.68rem;
+}
+
+.prose .tok-pipe__sample-name {
+  color: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.prose .tok-pipe__sample-text {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prose .tok-pipe__sample[aria-pressed="true"] {
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 8%, var(--paper));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent);
+  color: var(--ink);
+}
+
+.prose .tok-pipe__sample[aria-pressed="true"] .tok-pipe__sample-text {
+  color: var(--muted);
+}
+
+.prose .tok-pipe__sample-summary {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.prose .tok-pipe__rail-wrap {
+  padding: 1.05rem 1.4rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose .tok-pipe__rail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+
+.prose .tok-pipe__rail-item {
+  position: relative;
+  min-width: 0;
+}
+
+.prose .tok-pipe__rail-item + .tok-pipe__rail-item::before {
+  position: absolute;
+  top: 1.15rem;
+  left: -0.45rem;
+  width: 0.45rem;
+  height: 1px;
+  background-color: var(--line-strong);
+  content: "";
+}
+
+.prose .tok-pipe__rail-button {
+  display: grid;
+  gap: 0.28rem;
+  width: 100%;
+  min-height: 3.4rem;
+  padding: 0.5rem 0.55rem;
+}
+
+.prose .tok-pipe__rail-num {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.prose .tok-pipe__rail-name {
+  color: inherit;
+  font-size: 0.74rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.prose .tok-pipe__rail-button[aria-pressed="true"] {
+  border-color: var(--tok-family);
+  background-color: color-mix(in srgb, var(--tok-family) 9%, var(--paper));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tok-family) 40%, transparent);
+  color: var(--ink);
+}
+
+.prose .tok-pipe__rail-button[aria-pressed="true"] .tok-pipe__rail-num {
+  color: var(--tok-family);
+}
+
+/* Stages already walked stay legible without competing with the active one. */
+.prose .tok-pipe__rail-button[data-state="done"] {
+  border-color: color-mix(in srgb, var(--tok-family) 30%, var(--line-strong));
+  background-color: color-mix(in srgb, var(--tok-family) 4%, transparent);
+}
+
+.prose .tok-pipe__rail-button[data-state="ahead"] .tok-pipe__rail-name {
+  color: var(--faint);
+}
+
+.prose .tok-pipe__panels {
+  min-width: 0;
+  padding: 1.3rem 1.45rem 1.15rem;
+}
+
+.prose .tok-pipe__panel {
+  min-width: 0;
+  animation: tok-panel-in 250ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.prose .tok-pipe__stage-title {
+  margin-top: 0.26rem;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.38rem);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.prose .tok-pipe__job {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.prose .tok-pipe__io {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.prose .tok-pipe__io-block {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 0.72rem 0.8rem 0.8rem;
+  background-color: color-mix(in srgb, var(--surface) 42%, transparent);
+}
+
+.prose .tok-pipe__io-block[data-side="out"] {
+  border-color: color-mix(in srgb, var(--tok-family) 38%, var(--line));
+  background-color: color-mix(in srgb, var(--tok-family) 5%, transparent);
+}
+
+.prose .tok-pipe__io-label {
+  margin-bottom: 0.5rem;
+}
+
+.prose .tok-pipe__io-block[data-side="out"] .tok-pipe__io-label {
+  color: var(--tok-family);
+}
+
+.prose .tok-pipe__io-arrow {
+  display: grid;
+  place-items: center;
+}
+
+.prose .tok-pipe__changed {
+  margin-top: 0.95rem;
+  border-left: 3px solid var(--tok-family);
+  padding: 0.6rem 0.75rem;
+  background-color: color-mix(in srgb, var(--tok-family) 5%, transparent);
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.prose .tok-pipe__changed strong {
+  color: var(--ink);
+}
+
+.prose .tok-pipe__detail {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.prose .tok-pipe__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.8rem 1.45rem;
+  border-top: 1px solid var(--line);
+  background-color: color-mix(in srgb, var(--surface) 34%, transparent);
+}
+
+.prose .tok-pipe__nav {
+  flex: 0 0 auto;
+  padding: 0.45rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.prose .tok-pipe__footer .tok-lab__status {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+}
+
+/* ========================================================= normalization */
+
+.prose .norm-lab__controls {
+  padding: 1.1rem 1.4rem 1.15rem;
+  border-bottom: 1px solid var(--line);
+  background-color: color-mix(in srgb, var(--surface) 34%, transparent);
+}
+
+.prose .norm-lab__preset-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: 0.42rem;
+  margin-top: 0.5rem;
+}
+
+.prose .norm-lab__preset-choice {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+  padding: 0.55rem 0.68rem;
+}
+
+.prose .norm-lab__preset-name {
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.prose .norm-lab__preset-used {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  line-height: 1.35;
+}
+
+.prose .norm-lab__preset-choice[aria-pressed="true"] {
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 8%, var(--paper));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent);
+  color: var(--ink);
+}
+
+.prose .norm-lab__panel {
+  padding: 1.25rem 1.45rem 1.2rem;
+  animation: tok-panel-in 250ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.prose .norm-lab__panel-head .tok-lab__eyebrow {
+  color: var(--faint);
+}
+
+.prose .norm-lab__preset-title {
+  margin-top: 0.26rem;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.prose .norm-lab__summary {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.prose .norm-lab__reversible {
+  margin-top: 0.7rem;
+  border-left: 3px solid var(--tok-split);
+  padding: 0.55rem 0.72rem;
+  background-color: color-mix(in srgb, var(--tok-split) 5%, transparent);
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.prose .norm-lab__reversible[data-reversible="false"] {
+  border-left-color: var(--tok-loss);
+  background-color: color-mix(in srgb, var(--tok-loss) 5%, transparent);
+}
+
+.prose .norm-lab__reversible strong {
+  color: var(--ink);
+}
+
+.prose .norm-lab__rows {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.prose .norm-lab__row {
+  --tok-family: var(--tok-string);
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--tok-family);
+  border-radius: 0 11px 11px 0;
+  padding: 0.75rem 0.85rem 0.8rem;
+  background-color: color-mix(in srgb, var(--surface) 40%, transparent);
+}
+
+.prose .norm-lab__row[data-verdict="unified"] {
+  --tok-family: var(--tok-split);
+}
+
+.prose .norm-lab__row[data-verdict="destroyed"] {
+  --tok-family: var(--tok-loss);
+}
+
+.prose .norm-lab__row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.prose .norm-lab__case-title {
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.prose .norm-lab__verdict {
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, var(--tok-family) 42%, var(--line));
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  background-color: color-mix(in srgb, var(--tok-family) 8%, transparent);
+  color: var(--tok-family);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.prose .norm-lab__row-io {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.65rem;
+}
+
+.prose .norm-lab__cell {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 0.55rem 0.65rem;
+  background-color: var(--paper);
+}
+
+.prose .norm-lab__cell[data-side="out"] {
+  border-color: color-mix(in srgb, var(--tok-family) 36%, var(--line));
+}
+
+.prose .norm-lab__cell-label {
+  margin-bottom: 0.32rem;
+  font-size: 0.6rem;
+}
+
+.prose .norm-lab__cell[data-side="out"] .norm-lab__cell-label {
+  color: var(--tok-family);
+}
+
+.prose .norm-lab__cell-value {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.prose .norm-lab__cell-codes {
+  margin-top: 0.28rem;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.prose .norm-lab__row-arrow {
+  display: grid;
+  place-items: center;
+}
+
+.prose .norm-lab__row-note {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.prose .norm-lab__takeaway {
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.85rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.prose .norm-lab__takeaway strong {
+  color: var(--ink);
+}
+
+.prose .norm-lab .tok-lab__status {
+  padding: 0.7rem 1.45rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ======================================================== token boundary */
+
+.prose .bound-lab__controls {
+  padding: 1.1rem 1.4rem 1.15rem;
+  border-bottom: 1px solid var(--line);
+  background-color: color-mix(in srgb, var(--surface) 34%, transparent);
+}
+
+.prose .bound-lab__choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.42rem;
+  margin-top: 0.5rem;
+}
+
+.prose .bound-lab__choice {
+  display: grid;
+  gap: 0.28rem;
+  min-width: 0;
+  padding: 0.55rem 0.65rem;
+}
+
+.prose .bound-lab__choice-literal {
+  display: block;
+  border-radius: 5px;
+  padding: 0.16rem 0.3rem;
+  background-color: color-mix(in srgb, var(--surface) 70%, transparent);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: pre;
+}
+
+.prose .bound-lab__choice-title {
+  color: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.prose .bound-lab__choice[aria-pressed="true"] {
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 8%, var(--paper));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent);
+  color: var(--ink);
+}
+
+.prose .bound-lab__panel {
+  --tok-family: var(--tok-split);
+  padding: 1.25rem 1.45rem 1.15rem;
+  animation: tok-panel-in 250ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.prose .bound-lab__panel[data-frequency="uncommon"] {
+  --tok-family: var(--tok-frame);
+}
+
+.prose .bound-lab__panel[data-frequency="rare"] {
+  --tok-family: var(--tok-loss);
+}
+
+.prose .bound-lab__panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.prose .bound-lab__verdict {
+  margin-top: 0.26rem;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.9vw, 1.3rem);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.prose .bound-lab__spoken {
+  margin-top: 0.28rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.prose .bound-lab__count {
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, var(--tok-family) 40%, var(--line));
+  border-radius: 999px;
+  padding: 0.4rem 0.65rem;
+  background-color: color-mix(in srgb, var(--tok-family) 7%, transparent);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.prose .bound-lab__count strong {
+  color: var(--tok-family);
+  font-size: 0.82rem;
+}
+
+.prose .bound-lab__pieces {
+  margin-top: 0.95rem;
+  border: 1px dashed color-mix(in srgb, var(--tok-family) 45%, var(--line));
+  border-radius: 11px;
+  padding: 0.85rem 0.8rem;
+  background-color: color-mix(in srgb, var(--tok-family) 4%, transparent);
+}
+
+.prose .bound-lab__facts {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.prose .bound-lab__fact {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 0.55rem;
+}
+
+.prose .bound-lab__facts dd {
+  margin-top: 0.24rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.prose .bound-lab__scenario {
+  margin: 0 1.45rem 1.2rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 0.95rem 1.05rem 1rem;
+  background-color: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+
+.prose .bound-lab__scenario-title {
+  margin-top: 0.35rem;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.prose .bound-lab__scenario-body {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.prose .bound-lab__scenario-fix {
+  margin-top: 0.6rem;
+  border-left: 3px solid var(--tok-split);
+  padding: 0.5rem 0.7rem;
+  background-color: color-mix(in srgb, var(--tok-split) 6%, transparent);
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.prose .bound-lab__scenario-fix strong {
+  color: var(--ink);
+}
+
+.prose .bound-lab .tok-lab__status {
+  padding: 0.7rem 1.45rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ------------------------------------------------------------ animation */
+
+@keyframes tok-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tok-piece-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(-6px) rotate(-1.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotate(0);
+  }
+}
+
+/* ----------------------------------------------------------- responsive */
+
+@media (min-width: 1024px) {
+  .prose :where(.tok-lab) {
+    width: min(58rem, calc(100vw - 22rem));
+  }
+}
+
+@media (max-width: 860px) {
+  .prose .tok-pipe__rail {
+    grid-auto-columns: minmax(8.5rem, 1fr);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    scrollbar-width: thin;
+  }
+
+  .prose .tok-pipe__io,
+  .prose .norm-lab__row-io {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .prose .tok-pipe__io-arrow,
+  .prose .norm-lab__row-arrow {
+    justify-content: start;
+  }
+
+  .prose .tok-flow-arrow {
+    transform: rotate(90deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .prose :where(.tok-lab) {
+    width: 100%;
+    margin: 2rem 0;
+    border-radius: 12px;
+    transform: none;
+  }
+
+  .prose .bound-lab__panel-head {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .prose .bound-lab__count {
+    align-self: flex-start;
+  }
+
+  .prose .tok-pipe__footer {
+    flex-wrap: wrap;
+  }
+
+  .prose .tok-pipe__footer .tok-lab__status {
+    order: 3;
+    flex-basis: 100%;
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .prose .tok-lab__header,
+  .prose .tok-lab__note,
+  .prose .tok-pipe__samples,
+  .prose .tok-pipe__rail-wrap,
+  .prose .tok-pipe__panels,
+  .prose .tok-pipe__footer,
+  .prose .norm-lab__controls,
+  .prose .norm-lab__panel,
+  .prose .bound-lab__controls,
+  .prose .bound-lab__panel {
+    padding-right: 0.9rem;
+    padding-left: 0.9rem;
+  }
+
+  .prose .norm-lab .tok-lab__status,
+  .prose .bound-lab .tok-lab__status {
+    padding-right: 0.9rem;
+    padding-left: 0.9rem;
+  }
+
+  .prose .bound-lab__scenario {
+    margin-right: 0.9rem;
+    margin-left: 0.9rem;
+  }
+
+  .prose .tok-pipe__sample-choices,
+  .prose .norm-lab__preset-choices,
+  .prose .bound-lab__choices {
+    grid-template-columns: 1fr;
+  }
+
+  .prose .norm-lab__row-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prose .tok-lab *,
+  .prose .tok-lab *::before,
+  .prose .tok-lab *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------- print */
+
+@media print {
+  .prose :where(.tok-lab) {
+    width: 100%;
+    margin: 1.5rem 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .prose :where(
+      .tok-pipe__sample-choices,
+      .tok-pipe__rail,
+      .tok-pipe__footer,
+      .norm-lab__preset-choices,
+      .bound-lab__choices,
+      .tok-lab__status
+    ) {
+    display: none;
+  }
+
+  .prose :where(.tok-pipe__panel, .norm-lab__panel, .bound-lab__panel)[hidden] {
+    display: block;
+  }
+
+  .prose :where(.tok-pipe__panel, .norm-lab__panel, .bound-lab__panel)
+    + :where(.tok-pipe__panel, .norm-lab__panel, .bound-lab__panel) {
+    margin-top: 1.1rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .prose .tok-lab * {
+    animation: none !important;
+    break-inside: avoid;
+  }
+}

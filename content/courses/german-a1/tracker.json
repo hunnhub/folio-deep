@@ -1,0 +1,885 @@
+{
+  "title": "German A1: zero-beginner to completion",
+  "description": "A progressive learning map that begins with usable German and first sentences, then adds everyday vocabulary and grammar in dependency order before Goethe A1 exam practice and final review.",
+  "storageKey": "course-topic-progress:german-a1",
+  "groups": [
+    {
+      "id": "start-here",
+      "title": "Start Here",
+      "summary": "Useful German from day one: greetings, spelling, sounds, repair phrases, and numbers.",
+      "accent": "#9c3b27",
+      "topics": [
+        {
+          "id": "greetings",
+          "title": "Greetings and introductions",
+          "description": "Say hello, give your name, ask simple questions, and answer politely.",
+          "href": "/learn/german-a1/17-greetings-and-introductions",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Choose common greetings and goodbyes for friendly and polite situations.",
+            "Say your name with Ich heiße and ask another person's name with du or Sie.",
+            "Give a tiny introduction with name, origin, city, and language.",
+            "Use polite beginner phrases like bitte, danke, Entschuldigung, and Freut mich."
+          ]
+        },
+        {
+          "id": "alphabet-and-spelling",
+          "title": "Alphabet and spelling",
+          "description": "Spell names, addresses, email words, and short personal details clearly.",
+          "href": "/learn/german-a1/18-alphabet-and-spelling",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Recognize the German alphabet and common letter names that confuse English speakers.",
+            "Spell first names, family names, cities, and simple email addresses.",
+            "Use beginner prompts such as Wie schreibt man das? and Buchstabieren Sie bitte.",
+            "Ask for repetition or slower spelling with Wie bitte?, Noch einmal bitte, and Langsam bitte.",
+            "Use simple alternatives for ä, ö, ü, and ß when a keyboard or form requires them."
+          ]
+        },
+        {
+          "id": "german-sounds-and-classroom",
+          "title": "German sounds and classroom survival",
+          "description": "Hear and produce essential German sound patterns and use repair phrases when speech is unclear.",
+          "status": "Planned.",
+          "objectives": [
+            "Recognize useful sound patterns such as ei, ie, eu, sch, ch, z, w, and v.",
+            "Pronounce umlauts and ß carefully enough to be understood.",
+            "Ask someone to repeat, slow down, spell, or explain a word.",
+            "Understand frequent learning and exam instructions such as hören, lesen, schreiben, and ankreuzen."
+          ]
+        },
+        {
+          "id": "numbers-in-german",
+          "title": "Numbers in German",
+          "description": "Recognize and build German numbers from zero to one hundred, including patterns like einundzwanzig and siebenundsechzig.",
+          "href": "/learn/german-a1/16-numbers-in-german",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Recognize German numbers from 0 to 20.",
+            "Learn the tens from zwanzig to neunzig.",
+            "Build two-digit numbers with the ones + und + tens pattern.",
+            "Avoid common spelling mistakes such as einsundzwanzig, sechszehn, and siebenzig.",
+            "Read simple hundreds and phone numbers in beginner contexts."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first-sentences",
+      "title": "First Sentences",
+      "summary": "Build a dependable sentence core before adding heavier case and ending patterns.",
+      "accent": "#8a5a2b",
+      "topics": [
+        {
+          "id": "personal-pronouns-nominative",
+          "title": "Personal pronouns in nominative",
+          "description": "Use ich, du, er, sie, es, wir, ihr, sie, and Sie when the pronoun is the subject.",
+          "href": "/learn/german-a1/02-personal-pronouns-nominative",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Name the German nominative personal pronouns.",
+            "Replace simple subject nouns with er, sie, or es.",
+            "Choose du, ihr, or Sie based on who you are speaking to.",
+            "Use the verb and context to understand sie and Sie."
+          ]
+        },
+        {
+          "id": "sein-verb-conjugation",
+          "title": "Sein verb conjugation",
+          "description": "Use ich bin, du bist, er ist, wir sind, ihr seid, and sie/Sie sind in simple A1 sentences.",
+          "href": "/learn/german-a1/07-sein-verb-conjugation",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Know that sein means to be and is irregular.",
+            "Match each subject pronoun with the correct present-tense form of sein.",
+            "Use sein for identity, location, and simple descriptions.",
+            "Read sind correctly with wir, they-sie, and formal Sie."
+          ]
+        },
+        {
+          "id": "noun-gender",
+          "title": "Noun gender",
+          "description": "Learn German noun gender as der, die, and das article memory, with simple A1 noun clues and examples.",
+          "href": "/learn/german-a1/09-noun-gender",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Understand that every singular German noun is masculine, feminine, or neuter.",
+            "Learn nouns together with der, die, or das.",
+            "Understand that grammatical gender is not always natural gender.",
+            "Use simple clues like -ung, -chen, and -in without treating them as perfect rules."
+          ]
+        },
+        {
+          "id": "noun-plurals-and-capitalization",
+          "title": "Noun capitalization and common plurals",
+          "description": "Recognize German nouns, learn them with an article and plural, and use the most common A1 plural patterns.",
+          "status": "Planned.",
+          "objectives": [
+            "Write German nouns with a capital letter.",
+            "Learn each noun as article + noun + plural.",
+            "Recognize common plural patterns such as -e, -er, -en/-n, -s, and no ending.",
+            "Use die with all plural nouns while remembering that the noun form may also change."
+          ]
+        },
+        {
+          "id": "nominative-articles",
+          "title": "Nominative articles",
+          "description": "Use der, die, das, die and ein, eine, ein when the noun is the subject or after Das ist.",
+          "href": "/learn/german-a1/01-nominative-articles",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Understand what nominative means in beginner German.",
+            "Choose der, die, das, or die for definite nouns.",
+            "Choose ein, eine, or ein for singular indefinite nouns.",
+            "Remember that plural indefinite nouns usually use no ein-word."
+          ]
+        },
+        {
+          "id": "present-tense-basics",
+          "title": "Present tense basics",
+          "description": "Use regular German present-tense endings in short A1 statements and yes/no questions.",
+          "href": "/learn/german-a1/08-present-tense-basics",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Match ich, du, er, sie, es, wir, ihr, sie, and Sie with regular present-tense endings.",
+            "Use common verbs such as lernen, machen, wohnen, spielen, kommen, and arbeiten.",
+            "Build simple statements and yes/no questions with present-tense action verbs.",
+            "Avoid adding bin, bist, or sind before regular action verbs."
+          ]
+        },
+        {
+          "id": "haben-verb-conjugation",
+          "title": "Haben verb conjugation",
+          "description": "Use habe, hast, hat, haben, and habt in simple A1 statements and questions.",
+          "href": "/learn/german-a1/06-haben-verb-conjugation",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Understand that haben means to have in common A1 sentences.",
+            "Choose the correct present-tense haben form for each subject pronoun.",
+            "Use haben with simple phrases such as Zeit, Hunger, Durst, ein Buch, and eine Tasche.",
+            "Form yes/no questions such as Hast du Zeit? and Haben Sie Zeit?"
+          ]
+        },
+        {
+          "id": "verb-second-word-order",
+          "title": "Verb-second word order",
+          "description": "Build clear A1 statements where the conjugated verb stays in the second position.",
+          "status": "Planned.",
+          "objectives": [
+            "Understand the basic German statement pattern: subject + verb + rest.",
+            "Keep the conjugated verb in position 2 after short time or place phrases.",
+            "Read simple everyday sentences without losing the main verb.",
+            "Avoid English word order when a sentence starts with heute, morgen, or hier."
+          ]
+        },
+        {
+          "id": "yes-no-and-w-questions",
+          "title": "Yes/no and W-questions",
+          "description": "Ask and answer beginner questions with wer, wie, wo, woher, wohin, was, wann, and wie viel.",
+          "status": "Planned.",
+          "objectives": [
+            "Form yes/no questions by putting the verb first.",
+            "Ask for name, origin, address, time, price, and place with common W-question words.",
+            "Answer short Goethe A1-style personal questions in complete simple sentences.",
+            "Recognize question words in listening and reading tasks."
+          ]
+        },
+        {
+          "id": "negation-nicht-kein",
+          "title": "Negation with nicht and kein",
+          "description": "Say not, no, and not any in simple A1 sentences.",
+          "href": "/learn/german-a1/25-negation-nicht-kein",
+          "status": "Lesson in progress.",
+          "objectives": [
+            "Choose nein, nicht, or the correct form of kein in simple negative answers and sentences.",
+            "Use kein, keine, and keinen with indefinite, plural, and article-free nouns.",
+            "Use nicht with verbs, adjectives, details, definite noun phrases, and possessive noun phrases.",
+            "Place nicht late for whole-action negation and directly before a specifically contrasted detail.",
+            "Use beginner expressions such as noch nicht, noch kein, nicht mehr, and kein ... mehr."
+          ]
+        },
+        {
+          "id": "personal-details-and-forms",
+          "title": "Personal details and forms",
+          "description": "Give and understand basic information such as name, age, origin, address, phone number, and email.",
+          "href": "/learn/german-a1/19-personal-details-and-forms",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Introduce yourself with name, age, origin, city, language, and one simple hobby or job detail.",
+            "Read and fill simple A1 form labels such as Vorname, Familienname, Geburtsdatum, Adresse, PLZ, Telefonnummer, and E-Mail-Adresse.",
+            "Ask and answer polite personal-detail questions about address, phone number, email, age, and origin.",
+            "Practice original Goethe A1-style form fields, self-introduction, spelling, and number prompts."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "people-and-description",
+      "title": "People, Possession, and Description",
+      "summary": "Talk about family and people, show ownership, and add simple descriptions in manageable steps.",
+      "accent": "#5f6f1f",
+      "topics": [
+        {
+          "id": "possessive-pronouns-nominative",
+          "title": "Possessive pronouns in nominative",
+          "description": "Use mein, meine, dein, deine, sein, seine, ihr, ihre, unser, unsere, euer, eure, Ihr, and Ihre before nominative nouns.",
+          "href": "/learn/german-a1/03-possessive-pronouns-nominative",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Understand that possessive words show who owns or is connected to a noun.",
+            "Choose the possessive base word for my, your, his, her, our, their, and formal your.",
+            "Use the short form before masculine and neuter nominative nouns.",
+            "Use the -e form before feminine and plural nominative nouns."
+          ]
+        },
+        {
+          "id": "common-adjectives-and-opposites",
+          "title": "Common adjectives, colors, and opposites",
+          "description": "Describe people and things with high-frequency A1 adjectives before learning detailed adjective endings.",
+          "status": "Planned.",
+          "objectives": [
+            "Use common pairs such as groß/klein, alt/neu, gut/schlecht, and teuer/billig.",
+            "Use colors and simple appearance words in short descriptions.",
+            "Place an adjective after sein without adding an ending.",
+            "Compare a simple description after sein with an adjective placed before a noun."
+          ]
+        },
+        {
+          "id": "family-and-people",
+          "title": "Family and people",
+          "description": "Describe family members, friends, age, marital status, and simple personal relationships.",
+          "href": "/learn/german-a1/22-family-and-people",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Name close family members and common people words with their articles.",
+            "Use simple possessive phrases for my mother, his brother, her son, and our children.",
+            "Describe people with A1 details such as age, city, marital status, and simple adjectives.",
+            "Answer and ask original Goethe A1-style family questions in short spoken or written sentences."
+          ]
+        },
+        {
+          "id": "adjective-endings-nominative",
+          "title": "Adjective endings in nominative",
+          "description": "Use simple adjective endings before nominative nouns with der, die, das, ein, eine, and plural noun phrases.",
+          "href": "/learn/german-a1/04-adjective-endings-nominative",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Know when an adjective needs an ending before a noun.",
+            "Use -e after der, die, and das in singular nominative phrases.",
+            "Use -en after definite plural die.",
+            "Use -er, -e, and -es after ein, eine, and ein.",
+            "Keep possessive word plus adjective endings for a later lesson."
+          ]
+        },
+        {
+          "id": "possessive-adjective-endings-nominative",
+          "title": "Possessive words with adjective endings",
+          "description": "Build nominative phrases like mein neuer Tisch, deine kleine Tasche, mein neues Buch, and meine guten Freunde.",
+          "href": "/learn/german-a1/05-possessive-adjective-endings-nominative",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Understand how possessive words and adjectives work together before a nominative noun.",
+            "Use -er for masculine adjective endings after possessive words.",
+            "Use -e for feminine and -es for neuter adjective endings after possessive words.",
+            "Use -en for plural adjective endings after possessive words."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "actions-and-objects",
+      "title": "Actions, Objects, and Everyday Requests",
+      "summary": "Handle direct objects, shopping and meals, modal language, routines, requests, and connected ideas.",
+      "accent": "#1f6f78",
+      "topics": [
+        {
+          "id": "accusative-articles",
+          "title": "Accusative articles",
+          "description": "Use den, die, das, die and einen, eine, ein when the noun is the direct object.",
+          "href": "/learn/german-a1/10-accusative-articles",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Understand what accusative means in beginner German.",
+            "Change der to den for masculine direct objects.",
+            "Keep die, das, and plural die the same as in the nominative.",
+            "Use einen, eine, and ein for indefinite direct objects.",
+            "Keep the subject in nominative while the direct object takes accusative."
+          ]
+        },
+        {
+          "id": "accusative-pronouns",
+          "title": "Personal pronouns in accusative",
+          "description": "Use mich, dich, ihn, sie, es, uns, euch, sie, and formal Sie as direct objects.",
+          "href": "/learn/german-a1/11-personal-pronouns-accusative",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Understand that accusative pronouns replace direct objects.",
+            "Use mich, dich, uns, and euch when people receive the action.",
+            "Replace masculine direct objects with ihn.",
+            "Use sie and es for feminine, plural, and neuter direct objects.",
+            "Read lowercase sie and formal Sie carefully in object position."
+          ]
+        },
+        {
+          "id": "possessive-pronouns-accusative",
+          "title": "Possessive pronouns in accusative",
+          "description": "Use meinen, deine, mein, meine and the matching possessive forms before accusative direct objects.",
+          "href": "/learn/german-a1/13-possessive-pronouns-accusative",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Understand that possessive words can mark a direct object in the accusative.",
+            "Use -en for masculine singular possessive direct objects such as meinen Vater.",
+            "Keep feminine, neuter, and plural possessive forms the same as their nominative-looking forms.",
+            "Choose the owner first, then choose the accusative ending from the noun."
+          ]
+        },
+        {
+          "id": "food-shopping-prices",
+          "title": "Food, shopping, and prices",
+          "description": "Use A1 words for food, shops, quantities, prices, and polite buying phrases.",
+          "href": "/learn/german-a1/24-food-shopping-prices",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Name common food, drink, shops, and shopping objects.",
+            "Ask for a price and understand simple euro amounts.",
+            "Use ich möchte, bitte, danke, and numbers in buying situations.",
+            "Use basic quantities such as ein Kilo, 100 Gramm, eine Flasche, and eine Packung.",
+            "Read short signs, offers, receipts, and shopping notes."
+          ]
+        },
+        {
+          "id": "restaurant-meals-and-ordering",
+          "title": "Meals, cafés, and restaurant language",
+          "description": "Order food and drink, understand a simple menu, and handle a short café or restaurant exchange.",
+          "status": "Planned.",
+          "objectives": [
+            "Name common meals and simple menu categories.",
+            "Order politely with ich möchte, ich nehme, and bitte.",
+            "Ask for the bill and understand common payment questions.",
+            "State a simple preference or dietary need with kein and ohne."
+          ]
+        },
+        {
+          "id": "modal-verbs-and-moechten",
+          "title": "Modal verbs and möchten",
+          "description": "Use kann, muss, will, and möchte with an infinitive for ability, need, wants, and polite requests.",
+          "status": "Planned.",
+          "objectives": [
+            "Match ich, du, er/sie/es, wir, ihr, and sie/Sie with common modal forms.",
+            "Put the action verb at the end in sentences such as Ich möchte Kaffee trinken.",
+            "Use können for ability and möchten for polite requests.",
+            "Build short exam-useful sentences about plans, needs, and appointments."
+          ]
+        },
+        {
+          "id": "separable-verbs-daily-routine",
+          "title": "Separable verbs and daily routine",
+          "description": "Use common separable verbs such as aufstehen, einkaufen, anrufen, and mitkommen in present tense.",
+          "status": "Planned.",
+          "objectives": [
+            "Understand that the prefix often moves to the end in a main sentence.",
+            "Use daily routine verbs in short A1 sentences.",
+            "Recognize separable verbs in short messages and schedules.",
+            "Avoid keeping the whole infinitive together in normal present-tense statements."
+          ]
+        },
+        {
+          "id": "polite-requests-and-imperatives",
+          "title": "Polite requests and imperatives",
+          "description": "Understand simple instructions and make short requests with bitte, koennen, and imperative forms.",
+          "status": "Planned.",
+          "objectives": [
+            "Understand classroom and exam instructions such as lesen Sie, hören Sie, and schreiben Sie.",
+            "Make polite requests like Können Sie mir helfen?",
+            "Use simple du, ihr, and Sie command patterns at A1 level.",
+            "Respond to requests with Ja, gern, Bitte, Danke, and Entschuldigung."
+          ]
+        },
+        {
+          "id": "accusative-prepositions",
+          "title": "Accusative prepositions",
+          "description": "Use durch, für, gegen, ohne, and um with accusative articles and pronouns.",
+          "href": "/learn/german-a1/15-accusative-prepositions",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Learn the common prepositions that always take the accusative.",
+            "Use für, ohne, durch, gegen, and um with accusative articles.",
+            "Build short phrases like für dich, ohne den Schlüssel, and um den Tisch.",
+            "Choose accusative pronouns after these prepositions, such as mich, dich, ihn, uns, and euch."
+          ]
+        },
+        {
+          "id": "adjective-endings-accusative",
+          "title": "Adjective endings in accusative",
+          "description": "Use adjective endings before accusative direct-object nouns with den, die, das, einen, eine, ein, and plural phrases.",
+          "href": "/learn/german-a1/12-adjective-endings-accusative",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Understand when an adjective before a direct-object noun needs an accusative ending.",
+            "Use -en after den and einen with masculine accusative nouns.",
+            "Use -e with feminine forms and -es after ein with neuter nouns.",
+            "Use -en with definite plural die and -e with no-article plural objects.",
+            "Keep possessive-word adjective endings for a later lesson."
+          ]
+        },
+        {
+          "id": "possessive-adjective-endings-accusative",
+          "title": "Possessive pronouns and adjectives in accusative",
+          "description": "Build direct-object phrases like meinen kleinen Bruder, deine neue Tasche, mein neues Buch, and meine guten Freunde.",
+          "href": "/learn/german-a1/14-possessive-adjective-endings-accusative",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Understand how possessive words and adjectives work together before accusative direct objects.",
+            "Use -en on both the possessive word and adjective for masculine accusative phrases.",
+            "Use -e for feminine adjective endings and -es for neuter adjective endings after possessive words.",
+            "Use -en for plural adjective endings after possessive words.",
+            "Compare nominative phrases like mein kleiner Bruder with accusative phrases like meinen kleinen Bruder."
+          ]
+        },
+        {
+          "id": "conjunctions-and-simple-links",
+          "title": "Connect ideas with und, aber, oder, and denn",
+          "description": "Join short A1 statements without losing the normal main-clause word order.",
+          "status": "Planned.",
+          "objectives": [
+            "Connect matching ideas with und.",
+            "Show a contrast with aber and a choice with oder.",
+            "Give a short reason with denn while keeping the conjugated verb in position 2.",
+            "Use zuerst, dann, and danach to order a short routine."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time-and-daily-life",
+      "title": "Time and Daily Life",
+      "summary": "Use schedules and everyday topic vocabulary, then finish with a small A1 past-time toolkit.",
+      "accent": "#2f6f4f",
+      "topics": [
+        {
+          "id": "dates-and-time",
+          "title": "Dates and time",
+          "description": "Use numbers in simple dates, clock times, appointments, and schedules.",
+          "href": "/learn/german-a1/20-dates-and-time",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Say simple clock times and understand everyday forms such as halb neun and Viertel nach acht.",
+            "Read German dates in day.month order and use dates in short messages and forms.",
+            "Use um for clock times, am for days and exact dates, and im for months.",
+            "Read appointment cards, opening hours, and short Goethe A1-style schedule tasks.",
+            "Ask and answer simple time questions with Wann...? and Um wie viel Uhr...?"
+          ]
+        },
+        {
+          "id": "days-months-and-schedules",
+          "title": "Days, months, and schedules",
+          "description": "Talk about weekdays, months, dates, opening hours, and simple calendar plans.",
+          "href": "/learn/german-a1/21-days-months-and-schedules",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Use weekdays, repeated weekday forms, and months in simple plans.",
+            "Read opening hours, course plans, appointment cards, and short schedules.",
+            "Say when something happens with am Montag, montags, im Mai, and um acht Uhr.",
+            "Answer original Goethe A1-style schedule questions across listening, reading, writing, and speaking."
+          ]
+        },
+        {
+          "id": "work-school-and-daily-routine",
+          "title": "Work, school, and daily routine",
+          "description": "Talk about jobs, school, courses, common activities, and a simple day.",
+          "status": "Planned.",
+          "objectives": [
+            "Name common A1 jobs, school words, and course words.",
+            "Describe a simple daily routine with present-tense verbs.",
+            "Use time phrases such as morgens, mittags, abends, heute, and morgen.",
+            "Read short messages about work, school, and appointments."
+          ]
+        },
+        {
+          "id": "reflexive-verbs-and-personal-care",
+          "title": "Reflexive verbs and personal care",
+          "description": "Use a small set of everyday reflexive verbs for routines, health, and appointments.",
+          "status": "Planned.",
+          "objectives": [
+            "Use mich, dich, sich, uns, and euch with selected A1 reflexive verbs.",
+            "Talk about washing, getting dressed, meeting, and feeling well or unwell.",
+            "Keep the reflexive pronoun close to the conjugated verb in simple statements.",
+            "Recognize fixed reflexive phrases without treating every verb as reflexive."
+          ]
+        },
+        {
+          "id": "free-time-hobbies-invitations",
+          "title": "Free time, hobbies, and invitations",
+          "description": "Talk about hobbies, weekend plans, invitations, likes, dislikes, and simple replies.",
+          "status": "Planned.",
+          "objectives": [
+            "Name common hobbies and free-time activities.",
+            "Use gern, nicht gern, and lieber in short sentences.",
+            "Invite someone and accept or decline politely.",
+            "Write and understand short messages about meeting times and plans."
+          ]
+        },
+        {
+          "id": "weather-seasons-clothing",
+          "title": "Weather, seasons, and clothing",
+          "description": "Use simple weather, season, color, and clothing words in everyday A1 contexts.",
+          "status": "Planned.",
+          "objectives": [
+            "Understand basic weather words and seasons.",
+            "Name common clothes and colors with articles.",
+            "Use simple descriptions such as Es ist kalt and Die Jacke ist blau.",
+            "Read short weather, clothing, and shopping contexts."
+          ]
+        },
+        {
+          "id": "nature-and-animals",
+          "title": "Nature, animals, and the local environment",
+          "description": "Understand and use a compact A1 vocabulary set for common animals, plants, and outdoor places.",
+          "status": "Planned.",
+          "objectives": [
+            "Name common pets, farm animals, trees, flowers, and outdoor places.",
+            "Describe an animal or place with simple colors and adjectives.",
+            "Use es gibt to say what is present in a park, garden, or neighborhood.",
+            "Understand short notices about animals, parks, and the local environment."
+          ]
+        },
+        {
+          "id": "health-and-appointments",
+          "title": "Health and appointments",
+          "description": "Use simple body, health, doctor, and appointment phrases without going beyond A1.",
+          "status": "Planned.",
+          "objectives": [
+            "Name common body and health words.",
+            "Say simple problems such as Ich habe Kopfschmerzen and Mir geht es nicht gut.",
+            "Make or understand a short appointment message.",
+            "Use polite phrases at a reception, pharmacy, or doctor's office."
+          ]
+        },
+        {
+          "id": "past-time-war-hatte-perfect",
+          "title": "Perfekt: talking about the past",
+          "description": "Talk about yesterday and completed everyday events with haben or sein, a useful past participle, war, and hatte.",
+          "href": "/learn/german-a1/26-perfekt-past-tense",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Build a complete Perfekt sentence with a conjugated form of haben or sein and a past participle.",
+            "Form regular participles and recognize common irregular, -ieren, inseparable-prefix, and separable-verb patterns.",
+            "Choose haben for most activities and sein for frequent movement, change-of-state, bleiben, and sein verbs.",
+            "Keep the helper in position 2 and the past participle at the end of a simple statement.",
+            "Ask and answer short questions about yesterday, study, food, travel, and completed everyday activities.",
+            "Use war and hatte in short personal past descriptions."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dative-and-place",
+      "title": "Dative, Home, and Getting Around",
+      "summary": "Add receiver phrases and the place language needed for homes, towns, services, and travel.",
+      "accent": "#6a4aa0",
+      "topics": [
+        {
+          "id": "home-and-living",
+          "title": "Home and living",
+          "description": "Talk about rooms, furniture, address, rent, and simple living situations.",
+          "href": "/learn/german-a1/23-home-and-living",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Name common rooms and household objects with articles.",
+            "Describe where you live using simple location phrases.",
+            "Read short housing ads and address details.",
+            "Ask and answer basic questions about an apartment, room, address, balcony, and rent."
+          ]
+        },
+        {
+          "id": "dative-articles",
+          "title": "Dative case overview and articles",
+          "description": "Understand dative receivers and use dem, der, dem, den plus einem, einer, einem in useful A1 patterns.",
+          "href": "/learn/german-a1/27-dative-case-overview",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Identify the doer, thing, and receiver in short nominative, accusative, and dative sentences.",
+            "Use dem for masculine and neuter, der for feminine, and den for plural dative nouns.",
+            "Use einem, einer, einem and matching kein or possessive-word endings before dative nouns.",
+            "Add -n to dative plural nouns where needed and recognize the main no-extra-n patterns.",
+            "Recognize common dative verbs, prepositions, contractions, and Wo location phrases.",
+            "Ask Wem? and build simple receiver-first sentences such as Ich gebe dem Kind den Ball."
+          ]
+        },
+        {
+          "id": "dative-pronouns",
+          "title": "Personal pronouns in dative",
+          "description": "Use mir, dir, ihm, ihr, uns, euch, ihnen, and polite Ihnen for receivers, experiences, and useful A1 dative phrases.",
+          "href": "/learn/german-a1/28-personal-pronouns-dative",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Use the complete dative-pronoun set: mir, dir, ihm, ihr, uns, euch, ihnen, and Ihnen.",
+            "Replace dative noun phrases such as dem Mann, der Frau, dem Kind, and den Kindern with the correct pronoun.",
+            "Ask Wem? and use dative people with geben, helfen, danken, gehören, gefallen, and es geht.",
+            "Distinguish familiar dir and euch, lowercase ihnen for to them, and capital Ihnen for polite to you.",
+            "Compare nominative, accusative, and dative pronouns and use safe A1 object order such as Ich gebe dir das Buch and Ich gebe es ihm."
+          ]
+        },
+        {
+          "id": "possessive-pronouns-dative",
+          "title": "Possessive pronouns in dative",
+          "description": "Use meinem, meiner, meinem, meinen and the matching possessive forms before dative nouns in clear A1 sentences.",
+          "href": "/learn/german-a1/29-possessive-pronouns-dative",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Choose the owner first, then use -em, -er, or -en from the dative noun group.",
+            "Use the full dative possessive set for my, your, his, her, its, our, their, and polite your.",
+            "Build masculine, feminine, neuter, and plural phrases such as meinem Vater, meiner Mutter, meinem Kind, and meinen Freunden.",
+            "Handle euer forms, ihr versus Ihr, and the extra -n on many dative plural nouns.",
+            "Compare possessive phrases across nominative, accusative, and dative and use them in short receiver, verb, and preposition sentences."
+          ]
+        },
+        {
+          "id": "dative-prepositions",
+          "title": "Dative prepositions",
+          "description": "Use aus, bei, mit, nach, seit, von, and zu with the dative case.",
+          "status": "Planned.",
+          "objectives": [
+            "Learn the common prepositions that always take the dative.",
+            "Use mit and zu with dative articles and pronouns.",
+            "Build short phrases like mit dem Bus and zu der Schule."
+          ]
+        },
+        {
+          "id": "dative-everyday-verbs",
+          "title": "Dative verbs in everyday sentences",
+          "description": "Use common A1 verb patterns with dative people, including actions, reactions, ownership, wishes, and fixed everyday expressions.",
+          "href": "/learn/german-a1/30-dative-everyday-verbs",
+          "status": "Lesson and exercise ready.",
+          "objectives": [
+            "Recognize when a verb pattern selects a dative person and ask Wem? to identify that person.",
+            "Change definite, indefinite, possessive, and plural noun phrases into the dative forms required by the verb.",
+            "Use mir, dir, ihm, ihr, uns, euch, ihnen, and polite Ihnen with helfen, danken, antworten, glauben, gratulieren, folgen, and zuhören.",
+            "Build viewpoint sentences with gefallen, schmecken, passen, stehen, gehören, fehlen, and passieren, keeping the thing or event as the subject.",
+            "Use fixed expressions such as Wie geht es dir?, Es tut mir leid, and Mein Kopf tut mir weh.",
+            "Use jemandem etwas wünschen and other receiver-plus-thing patterns with a dative person and an accusative thing.",
+            "Contrast dative verbs with accusative patterns such as jemanden fragen and jemanden willkommen heißen."
+          ]
+        },
+        {
+          "id": "place-phrases-wo-wohin",
+          "title": "Place phrases with wo and wohin",
+          "description": "Use simple location and direction phrases with in, an, auf, bei, zu, and nach.",
+          "status": "Planned.",
+          "objectives": [
+            "Ask where something is with wo and where someone is going with wohin.",
+            "Use dative for simple locations such as in der Schule and auf dem Tisch.",
+            "Use direction phrases such as zur Schule, nach Hause, and in den Park.",
+            "Keep the lesson A1-sized by practicing common fixed phrases first."
+          ]
+        },
+        {
+          "id": "places-in-town-and-public-services",
+          "title": "Places in town and public services",
+          "description": "Find and use essential places such as the post office, bank, pharmacy, police station, and service counter.",
+          "status": "Planned.",
+          "objectives": [
+            "Name common places and services in a town.",
+            "Use es gibt and simple location phrases to say where a service is.",
+            "Understand short opening-hours, queue, counter, and payment notices.",
+            "Ask for simple help at a post office, bank, pharmacy, or information desk."
+          ]
+        },
+        {
+          "id": "travel-directions-transport",
+          "title": "Travel, directions, and transport",
+          "description": "Understand basic transport words, directions, addresses, tickets, and travel times.",
+          "status": "Planned.",
+          "objectives": [
+            "Ask for and understand simple directions and platform information.",
+            "Use common transport words and buy a simple ticket.",
+            "Understand basic travel times, departures, arrivals, and delays.",
+            "Handle essential accommodation and luggage vocabulary in a short travel situation."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goethe-a1-exam-skills",
+      "title": "Goethe A1 Exam Skills",
+      "summary": "Train the four exam skills only after the language foundations and everyday topics are in place.",
+      "accent": "#2f5f8f",
+      "topics": [
+        {
+          "id": "start-deutsch-1-orientation",
+          "title": "Start Deutsch 1 exam orientation",
+          "description": "Understand the adult Goethe-Zertifikat A1: Start Deutsch 1 structure before doing mock practice.",
+          "status": "Planned.",
+          "objectives": [
+            "Know that the exam checks listening, reading, writing, and speaking.",
+            "Understand that the official sample uses Hören, Lesen, Schreiben, and Sprechen sections.",
+            "Use official practice PDFs, audio, solutions, and the vocabulary list as reference points.",
+            "Build a personal weak-skill checklist after each practice attempt."
+          ]
+        },
+        {
+          "id": "hoeren-key-information",
+          "title": "Hören: key information",
+          "description": "Practice listening for numbers, prices, times, days, places, names, and simple decisions in short conversations and announcements.",
+          "status": "Planned.",
+          "objectives": [
+            "Identify key information in short everyday conversations.",
+            "Recognize public announcements, phone messages, and short service situations.",
+            "Practice true/false and multiple-choice listening tasks without translating every word.",
+            "Train number, time, date, and price recognition under time pressure."
+          ]
+        },
+        {
+          "id": "lesen-signs-ads-messages",
+          "title": "Lesen: signs, ads, and messages",
+          "description": "Read short emails, notices, ads, websites, signs, schedules, and service information.",
+          "status": "Planned.",
+          "objectives": [
+            "Find specific information in short personal messages.",
+            "Choose the right notice, ad, or website for a simple need.",
+            "Understand signs and public information at school, shops, stations, and offices.",
+            "Practice true/false and matching-style reading tasks."
+          ]
+        },
+        {
+          "id": "schreiben-forms-short-message",
+          "title": "Schreiben: forms and short messages",
+          "description": "Fill simple forms and write a short personal message with greeting, reason, questions or requests, and closing.",
+          "status": "Planned.",
+          "objectives": [
+            "Fill missing details in a simple form using personal and travel information.",
+            "Write about 30 beginner-friendly words for a short message.",
+            "Include a suitable greeting and closing.",
+            "Answer all bullet points with simple, understandable sentences."
+          ]
+        },
+        {
+          "id": "sprechen-teil-1-introduce-yourself",
+          "title": "Sprechen Teil 1: introduce yourself",
+          "description": "Prepare a short self-introduction and answer basic follow-up questions about spelling and numbers.",
+          "status": "Planned.",
+          "objectives": [
+            "Introduce yourself with name, country, city, languages, job or study, and hobby.",
+            "Spell your first name, family name, city, or street.",
+            "Say phone, mobile, house, postal-code, and simple ID-style numbers clearly.",
+            "Answer personal questions calmly in one or two short sentences."
+          ]
+        },
+        {
+          "id": "sprechen-teil-2-ask-give-information",
+          "title": "Sprechen Teil 2: ask and give information",
+          "description": "Ask and answer simple topic-card questions about familiar themes such as shopping, family, food, and free time.",
+          "status": "Planned.",
+          "objectives": [
+            "Build simple questions from a topic word and a card word.",
+            "Answer another learner's question with short, relevant information.",
+            "Use polite repair phrases when you do not understand.",
+            "Practice two everyday themes per run, like the official speaking format."
+          ]
+        },
+        {
+          "id": "sprechen-teil-3-requests-responses",
+          "title": "Sprechen Teil 3: requests and responses",
+          "description": "Make everyday requests and respond with simple yes, no, apology, or offer phrases.",
+          "status": "Planned.",
+          "objectives": [
+            "Form a short request from an everyday object or situation.",
+            "Respond with Ja, gern, Natürlich, Leider nicht, or Entschuldigung.",
+            "Use bitte naturally in requests and responses.",
+            "Practice gestures and simple spoken repair without relying on English."
+          ]
+        },
+        {
+          "id": "full-a1-mock-and-error-review",
+          "title": "Full A1 mock test and error review",
+          "description": "Combine original A1-style tasks into timed mock practice and turn mistakes into focused review topics.",
+          "status": "Planned.",
+          "objectives": [
+            "Complete listening, reading, writing, and speaking practice in one sitting.",
+            "Review wrong answers by topic: numbers, articles, questions, vocabulary, or task strategy.",
+            "Rewrite weak writing answers with clearer A1 sentences.",
+            "Repeat speaking cards until answers are understandable, short, and calm."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "review-mixed-practice",
+      "title": "Review and Mixed Practice",
+      "summary": "Consolidate vocabulary, grammar, dialogues, and personal error patterns before A1 completion.",
+      "accent": "#55504a",
+      "topics": [
+        {
+          "id": "article-drills",
+          "title": "Article drills",
+          "description": "Practice choosing the correct article with common A1 nouns.",
+          "status": "Planned.",
+          "objectives": [
+            "Match nouns with der, die, or das.",
+            "Change definite articles to indefinite articles.",
+            "Check answers with short explanations."
+          ]
+        },
+        {
+          "id": "mini-dialogues",
+          "title": "Mini dialogues",
+          "description": "Use new grammar in very short speaking and writing situations.",
+          "status": "Planned.",
+          "objectives": [
+            "Read simple A1 dialogues.",
+            "Replace words to make your own version.",
+            "Practice grammar inside real beginner sentences."
+          ]
+        },
+        {
+          "id": "mixed-case-review",
+          "title": "Mixed nominative, accusative, and dative review",
+          "description": "Compare who does the action, what receives the action, and who receives something.",
+          "status": "Planned.",
+          "objectives": [
+            "Identify subject, direct object, and indirect object in short A1 sentences.",
+            "Choose articles and pronouns across nominative, accusative, and dative.",
+            "Use short explanations instead of memorizing disconnected tables.",
+            "Review common mistakes from earlier grammar lessons."
+          ]
+        },
+        {
+          "id": "verb-form-review",
+          "title": "Verb form review",
+          "description": "Review sein, haben, regular verbs, modal verbs, separable verbs, and question patterns together.",
+          "status": "Planned.",
+          "objectives": [
+            "Choose the correct verb form for each subject pronoun.",
+            "Build short statements, yes/no questions, and W-questions.",
+            "Use modal verb plus infinitive patterns.",
+            "Spot missing or extra verbs in simple learner sentences."
+          ]
+        },
+        {
+          "id": "a1-vocabulary-spaced-review",
+          "title": "A1 vocabulary spaced review",
+          "description": "Review official-theme beginner vocabulary in small sets instead of large memorization dumps.",
+          "status": "Planned.",
+          "objectives": [
+            "Review nouns with articles and useful example phrases.",
+            "Group words by exam-relevant themes such as family, shopping, living, travel, and appointments.",
+            "Practice active recall from English to German and German to meaning.",
+            "Mark words for retry when they block listening, reading, writing, or speaking."
+          ]
+        },
+        {
+          "id": "personal-error-log",
+          "title": "Personal error log",
+          "description": "Turn repeated mistakes into a small weekly correction plan.",
+          "status": "Planned.",
+          "objectives": [
+            "Record frequent article, word order, verb, number, spelling, and vocabulary errors.",
+            "Write one corrected example for each mistake.",
+            "Choose the next lesson or drill based on repeated errors.",
+            "Retest weak points after a short delay."
+          ]
+        }
+      ]
+    }
+  ]
+}

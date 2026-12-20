@@ -1,0 +1,820 @@
+{
+  "title": "Adjective Endings in the Nominative Practice",
+  "description": "A focused A1 exercise for simple adjective endings before nominative nouns with der, die, das, ein, eine, and plural noun phrases.",
+  "level": "A1",
+  "estimatedMinutes": 15,
+  "timeLimitMinutes": 13,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level grammar practice for adjective endings before nominative nouns.",
+    "The exercise uses familiar beginner contexts such as class, family, home, and everyday objects. No exam or textbook questions were copied."
+  ],
+  "glossary": [
+    { "term": "Mann", "meaning": "man" },
+    { "term": "Frau", "meaning": "woman" },
+    { "term": "Kind", "meaning": "child" },
+    { "term": "Kinder", "meaning": "children" },
+    { "term": "Lehrer", "meaning": "male teacher" },
+    { "term": "Lehrerin", "meaning": "female teacher" },
+    { "term": "Bruder", "meaning": "brother" },
+    { "term": "Schwester", "meaning": "sister" },
+    { "term": "Freunde", "meaning": "friends" },
+    { "term": "Buch", "meaning": "book" },
+    { "term": "Bücher", "meaning": "books" },
+    { "term": "Heft", "meaning": "notebook" },
+    { "term": "Tasche", "meaning": "bag" },
+    { "term": "Tisch", "meaning": "table" },
+    { "term": "Tische", "meaning": "tables" },
+    { "term": "Stuhl", "meaning": "chair" },
+    { "term": "Stühle", "meaning": "chairs" },
+    { "term": "Lampe", "meaning": "lamp" },
+    { "term": "Haus", "meaning": "house" },
+    { "term": "Zimmer", "meaning": "room" },
+    { "term": "Wohnung", "meaning": "apartment" },
+    { "term": "Wohnungen", "meaning": "apartments" },
+    { "term": "Auto", "meaning": "car" },
+    { "term": "Kaffee", "meaning": "coffee" },
+    { "term": "alt", "meaning": "old" },
+    { "term": "neu", "meaning": "new" },
+    { "term": "gut", "meaning": "good" },
+    { "term": "klein", "meaning": "small" },
+    { "term": "groß", "meaning": "big" },
+    { "term": "nett", "meaning": "nice" },
+    { "term": "rot", "meaning": "red" },
+    { "term": "schön", "meaning": "beautiful / nice-looking" },
+    { "term": "wichtig", "meaning": "important" },
+    { "term": "teuer", "meaning": "expensive" },
+    { "term": "frei", "meaning": "free / available" },
+    { "term": "hier", "meaning": "here" },
+    { "term": "lernt", "meaning": "learns" },
+    { "term": "spielen", "meaning": "play" },
+    { "term": "wohnt", "meaning": "lives" }
+  ],
+  "questions": [
+    {
+      "id": "q01-definite-masculine",
+      "type": "single-choice",
+      "skill": "Definite masculine",
+      "title": "Choose the correct phrase",
+      "context": "You mean the good man.",
+      "prompt": "Which phrase is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "der gute Mann",
+          "feedback": "Correct. After der in nominative singular, the adjective uses -e."
+        },
+        {
+          "id": "b",
+          "text": "der guter Mann",
+          "feedback": "Guter is used after ein for masculine nouns, not after der."
+        },
+        {
+          "id": "c",
+          "text": "der gutes Mann",
+          "feedback": "Gutes is used after ein for neuter nouns. Mann is masculine."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The definite masculine nominative pattern is der + adjective ending -e: der gute Mann."
+    },
+    {
+      "id": "q02-definite-neuter",
+      "type": "single-choice",
+      "skill": "Definite neuter",
+      "title": "Choose the correct phrase",
+      "context": "You mean the small child.",
+      "prompt": "Which phrase is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "das kleines Kind",
+          "feedback": "Kleines is used after ein for neuter nouns, not after das."
+        },
+        {
+          "id": "b",
+          "text": "das kleine Kind",
+          "feedback": "Correct. After das, the adjective uses -e."
+        },
+        {
+          "id": "c",
+          "text": "das kleiner Kind",
+          "feedback": "Kleiner is masculine after ein, not neuter after das."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The definite neuter nominative pattern is das + adjective ending -e: das kleine Kind."
+    },
+    {
+      "id": "q03-definite-plural-ending",
+      "type": "fill-blank",
+      "skill": "Definite plural",
+      "title": "Fill in the ending",
+      "context": "You mean the good books.",
+      "prompt": "Die gut___ Bücher sind hier.",
+      "placeholder": "Type the ending",
+      "acceptedAnswers": ["en", "-en"],
+      "explanation": "With definite plural die, the adjective ends in -en: die guten Bücher."
+    },
+    {
+      "id": "q04-indefinite-masculine-ending",
+      "type": "fill-blank",
+      "skill": "Indefinite masculine",
+      "title": "Fill in the ending",
+      "context": "You mean a good male teacher.",
+      "prompt": "Ein gut___ Lehrer ist hier.",
+      "placeholder": "Type the ending",
+      "acceptedAnswers": ["er", "-er"],
+      "explanation": "With ein + masculine nominative, the adjective ends in -er: ein guter Lehrer."
+    },
+    {
+      "id": "q05-indefinite-feminine-ending",
+      "type": "fill-blank",
+      "skill": "Indefinite feminine",
+      "title": "Fill in the ending",
+      "context": "You mean a new bag.",
+      "prompt": "Eine neu___ Tasche ist hier.",
+      "placeholder": "Type the ending",
+      "acceptedAnswers": ["e", "-e"],
+      "explanation": "With eine + feminine nominative, the adjective ends in -e: eine neue Tasche."
+    },
+    {
+      "id": "q06-indefinite-neuter",
+      "type": "single-choice",
+      "skill": "Indefinite neuter",
+      "title": "Choose the correct sentence",
+      "context": "You point to one small book for the first time.",
+      "prompt": "Which sentence is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Das ist ein kleine Buch.",
+          "feedback": "Kleine is not the form after ein for a neuter noun."
+        },
+        {
+          "id": "b",
+          "text": "Das ist ein kleines Buch.",
+          "feedback": "Correct. Buch is neuter, so after ein the adjective ends in -es."
+        },
+        {
+          "id": "c",
+          "text": "Das ist ein kleiner Buch.",
+          "feedback": "Kleiner is masculine after ein. Buch is neuter."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The indefinite neuter nominative pattern is ein + adjective ending -es: ein kleines Buch."
+    },
+    {
+      "id": "q07-definite-phrases",
+      "type": "multi-choice",
+      "skill": "Definite adjective endings",
+      "title": "Choose all correct definite phrases",
+      "context": "Select the phrases with correct adjective endings after der, die, das, or plural die.",
+      "prompt": "Which phrases are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "der alte Tisch",
+          "feedback": "Correct. After der, use -e."
+        },
+        {
+          "id": "b",
+          "text": "die neue Lampe",
+          "feedback": "Correct. After die feminine singular, use -e."
+        },
+        {
+          "id": "c",
+          "text": "das kleine Haus",
+          "feedback": "Correct. After das, use -e."
+        },
+        {
+          "id": "d",
+          "text": "die gute Bücher",
+          "feedback": "With definite plural die, use -en: die guten Bücher."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "After der, die, and das in singular, use -e. After definite plural die, use -en."
+    },
+    {
+      "id": "q08-indefinite-phrases",
+      "type": "multi-choice",
+      "skill": "Indefinite adjective endings",
+      "title": "Choose all correct a/an phrases",
+      "context": "Select the correct adjective endings after ein or eine.",
+      "prompt": "Which phrases are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ein guter Kaffee",
+          "feedback": "Correct. Kaffee is masculine, so after ein use -er."
+        },
+        {
+          "id": "b",
+          "text": "eine kleine Tasche",
+          "feedback": "Correct. Tasche is feminine, so after eine use -e."
+        },
+        {
+          "id": "c",
+          "text": "ein neues Heft",
+          "feedback": "Correct. Heft is neuter, so after ein use -es."
+        },
+        {
+          "id": "d",
+          "text": "ein gute Mann",
+          "feedback": "Mann is masculine, so the correct phrase is ein guter Mann."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "After ein: masculine uses -er, neuter uses -es. After eine: feminine uses -e."
+    },
+    {
+      "id": "q09-match-definite",
+      "type": "matching",
+      "skill": "Definite adjective matching",
+      "title": "Match definite phrases",
+      "context": "Match each noun phrase to the same phrase with alt.",
+      "prompt": "Choose the correct adjective phrase.",
+      "pairs": [
+        {
+          "id": "tisch",
+          "left": "der Tisch",
+          "right": "der alte Tisch",
+          "explanation": "Tisch is masculine; after der, use alte."
+        },
+        {
+          "id": "lampe",
+          "left": "die Lampe",
+          "right": "die alte Lampe",
+          "explanation": "Lampe is feminine; after die, use alte."
+        },
+        {
+          "id": "buch",
+          "left": "das Buch",
+          "right": "das alte Buch",
+          "explanation": "Buch is neuter; after das, use alte."
+        },
+        {
+          "id": "stuehle",
+          "left": "die Stühle",
+          "right": "die alten Stühle",
+          "explanation": "Stühle is plural; after plural die, use alten."
+        }
+      ],
+      "explanation": "Definite singular adjectives use -e. Definite plural adjectives use -en."
+    },
+    {
+      "id": "q10-predicate-adjective",
+      "type": "single-choice",
+      "skill": "Adjective after ist",
+      "title": "Choose the correct sentence",
+      "context": "The adjective comes after ist, not before a noun.",
+      "prompt": "Which sentence is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Das Buch ist neu.",
+          "feedback": "Correct. After ist, the adjective stays simple."
+        },
+        {
+          "id": "b",
+          "text": "Das Buch ist neue.",
+          "feedback": "Neue is used before a noun, as in das neue Buch."
+        },
+        {
+          "id": "c",
+          "text": "Das Buch ist neues.",
+          "feedback": "Neues is used after ein before a neuter noun, as in ein neues Buch."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Adjective endings are needed before nouns. After ist, write the simple adjective: neu."
+    },
+    {
+      "id": "q11-no-article-plural",
+      "type": "fill-blank",
+      "skill": "Plural without article",
+      "title": "Fill in the ending",
+      "context": "You mean good books in general.",
+      "prompt": "Gut___ Bücher sind wichtig.",
+      "placeholder": "Type the ending",
+      "acceptedAnswers": ["e", "-e"],
+      "explanation": "With no article in a simple nominative plural phrase, use -e: gute Bücher."
+    },
+    {
+      "id": "q12-das-ist-new-object",
+      "type": "single-choice",
+      "skill": "Das ist + indefinite",
+      "title": "Mini dialogue",
+      "context": "Person A: Was ist das? Person B: Das ist ___",
+      "prompt": "Choose the correct ending for: a new notebook.",
+      "options": [
+        {
+          "id": "a",
+          "text": "ein neue Heft.",
+          "feedback": "Heft is neuter, so after ein the adjective needs -es."
+        },
+        {
+          "id": "b",
+          "text": "ein neues Heft.",
+          "feedback": "Correct. Heft is neuter: ein neues Heft."
+        },
+        {
+          "id": "c",
+          "text": "eine neue Heft.",
+          "feedback": "Eine is feminine. Heft is neuter."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "After Das ist, the noun phrase is nominative: Das ist ein neues Heft."
+    },
+    {
+      "id": "q13-match-meanings",
+      "type": "matching",
+      "skill": "Meaning and endings",
+      "title": "Match English and German",
+      "context": "Match each English phrase to the correct German phrase.",
+      "prompt": "Choose the German phrase.",
+      "pairs": [
+        {
+          "id": "a-small-room",
+          "left": "a small room",
+          "right": "ein kleines Zimmer",
+          "explanation": "Zimmer is neuter, so after ein use kleines."
+        },
+        {
+          "id": "the-small-room",
+          "left": "the small room",
+          "right": "das kleine Zimmer",
+          "explanation": "After das, use kleine."
+        },
+        {
+          "id": "the-small-rooms",
+          "left": "the small rooms",
+          "right": "die kleinen Zimmer",
+          "explanation": "With definite plural die, use kleinen."
+        },
+        {
+          "id": "small-rooms",
+          "left": "small rooms",
+          "right": "kleine Zimmer",
+          "explanation": "With no article in nominative plural, use kleine."
+        }
+      ],
+      "explanation": "The article changes the adjective ending: ein kleines, das kleine, die kleinen, or no article plural kleine."
+    },
+    {
+      "id": "q14-error-check",
+      "type": "single-choice",
+      "skill": "Error correction",
+      "title": "Fix the sentence",
+      "context": "A learner writes: Der guter Lehrer ist nett.",
+      "prompt": "Which correction is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Der gute Lehrer ist nett.",
+          "feedback": "Correct. After der, use the adjective ending -e."
+        },
+        {
+          "id": "b",
+          "text": "Ein gute Lehrer ist nett.",
+          "feedback": "After ein + masculine Lehrer, the adjective would be guter."
+        },
+        {
+          "id": "c",
+          "text": "Der gutes Lehrer ist nett.",
+          "feedback": "Gutes is neuter after ein, not masculine after der."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Der already shows masculine nominative, so the adjective takes -e: der gute Lehrer."
+    },
+    {
+      "id": "q15-feminine-practice",
+      "type": "fill-blank",
+      "skill": "Indefinite feminine",
+      "title": "Fill in the ending",
+      "context": "You mean a nice apartment.",
+      "prompt": "Eine schön___ Wohnung ist teuer.",
+      "placeholder": "Type the ending",
+      "acceptedAnswers": ["e", "-e"],
+      "explanation": "Wohnung is feminine. After eine, the adjective ends in -e: eine schöne Wohnung."
+    },
+    {
+      "id": "q15-sort-ending-groups",
+      "type": "sort",
+      "skill": "Ending groups",
+      "title": "Sort the endings",
+      "context": "Sort each noun phrase by the adjective ending it needs.",
+      "prompt": "Put each phrase under the missing ending.",
+      "buckets": [
+        { "id": "e", "label": "-e" },
+        { "id": "en", "label": "-en" },
+        { "id": "er", "label": "-er" },
+        { "id": "es", "label": "-es" }
+      ],
+      "items": [
+        {
+          "id": "der-alte-tisch",
+          "text": "der alt___ Tisch",
+          "bucketId": "e",
+          "note": "After der in singular, use -e: der alte Tisch."
+        },
+        {
+          "id": "die-neue-tasche",
+          "text": "die neu___ Tasche",
+          "bucketId": "e",
+          "note": "Feminine singular die also uses -e."
+        },
+        {
+          "id": "die-guten-buecher",
+          "text": "die gut___ Bücher",
+          "bucketId": "en",
+          "note": "Plural die uses -en: die guten Bücher."
+        },
+        {
+          "id": "ein-guter-mann",
+          "text": "ein gut___ Mann",
+          "bucketId": "er",
+          "note": "After ein + masculine, use -er."
+        },
+        {
+          "id": "ein-neues-buch",
+          "text": "ein neu___ Buch",
+          "bucketId": "es",
+          "note": "After ein + neuter, use -es."
+        },
+        {
+          "id": "gute-buecher",
+          "text": "gut___ Bücher",
+          "bucketId": "e",
+          "note": "No-article plural uses -e in this simple nominative pattern."
+        }
+      ],
+      "explanation": "The ending depends on the article and noun group: definite singular -e, definite plural -en, ein + masculine -er, ein + neuter -es, and no-article plural -e."
+    },
+    {
+      "id": "q16-final-memory",
+      "type": "fill-blank",
+      "skill": "Memory check",
+      "title": "Final check",
+      "context": "Remember the simple definite singular pattern.",
+      "prompt": "After der, die, and das in nominative singular, the adjective usually ends in ___.",
+      "placeholder": "Type e or -e",
+      "acceptedAnswers": ["e", "-e"],
+      "explanation": "Definite singular uses -e: der gute Mann, die gute Frau, das gute Kind."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh classroom and object examples.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-new-chair",
+          "type": "fill-blank",
+          "skill": "Definite masculine",
+          "title": "Fill in the ending",
+          "context": "You mean the new chair.",
+          "prompt": "Der neu___ Stuhl ist frei.",
+          "placeholder": "Type the ending",
+          "acceptedAnswers": ["e", "-e"],
+          "explanation": "Stuhl is masculine. After der, the adjective ends in -e: der neue Stuhl."
+        },
+        {
+          "id": "v2-q02-old-lamp",
+          "type": "fill-blank",
+          "skill": "Definite feminine",
+          "title": "Fill in the ending",
+          "context": "You mean the old lamp.",
+          "prompt": "Die alt___ Lampe ist hier.",
+          "placeholder": "Type the ending",
+          "acceptedAnswers": ["e", "-e"],
+          "explanation": "Lampe is feminine. After die, the adjective ends in -e: die alte Lampe."
+        },
+        {
+          "id": "v2-q03-small-room",
+          "type": "fill-blank",
+          "skill": "Definite neuter",
+          "title": "Fill in the ending",
+          "context": "You mean the small room.",
+          "prompt": "Das klein___ Zimmer ist schön.",
+          "placeholder": "Type the ending",
+          "acceptedAnswers": ["e", "-e"],
+          "explanation": "Zimmer is neuter. After das, the adjective ends in -e: das kleine Zimmer."
+        },
+        {
+          "id": "v2-q04-new-chairs",
+          "type": "fill-blank",
+          "skill": "Definite plural",
+          "title": "Fill in the ending",
+          "context": "You mean the new chairs.",
+          "prompt": "Die neu___ Stühle sind frei.",
+          "placeholder": "Type the ending",
+          "acceptedAnswers": ["en", "-en"],
+          "explanation": "Stühle is plural. After definite plural die, the adjective ends in -en: die neuen Stühle."
+        },
+        {
+          "id": "v2-q05-indefinite-table",
+          "type": "single-choice",
+          "skill": "Indefinite masculine",
+          "title": "Choose the correct phrase",
+          "context": "You mean an old table.",
+          "prompt": "Which phrase is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ein alter Tisch",
+              "feedback": "Correct. Tisch is masculine, so after ein use alter."
+            },
+            {
+              "id": "b",
+              "text": "ein alte Tisch",
+              "feedback": "After ein + masculine, use -er: alter."
+            },
+            {
+              "id": "c",
+              "text": "eine alte Tisch",
+              "feedback": "Eine is feminine. Tisch is masculine."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The pattern is ein + adjective ending -er + masculine noun: ein alter Tisch."
+        },
+        {
+          "id": "v2-q06-no-article-plural",
+          "type": "multi-choice",
+          "skill": "Plural without article",
+          "title": "Choose all correct plural phrases",
+          "context": "Select the simple plural phrases with no article.",
+          "prompt": "Which phrases are correct in nominative?",
+          "options": [
+            {
+              "id": "a",
+              "text": "gute Stühle",
+              "feedback": "Correct. No article plural uses -e here."
+            },
+            {
+              "id": "b",
+              "text": "kleine Zimmer",
+              "feedback": "Correct. No article plural uses -e here."
+            },
+            {
+              "id": "c",
+              "text": "neuen Bücher",
+              "feedback": "Without definite plural die, use neue Bücher, not neuen Bücher."
+            },
+            {
+              "id": "d",
+              "text": "alte Tische",
+              "feedback": "Correct. No article plural uses -e here."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "d"],
+          "explanation": "Simple nominative plurals without an article use -e: gute Stühle, kleine Zimmer, alte Tische."
+        },
+        {
+          "id": "v2-q07-match-classroom",
+          "type": "matching",
+          "skill": "Known classroom objects",
+          "title": "Match the phrases",
+          "context": "Match each known object phrase to the version with neu.",
+          "prompt": "Choose the correct adjective phrase.",
+          "pairs": [
+            {
+              "id": "stuhl",
+              "left": "der Stuhl",
+              "right": "der neue Stuhl",
+              "explanation": "After der, use neue."
+            },
+            {
+              "id": "tasche",
+              "left": "die Tasche",
+              "right": "die neue Tasche",
+              "explanation": "After die feminine singular, use neue."
+            },
+            {
+              "id": "heft",
+              "left": "das Heft",
+              "right": "das neue Heft",
+              "explanation": "After das, use neue."
+            },
+            {
+              "id": "buecher",
+              "left": "die Bücher",
+              "right": "die neuen Bücher",
+              "explanation": "After definite plural die, use neuen."
+            }
+          ],
+          "explanation": "Known singular nouns use -e after der/die/das. Known plural nouns use -en after die."
+        },
+        {
+          "id": "v2-q08-after-ist",
+          "type": "single-choice",
+          "skill": "Adjective after ist",
+          "title": "Choose the correct sentence",
+          "context": "The adjective is after ist.",
+          "prompt": "Which sentence is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Die Tasche ist klein.",
+              "feedback": "Correct. After ist, the adjective stays simple."
+            },
+            {
+              "id": "b",
+              "text": "Die Tasche ist kleine.",
+              "feedback": "Kleine is used before a noun: die kleine Tasche."
+            },
+            {
+              "id": "c",
+              "text": "Die Tasche ist kleinen.",
+              "feedback": "Kleinen is not used after ist here."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Use no adjective ending after ist: Die Tasche ist klein."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Family, home, colors, and small error checks.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-nice-brother",
+          "type": "single-choice",
+          "skill": "Indefinite masculine",
+          "title": "Choose the correct phrase",
+          "context": "You mean a nice brother.",
+          "prompt": "Which phrase is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ein netter Bruder",
+              "feedback": "Correct. Bruder is masculine, so after ein use netter."
+            },
+            {
+              "id": "b",
+              "text": "ein nette Bruder",
+              "feedback": "After ein + masculine, use -er: netter."
+            },
+            {
+              "id": "c",
+              "text": "eine nette Bruder",
+              "feedback": "Eine is feminine. Bruder is masculine."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The masculine nominative pattern is ein netter Bruder."
+        },
+        {
+          "id": "v3-q02-nice-sister",
+          "type": "fill-blank",
+          "skill": "Indefinite feminine",
+          "title": "Fill in the ending",
+          "context": "You mean a nice sister.",
+          "prompt": "Eine nett___ Schwester wohnt hier.",
+          "placeholder": "Type the ending",
+          "acceptedAnswers": ["e", "-e"],
+          "explanation": "Schwester is feminine. After eine, use -e: eine nette Schwester."
+        },
+        {
+          "id": "v3-q03-nice-child",
+          "type": "fill-blank",
+          "skill": "Indefinite neuter",
+          "title": "Fill in the ending",
+          "context": "You mean a nice child.",
+          "prompt": "Ein nett___ Kind lernt Deutsch.",
+          "placeholder": "Type the ending",
+          "acceptedAnswers": ["es", "-es"],
+          "explanation": "Kind is neuter. After ein, use -es: ein nettes Kind."
+        },
+        {
+          "id": "v3-q04-nice-children",
+          "type": "fill-blank",
+          "skill": "Definite plural",
+          "title": "Fill in the ending",
+          "context": "You mean the nice children.",
+          "prompt": "Die nett___ Kinder spielen.",
+          "placeholder": "Type the ending",
+          "acceptedAnswers": ["en", "-en"],
+          "explanation": "With definite plural die, use -en: die netten Kinder."
+        },
+        {
+          "id": "v3-q05-red-phrases",
+          "type": "multi-choice",
+          "skill": "Mixed adjective endings",
+          "title": "Choose all correct phrases",
+          "context": "Select the phrases with correct adjective endings.",
+          "prompt": "Which phrases are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "das rote Auto",
+              "feedback": "Correct. After das, use -e."
+            },
+            {
+              "id": "b",
+              "text": "eine rote Lampe",
+              "feedback": "Correct. After eine, use -e."
+            },
+            {
+              "id": "c",
+              "text": "ein rotes Heft",
+              "feedback": "Correct. Heft is neuter, so after ein use -es."
+            },
+            {
+              "id": "d",
+              "text": "der roter Tisch",
+              "feedback": "After der, use -e: der rote Tisch."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Definite singular uses -e. Ein + neuter uses -es."
+        },
+        {
+          "id": "v3-q06-match-new-known",
+          "type": "matching",
+          "skill": "New and known phrases",
+          "title": "Match the meanings",
+          "context": "Match each English phrase to the correct German phrase.",
+          "prompt": "Choose the German phrase.",
+          "pairs": [
+            {
+              "id": "a-big-house",
+              "left": "a big house",
+              "right": "ein großes Haus",
+              "explanation": "Haus is neuter, so after ein use großes."
+            },
+            {
+              "id": "the-big-house",
+              "left": "the big house",
+              "right": "das große Haus",
+              "explanation": "After das, use große."
+            },
+            {
+              "id": "a-big-apartment",
+              "left": "a big apartment",
+              "right": "eine große Wohnung",
+              "explanation": "Wohnung is feminine, so after eine use große."
+            },
+            {
+              "id": "the-big-apartments",
+              "left": "the big apartments",
+              "right": "die großen Wohnungen",
+              "explanation": "With definite plural die, use großen."
+            }
+          ],
+          "explanation": "Compare new and known noun phrases: ein großes Haus, das große Haus, eine große Wohnung, die großen Wohnungen."
+        },
+        {
+          "id": "v3-q07-error-house",
+          "type": "single-choice",
+          "skill": "Error correction",
+          "title": "Fix the sentence",
+          "context": "A learner writes: Ein klein Haus ist hier.",
+          "prompt": "Which correction is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ein kleines Haus ist hier.",
+              "feedback": "Correct. Haus is neuter, so after ein use kleines."
+            },
+            {
+              "id": "b",
+              "text": "Ein kleiner Haus ist hier.",
+              "feedback": "Kleiner is masculine after ein. Haus is neuter."
+            },
+            {
+              "id": "c",
+              "text": "Eine kleine Haus ist hier.",
+              "feedback": "Eine is feminine. Haus is neuter."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "For neuter nominative nouns after ein, add -es to the adjective: ein kleines Haus."
+        },
+        {
+          "id": "v3-q08-good-friends",
+          "type": "fill-blank",
+          "skill": "Plural without article",
+          "title": "Fill in the ending",
+          "context": "You mean good friends in general.",
+          "prompt": "Gut___ Freunde sind wichtig.",
+          "placeholder": "Type the ending",
+          "acceptedAnswers": ["e", "-e"],
+          "explanation": "With no article in a simple nominative plural phrase, use -e: gute Freunde."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,803 @@
+{
+  "title": "Adjective Endings in the Accusative Practice",
+  "description": "A focused A1 exercise for adjective endings before accusative direct-object nouns with den, die, das, einen, eine, ein, and plural noun phrases.",
+  "level": "A1",
+  "estimatedMinutes": 15,
+  "timeLimitMinutes": 12,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level grammar practice for adjective endings before accusative direct-object nouns.",
+    "The exercise uses familiar beginner contexts such as family, class, food, home, and everyday objects. No exam or textbook questions were copied."
+  ],
+  "glossary": [
+    { "term": "Akkusativ", "meaning": "accusative case, often used for direct objects" },
+    { "term": "direktes Objekt", "meaning": "direct object; the noun receiving the action" },
+    { "term": "Mann", "meaning": "man" },
+    { "term": "Frau", "meaning": "woman" },
+    { "term": "Kind", "meaning": "child" },
+    { "term": "Kinder", "meaning": "children" },
+    { "term": "Lehrer", "meaning": "male teacher" },
+    { "term": "Vater", "meaning": "father" },
+    { "term": "Hund", "meaning": "dog" },
+    { "term": "Apfel", "meaning": "apple" },
+    { "term": "Äpfel", "meaning": "apples" },
+    { "term": "Buch", "meaning": "book" },
+    { "term": "Bücher", "meaning": "books" },
+    { "term": "Heft", "meaning": "notebook" },
+    { "term": "Hefte", "meaning": "notebooks" },
+    { "term": "Tasche", "meaning": "bag" },
+    { "term": "Tisch", "meaning": "table" },
+    { "term": "Stuhl", "meaning": "chair" },
+    { "term": "Stühle", "meaning": "chairs" },
+    { "term": "Lampe", "meaning": "lamp" },
+    { "term": "Bleistift", "meaning": "pencil" },
+    { "term": "Ticket", "meaning": "ticket" },
+    { "term": "Handy", "meaning": "mobile phone" },
+    { "term": "Auto", "meaning": "car" },
+    { "term": "Kaffee", "meaning": "coffee" },
+    { "term": "alt", "meaning": "old" },
+    { "term": "neu", "meaning": "new" },
+    { "term": "gut", "meaning": "good" },
+    { "term": "klein", "meaning": "small" },
+    { "term": "rot", "meaning": "red" },
+    { "term": "nett", "meaning": "nice" },
+    { "term": "frisch", "meaning": "fresh" },
+    { "term": "lang", "meaning": "long" },
+    { "term": "braucht", "meaning": "needs" },
+    { "term": "sieht", "meaning": "sees" },
+    { "term": "sucht", "meaning": "looks for" },
+    { "term": "kauft", "meaning": "buys" },
+    { "term": "liest", "meaning": "reads" },
+    { "term": "isst", "meaning": "eats" },
+    { "term": "kennt", "meaning": "knows" }
+  ],
+  "questions": [
+    {
+      "id": "q01-den-guten-mann",
+      "type": "single-choice",
+      "skill": "Definite masculine accusative",
+      "title": "Choose the object phrase",
+      "context": "You see the good man.",
+      "prompt": "Which sentence is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich sehe den guten Mann.",
+          "feedback": "Correct. Mann is masculine and receives the action, so use den guten."
+        },
+        {
+          "id": "b",
+          "text": "Ich sehe den gute Mann.",
+          "feedback": "After den with a masculine object, the adjective needs -en: guten."
+        },
+        {
+          "id": "c",
+          "text": "Ich sehe der gute Mann.",
+          "feedback": "Der gute Mann is nominative. Here the man is the direct object."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "For a masculine direct object with the, use den + adjective ending -en: den guten Mann."
+    },
+    {
+      "id": "q02-die-neue-tasche",
+      "type": "fill-blank",
+      "skill": "Definite feminine accusative",
+      "title": "Fill in the ending",
+      "context": "You are looking for the new bag.",
+      "prompt": "Ich suche die neu___ Tasche.",
+      "placeholder": "Type the ending",
+      "acceptedAnswers": ["e", "-e"],
+      "explanation": "Tasche is feminine. Die stays die, and the adjective ending is -e: die neue Tasche."
+    },
+    {
+      "id": "q03-das-kleine-buch",
+      "type": "single-choice",
+      "skill": "Definite neuter accusative",
+      "title": "Choose the phrase",
+      "context": "We read the small book.",
+      "prompt": "Which phrase is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "das kleine Buch",
+          "feedback": "Correct. Buch is neuter, so das stays das and the adjective uses -e."
+        },
+        {
+          "id": "b",
+          "text": "den kleinen Buch",
+          "feedback": "Den is masculine accusative. Buch is neuter."
+        },
+        {
+          "id": "c",
+          "text": "das kleines Buch",
+          "feedback": "Kleines is used after ein for a neuter noun, not after das."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The definite neuter accusative pattern is das + adjective ending -e: das kleine Buch."
+    },
+    {
+      "id": "q04-die-guten-buecher",
+      "type": "fill-blank",
+      "skill": "Definite plural accusative",
+      "title": "Fill in the ending",
+      "context": "You buy the good books.",
+      "prompt": "Ich kaufe die gut___ Bücher.",
+      "placeholder": "Type the ending",
+      "acceptedAnswers": ["en", "-en"],
+      "explanation": "With definite plural die, the adjective ending is -en: die guten Bücher."
+    },
+    {
+      "id": "q05-einen-alten-tisch",
+      "type": "fill-blank",
+      "skill": "Indefinite masculine accusative",
+      "title": "Fill in the ending",
+      "context": "You need one old table.",
+      "prompt": "Ich brauche einen alt___ Tisch.",
+      "placeholder": "Type the ending",
+      "acceptedAnswers": ["en", "-en"],
+      "explanation": "Tisch is masculine and receives the action. After einen, use adjective ending -en: einen alten Tisch."
+    },
+    {
+      "id": "q06-eine-neue-lampe",
+      "type": "single-choice",
+      "skill": "Indefinite feminine accusative",
+      "title": "Choose the object phrase",
+      "context": "Anna buys one new lamp.",
+      "prompt": "Anna kauft ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "eine neue Lampe",
+          "feedback": "Correct. Lampe is feminine, so use eine neue."
+        },
+        {
+          "id": "b",
+          "text": "einen neuen Lampe",
+          "feedback": "Einen neuen is masculine. Lampe is feminine."
+        },
+        {
+          "id": "c",
+          "text": "ein neues Lampe",
+          "feedback": "Ein neues is neuter. Lampe is feminine."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The feminine accusative pattern with a/an is eine + adjective ending -e: eine neue Lampe."
+    },
+    {
+      "id": "q07-ein-neues-heft",
+      "type": "fill-blank",
+      "skill": "Indefinite neuter accusative",
+      "title": "Fill in the ending",
+      "context": "You have one new notebook.",
+      "prompt": "Ich habe ein neu___ Heft.",
+      "placeholder": "Type the ending",
+      "acceptedAnswers": ["es", "-es"],
+      "explanation": "Heft is neuter. After ein, the adjective ending is -es: ein neues Heft."
+    },
+    {
+      "id": "q08-gute-buecher",
+      "type": "fill-blank",
+      "skill": "Plural without article",
+      "title": "Fill in the ending",
+      "context": "You buy good books, not the good books.",
+      "prompt": "Ich kaufe gut___ Bücher.",
+      "placeholder": "Type the ending",
+      "acceptedAnswers": ["e", "-e"],
+      "explanation": "With no article in a simple accusative plural phrase, use -e: gute Bücher."
+    },
+    {
+      "id": "q09-match-definite",
+      "type": "matching",
+      "skill": "Definite accusative adjective endings",
+      "title": "Match known noun phrases",
+      "context": "Match each noun phrase to the accusative phrase with alt.",
+      "prompt": "Choose the correct direct-object phrase.",
+      "pairs": [
+        {
+          "id": "tisch",
+          "left": "der Tisch",
+          "right": "den alten Tisch",
+          "explanation": "Tisch is masculine, so use den alten."
+        },
+        {
+          "id": "tasche",
+          "left": "die Tasche",
+          "right": "die alte Tasche",
+          "explanation": "Tasche is feminine, so use die alte."
+        },
+        {
+          "id": "buch",
+          "left": "das Buch",
+          "right": "das alte Buch",
+          "explanation": "Buch is neuter, so use das alte."
+        },
+        {
+          "id": "stuehle",
+          "left": "die Stühle",
+          "right": "die alten Stühle",
+          "explanation": "Stühle is plural with die, so use alten."
+        }
+      ],
+      "explanation": "Definite accusative adjective endings are den alten, die alte, das alte, and die alten."
+    },
+    {
+      "id": "q10-match-indefinite",
+      "type": "matching",
+      "skill": "Indefinite accusative adjective endings",
+      "title": "Match a/an phrases",
+      "context": "Match each noun phrase to the accusative phrase with neu.",
+      "prompt": "Choose the correct direct-object phrase.",
+      "pairs": [
+        {
+          "id": "stuhl",
+          "left": "ein Stuhl",
+          "right": "einen neuen Stuhl",
+          "explanation": "Stuhl is masculine and accusative, so use einen neuen."
+        },
+        {
+          "id": "lampe",
+          "left": "eine Lampe",
+          "right": "eine neue Lampe",
+          "explanation": "Lampe is feminine, so use eine neue."
+        },
+        {
+          "id": "heft",
+          "left": "ein Heft",
+          "right": "ein neues Heft",
+          "explanation": "Heft is neuter, so use ein neues."
+        },
+        {
+          "id": "buecher",
+          "left": "Bücher",
+          "right": "neue Bücher",
+          "explanation": "With no article plural, use neue Bücher."
+        }
+      ],
+      "explanation": "The a/an pattern is einen neuen, eine neue, ein neues, and no article plural neue."
+    },
+    {
+      "id": "q11-correct-object-phrases",
+      "type": "multi-choice",
+      "skill": "Mixed accusative adjective endings",
+      "title": "Choose all correct object phrases",
+      "context": "Select the phrases with correct accusative adjective endings.",
+      "prompt": "Which phrases are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "den alten Kaffee",
+          "feedback": "Correct. Kaffee is masculine, so use den alten."
+        },
+        {
+          "id": "b",
+          "text": "die kleine Lampe",
+          "feedback": "Correct. Lampe is feminine, so use die kleine."
+        },
+        {
+          "id": "c",
+          "text": "ein neues Handy",
+          "feedback": "Correct. Handy is neuter, so use ein neues."
+        },
+        {
+          "id": "d",
+          "text": "einen neue Tisch",
+          "feedback": "Tisch is masculine, so the adjective should be neuen: einen neuen Tisch."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Masculine direct objects use -en. Feminine uses -e, and neuter after ein uses -es."
+    },
+    {
+      "id": "q12-after-ist",
+      "type": "single-choice",
+      "skill": "Adjective after ist",
+      "title": "Choose the correct sentence",
+      "context": "The adjective comes after ist, not before a noun.",
+      "prompt": "Which sentence is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Der Tisch ist alt.",
+          "feedback": "Correct. After ist, the adjective stays simple."
+        },
+        {
+          "id": "b",
+          "text": "Der Tisch ist alten.",
+          "feedback": "Alten is used before a masculine accusative noun, as in den alten Tisch."
+        },
+        {
+          "id": "c",
+          "text": "Der Tisch ist alter.",
+          "feedback": "Alter is used in a different noun-phrase pattern, not after ist."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Adjective endings are needed before nouns. After ist, write the simple adjective: alt."
+    },
+    {
+      "id": "q13-subject-object",
+      "type": "single-choice",
+      "skill": "Subject and direct object",
+      "title": "Keep the roles clear",
+      "context": "The man buys the red apple.",
+      "prompt": "Which sentence keeps the subject nominative and the direct object accusative?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Der Mann kauft den roten Apfel.",
+          "feedback": "Correct. Der Mann is the subject, and den roten Apfel is the direct object."
+        },
+        {
+          "id": "b",
+          "text": "Den guten Mann kauft den roten Apfel.",
+          "feedback": "Den guten Mann makes the man look like the direct object, not the subject."
+        },
+        {
+          "id": "c",
+          "text": "Der Mann kauft der rote Apfel.",
+          "feedback": "Der rote Apfel is nominative. As the object, use den roten Apfel."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Only the noun phrase receiving the action takes the accusative form: den roten Apfel."
+    },
+    {
+      "id": "q14-error-hund",
+      "type": "single-choice",
+      "skill": "Error correction",
+      "title": "Fix the adjective ending",
+      "context": "A learner writes: Ich sehe den gute Hund.",
+      "prompt": "Which correction is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich sehe den guten Hund.",
+          "feedback": "Correct. Hund is masculine and direct object, so use den guten."
+        },
+        {
+          "id": "b",
+          "text": "Ich sehe der gute Hund.",
+          "feedback": "Der gute Hund is nominative, not accusative direct object."
+        },
+        {
+          "id": "c",
+          "text": "Ich sehe das gute Hund.",
+          "feedback": "Hund is masculine, not neuter."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "After den with a masculine direct object, the adjective ending is -en: den guten Hund."
+    },
+    {
+      "id": "q15-match-meanings",
+      "type": "matching",
+      "skill": "Meaning and endings",
+      "title": "Match English and German",
+      "context": "Match each English sentence to the correct German sentence.",
+      "prompt": "Choose the German sentence.",
+      "pairs": [
+        {
+          "id": "new-chair",
+          "left": "I need a new chair.",
+          "right": "Ich brauche einen neuen Stuhl.",
+          "explanation": "Stuhl is masculine and direct object, so use einen neuen."
+        },
+        {
+          "id": "good-book",
+          "left": "She reads the good book.",
+          "right": "Sie liest das gute Buch.",
+          "explanation": "Buch is neuter, so use das gute."
+        },
+        {
+          "id": "fresh-apples",
+          "left": "We buy fresh apples.",
+          "right": "Wir kaufen frische Äpfel.",
+          "explanation": "No article plural uses -e: frische Äpfel."
+        },
+        {
+          "id": "old-bag",
+          "left": "He looks for the old bag.",
+          "right": "Er sucht die alte Tasche.",
+          "explanation": "Tasche is feminine, so use die alte."
+        }
+      ],
+      "explanation": "Choose the adjective ending from the article, noun gender, number, and direct-object role."
+    },
+    {
+      "id": "q16-final-memory",
+      "type": "fill-blank",
+      "skill": "Memory check",
+      "title": "Final check",
+      "context": "Remember the most visible accusative adjective-ending change.",
+      "prompt": "After den or einen with a masculine direct object, the adjective usually ends in ___.",
+      "placeholder": "Type en or -en",
+      "acceptedAnswers": ["en", "-en"],
+      "explanation": "Use -en: den guten Mann, einen guten Mann, den alten Tisch, einen neuen Stuhl."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh classroom and everyday-object examples.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-neuer-bleistift",
+          "type": "fill-blank",
+          "skill": "Definite masculine accusative",
+          "title": "Fill in the ending",
+          "context": "You are looking for the new pencil.",
+          "prompt": "Ich suche den neu___ Bleistift.",
+          "placeholder": "Type the ending",
+          "acceptedAnswers": ["en", "-en"],
+          "explanation": "Bleistift is masculine and direct object. After den, use neuen."
+        },
+        {
+          "id": "v2-q02-rote-tasche",
+          "type": "fill-blank",
+          "skill": "Definite feminine accusative",
+          "title": "Fill in the ending",
+          "context": "You buy the red bag.",
+          "prompt": "Ich kaufe die rot___ Tasche.",
+          "placeholder": "Type the ending",
+          "acceptedAnswers": ["e", "-e"],
+          "explanation": "Tasche is feminine. The correct phrase is die rote Tasche."
+        },
+        {
+          "id": "v2-q03-kleines-ticket",
+          "type": "single-choice",
+          "skill": "Indefinite neuter accusative",
+          "title": "Choose the object phrase",
+          "context": "Maria needs one small ticket.",
+          "prompt": "Maria braucht ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "ein kleines Ticket",
+              "feedback": "Correct. Ticket is neuter, so use ein kleines."
+            },
+            {
+              "id": "b",
+              "text": "einen kleinen Ticket",
+              "feedback": "Einen kleinen is masculine. Ticket is neuter."
+            },
+            {
+              "id": "c",
+              "text": "eine kleine Ticket",
+              "feedback": "Eine kleine is feminine. Ticket is neuter."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "After ein with a neuter direct object, the adjective ending is -es: ein kleines Ticket."
+        },
+        {
+          "id": "v2-q04-correct-phrases",
+          "type": "multi-choice",
+          "skill": "Mixed accusative adjective endings",
+          "title": "Choose all correct phrases",
+          "context": "Select the phrases that can be direct objects.",
+          "prompt": "Which phrases are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "einen langen Bleistift",
+              "feedback": "Correct. Bleistift is masculine: einen langen."
+            },
+            {
+              "id": "b",
+              "text": "eine rote Lampe",
+              "feedback": "Correct. Lampe is feminine: eine rote."
+            },
+            {
+              "id": "c",
+              "text": "das neue Handy",
+              "feedback": "Correct. Handy is neuter: das neue."
+            },
+            {
+              "id": "d",
+              "text": "die kleine Bücher",
+              "feedback": "With definite plural die, use -en: die kleinen Bücher."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Masculine uses -en, feminine uses -e, neuter after das uses -e, and definite plural uses -en."
+        },
+        {
+          "id": "v2-q05-match-alt",
+          "type": "matching",
+          "skill": "Definite accusative matching",
+          "title": "Match the old phrases",
+          "context": "Match each noun to the direct-object phrase with alt.",
+          "prompt": "Choose the correct phrase.",
+          "pairs": [
+            {
+              "id": "stuhl",
+              "left": "der Stuhl",
+              "right": "den alten Stuhl",
+              "explanation": "Stuhl is masculine."
+            },
+            {
+              "id": "lampe",
+              "left": "die Lampe",
+              "right": "die alte Lampe",
+              "explanation": "Lampe is feminine."
+            },
+            {
+              "id": "handy",
+              "left": "das Handy",
+              "right": "das alte Handy",
+              "explanation": "Handy is neuter."
+            },
+            {
+              "id": "hefte",
+              "left": "die Hefte",
+              "right": "die alten Hefte",
+              "explanation": "Hefte is plural with die."
+            }
+          ],
+          "explanation": "Known direct-object phrases use den alten, die alte, das alte, and die alten."
+        },
+        {
+          "id": "v2-q06-error-stuhl",
+          "type": "single-choice",
+          "skill": "Error correction",
+          "title": "Fix the phrase",
+          "context": "A learner writes: Ich brauche einen klein Stuhl.",
+          "prompt": "Which correction is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ich brauche einen kleinen Stuhl.",
+              "feedback": "Correct. Stuhl is masculine and accusative, so use einen kleinen."
+            },
+            {
+              "id": "b",
+              "text": "Ich brauche ein kleiner Stuhl.",
+              "feedback": "Ein kleiner Stuhl is nominative, not a direct object after brauche."
+            },
+            {
+              "id": "c",
+              "text": "Ich brauche eine kleine Stuhl.",
+              "feedback": "Eine kleine is feminine. Stuhl is masculine."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "For one masculine direct object, use einen + adjective ending -en: einen kleinen Stuhl."
+        },
+        {
+          "id": "v2-q07-neue-hefte",
+          "type": "fill-blank",
+          "skill": "Plural without article",
+          "title": "Fill in the ending",
+          "context": "We buy new notebooks, not the new notebooks.",
+          "prompt": "Wir kaufen neu___ Hefte.",
+          "placeholder": "Type the ending",
+          "acceptedAnswers": ["e", "-e"],
+          "explanation": "With no article in this accusative plural phrase, use -e: neue Hefte."
+        },
+        {
+          "id": "v2-q08-after-ist",
+          "type": "single-choice",
+          "skill": "Adjective after ist",
+          "title": "Choose the correct sentence",
+          "context": "The adjective is after ist.",
+          "prompt": "Which sentence is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Das Buch ist gut.",
+              "feedback": "Correct. After ist, the adjective stays simple."
+            },
+            {
+              "id": "b",
+              "text": "Das Buch ist gute.",
+              "feedback": "Gute is used before some noun phrases, not after ist."
+            },
+            {
+              "id": "c",
+              "text": "Das Buch ist gutes.",
+              "feedback": "Gutes is used before a neuter noun after ein, not after ist."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Use no adjective ending after ist: Das Buch ist gut."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "People, food, and small mixed checks.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-netter-lehrer",
+          "type": "fill-blank",
+          "skill": "Definite masculine accusative",
+          "title": "Fill in the ending",
+          "context": "We see the nice teacher.",
+          "prompt": "Wir sehen den nett___ Lehrer.",
+          "placeholder": "Type the ending",
+          "acceptedAnswers": ["en", "-en"],
+          "explanation": "Lehrer is masculine and direct object. After den, use netten."
+        },
+        {
+          "id": "v3-q02-nette-frau",
+          "type": "single-choice",
+          "skill": "Indefinite feminine accusative",
+          "title": "Choose the object phrase",
+          "context": "I know a nice woman.",
+          "prompt": "Ich kenne ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "eine nette Frau",
+              "feedback": "Correct. Frau is feminine, so use eine nette."
+            },
+            {
+              "id": "b",
+              "text": "einen netten Frau",
+              "feedback": "Einen netten is masculine. Frau is feminine."
+            },
+            {
+              "id": "c",
+              "text": "ein nettes Frau",
+              "feedback": "Ein nettes is neuter. Frau is feminine."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Feminine direct objects use eine + adjective ending -e: eine nette Frau."
+        },
+        {
+          "id": "v3-q03-neues-auto",
+          "type": "fill-blank",
+          "skill": "Indefinite neuter accusative",
+          "title": "Fill in the ending",
+          "context": "They buy one new car.",
+          "prompt": "Sie kaufen ein neu___ Auto.",
+          "placeholder": "Type the ending",
+          "acceptedAnswers": ["es", "-es"],
+          "explanation": "Auto is neuter. After ein, use neues."
+        },
+        {
+          "id": "v3-q04-kleinen-kinder",
+          "type": "fill-blank",
+          "skill": "Definite plural accusative",
+          "title": "Fill in the ending",
+          "context": "Anna sees the small children.",
+          "prompt": "Anna sieht die klein___ Kinder.",
+          "placeholder": "Type the ending",
+          "acceptedAnswers": ["en", "-en"],
+          "explanation": "With definite plural die, use -en: die kleinen Kinder."
+        },
+        {
+          "id": "v3-q05-match-meanings",
+          "type": "matching",
+          "skill": "Meaning and endings",
+          "title": "Match the meanings",
+          "context": "Match each English idea to the correct German object phrase.",
+          "prompt": "Choose the German phrase.",
+          "pairs": [
+            {
+              "id": "red-apple",
+              "left": "the red apple",
+              "right": "den roten Apfel",
+              "explanation": "Apfel is masculine, so use den roten."
+            },
+            {
+              "id": "good-child",
+              "left": "the good child",
+              "right": "das gute Kind",
+              "explanation": "Kind is neuter, so use das gute."
+            },
+            {
+              "id": "new-books",
+              "left": "new books",
+              "right": "neue Bücher",
+              "explanation": "No article plural uses -e."
+            },
+            {
+              "id": "small-bag",
+              "left": "a small bag",
+              "right": "eine kleine Tasche",
+              "explanation": "Tasche is feminine, so use eine kleine."
+            }
+          ],
+          "explanation": "The adjective ending follows the article and noun type in the direct-object phrase."
+        },
+        {
+          "id": "v3-q06-correct-sentences",
+          "type": "multi-choice",
+          "skill": "Sentence check",
+          "title": "Choose all correct sentences",
+          "context": "Select all sentences with correct accusative adjective endings.",
+          "prompt": "Which sentences are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ich esse einen roten Apfel.",
+              "feedback": "Correct. Apfel is masculine and direct object."
+            },
+            {
+              "id": "b",
+              "text": "Du liest ein gutes Buch.",
+              "feedback": "Correct. Buch is neuter after ein, so use gutes."
+            },
+            {
+              "id": "c",
+              "text": "Wir kaufen frische Äpfel.",
+              "feedback": "Correct. No article plural uses -e: frische."
+            },
+            {
+              "id": "d",
+              "text": "Sie sucht den kleine Tasche.",
+              "feedback": "Tasche is feminine, so use die kleine Tasche."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Check the noun type first: masculine, feminine, neuter, or plural."
+        },
+        {
+          "id": "v3-q07-error-vater",
+          "type": "single-choice",
+          "skill": "Error correction",
+          "title": "Fix the sentence",
+          "context": "A learner writes: Er sieht der gute Vater.",
+          "prompt": "Which correction is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Er sieht den guten Vater.",
+              "feedback": "Correct. Vater is masculine and direct object."
+            },
+            {
+              "id": "b",
+              "text": "Er sieht den gute Vater.",
+              "feedback": "After den, the adjective needs -en: guten."
+            },
+            {
+              "id": "c",
+              "text": "Er sieht das gute Vater.",
+              "feedback": "Vater is masculine, not neuter."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Der gute Vater becomes den guten Vater as a direct object."
+        },
+        {
+          "id": "v3-q08-memory-pattern",
+          "type": "single-choice",
+          "skill": "Memory pattern",
+          "title": "Choose the pattern",
+          "context": "Use the order masculine, feminine, neuter, plural.",
+          "prompt": "Which definite accusative pattern is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "den guten Mann, die gute Frau, das gute Kind, die guten Kinder",
+              "feedback": "Correct. This is the definite accusative adjective pattern."
+            },
+            {
+              "id": "b",
+              "text": "der gute Mann, die gute Frau, das gute Kind, die guten Kinder",
+              "feedback": "The masculine accusative object needs den guten, not der gute."
+            },
+            {
+              "id": "c",
+              "text": "den gute Mann, die guten Frau, das guten Kind, die gute Kinder",
+              "feedback": "These adjective endings do not match the simple accusative pattern."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "For definite accusative phrases: masculine den + -en, feminine die + -e, neuter das + -e, plural die + -en."
+        }
+      ]
+    }
+  ]
+}

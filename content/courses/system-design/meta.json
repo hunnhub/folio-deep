@@ -1,0 +1,7 @@
+{
+  "title": "System Design, From the Ground Up",
+  "description": "A practical, no-fluff path through system design: the method, the building blocks, and worked examples. Work through it in order and you will be able to reason about real systems instead of reciting buzzwords.",
+  "status": "private",
+  "cover": "/learn/system-design/cover.svg",
+  "sections": ["Foundations", "Building Blocks", "Case Studies"]
+}

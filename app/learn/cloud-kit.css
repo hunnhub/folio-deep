@@ -1,0 +1,2217 @@
+/*
+ * The cloud kit: blocks for the CLF-C02 guide (lib/lesson-blocks/cloud-kit).
+ * Same paper and frame as the visual kit, and colour only where it means
+ * something:
+ *
+ *   steel   demand served, a neutral component
+ *   ochre   paid for but unused (waste)
+ *   rust    wrong, turned away, a limit
+ *   green   correct, nothing lost
+ *   gold    the trigger words in a question
+ */
+
+.prose :where(.ck) {
+  --ck-steel: #3a6b8a;
+  --ck-ochre: #bf7034;
+  --ck-gold: #9a8638;
+  --ck-ok: #2f7e63;
+  --ck-ok-bg: #edf7f1;
+  --ck-ok-text: #225d49;
+  --ck-bad: #9c3b27;
+  --ck-bad-bg: #f8ece7;
+  --ck-panel: #f7f5ef;
+  --ck-card: #fdfcfa;
+  --ck-frame: #e4dfd4;
+  --ck-frame-strong: #d3cdc0;
+  --ck-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-theme="dark"] .prose :where(.ck) {
+  --ck-steel: #83b7d2;
+  --ck-ochre: #d8955c;
+  --ck-gold: #d1bb6d;
+  --ck-ok: #8fc3a5;
+  --ck-ok-bg: #16302a;
+  --ck-ok-text: #9ed7be;
+  --ck-bad: #e0875c;
+  --ck-bad-bg: #33211a;
+  --ck-panel: #1f1e1b;
+  --ck-card: #262522;
+  --ck-frame: #33312c;
+  --ck-frame-strong: #45423b;
+}
+
+.prose .ck :where(p, ol, ul, li, figure, table) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.prose .ck :where(ol, ul) {
+  padding-left: 0;
+  list-style: none;
+}
+
+.prose .ck :where(li) {
+  padding-left: 0;
+}
+
+.prose .ck :where(li)::marker {
+  content: none;
+}
+
+.prose .ck-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Wide blocks break out of the reading column, like the visual kit. */
+.prose .ck-cap,
+.prose .ck-cards {
+  position: relative;
+  width: min(58rem, calc(100vw - 2rem));
+  max-width: none;
+  margin: 2.4rem 50%;
+  overflow: hidden;
+  border: 1px solid var(--ck-frame);
+  border-radius: 14px;
+  background-color: var(--ck-panel);
+  transform: translateX(-50%);
+}
+
+.prose .ck__head {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0;
+  padding: 1rem 1.25rem 0.95rem;
+  border-bottom: 1px solid var(--ck-frame);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  letter-spacing: normal;
+  text-align: left;
+}
+
+.prose .ck__kind {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.prose .ck__title {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.prose .ck__intro {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* ------------------------------------------------------ exam-style question */
+
+.prose .ck-q {
+  position: relative;
+  margin: 2rem 0;
+  border: 1px solid var(--ck-frame-strong);
+  border-radius: 12px;
+  background-color: var(--ck-panel);
+  padding: 1.05rem 1.1rem 1.1rem;
+}
+
+.prose .ck-q__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+
+.prose .ck-q__kind {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 680;
+}
+
+.prose .ck-q__task {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+}
+
+.prose .ck-q__stem {
+  margin-top: 0.55rem;
+  color: var(--ink);
+  font-size: 1.01rem;
+  font-weight: 520;
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+
+.prose .ck-q__cue {
+  border-radius: 3px;
+  background-color: transparent;
+  color: inherit;
+  padding: 0 0.1em;
+  margin: 0 -0.1em;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.prose .ck-q[data-ck-state="done"] .ck-q__cue {
+  background-color: color-mix(in srgb, var(--ck-gold) 20%, transparent);
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--ck-gold) 70%, transparent);
+}
+
+.prose .ck-q__choose {
+  margin-top: 0.45rem;
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 680;
+}
+
+.prose .ck-q__options {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.prose .ck-q__item {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.prose .ck-q__option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--ck-frame);
+  border-radius: 9px;
+  background-color: var(--ck-card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.97rem;
+  line-height: 1.42;
+  padding: 0.66rem 0.78rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    color 0.18s ease, opacity 0.18s ease, transform 0.18s ease;
+}
+
+.prose .ck-q[data-ck-state="open"] .ck-q__option:hover {
+  border-color: var(--ck-frame-strong);
+  transform: translateY(-1px);
+}
+
+.prose .ck-q__option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.prose .ck-q__letter {
+  display: grid;
+  width: 1.55rem;
+  height: 1.55rem;
+  place-items: center;
+  border: 1px solid var(--ck-frame-strong);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+/* Multiple response shows square letters, the way the exam's checkboxes look. */
+.prose .ck-q:not([data-ck-choose="1"]) .ck-q__letter {
+  border-radius: 5px;
+}
+
+.prose .ck-q__text {
+  min-width: 0;
+  padding-top: 0.06rem;
+}
+
+.prose .ck-q__mark {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.2rem;
+}
+
+.prose .ck-q[data-ck-state="open"] .ck-q__option[aria-pressed="true"] {
+  border-color: var(--ink);
+  background-color: color-mix(in srgb, var(--surface) 70%, var(--ck-card));
+}
+
+.prose .ck-q[data-ck-state="open"] .ck-q__option[aria-pressed="true"] .ck-q__letter {
+  border-color: var(--ink);
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.prose .ck-q[data-ck-state="done"] .ck-q__option {
+  cursor: default;
+  opacity: 0.66;
+}
+
+.prose .ck-q[data-ck-state="done"] .ck-q__option[data-ck-correct="true"] {
+  border-color: var(--ck-ok);
+  background-color: var(--ck-ok-bg);
+  color: var(--ck-ok-text);
+  opacity: 1;
+}
+
+.prose .ck-q[data-ck-state="done"] .ck-q__option[data-ck-correct="true"] .ck-q__letter {
+  border-color: var(--ck-ok);
+  background-color: var(--ck-ok);
+  color: var(--ck-card);
+}
+
+.prose .ck-q[data-ck-state="done"] .ck-q__option[aria-pressed="true"][data-ck-correct="false"] {
+  border-color: var(--ck-bad);
+  background-color: var(--ck-bad-bg);
+  color: var(--ck-bad);
+  opacity: 1;
+}
+
+.prose .ck-q[data-ck-state="done"] .ck-q__option[aria-pressed="true"][data-ck-correct="false"] .ck-q__letter {
+  border-color: var(--ck-bad);
+  background-color: var(--ck-bad);
+  color: var(--ck-card);
+}
+
+.prose .ck-q[data-ck-state="done"] .ck-q__option[data-ck-correct="true"] .ck-q__mark,
+.prose .ck-q[data-ck-state="done"] .ck-q__option[aria-pressed="true"] .ck-q__mark {
+  background-color: currentColor;
+  mask: var(--ck-mark) center / contain no-repeat;
+}
+
+.prose .ck-q__option[data-ck-correct="true"] {
+  --ck-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.prose .ck-q__option[data-ck-correct="false"] {
+  --ck-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.prose .ck-q__why {
+  margin-left: 2.95rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.prose .ck-q__verdict {
+  font-weight: 700;
+}
+
+.prose .ck-q__option[data-ck-correct="true"] + .ck-q__why .ck-q__verdict {
+  color: var(--ck-ok);
+}
+
+.prose .ck-q__option[data-ck-correct="false"] + .ck-q__why .ck-q__verdict {
+  color: var(--ck-bad);
+}
+
+.prose .ck-q[data-ck-state="done"] .ck-q__why {
+  animation: ck-rise 0.35s var(--ck-ease) both;
+}
+
+.prose .ck-q__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  margin-top: 0.85rem;
+}
+
+.prose .ck-q__actions:has(.ck-q__status:empty):not(:has(.ck-q__check)) {
+  display: none;
+}
+
+.prose .ck-q__check,
+.prose .ck-q__retry {
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background-color: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 640;
+  line-height: 1.2;
+  padding: 0.48rem 0.95rem;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.prose .ck-q__check:disabled {
+  cursor: default;
+  opacity: 0.38;
+}
+
+.prose .ck-q__retry {
+  justify-self: start;
+  border-color: var(--ck-frame-strong);
+  background-color: transparent;
+  color: var(--ink);
+}
+
+.prose .ck-q__retry:hover {
+  border-color: var(--ink);
+}
+
+.prose .ck-q__status {
+  font-size: 0.92rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.prose .ck-q[data-ck-result="right"] .ck-q__status {
+  color: var(--ck-ok);
+}
+
+.prose .ck-q[data-ck-result="wrong"] .ck-q__status {
+  color: var(--ck-bad);
+}
+
+.prose .ck-q__after {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+  border-top: 1px solid var(--ck-frame);
+  padding-top: 0.85rem;
+}
+
+.prose .ck-q__after-label,
+.prose .ck-card__label {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prose .ck-q__cues,
+.prose .ck-card__cues {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.prose .ck-q__cues .ck-q__after-label,
+.prose .ck-card__cues .ck-card__label {
+  flex-basis: 100%;
+  margin-bottom: 0;
+}
+
+.prose .ck-q__chip,
+.prose .ck-card__chip {
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--ck-gold) 16%, transparent);
+  color: color-mix(in srgb, var(--ck-gold) 55%, var(--ink));
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 0.18rem 0.6rem;
+}
+
+.prose .ck-q__rule {
+  color: var(--ink);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+/* Before answering, reasons and the debrief stay out of sight. */
+@media (scripting: enabled) {
+  .prose .ck-q:not([data-ck-state="done"]) .ck-q__why,
+  .prose .ck-q:not([data-ck-state="done"]) .ck-q__after {
+    display: none;
+  }
+}
+
+.prose .ck-q[data-ck-pop] {
+  animation: ck-pop 0.7s var(--ck-ease);
+}
+
+@keyframes ck-pop {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ck-ok) 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--ck-ok) 0%, transparent);
+  }
+}
+
+@keyframes ck-rise {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------ concept cards */
+
+.prose .ck-cards__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.prose .ck-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 1px solid var(--ck-frame);
+  border-radius: 10px;
+  background-color: var(--ck-card);
+  padding: 0.95rem 1rem 1rem;
+}
+
+.prose .ck-card__tag {
+  color: var(--ck-steel);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prose .ck-card__name {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 680;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.prose .ck-card__body {
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.52;
+}
+
+.prose .ck-card__cues {
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.prose .ck-card__not {
+  border-top: 1px dashed var(--ck-frame-strong);
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  padding-top: 0.55rem;
+}
+
+/* ------------------------------------------------------------- capacity lab */
+
+.prose .ck-cap__picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.9rem 1.25rem 0;
+}
+
+.prose .ck-cap__pick {
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background-color: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 620;
+  line-height: 1.2;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.prose .ck-cap__pick:hover {
+  border-color: var(--ink);
+}
+
+.prose .ck-cap__pick[aria-pressed="true"] {
+  border-color: var(--ink);
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.prose .ck-cap__pick:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.prose .ck-cap__body {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem 1.25rem 1.1rem;
+}
+
+.prose .ck-cap__chart {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.prose .ck-cap__axis-label {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+}
+
+.prose .ck-cap__plot {
+  position: relative;
+  height: clamp(12rem, 34vw, 16rem);
+  margin-left: 2.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.prose .ck-cap__grid {
+  position: absolute;
+  inset: 0;
+}
+
+.prose .ck-cap__gridline {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-top: 1px solid var(--ck-frame);
+}
+
+.prose .ck-cap__gridline:first-child {
+  border-top-color: var(--ck-frame-strong);
+}
+
+.prose .ck-cap__tick {
+  position: absolute;
+  right: calc(100% + 0.45rem);
+  top: 0;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.prose .ck-cap__cols {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: clamp(0.2rem, 1.2vw, 0.6rem);
+  padding: 0 0.2rem;
+}
+
+.prose .ck-cap__col {
+  position: relative;
+  height: 100%;
+}
+
+.prose .ck-cap__stack {
+  position: absolute;
+  right: 12%;
+  bottom: 0;
+  left: 12%;
+  display: flex;
+  height: 100%;
+  flex-direction: column-reverse;
+}
+
+.prose .ck-cap__seg {
+  display: block;
+  flex: none;
+  transition: height 0.55s var(--ck-ease);
+}
+
+.prose .ck-cap__seg--served {
+  height: var(--s);
+  border-radius: 0 0 2px 2px;
+  background-color: var(--ck-steel);
+}
+
+.prose .ck-cap__seg--idle {
+  height: var(--i);
+  background-color: color-mix(in srgb, var(--ck-ochre) 30%, transparent);
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ck-ochre) 55%, transparent) 0 2px,
+    transparent 2px 6px
+  );
+}
+
+.prose .ck-cap__seg--unmet {
+  height: var(--u);
+  border: 1.5px dashed var(--ck-bad);
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+  background-color: color-mix(in srgb, var(--ck-bad) 14%, transparent);
+}
+
+.prose .ck-cap__line {
+  position: absolute;
+  right: 2%;
+  bottom: var(--c);
+  left: 2%;
+  height: 0;
+  border-top: 2.5px solid var(--ink);
+  transition: bottom 0.55s var(--ck-ease);
+}
+
+.prose .ck-cap__label {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: -0.5rem;
+  left: -0.5rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.prose .ck-cap__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.prose .ck-cap__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.prose .ck-cap__legend li::before {
+  content: "";
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 2px;
+}
+
+.prose .ck-cap__legend [data-key="served"]::before {
+  background-color: var(--ck-steel);
+}
+
+.prose .ck-cap__legend [data-key="idle"]::before {
+  background-color: color-mix(in srgb, var(--ck-ochre) 30%, transparent);
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ck-ochre) 55%, transparent) 0 2px,
+    transparent 2px 5px
+  );
+}
+
+.prose .ck-cap__legend [data-key="unmet"]::before {
+  border: 1.5px dashed var(--ck-bad);
+  background-color: color-mix(in srgb, var(--ck-bad) 14%, transparent);
+}
+
+.prose .ck-cap__legend [data-key="line"]::before {
+  height: 0;
+  border-top: 2.5px solid var(--ink);
+  border-radius: 0;
+}
+
+/* Notes share one grid cell, so switching never moves what is below. */
+.prose .ck-cap__notes {
+  display: grid;
+}
+
+.prose .ck-cap__note {
+  display: grid;
+  grid-area: 1 / 1;
+  align-content: start;
+  gap: 0.6rem;
+}
+
+.prose .ck-cap__note[data-ck-off] {
+  visibility: hidden;
+}
+
+.prose .ck-cap__note:not([data-ck-off]) {
+  animation: ck-rise 0.3s var(--ck-ease) both;
+}
+
+.prose .ck-cap__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.2rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.prose .ck-cap__stats strong {
+  color: var(--ink);
+  font-weight: 720;
+}
+
+.prose .ck-cap__stats [data-ck-tone="bad"] strong {
+  color: var(--ck-bad);
+}
+
+.prose .ck-cap__say {
+  border-left: 3px solid var(--ck-frame-strong);
+  color: var(--ink);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  padding-left: 0.8rem;
+}
+
+.prose .ck-cap__say-label {
+  display: block;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prose .ck-cap__compare {
+  border-top: 1px solid var(--ck-frame);
+  background-color: color-mix(in srgb, var(--surface) 55%, transparent);
+  padding: 0.75rem 1.25rem 0.9rem;
+}
+
+.prose .ck-cap__compare :where(.table-wrap) {
+  margin: 0;
+  border: 0;
+  overflow-x: auto;
+}
+
+.prose .ck-cap__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.prose .ck-cap__table :where(th, td) {
+  border: 0;
+  border-bottom: 1px solid var(--ck-frame);
+  background: none;
+  padding: 0.45rem 0.6rem 0.45rem 0;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.prose .ck-cap__table thead th {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prose .ck-cap__table tbody th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.prose .ck-cap__table td {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.prose .ck-cap__table tr:last-child :where(th, td) {
+  border-bottom: 0;
+}
+
+.prose .ck-cap__table tr[aria-current] :where(th, td) {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.prose .ck-cap__table tr[aria-current] th::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.45rem;
+  border-radius: 999px;
+  background-color: var(--ink);
+  transform: translateY(-0.05rem);
+}
+
+.prose .ck-cap__table td[data-ck-tone="bad"] {
+  color: var(--ck-bad);
+}
+
+@media (max-width: 40rem) {
+  .prose .ck-cap__plot {
+    margin-left: 1.7rem;
+  }
+
+  .prose .ck-cap__label {
+    font-size: 0.58rem;
+  }
+
+  .prose .ck-cap__picks,
+  .prose .ck-cap__body,
+  .prose .ck-cap__compare {
+    padding-right: 0.9rem;
+    padding-left: 0.9rem;
+  }
+}
+
+/* ----------------------------------------------------------- exam blueprint */
+
+.prose .ck-bp,
+.prose .ck-def {
+  margin: 2.2rem 0;
+  overflow: hidden;
+  border: 1px solid var(--ck-frame);
+  border-radius: 14px;
+  background-color: var(--ck-panel);
+}
+
+.prose .ck-bp {
+  --ck-d1: #2f5a75;
+  --ck-d2: #3a6b8a;
+  --ck-d3: #5b8aa6;
+  --ck-d4: #8fb0c4;
+}
+
+[data-theme="dark"] .prose .ck-bp {
+  --ck-d1: #4f86a6;
+  --ck-d2: #6a9dbb;
+  --ck-d3: #8ab5cf;
+  --ck-d4: #b3cfe0;
+}
+
+.prose .ck-bp__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.1rem 1.25rem;
+}
+
+@media (min-width: 46rem) {
+  .prose .ck-bp__top {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+.prose .ck-bp__grid {
+  display: grid;
+  grid-template-columns: repeat(13, 0.95rem);
+  gap: 0.32rem;
+}
+
+.prose .ck-bp__dot {
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 3px;
+  background-color: var(--ck-steel);
+}
+
+.prose .ck-bp__dot[data-unscored] {
+  background-color: color-mix(in srgb, var(--ck-steel) 22%, var(--ck-card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ck-steel) 45%, transparent);
+}
+
+.prose .ck-bp__key {
+  display: grid;
+  gap: 0.3rem;
+  max-width: 17.5rem;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.prose .ck-bp__key span {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.prose .ck-bp__key span::before {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 2px;
+  background-color: var(--ck-steel);
+  transform: translateY(0.08rem);
+}
+
+.prose .ck-bp__key [data-key="unscored"]::before {
+  background-color: color-mix(in srgb, var(--ck-steel) 22%, var(--ck-card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ck-steel) 45%, transparent);
+}
+
+.prose .ck-bp__facts {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  margin: 0;
+}
+
+.prose .ck-bp__fact dt {
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.prose .ck-bp__value {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+}
+
+.prose .ck-bp__fact dd {
+  margin: 0.2rem 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.prose .ck-bp__split {
+  display: grid;
+  gap: 0.7rem;
+  border-top: 1px solid var(--ck-frame);
+  background-color: color-mix(in srgb, var(--surface) 55%, transparent);
+  padding: 1rem 1.25rem 1.1rem;
+}
+
+.prose .ck-bp__split-title {
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.prose .ck-bp__bar {
+  display: flex;
+  gap: 2px;
+  height: 2rem;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.prose .ck-bp__seg {
+  display: flex;
+  flex-basis: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  color: #fdfcfa;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .prose .ck-bp__seg {
+  color: #1a1916;
+}
+
+.prose .ck-bp :where([data-domain="1"]) {
+  --ck-swatch: var(--ck-d1);
+}
+
+.prose .ck-bp :where([data-domain="2"]) {
+  --ck-swatch: var(--ck-d2);
+}
+
+.prose .ck-bp :where([data-domain="3"]) {
+  --ck-swatch: var(--ck-d3);
+}
+
+.prose .ck-bp :where([data-domain="4"]) {
+  --ck-swatch: var(--ck-d4);
+}
+
+.prose .ck-bp__seg {
+  background-color: var(--ck-swatch);
+}
+
+.prose .ck-bp__seg[data-domain="4"] {
+  color: #1f1e1b;
+}
+
+.prose .ck-bp__rows {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.prose .ck-bp__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.prose .ck-bp__swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+  background-color: var(--ck-swatch);
+  transform: translateY(0.06rem);
+}
+
+.prose .ck-bp__name {
+  color: var(--ink);
+}
+
+.prose .ck-bp__weight {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.prose .ck-bp__count {
+  min-width: 8.5rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@media (max-width: 34rem) {
+  .prose .ck-bp__grid {
+    grid-template-columns: repeat(13, minmax(0, 0.95rem));
+    gap: 0.24rem;
+  }
+
+  .prose .ck-bp__row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .prose .ck-bp__count {
+    grid-column: 2 / -1;
+    min-width: 0;
+    margin-top: -0.3rem;
+    text-align: left;
+  }
+}
+
+/* --------------------------------------------------------------- definition */
+
+.prose .ck-def__sentence {
+  margin: 0;
+  padding: 1.15rem 1.25rem 1.2rem;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.6vw, 1.32rem);
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.prose .ck-def__phrase {
+  border-bottom: 2.5px solid color-mix(in srgb, var(--ck-gold) 75%, transparent);
+  background-color: color-mix(in srgb, var(--ck-gold) 12%, transparent);
+  border-radius: 3px 3px 0 0;
+  padding: 0 0.12em;
+}
+
+.prose .ck-def__n {
+  display: inline-grid;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-left: 0.25rem;
+  place-items: center;
+  border-radius: 999px;
+  background-color: var(--ck-gold);
+  color: var(--ck-card);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 750;
+  line-height: 1;
+  vertical-align: 0.35em;
+}
+
+.prose .ck-def__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.75rem;
+  border-top: 1px solid var(--ck-frame);
+  padding: 1rem 1.25rem 1.15rem;
+}
+
+.prose .ck-def__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  border: 1px solid var(--ck-frame);
+  border-radius: 10px;
+  background-color: var(--ck-card);
+  padding: 0.85rem 0.95rem 0.95rem;
+}
+
+.prose .ck-def__card-phrase {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.prose .ck-def__card-phrase .ck-def__n {
+  margin-left: 0;
+  vertical-align: 0;
+}
+
+.prose .ck-def__means,
+.prose .ck-def__contrast {
+  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.prose .ck-def__contrast {
+  border-top: 1px dashed var(--ck-frame-strong);
+  color: var(--muted);
+  padding-top: 0.5rem;
+}
+
+.prose .ck-def__label {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------- motion, no script, print */
+
+@media (prefers-reduced-motion: reduce) {
+  .prose .ck :where(*),
+  .prose .ck-q[data-ck-pop] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (scripting: none) {
+  .prose .ck-q .ck-q__option[data-ck-correct="true"] {
+    border-color: var(--ck-ok);
+    background-color: var(--ck-ok-bg);
+    color: var(--ck-ok-text);
+  }
+
+  .prose .ck-q__cue {
+    background-color: color-mix(in srgb, var(--ck-gold) 20%, transparent);
+  }
+
+  .prose .ck-q__retry,
+  .prose .ck-q__check,
+  .prose .ck-cap__picks {
+    display: none;
+  }
+
+  .prose .ck-cap__note {
+    grid-area: auto;
+  }
+
+  .prose .ck-cap__note[data-ck-off] {
+    visibility: visible;
+  }
+}
+
+@media print {
+  .prose .ck-cap,
+  .prose .ck-cards {
+    width: auto;
+    margin: 1.5rem 0;
+    transform: none;
+    break-inside: avoid;
+  }
+
+  .prose .ck-q,
+  .prose .ck-bp,
+  .prose .ck-def {
+    break-inside: avoid;
+  }
+
+  .prose .ck-q .ck-q__why {
+    display: block !important;
+  }
+
+  .prose .ck-q .ck-q__after {
+    display: grid !important;
+  }
+
+  .prose .ck-q__retry,
+  .prose .ck-q__check,
+  .prose .ck-cap__picks {
+    display: none !important;
+  }
+
+  .prose .ck-cap__note {
+    grid-area: auto;
+  }
+
+  .prose .ck-cap__note[data-ck-off] {
+    visibility: visible;
+  }
+}
+
+/* ── Question deck ────────────────────────────────────────────────────────
+ * Two or more questions in a row (lib/lesson-blocks/cloud-kit/deck.ts): one
+ * card on top of a visible stack, the next unlocked by answering, a score
+ * card at the end. The stage animates its height as cards swap.
+ */
+
+.prose .ck-deck {
+  margin: 2rem 0 2.5rem;
+  scroll-margin-top: 6rem;
+}
+
+.prose .ck-deck__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.prose .ck-deck__count {
+  color: var(--muted);
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.prose .ck-deck__count b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.prose .ck-deck__dots {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.prose .ck-deck__dot {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border: 1px solid var(--ck-frame-strong);
+  border-radius: 50%;
+  background-color: var(--ck-card);
+  color: var(--muted);
+  cursor: pointer;
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  transition:
+    background-color 0.25s var(--ck-ease),
+    border-color 0.25s var(--ck-ease),
+    color 0.25s var(--ck-ease),
+    box-shadow 0.25s var(--ck-ease),
+    transform 0.25s var(--ck-ease);
+}
+
+.prose .ck-deck__dot:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.prose .ck-deck__dot:disabled {
+  border-style: dashed;
+  cursor: default;
+  opacity: 0.5;
+}
+
+.prose .ck-deck__dot[aria-current="step"] {
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.prose .ck-deck__dot[data-ck-result="right"] {
+  border-color: var(--ck-ok);
+  background-color: var(--ck-ok);
+  color: var(--ck-card);
+}
+
+.prose .ck-deck__dot[data-ck-result="wrong"] {
+  border-color: var(--ck-bad);
+  background-color: var(--ck-bad);
+  color: var(--ck-card);
+}
+
+.prose .ck-deck__dot[data-ck-result="right"][aria-current="step"] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ck-ok) 28%, transparent);
+}
+
+.prose .ck-deck__dot[data-ck-result="wrong"][aria-current="step"] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ck-bad) 28%, transparent);
+}
+
+.prose .ck-deck__stage {
+  position: relative;
+  padding-bottom: 16px;
+  transition: height 0.38s var(--ck-ease);
+}
+
+.prose .ck-deck__stage > .ck-q,
+.prose .ck-deck__end {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  outline: none;
+  box-shadow:
+    0 1px 0 rgba(31, 30, 27, 0.03),
+    0 16px 32px -24px rgba(31, 30, 27, 0.42);
+}
+
+/* The two cards waiting underneath. */
+.prose .ck-deck__plate {
+  position: absolute;
+  z-index: 1;
+  right: 14px;
+  bottom: 8px;
+  left: 14px;
+  height: 56px;
+  border: 1px solid var(--ck-frame-strong);
+  border-radius: 12px;
+  background-color: var(--ck-panel);
+  transition:
+    opacity 0.3s var(--ck-ease),
+    transform 0.3s var(--ck-ease);
+}
+
+.prose .ck-deck__plate + .ck-deck__plate {
+  z-index: 0;
+  right: 28px;
+  bottom: 0;
+  left: 28px;
+  border-color: var(--ck-frame);
+  opacity: 0.75;
+}
+
+.prose .ck-deck[data-ck-left="1"] .ck-deck__plate + .ck-deck__plate,
+.prose .ck-deck[data-ck-left="0"] .ck-deck__plate {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+@media (scripting: enabled) {
+  .prose .ck-deck__stage > [data-ck-off] {
+    display: none;
+  }
+}
+
+.prose .ck-deck__stage > [data-ck-leaving] {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  pointer-events: none;
+  animation: ck-deck-out-next 0.38s var(--ck-ease) forwards;
+}
+
+.prose .ck-deck__stage > [data-ck-leaving="prev"] {
+  z-index: 1;
+  animation-name: ck-deck-out-prev;
+}
+
+.prose .ck-deck__stage > [data-ck-entering="next"] {
+  animation: ck-deck-in-next 0.42s var(--ck-ease) both;
+}
+
+.prose .ck-deck__stage > [data-ck-entering="prev"] {
+  z-index: 3;
+  animation: ck-deck-in-prev 0.42s var(--ck-ease) both;
+}
+
+@keyframes ck-deck-out-next {
+  to {
+    opacity: 0;
+    transform: translate(-44px, -10px) rotate(-3deg);
+  }
+}
+
+@keyframes ck-deck-out-prev {
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+
+@keyframes ck-deck-in-next {
+  from {
+    opacity: 0.35;
+    transform: translateY(16px) scale(0.965);
+  }
+}
+
+@keyframes ck-deck-in-prev {
+  from {
+    opacity: 0;
+    transform: translate(-44px, -10px) rotate(-3deg);
+  }
+}
+
+.prose .ck-deck__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.65rem;
+}
+
+.prose .ck-deck__hint {
+  color: var(--faint);
+  font-size: 0.78rem;
+  text-align: center;
+  transition: opacity 0.25s var(--ck-ease);
+}
+
+.prose .ck-deck[data-ck-ready] .ck-deck__hint,
+.prose .ck-deck[data-ck-finished] .ck-deck__hint {
+  opacity: 0;
+}
+
+.prose .ck-deck__prev,
+.prose .ck-deck__next,
+.prose .ck-deck__restart {
+  border: 1px solid var(--ck-frame-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 560;
+  padding: 0.5rem 1.05rem;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s var(--ck-ease),
+    border-color 0.2s var(--ck-ease),
+    color 0.2s var(--ck-ease),
+    opacity 0.2s var(--ck-ease),
+    transform 0.2s var(--ck-ease);
+}
+
+.prose .ck-deck__prev:hover:not(:disabled),
+.prose .ck-deck__restart:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.prose .ck-deck__prev:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.prose .ck-deck__next {
+  border-color: var(--ink);
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.prose .ck-deck__next:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.prose .ck-deck__next:disabled {
+  border-color: var(--ck-frame);
+  background-color: transparent;
+  color: var(--faint);
+  cursor: not-allowed;
+}
+
+.prose .ck-deck[data-ck-ready] .ck-deck__next {
+  animation: ck-deck-nudge 0.55s var(--ck-ease);
+}
+
+.prose .ck-deck[data-ck-finished] .ck-deck__next {
+  visibility: hidden;
+}
+
+@keyframes ck-deck-nudge {
+  40% {
+    transform: translateX(4px);
+  }
+}
+
+/* The score card */
+
+.prose .ck-deck__end {
+  border: 1px solid var(--ck-frame-strong);
+  border-radius: 12px;
+  background-color: var(--ck-panel);
+  padding: 1.25rem 1.2rem 1.2rem;
+}
+
+.prose .ck-deck__end-kind {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 680;
+}
+
+.prose .ck-deck__end-score {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0.35rem 0 0.35rem;
+}
+
+.prose .ck-deck__end-score b {
+  color: var(--ck-bad);
+  font-size: 2.7rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.prose .ck-deck[data-ck-score="all"] .ck-deck__end-score b {
+  color: var(--ck-ok);
+}
+
+.prose .ck-deck__end:not([data-ck-off]) .ck-deck__end-score b {
+  animation: ck-deck-score 0.55s var(--ck-ease) 0.15s both;
+}
+
+@keyframes ck-deck-score {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.85);
+  }
+}
+
+.prose .ck-deck__end-score span {
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.prose .ck-deck__end-line {
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.prose .ck-deck__end-list {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+.prose .ck-deck__end:not([data-ck-off]) .ck-deck__end-list li {
+  animation: ck-deck-row 0.4s var(--ck-ease) both;
+}
+
+.prose .ck-deck__end-list li:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.prose .ck-deck__end-list li:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.prose .ck-deck__end-list li:nth-child(n + 4) {
+  animation-delay: 180ms;
+}
+
+@keyframes ck-deck-row {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.prose .ck-deck__end-row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1.3rem 1.4rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid var(--ck-frame);
+  border-radius: 9px;
+  background-color: var(--ck-card);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.86rem;
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  transition: border-color 0.2s var(--ck-ease);
+}
+
+.prose .ck-deck__end-row:hover {
+  border-color: var(--ck-frame-strong);
+}
+
+.prose .ck-deck__end-n {
+  color: var(--muted);
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+}
+
+.prose .ck-deck__end-mark {
+  display: grid;
+  width: 1.4rem;
+  height: 1.4rem;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.prose .ck-deck__end-mark[data-ck-result="right"] {
+  background-color: var(--ck-ok-bg);
+  color: var(--ck-ok);
+}
+
+.prose .ck-deck__end-mark[data-ck-result="right"]::after {
+  content: "✓";
+}
+
+.prose .ck-deck__end-mark[data-ck-result="wrong"] {
+  background-color: var(--ck-bad-bg);
+  color: var(--ck-bad);
+}
+
+.prose .ck-deck__end-mark[data-ck-result="wrong"]::after {
+  content: "×";
+}
+
+.prose .ck-deck__end-stem {
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prose .ck-deck__restart {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+@media (scripting: none) {
+  .prose .ck-deck__bar,
+  .prose .ck-deck__nav,
+  .prose .ck-deck__plate,
+  .prose .ck-deck__end {
+    display: none;
+  }
+
+  .prose .ck-deck__stage > .ck-q + .ck-q {
+    margin-top: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prose .ck-deck *,
+  .prose .ck-deck__stage {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .prose .ck-deck__stage > [data-ck-off]:not([data-ck-end]) {
+    display: block;
+  }
+
+  .prose .ck-deck__bar,
+  .prose .ck-deck__nav,
+  .prose .ck-deck__plate,
+  .prose .ck-deck__end {
+    display: none;
+  }
+}
+
+/* ── Scene: drawn artwork with a small cast ───────────────────────────────
+ * lib/lesson-blocks/cloud-kit/scene.ts. Colours are classes so the art
+ * follows the theme; motion is slow and small, and stops for reduced motion.
+ */
+
+.prose .ck-scene {
+  --sc-wall-warm: #efe6d6;
+  --sc-wall-cool: #e9f0f2;
+  --sc-floor: rgba(31, 30, 27, 0.06);
+  --sc-line: rgba(31, 30, 27, 0.12);
+  --sc-rack: #2f3a42;
+  --sc-slot: #3e4b55;
+  --sc-vent: #5a6a75;
+  --sc-paper: #fdfcfa;
+  --sc-box: #cfa274;
+  --sc-tape: #b3864f;
+  --sc-box-label: #f5ecdc;
+  --sc-shirt: var(--ck-ochre);
+  --sc-pants: #34475a;
+  --sc-shoe: #2a2724;
+  --sc-skin: #d6a07a;
+  --sc-hair: #3a2a20;
+  --sc-face: #2a2724;
+  --sc-cloud: #ffffff;
+  --sc-cloud-line: #c3d5e0;
+  --sc-screen: #f4f8fa;
+  --sc-laptop: #46525c;
+  --sc-desk: #b28659;
+  --sc-desk-leg: #8e6a46;
+  --sc-chair: #5b656e;
+  --sc-leaf: #5d9a74;
+  --sc-pot: #b5643f;
+  margin: 1.6rem 0 2rem;
+}
+
+[data-theme="dark"] .prose .ck-scene {
+  --sc-wall-warm: #2b2621;
+  --sc-wall-cool: #1d2529;
+  --sc-floor: rgba(255, 255, 255, 0.04);
+  --sc-line: rgba(255, 255, 255, 0.08);
+  --sc-rack: #141a1f;
+  --sc-slot: #222c33;
+  --sc-vent: #3a4851;
+  --sc-paper: #2f2d29;
+  --sc-box: #9c7a55;
+  --sc-tape: #82633f;
+  --sc-box-label: #c9b796;
+  --sc-cloud: #25313a;
+  --sc-cloud-line: #4a6a7f;
+  --sc-screen: #182127;
+  --sc-laptop: #5d6b76;
+  --sc-desk: #7d5f40;
+  --sc-desk-leg: #634a32;
+  --sc-chair: #6c767f;
+  --sc-leaf: #5f9c78;
+}
+
+.prose .ck-scene__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.prose .ck-scene__labels {
+  display: grid;
+  grid-template-columns: repeat(var(--panels, 2), minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-family: var(--font-code);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.prose .ck-scene__labels span {
+  padding-left: 0.2rem;
+}
+
+.prose .ck-scene__caption {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.prose .ck-scene :where(rect, path, circle) {
+  transform-box: fill-box;
+}
+
+.prose .ck-scene .sc-wall {
+  fill: var(--sc-wall-warm);
+}
+
+.prose .ck-scene .sc-wall--light {
+  fill: var(--sc-wall-cool);
+}
+
+.prose .ck-scene .sc-floor {
+  fill: var(--sc-floor);
+}
+
+.prose .ck-scene .sc-line {
+  fill: none;
+  stroke: var(--sc-line);
+  stroke-width: 1.5;
+}
+
+.prose .ck-scene .sc-frame {
+  fill: none;
+  stroke: var(--ck-frame-strong);
+  stroke-width: 1.5;
+}
+
+.prose .ck-scene .sc-badge {
+  fill: var(--ck-card);
+  stroke: var(--ck-frame-strong);
+  stroke-width: 1.5;
+}
+
+.prose .ck-scene .sc-badge-arrow {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+/* The server room */
+
+.prose .ck-scene .sc-rack {
+  fill: var(--sc-rack);
+}
+
+.prose .ck-scene .sc-slot {
+  fill: var(--sc-slot);
+}
+
+.prose .ck-scene .sc-vent {
+  fill: var(--sc-vent);
+}
+
+.prose .ck-scene .sc-led {
+  animation: sc-blink 2.6s steps(2, jump-none) var(--d, 0s) infinite;
+}
+
+.prose .ck-scene .sc-led--green {
+  fill: #6fd39a;
+}
+
+.prose .ck-scene .sc-led--amber {
+  fill: #f2b14e;
+}
+
+@keyframes sc-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.prose .ck-scene .sc-wave {
+  fill: none;
+  stroke: var(--ck-ochre);
+  stroke-linecap: round;
+  stroke-width: 2.2;
+  opacity: 0;
+  animation: sc-rise 3s ease-out var(--d, 0s) infinite;
+}
+
+@keyframes sc-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  35% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+.prose .ck-scene .sc-paper {
+  fill: var(--sc-paper);
+  stroke: var(--ck-frame-strong);
+}
+
+.prose .ck-scene .sc-cal-head {
+  fill: var(--ck-bad);
+}
+
+.prose .ck-scene .sc-cal-text {
+  fill: #fdfcfa;
+  font-family: var(--font-code);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.prose .ck-scene .sc-day {
+  fill: var(--ck-frame);
+}
+
+.prose .ck-scene .sc-ring {
+  fill: none;
+  stroke: var(--ck-bad);
+  stroke-width: 2.2;
+}
+
+.prose .ck-scene .sc-box {
+  fill: var(--sc-box);
+}
+
+.prose .ck-scene .sc-tape {
+  fill: var(--sc-tape);
+}
+
+.prose .ck-scene .sc-box-label {
+  fill: var(--sc-box-label);
+}
+
+/* The cast */
+
+.prose .ck-scene .sc-shirt {
+  fill: var(--sc-shirt);
+}
+
+.prose .ck-scene .sc-arm {
+  fill: none;
+  stroke: var(--sc-shirt);
+  stroke-linecap: round;
+  stroke-width: 11;
+}
+
+.prose .ck-scene .sc-pants {
+  fill: var(--sc-pants);
+}
+
+.prose .ck-scene .sc-shoe {
+  fill: var(--sc-shoe);
+}
+
+.prose .ck-scene .sc-skin {
+  fill: var(--sc-skin);
+}
+
+.prose .ck-scene .sc-hair {
+  fill: var(--sc-hair);
+}
+
+.prose .ck-scene .sc-eye {
+  fill: var(--sc-face);
+}
+
+.prose .ck-scene .sc-mouth {
+  fill: none;
+  stroke: var(--sc-face);
+  stroke-linecap: round;
+  stroke-width: 1.6;
+}
+
+.prose .ck-scene .sc-worker {
+  animation: sc-trudge 1.6s ease-in-out infinite;
+}
+
+@keyframes sc-trudge {
+  50% {
+    transform: translateY(2.5px);
+  }
+}
+
+.prose .ck-scene .sc-sweat {
+  fill: #7fb6d6;
+  opacity: 0;
+  animation: sc-drip 2.2s ease-in var(--d, 0s) infinite;
+}
+
+@keyframes sc-drip {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.prose .ck-scene .sc-sitter {
+  animation: sc-breathe 4s ease-in-out infinite;
+}
+
+@keyframes sc-breathe {
+  50% {
+    transform: translateY(-1.2px);
+  }
+}
+
+/* Today */
+
+.prose .ck-scene .sc-cloud {
+  fill: var(--sc-cloud);
+  stroke: var(--sc-cloud-line);
+  stroke-width: 2;
+}
+
+.prose .ck-scene .sc-slab {
+  fill: var(--ck-steel);
+}
+
+.prose .ck-scene .sc-elastic {
+  transform-origin: center;
+  animation: sc-elastic 3.6s var(--ck-ease) var(--d, 0s) infinite;
+}
+
+@keyframes sc-elastic {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  45%,
+  60% {
+    opacity: 0.12;
+    transform: scale(0.82);
+  }
+}
+
+.prose .ck-scene .sc-link {
+  fill: none;
+  stroke: var(--sc-cloud-line);
+  stroke-dasharray: 3 5;
+  stroke-width: 2;
+}
+
+.prose .ck-scene .sc-packet {
+  fill: var(--ck-steel);
+  opacity: 0;
+  animation: sc-packet 1.65s linear var(--d, 0s) infinite;
+}
+
+@keyframes sc-packet {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(54px);
+  }
+}
+
+.prose .ck-scene .sc-desk {
+  fill: var(--sc-desk);
+}
+
+.prose .ck-scene .sc-desk-leg {
+  fill: var(--sc-desk-leg);
+}
+
+.prose .ck-scene .sc-laptop {
+  fill: var(--sc-laptop);
+}
+
+.prose .ck-scene .sc-screen {
+  fill: var(--sc-screen);
+}
+
+.prose .ck-scene .sc-bar {
+  fill: var(--ck-steel);
+  opacity: 0.5;
+  transform-origin: bottom;
+}
+
+.prose .ck-scene .sc-capacity {
+  fill: none;
+  stroke: var(--ck-ochre);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.prose .ck-scene .sc-mug {
+  fill: var(--ck-bad);
+}
+
+.prose .ck-scene .sc-mug-handle {
+  fill: none;
+  stroke: var(--ck-bad);
+  stroke-width: 3;
+}
+
+.prose .ck-scene .sc-steam {
+  fill: none;
+  stroke: var(--faint);
+  stroke-linecap: round;
+  stroke-width: 1.6;
+  animation: sc-rise 3.2s ease-out infinite;
+}
+
+.prose .ck-scene .sc-chair {
+  fill: var(--sc-chair);
+}
+
+.prose .ck-scene .sc-pot {
+  fill: var(--sc-pot);
+}
+
+.prose .ck-scene .sc-leaf {
+  fill: var(--sc-leaf);
+  transform-origin: bottom center;
+  animation: sc-sway 5s ease-in-out infinite;
+}
+
+.prose .ck-scene .sc-leaf--dark {
+  fill: var(--ck-ok);
+  animation-delay: -2.5s;
+}
+
+@keyframes sc-sway {
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .prose .ck-scene__labels {
+    gap: 0.75rem;
+    font-size: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prose .ck-scene * {
+    animation: none !important;
+  }
+
+  .prose .ck-scene :where(.sc-wave, .sc-sweat, .sc-packet) {
+    opacity: 0;
+  }
+}
+
+/* A wrong first answer, saved to the mistake bank (components/cloud-kit.tsx). */
+.prose .ck-q__banked {
+  color: var(--muted);
+  font-weight: 450;
+}

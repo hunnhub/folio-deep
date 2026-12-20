@@ -1,0 +1,49 @@
+{
+  "title": "AWS Cloud Practitioner (CLF-C02), From Zero",
+  "description": "Pass the AWS Certified Cloud Practitioner exam starting from nothing, in 12 days. Every lesson teaches one part of the official exam guide with pictures, labs and exam-style questions that explain every wrong answer, then mock exams weighted like the real one.",
+  "status": "private",
+  "cover": "/learn/clf-c02/cover.svg",
+  "sections": [
+    "Start Here",
+    "Cloud Concepts",
+    "How AWS Is Built",
+    "Security and Compliance",
+    "Compute",
+    "Storage and Databases",
+    "Networking",
+    "Data, AI and More Services",
+    "Billing, Pricing and Support",
+    "Exam Sprint"
+  ],
+  "examRoom": {
+    "examName": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "sectionLabel": "Domain",
+    "passPercent": 70,
+    "pace": {
+      "questions": 65,
+      "minutes": 90
+    },
+    "domains": [
+      {
+        "code": "1",
+        "title": "Cloud Concepts",
+        "weight": 24
+      },
+      {
+        "code": "2",
+        "title": "Security and Compliance",
+        "weight": 30
+      },
+      {
+        "code": "3",
+        "title": "Cloud Technology and Services",
+        "weight": 34
+      },
+      {
+        "code": "4",
+        "title": "Billing, Pricing, and Support",
+        "weight": 12
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+<svg viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The shared responsibility model drawn as a stack: your data, IAM, security groups and the guest OS above a terracotta line, and below it an AWS Region with three Availability Zones of data centers.">
+  <defs>
+    <pattern id="clf-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="1.4" fill="#d3c8b4" fill-opacity="0.5" />
+    </pattern>
+    <!-- One rack of servers, reused in every data center -->
+    <g id="clf-rack">
+      <rect x="0" y="0" width="56" height="60" rx="5" fill="#2f3a42" />
+      <rect x="8" y="9" width="40" height="8" rx="2" fill="#3e4b55" />
+      <rect x="8" y="21" width="40" height="8" rx="2" fill="#3e4b55" />
+      <rect x="8" y="33" width="40" height="8" rx="2" fill="#3e4b55" />
+      <rect x="8" y="45" width="40" height="8" rx="2" fill="#3e4b55" />
+      <circle cx="42" cy="13" r="2.2" fill="#6fd39a" />
+      <circle cx="42" cy="25" r="2.2" fill="#6fd39a" />
+      <circle cx="42" cy="37" r="2.2" fill="#f2b14e" />
+      <circle cx="42" cy="49" r="2.2" fill="#6fd39a" />
+    </g>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="1200" height="675" fill="#f7f5ef" />
+  <rect x="28" y="28" width="1144" height="619" fill="url(#clf-grid)" />
+  <rect x="28" y="28" width="1144" height="619" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="72" y="104" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="27" letter-spacing="6" fill="#26221c">AWS CLOUD PRACTITIONER</text>
+  <text x="72" y="134" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" letter-spacing="3.5" fill="#7c7468">FROM ZERO</text>
+  <text x="1128" y="104" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" letter-spacing="2" fill="#9c3b27">CLF-C02</text>
+  <text x="1128" y="134" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="2.5" fill="#7c7468">65 QUESTIONS · 90 MIN</text>
+
+  <!-- Who owns each side of the line -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+    <text x="72" y="264" font-size="14" letter-spacing="3" fill="#7c7468">YOU</text>
+    <text x="72" y="286" font-size="12" letter-spacing="1" fill="#a99c81">in the cloud</text>
+    <text x="72" y="430" font-size="14" letter-spacing="3" fill="#7c7468">AWS</text>
+    <text x="72" y="452" font-size="12" letter-spacing="1" fill="#a99c81">of the cloud</text>
+  </g>
+
+  <!-- Your side: what you configure and protect -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+    <rect x="180" y="228" width="222" height="86" rx="9" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+    <text x="198" y="264" font-size="18" fill="#345f7a">Your data</text>
+    <text x="198" y="292" font-size="13" fill="#7c7468">encrypt it, back it up</text>
+
+    <rect x="422" y="228" width="222" height="86" rx="9" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+    <text x="440" y="264" font-size="18" fill="#345f7a">IAM</text>
+    <text x="440" y="292" font-size="13" fill="#7c7468">who can do what</text>
+
+    <rect x="664" y="228" width="222" height="86" rx="9" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+    <text x="682" y="264" font-size="18" fill="#345f7a">Security groups</text>
+    <text x="682" y="292" font-size="13" fill="#7c7468">which traffic gets in</text>
+
+    <rect x="906" y="228" width="222" height="86" rx="9" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+    <text x="924" y="264" font-size="18" fill="#345f7a">Guest OS on EC2</text>
+    <text x="924" y="292" font-size="13" fill="#7c7468">its patches are yours</text>
+  </g>
+
+  <!-- The line the exam keeps asking about -->
+  <line x1="72" y1="346" x2="1128" y2="346" stroke="#9c3b27" stroke-width="3" stroke-linecap="round" />
+  <circle cx="72" cy="346" r="5.5" fill="#9c3b27" />
+  <text x="1128" y="336" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="2.5" fill="#9c3b27">THE SHARED RESPONSIBILITY LINE</text>
+
+  <!-- AWS's side: a Region of isolated Availability Zones -->
+  <rect x="180" y="372" width="948" height="176" rx="14" fill="#fbfaf6" fill-opacity="0.7" stroke="#d3c8b4" stroke-width="1.6" stroke-dasharray="6 6" />
+  <text x="204" y="398" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="2.5" fill="#7c7468">REGION  eu-central-1</text>
+
+  <!-- Low-latency links between the zones, drawn first so the boxes sit on top -->
+  <g stroke="#26221c" stroke-width="2" stroke-linecap="round">
+    <line x1="488" y1="471" x2="512" y2="471" />
+    <line x1="796" y1="471" x2="820" y2="471" />
+  </g>
+
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+    <rect x="204" y="412" width="284" height="118" rx="9" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+    <text x="220" y="438" font-size="15" fill="#26221c">AZ a</text>
+    <use href="#clf-rack" x="282" y="456" />
+    <use href="#clf-rack" x="354" y="456" />
+
+    <rect x="512" y="412" width="284" height="118" rx="9" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+    <text x="528" y="438" font-size="15" fill="#26221c">AZ b</text>
+    <use href="#clf-rack" x="590" y="456" />
+    <use href="#clf-rack" x="662" y="456" />
+
+    <rect x="820" y="412" width="284" height="118" rx="9" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+    <text x="836" y="438" font-size="15" fill="#26221c">AZ c</text>
+    <use href="#clf-rack" x="898" y="456" />
+    <use href="#clf-rack" x="970" y="456" />
+  </g>
+
+  <!-- Footer -->
+  <line x1="72" y1="592" x2="1128" y2="592" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="600" y="624" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" letter-spacing="1.5" fill="#6e675b">why the cloud exists, who secures what, the services, and the bill</text>
+</svg>

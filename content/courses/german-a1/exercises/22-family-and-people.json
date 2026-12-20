@@ -1,0 +1,931 @@
+{
+  "title": "Family and People Practice",
+  "description": "A focused A1 exercise for family words, people descriptions, possessive phrases, and original Goethe A1-style family questions.",
+  "level": "A1",
+  "estimatedMinutes": 15,
+  "timeLimitMinutes": 12,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level practice for family members, people words, age, marital status, short profiles, forms, messages, and speaking prompts.",
+    "Exam-style scope is informed by Goethe-Institut A1 Start Deutsch 1 materials: the exam has listening, reading, writing, and speaking sections, and family/personal information belongs to the official A1 everyday topic inventory.",
+    "The official Goethe-Institut Start Deutsch 1 vocabulary list includes Person, Familienstand/Familie, persönliche Beziehungen, and related family/person words as A1 topic areas.",
+    "No official exam or textbook questions were copied."
+  ],
+  "glossary": [
+    { "term": "Familie", "meaning": "family" },
+    { "term": "Mutter", "meaning": "mother" },
+    { "term": "Vater", "meaning": "father" },
+    { "term": "Eltern", "meaning": "parents" },
+    { "term": "Kind", "meaning": "child" },
+    { "term": "Kinder", "meaning": "children" },
+    { "term": "Sohn", "meaning": "son" },
+    { "term": "Tochter", "meaning": "daughter" },
+    { "term": "Bruder", "meaning": "brother" },
+    { "term": "Schwester", "meaning": "sister" },
+    { "term": "Großeltern", "meaning": "grandparents" },
+    { "term": "Oma", "meaning": "grandma" },
+    { "term": "Opa", "meaning": "grandpa" },
+    { "term": "Mann", "meaning": "man; husband" },
+    { "term": "Frau", "meaning": "woman; wife; Ms./Mrs." },
+    { "term": "Freund", "meaning": "friend; boyfriend" },
+    { "term": "Freundin", "meaning": "friend; girlfriend" },
+    { "term": "Kollege", "meaning": "colleague" },
+    { "term": "Nachbar", "meaning": "neighbor" },
+    { "term": "Verwandte", "meaning": "relative" },
+    { "term": "Mädchen", "meaning": "girl" },
+    { "term": "Junge", "meaning": "boy" },
+    { "term": "verheiratet", "meaning": "married" },
+    { "term": "ledig", "meaning": "single; unmarried" },
+    { "term": "freundlich", "meaning": "friendly" },
+    { "term": "Geburtstag", "meaning": "birthday" },
+    { "term": "Familienstand", "meaning": "marital status" },
+    { "term": "Kontaktperson", "meaning": "contact person" },
+    { "term": "Geschwister", "meaning": "siblings" },
+    { "term": "besuchen", "meaning": "to visit" },
+    { "term": "kommt", "meaning": "comes; is coming" },
+    { "term": "wohnt", "meaning": "lives" },
+    { "term": "heißt", "meaning": "is called; is named" }
+  ],
+  "questions": [
+    {
+      "id": "q01-match-close-family",
+      "type": "matching",
+      "skill": "Family vocabulary",
+      "title": "Match close family words",
+      "context": "You see family words in a short profile.",
+      "prompt": "Match each German word to its meaning.",
+      "pairs": [
+        {
+          "id": "mutter",
+          "left": "die Mutter",
+          "right": "mother",
+          "explanation": "Die Mutter means mother."
+        },
+        {
+          "id": "vater",
+          "left": "der Vater",
+          "right": "father",
+          "explanation": "Der Vater means father."
+        },
+        {
+          "id": "bruder",
+          "left": "der Bruder",
+          "right": "brother",
+          "explanation": "Der Bruder means brother."
+        },
+        {
+          "id": "schwester",
+          "left": "die Schwester",
+          "right": "sister",
+          "explanation": "Die Schwester means sister."
+        }
+      ],
+      "explanation": "Learn each family noun with its article so later possessive phrases are easier."
+    },
+    {
+      "id": "q02-match-family-plurals",
+      "type": "matching",
+      "skill": "Family plurals",
+      "title": "Match family plurals",
+      "context": "A family profile uses plural words.",
+      "prompt": "Match each German plural or group word to English.",
+      "pairs": [
+        {
+          "id": "eltern",
+          "left": "die Eltern",
+          "right": "parents",
+          "explanation": "Die Eltern means parents and is always plural."
+        },
+        {
+          "id": "kinder",
+          "left": "die Kinder",
+          "right": "children",
+          "explanation": "Die Kinder means children."
+        },
+        {
+          "id": "grosseltern",
+          "left": "die Großeltern",
+          "right": "grandparents",
+          "explanation": "Die Großeltern means grandparents."
+        },
+        {
+          "id": "geschwister",
+          "left": "die Geschwister",
+          "right": "siblings",
+          "explanation": "Die Geschwister means siblings."
+        }
+      ],
+      "explanation": "Plural family words often use die and often take possessive words like meine or unsere."
+    },
+    {
+      "id": "q03-meine-mutter",
+      "type": "fill-blank",
+      "skill": "Possessive family phrases",
+      "title": "Use meine with Mutter",
+      "context": "You want to say: This is my mother.",
+      "prompt": "Das ist ___ Mutter.",
+      "placeholder": "Type meine",
+      "acceptedAnswers": ["meine"],
+      "explanation": "Mutter is feminine, so use meine Mutter."
+    },
+    {
+      "id": "q04-mein-vater",
+      "type": "single-choice",
+      "skill": "Possessive family phrases",
+      "title": "Choose my father",
+      "context": "You want to say: My father lives in Berlin.",
+      "prompt": "___ Vater wohnt in Berlin.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mein",
+          "feedback": "Correct. Vater is masculine, so use mein."
+        },
+        {
+          "id": "b",
+          "text": "Meine",
+          "feedback": "Meine is used before feminine or plural nouns in this simple phrase."
+        },
+        {
+          "id": "c",
+          "text": "Meinen",
+          "feedback": "Meinen is an accusative masculine form, not needed here."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Use mein before masculine singular family nouns such as mein Vater and mein Bruder."
+    },
+    {
+      "id": "q05-meine-eltern",
+      "type": "single-choice",
+      "skill": "Plural family phrases",
+      "title": "Choose my parents",
+      "context": "You want to say: My parents live in Köln.",
+      "prompt": "___ Eltern wohnen in Köln.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mein",
+          "feedback": "Eltern is plural, so the possessive word needs -e."
+        },
+        {
+          "id": "b",
+          "text": "Meine",
+          "feedback": "Correct. Eltern is plural, so use meine Eltern."
+        },
+        {
+          "id": "c",
+          "text": "Meiner",
+          "feedback": "Meiner does not fit this simple nominative plural phrase."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Die Eltern is plural, so say meine Eltern."
+    },
+    {
+      "id": "q06-match-people-words",
+      "type": "matching",
+      "skill": "People vocabulary",
+      "title": "Match people words",
+      "context": "A short message mentions different people.",
+      "prompt": "Match each German word to English.",
+      "pairs": [
+        {
+          "id": "freundin",
+          "left": "die Freundin",
+          "right": "female friend; girlfriend",
+          "explanation": "Die Freundin can mean female friend or girlfriend depending on context."
+        },
+        {
+          "id": "kollege",
+          "left": "der Kollege",
+          "right": "male colleague",
+          "explanation": "Der Kollege means male colleague."
+        },
+        {
+          "id": "nachbar",
+          "left": "der Nachbar",
+          "right": "male neighbor",
+          "explanation": "Der Nachbar means male neighbor."
+        },
+        {
+          "id": "verwandte",
+          "left": "die Verwandte",
+          "right": "female relative",
+          "explanation": "Die Verwandte means female relative."
+        }
+      ],
+      "explanation": "People words help with reading short messages and identifying who is involved."
+    },
+    {
+      "id": "q07-das-maedchen",
+      "type": "single-choice",
+      "skill": "Noun gender",
+      "title": "Choose the article for Mädchen",
+      "context": "You are talking about one girl.",
+      "prompt": "Which phrase is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "das Mädchen",
+          "feedback": "Correct. Mädchen is grammatically neuter."
+        },
+        {
+          "id": "b",
+          "text": "die Mädchen",
+          "feedback": "Die Mädchen is plural. For one girl, use das Mädchen."
+        },
+        {
+          "id": "c",
+          "text": "der Mädchen",
+          "feedback": "Der does not fit one Mädchen."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "German grammatical gender can surprise English speakers. Say das Mädchen for one girl."
+    },
+    {
+      "id": "q08-age-sentence",
+      "type": "fill-blank",
+      "skill": "Age descriptions",
+      "title": "Complete an age sentence",
+      "context": "You want to say: My sister is 16 years old.",
+      "prompt": "Meine Schwester ist sechzehn Jahre ___.",
+      "placeholder": "Type alt",
+      "acceptedAnswers": ["alt"],
+      "explanation": "Use Jahre alt after the number: sechzehn Jahre alt."
+    },
+    {
+      "id": "q09-marital-status",
+      "type": "single-choice",
+      "skill": "Marital status",
+      "title": "Answer a marital-status question",
+      "context": "Question: Sind Sie verheiratet?",
+      "prompt": "Which answer fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ja, ich bin verheiratet.",
+          "feedback": "Correct. The question asks whether you are married."
+        },
+        {
+          "id": "b",
+          "text": "Ja, ich habe zwei Brüder.",
+          "feedback": "This answers a siblings question, not marital status."
+        },
+        {
+          "id": "c",
+          "text": "Sie heißt Maria.",
+          "feedback": "This answers a name question."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Sind Sie verheiratet? asks about marital status. Verheiratet means married."
+    },
+    {
+      "id": "q10-children-question",
+      "type": "single-choice",
+      "skill": "Family questions",
+      "title": "Answer about children",
+      "context": "Question: Haben Sie Kinder?",
+      "prompt": "Which answer is clear and A1-friendly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ja, ich habe zwei Kinder.",
+          "feedback": "Correct. This answers with yes and a number."
+        },
+        {
+          "id": "b",
+          "text": "Ich wohne in Bremen.",
+          "feedback": "This answers where you live, not whether you have children."
+        },
+        {
+          "id": "c",
+          "text": "Mein Vater ist freundlich.",
+          "feedback": "This describes your father, not your children."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Haben Sie Kinder? can be answered with Ja/Nein plus ich habe..."
+    },
+    {
+      "id": "q11-read-family-profile",
+      "type": "multi-choice",
+      "skill": "Reading a profile",
+      "title": "Read a family profile",
+      "context": "Profil: Ich heiße Mina. Ich bin 30 Jahre alt. Ich bin verheiratet und habe eine Tochter. Meine Familie wohnt in Bonn.",
+      "prompt": "Which statements are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mina is 30 years old.",
+          "feedback": "Correct. Ich bin 30 Jahre alt."
+        },
+        {
+          "id": "b",
+          "text": "Mina has one daughter.",
+          "feedback": "Correct. Ich habe eine Tochter."
+        },
+        {
+          "id": "c",
+          "text": "Mina is single.",
+          "feedback": "The profile says verheiratet, married."
+        },
+        {
+          "id": "d",
+          "text": "Mina's family lives in Bonn.",
+          "feedback": "Correct. Meine Familie wohnt in Bonn."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "d"],
+      "explanation": "In a short profile, scan for age, marital status, children, and city."
+    },
+    {
+      "id": "q12-hoeren-style-who-comes",
+      "type": "single-choice",
+      "skill": "Goethe-style Hören",
+      "title": "Hören-style family visit",
+      "context": "You hear a message: Hallo Sara, ich komme heute nicht allein. Meine Mutter kommt mit. Mein Bruder hat leider keine Zeit.",
+      "prompt": "Who is coming with the speaker?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the mother",
+          "feedback": "Correct. Meine Mutter kommt mit."
+        },
+        {
+          "id": "b",
+          "text": "the brother",
+          "feedback": "The brother has no time."
+        },
+        {
+          "id": "c",
+          "text": "both parents",
+          "feedback": "Only the mother is mentioned as coming."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "This original Hören-style item tests key information: who is coming and who is not."
+    },
+    {
+      "id": "q13-lesen-style-message",
+      "type": "single-choice",
+      "skill": "Goethe-style Lesen",
+      "title": "Read a short family message",
+      "context": "Message: Liebe Anna, am Samstag hat mein Vater Geburtstag. Meine Schwester und ich kochen. Kommst du um 18 Uhr?",
+      "prompt": "Who has a birthday on Saturday?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the father",
+          "feedback": "Correct. Mein Vater has Geburtstag."
+        },
+        {
+          "id": "b",
+          "text": "the sister",
+          "feedback": "The sister cooks, but the father has the birthday."
+        },
+        {
+          "id": "c",
+          "text": "Anna",
+          "feedback": "Anna receives the message."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "For short messages, find the person linked to the key word Geburtstag."
+    },
+    {
+      "id": "q14-form-family-status",
+      "type": "fill-blank",
+      "skill": "Goethe-style Schreiben form",
+      "title": "Fill a marital-status form field",
+      "context": "Situation: Sie sind nicht verheiratet.",
+      "prompt": "Form field: Familienstand: ___",
+      "placeholder": "Type ledig",
+      "acceptedAnswers": ["ledig"],
+      "explanation": "If you are not married, the A1 form word is ledig."
+    },
+    {
+      "id": "q15-speaking-answer-siblings",
+      "type": "single-choice",
+      "skill": "Goethe-style Sprechen",
+      "title": "Answer a speaking question",
+      "context": "Speaking: The examiner asks, Haben Sie Geschwister?",
+      "prompt": "Which answer fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ja, ich habe einen Bruder und eine Schwester.",
+          "feedback": "Correct. This answers the siblings question clearly."
+        },
+        {
+          "id": "b",
+          "text": "Ich bin um 8 Uhr hier.",
+          "feedback": "This gives a time, not family information."
+        },
+        {
+          "id": "c",
+          "text": "Meine Adresse ist Marktstraße 4.",
+          "feedback": "This answers an address question."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Geschwister means siblings. A short sentence with brother/sister is enough."
+    },
+    {
+      "id": "q16-speaking-ask-family",
+      "type": "single-choice",
+      "skill": "Goethe-style Sprechen",
+      "title": "Ask a family question",
+      "context": "Speaking card: Thema Familie, Karte Kinder. You need to ask another person a question.",
+      "prompt": "Which question fits the card?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Haben Sie Kinder?",
+          "feedback": "Correct. This asks about children."
+        },
+        {
+          "id": "b",
+          "text": "Wie viel kostet das?",
+          "feedback": "This asks about price, not family."
+        },
+        {
+          "id": "c",
+          "text": "Wann fährt der Bus?",
+          "feedback": "This asks about transport time, not family."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "In speaking card tasks, make a simple question from the topic and card word."
+    },
+    {
+      "id": "q17-sort-family-gender",
+      "type": "sort",
+      "skill": "Noun gender",
+      "title": "Sort the family words by gender",
+      "context": "These family and people words come from this lesson. Sort each one under its article.",
+      "prompt": "Put each noun under der, die, or das.",
+      "buckets": [
+        { "id": "der", "label": "der" },
+        { "id": "die", "label": "die" },
+        { "id": "das", "label": "das" }
+      ],
+      "items": [
+        { "id": "vater", "text": "Vater", "bucketId": "der" },
+        { "id": "bruder", "text": "Bruder", "bucketId": "der" },
+        { "id": "sohn", "text": "Sohn", "bucketId": "der" },
+        { "id": "mutter", "text": "Mutter", "bucketId": "die" },
+        { "id": "schwester", "text": "Schwester", "bucketId": "die" },
+        { "id": "tochter", "text": "Tochter", "bucketId": "die" },
+        {
+          "id": "kind",
+          "text": "Kind",
+          "bucketId": "das",
+          "note": "Kind is neuter: das Kind, unser Kind."
+        },
+        {
+          "id": "maedchen",
+          "text": "Mädchen",
+          "bucketId": "das",
+          "note": "German grammar makes Mädchen neuter, even though it means girl."
+        }
+      ],
+      "explanation": "Most family words follow natural gender (der Vater, die Mutter), but das Kind and das Mädchen are neuter. Learn each noun with its article."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh family profiles, form fields, messages, and speaking prompts.",
+      "estimatedMinutes": 9,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-deine-schwester",
+          "type": "fill-blank",
+          "skill": "Possessive family phrases",
+          "title": "Use deine with Schwester",
+          "context": "You want to ask: How old is your sister?",
+          "prompt": "Wie alt ist ___ Schwester?",
+          "placeholder": "Type deine",
+          "acceptedAnswers": ["deine"],
+          "explanation": "Schwester is feminine, so use deine Schwester."
+        },
+        {
+          "id": "v2-q02-unser-kind",
+          "type": "single-choice",
+          "skill": "Possessive family phrases",
+          "title": "Choose our child",
+          "context": "You want to say: Our child is three years old.",
+          "prompt": "___ Kind ist drei Jahre alt.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Unser",
+              "feedback": "Correct. Kind is neuter, so use unser."
+            },
+            {
+              "id": "b",
+              "text": "Unsere",
+              "feedback": "Unsere is used before feminine or plural nouns in this simple phrase."
+            },
+            {
+              "id": "c",
+              "text": "Unseren",
+              "feedback": "Unseren is not needed for this subject phrase."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Use unser before neuter singular nouns such as unser Kind."
+        },
+        {
+          "id": "v2-q03-match-status",
+          "type": "matching",
+          "skill": "People descriptions",
+          "title": "Match descriptions",
+          "context": "A simple form asks about people.",
+          "prompt": "Match each German word to English.",
+          "pairs": [
+            {
+              "id": "verheiratet",
+              "left": "verheiratet",
+              "right": "married",
+              "explanation": "Verheiratet means married."
+            },
+            {
+              "id": "ledig",
+              "left": "ledig",
+              "right": "single",
+              "explanation": "Ledig means single or unmarried."
+            },
+            {
+              "id": "freundlich",
+              "left": "freundlich",
+              "right": "friendly",
+              "explanation": "Freundlich means friendly."
+            },
+            {
+              "id": "jung",
+              "left": "jung",
+              "right": "young",
+              "explanation": "Jung means young."
+            }
+          ],
+          "explanation": "These short description words are enough for many A1 profile sentences."
+        },
+        {
+          "id": "v2-q04-profile-reading",
+          "type": "single-choice",
+          "skill": "Reading a profile",
+          "title": "Find the correct person",
+          "context": "Profil: Das ist mein Bruder. Er heißt Sami. Er ist 21 Jahre alt und wohnt in Mainz.",
+          "prompt": "Who is Sami?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the speaker's brother",
+              "feedback": "Correct. Das ist mein Bruder."
+            },
+            {
+              "id": "b",
+              "text": "the speaker's father",
+              "feedback": "The profile says Bruder, not Vater."
+            },
+            {
+              "id": "c",
+              "text": "the speaker's son",
+              "feedback": "The profile says Bruder, not Sohn."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Read the family word first, then the name and details."
+        },
+        {
+          "id": "v2-q05-hoeren-style-not-coming",
+          "type": "single-choice",
+          "skill": "Goethe-style Hören",
+          "title": "Hören-style changed plan",
+          "context": "You hear: Hallo Ben, meine Eltern kommen heute nicht. Nur meine Schwester kommt um 17 Uhr.",
+          "prompt": "Who is coming today?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the parents",
+              "feedback": "The message says the parents are not coming."
+            },
+            {
+              "id": "b",
+              "text": "the sister",
+              "feedback": "Correct. Nur meine Schwester kommt."
+            },
+            {
+              "id": "c",
+              "text": "the brother",
+              "feedback": "A brother is not mentioned."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Listen for nicht and nur to know who is actually coming."
+        },
+        {
+          "id": "v2-q06-form-children",
+          "type": "fill-blank",
+          "skill": "Goethe-style Schreiben form",
+          "title": "Fill a children form field",
+          "context": "Situation: Sie haben zwei Kinder.",
+          "prompt": "Form field: Kinder: ___",
+          "placeholder": "Type 2",
+          "acceptedAnswers": ["2", "zwei"],
+          "explanation": "The form asks for number of children, so 2 or zwei fits."
+        },
+        {
+          "id": "v2-q07-speaking-card-mother",
+          "type": "single-choice",
+          "skill": "Goethe-style Sprechen",
+          "title": "Ask about a mother",
+          "context": "Speaking card: Thema Familie, Karte Mutter.",
+          "prompt": "Which question fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wie heißt Ihre Mutter?",
+              "feedback": "Correct. This asks a simple question about the mother."
+            },
+            {
+              "id": "b",
+              "text": "Was kostet Ihre Mutter?",
+              "feedback": "This is not an appropriate family question."
+            },
+            {
+              "id": "c",
+              "text": "Wann fährt Ihre Mutter?",
+              "feedback": "This asks a travel question and does not fit the card well."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "A simple name question is A1-safe for a family speaking card."
+        },
+        {
+          "id": "v2-q08-match-questions",
+          "type": "matching",
+          "skill": "Exam strategy",
+          "title": "Match family questions",
+          "context": "Exam tasks ask for one small piece of information.",
+          "prompt": "Match each question to the information needed.",
+          "pairs": [
+            {
+              "id": "wer",
+              "left": "Wer ist das?",
+              "right": "person",
+              "explanation": "Wer asks who."
+            },
+            {
+              "id": "wie-alt",
+              "left": "Wie alt ist Ihr Bruder?",
+              "right": "age",
+              "explanation": "Wie alt asks how old."
+            },
+            {
+              "id": "wo",
+              "left": "Wo wohnt Ihre Familie?",
+              "right": "city or place",
+              "explanation": "Wo asks where."
+            },
+            {
+              "id": "kinder",
+              "left": "Haben Sie Kinder?",
+              "right": "yes/no plus number",
+              "explanation": "Haben Sie Kinder? asks whether you have children."
+            }
+          ],
+          "explanation": "The question word tells you what kind of answer to give."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Different family nouns, short messages, profiles, and exam-style speaking choices.",
+      "estimatedMinutes": 9,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-seine-tochter",
+          "type": "single-choice",
+          "skill": "Possessive family phrases",
+          "title": "Choose his daughter",
+          "context": "You want to say: His daughter is called Nora.",
+          "prompt": "___ Tochter heißt Nora.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sein",
+              "feedback": "Tochter is feminine, so use seine."
+            },
+            {
+              "id": "b",
+              "text": "Seine",
+              "feedback": "Correct. Tochter is feminine, so use seine Tochter."
+            },
+            {
+              "id": "c",
+              "text": "Seinen",
+              "feedback": "Seinen is not needed for this feminine subject phrase."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Use seine before feminine and plural nouns."
+        },
+        {
+          "id": "v3-q02-ihr-sohn",
+          "type": "fill-blank",
+          "skill": "Possessive family phrases",
+          "title": "Use ihr with Sohn",
+          "context": "You want to say: Her son lives in Essen.",
+          "prompt": "___ Sohn wohnt in Essen.",
+          "placeholder": "Type Ihr or ihr",
+          "acceptedAnswers": ["ihr", "Ihr"],
+          "explanation": "Sohn is masculine, so the short possessive form is ihr Sohn. Capital Ihr is formal your, but the phrase form is the same."
+        },
+        {
+          "id": "v3-q03-family-announcement",
+          "type": "multi-choice",
+          "skill": "Reading a family message",
+          "title": "Read a family announcement",
+          "context": "Nachricht: Am Sonntag besuchen wir Oma. Mein Vater fährt mit dem Auto. Meine Mutter bleibt zu Hause.",
+          "prompt": "Which statements are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They visit grandma on Sunday.",
+              "feedback": "Correct. Am Sonntag besuchen wir Oma."
+            },
+            {
+              "id": "b",
+              "text": "The father drives by car.",
+              "feedback": "Correct. Mein Vater fährt mit dem Auto."
+            },
+            {
+              "id": "c",
+              "text": "The mother comes with them.",
+              "feedback": "The message says the mother stays at home."
+            },
+            {
+              "id": "d",
+              "text": "They visit grandpa.",
+              "feedback": "The message says Oma, grandma."
+            }
+          ],
+          "correctOptionIds": ["a", "b"],
+          "explanation": "Short messages often include who goes, who stays, and when."
+        },
+        {
+          "id": "v3-q04-match-generation",
+          "type": "matching",
+          "skill": "Family vocabulary",
+          "title": "Match family generations",
+          "context": "A family tree uses child and grandparent words.",
+          "prompt": "Match each German word to English.",
+          "pairs": [
+            {
+              "id": "sohn",
+              "left": "der Sohn",
+              "right": "son",
+              "explanation": "Der Sohn means son."
+            },
+            {
+              "id": "tochter",
+              "left": "die Tochter",
+              "right": "daughter",
+              "explanation": "Die Tochter means daughter."
+            },
+            {
+              "id": "opa",
+              "left": "der Opa",
+              "right": "grandpa",
+              "explanation": "Der Opa means grandpa."
+            },
+            {
+              "id": "oma",
+              "left": "die Oma",
+              "right": "grandma",
+              "explanation": "Die Oma means grandma."
+            }
+          ],
+          "explanation": "These words are useful in simple speaking answers and family messages."
+        },
+        {
+          "id": "v3-q05-lese-form-contact",
+          "type": "single-choice",
+          "skill": "Goethe-style Lesen form",
+          "title": "Read a contact-person field",
+          "context": "Formular: Kontaktperson: Frau Ali, Mutter. Telefon: 030 45 22 19.",
+          "prompt": "Who is the contact person?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the mother",
+              "feedback": "Correct. The form says Mutter."
+            },
+            {
+              "id": "b",
+              "text": "the brother",
+              "feedback": "Bruder is not in the form."
+            },
+            {
+              "id": "c",
+              "text": "the daughter",
+              "feedback": "Tochter is not in the form."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Kontaktperson asks who to contact. Here the relationship is Mutter."
+        },
+        {
+          "id": "v3-q06-hoeren-age",
+          "type": "single-choice",
+          "skill": "Goethe-style Hören",
+          "title": "Hören-style age detail",
+          "context": "You hear: Meine Tochter Lina ist nicht fünf. Sie ist sechs Jahre alt.",
+          "prompt": "How old is Lina?",
+          "options": [
+            {
+              "id": "a",
+              "text": "5",
+              "feedback": "The message says not five."
+            },
+            {
+              "id": "b",
+              "text": "6",
+              "feedback": "Correct. Sie ist sechs Jahre alt."
+            },
+            {
+              "id": "c",
+              "text": "16",
+              "feedback": "The message says sechs, not sechzehn."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Listen for nicht and then the corrected age."
+        },
+        {
+          "id": "v3-q07-writing-message",
+          "type": "single-choice",
+          "skill": "Goethe-style Schreiben message",
+          "title": "Choose a short family message",
+          "context": "Writing task: Tell a friend that your brother is coming at 6.",
+          "prompt": "Which sentence is clear and A1-friendly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Mein Bruder kommt um 18 Uhr.",
+              "feedback": "Correct. This gives the person and time clearly."
+            },
+            {
+              "id": "b",
+              "text": "Meine Bruder kommt im 18 Uhr.",
+              "feedback": "Use mein Bruder and um 18 Uhr."
+            },
+            {
+              "id": "c",
+              "text": "Bruder 18 kommt mein.",
+              "feedback": "This is not a clear A1 sentence."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "For A1 writing, one short correct sentence is enough."
+        },
+        {
+          "id": "v3-q08-speaking-answer-age",
+          "type": "single-choice",
+          "skill": "Goethe-style Sprechen",
+          "title": "Answer an age question",
+          "context": "Speaking: The examiner asks, Wie alt ist Ihre Schwester?",
+          "prompt": "Which answer fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sie ist 19 Jahre alt.",
+              "feedback": "Correct. This answers how old she is."
+            },
+            {
+              "id": "b",
+              "text": "Sie wohnt in Berlin.",
+              "feedback": "This answers where she lives, not her age."
+            },
+            {
+              "id": "c",
+              "text": "Sie heißt Lara.",
+              "feedback": "This answers her name, not her age."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Wie alt asks for age, so answer with a number plus Jahre alt."
+        }
+      ]
+    }
+  ]
+}

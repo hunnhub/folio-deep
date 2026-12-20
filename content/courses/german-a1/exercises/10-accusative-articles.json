@@ -1,0 +1,859 @@
+{
+  "title": "Accusative Articles Practice",
+  "description": "Focused A1 practice for den, die, das, die and einen, eine, ein with direct objects.",
+  "level": "A1",
+  "estimatedMinutes": 12,
+  "timeLimitMinutes": 10,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level grammar practice for accusative articles, direct objects, and familiar beginner sentences.",
+    "The exercise uses short everyday noun phrases and sentences. No exam or textbook questions were copied."
+  ],
+  "glossary": [
+    { "term": "Akkusativ", "meaning": "accusative case, often used for direct objects" },
+    { "term": "direktes Objekt", "meaning": "direct object; the noun receiving the action" },
+    { "term": "Mann", "meaning": "man" },
+    { "term": "Frau", "meaning": "woman" },
+    { "term": "Vater", "meaning": "father" },
+    { "term": "Mutter", "meaning": "mother" },
+    { "term": "Kind", "meaning": "child" },
+    { "term": "Kinder", "meaning": "children" },
+    { "term": "Hund", "meaning": "dog" },
+    { "term": "Apfel", "meaning": "apple" },
+    { "term": "Äpfel", "meaning": "apples" },
+    { "term": "Kaffee", "meaning": "coffee" },
+    { "term": "Wasser", "meaning": "water" },
+    { "term": "Stift", "meaning": "pen or pencil" },
+    { "term": "Bleistift", "meaning": "pencil" },
+    { "term": "Stuhl", "meaning": "chair" },
+    { "term": "Stühle", "meaning": "chairs" },
+    { "term": "Tisch", "meaning": "table" },
+    { "term": "Lampe", "meaning": "lamp" },
+    { "term": "Tasche", "meaning": "bag" },
+    { "term": "Buch", "meaning": "book" },
+    { "term": "Bücher", "meaning": "books" },
+    { "term": "Zeitung", "meaning": "newspaper" },
+    { "term": "Schlüssel", "meaning": "key" },
+    { "term": "Ticket", "meaning": "ticket" },
+    { "term": "Handy", "meaning": "mobile phone" },
+    { "term": "Flasche", "meaning": "bottle" },
+    { "term": "Foto", "meaning": "photo" },
+    { "term": "Schule", "meaning": "school" },
+    { "term": "Tür", "meaning": "door" },
+    { "term": "sieht", "meaning": "sees" },
+    { "term": "kauft", "meaning": "buys" },
+    { "term": "sucht", "meaning": "looks for" },
+    { "term": "braucht", "meaning": "needs" },
+    { "term": "hat", "meaning": "has" },
+    { "term": "liest", "meaning": "reads" },
+    { "term": "isst", "meaning": "eats" },
+    { "term": "trinkt", "meaning": "drinks" },
+    { "term": "öffnet", "meaning": "opens" }
+  ],
+  "questions": [
+    {
+      "id": "q01-main-change",
+      "type": "single-choice",
+      "skill": "Accusative concept",
+      "title": "Find the main change",
+      "context": "You are learning the first accusative article pattern.",
+      "prompt": "Which article pair changes for a masculine direct object?",
+      "options": [
+        {
+          "id": "a",
+          "text": "der → den and ein → einen",
+          "feedback": "Correct. Masculine singular is the visible change in this A1 accusative pattern."
+        },
+        {
+          "id": "b",
+          "text": "die → den and eine → einen",
+          "feedback": "Feminine die and eine stay the same in the accusative."
+        },
+        {
+          "id": "c",
+          "text": "das → den and ein → einen",
+          "feedback": "Neuter das and ein stay the same in the accusative."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "For direct objects, masculine der becomes den, and masculine ein becomes einen."
+    },
+    {
+      "id": "q02-den-apfel",
+      "type": "single-choice",
+      "skill": "Definite masculine object",
+      "title": "Choose the article",
+      "context": "The apple is already known.",
+      "prompt": "Ich kaufe ___ Apfel.",
+      "options": [
+        {
+          "id": "a",
+          "text": "der",
+          "feedback": "Der is nominative masculine. Apfel is the direct object here, so use den."
+        },
+        {
+          "id": "b",
+          "text": "den",
+          "feedback": "Correct. Apfel is masculine and receives the action."
+        },
+        {
+          "id": "c",
+          "text": "das",
+          "feedback": "Das is neuter. Apfel is masculine."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Der Apfel becomes den Apfel as a direct object."
+    },
+    {
+      "id": "q03-einen-stift",
+      "type": "fill-blank",
+      "skill": "Indefinite masculine object",
+      "title": "Fill in the blank",
+      "context": "You have one pen or pencil.",
+      "prompt": "Ich habe ___ Stift.",
+      "placeholder": "Type ein, eine, or einen",
+      "acceptedAnswers": ["einen"],
+      "explanation": "Stift is masculine. As a direct object with a/an, ein becomes einen."
+    },
+    {
+      "id": "q04-ein-buch",
+      "type": "fill-blank",
+      "skill": "Indefinite neuter object",
+      "title": "Fill in the blank",
+      "context": "You read one book.",
+      "prompt": "Ich lese ___ Buch.",
+      "placeholder": "Type ein, eine, or einen",
+      "acceptedAnswers": ["ein"],
+      "explanation": "Buch is neuter. Neuter ein stays ein in the accusative."
+    },
+    {
+      "id": "q05-eine-tasche",
+      "type": "single-choice",
+      "skill": "Indefinite feminine object",
+      "title": "Choose the article",
+      "context": "You are looking for one bag.",
+      "prompt": "Ich suche ___ Tasche.",
+      "options": [
+        {
+          "id": "a",
+          "text": "eine",
+          "feedback": "Correct. Tasche is feminine, so eine stays eine."
+        },
+        {
+          "id": "b",
+          "text": "einen",
+          "feedback": "Einen is for masculine direct objects. Tasche is feminine."
+        },
+        {
+          "id": "c",
+          "text": "ein",
+          "feedback": "Ein is masculine or neuter nominative, or neuter accusative. Tasche is feminine."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Die Tasche becomes eine Tasche for a/an, and feminine eine does not change in the accusative."
+    },
+    {
+      "id": "q06-die-kinder",
+      "type": "single-choice",
+      "skill": "Definite plural object",
+      "title": "Choose the article",
+      "context": "You see the children.",
+      "prompt": "Wir sehen ___ Kinder.",
+      "options": [
+        {
+          "id": "a",
+          "text": "den",
+          "feedback": "Den is masculine singular accusative. Kinder is plural."
+        },
+        {
+          "id": "b",
+          "text": "die",
+          "feedback": "Correct. Definite plural die stays die in the accusative."
+        },
+        {
+          "id": "c",
+          "text": "das",
+          "feedback": "Das is neuter singular. Kinder is plural."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The definite plural article is die, also when the plural noun is a direct object."
+    },
+    {
+      "id": "q07-match-definite",
+      "type": "matching",
+      "skill": "Definite accusative articles",
+      "title": "Match nominative and accusative",
+      "context": "Match each subject form to its direct-object form.",
+      "prompt": "Choose the correct accusative phrase.",
+      "pairs": [
+        {
+          "id": "tisch",
+          "left": "der Tisch",
+          "right": "den Tisch",
+          "explanation": "Masculine der changes to den."
+        },
+        {
+          "id": "lampe",
+          "left": "die Lampe",
+          "right": "die Lampe",
+          "explanation": "Feminine die stays die."
+        },
+        {
+          "id": "buch",
+          "left": "das Buch",
+          "right": "das Buch",
+          "explanation": "Neuter das stays das."
+        },
+        {
+          "id": "buecher",
+          "left": "die Bücher",
+          "right": "die Bücher",
+          "explanation": "Plural die stays die."
+        }
+      ],
+      "explanation": "Only masculine singular definite der changes in this pattern: der becomes den."
+    },
+    {
+      "id": "q08-match-indefinite",
+      "type": "matching",
+      "skill": "Indefinite accusative articles",
+      "title": "Match a/an forms",
+      "context": "Match each nominative phrase to its direct-object form.",
+      "prompt": "Choose the correct accusative phrase.",
+      "pairs": [
+        {
+          "id": "stuhl",
+          "left": "ein Stuhl",
+          "right": "einen Stuhl",
+          "explanation": "Masculine ein changes to einen."
+        },
+        {
+          "id": "tasche",
+          "left": "eine Tasche",
+          "right": "eine Tasche",
+          "explanation": "Feminine eine stays eine."
+        },
+        {
+          "id": "auto",
+          "left": "ein Ticket",
+          "right": "ein Ticket",
+          "explanation": "Neuter ein stays ein."
+        }
+      ],
+      "explanation": "Only masculine singular indefinite ein changes in this pattern: ein becomes einen."
+    },
+    {
+      "id": "q09-find-masculine-objects",
+      "type": "multi-choice",
+      "skill": "Masculine accusative forms",
+      "title": "Find masculine object forms",
+      "context": "Select the phrases that show masculine accusative articles.",
+      "prompt": "Which phrases are masculine direct-object forms?",
+      "options": [
+        {
+          "id": "a",
+          "text": "den Kaffee",
+          "feedback": "Correct. Kaffee is masculine, so the direct-object form is den Kaffee."
+        },
+        {
+          "id": "b",
+          "text": "einen Schlüssel",
+          "feedback": "Correct. Schlüssel is masculine, so ein becomes einen."
+        },
+        {
+          "id": "c",
+          "text": "die Lampe",
+          "feedback": "Lampe is feminine. Die stays die, but this is not a masculine form."
+        },
+        {
+          "id": "d",
+          "text": "ein Buch",
+          "feedback": "Buch is neuter. Ein stays ein."
+        }
+      ],
+      "correctOptionIds": ["a", "b"],
+      "explanation": "Den and einen mark masculine singular direct objects."
+    },
+    {
+      "id": "q10-direct-object",
+      "type": "single-choice",
+      "skill": "Direct object",
+      "title": "Find the direct object",
+      "context": "Sentence: Der Mann sieht den Hund.",
+      "prompt": "Which phrase is the direct object?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Der Mann",
+          "feedback": "Der Mann is the subject. He does the seeing."
+        },
+        {
+          "id": "b",
+          "text": "den Hund",
+          "feedback": "Correct. The dog receives the action of sehen."
+        },
+        {
+          "id": "c",
+          "text": "sieht",
+          "feedback": "Sieht is the verb, not the direct object."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The direct object answers: Whom does the man see? Den Hund."
+    },
+    {
+      "id": "q11-error-schluessel",
+      "type": "single-choice",
+      "skill": "Error correction",
+      "title": "Fix the article",
+      "context": "A learner writes: Ich habe der Schlüssel.",
+      "prompt": "Which correction is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich habe den Schlüssel.",
+          "feedback": "Correct. Schlüssel is masculine and is the direct object."
+        },
+        {
+          "id": "b",
+          "text": "Ich habe das Schlüssel.",
+          "feedback": "Schlüssel is not neuter."
+        },
+        {
+          "id": "c",
+          "text": "Ich habe die Schlüssel.",
+          "feedback": "Die Schlüssel means the keys, plural. The original sentence has one known key."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Der Schlüssel becomes den Schlüssel as a direct object."
+    },
+    {
+      "id": "q12-das-wasser",
+      "type": "fill-blank",
+      "skill": "Definite neuter object",
+      "title": "Fill in the blank",
+      "context": "The water is already known.",
+      "prompt": "Sie trinkt ___ Wasser.",
+      "placeholder": "Type der, die, das, or den",
+      "acceptedAnswers": ["das"],
+      "explanation": "Wasser is neuter. Das stays das in the accusative."
+    },
+    {
+      "id": "q13-correct-sentences",
+      "type": "multi-choice",
+      "skill": "Sentence check",
+      "title": "Choose correct sentences",
+      "context": "Select all sentences with correct accusative articles.",
+      "prompt": "Which sentences are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich brauche einen Stuhl.",
+          "feedback": "Correct. Stuhl is masculine and receives the action."
+        },
+        {
+          "id": "b",
+          "text": "Ich brauche ein Stuhl.",
+          "feedback": "Stuhl is masculine, so ein changes to einen as a direct object."
+        },
+        {
+          "id": "c",
+          "text": "Sie kauft eine Tasche.",
+          "feedback": "Correct. Tasche is feminine, so eine stays eine."
+        },
+        {
+          "id": "d",
+          "text": "Er sieht den Tisch.",
+          "feedback": "Correct. Tisch is masculine, so der changes to den."
+        }
+      ],
+      "correctOptionIds": ["a", "c", "d"],
+      "explanation": "Masculine objects use den/einen. Feminine and neuter forms stay familiar."
+    },
+    {
+      "id": "q14-subject-object",
+      "type": "single-choice",
+      "skill": "Subject and object",
+      "title": "Keep the roles clear",
+      "context": "The father buys the coffee.",
+      "prompt": "Which sentence keeps the subject nominative and the object accusative?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Der Vater kauft den Kaffee.",
+          "feedback": "Correct. Der Vater is the subject, and den Kaffee is the direct object."
+        },
+        {
+          "id": "b",
+          "text": "Den Vater kauft den Kaffee.",
+          "feedback": "Den Vater makes the father look like the direct object, not the subject."
+        },
+        {
+          "id": "c",
+          "text": "Der Vater kauft der Kaffee.",
+          "feedback": "Kaffee is masculine and receives the action, so use den Kaffee."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Do not change the subject article. Change the masculine direct object: der Kaffee becomes den Kaffee."
+    },
+    {
+      "id": "q15-plural-indefinite",
+      "type": "single-choice",
+      "skill": "Plural indefinite objects",
+      "title": "Choose the plural sentence",
+      "context": "You buy apples, not one apple.",
+      "prompt": "Which sentence is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich kaufe einen Äpfel.",
+          "feedback": "Einen is singular masculine. Äpfel is plural."
+        },
+        {
+          "id": "b",
+          "text": "Ich kaufe Äpfel.",
+          "feedback": "Correct. Indefinite plural nouns usually use no article."
+        },
+        {
+          "id": "c",
+          "text": "Ich kaufe ein Äpfel.",
+          "feedback": "Ein is singular. Äpfel is plural."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "There is no normal plural form of ein in this pattern. Say: Ich kaufe Äpfel."
+    },
+    {
+      "id": "q16-match-meaning",
+      "type": "matching",
+      "skill": "Meaning",
+      "title": "Match English and German",
+      "context": "Match the simple English meaning to the German sentence.",
+      "prompt": "Choose the correct German sentence.",
+      "pairs": [
+        {
+          "id": "have-book",
+          "left": "I have a book.",
+          "right": "Ich habe ein Buch.",
+          "explanation": "Buch is neuter, so ein stays ein."
+        },
+        {
+          "id": "see-man",
+          "left": "I see the man.",
+          "right": "Ich sehe den Mann.",
+          "explanation": "Mann is masculine, so der changes to den."
+        },
+        {
+          "id": "buy-bag",
+          "left": "I buy a bag.",
+          "right": "Ich kaufe eine Tasche.",
+          "explanation": "Tasche is feminine, so eine stays eine."
+        },
+        {
+          "id": "read-newspaper",
+          "left": "I read the newspaper.",
+          "right": "Ich lese die Zeitung.",
+          "explanation": "Zeitung is feminine, so die stays die."
+        }
+      ],
+      "explanation": "Choose the accusative article based on the noun that receives the action."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Everyday objects and direct-object checks.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-den-kaffee",
+          "type": "fill-blank",
+          "skill": "Definite masculine object",
+          "title": "Known object",
+          "context": "The coffee is already on the table.",
+          "prompt": "Ich trinke ___ Kaffee.",
+          "placeholder": "Type der, die, das, or den",
+          "acceptedAnswers": ["den"],
+          "explanation": "Kaffee is masculine and receives the action, so use den Kaffee."
+        },
+        {
+          "id": "v2-q02-ticket",
+          "type": "single-choice",
+          "skill": "Indefinite neuter object",
+          "title": "Choose the article",
+          "context": "Maria buys one ticket.",
+          "prompt": "Maria kauft ___ Ticket.",
+          "options": [
+            {
+              "id": "a",
+              "text": "ein",
+              "feedback": "Correct. Ticket is neuter, so ein stays ein."
+            },
+            {
+              "id": "b",
+              "text": "einen",
+              "feedback": "Einen is for masculine direct objects. Ticket is neuter."
+            },
+            {
+              "id": "c",
+              "text": "eine",
+              "feedback": "Eine is feminine. Ticket is neuter."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Das Ticket becomes ein Ticket for a/an, and neuter ein stays ein in the accusative."
+        },
+        {
+          "id": "v2-q03-school",
+          "type": "fill-blank",
+          "skill": "Definite feminine object",
+          "title": "Known place",
+          "context": "You are looking for the school.",
+          "prompt": "Wir suchen ___ Schule.",
+          "placeholder": "Type die, den, or das",
+          "acceptedAnswers": ["die"],
+          "explanation": "Schule is feminine. Die stays die in the accusative."
+        },
+        {
+          "id": "v2-q04-masculine-objects",
+          "type": "multi-choice",
+          "skill": "Masculine accusative forms",
+          "title": "Find masculine object phrases",
+          "context": "Select the masculine accusative phrases.",
+          "prompt": "Which phrases are masculine direct-object forms?",
+          "options": [
+            {
+              "id": "a",
+              "text": "einen Bleistift",
+              "feedback": "Correct. Bleistift is masculine."
+            },
+            {
+              "id": "b",
+              "text": "den Schlüssel",
+              "feedback": "Correct. Schlüssel is masculine."
+            },
+            {
+              "id": "c",
+              "text": "eine Flasche",
+              "feedback": "Flasche is feminine."
+            },
+            {
+              "id": "d",
+              "text": "ein Handy",
+              "feedback": "Handy is neuter."
+            }
+          ],
+          "correctOptionIds": ["a", "b"],
+          "explanation": "Masculine direct objects use einen for a/an and den for the."
+        },
+        {
+          "id": "v2-q05-match-definite",
+          "type": "matching",
+          "skill": "Definite accusative articles",
+          "title": "Match the object forms",
+          "context": "Match the noun phrase to the correct direct-object phrase.",
+          "prompt": "Choose the accusative form.",
+          "pairs": [
+            {
+              "id": "stift",
+              "left": "der Stift",
+              "right": "den Stift",
+              "explanation": "Masculine der changes to den."
+            },
+            {
+              "id": "flasche",
+              "left": "die Flasche",
+              "right": "die Flasche",
+              "explanation": "Feminine die stays die."
+            },
+            {
+              "id": "foto",
+              "left": "das Foto",
+              "right": "das Foto",
+              "explanation": "Neuter das stays das."
+            },
+            {
+              "id": "stuehle",
+              "left": "die Stühle",
+              "right": "die Stühle",
+              "explanation": "Plural die stays die."
+            }
+          ],
+          "explanation": "The definite accusative set is den, die, das, die."
+        },
+        {
+          "id": "v2-q06-error-stuhl",
+          "type": "single-choice",
+          "skill": "Error correction",
+          "title": "Fix the sentence",
+          "context": "A learner writes: Er braucht der Stuhl.",
+          "prompt": "Which correction is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Er braucht den Stuhl.",
+              "feedback": "Correct. Stuhl is masculine and is the direct object."
+            },
+            {
+              "id": "b",
+              "text": "Er braucht das Stuhl.",
+              "feedback": "Stuhl is not neuter."
+            },
+            {
+              "id": "c",
+              "text": "Er braucht die Stuhl.",
+              "feedback": "Stuhl is masculine singular, not feminine or plural."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Der Stuhl becomes den Stuhl as a direct object."
+        },
+        {
+          "id": "v2-q07-direct-object",
+          "type": "single-choice",
+          "skill": "Direct object",
+          "title": "Find the object",
+          "context": "Sentence: Die Frau liest das Buch.",
+          "prompt": "Which phrase receives the action?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Die Frau",
+              "feedback": "Die Frau is the subject. She does the reading."
+            },
+            {
+              "id": "b",
+              "text": "das Buch",
+              "feedback": "Correct. The book receives the action of reading."
+            },
+            {
+              "id": "c",
+              "text": "liest",
+              "feedback": "Liest is the verb."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The direct object answers: What does the woman read? Das Buch."
+        },
+        {
+          "id": "v2-q08-books",
+          "type": "single-choice",
+          "skill": "Plural indefinite objects",
+          "title": "Plural object",
+          "context": "She buys books, not one book.",
+          "prompt": "Which sentence is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sie kauft Bücher.",
+              "feedback": "Correct. Indefinite plural objects usually use no article."
+            },
+            {
+              "id": "b",
+              "text": "Sie kauft ein Bücher.",
+              "feedback": "Ein is singular. Bücher is plural."
+            },
+            {
+              "id": "c",
+              "text": "Sie kauft einen Bücher.",
+              "feedback": "Einen is singular masculine. Bücher is plural."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Say Bücher for books/some books. Use die Bücher only for the books."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "People, home objects, and accusative article review.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-vater",
+          "type": "single-choice",
+          "skill": "Definite masculine object",
+          "title": "Choose the article",
+          "context": "You see the father.",
+          "prompt": "Ich sehe ___ Vater.",
+          "options": [
+            {
+              "id": "a",
+              "text": "der",
+              "feedback": "Der Vater is nominative. As a direct object, use den Vater."
+            },
+            {
+              "id": "b",
+              "text": "den",
+              "feedback": "Correct. Vater is masculine and receives the action."
+            },
+            {
+              "id": "c",
+              "text": "das",
+              "feedback": "Vater is not neuter."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Der Vater becomes den Vater as a direct object."
+        },
+        {
+          "id": "v3-q02-mutter",
+          "type": "fill-blank",
+          "skill": "Definite feminine object",
+          "title": "Known person",
+          "context": "He is looking for the mother.",
+          "prompt": "Er sucht ___ Mutter.",
+          "placeholder": "Type die, den, or das",
+          "acceptedAnswers": ["die"],
+          "explanation": "Mutter is feminine. Die stays die in the accusative."
+        },
+        {
+          "id": "v3-q03-auto",
+          "type": "fill-blank",
+          "skill": "Indefinite neuter object",
+          "title": "A first mention",
+          "context": "We have one car.",
+          "prompt": "Wir haben ___ Auto.",
+          "placeholder": "Type ein, eine, or einen",
+          "acceptedAnswers": ["ein"],
+          "explanation": "Auto is neuter. Ein stays ein in the accusative."
+        },
+        {
+          "id": "v3-q04-tisch",
+          "type": "fill-blank",
+          "skill": "Indefinite masculine object",
+          "title": "A needed object",
+          "context": "Anna needs one table.",
+          "prompt": "Anna braucht ___ Tisch.",
+          "placeholder": "Type ein, eine, or einen",
+          "acceptedAnswers": ["einen"],
+          "explanation": "Tisch is masculine and receives the action, so ein becomes einen."
+        },
+        {
+          "id": "v3-q05-correct-sentences",
+          "type": "multi-choice",
+          "skill": "Sentence check",
+          "title": "Choose correct sentences",
+          "context": "Select all sentences with correct direct-object articles.",
+          "prompt": "Which sentences are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ich öffne die Tür.",
+              "feedback": "Correct. Tür is feminine, so die stays die."
+            },
+            {
+              "id": "b",
+              "text": "Wir sehen den Tisch.",
+              "feedback": "Correct. Tisch is masculine, so der changes to den."
+            },
+            {
+              "id": "c",
+              "text": "Sie hat einen Hund.",
+              "feedback": "Correct. Hund is masculine, so ein changes to einen."
+            },
+            {
+              "id": "d",
+              "text": "Er liest einen Buch.",
+              "feedback": "Buch is neuter, so use ein Buch."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Masculine objects change; feminine and neuter objects keep the same articles."
+        },
+        {
+          "id": "v3-q06-match-indefinite",
+          "type": "matching",
+          "skill": "Indefinite accusative articles",
+          "title": "Match the a/an forms",
+          "context": "Match each noun phrase to the correct direct-object form.",
+          "prompt": "Choose the accusative phrase.",
+          "pairs": [
+            {
+              "id": "hund",
+              "left": "ein Hund",
+              "right": "einen Hund",
+              "explanation": "Hund is masculine."
+            },
+            {
+              "id": "tuer",
+              "left": "eine Tür",
+              "right": "eine Tür",
+              "explanation": "Tür is feminine."
+            },
+            {
+              "id": "handy",
+              "left": "ein Handy",
+              "right": "ein Handy",
+              "explanation": "Handy is neuter."
+            }
+          ],
+          "explanation": "Indefinite accusative forms are einen, eine, and ein."
+        },
+        {
+          "id": "v3-q07-sein-check",
+          "type": "single-choice",
+          "skill": "Nominative versus accusative",
+          "title": "Check sein",
+          "context": "The verb sein does not make a direct object in this A1 pattern.",
+          "prompt": "Which sentence is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Das ist der Tisch.",
+              "feedback": "Correct. After ist, der Tisch identifies the subject."
+            },
+            {
+              "id": "b",
+              "text": "Das ist den Tisch.",
+              "feedback": "Den Tisch is accusative. Do not use it after ist in this pattern."
+            },
+            {
+              "id": "c",
+              "text": "Das ist einen Tisch.",
+              "feedback": "Einen Tisch is accusative. Use ein Tisch after ist."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Use accusative for direct objects after action verbs, not after simple sein sentences."
+        },
+        {
+          "id": "v3-q08-apfel",
+          "type": "single-choice",
+          "skill": "Indefinite masculine object",
+          "title": "Food sentence",
+          "context": "The child eats one apple.",
+          "prompt": "Which sentence is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Das Kind isst ein Apfel.",
+              "feedback": "Apfel is masculine, so ein becomes einen as a direct object."
+            },
+            {
+              "id": "b",
+              "text": "Das Kind isst einen Apfel.",
+              "feedback": "Correct. Apfel is masculine and receives the action."
+            },
+            {
+              "id": "c",
+              "text": "Das Kind isst eine Apfel.",
+              "feedback": "Eine is feminine. Apfel is masculine."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Ein Apfel becomes einen Apfel as a direct object."
+        }
+      ]
+    }
+  ]
+}

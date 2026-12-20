@@ -1,0 +1,73 @@
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Your data center on the left and an AWS Region on the right. At the top, AWS Site-to-Site VPN: a dashed link that is encrypted, runs over the internet and is quick to set up. In the middle, AWS Direct Connect: a solid private line that avoids the internet and gives consistent speed. At the bottom, an AWS Outposts rack inside your data center: AWS hardware, run by AWS, linked back to its Region.">
+  <defs>
+    <pattern id="f02h-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="1.4" fill="#d3c8b4" fill-opacity="0.5" />
+    </pattern>
+    <!-- One AWS rack, as on the cover -->
+    <g id="f02h-rack">
+      <rect x="0" y="0" width="56" height="60" rx="5" fill="#2f3a42" />
+      <rect x="8" y="9" width="40" height="8" rx="2" fill="#3e4b55" />
+      <rect x="8" y="21" width="40" height="8" rx="2" fill="#3e4b55" />
+      <rect x="8" y="33" width="40" height="8" rx="2" fill="#3e4b55" />
+      <rect x="8" y="45" width="40" height="8" rx="2" fill="#3e4b55" />
+      <circle cx="42" cy="13" r="2.2" fill="#6fd39a" />
+      <circle cx="42" cy="25" r="2.2" fill="#6fd39a" />
+      <circle cx="42" cy="37" r="2.2" fill="#6fd39a" />
+      <circle cx="42" cy="49" r="2.2" fill="#6fd39a" />
+    </g>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="560" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="528" fill="url(#f02h-grid)" />
+  <rect x="16" y="16" width="928" height="528" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Title -->
+  <text x="40" y="60" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="3" fill="#26221c">THREE WAYS TO BUILD A HYBRID</text>
+
+  <!-- Your data center -->
+  <rect x="40" y="88" width="290" height="436" rx="12" fill="#fbfaf6" fill-opacity="0.8" stroke="#26221c" stroke-width="2" />
+  <text x="60" y="120" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">Your data center</text>
+  <rect x="60" y="140" width="250" height="252" rx="8" fill="#fdfcfa" stroke="#7c7468" stroke-width="1.5" />
+  <text x="76" y="168" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">your servers</text>
+
+  <!-- AWS Region -->
+  <rect x="630" y="88" width="290" height="436" rx="12" fill="#fbfaf6" fill-opacity="0.8" stroke="#3a6b8a" stroke-width="2" />
+  <text x="650" y="120" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#3a6b8a">AWS Region</text>
+  <rect x="650" y="140" width="250" height="252" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="1.5" />
+  <text x="666" y="168" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">your VPC</text>
+
+  <!-- 1. Site-to-Site VPN: over the internet, encrypted -->
+  <line x1="310" y1="208" x2="650" y2="208" stroke="#3a6b8a" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round" />
+  <circle cx="310" cy="208" r="5" fill="#3a6b8a" />
+  <circle cx="650" cy="208" r="5" fill="#3a6b8a" />
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">
+    <text x="480" y="192" font-size="20" fill="#26221c">AWS Site-to-Site VPN</text>
+    <text x="480" y="236" font-size="18" fill="#7c7468">encrypted,</text>
+    <text x="480" y="258" font-size="18" fill="#7c7468">over the internet,</text>
+    <text x="480" y="280" font-size="18" fill="#7c7468">quick to set up</text>
+  </g>
+
+  <!-- 2. Direct Connect: a private line -->
+  <line x1="310" y1="340" x2="650" y2="340" stroke="#26221c" stroke-width="5" stroke-linecap="round" />
+  <circle cx="310" cy="340" r="6" fill="#26221c" />
+  <circle cx="650" cy="340" r="6" fill="#26221c" />
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">
+    <text x="480" y="324" font-size="20" fill="#26221c">AWS Direct Connect</text>
+    <text x="480" y="368" font-size="18" fill="#7c7468">private line,</text>
+    <text x="480" y="390" font-size="18" fill="#7c7468">not the internet,</text>
+    <text x="480" y="412" font-size="18" fill="#7c7468">consistent speed</text>
+  </g>
+
+  <!-- 3. Outposts: AWS hardware inside your building -->
+  <rect x="56" y="414" width="258" height="96" rx="8" fill="#fdfcfa" stroke="#9c3b27" stroke-width="2" />
+  <use href="#f02h-rack" x="72" y="432" />
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+    <text x="144" y="448" font-size="20" fill="#9c3b27">AWS Outposts</text>
+    <text x="144" y="474" font-size="18" fill="#7c7468">AWS hardware,</text>
+    <text x="144" y="498" font-size="18" fill="#7c7468">run by AWS</text>
+  </g>
+  <line x1="314" y1="470" x2="630" y2="470" stroke="#9c3b27" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round" />
+  <circle cx="630" cy="470" r="5" fill="#9c3b27" />
+  <text x="472" y="458" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">linked to its Region</text>
+</svg>

@@ -1,0 +1,119 @@
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Choosing a Region with four filters, in order. Ten candidate Regions start at the top. One, compliance: where may the data be stored? A law or contract rules six Regions out, leaving four. Two, latency: which are close to most users? One far away is dropped, leaving three. Three, services: which offer every service you need? One is missing a service, leaving two. Four, price: which of the rest costs least? Prices differ by Region, and the cheaper one becomes your Region.">
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="600" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="568" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Title -->
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="3" fill="#26221c">CHOOSING A REGION: FOUR FILTERS, IN ORDER</text>
+
+  <!-- Rows -->
+  <g fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5">
+    <rect x="32" y="82" width="896" height="104" rx="10" />
+    <rect x="32" y="198" width="896" height="104" rx="10" />
+    <rect x="32" y="314" width="896" height="104" rx="10" />
+    <rect x="32" y="430" width="896" height="104" rx="10" />
+  </g>
+
+  <!-- Factor names -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" letter-spacing="1">
+    <text x="52" y="116" fill="#9c3b27">1  COMPLIANCE</text>
+    <text x="52" y="232" fill="#26221c">2  LATENCY</text>
+    <text x="52" y="348" fill="#26221c">3  SERVICES</text>
+    <text x="52" y="464" fill="#26221c">4  PRICE</text>
+  </g>
+
+  <!-- Questions -->
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" fill="#26221c">
+    <text x="52" y="144">Where may the data be stored?</text>
+    <text x="52" y="260">Which are close to most users?</text>
+    <text x="52" y="376">Which offer every service you need?</text>
+    <text x="52" y="492">Which of the rest costs least?</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">
+    <text x="52" y="170">a law or contract rules Regions out</text>
+    <text x="52" y="286">distance adds delay to every request</text>
+    <text x="52" y="402">not every service is in every Region</text>
+    <text x="52" y="518">prices differ by Region; it breaks ties</text>
+  </g>
+
+  <!-- Row 1: ten candidates, six ruled out -->
+  <g fill="none" stroke="#7c7468" stroke-width="1.5" stroke-dasharray="3 3">
+    <circle cx="470" cy="134" r="11" />
+    <circle cx="508" cy="134" r="11" />
+    <circle cx="546" cy="134" r="11" />
+    <circle cx="660" cy="134" r="11" />
+    <circle cx="698" cy="134" r="11" />
+    <circle cx="774" cy="134" r="11" />
+  </g>
+  <g fill="#3a6b8a">
+    <circle cx="584" cy="134" r="11" />
+    <circle cx="622" cy="134" r="11" />
+    <circle cx="736" cy="134" r="11" />
+    <circle cx="812" cy="134" r="11" />
+  </g>
+
+  <!-- Row 2: one far from users ruled out -->
+  <g fill="#e4dfd4">
+    <circle cx="470" cy="250" r="3" />
+    <circle cx="508" cy="250" r="3" />
+    <circle cx="546" cy="250" r="3" />
+    <circle cx="660" cy="250" r="3" />
+    <circle cx="698" cy="250" r="3" />
+    <circle cx="774" cy="250" r="3" />
+  </g>
+  <circle cx="812" cy="250" r="11" fill="none" stroke="#7c7468" stroke-width="1.5" stroke-dasharray="3 3" />
+  <g fill="#3a6b8a">
+    <circle cx="584" cy="250" r="11" />
+    <circle cx="622" cy="250" r="11" />
+    <circle cx="736" cy="250" r="11" />
+  </g>
+
+  <!-- Row 3: one missing a service ruled out -->
+  <g fill="#e4dfd4">
+    <circle cx="470" cy="366" r="3" />
+    <circle cx="508" cy="366" r="3" />
+    <circle cx="546" cy="366" r="3" />
+    <circle cx="660" cy="366" r="3" />
+    <circle cx="698" cy="366" r="3" />
+    <circle cx="774" cy="366" r="3" />
+    <circle cx="812" cy="366" r="3" />
+  </g>
+  <circle cx="622" cy="366" r="11" fill="none" stroke="#7c7468" stroke-width="1.5" stroke-dasharray="3 3" />
+  <g fill="#3a6b8a">
+    <circle cx="584" cy="366" r="11" />
+    <circle cx="736" cy="366" r="11" />
+  </g>
+
+  <!-- Row 4: the cheaper one wins -->
+  <g fill="#e4dfd4">
+    <circle cx="470" cy="482" r="3" />
+    <circle cx="508" cy="482" r="3" />
+    <circle cx="546" cy="482" r="3" />
+    <circle cx="622" cy="482" r="3" />
+    <circle cx="660" cy="482" r="3" />
+    <circle cx="698" cy="482" r="3" />
+    <circle cx="774" cy="482" r="3" />
+    <circle cx="812" cy="482" r="3" />
+  </g>
+  <circle cx="736" cy="482" r="11" fill="none" stroke="#7c7468" stroke-width="1.5" stroke-dasharray="3 3" />
+  <circle cx="584" cy="482" r="17" fill="none" stroke="#2f7e63" stroke-width="2" />
+  <circle cx="584" cy="482" r="11" fill="#2f7e63" />
+
+  <!-- Counts -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">
+    <text x="842" y="140">4 left</text>
+    <text x="842" y="256">3 left</text>
+    <text x="842" y="372">2 left</text>
+    <text x="842" y="488" fill="#2f7e63">chosen</text>
+  </g>
+
+  <!-- Legend -->
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">
+    <circle cx="58" cy="560" r="9" fill="#3a6b8a" />
+    <text x="76" y="566">still in the running</text>
+    <circle cx="300" cy="560" r="9" fill="none" stroke="#7c7468" stroke-width="1.5" stroke-dasharray="3 3" />
+    <text x="318" y="566">ruled out at this step</text>
+    <circle cx="560" cy="560" r="9" fill="#2f7e63" />
+    <text x="578" y="566">your Region</text>
+  </g>
+</svg>

@@ -1,0 +1,865 @@
+{
+  "title": "Sein Verb Conjugation Practice",
+  "description": "A focused A1 exercise for the present-tense forms of sein: bin, bist, ist, sind, and seid.",
+  "level": "A1",
+  "estimatedMinutes": 12,
+  "timeLimitMinutes": 10,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level grammar practice for the present-tense forms of sein.",
+    "The exercise uses familiar beginner contexts such as names, home, school, family, and simple descriptions. No exam or textbook questions were copied."
+  ],
+  "glossary": [
+    { "term": "sein", "meaning": "to be" },
+    { "term": "bin", "meaning": "am, with ich" },
+    { "term": "bist", "meaning": "are, with du" },
+    { "term": "ist", "meaning": "is" },
+    { "term": "sind", "meaning": "are, with wir, sie, or Sie" },
+    { "term": "seid", "meaning": "are, with ihr" },
+    { "term": "ich", "meaning": "I" },
+    { "term": "du", "meaning": "you, one familiar person" },
+    { "term": "er", "meaning": "he" },
+    { "term": "sie", "meaning": "she or they" },
+    { "term": "es", "meaning": "it" },
+    { "term": "wir", "meaning": "we" },
+    { "term": "ihr", "meaning": "you, familiar group" },
+    { "term": "Sie", "meaning": "you, formal" },
+    { "term": "hier", "meaning": "here" },
+    { "term": "da", "meaning": "there" },
+    { "term": "zu Hause", "meaning": "at home" },
+    { "term": "in der Schule", "meaning": "at school" },
+    { "term": "nett", "meaning": "nice" },
+    { "term": "neu", "meaning": "new" },
+    { "term": "klein", "meaning": "small" },
+    { "term": "alt", "meaning": "old" },
+    { "term": "froh", "meaning": "happy" },
+    { "term": "krank", "meaning": "sick" },
+    { "term": "Buch", "meaning": "book" },
+    { "term": "Tasche", "meaning": "bag" },
+    { "term": "Kind", "meaning": "child" },
+    { "term": "Kinder", "meaning": "children" },
+    { "term": "Eltern", "meaning": "parents" },
+    { "term": "Lehrer", "meaning": "male teacher" },
+    { "term": "Lehrerin", "meaning": "female teacher" },
+    { "term": "Freunde", "meaning": "friends" },
+    { "term": "Vater", "meaning": "father" },
+    { "term": "Mutter", "meaning": "mother" },
+    { "term": "Studentin", "meaning": "female student" },
+    { "term": "Herr", "meaning": "Mr." },
+    { "term": "Frau Becker", "meaning": "Ms. / Mrs. Becker" }
+  ],
+  "questions": [
+    {
+      "id": "q01-ich-bin",
+      "type": "single-choice",
+      "skill": "ich bin",
+      "title": "Choose the sein form",
+      "context": "You introduce yourself as Anna.",
+      "prompt": "Ich ___ Anna.",
+      "options": [
+        {
+          "id": "a",
+          "text": "bin",
+          "feedback": "Correct. Ich pairs with bin."
+        },
+        {
+          "id": "b",
+          "text": "bist",
+          "feedback": "Bist pairs with du, not ich."
+        },
+        {
+          "id": "c",
+          "text": "ist",
+          "feedback": "Ist pairs with er, sie, or es."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The form for ich is bin: Ich bin Anna."
+    },
+    {
+      "id": "q02-du-bist",
+      "type": "single-choice",
+      "skill": "du bist",
+      "title": "One familiar person",
+      "context": "You speak to one friend, Tom.",
+      "prompt": "Tom, du ___ nett.",
+      "options": [
+        {
+          "id": "a",
+          "text": "bin",
+          "feedback": "Bin pairs with ich."
+        },
+        {
+          "id": "b",
+          "text": "bist",
+          "feedback": "Correct. Du pairs with bist."
+        },
+        {
+          "id": "c",
+          "text": "seid",
+          "feedback": "Seid pairs with ihr, a familiar group."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The form for du is bist: Du bist nett."
+    },
+    {
+      "id": "q03-er-ist",
+      "type": "fill-blank",
+      "skill": "er ist",
+      "title": "Fill in the verb",
+      "context": "You describe a male teacher.",
+      "prompt": "Er ___ Lehrer.",
+      "placeholder": "Type the sein form",
+      "acceptedAnswers": ["ist"],
+      "explanation": "Er uses ist: Er ist Lehrer."
+    },
+    {
+      "id": "q04-sie-ist",
+      "type": "single-choice",
+      "skill": "sie ist",
+      "title": "She is",
+      "context": "You describe Maria.",
+      "prompt": "Maria ist hier. ___ ist hier.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sie ist hier.",
+          "feedback": "Correct. For she, use sie ist."
+        },
+        {
+          "id": "b",
+          "text": "Sie sind hier.",
+          "feedback": "Sie sind can mean they are or formal you are, not she is."
+        },
+        {
+          "id": "c",
+          "text": "Sie seid hier.",
+          "feedback": "Seid pairs with ihr."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Singular sie meaning she uses ist."
+    },
+    {
+      "id": "q05-es-ist",
+      "type": "fill-blank",
+      "skill": "es ist",
+      "title": "It is",
+      "context": "You describe a book.",
+      "prompt": "Das Buch ___ neu.",
+      "placeholder": "Type the sein form",
+      "acceptedAnswers": ["ist"],
+      "explanation": "Das Buch can be replaced by es, and es uses ist: Das Buch ist neu."
+    },
+    {
+      "id": "q06-wir-sind",
+      "type": "fill-blank",
+      "skill": "wir sind",
+      "title": "We are",
+      "context": "You and another person are at home.",
+      "prompt": "Wir ___ zu Hause.",
+      "placeholder": "Type the sein form",
+      "acceptedAnswers": ["sind"],
+      "explanation": "Wir uses sind: Wir sind zu Hause."
+    },
+    {
+      "id": "q07-ihr-seid",
+      "type": "single-choice",
+      "skill": "ihr seid",
+      "title": "Speaking to a familiar group",
+      "context": "You speak to two friends, Tom and Mia.",
+      "prompt": "Tom und Mia, ihr ___ hier.",
+      "options": [
+        {
+          "id": "a",
+          "text": "bist",
+          "feedback": "Bist is for du, one familiar person."
+        },
+        {
+          "id": "b",
+          "text": "sind",
+          "feedback": "Sind pairs with wir, they-sie, or formal Sie."
+        },
+        {
+          "id": "c",
+          "text": "seid",
+          "feedback": "Correct. Ihr pairs with seid."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "The form for ihr is seid: Ihr seid hier."
+    },
+    {
+      "id": "q08-they-are",
+      "type": "single-choice",
+      "skill": "sie sind",
+      "title": "They are",
+      "context": "You talk about the children.",
+      "prompt": "Die Kinder sind klein. ___ sind klein.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sie",
+          "feedback": "Correct. Plural die Kinder becomes sie, and sie uses sind."
+        },
+        {
+          "id": "b",
+          "text": "Ihr",
+          "feedback": "Ihr means you all when speaking to the children."
+        },
+        {
+          "id": "c",
+          "text": "Er",
+          "feedback": "Er is singular masculine."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Plural subjects use sie, and the sein form is sind: Sie sind klein."
+    },
+    {
+      "id": "q09-formal-sie",
+      "type": "single-choice",
+      "skill": "formal Sie sind",
+      "title": "Formal you",
+      "context": "You speak politely to Frau Becker.",
+      "prompt": "Frau Becker, ___ sind sehr nett.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sie",
+          "feedback": "Correct. Formal you is capital Sie and pairs with sind."
+        },
+        {
+          "id": "b",
+          "text": "du",
+          "feedback": "Du is familiar and would use bist."
+        },
+        {
+          "id": "c",
+          "text": "ihr",
+          "feedback": "Ihr is a familiar group and would use seid."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Formal Sie uses sind: Frau Becker, Sie sind sehr nett."
+    },
+    {
+      "id": "q10-match-pronoun-form",
+      "type": "matching",
+      "skill": "Conjugation table",
+      "title": "Match pronouns to sein forms",
+      "context": "Match each subject group to the correct present-tense form of sein.",
+      "prompt": "Choose the correct form.",
+      "pairs": [
+        {
+          "id": "ich",
+          "left": "ich",
+          "right": "bin",
+          "explanation": "Ich bin means I am."
+        },
+        {
+          "id": "du",
+          "left": "du",
+          "right": "bist",
+          "explanation": "Du bist means you are."
+        },
+        {
+          "id": "third-singular",
+          "left": "er / sie / es",
+          "right": "ist",
+          "explanation": "Er ist, sie ist, and es ist all use ist."
+        },
+        {
+          "id": "wir-sie-sie",
+          "left": "wir / sie / Sie",
+          "right": "sind",
+          "explanation": "Wir, they-sie, and formal Sie all use sind."
+        },
+        {
+          "id": "ihr",
+          "left": "ihr",
+          "right": "seid",
+          "explanation": "Ihr seid means you all are."
+        }
+      ],
+      "explanation": "The core pattern is ich bin, du bist, er/sie/es ist, wir/sie/Sie sind, ihr seid."
+    },
+    {
+      "id": "q11-correct-sentences",
+      "type": "multi-choice",
+      "skill": "Correct sein forms",
+      "title": "Choose all correct sentences",
+      "context": "Select the sentences where the subject and sein form match.",
+      "prompt": "Which sentences are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich bin hier.",
+          "feedback": "Correct. Ich pairs with bin."
+        },
+        {
+          "id": "b",
+          "text": "Du bist da.",
+          "feedback": "Correct. Du pairs with bist."
+        },
+        {
+          "id": "c",
+          "text": "Er ist Lehrer.",
+          "feedback": "Correct. Er pairs with ist."
+        },
+        {
+          "id": "d",
+          "text": "Ihr sind hier.",
+          "feedback": "Ihr needs seid, not sind."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Ich bin, du bist, and er ist are correct. Ihr uses seid."
+    },
+    {
+      "id": "q12-location",
+      "type": "fill-blank",
+      "skill": "Location with sein",
+      "title": "At school",
+      "context": "You talk about your class.",
+      "prompt": "Wir ___ in der Schule.",
+      "placeholder": "Type the sein form",
+      "acceptedAnswers": ["sind"],
+      "explanation": "Use sein for location. Wir uses sind: Wir sind in der Schule."
+    },
+    {
+      "id": "q13-description",
+      "type": "single-choice",
+      "skill": "Description with sein",
+      "title": "Describe an object",
+      "context": "The adjective comes after the verb.",
+      "prompt": "Die Tasche ___ neu.",
+      "options": [
+        {
+          "id": "a",
+          "text": "bin",
+          "feedback": "Bin pairs with ich."
+        },
+        {
+          "id": "b",
+          "text": "ist",
+          "feedback": "Correct. Die Tasche is singular, so use ist."
+        },
+        {
+          "id": "c",
+          "text": "sind",
+          "feedback": "Sind is for plural subjects, wir, or formal Sie."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "A singular noun like die Tasche uses ist: Die Tasche ist neu."
+    },
+    {
+      "id": "q14-das-ist",
+      "type": "single-choice",
+      "skill": "Das ist",
+      "title": "Identify a person",
+      "context": "You point to your father.",
+      "prompt": "Which sentence means That is my father?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Das ist mein Vater.",
+          "feedback": "Correct. Das ist means that is or this is."
+        },
+        {
+          "id": "b",
+          "text": "Das bin mein Vater.",
+          "feedback": "Bin pairs with ich, not das."
+        },
+        {
+          "id": "c",
+          "text": "Das bist mein Vater.",
+          "feedback": "Bist pairs with du, not das."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Das uses ist in this pattern: Das ist mein Vater."
+    },
+    {
+      "id": "q15-sind-meanings",
+      "type": "multi-choice",
+      "skill": "sind forms",
+      "title": "Who uses sind?",
+      "context": "The form sind appears with more than one subject.",
+      "prompt": "Which subjects use sind with sein?",
+      "options": [
+        {
+          "id": "a",
+          "text": "wir",
+          "feedback": "Correct. Wir sind means we are."
+        },
+        {
+          "id": "b",
+          "text": "sie, meaning they",
+          "feedback": "Correct. Sie sind can mean they are."
+        },
+        {
+          "id": "c",
+          "text": "Sie, formal you",
+          "feedback": "Correct. Formal Sie uses sind."
+        },
+        {
+          "id": "d",
+          "text": "du",
+          "feedback": "Du uses bist."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Wir, they-sie, and formal Sie all use sind. Du uses bist."
+    },
+    {
+      "id": "q16-error-ich",
+      "type": "single-choice",
+      "skill": "Error correction",
+      "title": "Fix the sentence",
+      "context": "A learner writes: Ich ist hier.",
+      "prompt": "Which correction is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich bin hier.",
+          "feedback": "Correct. Ich uses bin."
+        },
+        {
+          "id": "b",
+          "text": "Ich bist hier.",
+          "feedback": "Bist pairs with du."
+        },
+        {
+          "id": "c",
+          "text": "Ich sind hier.",
+          "feedback": "Sind pairs with wir, they-sie, or formal Sie."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Ich uses bin: Ich bin hier."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh names, family, and classroom examples.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-name",
+          "type": "fill-blank",
+          "skill": "ich bin",
+          "title": "Introduce yourself",
+          "context": "You are Ben.",
+          "prompt": "Ich ___ Ben.",
+          "placeholder": "Type the sein form",
+          "acceptedAnswers": ["bin"],
+          "explanation": "Ich uses bin: Ich bin Ben."
+        },
+        {
+          "id": "v2-q02-friend",
+          "type": "single-choice",
+          "skill": "du bist",
+          "title": "One friend",
+          "context": "You speak to one friend, Sara.",
+          "prompt": "Sara, du ___ froh.",
+          "options": [
+            {
+              "id": "a",
+              "text": "bist",
+              "feedback": "Correct. Du pairs with bist."
+            },
+            {
+              "id": "b",
+              "text": "seid",
+              "feedback": "Seid pairs with ihr."
+            },
+            {
+              "id": "c",
+              "text": "sind",
+              "feedback": "Sind pairs with wir, they-sie, or formal Sie."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Du bist froh means you are happy."
+        },
+        {
+          "id": "v2-q03-mother",
+          "type": "single-choice",
+          "skill": "sie ist",
+          "title": "She is",
+          "context": "You talk about your mother.",
+          "prompt": "Meine Mutter ___ hier.",
+          "options": [
+            {
+              "id": "a",
+              "text": "ist",
+              "feedback": "Correct. Meine Mutter is singular, so use ist."
+            },
+            {
+              "id": "b",
+              "text": "sind",
+              "feedback": "Sind is for plural subjects, wir, or formal Sie."
+            },
+            {
+              "id": "c",
+              "text": "seid",
+              "feedback": "Seid pairs with ihr."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Meine Mutter uses the same verb form as sie: ist."
+        },
+        {
+          "id": "v2-q04-parents",
+          "type": "fill-blank",
+          "skill": "they are",
+          "title": "Plural subject",
+          "context": "You talk about your parents.",
+          "prompt": "Meine Eltern ___ zu Hause.",
+          "placeholder": "Type the sein form",
+          "acceptedAnswers": ["sind"],
+          "explanation": "Eltern is plural, so use sind: Meine Eltern sind zu Hause."
+        },
+        {
+          "id": "v2-q05-you-all",
+          "type": "single-choice",
+          "skill": "ihr seid",
+          "title": "Two classmates",
+          "context": "You speak to Tim and Laura.",
+          "prompt": "Tim und Laura, ihr ___ in der Schule.",
+          "options": [
+            {
+              "id": "a",
+              "text": "seid",
+              "feedback": "Correct. Ihr pairs with seid."
+            },
+            {
+              "id": "b",
+              "text": "bist",
+              "feedback": "Bist is only for du."
+            },
+            {
+              "id": "c",
+              "text": "ist",
+              "feedback": "Ist is singular."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Use ihr seid when speaking to a familiar group."
+        },
+        {
+          "id": "v2-q06-correct-forms",
+          "type": "multi-choice",
+          "skill": "Correct forms",
+          "title": "Choose all correct pairs",
+          "context": "Select only the subject and sein pairs that match.",
+          "prompt": "Which pairs are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ich bin",
+              "feedback": "Correct."
+            },
+            {
+              "id": "b",
+              "text": "du bist",
+              "feedback": "Correct."
+            },
+            {
+              "id": "c",
+              "text": "ihr seid",
+              "feedback": "Correct."
+            },
+            {
+              "id": "d",
+              "text": "wir seid",
+              "feedback": "Wir uses sind, not seid."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "The correct pairs are ich bin, du bist, and ihr seid. Wir uses sind."
+        },
+        {
+          "id": "v2-q07-match-forms",
+          "type": "matching",
+          "skill": "Conjugation table",
+          "title": "Match the forms",
+          "context": "Match each subject group to its sein form.",
+          "prompt": "Choose the correct form.",
+          "pairs": [
+            {
+              "id": "ich",
+              "left": "ich",
+              "right": "bin",
+              "explanation": "Ich bin."
+            },
+            {
+              "id": "du",
+              "left": "du",
+              "right": "bist",
+              "explanation": "Du bist."
+            },
+            {
+              "id": "er-sie-es",
+              "left": "er / sie / es",
+              "right": "ist",
+              "explanation": "Er ist, sie ist, es ist."
+            },
+            {
+              "id": "plural-form",
+              "left": "wir / sie / Sie",
+              "right": "sind",
+              "explanation": "Wir, they-sie, and formal Sie use sind."
+            },
+            {
+              "id": "ihr",
+              "left": "ihr",
+              "right": "seid",
+              "explanation": "Ihr seid."
+            }
+          ],
+          "explanation": "Sein has five present-tense forms to memorize: bin, bist, ist, sind, seid."
+        },
+        {
+          "id": "v2-q08-error-ihr",
+          "type": "single-choice",
+          "skill": "Error correction",
+          "title": "Fix the sentence",
+          "context": "A learner writes: Ihr sind Freunde.",
+          "prompt": "Which correction is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ihr seid Freunde.",
+              "feedback": "Correct. Ihr uses seid."
+            },
+            {
+              "id": "b",
+              "text": "Ihr bist Freunde.",
+              "feedback": "Bist pairs with du."
+            },
+            {
+              "id": "c",
+              "text": "Ihr ist Freunde.",
+              "feedback": "Ist is singular."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The familiar plural you form is ihr seid."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Home, object, polite speech, and meaning checks.",
+      "estimatedMinutes": 8,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-location",
+          "type": "single-choice",
+          "skill": "Location with sein",
+          "title": "Where are you?",
+          "context": "You speak about yourself.",
+          "prompt": "Ich ___ hier.",
+          "options": [
+            {
+              "id": "a",
+              "text": "bin",
+              "feedback": "Correct. Ich pairs with bin."
+            },
+            {
+              "id": "b",
+              "text": "bist",
+              "feedback": "Bist pairs with du."
+            },
+            {
+              "id": "c",
+              "text": "ist",
+              "feedback": "Ist pairs with er, sie, or es."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Ich bin hier means I am here."
+        },
+        {
+          "id": "v3-q02-object",
+          "type": "fill-blank",
+          "skill": "es ist",
+          "title": "Describe a book",
+          "context": "You describe one book.",
+          "prompt": "Das Buch ___ klein.",
+          "placeholder": "Type the sein form",
+          "acceptedAnswers": ["ist"],
+          "explanation": "Das Buch is singular, so use ist."
+        },
+        {
+          "id": "v3-q03-we",
+          "type": "fill-blank",
+          "skill": "wir sind",
+          "title": "We are friends",
+          "context": "You include yourself in the group.",
+          "prompt": "Wir ___ Freunde.",
+          "placeholder": "Type the sein form",
+          "acceptedAnswers": ["sind"],
+          "explanation": "Wir uses sind: Wir sind Freunde."
+        },
+        {
+          "id": "v3-q04-formal",
+          "type": "single-choice",
+          "skill": "formal Sie",
+          "title": "Polite speech",
+          "context": "You speak politely to Herr Braun.",
+          "prompt": "Herr Braun, Sie ___ hier.",
+          "options": [
+            {
+              "id": "a",
+              "text": "sind",
+              "feedback": "Correct. Formal Sie pairs with sind."
+            },
+            {
+              "id": "b",
+              "text": "bist",
+              "feedback": "Bist is familiar du."
+            },
+            {
+              "id": "c",
+              "text": "seid",
+              "feedback": "Seid pairs with ihr."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Formal Sie uses sind."
+        },
+        {
+          "id": "v3-q05-sie-ist-meaning",
+          "type": "single-choice",
+          "skill": "sie ist",
+          "title": "Use the verb clue",
+          "context": "Read the verb form.",
+          "prompt": "Which meaning fits: Sie ist Lehrerin.",
+          "options": [
+            {
+              "id": "a",
+              "text": "She is a teacher.",
+              "feedback": "Correct. Ist points to singular she here."
+            },
+            {
+              "id": "b",
+              "text": "They are teachers.",
+              "feedback": "They are would use sind."
+            },
+            {
+              "id": "c",
+              "text": "You all are teachers.",
+              "feedback": "You all would use ihr seid."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Sie ist means she is when the verb is ist."
+        },
+        {
+          "id": "v3-q06-sie-sind-meanings",
+          "type": "multi-choice",
+          "skill": "sind meanings",
+          "title": "Two possible meanings",
+          "context": "The sentence starts with Sie, so context is needed.",
+          "prompt": "Which meanings can Sie sind hier have without more context?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They are here.",
+              "feedback": "Correct. Sie sind can mean they are."
+            },
+            {
+              "id": "b",
+              "text": "You are here. (formal)",
+              "feedback": "Correct. Sie sind can mean formal you are."
+            },
+            {
+              "id": "c",
+              "text": "She is here.",
+              "feedback": "She is here would be Sie ist hier at the start of a sentence."
+            },
+            {
+              "id": "d",
+              "text": "I am here.",
+              "feedback": "I am here is Ich bin hier."
+            }
+          ],
+          "correctOptionIds": ["a", "b"],
+          "explanation": "Sie sind can mean they are or formal you are. Context decides."
+        },
+        {
+          "id": "v3-q07-match-meaning",
+          "type": "matching",
+          "skill": "Meaning and forms",
+          "title": "Match German and English",
+          "context": "Match each short German sentence to its meaning.",
+          "prompt": "Choose the correct meaning.",
+          "pairs": [
+            {
+              "id": "ich-bin",
+              "left": "Ich bin da.",
+              "right": "I am there.",
+              "explanation": "Ich bin means I am."
+            },
+            {
+              "id": "du-bist",
+              "left": "Du bist nett.",
+              "right": "You are nice.",
+              "explanation": "Du bist means you are."
+            },
+            {
+              "id": "das-ist",
+              "left": "Das ist neu.",
+              "right": "That is new.",
+              "explanation": "Das ist means that is."
+            },
+            {
+              "id": "wir-sind",
+              "left": "Wir sind zu Hause.",
+              "right": "We are at home.",
+              "explanation": "Wir sind means we are."
+            }
+          ],
+          "explanation": "The form of sein carries the English idea am, are, or is."
+        },
+        {
+          "id": "v3-q08-error-du",
+          "type": "single-choice",
+          "skill": "Error correction",
+          "title": "Fix the sentence",
+          "context": "A learner writes: Du bin nett.",
+          "prompt": "Which correction is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Du bist nett.",
+              "feedback": "Correct. Du uses bist."
+            },
+            {
+              "id": "b",
+              "text": "Du ist nett.",
+              "feedback": "Ist pairs with er, sie, or es."
+            },
+            {
+              "id": "c",
+              "text": "Du sind nett.",
+              "feedback": "Sind does not pair with du."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Du pairs with bist: Du bist nett."
+        }
+      ]
+    }
+  ]
+}

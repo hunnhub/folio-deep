@@ -1,0 +1,984 @@
+{
+  "title": "Perfekt: Talking About the Past Practice",
+  "description": "Build A1 past sentences, form common participles, choose haben or sein, and talk about everyday events.",
+  "level": "A1",
+  "estimatedMinutes": 18,
+  "timeLimitMinutes": 15,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1 practice focused on short everyday past-time statements and questions; no exam questions were copied."
+  ],
+  "glossary": [
+    { "term": "gestern", "meaning": "yesterday" },
+    { "term": "vorgestern", "meaning": "the day before yesterday" },
+    { "term": "letzte Woche", "meaning": "last week" },
+    { "term": "am Wochenende", "meaning": "at the weekend" },
+    { "term": "Hausaufgaben", "meaning": "homework" },
+    { "term": "Nachricht", "meaning": "message" },
+    { "term": "danach", "meaning": "after that" },
+    { "term": "zuerst", "meaning": "first, at first" },
+    { "term": "dort", "meaning": "there" },
+    { "term": "zu spät", "meaning": "too late" },
+    { "term": "Pause", "meaning": "break or pause" },
+    { "term": "begonnen", "meaning": "started or begun" },
+    { "term": "Bahnhof", "meaning": "train station" },
+    { "term": "angekommen", "meaning": "arrived" },
+    { "term": "geblieben", "meaning": "stayed" },
+    { "term": "aufgestanden", "meaning": "got up" },
+    { "term": "eingeschlafen", "meaning": "fell asleep" },
+    { "term": "angerufen", "meaning": "called by phone" },
+    { "term": "verstanden", "meaning": "understood" },
+    { "term": "vergessen", "meaning": "forgotten" },
+    { "term": "pünktlich", "meaning": "on time" },
+    { "term": "müde", "meaning": "tired" },
+    { "term": "noch nicht", "meaning": "not yet" },
+    { "term": "noch nie", "meaning": "never before" }
+  ],
+  "questions": [
+    {
+      "id": "q01-perfekt-parts",
+      "type": "single-choice",
+      "skill": "Perfekt sentence frame",
+      "title": "Find both verb parts",
+      "context": "A Perfekt sentence needs a conjugated helper and a past participle.",
+      "prompt": "Which sentence has the complete Perfekt frame?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich habe Deutsch gelernt.",
+          "feedback": "Correct. Habe is the helper and gelernt is the past participle."
+        },
+        {
+          "id": "b",
+          "text": "Ich Deutsch gelernt.",
+          "feedback": "The past participle is present, but the helper habe is missing."
+        },
+        {
+          "id": "c",
+          "text": "Ich habe Deutsch lernen.",
+          "feedback": "Lernen is the infinitive. Perfekt needs the participle gelernt."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The basic frame is a conjugated form of haben or sein plus a past participle at the end."
+    },
+    {
+      "id": "q02-word-order",
+      "type": "single-choice",
+      "skill": "Perfekt word order",
+      "title": "Close the sentence correctly",
+      "context": "The helper is in position 2 and the participle normally closes the main sentence.",
+      "prompt": "Which sentence correctly says 'I worked a long time yesterday'?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich habe gestern lange gearbeitet.",
+          "feedback": "Correct. Habe is early and gearbeitet is at the end."
+        },
+        {
+          "id": "b",
+          "text": "Ich gestern habe gearbeitet lange.",
+          "feedback": "The helper belongs in position 2, and gearbeitet should close the sentence."
+        },
+        {
+          "id": "c",
+          "text": "Ich habe gearbeitet gestern lange.",
+          "feedback": "Keep the time details in the middle and place gearbeitet at the end."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Use Ich + habe + gestern lange + gearbeitet."
+    },
+    {
+      "id": "q03-sort-helpers",
+      "type": "sort",
+      "skill": "Haben or sein",
+      "title": "Sort the participles by helper",
+      "context": "Most activities use haben. Familiar movement and change verbs use sein.",
+      "prompt": "Put every participle under the helper it normally uses in these A1 meanings.",
+      "buckets": [
+        { "id": "haben", "label": "haben" },
+        { "id": "sein", "label": "sein" }
+      ],
+      "items": [
+        {
+          "id": "gelernt",
+          "text": "gelernt",
+          "bucketId": "haben",
+          "note": "Learning is an activity and uses haben."
+        },
+        {
+          "id": "gegessen",
+          "text": "gegessen",
+          "bucketId": "haben",
+          "note": "Essen uses haben."
+        },
+        {
+          "id": "geschlafen",
+          "text": "geschlafen",
+          "bucketId": "haben",
+          "note": "Schlafen has no object, but it still uses haben."
+        },
+        {
+          "id": "gegangen",
+          "text": "gegangen",
+          "bucketId": "sein",
+          "note": "Going to a new place uses sein."
+        },
+        {
+          "id": "angekommen",
+          "text": "angekommen",
+          "bucketId": "sein",
+          "note": "Arriving is a change of place and uses sein."
+        },
+        {
+          "id": "geblieben",
+          "text": "geblieben",
+          "bucketId": "sein",
+          "note": "Bleiben is an important sein verb to memorize."
+        }
+      ],
+      "explanation": "Use haben for gelernt, gegessen, and geschlafen. Use sein for gegangen, angekommen, and geblieben."
+    },
+    {
+      "id": "q04-regular-participles",
+      "type": "matching",
+      "skill": "Regular participles",
+      "title": "Match regular verbs to their participles",
+      "context": "Many regular verbs use ge- + stem + -t.",
+      "prompt": "Match each infinitive to its Partizip II.",
+      "pairs": [
+        {
+          "id": "machen",
+          "left": "machen",
+          "right": "gemacht",
+          "explanation": "Mach- becomes ge-macht."
+        },
+        {
+          "id": "lernen",
+          "left": "lernen",
+          "right": "gelernt",
+          "explanation": "Lern- becomes ge-lernt."
+        },
+        {
+          "id": "kaufen",
+          "left": "kaufen",
+          "right": "gekauft",
+          "explanation": "Kauf- becomes ge-kauft."
+        },
+        {
+          "id": "spielen",
+          "left": "spielen",
+          "right": "gespielt",
+          "explanation": "Spiel- becomes ge-spielt."
+        }
+      ],
+      "explanation": "Regular participles commonly add ge- before the stem and -t after it."
+    },
+    {
+      "id": "q05-ieren-rule",
+      "type": "single-choice",
+      "skill": "Participle patterns",
+      "title": "Use the -ieren rule",
+      "context": "Verbs ending in -ieren do not add ge-.",
+      "prompt": "Ich habe gestern mit Nora ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "telefoniert",
+          "feedback": "Correct. Telefonieren becomes telefoniert."
+        },
+        {
+          "id": "b",
+          "text": "getelefoniert",
+          "feedback": "Do not add ge- to a verb ending in -ieren."
+        },
+        {
+          "id": "c",
+          "text": "telefonieren",
+          "feedback": "That is the infinitive, not the past participle."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The correct participle is telefoniert, with no ge-."
+    },
+    {
+      "id": "q06-separable-participle",
+      "type": "fill-blank",
+      "skill": "Separable participles",
+      "title": "Put ge in the middle",
+      "context": "Einkaufen is ein + kaufen.",
+      "prompt": "Wir haben am Samstag im Supermarkt ___.",
+      "placeholder": "Type the participle",
+      "acceptedAnswers": ["eingekauft"],
+      "explanation": "With a separable prefix, ge goes after the prefix: ein + ge + kauft = eingekauft."
+    },
+    {
+      "id": "q07-irregular-participles",
+      "type": "matching",
+      "skill": "Irregular participles",
+      "title": "Match high-frequency irregular verbs",
+      "context": "Learn these forms as vocabulary pairs.",
+      "prompt": "Match each infinitive to its Partizip II.",
+      "pairs": [
+        {
+          "id": "essen",
+          "left": "essen",
+          "right": "gegessen",
+          "explanation": "Essen becomes gegessen."
+        },
+        {
+          "id": "trinken",
+          "left": "trinken",
+          "right": "getrunken",
+          "explanation": "Trinken becomes getrunken."
+        },
+        {
+          "id": "sehen",
+          "left": "sehen",
+          "right": "gesehen",
+          "explanation": "Sehen becomes gesehen."
+        },
+        {
+          "id": "schreiben",
+          "left": "schreiben",
+          "right": "geschrieben",
+          "explanation": "Schreiben becomes geschrieben."
+        }
+      ],
+      "explanation": "These common participles change their stem and end in -en, so memorize each pair."
+    },
+    {
+      "id": "q08-sein-trip",
+      "type": "fill-blank",
+      "skill": "Haben or sein",
+      "title": "Choose the travel helper",
+      "context": "The speaker moved to a new place.",
+      "prompt": "Ich ___ nach Hamburg gefahren.",
+      "placeholder": "Type the helper",
+      "acceptedAnswers": ["bin"],
+      "explanation": "A first-person trip to a destination uses sein: Ich bin ... gefahren."
+    },
+    {
+      "id": "q09-time-first",
+      "type": "single-choice",
+      "skill": "Perfekt word order",
+      "title": "Begin with yesterday",
+      "context": "A time phrase is in position 1, so the helper remains in position 2.",
+      "prompt": "Which sentence is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gestern habe ich Brot gekauft.",
+          "feedback": "Correct. Gestern is first, habe is second, and gekauft is last."
+        },
+        {
+          "id": "b",
+          "text": "Gestern ich habe Brot gekauft.",
+          "feedback": "After Gestern, put the helper before the subject: Gestern habe ich...."
+        },
+        {
+          "id": "c",
+          "text": "Gestern habe gekauft ich Brot.",
+          "feedback": "Keep gekauft at the end and place ich directly after habe."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The correct order is Gestern + habe + ich + Brot + gekauft."
+    },
+    {
+      "id": "q10-question-order",
+      "type": "single-choice",
+      "skill": "Perfekt questions",
+      "title": "Ask about yesterday",
+      "context": "A W-question begins with the question word, followed by the helper.",
+      "prompt": "Which question means 'What did you do yesterday?'",
+      "options": [
+        {
+          "id": "a",
+          "text": "Was hast du gestern gemacht?",
+          "feedback": "Correct. Was is followed by hast, and gemacht closes the question."
+        },
+        {
+          "id": "b",
+          "text": "Was du hast gestern gemacht?",
+          "feedback": "In this direct question, the helper comes immediately after was."
+        },
+        {
+          "id": "c",
+          "text": "Was hast gemacht du gestern?",
+          "feedback": "The subject follows the helper, while gemacht belongs at the end."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Use question word + helper + subject + middle + participle."
+    },
+    {
+      "id": "q11-negation",
+      "type": "single-choice",
+      "skill": "Negation in Perfekt",
+      "title": "Say not yet",
+      "context": "Mia may arrive later, but she is not here now.",
+      "prompt": "Mia ist ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "noch nicht angekommen",
+          "feedback": "Correct. Noch nicht means not yet, and angekommen remains at the end."
+        },
+        {
+          "id": "b",
+          "text": "angekommen noch kein",
+          "feedback": "Kein belongs with nouns. Use noch nicht before angekommen."
+        },
+        {
+          "id": "c",
+          "text": "nicht angekommen noch",
+          "feedback": "The fixed beginner phrase is noch nicht, followed by the participle."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Mia ist noch nicht angekommen means Mia has not arrived yet."
+    },
+    {
+      "id": "q12-war-hatte",
+      "type": "matching",
+      "skill": "War and hatte",
+      "title": "Match common short past forms",
+      "context": "Sein and haben often use these simple past forms in everyday German.",
+      "prompt": "Match each present sentence to its short past version.",
+      "pairs": [
+        {
+          "id": "muedigkeit",
+          "left": "Ich bin müde.",
+          "right": "Ich war müde.",
+          "explanation": "The common short past of ich bin is ich war."
+        },
+        {
+          "id": "zeit",
+          "left": "Ich habe keine Zeit.",
+          "right": "Ich hatte keine Zeit.",
+          "explanation": "The common short past of ich habe is ich hatte."
+        },
+        {
+          "id": "home",
+          "left": "Wir sind zu Hause.",
+          "right": "Wir waren zu Hause.",
+          "explanation": "The common short past of wir sind is wir waren."
+        }
+      ],
+      "explanation": "Use war/waren for past sein and hatte for past haben in these common descriptions."
+    },
+    {
+      "id": "q13-read-mini-story",
+      "type": "multi-choice",
+      "skill": "Reading a past story",
+      "title": "Read Lena's Saturday",
+      "context": "Am Samstag ist Lena um acht Uhr aufgestanden. Sie hat Kaffee getrunken und Brot gegessen. Danach ist sie mit dem Bus in die Stadt gefahren. Dort hat sie ihre Freundin besucht.",
+      "prompt": "Which statements are true? Choose every correct answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lena got up at eight.",
+          "feedback": "Correct. The story says um acht Uhr aufgestanden."
+        },
+        {
+          "id": "b",
+          "text": "She drank tea.",
+          "feedback": "The story says Kaffee, not tea."
+        },
+        {
+          "id": "c",
+          "text": "She traveled into town by bus.",
+          "feedback": "Correct. She ist mit dem Bus in die Stadt gefahren."
+        },
+        {
+          "id": "d",
+          "text": "She visited her teacher.",
+          "feedback": "She visited ihre Freundin, her female friend."
+        }
+      ],
+      "correctOptionIds": ["a", "c"],
+      "explanation": "Lena got up at eight and traveled into town by bus. She drank coffee and visited her friend."
+    },
+    {
+      "id": "q14-find-errors",
+      "type": "multi-choice",
+      "skill": "Error recognition",
+      "title": "Find the sentences that need repair",
+      "context": "Choose every incorrect sentence.",
+      "prompt": "Which sentences need correction?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wir haben Pizza gegessen.",
+          "feedback": "This sentence is already correct. Essen uses haben and gegessen."
+        },
+        {
+          "id": "b",
+          "text": "Ich habe nach Hause gegangen.",
+          "feedback": "Correct selection. Gehen uses sein here: Ich bin nach Hause gegangen."
+        },
+        {
+          "id": "c",
+          "text": "Sie hat mit Amir telefoniert.",
+          "feedback": "This sentence is already correct. Telefoniert has no ge-."
+        },
+        {
+          "id": "d",
+          "text": "Gestern ich habe lange gearbeitet.",
+          "feedback": "Correct selection. Put the helper second: Gestern habe ich lange gearbeitet."
+        }
+      ],
+      "correctOptionIds": ["b", "d"],
+      "explanation": "Gehen to a destination uses sein, and a time-first sentence keeps the helper in position 2."
+    },
+    {
+      "id": "q15-sort-participle-patterns",
+      "type": "sort",
+      "skill": "Participle patterns",
+      "title": "Sort three participle patterns",
+      "context": "Look at how each participle is built.",
+      "prompt": "Sort each participle by its visible pattern.",
+      "buckets": [
+        { "id": "regular", "label": "regular ge-...-t" },
+        { "id": "irregular", "label": "irregular ...-en" },
+        { "id": "no-ge", "label": "no ge-" }
+      ],
+      "items": [
+        {
+          "id": "gemacht",
+          "text": "gemacht",
+          "bucketId": "regular",
+          "note": "Machen follows ge- + mach + -t."
+        },
+        {
+          "id": "gekauft",
+          "text": "gekauft",
+          "bucketId": "regular",
+          "note": "Kaufen follows ge- + kauf + -t."
+        },
+        {
+          "id": "geschrieben",
+          "text": "geschrieben",
+          "bucketId": "irregular",
+          "note": "Schreiben changes its stem and ends in -en."
+        },
+        {
+          "id": "getrunken",
+          "text": "getrunken",
+          "bucketId": "irregular",
+          "note": "Trinken changes to getrunken and ends in -en."
+        },
+        {
+          "id": "telefoniert",
+          "text": "telefoniert",
+          "bucketId": "no-ge",
+          "note": "An -ieren verb does not add ge-."
+        },
+        {
+          "id": "besucht",
+          "text": "besucht",
+          "bucketId": "no-ge",
+          "note": "The inseparable prefix be- blocks ge-."
+        }
+      ],
+      "explanation": "Regular verbs often show ge-...-t, many irregular verbs end in -en, and -ieren or inseparable-prefix verbs have no ge-."
+    },
+    {
+      "id": "q16-natural-answer",
+      "type": "single-choice",
+      "skill": "Past conversation",
+      "title": "Answer a real A1 question",
+      "context": "Question: Was hast du gestern Abend gemacht?",
+      "prompt": "Which answer is complete and natural?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich habe Pizza gekocht und einen Film gesehen.",
+          "feedback": "Correct. The answer uses habe and two haben participles with clear everyday vocabulary."
+        },
+        {
+          "id": "b",
+          "text": "Ich bin Pizza gekocht und Film sehen.",
+          "feedback": "Kochen and sehen use haben, and both main verbs need participles."
+        },
+        {
+          "id": "c",
+          "text": "Gestern Abend ich Pizza.",
+          "feedback": "The answer needs a helper and a past participle to say what happened."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A complete answer can use one helper with two matching participles: habe ... gekocht und ... gesehen."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh Perfekt practice with home, food, study, and a short trip.",
+      "estimatedMinutes": 12,
+      "timeLimitMinutes": 10,
+      "questions": [
+        {
+          "id": "v2-q01-homework",
+          "type": "fill-blank",
+          "skill": "Regular participles",
+          "title": "Finish the homework sentence",
+          "context": "Machen is a regular verb.",
+          "prompt": "Nora hat die Hausaufgaben ___.",
+          "placeholder": "Type the participle",
+          "acceptedAnswers": ["gemacht"],
+          "explanation": "Machen becomes gemacht: Nora hat die Hausaufgaben gemacht."
+        },
+        {
+          "id": "v2-q02-breakfast",
+          "type": "single-choice",
+          "skill": "Irregular participles",
+          "title": "Choose the breakfast participle",
+          "context": "Essen is irregular.",
+          "prompt": "Wir haben Brot ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "gegessen",
+              "feedback": "Correct. Essen becomes gegessen."
+            },
+            {
+              "id": "b",
+              "text": "geesst",
+              "feedback": "Essen is irregular; learn the form gegessen."
+            },
+            {
+              "id": "c",
+              "text": "essen",
+              "feedback": "That is the infinitive, not the participle."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The correct sentence is Wir haben Brot gegessen."
+        },
+        {
+          "id": "v2-q03-arrival-helper",
+          "type": "single-choice",
+          "skill": "Haben or sein",
+          "title": "Report an arrival",
+          "context": "Ankommen describes reaching a new place.",
+          "prompt": "Der Zug ___ pünktlich angekommen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "ist",
+              "feedback": "Correct. Ankommen uses sein, and der Zug uses ist."
+            },
+            {
+              "id": "b",
+              "text": "hat",
+              "feedback": "Ankommen is a change of place and uses sein."
+            },
+            {
+              "id": "c",
+              "text": "sind",
+              "feedback": "Der Zug is singular, so the sein form is ist."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Say Der Zug ist pünktlich angekommen."
+        },
+        {
+          "id": "v2-q04-reservation",
+          "type": "single-choice",
+          "skill": "Participle patterns",
+          "title": "Use an -ieren verb",
+          "context": "Reservieren ends in -ieren.",
+          "prompt": "Ich habe einen Tisch ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "reserviert",
+              "feedback": "Correct. -ieren verbs do not add ge-."
+            },
+            {
+              "id": "b",
+              "text": "gereserviert",
+              "feedback": "Leave out ge- because reservieren ends in -ieren."
+            },
+            {
+              "id": "c",
+              "text": "reservieren",
+              "feedback": "Use the participle reserviert, not the infinitive."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Reservieren becomes reserviert."
+        },
+        {
+          "id": "v2-q05-question",
+          "type": "single-choice",
+          "skill": "Perfekt questions",
+          "title": "Ask about the film",
+          "context": "You want to know whether a friend saw the film.",
+          "prompt": "Which question is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hast du den Film gesehen?",
+              "feedback": "Correct. The helper begins the yes/no question and gesehen is final."
+            },
+            {
+              "id": "b",
+              "text": "Du hast gesehen den Film?",
+              "feedback": "For a clear yes/no question, put hast first and gesehen at the end."
+            },
+            {
+              "id": "c",
+              "text": "Hast gesehen du den Film?",
+              "feedback": "The subject du follows hast; gesehen belongs at the end."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Yes/no order is helper + subject + middle + participle."
+        },
+        {
+          "id": "v2-q06-match-actions",
+          "type": "matching",
+          "skill": "Everyday participles",
+          "title": "Match four everyday actions",
+          "context": "Use the meaning to strengthen the verb pair.",
+          "prompt": "Match each participle to its English meaning.",
+          "pairs": [
+            {
+              "id": "written",
+              "left": "geschrieben",
+              "right": "written",
+              "explanation": "Schreiben becomes geschrieben."
+            },
+            {
+              "id": "drunk",
+              "left": "getrunken",
+              "right": "drunk",
+              "explanation": "Trinken becomes getrunken."
+            },
+            {
+              "id": "called",
+              "left": "angerufen",
+              "right": "called",
+              "explanation": "Anrufen becomes angerufen."
+            },
+            {
+              "id": "stayed",
+              "left": "geblieben",
+              "right": "stayed",
+              "explanation": "Bleiben becomes geblieben and uses sein."
+            }
+          ],
+          "explanation": "Learning each participle with its meaning and helper makes sentence building faster."
+        },
+        {
+          "id": "v2-q07-negative-coffee",
+          "type": "single-choice",
+          "skill": "Negation in Perfekt",
+          "title": "Say no coffee",
+          "context": "Kaffee is a masculine noun receiving the action.",
+          "prompt": "Ich habe ___ Kaffee getrunken.",
+          "options": [
+            {
+              "id": "a",
+              "text": "keinen",
+              "feedback": "Correct. Keinen Kaffee negates the noun, and getrunken remains final."
+            },
+            {
+              "id": "b",
+              "text": "nicht einen",
+              "feedback": "For the normal meaning 'no coffee,' use keinen Kaffee."
+            },
+            {
+              "id": "c",
+              "text": "kein",
+              "feedback": "Kaffee is masculine accusative here, so the form is keinen."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Say Ich habe keinen Kaffee getrunken."
+        },
+        {
+          "id": "v2-q08-past-description",
+          "type": "fill-blank",
+          "skill": "War and hatte",
+          "title": "Say I was tired",
+          "context": "Use the common short past of sein.",
+          "prompt": "Gestern ___ ich müde.",
+          "placeholder": "Type one word",
+          "acceptedAnswers": ["war"],
+          "explanation": "The common short past is Gestern war ich müde."
+        },
+        {
+          "id": "v2-q09-story-order",
+          "type": "multi-choice",
+          "skill": "Reading a past story",
+          "title": "Read Amir's evening",
+          "context": "Amir hat zuerst gekocht. Danach hat er seine Schwester angerufen. Um zehn Uhr ist er ins Bett gegangen.",
+          "prompt": "Which statements are true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Amir cooked first.",
+              "feedback": "Correct. Zuerst means first."
+            },
+            {
+              "id": "b",
+              "text": "He called his brother.",
+              "feedback": "He called seine Schwester, his sister."
+            },
+            {
+              "id": "c",
+              "text": "He went to bed at ten.",
+              "feedback": "Correct. The story says um zehn Uhr."
+            },
+            {
+              "id": "d",
+              "text": "He traveled by train.",
+              "feedback": "The story does not mention a train journey."
+            }
+          ],
+          "correctOptionIds": ["a", "c"],
+          "explanation": "Amir cooked first, called his sister, and went to bed at ten."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Fresh Perfekt practice with a course day, shopping, messages, and travel.",
+      "estimatedMinutes": 12,
+      "timeLimitMinutes": 10,
+      "questions": [
+        {
+          "id": "v3-q01-worked",
+          "type": "fill-blank",
+          "skill": "Regular participles",
+          "title": "Use the extra e",
+          "context": "Arbeiten has a stem ending in -t.",
+          "prompt": "Wir haben am Montag lange ___.",
+          "placeholder": "Type the participle",
+          "acceptedAnswers": ["gearbeitet"],
+          "explanation": "Arbeiten becomes gearbeitet, with -et at the end."
+        },
+        {
+          "id": "v3-q02-separable-call",
+          "type": "single-choice",
+          "skill": "Separable participles",
+          "title": "Build the phone-call participle",
+          "context": "Anrufen is a separable verb.",
+          "prompt": "Sara hat ihren Vater ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "angerufen",
+              "feedback": "Correct. Ge goes after an: an + ge + rufen."
+            },
+            {
+              "id": "b",
+              "text": "geanrufen",
+              "feedback": "With a separable prefix, ge goes after an, not before it."
+            },
+            {
+              "id": "c",
+              "text": "anruft",
+              "feedback": "Anruft is a present-tense form, not the participle."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Anrufen becomes angerufen."
+        },
+        {
+          "id": "v3-q03-understood",
+          "type": "single-choice",
+          "skill": "Inseparable participles",
+          "title": "Use verstehen",
+          "context": "Verstehen has the inseparable prefix ver- and an irregular participle.",
+          "prompt": "Habt ihr die Frage ___?",
+          "options": [
+            {
+              "id": "a",
+              "text": "verstanden",
+              "feedback": "Correct. Verstehen becomes verstanden, with no ge-."
+            },
+            {
+              "id": "b",
+              "text": "geverstanden",
+              "feedback": "The inseparable prefix ver- blocks ge-."
+            },
+            {
+              "id": "c",
+              "text": "versteht",
+              "feedback": "Versteht is a present-tense form; Perfekt needs verstanden."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The correct question is Habt ihr die Frage verstanden?"
+        },
+        {
+          "id": "v3-q04-stayed-home",
+          "type": "single-choice",
+          "skill": "Haben or sein",
+          "title": "Use the bleiben exception",
+          "context": "Bleiben uses sein even though it does not show movement.",
+          "prompt": "Mia ___ am Sonntag zu Hause geblieben.",
+          "options": [
+            {
+              "id": "a",
+              "text": "ist",
+              "feedback": "Correct. Bleiben is an important sein verb."
+            },
+            {
+              "id": "b",
+              "text": "hat",
+              "feedback": "Memorize bleiben as a sein verb: ist geblieben."
+            },
+            {
+              "id": "c",
+              "text": "sind",
+              "feedback": "Mia is one person, so the sein form is ist."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Say Mia ist zu Hause geblieben."
+        },
+        {
+          "id": "v3-q05-time-first",
+          "type": "single-choice",
+          "skill": "Perfekt word order",
+          "title": "Start with last week",
+          "context": "Letzte Woche fills position 1.",
+          "prompt": "Which sentence is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Letzte Woche haben wir viel Deutsch gesprochen.",
+              "feedback": "Correct. Haben is second, wir follows it, and gesprochen is final."
+            },
+            {
+              "id": "b",
+              "text": "Letzte Woche wir haben viel Deutsch gesprochen.",
+              "feedback": "After the time phrase, put the helper before the subject."
+            },
+            {
+              "id": "c",
+              "text": "Letzte Woche gesprochen wir viel Deutsch haben.",
+              "feedback": "The conjugated helper belongs in position 2, not at the end."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Use Letzte Woche + haben + wir + middle + gesprochen."
+        },
+        {
+          "id": "v3-q06-match-helpers",
+          "type": "matching",
+          "skill": "Complete Perfekt chunks",
+          "title": "Match subjects to complete verb frames",
+          "context": "Match both the helper form and the participle.",
+          "prompt": "Match each subject to the fitting verb frame.",
+          "pairs": [
+            {
+              "id": "ich-trip",
+              "left": "ich",
+              "right": "bin gefahren",
+              "explanation": "Ich uses bin, and a destination trip uses sein."
+            },
+            {
+              "id": "du-food",
+              "left": "du",
+              "right": "hast gegessen",
+              "explanation": "Du uses hast, and essen uses haben."
+            },
+            {
+              "id": "mia-arrival",
+              "left": "Mia",
+              "right": "ist angekommen",
+              "explanation": "One person uses ist, and ankommen uses sein."
+            },
+            {
+              "id": "wir-study",
+              "left": "wir",
+              "right": "haben gelernt",
+              "explanation": "Wir uses haben, and lernen uses haben."
+            }
+          ],
+          "explanation": "A correct Perfekt frame matches the subject, helper choice, and participle."
+        },
+        {
+          "id": "v3-q07-not-yet-homework",
+          "type": "single-choice",
+          "skill": "Negation in Perfekt",
+          "title": "Say homework is not finished yet",
+          "context": "The learner plans to do it later.",
+          "prompt": "Ich habe die Hausaufgaben ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "noch nicht gemacht",
+              "feedback": "Correct. Noch nicht comes before the final participle."
+            },
+            {
+              "id": "b",
+              "text": "gemacht noch kein",
+              "feedback": "Use the fixed phrase noch nicht, then close with gemacht."
+            },
+            {
+              "id": "c",
+              "text": "kein noch gemacht",
+              "feedback": "The noun already has die, so use nicht, not kein."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Ich habe die Hausaufgaben noch nicht gemacht means I have not done the homework yet."
+        },
+        {
+          "id": "v3-q08-no-time",
+          "type": "fill-blank",
+          "skill": "War and hatte",
+          "title": "Say I had no time",
+          "context": "Use the common short past of haben.",
+          "prompt": "Gestern ___ ich keine Zeit.",
+          "placeholder": "Type one word",
+          "acceptedAnswers": ["hatte"],
+          "explanation": "The common short past is Gestern hatte ich keine Zeit."
+        },
+        {
+          "id": "v3-q09-course-story",
+          "type": "multi-choice",
+          "skill": "Reading a past story",
+          "title": "Read the course message",
+          "context": "Heute Morgen ist Ben zu spät aufgestanden. Er ist schnell zum Deutschkurs gefahren, aber der Kurs hat schon begonnen. In der Pause hat er mit der Lehrerin gesprochen.",
+          "prompt": "Which statements are true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ben got up late.",
+              "feedback": "Correct. Zu spät aufgestanden means he got up too late."
+            },
+            {
+              "id": "b",
+              "text": "He walked to the course.",
+              "feedback": "The message says gefahren, so he traveled by a vehicle."
+            },
+            {
+              "id": "c",
+              "text": "The course had already started.",
+              "feedback": "Correct. Der Kurs hat schon begonnen."
+            },
+            {
+              "id": "d",
+              "text": "He spoke with a student during the break.",
+              "feedback": "He spoke mit der Lehrerin, with the teacher."
+            }
+          ],
+          "correctOptionIds": ["a", "c"],
+          "explanation": "Ben got up late and the course had already started. He traveled there and later spoke with the teacher."
+        }
+      ]
+    }
+  ]
+}

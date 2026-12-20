@@ -1,0 +1,57 @@
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An iceberg. Above the waterline, a small tip labelled server price, the number on the quote. Below the waterline, a much larger mass holding power, cooling, space and racks, network gear, licenses, hardware refresh, repairs and spares, idle capacity, and the people to run it all. A bracket spanning the whole iceberg is labelled total cost of ownership.">
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="560" fill="#f7f5ef" />
+
+  <!-- Water below the line, drawn first so the iceberg sits on top -->
+  <rect x="21" y="200" width="918" height="339" fill="#3a6b8a" fill-opacity="0.08" />
+
+  <!-- The iceberg: a small tip above the water, the bulk below -->
+  <polygon points="360,200 400,140 432,112 462,128 490,165 520,200 590,226 690,280 750,360 740,452 640,506 420,516 200,500 140,440 150,370 210,290 300,232" fill="#fdfcfa" stroke="#26221c" stroke-width="2" stroke-linejoin="round" />
+
+  <!-- Waterline -->
+  <line x1="21" y1="200" x2="939" y2="200" stroke="#3a6b8a" stroke-width="2.5" />
+
+  <!-- Frame -->
+  <rect x="20" y="20" width="920" height="520" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+    <!-- Header -->
+    <text x="56" y="72" font-size="24" letter-spacing="3" fill="#26221c">WHAT OWNING SERVERS COSTS</text>
+
+    <!-- Above the water -->
+    <text x="340" y="146" text-anchor="end" font-size="22" fill="#26221c">Server price</text>
+    <text x="340" y="174" text-anchor="end" font-size="18" fill="#7c7468">the number on the quote</text>
+
+    <!-- Below the water -->
+    <text x="56" y="234" font-size="18" fill="#7c7468">not on the quote</text>
+
+    <g font-size="18" fill="#26221c" text-anchor="middle">
+      <text x="380" y="262">Power</text>
+      <text x="530" y="262">Cooling</text>
+
+      <text x="290" y="320">Space, racks</text>
+      <text x="450" y="320">Network gear</text>
+      <text x="610" y="320">Licenses</text>
+
+      <text x="280" y="380">Hardware refresh</text>
+      <text x="470" y="380">Repairs, spares</text>
+      <text x="640" y="380">Idle capacity</text>
+    </g>
+
+    <text x="445" y="446" text-anchor="middle" font-size="20" font-weight="600" fill="#26221c">People to run it all</text>
+    <text x="445" y="476" text-anchor="middle" font-size="18" fill="#7c7468">paid every month, for years</text>
+
+    <!-- Total cost of ownership spans all of it -->
+    <g stroke="#9c3b27" stroke-width="3" stroke-linecap="round">
+      <line x1="790" y1="112" x2="790" y2="516" />
+      <line x1="778" y1="112" x2="790" y2="112" />
+      <line x1="778" y1="516" x2="790" y2="516" />
+    </g>
+    <g fill="#9c3b27" font-size="20" letter-spacing="1">
+      <text x="808" y="300">TOTAL</text>
+      <text x="808" y="326">COST OF</text>
+      <text x="808" y="352">OWNERSHIP</text>
+      <text x="808" y="382" font-size="18">(TCO)</text>
+    </g>
+  </g>
+</svg>

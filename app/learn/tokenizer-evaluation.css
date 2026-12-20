@@ -1,0 +1,838 @@
+/*
+ * Tokenizer evaluation labs: the five-tokenizer benchmark, the vocabulary size
+ * curve, and the four repair routes.
+ *
+ * Built on the shared `.tok-lab` shell in `tokenizer-anatomy.css`, so the whole
+ * Tokenizers section reads as one piece of work.
+ *
+ * Colour is semantic, never decorative. Four states carry every tint in all
+ * three labs, and nothing else is coloured at all:
+ *   lean   green  a good outcome, at or near the best available
+ *   fair   steel  unremarkable, the neutral middle
+ *   heavy  gold   a real cost, paid in tokens or in parameters
+ *   lossy  rust   information destroyed, or a guarantee broken
+ *
+ * In the curve chart the same rule holds with only two of them on screen:
+ * green is what you gain, gold is what you pay.
+ */
+
+.prose :where(.tok-bench, .tok-curve, .tok-surgery) :where([data-state="lean"]) {
+  --tok-family: var(--tok-split);
+}
+
+.prose :where(.tok-bench, .tok-curve, .tok-surgery) :where([data-state="fair"]) {
+  --tok-family: var(--tok-string);
+}
+
+.prose :where(.tok-bench, .tok-curve, .tok-surgery) :where([data-state="heavy"]) {
+  --tok-family: var(--tok-frame);
+}
+
+.prose :where(.tok-bench, .tok-curve, .tok-surgery) :where([data-state="lossy"]) {
+  --tok-family: var(--tok-loss);
+}
+
+/* ------------------------------------------------------- the shared meter */
+
+.prose .tok-meter {
+  min-width: 0;
+  height: 0.62rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--line) 60%, transparent);
+}
+
+.prose .tok-meter__fill {
+  width: calc(var(--bar-share, 0) * 1%);
+  height: 100%;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--tok-family) 62%, transparent);
+  /* Replays whenever a hidden panel is shown again, which is the point. */
+  animation: tok-meter-grow 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes tok-meter-grow {
+  from {
+    width: 0;
+  }
+  to {
+    width: calc(var(--bar-share, 0) * 1%);
+  }
+}
+
+/* ============================================================= 1. the bench */
+
+.prose .tok-bench__lineup {
+  padding: 1.1rem 1.4rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+  background-color: color-mix(in srgb, var(--surface) 34%, transparent);
+}
+
+.prose .tok-bench__engines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.7rem 1.1rem;
+  margin-top: 0.6rem;
+}
+
+.prose .tok-bench__engines > dt {
+  display: grid;
+  gap: 0.12rem;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.prose .tok-bench__engines > dd {
+  margin: 0.22rem 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.prose .tok-bench__engine-meta {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.045em;
+  line-height: 1.35;
+}
+
+.prose .tok-bench__controls {
+  padding: 1.05rem 1.4rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose .tok-bench__choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 0.42rem;
+  margin-top: 0.5rem;
+}
+
+.prose .tok-bench__choice {
+  min-width: 0;
+  padding: 0.52rem 0.7rem;
+  text-align: center;
+}
+
+.prose .tok-bench__choice-caption {
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.prose .tok-bench__choice[aria-pressed="true"] {
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 8%, var(--paper));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent);
+  color: var(--ink);
+}
+
+.prose .tok-bench__panel {
+  min-width: 0;
+  padding: 1.25rem 1.45rem 1.2rem;
+  animation: tok-panel-in 250ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.prose .tok-bench__specimen {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 0.8rem 0.9rem 0.85rem;
+  background-color: color-mix(in srgb, var(--surface) 42%, transparent);
+}
+
+.prose .tok-bench__text {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: clamp(0.74rem, 1.5vw, 0.84rem);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.prose .tok-bench__facts {
+  margin-top: 0.5rem;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+}
+
+.prose .tok-bench__rows {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.prose .tok-bench__row {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 0.9fr) minmax(4rem, 1.5fr) auto;
+  align-items: center;
+  gap: 0.35rem 0.85rem;
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 0.6rem;
+}
+
+.prose .tok-bench__engine {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.prose .tok-bench__engine-name {
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.prose .tok-bench__figures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0.3rem 0.6rem;
+  min-width: 0;
+}
+
+.prose .tok-bench__tokens {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.prose .tok-bench__tokens strong {
+  color: var(--tok-family);
+  font-size: 0.92rem;
+}
+
+.prose .tok-bench__figure {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.prose .tok-bench__lost {
+  border: 1px solid color-mix(in srgb, var(--tok-loss) 45%, var(--line));
+  border-radius: 999px;
+  padding: 0.1rem 0.42rem;
+  background-color: color-mix(in srgb, var(--tok-loss) 8%, transparent);
+  color: var(--tok-loss);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.prose .tok-bench__detail {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.prose .tok-bench__reading {
+  margin-top: 1.1rem;
+  border-left: 3px solid var(--accent);
+  padding: 0.7rem 0.85rem;
+  background-color: color-mix(in srgb, var(--accent) 5%, transparent);
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.prose .tok-bench .tok-lab__status {
+  padding: 0.7rem 1.45rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ============================================================= 2. the curve */
+
+.prose .tok-curve__chart {
+  margin: 0;
+  padding: 1.2rem 1.3rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  background-color: color-mix(in srgb, var(--surface) 30%, transparent);
+}
+
+.prose .tok-curve__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.prose .tok-curve__axis {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.prose .tok-curve__line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.prose .tok-curve__line[data-series="gain"] {
+  stroke: var(--tok-split);
+}
+
+.prose .tok-curve__line[data-series="cost"] {
+  stroke: var(--tok-frame);
+  stroke-dasharray: 5 4;
+}
+
+.prose .tok-curve__dot {
+  fill: var(--paper);
+  stroke-width: 1.5;
+}
+
+.prose .tok-curve__dot[data-series="gain"] {
+  stroke: var(--tok-split);
+}
+
+.prose .tok-curve__dot[data-series="cost"] {
+  stroke: var(--tok-frame);
+}
+
+/* The marker and the sweep line are the only things that move. */
+.prose :where(.tok-curve__marker, .tok-curve__sweep) {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.prose .tok-curve__sweep {
+  stroke: var(--line-strong);
+  stroke-dasharray: 2 5;
+  stroke-width: 1;
+}
+
+.prose .tok-curve__marker[data-series="gain"] {
+  --tok-family: var(--tok-split);
+}
+
+.prose .tok-curve__marker[data-series="cost"] {
+  --tok-family: var(--tok-frame);
+}
+
+.prose .tok-curve__marker-halo {
+  fill: color-mix(in srgb, var(--tok-family) 18%, transparent);
+}
+
+.prose .tok-curve__marker-dot {
+  fill: var(--tok-family);
+}
+
+.prose .tok-curve__tick {
+  fill: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.prose .tok-curve__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin-top: 0.5rem;
+}
+
+.prose .tok-curve__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+.prose .tok-curve__legend span::before {
+  width: 1.1rem;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--swatch);
+  content: "";
+}
+
+.prose .tok-curve__legend span[data-series="gain"] {
+  --swatch: var(--tok-split);
+}
+
+.prose .tok-curve__legend span[data-series="cost"] {
+  --swatch: var(--tok-frame);
+}
+
+.prose .tok-curve__controls {
+  padding: 1rem 1.4rem 1.05rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose .tok-curve__steps {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.prose .tok-curve__step {
+  min-width: 0;
+  padding: 0.45rem 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.prose .tok-curve__step[aria-pressed="true"] {
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 8%, var(--paper));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent);
+  color: var(--ink);
+}
+
+.prose .tok-curve__panel {
+  min-width: 0;
+  padding: 1.25rem 1.45rem 1.15rem;
+  animation: tok-panel-in 250ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.prose .tok-curve__vocab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: 0.28rem;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.prose .tok-curve__actual {
+  border: 1px solid color-mix(in srgb, var(--tok-loss) 42%, var(--line));
+  border-radius: 999px;
+  padding: 0.16rem 0.5rem;
+  background-color: color-mix(in srgb, var(--tok-loss) 7%, transparent);
+  color: var(--tok-loss);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.prose .tok-curve__headline {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.prose .tok-curve__figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.prose .tok-curve__figure {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.6rem 0.7rem 0.65rem;
+  background-color: color-mix(in srgb, var(--surface) 40%, transparent);
+}
+
+.prose .tok-curve__figures dd {
+  margin: 0.3rem 0 0;
+}
+
+.prose .tok-curve__figure-value {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.prose .tok-curve__figure:nth-child(1) .tok-curve__figure-value {
+  color: var(--tok-split);
+}
+
+.prose .tok-curve__figure:nth-child(2) .tok-curve__figure-value,
+.prose .tok-curve__figure:nth-child(3) .tok-curve__figure-value {
+  color: var(--tok-frame);
+}
+
+.prose .tok-curve__asides {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.9rem;
+}
+
+.prose .tok-curve__delta,
+.prose .tok-curve__marginal {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  line-height: 1.55;
+}
+
+.prose .tok-curve__marginal {
+  color: var(--tok-frame);
+}
+
+.prose .tok-curve__detail {
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.prose .tok-curve__footer {
+  padding: 0.75rem 1.45rem;
+  border-top: 1px solid var(--line);
+  background-color: color-mix(in srgb, var(--surface) 32%, transparent);
+}
+
+.prose .tok-curve__corpus {
+  padding: 0.7rem 1.45rem 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+/* =========================================================== 3. the surgery */
+
+.prose .tok-surgery__breakdown {
+  padding: 1.15rem 1.4rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  background-color: color-mix(in srgb, var(--surface) 32%, transparent);
+}
+
+.prose .tok-surgery__line {
+  display: block;
+  margin-top: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 0.55rem 0.7rem;
+  background-color: var(--paper);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.prose .tok-surgery__fields {
+  display: grid;
+  gap: 0.42rem;
+  margin-top: 0.85rem;
+}
+
+.prose .tok-surgery__field {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1.1fr) minmax(3rem, 1fr) auto;
+  align-items: center;
+  gap: 0.3rem 0.8rem;
+  min-width: 0;
+}
+
+.prose .tok-surgery__field-head {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.prose .tok-surgery__field-literal {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prose .tok-surgery__field-gloss {
+  color: var(--faint);
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
+.prose .tok-surgery__field-count {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.prose .tok-surgery__field-count strong {
+  color: var(--tok-family);
+  font-size: 0.82rem;
+}
+
+.prose .tok-surgery__total {
+  margin-top: 0.75rem;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.prose .tok-surgery__controls {
+  padding: 1.05rem 1.4rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose .tok-surgery__choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.42rem;
+  margin-top: 0.5rem;
+}
+
+.prose .tok-surgery__choice {
+  display: grid;
+  gap: 0.18rem;
+  min-width: 0;
+  padding: 0.55rem 0.7rem;
+}
+
+.prose .tok-surgery__choice-name {
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.prose .tok-surgery__choice-price {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+}
+
+.prose .tok-surgery__choice[aria-pressed="true"] {
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 8%, var(--paper));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent);
+  color: var(--ink);
+}
+
+.prose .tok-surgery__panel {
+  min-width: 0;
+  border-left: 3px solid var(--tok-family);
+  padding: 1.2rem 1.45rem 1.2rem calc(1.45rem - 3px);
+  background-color: color-mix(in srgb, var(--tok-family) 3%, transparent);
+  animation: tok-panel-in 250ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.prose .tok-surgery__headline {
+  margin-top: 0.28rem;
+  color: var(--tok-family);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.1vw, 1.45rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
+.prose .tok-surgery__result {
+  margin-top: 0.22rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+}
+
+.prose .tok-surgery__ledger {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.05rem;
+}
+
+.prose .tok-surgery__ledger-row {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 0.55rem;
+}
+
+.prose .tok-surgery__ledger dd {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.3rem 0 0;
+}
+
+.prose .tok-surgery__ledger-item {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.prose .tok-surgery__when {
+  margin-top: 1rem;
+  border-radius: 9px;
+  padding: 0.65rem 0.8rem;
+  background-color: color-mix(in srgb, var(--tok-family) 7%, transparent);
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.prose .tok-surgery__when strong {
+  color: var(--ink);
+}
+
+.prose .tok-surgery .tok-lab__status {
+  padding: 0.7rem 1.45rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ------------------------------------------------------------- responsive */
+
+@media (max-width: 860px) {
+  .prose .tok-curve__steps {
+    grid-auto-columns: minmax(3.2rem, 1fr);
+    overflow-x: auto;
+    padding-bottom: 0.3rem;
+    scrollbar-width: thin;
+  }
+}
+
+@media (max-width: 760px) {
+  .prose .tok-bench__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  .prose .tok-bench__figures {
+    justify-content: flex-start;
+  }
+
+  .prose .tok-surgery__field {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  /* Field name and count share the first row; the bar spans underneath. */
+  .prose .tok-surgery__field-count {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .prose .tok-surgery__field .tok-meter {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  /* The chart scales with its container, so tick labels must scale against it. */
+  .prose .tok-curve__tick {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .prose .tok-bench__lineup,
+  .prose .tok-bench__controls,
+  .prose .tok-bench__panel,
+  .prose .tok-bench .tok-lab__status,
+  .prose .tok-curve__chart,
+  .prose .tok-curve__controls,
+  .prose .tok-curve__panel,
+  .prose .tok-curve__footer,
+  .prose .tok-curve__corpus,
+  .prose .tok-surgery__breakdown,
+  .prose .tok-surgery__controls,
+  .prose .tok-surgery .tok-lab__status {
+    padding-right: 0.9rem;
+    padding-left: 0.9rem;
+  }
+
+  .prose .tok-surgery__panel {
+    padding-right: 0.9rem;
+    padding-left: calc(0.9rem - 3px);
+  }
+
+  .prose .tok-bench__choices,
+  .prose .tok-surgery__choices {
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  }
+
+  .prose .tok-curve__figures {
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  }
+
+  .prose .tok-curve__tick {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prose :where(.tok-bench, .tok-curve, .tok-surgery) *,
+  .prose :where(.tok-bench, .tok-curve, .tok-surgery) *::before,
+  .prose :where(.tok-bench, .tok-curve, .tok-surgery) *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------ print */
+
+@media print {
+  .prose :where(
+      .tok-bench__choices,
+      .tok-curve__steps,
+      .tok-surgery__choices
+    ) {
+    display: none;
+  }
+
+  .prose :where(.tok-bench__panel, .tok-curve__panel, .tok-surgery__panel)[hidden] {
+    display: block;
+  }
+
+  .prose :where(.tok-bench__panel, .tok-curve__panel, .tok-surgery__panel)
+    + :where(.tok-bench__panel, .tok-curve__panel, .tok-surgery__panel) {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Markers only mean something with a pointer, and bars must be full width. */
+  .prose .tok-curve__marker,
+  .prose .tok-curve__sweep {
+    display: none;
+  }
+
+  .prose .tok-meter__fill {
+    animation: none;
+  }
+}

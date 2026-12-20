@@ -1,0 +1,72 @@
+<svg viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A diagram contrasting breadth and depth. A row of six shallow boxes (client, load balancer, service, cache, database, queue) represents sketching the whole system on one screen. Beneath the database box, a deeper stack of three questions (what is the data model, reads or writes heavy, what about the hot rows) represents going deep on the one part that actually decides the design.">
+  <defs>
+    <marker id="bd-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3a6b8a" />
+    </marker>
+    <marker id="dp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9c3b27" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="600" fill="#f7f5ef" />
+  <rect x="28" y="28" width="1144" height="544" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <text x="64" y="84" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="28" letter-spacing="0.5" fill="#26221c">Breadth first, then depth where it counts</text>
+  <text x="64" y="116" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#6e675b">cover everything shallow, then drill into the one part that decides it</text>
+
+  <text x="64" y="172" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="0.5" fill="#3a6b8a">STEP 3 · BREADTH: the whole system on one screen</text>
+
+  <!-- breadth connectors -->
+  <g>
+    <line x1="216" y1="221" x2="248" y2="221" stroke="#3a6b8a" stroke-width="1.5" marker-end="url(#bd-arrow)" />
+    <line x1="400" y1="221" x2="432" y2="221" stroke="#3a6b8a" stroke-width="1.5" marker-end="url(#bd-arrow)" />
+    <line x1="584" y1="221" x2="616" y2="221" stroke="#3a6b8a" stroke-width="1.5" marker-end="url(#bd-arrow)" />
+    <line x1="768" y1="221" x2="800" y2="221" stroke="#3a6b8a" stroke-width="1.5" marker-end="url(#bd-arrow)" />
+    <line x1="952" y1="221" x2="984" y2="221" stroke="#3a6b8a" stroke-width="1.5" marker-end="url(#bd-arrow)" />
+  </g>
+
+  <!-- breadth row -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#26221c">
+    <rect x="64"  y="188" width="152" height="66" rx="12" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="1.6" />
+    <text x="140"  y="230" text-anchor="middle">Client</text>
+    <rect x="248" y="188" width="152" height="66" rx="12" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="1.6" />
+    <text x="324"  y="230" text-anchor="middle">Load balancer</text>
+    <rect x="432" y="188" width="152" height="66" rx="12" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="1.6" />
+    <text x="508"  y="230" text-anchor="middle">Service</text>
+    <rect x="616" y="188" width="152" height="66" rx="12" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="1.6" />
+    <text x="692"  y="230" text-anchor="middle">Cache</text>
+    <rect x="800" y="188" width="152" height="66" rx="12" fill="#fcf2ef" stroke="#9c3b27" stroke-width="2.2" />
+    <text x="876"  y="230" text-anchor="middle" fill="#9c3b27">Database</text>
+    <rect x="984" y="188" width="152" height="66" rx="12" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="1.6" />
+    <text x="1060" y="230" text-anchor="middle">Queue</text>
+  </g>
+
+  <!-- depth connectors -->
+  <g>
+    <line x1="876" y1="254" x2="876" y2="278" stroke="#9c3b27" stroke-width="2" marker-end="url(#dp-arrow)" />
+    <line x1="876" y1="330" x2="876" y2="346" stroke="#9c3b27" stroke-width="2" marker-end="url(#dp-arrow)" />
+    <line x1="876" y1="398" x2="876" y2="414" stroke="#9c3b27" stroke-width="2" marker-end="url(#dp-arrow)" />
+  </g>
+
+  <!-- depth stack -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" fill="#26221c">
+    <rect x="761" y="278" width="230" height="52" rx="10" fill="#fdfcfa" stroke="#9c3b27" stroke-width="1.8" />
+    <text x="876" y="309" text-anchor="middle">What's the data model?</text>
+    <rect x="761" y="346" width="230" height="52" rx="10" fill="#fdfcfa" stroke="#9c3b27" stroke-width="1.8" />
+    <text x="876" y="377" text-anchor="middle">Reads or writes heavy?</text>
+    <rect x="761" y="414" width="230" height="52" rx="10" fill="#fdfcfa" stroke="#9c3b27" stroke-width="1.8" />
+    <text x="876" y="445" text-anchor="middle">What about the hot rows?</text>
+  </g>
+
+  <!-- depth label -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" fill="#9c3b27">
+    <text x="1010" y="350" letter-spacing="0.5">STEP 4 · DEPTH</text>
+    <text x="1010" y="374" fill="#6e675b">go deep only</text>
+    <text x="1010" y="396" fill="#6e675b">where it</text>
+    <text x="1010" y="418" fill="#6e675b">breaks first</text>
+  </g>
+
+  <line x1="64" y1="500" x2="1136" y2="500" stroke="#e4dfd4" stroke-width="1" />
+  <text x="64" y="528" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#6e675b">The hard part moves with the problem.</text>
+  <text x="64" y="554" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#26221c">Key generation for a URL shortener. Live connections for chat. The feed for Twitter.</text>
+</svg>

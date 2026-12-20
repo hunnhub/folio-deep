@@ -1,0 +1,1189 @@
+{
+  "title": "Possessive Pronouns in the Dative Practice",
+  "description": "Practice meinem, meiner, meinem, and meinen together with the matching dein-, sein-, ihr-, unser-, euer-, and polite Ihr- forms in short A1 sentences.",
+  "level": "A1",
+  "estimatedMinutes": 18,
+  "timeLimitMinutes": 16,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1 practice written for this course; no exam or textbook questions are copied.",
+    "The possessive-word forms and dative endings are informed by the Leibniz Institute for the German Language (IDS) Grammis A1 references for possessive articles and the dative case.",
+    "The Goethe-Zertifikat A1 Start Deutsch 1 vocabulary inventory informed the focus on family, school, home, and short everyday dative phrases."
+  ],
+  "glossary": [
+    {
+      "term": "Wem?",
+      "meaning": "to whom?; the question used for a dative person or receiver"
+    },
+    {
+      "term": "helfen",
+      "meaning": "to help; this verb uses a dative person"
+    },
+    {
+      "term": "danken",
+      "meaning": "to thank; this verb uses a dative person"
+    },
+    {
+      "term": "geben",
+      "meaning": "to give"
+    },
+    {
+      "term": "schicken",
+      "meaning": "to send"
+    },
+    {
+      "term": "erklären",
+      "meaning": "to explain"
+    },
+    {
+      "term": "sprechen",
+      "meaning": "to speak or talk"
+    },
+    {
+      "term": "Vater",
+      "meaning": "father"
+    },
+    {
+      "term": "Mutter",
+      "meaning": "mother"
+    },
+    {
+      "term": "Bruder",
+      "meaning": "brother"
+    },
+    {
+      "term": "Schwester",
+      "meaning": "sister"
+    },
+    {
+      "term": "Kind",
+      "meaning": "child"
+    },
+    {
+      "term": "Kinder",
+      "meaning": "children"
+    },
+    {
+      "term": "Freund",
+      "meaning": "male friend"
+    },
+    {
+      "term": "Freunde",
+      "meaning": "friends"
+    },
+    {
+      "term": "Freundin",
+      "meaning": "female friend"
+    },
+    {
+      "term": "Eltern",
+      "meaning": "parents",
+      "note": "This plural already ends in -n, so it does not add another -n in dative."
+    },
+    {
+      "term": "Oma",
+      "meaning": "grandmother or grandma"
+    },
+    {
+      "term": "Opa",
+      "meaning": "grandfather or grandpa"
+    },
+    {
+      "term": "Lehrer",
+      "meaning": "male teacher"
+    },
+    {
+      "term": "Lehrerin",
+      "meaning": "female teacher"
+    },
+    {
+      "term": "Schüler",
+      "meaning": "male student or students"
+    },
+    {
+      "term": "Tante",
+      "meaning": "aunt"
+    },
+    {
+      "term": "Heft",
+      "meaning": "notebook or exercise book"
+    },
+    {
+      "term": "E-Mail",
+      "meaning": "email"
+    },
+    {
+      "term": "Handy",
+      "meaning": "mobile phone"
+    },
+    {
+      "term": "Baby",
+      "meaning": "baby"
+    },
+    {
+      "term": "Chef",
+      "meaning": "male boss"
+    },
+    {
+      "term": "Tochter",
+      "meaning": "daughter"
+    },
+    {
+      "term": "Sohn",
+      "meaning": "son"
+    },
+    {
+      "term": "Aufgabe",
+      "meaning": "task or exercise"
+    },
+    {
+      "term": "Schlüssel",
+      "meaning": "key"
+    },
+    {
+      "term": "Tasche",
+      "meaning": "bag"
+    },
+    {
+      "term": "Haus",
+      "meaning": "house"
+    },
+    {
+      "term": "Fahrrad",
+      "meaning": "bicycle"
+    },
+    {
+      "term": "Fahrräder",
+      "meaning": "bicycles"
+    },
+    {
+      "term": "Hund",
+      "meaning": "dog"
+    },
+    {
+      "term": "Nachbarin",
+      "meaning": "female neighbor"
+    },
+    {
+      "term": "Karte",
+      "meaning": "card"
+    },
+    {
+      "term": "Geschenk",
+      "meaning": "gift"
+    },
+    {
+      "term": "Auto",
+      "meaning": "car",
+      "note": "The plural Autos ends in -s and does not add -n in dative."
+    },
+    {
+      "term": "Klasse",
+      "meaning": "class"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01-find-receiver",
+      "type": "single-choice",
+      "skill": "Dative receiver",
+      "title": "Find the receiver",
+      "context": "Ich gebe meinem Bruder ein Buch.",
+      "prompt": "Which phrase tells us who receives the book?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ich",
+          "feedback": "Ich is the nominative doer: I am giving something."
+        },
+        {
+          "id": "b",
+          "text": "meinem Bruder",
+          "feedback": "Correct. My brother receives the book, so meinem Bruder is dative."
+        },
+        {
+          "id": "c",
+          "text": "ein Buch",
+          "feedback": "Ein Buch is the thing given, so it is the accusative object rather than the receiver."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Ask Wem? — to whom do I give the book? Meinem Bruder. A masculine dative possessive phrase ends in -em."
+    },
+    {
+      "id": "q02-match-mein-forms",
+      "type": "matching",
+      "skill": "Dative mein forms",
+      "title": "Match the four noun groups",
+      "context": "Change each starting phrase into a dative phrase with my.",
+      "prompt": "Match each noun phrase to the correct dative possessive phrase.",
+      "pairs": [
+        {
+          "id": "father",
+          "left": "der Vater",
+          "right": "meinem Vater",
+          "explanation": "Masculine dative uses meinem."
+        },
+        {
+          "id": "mother",
+          "left": "die Mutter",
+          "right": "meiner Mutter",
+          "explanation": "Feminine dative uses meiner."
+        },
+        {
+          "id": "child",
+          "left": "das Kind",
+          "right": "meinem Kind",
+          "explanation": "Neuter dative also uses meinem."
+        },
+        {
+          "id": "friends",
+          "left": "die Freunde",
+          "right": "meinen Freunden",
+          "explanation": "Plural dative uses meinen, and Freunde adds -n."
+        }
+      ],
+      "explanation": "The dative mein pattern is meinem, meiner, meinem, meinen. With many plural nouns, the noun also adds -n: meinen Freunden."
+    },
+    {
+      "id": "q03-deinem-vater",
+      "type": "single-choice",
+      "skill": "Masculine dative",
+      "title": "Help your father",
+      "context": "You speak to one familiar person and mean that person's father.",
+      "prompt": "Ich helfe ___ Vater.",
+      "options": [
+        {
+          "id": "a",
+          "text": "dein",
+          "feedback": "Dein is the short nominative form. Helfen needs a dative person."
+        },
+        {
+          "id": "b",
+          "text": "deinen",
+          "feedback": "Deinen is masculine accusative. The verb helfen requires dative, not accusative."
+        },
+        {
+          "id": "c",
+          "text": "deinem",
+          "feedback": "Correct. Vater is masculine, and masculine dative uses deinem."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Helfen uses dative. Der Vater becomes deinem Vater when you mean your father to one familiar person."
+    },
+    {
+      "id": "q04-seiner-mutter",
+      "type": "fill-blank",
+      "skill": "Feminine dative",
+      "title": "His mother",
+      "context": "Paul is talking with his mother.",
+      "prompt": "Paul spricht mit ___ Mutter.",
+      "acceptedAnswers": [
+        "seiner"
+      ],
+      "placeholder": "possessive word",
+      "explanation": "Mit requires dative. Mutter is feminine, so sein- takes -er: mit seiner Mutter."
+    },
+    {
+      "id": "q05-unserem-kind",
+      "type": "fill-blank",
+      "skill": "Neuter dative",
+      "title": "Our child",
+      "context": "You mean that the child belongs to your group.",
+      "prompt": "Wir spielen mit ___ Kind.",
+      "acceptedAnswers": [
+        "unserem"
+      ],
+      "placeholder": "possessive word",
+      "explanation": "Kind is neuter, and mit requires dative. Neuter dative uses -em: mit unserem Kind."
+    },
+    {
+      "id": "q06-ihren-freunden",
+      "type": "single-choice",
+      "skill": "Dative plural",
+      "title": "Her friends",
+      "context": "Mia is talking with her friends.",
+      "prompt": "Mia spricht mit ___.",
+      "options": [
+        {
+          "id": "a",
+          "text": "ihre Freunde",
+          "feedback": "Ihre Freunde is nominative or accusative plural. Mit requires dative."
+        },
+        {
+          "id": "b",
+          "text": "ihren Freunde",
+          "feedback": "Ihren has the right possessive ending, but Freunde normally adds -n in dative plural."
+        },
+        {
+          "id": "c",
+          "text": "ihren Freunden",
+          "feedback": "Correct. Plural dative marks both words here: ihren Freunden."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "The plural possessive word takes -en, and Freunde adds -n: mit ihren Freunden."
+    },
+    {
+      "id": "q07-sort-endings",
+      "type": "sort",
+      "skill": "Dative endings",
+      "title": "Sort by the dative ending",
+      "context": "Look at the gender or number of the noun after each possessive word.",
+      "prompt": "Put each phrase under -em, -er, or plural -en.",
+      "buckets": [
+        {
+          "id": "em",
+          "label": "-em: masculine or neuter"
+        },
+        {
+          "id": "er",
+          "label": "-er: feminine"
+        },
+        {
+          "id": "en",
+          "label": "-en: plural"
+        }
+      ],
+      "items": [
+        {
+          "id": "my-brother",
+          "text": "meinem Bruder",
+          "bucketId": "em",
+          "note": "Bruder is masculine."
+        },
+        {
+          "id": "your-child",
+          "text": "deinem Kind",
+          "bucketId": "em",
+          "note": "Kind is neuter."
+        },
+        {
+          "id": "his-father",
+          "text": "seinem Vater",
+          "bucketId": "em",
+          "note": "Vater is masculine."
+        },
+        {
+          "id": "her-sister",
+          "text": "ihrer Schwester",
+          "bucketId": "er",
+          "note": "Schwester is feminine."
+        },
+        {
+          "id": "our-teacher",
+          "text": "unserer Lehrerin",
+          "bucketId": "er",
+          "note": "Lehrerin is feminine."
+        },
+        {
+          "id": "your-car",
+          "text": "eurem Auto",
+          "bucketId": "em",
+          "note": "Auto is neuter; euer becomes eurem."
+        },
+        {
+          "id": "your-friends",
+          "text": "euren Freunden",
+          "bucketId": "en",
+          "note": "Freunde is plural and adds -n."
+        },
+        {
+          "id": "formal-parents",
+          "text": "Ihren Eltern",
+          "bucketId": "en",
+          "note": "Eltern is plural and already ends in -n."
+        }
+      ],
+      "explanation": "Choose the owner stem first, then let the following noun choose the ending: -em for masculine/neuter, -er for feminine, and -en for plural."
+    },
+    {
+      "id": "q08-correct-phrases",
+      "type": "multi-choice",
+      "skill": "Mixed dative forms",
+      "title": "Choose the correct phrases",
+      "context": "Mit, bei, von, and zu use dative in these phrases.",
+      "prompt": "Which possessive phrases are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "mit meinem Vater",
+          "feedback": "Correct. Vater is masculine, so dative my is meinem."
+        },
+        {
+          "id": "b",
+          "text": "bei deiner Oma",
+          "feedback": "Correct. Oma is feminine, so dative familiar your is deiner."
+        },
+        {
+          "id": "c",
+          "text": "von seinem Kind",
+          "feedback": "Correct. Kind is neuter, so dative his is seinem."
+        },
+        {
+          "id": "d",
+          "text": "zu unseren Freunden",
+          "feedback": "Correct. Plural dative uses unseren, and Freunde adds -n."
+        },
+        {
+          "id": "e",
+          "text": "mit euren Lehrer",
+          "feedback": "Euren is the plural dative form. Lehrer is masculine singular here, so use eurem Lehrer."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "explanation": "Dative possessive endings work across every owner stem. This course consistently uses the shorter euer form: euer plus -em becomes eurem."
+    },
+    {
+      "id": "q09-eurer-lehrerin",
+      "type": "single-choice",
+      "skill": "Euer forms",
+      "title": "Your teacher",
+      "context": "You speak to two familiar friends and mean their female teacher.",
+      "prompt": "Ich spreche mit ___ Lehrerin.",
+      "options": [
+        {
+          "id": "a",
+          "text": "eurem",
+          "feedback": "Eurem is masculine or neuter dative. Lehrerin is feminine, so use eurer."
+        },
+        {
+          "id": "b",
+          "text": "eurer",
+          "feedback": "Correct. Lehrerin is feminine, so familiar plural your is eurer."
+        },
+        {
+          "id": "c",
+          "text": "euren",
+          "feedback": "Euren is the plural dative form. Lehrerin is feminine singular, so use eurer."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "In the shorter forms used by this course, euer becomes eur-. Feminine dative adds -er: eurer Lehrerin."
+    },
+    {
+      "id": "q10-formal-ihrem",
+      "type": "single-choice",
+      "skill": "Formal Ihr",
+      "title": "Speak politely",
+      "context": "You politely address Frau Sommer and mean her boss.",
+      "prompt": "Frau Sommer, ich spreche mit ___ Chef.",
+      "options": [
+        {
+          "id": "a",
+          "text": "ihrem",
+          "feedback": "Lowercase ihrem means her or their. Direct polite your begins with a capital I."
+        },
+        {
+          "id": "b",
+          "text": "Ihrem",
+          "feedback": "Correct. Formal your is capitalized, and masculine Chef takes -em in dative."
+        },
+        {
+          "id": "c",
+          "text": "Ihrer",
+          "feedback": "Ihrer is feminine dative. Chef is masculine, so use Ihrem."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Formal Ihr- stays capitalized. Der Chef is masculine, so the dative phrase is mit Ihrem Chef."
+    },
+    {
+      "id": "q11-word-vs-pronoun",
+      "type": "single-choice",
+      "skill": "Possessive word versus pronoun",
+      "title": "Keep the noun or replace it",
+      "context": "You want to say: I help my brother.",
+      "prompt": "Which sentence is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich helfe meinem Bruder.",
+          "feedback": "Correct. Meinem describes whose brother, and the noun Bruder remains in the sentence."
+        },
+        {
+          "id": "b",
+          "text": "Ich helfe mir Bruder.",
+          "feedback": "Mir means to me and replaces a person; it cannot stand before Bruder as a possessive word."
+        },
+        {
+          "id": "c",
+          "text": "Ich helfe meinen Bruder.",
+          "feedback": "Meinen Bruder is accusative. Helfen requires the dative form meinem Bruder."
+        },
+        {
+          "id": "d",
+          "text": "Ich helfe dem meinem Bruder.",
+          "feedback": "Use one determiner before the noun. Meinem already carries the dative information, so dem is not added."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A possessive word stays before its noun: meinem Bruder. A personal pronoun replaces the whole phrase: Ich helfe ihm."
+    },
+    {
+      "id": "q12-her-vs-their",
+      "type": "multi-choice",
+      "skill": "Ihr meanings",
+      "title": "Her or their?",
+      "context": "Lowercase ihr- can mean her or their. The owner named in the sentence gives the meaning.",
+      "prompt": "Which German sentences match the English meanings shown?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mia hilft ihrer Mutter. = Mia helps her mother.",
+          "feedback": "Correct. Mia is one female owner, so ihrer means her here."
+        },
+        {
+          "id": "b",
+          "text": "Tom und Mia helfen ihrer Mutter. = Tom and Mia help their mother.",
+          "feedback": "Correct. Tom and Mia are plural owners, so ihrer means their here."
+        },
+        {
+          "id": "c",
+          "text": "Paul hilft ihren Eltern. = Paul helps his parents.",
+          "feedback": "Ihren means her or their in this lowercase form. His parents would be seinen Eltern."
+        },
+        {
+          "id": "d",
+          "text": "Anna und Lea danken ihrem Lehrer. = Anna and Lea thank their teacher.",
+          "feedback": "Correct. The plural owners Anna and Lea use ihr-, and Lehrer takes dative -em."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "The same lowercase ihr- stem can mean her or their. First identify the owner; then use -em, -er, or -en from the following dative noun."
+    },
+    {
+      "id": "q13-sort-cases",
+      "type": "sort",
+      "skill": "Nominative, accusative, and dative",
+      "title": "Compare all three cases",
+      "context": "The masculine forms make the case change easy to see.",
+      "prompt": "Sort each sentence by the case of its possessive phrase.",
+      "buckets": [
+        {
+          "id": "nominative",
+          "label": "Nominative: doer"
+        },
+        {
+          "id": "accusative",
+          "label": "Accusative: direct object"
+        },
+        {
+          "id": "dative",
+          "label": "Dative: receiver or dative phrase"
+        }
+      ],
+      "items": [
+        {
+          "id": "my-father-doer",
+          "text": "Mein Vater arbeitet.",
+          "bucketId": "nominative",
+          "note": "Mein Vater does the action."
+        },
+        {
+          "id": "our-teacher-doer",
+          "text": "Unser Lehrer kommt.",
+          "bucketId": "nominative",
+          "note": "Unser Lehrer is the doer."
+        },
+        {
+          "id": "see-my-father",
+          "text": "Ich sehe meinen Vater.",
+          "bucketId": "accusative",
+          "note": "Sehen takes the direct object meinen Vater."
+        },
+        {
+          "id": "ask-our-teacher",
+          "text": "Wir fragen unseren Lehrer.",
+          "bucketId": "accusative",
+          "note": "Fragen takes the direct object unseren Lehrer."
+        },
+        {
+          "id": "help-my-father",
+          "text": "Ich helfe meinem Vater.",
+          "bucketId": "dative",
+          "note": "Helfen requires dative."
+        },
+        {
+          "id": "thank-our-teacher",
+          "text": "Wir danken unserem Lehrer.",
+          "bucketId": "dative",
+          "note": "Danken requires dative."
+        }
+      ],
+      "explanation": "Compare the masculine endings: mein or unser in nominative, meinen or unseren in accusative, and meinem or unserem in dative."
+    },
+    {
+      "id": "q14-preposition-contrast",
+      "type": "multi-choice",
+      "skill": "Prepositions and case",
+      "title": "Let the preposition choose",
+      "context": "Mit, bei, and von use dative. Ohne and für use accusative.",
+      "prompt": "Which sentences use the possessive form correctly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich fahre mit meinem Bruder.",
+          "feedback": "Correct. Mit requires dative, and Bruder is masculine: meinem Bruder."
+        },
+        {
+          "id": "b",
+          "text": "Ich bin bei meiner Oma.",
+          "feedback": "Correct. Bei requires dative, and Oma is feminine: meiner Oma."
+        },
+        {
+          "id": "c",
+          "text": "Die Karte ist von seinem Freund.",
+          "feedback": "Correct. Von requires dative, and Freund is masculine: seinem Freund."
+        },
+        {
+          "id": "d",
+          "text": "Ich gehe ohne meinen Bruder.",
+          "feedback": "Correct. Ohne requires accusative, so masculine Bruder uses meinen rather than meinem."
+        },
+        {
+          "id": "e",
+          "text": "Das Geschenk ist für meiner Mutter.",
+          "feedback": "Für requires accusative. Feminine accusative is für meine Mutter, not für meiner Mutter."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "explanation": "Do not choose dative only because a phrase follows a preposition. Learn the preposition with its case: mit, bei, and von plus dative; ohne and für plus accusative."
+    },
+    {
+      "id": "q15-dative-adjective",
+      "type": "single-choice",
+      "skill": "Adjective after a dative possessive word",
+      "title": "Add one adjective",
+      "context": "The full phrase after mit is dative.",
+      "prompt": "Ich spreche mit meinem ___ Freund.",
+      "options": [
+        {
+          "id": "a",
+          "text": "neue",
+          "feedback": "Neue is not the adjective ending used after meinem in this dative phrase."
+        },
+        {
+          "id": "b",
+          "text": "neuen",
+          "feedback": "Correct. After the dative possessive word meinem, the adjective uses -en."
+        },
+        {
+          "id": "c",
+          "text": "neuem",
+          "feedback": "Meinem already shows the strong dative ending. The following adjective uses -en, not another -em."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "A common beginner pattern is dative possessive word plus adjective -en: mit meinem neuen Freund."
+    },
+    {
+      "id": "q16-final-phrase",
+      "type": "fill-blank",
+      "skill": "Complete plural phrase",
+      "title": "Send our parents a card",
+      "context": "Write the complete German phrase for our parents.",
+      "prompt": "Wir schicken ___ eine Karte. (our parents)",
+      "acceptedAnswers": [
+        "unseren Eltern"
+      ],
+      "placeholder": "two-word phrase",
+      "explanation": "The parents receive the card, so the phrase is dative plural: unseren Eltern. Eltern already ends in -n and takes no extra ending."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2: Family and classroom",
+      "description": "Fresh dative possessive practice with family members, teachers, and students.",
+      "estimatedMinutes": 10,
+      "timeLimitMinutes": 9,
+      "questions": [
+        {
+          "id": "v2-q01-meinem-opa",
+          "type": "single-choice",
+          "skill": "Masculine dative",
+          "title": "Thank my grandpa",
+          "context": "You mean your own grandfather.",
+          "prompt": "Ich danke ___ Opa.",
+          "options": [
+            {
+              "id": "a",
+              "text": "mein",
+              "feedback": "Mein is nominative masculine. Danken requires a dative person."
+            },
+            {
+              "id": "b",
+              "text": "meinen",
+              "feedback": "Meinen is masculine accusative. The verb danken requires dative."
+            },
+            {
+              "id": "c",
+              "text": "meinem",
+              "feedback": "Correct. Opa is masculine, so dative my is meinem."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Danken uses dative. Der Opa becomes meinem Opa when you mean my grandpa."
+        },
+        {
+          "id": "v2-q02-deiner-schwester",
+          "type": "fill-blank",
+          "skill": "Feminine dative",
+          "title": "Your sister",
+          "context": "You speak to one familiar person and mean that person's sister.",
+          "prompt": "Du sprichst mit ___ Schwester.",
+          "acceptedAnswers": [
+            "deiner"
+          ],
+          "placeholder": "possessive word",
+          "explanation": "Mit requires dative, and Schwester is feminine. Familiar your becomes deiner Schwester."
+        },
+        {
+          "id": "v2-q03-seinem-baby",
+          "type": "fill-blank",
+          "skill": "Neuter dative",
+          "title": "His baby",
+          "context": "The baby belongs to the male person named by er.",
+          "prompt": "Er spielt mit ___ Baby.",
+          "acceptedAnswers": [
+            "seinem"
+          ],
+          "placeholder": "possessive word",
+          "explanation": "Baby is neuter, and mit requires dative: mit seinem Baby."
+        },
+        {
+          "id": "v2-q04-unseren-kindern",
+          "type": "single-choice",
+          "skill": "Dative plural",
+          "title": "Help our children",
+          "context": "You mean the children in your own group or family.",
+          "prompt": "Wir helfen ___.",
+          "options": [
+            {
+              "id": "a",
+              "text": "unsere Kinder",
+              "feedback": "Unsere Kinder is nominative or accusative plural. Helfen requires dative."
+            },
+            {
+              "id": "b",
+              "text": "unseren Kinder",
+              "feedback": "Unseren has the dative plural ending, but Kinder also needs -n here."
+            },
+            {
+              "id": "c",
+              "text": "unseren Kindern",
+              "feedback": "Correct. Plural dative marks both words: unseren Kindern."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Helfen uses dative. Plural unser- becomes unseren, and Kinder becomes Kindern."
+        },
+        {
+          "id": "v2-q05-match-family-school",
+          "type": "matching",
+          "skill": "Dative form changes",
+          "title": "Move each phrase into dative",
+          "context": "Match the starting phrase to the form used after mit or a dative verb.",
+          "prompt": "Choose the correct dative possessive phrase.",
+          "pairs": [
+            {
+              "id": "brother",
+              "left": "dein Bruder",
+              "right": "deinem Bruder",
+              "explanation": "Bruder is masculine, so use -em."
+            },
+            {
+              "id": "aunt",
+              "left": "seine Tante",
+              "right": "seiner Tante",
+              "explanation": "Tante is feminine, so use -er."
+            },
+            {
+              "id": "notebook",
+              "left": "unser Heft",
+              "right": "unserem Heft",
+              "explanation": "Heft is neuter, so use -em."
+            },
+            {
+              "id": "students",
+              "left": "eure Schüler",
+              "right": "euren Schülern",
+              "explanation": "Plural euer- becomes euren, and Schüler adds -n."
+            }
+          ],
+          "explanation": "The dative ending comes from the noun group: masculine/neuter -em, feminine -er, and plural -en, often with an extra noun -n."
+        },
+        {
+          "id": "v2-q06-classroom-phrases",
+          "type": "multi-choice",
+          "skill": "Dative school phrases",
+          "title": "Choose the correct school phrases",
+          "context": "Check the preposition, noun group, and possessive ending.",
+          "prompt": "Which sentences use the possessive form correctly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ich lerne mit meiner Lehrerin.",
+              "feedback": "Correct. Mit requires dative, and Lehrerin is feminine: meiner Lehrerin."
+            },
+            {
+              "id": "b",
+              "text": "Wir sind bei unserem Lehrer.",
+              "feedback": "Correct. Bei requires dative, and Lehrer is masculine: unserem Lehrer."
+            },
+            {
+              "id": "c",
+              "text": "Die E-Mail ist von euren Freunden.",
+              "feedback": "Correct. Von requires dative, and plural Freunde becomes euren Freunden."
+            },
+            {
+              "id": "d",
+              "text": "Wir gehen zu ihre Klasse.",
+              "feedback": "Zu requires dative. Feminine Klasse needs ihrer: zu ihrer Klasse."
+            },
+            {
+              "id": "e",
+              "text": "Er kommt ohne seinem Heft.",
+              "feedback": "Ohne requires accusative. Neuter Heft uses sein Heft, not seinem Heft."
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "b",
+            "c"
+          ],
+          "explanation": "Mit, bei, von, and zu use dative. Ohne uses accusative, so the case must be learned with the preposition."
+        },
+        {
+          "id": "v2-q07-eurem-lehrer",
+          "type": "single-choice",
+          "skill": "Euer forms",
+          "title": "Your male teacher",
+          "context": "You speak to a familiar group and mean the group's teacher.",
+          "prompt": "Ich spreche mit ___ Lehrer.",
+          "options": [
+            {
+              "id": "a",
+              "text": "euren",
+              "feedback": "Euren is plural dative. Lehrer is masculine singular, so use eurem."
+            },
+            {
+              "id": "b",
+              "text": "eurem",
+              "feedback": "Correct. Lehrer is masculine, so familiar plural your is eurem."
+            },
+            {
+              "id": "c",
+              "text": "eurer",
+              "feedback": "Eurer is feminine dative. Lehrer is masculine, so use eurem."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "In the shorter forms used by this course, euer becomes eur-. Masculine dative adds -em: eurem Lehrer."
+        },
+        {
+          "id": "v2-q08-formal-tochter",
+          "type": "single-choice",
+          "skill": "Formal Ihr",
+          "title": "Speak about your daughter politely",
+          "context": "You politely address Herr Klein.",
+          "prompt": "Herr Klein, ich spreche mit ___ Tochter.",
+          "options": [
+            {
+              "id": "a",
+              "text": "ihrer",
+              "feedback": "Lowercase ihrer means her or their. Polite your must begin with a capital I."
+            },
+            {
+              "id": "b",
+              "text": "Ihrer",
+              "feedback": "Correct. Formal your is capitalized, and feminine Tochter takes -er."
+            },
+            {
+              "id": "c",
+              "text": "Ihrem",
+              "feedback": "Ihrem is masculine or neuter dative. Tochter is feminine, so use Ihrer."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Formal Ihr- stays capitalized. Die Tochter is feminine, so the dative phrase is mit Ihrer Tochter."
+        },
+        {
+          "id": "v2-q09-ihren-schuelern",
+          "type": "fill-blank",
+          "skill": "Complete plural phrase",
+          "title": "Explain the task to her students",
+          "context": "Write the complete German phrase for her students.",
+          "prompt": "Die Lehrerin erklärt ___ die Aufgabe. (her students)",
+          "acceptedAnswers": [
+            "ihren Schülern"
+          ],
+          "placeholder": "two-word phrase",
+          "explanation": "The students receive the explanation. Plural dative uses ihren, and Schüler adds -n: ihren Schülern."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3: Home and town",
+      "description": "Fresh practice with pets, transport, belongings, and people around town.",
+      "estimatedMinutes": 10,
+      "timeLimitMinutes": 9,
+      "questions": [
+        {
+          "id": "v3-q01-meinem-hund",
+          "type": "single-choice",
+          "skill": "Masculine dative",
+          "title": "Play with my dog",
+          "context": "You mean your own dog.",
+          "prompt": "Ich spiele mit ___ Hund.",
+          "options": [
+            {
+              "id": "a",
+              "text": "meinen",
+              "feedback": "Meinen is masculine accusative. Mit requires dative."
+            },
+            {
+              "id": "b",
+              "text": "meinem",
+              "feedback": "Correct. Hund is masculine, so dative my is meinem."
+            },
+            {
+              "id": "c",
+              "text": "meiner",
+              "feedback": "Meiner is feminine dative. Hund is masculine, so use meinem."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Mit uses dative, and der Hund is masculine: mit meinem Hund."
+        },
+        {
+          "id": "v3-q02-ihrer-freundin",
+          "type": "fill-blank",
+          "skill": "Feminine dative",
+          "title": "At her friend's place",
+          "context": "You mean Mia's female friend.",
+          "prompt": "Mia ist bei ___ Freundin.",
+          "acceptedAnswers": [
+            "ihrer"
+          ],
+          "placeholder": "possessive word",
+          "explanation": "Bei requires dative, and Freundin is feminine. Her friend is ihrer Freundin."
+        },
+        {
+          "id": "v3-q03-eurem-fahrrad",
+          "type": "single-choice",
+          "skill": "Euer forms",
+          "title": "Travel with your bicycle",
+          "context": "You speak to a familiar group about the group's bicycle.",
+          "prompt": "Ihr fahrt mit ___ Fahrrad.",
+          "options": [
+            {
+              "id": "a",
+              "text": "eurer",
+              "feedback": "Eurer is feminine dative. Fahrrad is neuter singular, so use eurem."
+            },
+            {
+              "id": "b",
+              "text": "eurem",
+              "feedback": "Correct. Fahrrad is neuter, so dative familiar plural your is eurem."
+            },
+            {
+              "id": "c",
+              "text": "euren",
+              "feedback": "Euren is plural dative. Fahrrad is neuter singular, so use eurem."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Das Fahrrad is neuter. In the shorter form used here, euer becomes eur- and takes -em: mit eurem Fahrrad."
+        },
+        {
+          "id": "v3-q04-ihren-autos",
+          "type": "single-choice",
+          "skill": "Dative plural without extra noun -n",
+          "title": "Their cars",
+          "context": "Tom and Mia are standing near their cars.",
+          "prompt": "Tom und Mia stehen bei ___ Autos.",
+          "options": [
+            {
+              "id": "a",
+              "text": "ihre Autos",
+              "feedback": "Ihre Autos is nominative or accusative plural. Bei requires dative."
+            },
+            {
+              "id": "b",
+              "text": "ihren Autos",
+              "feedback": "Correct. Plural dative uses ihren, while Autos keeps its -s ending."
+            },
+            {
+              "id": "c",
+              "text": "ihrem Autos",
+              "feedback": "Ihrem is masculine or neuter singular dative. Autos is plural, so use ihren."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Plural possessive ihr- becomes ihren. Plurals ending in -s normally do not add another -n: bei ihren Autos."
+        },
+        {
+          "id": "v3-q05-match-home-phrases",
+          "type": "matching",
+          "skill": "Dative home phrases",
+          "title": "Build useful place phrases",
+          "context": "Move each possessive noun phrase into a short dative phrase.",
+          "prompt": "Match each starting phrase to the correct phrase.",
+          "pairs": [
+            {
+              "id": "key",
+              "left": "mein Schlüssel",
+              "right": "mit meinem Schlüssel",
+              "explanation": "Schlüssel is masculine, so use meinem after mit."
+            },
+            {
+              "id": "bag",
+              "left": "deine Tasche",
+              "right": "in deiner Tasche",
+              "explanation": "A location in the feminine Tasche uses deiner."
+            },
+            {
+              "id": "house",
+              "left": "sein Haus",
+              "right": "bei seinem Haus",
+              "explanation": "Haus is neuter, so use seinem after bei."
+            },
+            {
+              "id": "bicycles",
+              "left": "unsere Fahrräder",
+              "right": "mit unseren Fahrrädern",
+              "explanation": "Plural dative uses unseren, and Fahrräder adds -n."
+            }
+          ],
+          "explanation": "Dative prepositions change the possessive ending. Plural Fahrräder also becomes Fahrrädern."
+        },
+        {
+          "id": "v3-q06-home-case-mix",
+          "type": "multi-choice",
+          "skill": "Dative and accusative contrast",
+          "title": "Check the case at home",
+          "context": "Aus, bei, and mit use dative. Ohne and für use accusative.",
+          "prompt": "Which sentences use the possessive form correctly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Der Schlüssel ist in meiner Tasche.",
+              "feedback": "Correct. The key is at a location, and feminine dative is meiner Tasche."
+            },
+            {
+              "id": "b",
+              "text": "Mia ist bei ihrem Bruder.",
+              "feedback": "Correct. Bei requires dative, and masculine her is ihrem."
+            },
+            {
+              "id": "c",
+              "text": "Wir fahren mit unseren Fahrrädern.",
+              "feedback": "Correct. Mit requires dative, and plural is unseren Fahrrädern."
+            },
+            {
+              "id": "d",
+              "text": "Ich gehe ohne meinem Handy.",
+              "feedback": "Ohne requires accusative. Neuter Handy uses mein Handy, not meinem Handy."
+            },
+            {
+              "id": "e",
+              "text": "Das Geschenk ist für ihrem Vater.",
+              "feedback": "Für requires accusative. Masculine her is für ihren Vater, not ihrem Vater."
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "b",
+            "c"
+          ],
+          "explanation": "Check the case trigger before choosing the ending. Dative and accusative possessive forms are not interchangeable."
+        },
+        {
+          "id": "v3-q07-case-contrast",
+          "type": "single-choice",
+          "skill": "Recognize dative",
+          "title": "Mein, meinen, or meinem?",
+          "context": "Each sentence uses the same masculine noun in a different job.",
+          "prompt": "Which sentence contains a dative possessive phrase?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Mein Hund schläft.",
+              "feedback": "Mein Hund is the nominative doer."
+            },
+            {
+              "id": "b",
+              "text": "Ich sehe meinen Hund.",
+              "feedback": "Meinen Hund is the accusative direct object of sehen."
+            },
+            {
+              "id": "c",
+              "text": "Ich spiele mit meinem Hund.",
+              "feedback": "Correct. Mit requires dative, so the phrase is meinem Hund."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "The masculine sequence is mein in nominative, meinen in accusative, and meinem in dative."
+        },
+        {
+          "id": "v3-q08-formal-sohn",
+          "type": "single-choice",
+          "skill": "Formal Ihr",
+          "title": "Ask politely",
+          "context": "You politely ask Frau Beck whether the bicycle is with her son.",
+          "prompt": "Frau Beck, ist das Fahrrad bei ___ Sohn?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ihrem",
+              "feedback": "Lowercase ihrem means her or their. Direct polite your begins with a capital I."
+            },
+            {
+              "id": "b",
+              "text": "Ihrem",
+              "feedback": "Correct. Formal your is capitalized, and masculine Sohn takes -em."
+            },
+            {
+              "id": "c",
+              "text": "Ihrer",
+              "feedback": "Ihrer is feminine dative. Sohn is masculine, so use Ihrem."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Polite Ihr- stays capitalized. Der Sohn is masculine, so the dative phrase is bei Ihrem Sohn."
+        },
+        {
+          "id": "v3-q09-new-neighbor",
+          "type": "fill-blank",
+          "skill": "Possessive word plus adjective",
+          "title": "Our new neighbor",
+          "context": "Write the complete German phrase for our new female neighbor.",
+          "prompt": "Wir sprechen mit ___. (our new female neighbor)",
+          "acceptedAnswers": [
+            "unserer neuen Nachbarin"
+          ],
+          "placeholder": "three-word phrase",
+          "explanation": "Nachbarin is feminine, so our becomes unserer. After the dative possessive word, neu takes -en: unserer neuen Nachbarin."
+        }
+      ]
+    }
+  ]
+}

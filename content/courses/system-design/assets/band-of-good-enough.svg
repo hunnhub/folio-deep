@@ -1,0 +1,28 @@
+<svg viewBox="0 0 1200 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A band showing tolerance for estimation error. Being off by two times sits in a central 'fine' zone where the decision holds. Being off by a thousand times sits in red 'fatal' zones on either side, where you would choose the wrong architecture.">
+  <rect x="0" y="0" width="1200" height="430" fill="#f7f5ef" />
+  <rect x="28" y="28" width="1144" height="374" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <text x="64" y="84" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="28" letter-spacing="0.5" fill="#26221c">Aim for the right power of ten</text>
+  <text x="64" y="116" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#6e675b">two times off rarely matters; a thousand times off changes the whole architecture</text>
+
+  <!-- zones -->
+  <rect x="80"  y="176" width="320" height="148" rx="12" fill="#9c3b27" fill-opacity="0.09" stroke="#9c3b27" stroke-opacity="0.35" stroke-width="1.4" />
+  <rect x="440" y="176" width="320" height="148" rx="12" fill="#2f7e63" fill-opacity="0.10" stroke="#2f7e63" stroke-opacity="0.55" stroke-width="1.6" />
+  <rect x="800" y="176" width="320" height="148" rx="12" fill="#9c3b27" fill-opacity="0.09" stroke="#9c3b27" stroke-opacity="0.35" stroke-width="1.4" />
+
+  <g text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+    <text x="240" y="208" font-size="12" letter-spacing="2.5" fill="#9c3b27">FATAL</text>
+    <text x="240" y="250" font-size="22" fill="#9c3b27">OFF BY 1000×</text>
+    <text x="240" y="282" font-size="14" fill="#6e675b">wrong architecture</text>
+
+    <text x="600" y="208" font-size="12" letter-spacing="2.5" fill="#2f7e63">FINE</text>
+    <text x="600" y="250" font-size="22" fill="#2f6b50">OFF BY 2×</text>
+    <text x="600" y="282" font-size="14" fill="#6e675b">the decision holds</text>
+
+    <text x="960" y="208" font-size="12" letter-spacing="2.5" fill="#9c3b27">FATAL</text>
+    <text x="960" y="250" font-size="22" fill="#9c3b27">OFF BY 1000×</text>
+    <text x="960" y="282" font-size="14" fill="#6e675b">wrong architecture</text>
+  </g>
+
+  <text x="64" y="364" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" fill="#26221c">You are not estimating the number. You are estimating the decision it drives.</text>
+</svg>

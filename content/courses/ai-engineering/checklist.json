@@ -1,0 +1,4155 @@
+{
+  "title": "The AI Engineer's Checklist for 2026",
+  "description": "Every topic worth owning if you want to build, ship and defend AI systems in 2026: the plain engineering underneath, model internals, retrieval, agents, evals, security, production and product sense. Each line is tagged Core (the job is unreasonable without it), Depth (what separates a builder from an owner) or Situational (depends on what you ship).",
+  "eyebrow": "Field checklist",
+  "itemNoun": "topic",
+  "completeLabel": "Whole checklist covered.",
+  "storageKey": "guide-checklist:ai-engineering",
+  "source": {
+    "label": "Compiled August 2026 from provider engineering docs (Anthropic, OpenAI, Google), the OWASP GenAI Top 10 for LLM Apps 2026, the OpenTelemetry GenAI semantic conventions, Chip Huyen's AI Engineering, current inference and retrieval literature, the AI Engineer World's Fair 2026 tracks, and what production teams are actually hiring for."
+  },
+  "parts": [
+    {
+      "id": "foundations",
+      "title": "Part 1 - The floor you build on",
+      "summary": "None of this is AI, and all of it is why AI systems fail in production. An engineer who can write a correct retry loop and reason about a p99 will out-ship one who cannot, every time.",
+      "sections": [
+        {
+          "id": "f-swe",
+          "title": "Software engineering the rest of this assumes",
+          "summary": "The unglamorous baseline. Shaky here and everything downstream feels like magic instead of engineering.",
+          "items": [
+            {
+              "id": "f-swe-python",
+              "title": "Modern Python",
+              "detail": "Type hints, dataclasses and Pydantic models, generators, context managers, and the packaging story (uv, pyproject, lockfiles). Most of the AI ecosystem still lives here.",
+              "meta": "Core",
+              "covers": [
+                "typing and Pydantic v2",
+                "uv and pyproject",
+                "context managers",
+                "generators and iterators"
+              ]
+            },
+            {
+              "id": "f-swe-async",
+              "title": "Async and concurrency",
+              "detail": "asyncio, task groups, semaphores, cancellation, and the split between IO-bound and CPU-bound work. Every model call is a slow network call, so concurrency is the default shape of the code.",
+              "meta": "Core",
+              "covers": [
+                "event loops and coroutines",
+                "gather, TaskGroup, cancellation",
+                "bounded concurrency with semaphores",
+                "offloading blocking calls"
+              ]
+            },
+            {
+              "id": "f-swe-ts",
+              "title": "TypeScript and a frontend runtime",
+              "detail": "AI products meet the user through a web app. TypeScript, a component framework and streaming rendering let you own the whole surface instead of half of it.",
+              "meta": "Core",
+              "covers": [
+                "TypeScript types and narrowing",
+                "React and server components",
+                "streaming UI updates",
+                "Node and edge runtimes"
+              ]
+            },
+            {
+              "id": "f-swe-git",
+              "title": "Git, code review and CI",
+              "detail": "Branching, rebasing, bisecting, and a pipeline that runs tests, lints and evals on every change. AI systems change more often than normal software, so the net matters more.",
+              "meta": "Core",
+              "covers": [
+                "rebase and bisect",
+                "review discipline",
+                "CI pipelines",
+                "reproducible builds"
+              ]
+            },
+            {
+              "id": "f-swe-testing",
+              "title": "Testing, including the non-deterministic kind",
+              "detail": "Unit, integration and property tests, plus the harder question of how you test a component that returns different text every run. The answer is invariants plus evals on distribution, never exact-match snapshots.",
+              "meta": "Core",
+              "covers": [
+                "unit and integration tests",
+                "property-based testing",
+                "recorded fixtures and fakes",
+                "invariants over exact matches"
+              ]
+            },
+            {
+              "id": "f-swe-containers",
+              "title": "Containers and reproducible environments",
+              "detail": "Docker images, layer caching, base image choice, and pinning CUDA and driver versions. GPU dependency hell is real and containers are how you survive it.",
+              "meta": "Core",
+              "covers": [
+                "multi-stage Dockerfiles",
+                "CUDA and driver pinning",
+                "dev containers",
+                "image size and cold start"
+              ]
+            },
+            {
+              "id": "f-swe-cli",
+              "title": "Shell, scripting and glue",
+              "detail": "Comfort in a terminal with jq, curl, ripgrep and throwaway scripts. Most AI debugging is data inspection, and data inspection is a shell skill.",
+              "meta": "Core",
+              "covers": [
+                "jq and stream processing",
+                "curl against raw APIs",
+                "one-off analysis scripts",
+                "task runners"
+              ]
+            },
+            {
+              "id": "f-swe-perf",
+              "title": "Profiling and performance basics",
+              "detail": "Reading a flame graph, spotting an N+1, knowing where the time actually goes. AI latency budgets are tight and the model is frequently not the slow part.",
+              "meta": "Depth",
+              "covers": [
+                "CPU and memory profiling",
+                "latency breakdown by span",
+                "serial IO and N+1",
+                "benchmark methodology"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "f-backend",
+          "title": "Backend and distributed systems",
+          "summary": "An LLM feature is a slow, expensive, flaky, streaming remote call. Everything you know about unreliable networks applies twice over.",
+          "items": [
+            {
+              "id": "f-be-api",
+              "title": "HTTP APIs and contracts",
+              "detail": "REST and JSON conventions, status codes, versioning, pagination and schema-first design. Your AI feature is an API before it is anything else.",
+              "meta": "Core",
+              "covers": [
+                "REST and JSON conventions",
+                "OpenAPI schemas",
+                "versioning strategy",
+                "error contracts"
+              ]
+            },
+            {
+              "id": "f-be-stream",
+              "title": "Streaming transports",
+              "detail": "Server-Sent Events, chunked HTTP, WebSockets and gRPC streams, and why SSE is the default for token streaming. Streaming turns your capacity model from requests per second into concurrent open connections.",
+              "meta": "Core",
+              "covers": [
+                "SSE versus WebSockets",
+                "backpressure and buffering",
+                "reconnect and resume",
+                "connection-count capacity planning"
+              ]
+            },
+            {
+              "id": "f-be-retry",
+              "title": "Retries, backoff, jitter and idempotency",
+              "detail": "Exponential backoff with jitter, idempotency keys so a retried generation is not billed and executed twice, and dead letters for what never succeeds.",
+              "meta": "Core",
+              "covers": [
+                "backoff with jitter",
+                "idempotency keys",
+                "dead-letter queues",
+                "which errors are retryable"
+              ]
+            },
+            {
+              "id": "f-be-resilience",
+              "title": "Timeouts, circuit breakers and bulkheads",
+              "detail": "Every external call needs a deadline and a fallback. One slow provider should degrade one feature, not stall the whole process.",
+              "meta": "Core",
+              "covers": [
+                "deadline propagation",
+                "circuit breakers",
+                "bulkhead isolation",
+                "graceful degradation"
+              ]
+            },
+            {
+              "id": "f-be-queues",
+              "title": "Queues, workers and background jobs",
+              "detail": "A long agent run does not fit inside an HTTP request. You need a job model with durable state, progress reporting and a way to resume.",
+              "meta": "Core",
+              "covers": [
+                "job queues and workers",
+                "at-least-once delivery",
+                "progress and status endpoints",
+                "cancellation"
+              ]
+            },
+            {
+              "id": "f-be-ratelimit",
+              "title": "Rate limiting and quotas",
+              "detail": "Token buckets on your side, and respect for the provider requests-per-minute and tokens-per-minute ceilings on theirs. Per-tenant quotas stop one customer burning the month.",
+              "meta": "Core",
+              "covers": [
+                "token bucket and sliding window",
+                "provider RPM and TPM limits",
+                "per-tenant quotas",
+                "429 and Retry-After"
+              ]
+            },
+            {
+              "id": "f-be-cache",
+              "title": "Caching layers",
+              "detail": "HTTP caching, in-process caches, Redis and invalidation. In AI systems caching is often the difference between viable and not viable, rather than a nice optimisation.",
+              "meta": "Core",
+              "covers": [
+                "cache keys and TTLs",
+                "Redis patterns",
+                "invalidation strategy",
+                "stampede protection"
+              ]
+            },
+            {
+              "id": "f-be-db",
+              "title": "Databases and storage choices",
+              "detail": "Relational modelling and transactions, plus when a document, key-value or object store is the better shape. Postgres covers more of this than people expect, vectors included.",
+              "meta": "Core",
+              "covers": [
+                "schema design and indexes",
+                "transactions and isolation",
+                "object storage",
+                "Postgres as the default"
+              ]
+            },
+            {
+              "id": "f-be-auth",
+              "title": "Auth, identity and secrets",
+              "detail": "OAuth flows, JWTs, service accounts, scoped tokens, and never letting a key reach a prompt or a log. Agents make credential scoping a first-class design problem.",
+              "meta": "Core",
+              "covers": [
+                "OAuth and OIDC",
+                "scoped service credentials",
+                "secret managers and rotation",
+                "delegated per-user access"
+              ]
+            },
+            {
+              "id": "f-be-cloud",
+              "title": "Cloud fundamentals and infrastructure as code",
+              "detail": "Networking, IAM, managed services and Terraform or equivalent. Sooner or later you will be asked to put a model behind a private network and justify the bill.",
+              "meta": "Core",
+              "covers": [
+                "IAM and least privilege",
+                "VPC and private endpoints",
+                "Terraform or Pulumi",
+                "managed versus self-hosted"
+              ]
+            },
+            {
+              "id": "f-be-k8s",
+              "title": "Kubernetes and GPU scheduling",
+              "detail": "Deployments, autoscaling, node pools and GPU resource requests. Needed the moment you self-host inference instead of calling an API.",
+              "meta": "Situational",
+              "covers": [
+                "deployments and autoscaling",
+                "GPU node pools and taints",
+                "readiness and liveness probes",
+                "spot and preemptible strategy"
+              ]
+            },
+            {
+              "id": "f-be-observability",
+              "title": "Logs, metrics and traces",
+              "detail": "Structured logging, RED and USE metrics, distributed tracing and correlation IDs. LLM observability is a thin layer on top of exactly this.",
+              "meta": "Core",
+              "covers": [
+                "structured logging",
+                "metrics and histograms",
+                "distributed tracing",
+                "correlation IDs"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "f-data",
+          "title": "Data engineering",
+          "summary": "The model is a commodity, your data is not. Almost every durable advantage in an AI product is a data-pipeline advantage wearing a hat.",
+          "items": [
+            {
+              "id": "f-data-pipelines",
+              "title": "Pipelines and orchestration",
+              "detail": "Batch and incremental ETL or ELT, DAG scheduling, backfills and idempotent runs. Retrieval ingestion is precisely this problem.",
+              "meta": "Core",
+              "covers": [
+                "DAG orchestration",
+                "incremental versus full refresh",
+                "backfills and replays",
+                "idempotent transforms"
+              ]
+            },
+            {
+              "id": "f-data-formats",
+              "title": "Data formats and columnar storage",
+              "detail": "JSONL, Parquet, Arrow and when each earns its place. Training sets, eval sets and trace archives all live in these formats.",
+              "meta": "Core",
+              "covers": [
+                "JSONL for records",
+                "Parquet and Arrow",
+                "compression tradeoffs",
+                "schema evolution"
+              ]
+            },
+            {
+              "id": "f-data-quality",
+              "title": "Data quality and validation",
+              "detail": "Schema checks, null and outlier detection, freshness monitoring. Silent data corruption surfaces as a mysterious model regression three weeks later.",
+              "meta": "Core",
+              "covers": [
+                "schema and constraint checks",
+                "freshness monitoring",
+                "anomaly detection",
+                "quarantine and alerting"
+              ]
+            },
+            {
+              "id": "f-data-pii",
+              "title": "PII handling and data classification",
+              "detail": "Knowing which fields are sensitive, where they may travel, and how to redact or tokenize them before they reach a model provider.",
+              "meta": "Core",
+              "covers": [
+                "data classification",
+                "redaction and tokenization",
+                "retention policies",
+                "cross-border constraints"
+              ]
+            },
+            {
+              "id": "f-data-stream",
+              "title": "Streaming data and change capture",
+              "detail": "Kafka or equivalent, event schemas and consumer semantics. Live retrieval indexes and real-time personalisation both need it.",
+              "meta": "Situational",
+              "covers": [
+                "log-based streaming",
+                "schema registry",
+                "delivery semantics",
+                "change data capture"
+              ]
+            },
+            {
+              "id": "f-data-warehouse",
+              "title": "Warehouses, lakes and SQL fluency",
+              "detail": "Comfortable SQL including window functions, and how the analytics side stores things. Text-to-SQL and semantic layers depend directly on this.",
+              "meta": "Core",
+              "covers": [
+                "advanced SQL and windows",
+                "warehouse versus lakehouse",
+                "partitioning and clustering",
+                "semantic layers"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "f-math",
+          "title": "Math, statistics and classical ML",
+          "summary": "You will not derive backprop at work. You will constantly be asked whether a three point eval difference is real, and that is statistics.",
+          "items": [
+            {
+              "id": "f-math-linalg",
+              "title": "Linear algebra for embeddings",
+              "detail": "Vectors, dot products, norms, cosine similarity, matrix multiplication and projection. This is the literal arithmetic of attention and retrieval.",
+              "meta": "Core",
+              "covers": [
+                "dot product and cosine",
+                "norms and normalisation",
+                "matrix multiplication",
+                "dimensionality and projection"
+              ]
+            },
+            {
+              "id": "f-math-prob",
+              "title": "Probability and distributions",
+              "detail": "Conditional probability, expectation, variance, and the softmax as a distribution over tokens. Sampling parameters stop being folklore once this clicks.",
+              "meta": "Core",
+              "covers": [
+                "conditional probability",
+                "expectation and variance",
+                "softmax and logits",
+                "sampling from a distribution"
+              ]
+            },
+            {
+              "id": "f-math-stats",
+              "title": "Statistics for decisions",
+              "detail": "Sample size, confidence intervals, significance and multiple-comparison traps. Every eval result and every A/B call rests on this.",
+              "meta": "Core",
+              "covers": [
+                "confidence intervals",
+                "significance and power",
+                "bootstrapping",
+                "multiple comparisons"
+              ]
+            },
+            {
+              "id": "f-math-info",
+              "title": "Information theory",
+              "detail": "Entropy, cross-entropy, KL divergence and perplexity. Cross-entropy is the training objective and perplexity is how you read a tokenizer or model report.",
+              "meta": "Core",
+              "href": "/learn/ai-engineering/09-choosing-and-evaluating-a-tokenizer",
+              "covers": [
+                "entropy and cross-entropy",
+                "KL divergence",
+                "perplexity",
+                "bits per byte"
+              ]
+            },
+            {
+              "id": "f-math-optim",
+              "title": "Gradient descent and backpropagation",
+              "detail": "Loss surfaces, gradients, learning rates, momentum and Adam. Conceptual fluency is enough until you train something, and then it is not.",
+              "meta": "Core",
+              "covers": [
+                "gradients and chain rule",
+                "learning rate schedules",
+                "Adam and AdamW",
+                "gradient clipping"
+              ]
+            },
+            {
+              "id": "f-math-classical",
+              "title": "Classical ML baselines",
+              "detail": "Linear and logistic regression, trees and gradient boosting, clustering and nearest neighbours. Often the correct answer to a problem someone wanted an LLM for.",
+              "meta": "Core",
+              "covers": [
+                "regression and classification",
+                "gradient boosted trees",
+                "clustering",
+                "kNN and similarity"
+              ]
+            },
+            {
+              "id": "f-math-metrics",
+              "title": "Evaluation metrics and calibration",
+              "detail": "Precision, recall, F1, ROC and PR curves, threshold selection, and what a calibrated probability actually means. Reused directly for guardrail classifiers and judges.",
+              "meta": "Core",
+              "covers": [
+                "precision, recall, F1",
+                "ROC and PR curves",
+                "threshold tuning",
+                "calibration curves"
+              ]
+            },
+            {
+              "id": "f-math-generalization",
+              "title": "Generalisation, overfitting and leakage",
+              "detail": "Train, validation and test discipline, regularisation, and how contamination silently inflates every number you report.",
+              "meta": "Core",
+              "covers": [
+                "train, val, test splits",
+                "regularisation",
+                "data leakage",
+                "benchmark contamination"
+              ]
+            },
+            {
+              "id": "f-math-nn",
+              "title": "Neural networks and a tensor framework",
+              "detail": "Layers, activations, initialisation, batching, and enough PyTorch to read a training script and change it without fear.",
+              "meta": "Core",
+              "covers": [
+                "PyTorch tensors and autograd",
+                "activations and initialisation",
+                "batching and shapes",
+                "reading a training loop"
+              ]
+            },
+            {
+              "id": "f-math-repr",
+              "title": "Representation learning",
+              "detail": "Contrastive objectives, self-supervision, and why a good embedding space is one where distance means something. The intuition behind every retrieval system.",
+              "meta": "Depth",
+              "covers": [
+                "contrastive learning",
+                "self-supervised objectives",
+                "anisotropy and whitening",
+                "transfer learning"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "title": "Part 2 - How the models actually work",
+      "summary": "You can ship a demo without this. You cannot debug a production failure, choose between two models honestly, or say no to a bad idea without it. Depth here is what stops you from being a prompt-shaped API caller.",
+      "sections": [
+        {
+          "id": "m-tokens",
+          "title": "Tokens and text representation",
+          "summary": "The model never sees your text. It sees token IDs, and almost every strange failure traces back to that gap.",
+          "items": [
+            {
+              "id": "m-tok-what",
+              "title": "What a token is",
+              "detail": "Text is split into subword units before the model sees anything. Cost, context limits, latency and several classes of bug are all measured in these units.",
+              "meta": "Core",
+              "href": "/learn/ai-engineering/01-why-language-models-use-tokens",
+              "covers": [
+                "subword units",
+                "token IDs and vocabulary",
+                "why not characters or words",
+                "tokens as the billing unit"
+              ]
+            },
+            {
+              "id": "m-tok-algorithms",
+              "title": "Tokenizer algorithms",
+              "detail": "Byte pair encoding, WordPiece and Unigram, plus byte-level fallback so nothing is ever out of vocabulary. Knowing the training procedure explains the segmentations you see.",
+              "meta": "Depth",
+              "href": "/learn/ai-engineering/07-byte-pair-encoding",
+              "covers": [
+                "BPE merges",
+                "WordPiece likelihood scoring",
+                "Unigram pruning and Viterbi",
+                "byte-level fallback"
+              ]
+            },
+            {
+              "id": "m-tok-pipeline",
+              "title": "The tokenizer pipeline",
+              "detail": "Normalisation, pre-tokenization, the model step and post-processing, plus special tokens. A mismatch anywhere here silently corrupts inputs.",
+              "meta": "Depth",
+              "href": "/learn/ai-engineering/06-what-is-a-tokenizer",
+              "covers": [
+                "normalisation and pre-tokenization",
+                "special and reserved tokens",
+                "offset mapping",
+                "encode and decode round trips"
+              ]
+            },
+            {
+              "id": "m-tok-chat",
+              "title": "Chat templates and message formatting",
+              "detail": "Roles become a specific token layout defined by the model. Getting the template wrong is the most common cause of a self-hosted model behaving worse than it should.",
+              "meta": "Core",
+              "covers": [
+                "role markers and turn boundaries",
+                "template per model family",
+                "tool-call formatting",
+                "system prompt placement"
+              ]
+            },
+            {
+              "id": "m-tok-economics",
+              "title": "Token economics and fertility",
+              "detail": "Tokens per word varies by language, code, JSON and whitespace. Non-English text can cost several times more for the same meaning, which is a product decision, not a detail.",
+              "meta": "Core",
+              "href": "/learn/ai-engineering/09-choosing-and-evaluating-a-tokenizer",
+              "covers": [
+                "fertility across languages",
+                "code and JSON overhead",
+                "counting before sending",
+                "budget per request"
+              ]
+            },
+            {
+              "id": "m-tok-failures",
+              "title": "Tokenizer-level failure modes",
+              "detail": "Character counting, spelling, arithmetic on long numbers and rhyming all break for the same reason: the model cannot see inside a token.",
+              "meta": "Core",
+              "covers": [
+                "counting letters",
+                "digit grouping and arithmetic",
+                "reversal and anagrams",
+                "glitch and unstable tokens"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m-arch",
+          "title": "Transformer internals",
+          "summary": "Enough architecture to reason about context limits, latency, memory and why one model is fast and another is not.",
+          "items": [
+            {
+              "id": "m-arch-attention",
+              "title": "Attention",
+              "detail": "Queries, keys and values, scaled dot-product scoring, and multi-head attention. The single mechanism that makes context work.",
+              "meta": "Core",
+              "covers": [
+                "QKV projections",
+                "scaled dot product and softmax",
+                "multi-head attention",
+                "causal masking"
+              ]
+            },
+            {
+              "id": "m-arch-block",
+              "title": "The transformer block",
+              "detail": "Residual stream, layer norm or RMSNorm, feed-forward network and activations such as SwiGLU. Understanding the residual stream makes interpretability writing readable.",
+              "meta": "Depth",
+              "covers": [
+                "residual stream",
+                "LayerNorm and RMSNorm",
+                "feed-forward and SwiGLU",
+                "pre-norm versus post-norm"
+              ]
+            },
+            {
+              "id": "m-arch-position",
+              "title": "Positional encoding",
+              "detail": "Absolute, learned, ALiBi and rotary embeddings, plus the interpolation tricks (YaRN and friends) used to extend context beyond what was trained.",
+              "meta": "Depth",
+              "covers": [
+                "RoPE",
+                "ALiBi",
+                "context extension and interpolation",
+                "position bias effects"
+              ]
+            },
+            {
+              "id": "m-arch-families",
+              "title": "Encoder, decoder and encoder-decoder",
+              "detail": "Decoder-only for generation, encoder-only for embeddings and classification, encoder-decoder for translation-shaped tasks. Choosing the wrong family wastes money.",
+              "meta": "Core",
+              "covers": [
+                "decoder-only generation",
+                "BERT-style encoders",
+                "seq2seq models",
+                "which family for which job"
+              ]
+            },
+            {
+              "id": "m-arch-kvcache",
+              "title": "The KV cache",
+              "detail": "Past keys and values are stored so each new token is cheap. Cache size scales with context length and batch, and it is usually the real memory constraint when self-hosting.",
+              "meta": "Core",
+              "covers": [
+                "prefill versus decode",
+                "cache memory math",
+                "cache reuse across requests",
+                "cache quantization"
+              ]
+            },
+            {
+              "id": "m-arch-attnvariants",
+              "title": "Attention variants",
+              "detail": "Multi-query, grouped-query and multi-head latent attention shrink the KV cache; sliding window and sparse attention bound the cost of long context.",
+              "meta": "Depth",
+              "covers": [
+                "MQA, GQA, MLA",
+                "sliding window attention",
+                "sparse and local patterns",
+                "FlashAttention and IO awareness"
+              ]
+            },
+            {
+              "id": "m-arch-moe",
+              "title": "Mixture of experts",
+              "detail": "Routing sends each token to a few experts, so total parameters and active parameters diverge. It explains why a very large model can serve at a small model price.",
+              "meta": "Depth",
+              "covers": [
+                "router and top-k gating",
+                "total versus active parameters",
+                "load balancing loss",
+                "serving and memory implications"
+              ]
+            },
+            {
+              "id": "m-arch-ssm",
+              "title": "State-space and hybrid architectures",
+              "detail": "Mamba-style layers and linear attention scale with sequence length instead of its square, and 2026 open-weight models increasingly interleave them with attention.",
+              "meta": "Depth",
+              "covers": [
+                "state-space models",
+                "linear and recurrent attention",
+                "hybrid attention plus SSM stacks",
+                "constant-cost decoding"
+              ]
+            },
+            {
+              "id": "m-arch-longcontext",
+              "title": "Long context and its limits",
+              "detail": "A million-token window is not a million usable tokens. Attention dilutes, accuracy degrades in the middle, and cost grows, which is why context engineering exists.",
+              "meta": "Core",
+              "covers": [
+                "context rot",
+                "lost in the middle",
+                "needle-in-a-haystack tests",
+                "effective versus advertised window"
+              ]
+            },
+            {
+              "id": "m-arch-scaling",
+              "title": "Scaling laws and model sizing",
+              "detail": "How loss falls with parameters, data and compute, what compute-optimal means, and why inference cost now drives sizing more than training cost does.",
+              "meta": "Depth",
+              "covers": [
+                "Chinchilla-style scaling",
+                "parameters versus tokens",
+                "compute-optimal versus inference-optimal",
+                "distillation into small models"
+              ]
+            },
+            {
+              "id": "m-arch-multimodal",
+              "title": "Multimodal model architecture",
+              "detail": "Vision encoders producing patch tokens, audio encoders, projector layers, and native versus adapted multimodality. Explains image token costs and resolution limits.",
+              "meta": "Depth",
+              "covers": [
+                "ViT patches and image tokens",
+                "projector and adapter layers",
+                "native multimodal training",
+                "resolution and tiling tradeoffs"
+              ]
+            },
+            {
+              "id": "m-arch-diffusion",
+              "title": "Diffusion and flow matching",
+              "detail": "The generative family behind image, audio and video models, and now some text models too. Noise schedules, denoising steps and guidance are its equivalents of sampling settings.",
+              "meta": "Situational",
+              "covers": [
+                "forward and reverse diffusion",
+                "denoising steps and schedulers",
+                "classifier-free guidance",
+                "flow matching"
+              ]
+            },
+            {
+              "id": "m-arch-interp",
+              "title": "Interpretability basics",
+              "detail": "Attention maps, probing, sparse autoencoders and feature steering. Not required to ship, increasingly useful for debugging behaviour and arguing about safety.",
+              "meta": "Depth",
+              "covers": [
+                "logit lens and probing",
+                "sparse autoencoders and features",
+                "activation steering",
+                "circuits and induction heads"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m-training",
+          "title": "How models are made",
+          "summary": "You are not going to pretrain anything. You do need to know what each stage did to the model on your desk, because it explains its personality.",
+          "items": [
+            {
+              "id": "m-train-pretrain",
+              "title": "Pretraining",
+              "detail": "Next-token prediction over a huge mixed corpus. It sets the knowledge cutoff, the language mix and most of the raw capability.",
+              "meta": "Core",
+              "href": "/learn/ai-engineering/00-how-ai-became-modern-ai",
+              "covers": [
+                "next-token objective",
+                "corpus composition",
+                "knowledge cutoff",
+                "base versus instruct models"
+              ]
+            },
+            {
+              "id": "m-train-sft",
+              "title": "Supervised fine-tuning",
+              "detail": "Instruction data turns a text predictor into something that answers questions. This is the stage that creates the assistant persona.",
+              "meta": "Core",
+              "covers": [
+                "instruction datasets",
+                "chat formatting",
+                "capability versus format learning",
+                "over-fitting to style"
+              ]
+            },
+            {
+              "id": "m-train-pref",
+              "title": "Preference optimisation",
+              "detail": "RLHF, DPO and their relatives train the model toward what humans prefer. It buys helpfulness and politeness, and it also buys sycophancy and hedging.",
+              "meta": "Core",
+              "covers": [
+                "reward models",
+                "PPO-style RLHF",
+                "DPO, ORPO, KTO",
+                "sycophancy as a side effect"
+              ]
+            },
+            {
+              "id": "m-train-rlvr",
+              "title": "Reinforcement learning with verifiable rewards",
+              "detail": "GRPO and similar algorithms train on problems where correctness can be checked by a program. This is what produced the 2025 and 2026 reasoning models.",
+              "meta": "Depth",
+              "covers": [
+                "GRPO and group-relative advantage",
+                "verifiable reward design",
+                "math, code and tool-call targets",
+                "reward hacking"
+              ]
+            },
+            {
+              "id": "m-train-distill",
+              "title": "Distillation",
+              "detail": "A large teacher generates traces, a small student learns to match them. Most of the strong small models you can actually afford were built this way.",
+              "meta": "Depth",
+              "covers": [
+                "teacher trace generation",
+                "student training",
+                "capability transfer limits",
+                "licence constraints on outputs"
+              ]
+            },
+            {
+              "id": "m-train-safety",
+              "title": "Safety training and alignment",
+              "detail": "Refusal behaviour, constitutional methods and system-level policy. Understanding it tells you which refusals are model behaviour and which are your own guardrails.",
+              "meta": "Core",
+              "covers": [
+                "refusal training",
+                "constitutional and rule-based methods",
+                "over-refusal",
+                "residual jailbreak surface"
+              ]
+            },
+            {
+              "id": "m-train-merge",
+              "title": "Model merging and continual pretraining",
+              "detail": "Weight merging, task arithmetic and domain-adaptive pretraining. Cheap ways to move a model without a full training run.",
+              "meta": "Situational",
+              "covers": [
+                "weight averaging and task vectors",
+                "domain-adaptive pretraining",
+                "catastrophic forgetting",
+                "when merging beats fine-tuning"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m-decode",
+          "title": "Decoding and sampling",
+          "summary": "The knobs you actually turn at request time, and what each one costs you.",
+          "items": [
+            {
+              "id": "m-dec-strategies",
+              "title": "Sampling strategies",
+              "detail": "Greedy, temperature, top-k, top-p and min-p, and beam search where it still applies. Choosing between them is choosing between reliability and variety.",
+              "meta": "Core",
+              "covers": [
+                "temperature",
+                "top-k and top-p",
+                "min-p",
+                "beam search and its niche"
+              ]
+            },
+            {
+              "id": "m-dec-penalties",
+              "title": "Penalties and logit control",
+              "detail": "Repetition, frequency and presence penalties, plus logit bias to force or forbid specific tokens. Useful, and easy to over-apply into incoherence.",
+              "meta": "Depth",
+              "covers": [
+                "repetition and frequency penalties",
+                "logit bias",
+                "banned token lists",
+                "degeneration and loops"
+              ]
+            },
+            {
+              "id": "m-dec-logprobs",
+              "title": "Logprobs and confidence signals",
+              "detail": "Token log probabilities give you a cheap, imperfect confidence signal for routing, abstention and eval. Read them as calibration data, not truth.",
+              "meta": "Depth",
+              "covers": [
+                "reading logprobs",
+                "sequence-level confidence",
+                "abstention thresholds",
+                "why confidence is miscalibrated"
+              ]
+            },
+            {
+              "id": "m-dec-structured",
+              "title": "Structured output and constrained decoding",
+              "detail": "JSON schema modes and grammar-constrained decoding mask invalid tokens at each step. You get a format guarantee, never a semantic guarantee.",
+              "meta": "Core",
+              "covers": [
+                "JSON schema mode",
+                "grammar and FSM constraints",
+                "schema design for reliability",
+                "constraint tax on quality"
+              ]
+            },
+            {
+              "id": "m-dec-control",
+              "title": "Stop conditions and output budgets",
+              "detail": "Stop sequences, max output tokens, truncation handling and detecting a cut-off response. Silent truncation is a classic production bug.",
+              "meta": "Core",
+              "covers": [
+                "stop sequences",
+                "max tokens and finish reason",
+                "truncation detection",
+                "continuation strategies"
+              ]
+            },
+            {
+              "id": "m-dec-determinism",
+              "title": "Determinism and reproducibility",
+              "detail": "Seeds, temperature zero and batch-invariance issues mean identical inputs still drift. Design tests and audits assuming you cannot get byte-identical replays.",
+              "meta": "Depth",
+              "covers": [
+                "seeds and their limits",
+                "floating point and batching nondeterminism",
+                "provider-side model updates",
+                "recording rather than replaying"
+              ]
+            },
+            {
+              "id": "m-dec-speculative",
+              "title": "Speculative and parallel decoding",
+              "detail": "A small draft model proposes tokens and the large model verifies them in one pass, giving multiples of speedup with identical output distribution.",
+              "meta": "Depth",
+              "covers": [
+                "draft and verify loop",
+                "acceptance rate",
+                "self-speculation and Medusa-style heads",
+                "when it does not pay"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m-limits",
+          "title": "Capabilities, failure modes and model selection",
+          "summary": "The judgment layer: what these things are good at, where they fall over, and how to pick one without believing a leaderboard.",
+          "items": [
+            {
+              "id": "m-lim-halluc",
+              "title": "Hallucination mechanics",
+              "detail": "Models produce fluent continuations, not verified facts, and they are trained to answer rather than abstain. Knowing the mechanism tells you which mitigations can work.",
+              "meta": "Core",
+              "covers": [
+                "fluency versus factuality",
+                "abstention and training incentives",
+                "grounding as a mitigation",
+                "confabulated citations and APIs"
+              ]
+            },
+            {
+              "id": "m-lim-reasoning",
+              "title": "Reasoning models and test-time compute",
+              "detail": "Models that spend extra tokens thinking before answering, with configurable budgets. More thinking is not monotonically better, and it always costs latency and money.",
+              "meta": "Core",
+              "href": "/learn/ai-engineering/03-reasoning-patterns-in-ai-agents",
+              "covers": [
+                "thinking budgets",
+                "interleaved thinking across tool calls",
+                "inverse scaling cases",
+                "when a fast model wins"
+              ]
+            },
+            {
+              "id": "m-lim-frontier",
+              "title": "The jagged capability frontier",
+              "detail": "The same model can pass a hard exam and fail a trivial adjacent task. Plan for capability that is uneven rather than graded.",
+              "meta": "Core",
+              "covers": [
+                "uneven task performance",
+                "brittleness to phrasing",
+                "capability elicitation",
+                "designing around the jag"
+              ]
+            },
+            {
+              "id": "m-lim-bench",
+              "title": "Benchmark literacy",
+              "detail": "How to read MMLU-style, agentic and arena results, and why contamination, harness differences and pass@k choices make most published numbers non-comparable.",
+              "meta": "Core",
+              "covers": [
+                "contamination",
+                "harness and scaffold differences",
+                "pass@k and pass^k",
+                "arena and preference bias"
+              ]
+            },
+            {
+              "id": "m-lim-selection",
+              "title": "Model selection and migration",
+              "detail": "Picking a model on your own eval set against cost, latency, context, licence and region, then re-running it when the provider deprecates or silently updates the model.",
+              "meta": "Core",
+              "covers": [
+                "evaluating on your own data",
+                "cost and latency envelopes",
+                "licence and hosting constraints",
+                "deprecation and migration plans"
+              ]
+            },
+            {
+              "id": "m-lim-open",
+              "title": "Open-weight models and the ecosystem",
+              "detail": "What is actually available to download, what the licences allow, and the real cost of self-hosting versus an API. The gap to frontier closes and reopens every few months.",
+              "meta": "Core",
+              "covers": [
+                "open weight versus open source",
+                "licence terms and derivatives",
+                "self-host cost math",
+                "Hugging Face ecosystem"
+              ]
+            },
+            {
+              "id": "m-lim-context",
+              "title": "Knowledge cutoffs and staleness",
+              "detail": "The model does not know what happened after training, and it will not tell you when it is guessing. Retrieval, tools and explicit dates are the fix.",
+              "meta": "Core",
+              "covers": [
+                "cutoff awareness",
+                "supplying current date and state",
+                "temporal reasoning failures",
+                "cached beliefs about APIs"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "Part 3 - Prompting and context engineering",
+      "summary": "Prompting is the small half. The real skill in 2026 is deciding what occupies the context window on every single turn, and what earns its place there.",
+      "sections": [
+        {
+          "id": "p-basics",
+          "title": "Prompt fundamentals",
+          "summary": "The parts that are actually stable across models and years.",
+          "items": [
+            {
+              "id": "p-b-roles",
+              "title": "Roles and message structure",
+              "detail": "System, developer, user, assistant and tool messages carry different authority. Putting an instruction in the wrong role is why it gets ignored or overridden.",
+              "meta": "Core",
+              "covers": [
+                "system versus user authority",
+                "developer messages",
+                "tool result messages",
+                "instruction hierarchy"
+              ]
+            },
+            {
+              "id": "p-b-contract",
+              "title": "Writing an output contract",
+              "detail": "State the exact shape, length, format and failure behaviour you want. Most prompt bugs are a missing specification, not a model limitation.",
+              "meta": "Core",
+              "covers": [
+                "explicit output format",
+                "length and scope bounds",
+                "what to do when unsure",
+                "negative constraints"
+              ]
+            },
+            {
+              "id": "p-b-fewshot",
+              "title": "Few-shot and example selection",
+              "detail": "Examples teach format and edge handling faster than description does. Coverage and label balance matter more than count.",
+              "meta": "Core",
+              "covers": [
+                "example coverage",
+                "label and format consistency",
+                "dynamic example retrieval",
+                "when zero-shot is better"
+              ]
+            },
+            {
+              "id": "p-b-structure",
+              "title": "Delimiters and prompt structure",
+              "detail": "Sectioning with XML tags, headings or fences so the model can tell instruction from data. This is also your first line against injected content.",
+              "meta": "Core",
+              "covers": [
+                "XML and markdown sectioning",
+                "separating data from instructions",
+                "ordering for attention",
+                "consistent scaffolds"
+              ]
+            },
+            {
+              "id": "p-b-persona",
+              "title": "Role framing and audience",
+              "detail": "Giving the model a task frame and a reader helps; giving it a theatrical persona rarely does. Prefer concrete constraints over character acting.",
+              "meta": "Core",
+              "covers": [
+                "task framing",
+                "audience specification",
+                "tone and register control",
+                "persona overuse"
+              ]
+            },
+            {
+              "id": "p-b-multilingual",
+              "title": "Multilingual and locale behaviour",
+              "detail": "Quality, token cost and refusal behaviour all shift by language. Test in the languages you ship in, not only English.",
+              "meta": "Situational",
+              "covers": [
+                "cross-lingual quality gaps",
+                "locale-specific formatting",
+                "language pinning",
+                "translation as a pipeline step"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p-reason",
+          "title": "Reasoning techniques",
+          "summary": "Ways of spending more tokens to get a better answer, and knowing when it is not worth it.",
+          "items": [
+            {
+              "id": "p-r-cot",
+              "title": "Chain of thought",
+              "detail": "Asking for steps before an answer improves multi-step tasks and hurts simple ones. On reasoning models it is often redundant or counterproductive.",
+              "meta": "Core",
+              "href": "/learn/ai-engineering/03-reasoning-patterns-in-ai-agents",
+              "covers": [
+                "step-by-step prompting",
+                "hidden versus visible reasoning",
+                "when CoT degrades quality",
+                "reasoning traces are not explanations"
+              ]
+            },
+            {
+              "id": "p-r-consistency",
+              "title": "Self-consistency and sampling ensembles",
+              "detail": "Sample several times and take the majority or best answer. Reliable quality gain, linear cost increase, so reserve it for high-value calls.",
+              "meta": "Depth",
+              "covers": [
+                "majority voting",
+                "best-of-n with a scorer",
+                "diversity through temperature",
+                "cost per accuracy point"
+              ]
+            },
+            {
+              "id": "p-r-decompose",
+              "title": "Decomposition",
+              "detail": "Break a hard task into ordered subtasks, each with its own prompt and check. Usually beats a single clever mega-prompt.",
+              "meta": "Core",
+              "covers": [
+                "least-to-most prompting",
+                "plan then execute",
+                "subtask boundaries",
+                "chained prompts versus one call"
+              ]
+            },
+            {
+              "id": "p-r-react",
+              "title": "ReAct and interleaved acting",
+              "detail": "Alternating reasoning and tool calls so each observation informs the next decision. The base pattern nearly every agent loop is built on.",
+              "meta": "Core",
+              "href": "/learn/ai-engineering/03-reasoning-patterns-in-ai-agents",
+              "covers": [
+                "thought, action, observation",
+                "grounding reasoning in results",
+                "loop termination",
+                "trace readability"
+              ]
+            },
+            {
+              "id": "p-r-reflect",
+              "title": "Self-critique and reflection",
+              "detail": "A second pass that reviews the first against explicit criteria. It works when the criteria are concrete and fails when it is just asking the model if it is happy.",
+              "meta": "Depth",
+              "covers": [
+                "critique rubrics",
+                "revise loops and stopping",
+                "verifier models",
+                "self-evaluation blind spots"
+              ]
+            },
+            {
+              "id": "p-r-tooluse",
+              "title": "Offloading to code and tools",
+              "detail": "Let the model write a computation and run it rather than doing arithmetic in its head. Program-aided reasoning removes an entire class of error.",
+              "meta": "Core",
+              "covers": [
+                "program-aided reasoning",
+                "calculators and interpreters",
+                "verification via execution",
+                "keeping the model out of arithmetic"
+              ]
+            },
+            {
+              "id": "p-r-ensembles",
+              "title": "Multiple models and debate",
+              "detail": "Running two models and comparing, or having one critique another. Expensive, occasionally the only thing that catches a confident error.",
+              "meta": "Situational",
+              "covers": [
+                "cross-model checking",
+                "debate and adversarial critique",
+                "cost and latency multipliers",
+                "correlated errors"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p-context",
+          "title": "Context engineering",
+          "summary": "The 2026 name for the actual job: curating a finite, expensive attention budget across a long-running task.",
+          "items": [
+            {
+              "id": "p-c-budget",
+              "title": "Context budgeting",
+              "detail": "Decide what share of the window belongs to instructions, tools, retrieved data, history and output. Then enforce it in code, not by hoping.",
+              "meta": "Core",
+              "covers": [
+                "counting tokens before sending",
+                "per-section budgets",
+                "eviction order",
+                "reserving output space"
+              ]
+            },
+            {
+              "id": "p-c-rot",
+              "title": "Context rot and placement",
+              "detail": "Quality degrades as the window fills, and position within the window matters. Put the decisive material where the model actually attends.",
+              "meta": "Core",
+              "covers": [
+                "degradation with length",
+                "beginning and end salience",
+                "recency effects",
+                "measuring your own effective window"
+              ]
+            },
+            {
+              "id": "p-c-compaction",
+              "title": "Compaction and summarisation",
+              "detail": "Distil the trajectory when it grows too long, keeping decisions and open state, discarding raw tool spew. The first lever for long-horizon agents.",
+              "meta": "Core",
+              "covers": [
+                "reactive versus periodic compaction",
+                "what must survive compaction",
+                "fidelity loss and drift",
+                "pinned state outside the summary"
+              ]
+            },
+            {
+              "id": "p-c-jit",
+              "title": "Just-in-time context loading",
+              "detail": "Give the agent identifiers and a way to fetch, rather than pre-loading everything. Files, IDs and search results beat dumping a corpus into the prompt.",
+              "meta": "Core",
+              "covers": [
+                "references over payloads",
+                "lazy tool-driven loading",
+                "filesystem as context",
+                "progressive disclosure"
+              ]
+            },
+            {
+              "id": "p-c-caching",
+              "title": "Prompt caching",
+              "detail": "Providers cache a stable prefix so repeated calls are cheaper and faster. It only works if you order the prompt from most stable to most volatile.",
+              "meta": "Core",
+              "covers": [
+                "prefix stability",
+                "cache breakpoints and TTL",
+                "ordering for cache hits",
+                "measuring hit rate"
+              ]
+            },
+            {
+              "id": "p-c-system",
+              "title": "System prompt design at scale",
+              "detail": "Long system prompts drift into contradiction as they grow. Treat them as versioned code with tests, sections and an owner.",
+              "meta": "Core",
+              "covers": [
+                "modular sections",
+                "conflict detection",
+                "instruction precedence",
+                "size discipline"
+              ]
+            },
+            {
+              "id": "p-c-history",
+              "title": "Conversation state and history",
+              "detail": "Deciding what of a long conversation is replayed each turn, and what is stored as structured state instead of raw transcript.",
+              "meta": "Core",
+              "covers": [
+                "sliding windows",
+                "structured state versus transcript",
+                "turn summarisation",
+                "referring back to earlier turns"
+              ]
+            },
+            {
+              "id": "p-c-isolation",
+              "title": "Context isolation",
+              "detail": "Give a subtask its own clean window and return only a short result. This is what makes subagents and parallel work pay off.",
+              "meta": "Depth",
+              "covers": [
+                "subagent windows",
+                "result summarisation contracts",
+                "shared versus private state",
+                "avoiding cross-contamination"
+              ]
+            },
+            {
+              "id": "p-c-tooloutput",
+              "title": "Shaping tool output",
+              "detail": "Tool results are the biggest uncontrolled consumer of context. Truncate, paginate, filter and format them before they hit the window.",
+              "meta": "Core",
+              "covers": [
+                "truncation and pagination",
+                "field selection",
+                "error message brevity",
+                "token cost per tool call"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p-ops",
+          "title": "Prompt operations",
+          "summary": "Prompts are production code. Treat them with the same seriousness or they rot.",
+          "items": [
+            {
+              "id": "p-o-versioning",
+              "title": "Versioning and a prompt registry",
+              "detail": "Prompts in source control with IDs and versions, referenced by the app rather than pasted inline, so you can roll back and attribute a regression.",
+              "meta": "Core",
+              "covers": [
+                "prompts in version control",
+                "immutable versions",
+                "environment overrides",
+                "rollback"
+              ]
+            },
+            {
+              "id": "p-o-templating",
+              "title": "Templating and injection-safe assembly",
+              "detail": "A rendering layer that escapes user data, enforces the budget and cannot silently drop a variable. String concatenation is how injections get in.",
+              "meta": "Core",
+              "covers": [
+                "typed template variables",
+                "escaping untrusted input",
+                "missing variable failures",
+                "render-time token counting"
+              ]
+            },
+            {
+              "id": "p-o-testing",
+              "title": "Prompt regression testing",
+              "detail": "Every prompt change runs against a fixed set of cases before merge. Without it, every improvement quietly breaks two other things.",
+              "meta": "Core",
+              "covers": [
+                "fixed case suites",
+                "diffing outputs across versions",
+                "gate on eval score",
+                "flaky case handling"
+              ]
+            },
+            {
+              "id": "p-o-migration",
+              "title": "Porting prompts across models",
+              "detail": "A prompt tuned for one model is not portable. Budget real time for re-tuning when you switch provider or version.",
+              "meta": "Core",
+              "covers": [
+                "model-specific idioms",
+                "reasoning versus non-reasoning prompts",
+                "re-running the eval suite",
+                "dual-running during migration"
+              ]
+            },
+            {
+              "id": "p-o-autoopt",
+              "title": "Automatic prompt optimisation",
+              "detail": "Programmatic search over instructions and examples against a metric, in the DSPy and GEPA lineage. Worth it once you have a real eval set and not before.",
+              "meta": "Depth",
+              "covers": [
+                "metric-driven optimisation",
+                "instruction and demo search",
+                "overfitting the eval set",
+                "when hand-writing still wins"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retrieval",
+      "title": "Part 4 - Retrieval and knowledge",
+      "summary": "Getting the right few thousand tokens in front of the model is still the highest-leverage thing most AI systems do. RAG did not die, it turned into an information retrieval discipline with an LLM on the end.",
+      "sections": [
+        {
+          "id": "r-embed",
+          "title": "Embeddings",
+          "summary": "The numeric representation everything else in this part depends on.",
+          "items": [
+            {
+              "id": "r-e-what",
+              "title": "What an embedding is",
+              "detail": "A vector where distance approximates meaning, produced by a model trained for that. Similarity is relative to the training objective, not to some universal notion of relevance.",
+              "meta": "Core",
+              "covers": [
+                "dense vector representation",
+                "cosine and dot product",
+                "similarity is not relevance",
+                "normalisation"
+              ]
+            },
+            {
+              "id": "r-e-choice",
+              "title": "Choosing an embedding model",
+              "detail": "Dimension, context length, language coverage, licence, cost and domain fit. Public leaderboards are a starting point and never the deciding evidence.",
+              "meta": "Core",
+              "covers": [
+                "MTEB and its limits",
+                "context length of the encoder",
+                "multilingual coverage",
+                "evaluating on your own corpus"
+              ]
+            },
+            {
+              "id": "r-e-asymmetric",
+              "title": "Query and document asymmetry",
+              "detail": "Short queries and long documents live differently in the same space. Instruction-tuned encoders with distinct query and passage prefixes exist for this reason.",
+              "meta": "Depth",
+              "covers": [
+                "query versus passage prefixes",
+                "symmetric versus asymmetric search",
+                "instruction-tuned encoders",
+                "prefix mismatches"
+              ]
+            },
+            {
+              "id": "r-e-compression",
+              "title": "Dimension reduction and quantization",
+              "detail": "Matryoshka embeddings let you truncate dimensions; int8 and binary quantization shrink storage further. Both trade a little recall for large cost savings.",
+              "meta": "Depth",
+              "covers": [
+                "Matryoshka truncation",
+                "int8 and binary quantization",
+                "rescoring with full vectors",
+                "recall loss measurement"
+              ]
+            },
+            {
+              "id": "r-e-finetune",
+              "title": "Fine-tuning embeddings",
+              "detail": "Contrastive training on your own query and document pairs, usually the cheapest large win in a domain-specific retrieval system.",
+              "meta": "Depth",
+              "covers": [
+                "positive and hard-negative mining",
+                "contrastive objectives",
+                "training pairs from logs",
+                "evaluating retrieval lift"
+              ]
+            },
+            {
+              "id": "r-e-multimodal",
+              "title": "Multimodal and specialised embeddings",
+              "detail": "Image, audio and code embeddings, and shared spaces that let a text query find an image. Also embedding models trained for a single vertical.",
+              "meta": "Situational",
+              "covers": [
+                "cross-modal spaces",
+                "code embeddings",
+                "domain-specific encoders",
+                "modality gap"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r-index",
+          "title": "Indexes and vector search",
+          "summary": "How a similarity search stays fast at scale, and the knobs that decide whether it is accurate.",
+          "items": [
+            {
+              "id": "r-i-ann",
+              "title": "Exact versus approximate search",
+              "detail": "Brute force is exact and fine up to surprisingly large corpora. Approximate nearest neighbour trades a measurable amount of recall for latency and memory.",
+              "meta": "Core",
+              "covers": [
+                "brute force viability",
+                "recall at k",
+                "latency versus accuracy",
+                "measuring recall against exact"
+              ]
+            },
+            {
+              "id": "r-i-algorithms",
+              "title": "Index structures",
+              "detail": "HNSW graphs, IVF clustering, product quantization and disk-resident indexes such as DiskANN. Each has a distinct memory, build-time and recall profile.",
+              "meta": "Depth",
+              "covers": [
+                "HNSW graphs",
+                "IVF partitioning",
+                "product quantization",
+                "DiskANN at billion scale"
+              ]
+            },
+            {
+              "id": "r-i-tuning",
+              "title": "Index tuning",
+              "detail": "M, efConstruction, efSearch, nprobe and their equivalents decide your recall curve. Tune them on your corpus, because defaults are for someone else's data.",
+              "meta": "Depth",
+              "covers": [
+                "HNSW M and ef parameters",
+                "IVF nprobe",
+                "build time versus query time",
+                "recall regression tests"
+              ]
+            },
+            {
+              "id": "r-i-filtering",
+              "title": "Metadata filtering",
+              "detail": "Combining a vector search with structured predicates. Pre-filter and post-filter behave very differently at high selectivity, and naive filtering silently destroys recall.",
+              "meta": "Core",
+              "covers": [
+                "pre versus post filtering",
+                "selectivity effects on recall",
+                "filterable index designs",
+                "tenant and permission filters"
+              ]
+            },
+            {
+              "id": "r-i-stores",
+              "title": "Choosing a vector store",
+              "detail": "Dedicated engines, search engines with vector support, and Postgres with pgvector. Most teams start on Postgres and are right to.",
+              "meta": "Core",
+              "covers": [
+                "pgvector and relational colocation",
+                "dedicated vector engines",
+                "hybrid search engines",
+                "operational cost and lock-in"
+              ]
+            },
+            {
+              "id": "r-i-ops",
+              "title": "Index operations",
+              "detail": "Rebuilds, incremental upserts, deletes and tombstones, replication and versioned indexes so you can roll back a bad ingestion.",
+              "meta": "Depth",
+              "covers": [
+                "incremental upserts",
+                "deletes and tombstones",
+                "blue-green index swaps",
+                "sharding and replication"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r-pipe",
+          "title": "Retrieval pipelines",
+          "summary": "The pipeline, not the vector database, is what makes retrieval good. Every stage here is a place quality is won or lost.",
+          "items": [
+            {
+              "id": "r-p-chunking",
+              "title": "Chunking",
+              "detail": "Fixed size, structural, semantic and contextual chunking, plus overlap. The single most under-thought parameter in most RAG systems.",
+              "meta": "Core",
+              "covers": [
+                "structure-aware splitting",
+                "overlap and boundaries",
+                "contextual chunk prefixes",
+                "chunk size versus precision"
+              ]
+            },
+            {
+              "id": "r-p-hierarchy",
+              "title": "Parent and hierarchical retrieval",
+              "detail": "Search small chunks for precision, then return the larger parent for context. Also summary-level indexes that route to detail-level ones.",
+              "meta": "Depth",
+              "covers": [
+                "small-to-big retrieval",
+                "parent document expansion",
+                "summary indexes",
+                "document-level routing"
+              ]
+            },
+            {
+              "id": "r-p-sparse",
+              "title": "Sparse and lexical retrieval",
+              "detail": "BM25 and learned sparse models still beat embeddings on exact terms, identifiers, codes and rare words. Never ship vector-only search.",
+              "meta": "Core",
+              "covers": [
+                "BM25 and TF-IDF",
+                "learned sparse and SPLADE",
+                "exact identifier matching",
+                "stemming and analysers"
+              ]
+            },
+            {
+              "id": "r-p-hybrid",
+              "title": "Hybrid search and fusion",
+              "detail": "Run dense and sparse together and merge, usually with reciprocal rank fusion. The most reliable single upgrade to a naive RAG system.",
+              "meta": "Core",
+              "covers": [
+                "reciprocal rank fusion",
+                "score normalisation",
+                "weighting strategies",
+                "measuring the lift"
+              ]
+            },
+            {
+              "id": "r-p-rerank",
+              "title": "Reranking",
+              "detail": "A cross-encoder or late-interaction model rescores the top candidates with full query and document attention. Big precision gain for a small latency cost.",
+              "meta": "Core",
+              "covers": [
+                "cross-encoder rerankers",
+                "ColBERT late interaction",
+                "candidate depth versus latency",
+                "reranker selection and cost"
+              ]
+            },
+            {
+              "id": "r-p-query",
+              "title": "Query understanding",
+              "detail": "Rewriting, expansion, HyDE, spelling correction and decomposition into subqueries. The user's literal words are rarely the best query.",
+              "meta": "Core",
+              "covers": [
+                "query rewriting from context",
+                "multi-query expansion",
+                "HyDE",
+                "subquery decomposition"
+              ]
+            },
+            {
+              "id": "r-p-multihop",
+              "title": "Multi-hop and iterative retrieval",
+              "detail": "Some questions need retrieval, reasoning, then retrieval again. Bound the loop or it will happily spend your budget.",
+              "meta": "Depth",
+              "covers": [
+                "iterative retrieve and reason",
+                "sufficiency checks",
+                "hop limits",
+                "evidence accumulation"
+              ]
+            },
+            {
+              "id": "r-p-agentic",
+              "title": "Agentic and adaptive retrieval",
+              "detail": "Let the model choose the retrieval strategy per query, or skip retrieval entirely. Route simple questions cheaply and reserve the heavy path for the ones that need it.",
+              "meta": "Depth",
+              "covers": [
+                "retrieval as a tool",
+                "complexity routing",
+                "self-correcting retrieval",
+                "knowing when not to retrieve"
+              ]
+            },
+            {
+              "id": "r-p-grounding",
+              "title": "Grounding, citations and attribution",
+              "detail": "Making the answer traceable to specific retrieved spans, and detecting when it is not. Citations are a product feature and a correctness check at once.",
+              "meta": "Core",
+              "covers": [
+                "span-level citations",
+                "faithfulness checking",
+                "citation formatting in the UI",
+                "refusing when unsupported"
+              ]
+            },
+            {
+              "id": "r-p-permissions",
+              "title": "Permission-aware retrieval",
+              "detail": "Every retrieved chunk must respect the asking user's access rights, enforced at query time. A shared index without per-user filtering is a data breach waiting to be demoed.",
+              "meta": "Core",
+              "covers": [
+                "per-user ACL filtering",
+                "tenant isolation",
+                "permission sync from the source",
+                "audit of what was retrieved"
+              ]
+            },
+            {
+              "id": "r-p-freshness",
+              "title": "Freshness and recency",
+              "detail": "Time-decay ranking, incremental indexing and honest handling of stale documents. Retrieval systems rot faster than anyone plans for.",
+              "meta": "Core",
+              "covers": [
+                "recency boosting",
+                "incremental refresh",
+                "stale document detection",
+                "versioned documents"
+              ]
+            },
+            {
+              "id": "r-p-eval",
+              "title": "Retrieval evaluation",
+              "detail": "Measure retrieval separately from generation: recall at k, MRR and NDCG on the retriever, faithfulness and answer relevance on the generator.",
+              "meta": "Core",
+              "covers": [
+                "recall at k and NDCG",
+                "context precision and recall",
+                "faithfulness and groundedness",
+                "isolating retriever from generator"
+              ]
+            },
+            {
+              "id": "r-p-antipattern",
+              "title": "When retrieval is the wrong tool",
+              "detail": "Aggregation, counting, whole-document reasoning and structured queries are all better served by SQL, an API or long context than by chunk search.",
+              "meta": "Core",
+              "covers": [
+                "aggregate questions",
+                "whole-corpus reasoning",
+                "long context as an alternative",
+                "structured query instead of search"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r-ingest",
+          "title": "Ingestion and document processing",
+          "summary": "The dull half of retrieval, and where most real quality problems live.",
+          "items": [
+            {
+              "id": "r-in-parse",
+              "title": "Document parsing",
+              "detail": "PDFs, office documents, HTML and email into clean text with structure preserved. Headings, tables and reading order are the parts that break.",
+              "meta": "Core",
+              "covers": [
+                "PDF layout and reading order",
+                "HTML boilerplate stripping",
+                "table extraction",
+                "structure preservation"
+              ]
+            },
+            {
+              "id": "r-in-ocr",
+              "title": "OCR and vision-based extraction",
+              "detail": "Scanned documents, screenshots and images of tables, now often handled by a vision model instead of a classic OCR stack.",
+              "meta": "Situational",
+              "covers": [
+                "OCR engines versus VLMs",
+                "layout analysis",
+                "handwriting and low quality scans",
+                "confidence and verification"
+              ]
+            },
+            {
+              "id": "r-in-metadata",
+              "title": "Metadata extraction and enrichment",
+              "detail": "Titles, dates, authors, source, section path and entities attached to every chunk. Metadata is what makes filtering and citation possible later.",
+              "meta": "Core",
+              "covers": [
+                "structural metadata",
+                "entity and keyword extraction",
+                "source lineage",
+                "schema for chunks"
+              ]
+            },
+            {
+              "id": "r-in-dedup",
+              "title": "Deduplication and canonicalisation",
+              "detail": "Near-duplicate documents flood results and waste context. MinHash, simhash and embedding clustering all work, pick one and run it.",
+              "meta": "Core",
+              "covers": [
+                "exact and near-duplicate detection",
+                "MinHash and LSH",
+                "canonical version selection",
+                "boilerplate removal"
+              ]
+            },
+            {
+              "id": "r-in-pipeline",
+              "title": "Ingestion pipeline design",
+              "detail": "Idempotent, resumable, incremental, and able to reprocess the whole corpus when you change the chunker or the embedding model.",
+              "meta": "Core",
+              "covers": [
+                "idempotent processing",
+                "change detection",
+                "full reprocess strategy",
+                "cost of re-embedding"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r-struct",
+          "title": "Structured and graph knowledge",
+          "summary": "Not everything is a document. A lot of the highest-value questions are answered from a database or a graph.",
+          "items": [
+            {
+              "id": "r-s-sql",
+              "title": "Text to SQL and structured querying",
+              "detail": "Turning a question into a query against a real schema, with validation, row limits and read-only credentials. Schema description quality decides accuracy.",
+              "meta": "Core",
+              "covers": [
+                "schema and example injection",
+                "query validation and sandboxing",
+                "read-only access",
+                "result verification"
+              ]
+            },
+            {
+              "id": "r-s-semantic",
+              "title": "Semantic layers and metric definitions",
+              "detail": "Giving the model curated metrics and joins instead of raw tables. Far more reliable than letting it invent business logic.",
+              "meta": "Depth",
+              "covers": [
+                "metric definitions",
+                "curated views",
+                "join safety",
+                "ambiguity resolution"
+              ]
+            },
+            {
+              "id": "r-s-graph",
+              "title": "Knowledge graphs and GraphRAG",
+              "detail": "Extract entities and relationships, then traverse. Strong for multi-hop and global questions, expensive to build and maintain, so scope it deliberately.",
+              "meta": "Depth",
+              "covers": [
+                "entity and relation extraction",
+                "community summarisation",
+                "graph traversal retrieval",
+                "build cost versus lift"
+              ]
+            },
+            {
+              "id": "r-s-api",
+              "title": "Live APIs as knowledge",
+              "detail": "Sometimes the answer is a function call to a system of record, not a search. Prefer it whenever the data is transactional or fast-moving.",
+              "meta": "Core",
+              "covers": [
+                "system of record calls",
+                "freshness guarantees",
+                "rate limits and caching",
+                "API versus index decision"
+              ]
+            },
+            {
+              "id": "r-s-hybridknow",
+              "title": "Combining unstructured and structured sources",
+              "detail": "Real questions cross both. Routing, merging and citing across a document index and a database is its own design problem.",
+              "meta": "Depth",
+              "covers": [
+                "source routing",
+                "cross-source merging",
+                "conflict resolution",
+                "unified citation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "title": "Part 5 - Tools and agents",
+      "summary": "An agent is a loop that calls tools until it decides it is done. Everything hard about them is a consequence of that sentence: the loop can run away, the tools can fail, and the context fills up.",
+      "sections": [
+        {
+          "id": "a-tools",
+          "title": "Tool calling",
+          "summary": "The interface between a model and the world. Tool design is prompt design with a schema attached.",
+          "items": [
+            {
+              "id": "a-t-basics",
+              "title": "How tool calling works",
+              "detail": "You declare tools with a schema, the model emits a structured call, you execute it and return the result as a message. The model never runs anything itself.",
+              "meta": "Core",
+              "href": "/learn/ai-engineering/02-core-components-of-ai-agents",
+              "covers": [
+                "tool declaration and schema",
+                "the call and result round trip",
+                "multiple sequential calls",
+                "who actually executes"
+              ]
+            },
+            {
+              "id": "a-t-schema",
+              "title": "Schema design",
+              "detail": "Names, descriptions, enums, required fields and defaults are read by the model as instructions. A vague description is a bug.",
+              "meta": "Core",
+              "covers": [
+                "descriptive names and docs",
+                "enums over free text",
+                "required versus optional",
+                "flat schemas over deep nesting"
+              ]
+            },
+            {
+              "id": "a-t-ergonomics",
+              "title": "Designing tools models can use well",
+              "detail": "Few, distinct, high-level tools beat many overlapping micro-tools. Design for the model as the caller, not for API symmetry.",
+              "meta": "Core",
+              "covers": [
+                "consolidating related actions",
+                "avoiding overlapping tools",
+                "sensible defaults",
+                "affordances that prevent misuse"
+              ]
+            },
+            {
+              "id": "a-t-validation",
+              "title": "Argument validation and coercion",
+              "detail": "Validate every argument before executing, and return a correctable error rather than throwing. Models fix their own mistakes if you tell them precisely what was wrong.",
+              "meta": "Core",
+              "covers": [
+                "schema validation at the boundary",
+                "actionable error messages",
+                "type coercion rules",
+                "rejecting unsafe arguments"
+              ]
+            },
+            {
+              "id": "a-t-results",
+              "title": "Shaping tool results",
+              "detail": "Return the smallest useful representation. Raw API responses blow the context budget and bury the signal the model needs.",
+              "meta": "Core",
+              "covers": [
+                "field selection and truncation",
+                "pagination and cursors",
+                "consistent result formats",
+                "token cost per result"
+              ]
+            },
+            {
+              "id": "a-t-parallel",
+              "title": "Parallel and batched tool calls",
+              "detail": "Models can request several independent calls at once. Executing them concurrently is often the largest latency win available.",
+              "meta": "Depth",
+              "covers": [
+                "concurrent execution",
+                "ordering and dependencies",
+                "partial failure handling",
+                "result correlation"
+              ]
+            },
+            {
+              "id": "a-t-scale",
+              "title": "Too many tools",
+              "detail": "Past a few dozen tools, selection accuracy falls and the definitions eat the window. Namespacing, dynamic tool search and routing are the fixes.",
+              "meta": "Depth",
+              "covers": [
+                "tool selection degradation",
+                "dynamic tool retrieval",
+                "namespacing and grouping",
+                "per-phase tool sets"
+              ]
+            },
+            {
+              "id": "a-t-failure",
+              "title": "Tool failure handling",
+              "detail": "Timeouts, upstream errors and empty results are normal. Decide per tool whether the agent retries, tries an alternative, or reports and stops.",
+              "meta": "Core",
+              "covers": [
+                "retryable versus terminal errors",
+                "surfacing errors to the model",
+                "fallback tools",
+                "failure loops"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a-loop",
+          "title": "The agent loop",
+          "summary": "Where autonomy is actually implemented, and where it goes wrong.",
+          "items": [
+            {
+              "id": "a-l-anatomy",
+              "title": "Anatomy of an agent",
+              "detail": "Model, instructions, tools, memory and a loop with a stopping condition. Everything else is a variation on those five parts.",
+              "meta": "Core",
+              "href": "/learn/ai-engineering/01-what-is-an-ai-agent",
+              "covers": [
+                "the core loop",
+                "instructions and tool set",
+                "state between steps",
+                "stop conditions"
+              ]
+            },
+            {
+              "id": "a-l-workflow",
+              "title": "Workflows versus agents",
+              "detail": "If you can draw the steps in advance, write a workflow. Agents are for tasks where the path is genuinely unknown, and they cost far more to make reliable.",
+              "meta": "Core",
+              "covers": [
+                "deterministic pipelines first",
+                "prompt chaining and routing",
+                "when autonomy earns its cost",
+                "hybrid workflow with agentic steps"
+              ]
+            },
+            {
+              "id": "a-l-bounds",
+              "title": "Budgets and termination",
+              "detail": "Hard caps on steps, tokens, wall clock and money, plus detection of no-progress loops. An unbounded agent is a billing incident.",
+              "meta": "Core",
+              "covers": [
+                "step and token ceilings",
+                "wall-clock and spend caps",
+                "loop and repetition detection",
+                "graceful give-up messages"
+              ]
+            },
+            {
+              "id": "a-l-planning",
+              "title": "Planning and task decomposition",
+              "detail": "Explicit plans, todo lists and replanning after failure. Writing the plan down outside the model helps it survive compaction.",
+              "meta": "Core",
+              "covers": [
+                "upfront versus incremental planning",
+                "externalised todo state",
+                "replanning triggers",
+                "plan drift"
+              ]
+            },
+            {
+              "id": "a-l-recovery",
+              "title": "Error recovery and self-correction",
+              "detail": "The difference between a demo and a product is what happens on step seven when a tool returns garbage. Design the recovery path explicitly.",
+              "meta": "Core",
+              "covers": [
+                "retry with modification",
+                "backtracking",
+                "escalation paths",
+                "poisoned state detection"
+              ]
+            },
+            {
+              "id": "a-l-hitl",
+              "title": "Human in the loop",
+              "detail": "Approval gates before consequential actions, confidence-triggered escalation, and an interface for a person to steer mid-run rather than only after.",
+              "meta": "Core",
+              "covers": [
+                "approval gates on side effects",
+                "confidence-based escalation",
+                "mid-run steering",
+                "approval queues and batching"
+              ]
+            },
+            {
+              "id": "a-l-durable",
+              "title": "Durability, checkpointing and resumption",
+              "detail": "Long runs must survive a deploy, a crash and a rate limit. Durable execution engines exist because retrying a whole agent run is unacceptable.",
+              "meta": "Depth",
+              "covers": [
+                "checkpointed state",
+                "resume after failure",
+                "durable execution engines",
+                "exactly-once side effects"
+              ]
+            },
+            {
+              "id": "a-l-async",
+              "title": "Long-running and background agents",
+              "detail": "Agents that run for minutes or hours need a job model, progress reporting, cancellation and a way to hand results back later.",
+              "meta": "Depth",
+              "covers": [
+                "job lifecycle",
+                "progress streaming",
+                "cancellation semantics",
+                "result delivery and notification"
+              ]
+            },
+            {
+              "id": "a-l-determinism",
+              "title": "Keeping the deterministic parts deterministic",
+              "detail": "Anything that can be code should be code. Reserve the model for the genuinely ambiguous steps and your reliability goes up immediately.",
+              "meta": "Core",
+              "covers": [
+                "code over inference where possible",
+                "validation outside the model",
+                "hard rules as guards",
+                "shrinking the agentic surface"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a-multi",
+          "title": "Multi-agent systems",
+          "summary": "Sometimes genuinely better, often a distributed systems problem you did not need. Know both sides.",
+          "items": [
+            {
+              "id": "a-m-patterns",
+              "title": "Orchestration patterns",
+              "detail": "Sequential chains, parallel fan-out and fan-in, supervisor with workers, handoff routing, and evaluate-and-loop. Five shapes cover almost everything in production.",
+              "meta": "Core",
+              "covers": [
+                "sequential and parallel",
+                "supervisor and workers",
+                "handoff routing",
+                "evaluator loops"
+              ]
+            },
+            {
+              "id": "a-m-subagents",
+              "title": "Subagents and context isolation",
+              "detail": "Spawn a fresh window for a bounded subtask and return a short summary. The main reason multi-agent setups work when they work.",
+              "meta": "Depth",
+              "covers": [
+                "isolated windows",
+                "summary return contracts",
+                "parallel research fan-out",
+                "cost multiplication"
+              ]
+            },
+            {
+              "id": "a-m-state",
+              "title": "Shared state and communication",
+              "detail": "Message passing, shared scratchpads and a single source of truth for task state. Agents disagreeing about state is the root of most weird behaviour.",
+              "meta": "Depth",
+              "covers": [
+                "message passing versus shared store",
+                "blackboard patterns",
+                "state consistency",
+                "who owns the task"
+              ]
+            },
+            {
+              "id": "a-m-failures",
+              "title": "Multi-agent failure modes",
+              "detail": "Infinite handoffs, diffused responsibility, compounding error across hops and cost blowup. Every hop multiplies both latency and the chance of drift.",
+              "meta": "Core",
+              "covers": [
+                "handoff loops",
+                "error compounding",
+                "responsibility diffusion",
+                "latency and cost multipliers"
+              ]
+            },
+            {
+              "id": "a-m-when",
+              "title": "When a single agent is better",
+              "detail": "Most tasks. Reach for multiple agents when subtasks are genuinely parallel or need isolated context, not because it sounds more capable.",
+              "meta": "Core",
+              "covers": [
+                "parallelism as the real justification",
+                "context isolation as the other one",
+                "single-agent baselines",
+                "measuring the delta"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a-memory",
+          "title": "Agent memory",
+          "summary": "Everything the agent knows that is not in this turn's context, and the policies that decide what gets remembered.",
+          "items": [
+            {
+              "id": "a-me-types",
+              "title": "Memory types",
+              "detail": "Working memory in the window, episodic memory of what happened, semantic memory of facts, and procedural memory of how to do things. They need different storage and retrieval.",
+              "meta": "Core",
+              "href": "/learn/ai-engineering/05-what-is-agent-memory",
+              "covers": [
+                "working memory",
+                "episodic memory",
+                "semantic memory",
+                "procedural memory"
+              ]
+            },
+            {
+              "id": "a-me-write",
+              "title": "Write policies",
+              "detail": "Deciding what is worth storing at all. Storing everything gives you a slow, noisy index; storing nothing gives you an amnesiac.",
+              "meta": "Core",
+              "covers": [
+                "salience heuristics",
+                "explicit user-stated facts",
+                "extraction from transcripts",
+                "write amplification"
+              ]
+            },
+            {
+              "id": "a-me-read",
+              "title": "Retrieval and injection",
+              "detail": "Deciding what memory enters the prompt this turn, balancing recency against relevance and keeping the injected block small.",
+              "meta": "Core",
+              "covers": [
+                "recency versus relevance",
+                "budgeted injection",
+                "memory as a tool call",
+                "surfacing memory to the user"
+              ]
+            },
+            {
+              "id": "a-me-consolidate",
+              "title": "Consolidation and forgetting",
+              "detail": "Merging repeated observations into stable facts, expiring stale ones, and resolving contradictions. Without this, memory decays into a contradictory pile.",
+              "meta": "Depth",
+              "covers": [
+                "reflection and consolidation",
+                "conflict resolution",
+                "TTL and staleness",
+                "explicit deletion"
+              ]
+            },
+            {
+              "id": "a-me-temporal",
+              "title": "Temporal reasoning over memory",
+              "detail": "Knowing when something was true, not only that it was said. Pure similarity search is structurally bad at time-based questions.",
+              "meta": "Depth",
+              "covers": [
+                "valid time versus record time",
+                "ordering and recency queries",
+                "superseded facts",
+                "temporal graph structures"
+              ]
+            },
+            {
+              "id": "a-me-privacy",
+              "title": "Memory privacy and control",
+              "detail": "Users must be able to see, edit and delete what an agent remembers about them, and memory must not leak across tenants or sessions.",
+              "meta": "Core",
+              "covers": [
+                "user-visible memory",
+                "deletion and export",
+                "tenant isolation",
+                "consent for personalisation"
+              ]
+            },
+            {
+              "id": "a-me-eval",
+              "title": "Evaluating memory",
+              "detail": "Multi-session benchmarks for recall, contradiction and staleness. Memory quality is invisible until you measure it deliberately.",
+              "meta": "Depth",
+              "covers": [
+                "multi-session recall tests",
+                "contradiction detection",
+                "false memory rate",
+                "retrieval precision for memory"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a-env",
+          "title": "Protocols, environments and interfaces",
+          "summary": "How an agent reaches the outside world, and how the outside world reaches it.",
+          "items": [
+            {
+              "id": "a-en-mcp",
+              "title": "Model Context Protocol",
+              "detail": "The de facto standard for exposing tools, resources and prompts to a model over a client and server interface. Knowing its primitives and auth model is now table stakes.",
+              "meta": "Core",
+              "covers": [
+                "tools, resources, prompts",
+                "stdio and HTTP transports",
+                "server authorisation",
+                "writing and consuming servers"
+              ]
+            },
+            {
+              "id": "a-en-interop",
+              "title": "Agent-to-agent and interop protocols",
+              "detail": "A2A and its relatives standardise agents delegating to other agents across organisational boundaries. Useful to track, still consolidating.",
+              "meta": "Situational",
+              "covers": [
+                "agent cards and capability discovery",
+                "delegation semantics",
+                "cross-org trust",
+                "protocol landscape churn"
+              ]
+            },
+            {
+              "id": "a-en-sandbox",
+              "title": "Sandboxed code execution",
+              "detail": "Giving an agent a real interpreter inside an isolated environment, with a filesystem, no ambient credentials and controlled network egress.",
+              "meta": "Core",
+              "covers": [
+                "container and microVM isolation",
+                "egress control",
+                "resource and time limits",
+                "ephemeral filesystems"
+              ]
+            },
+            {
+              "id": "a-en-computer",
+              "title": "Computer use and browser agents",
+              "detail": "Driving a real UI through screenshots and synthetic input, or a browser through its accessibility tree. Slow, fragile, and sometimes the only integration available.",
+              "meta": "Situational",
+              "covers": [
+                "screenshot and action loops",
+                "accessibility tree navigation",
+                "flakiness and recovery",
+                "untrusted page content as injection"
+              ]
+            },
+            {
+              "id": "a-en-fs",
+              "title": "The filesystem as context",
+              "detail": "Agents that read and write files keep state outside the window and survive compaction. Repo conventions such as an agent instructions file are part of this.",
+              "meta": "Core",
+              "covers": [
+                "files as durable state",
+                "scratchpad directories",
+                "agent instruction files",
+                "artifacts over transcript"
+              ]
+            },
+            {
+              "id": "a-en-identity",
+              "title": "Agent identity and credentials",
+              "detail": "An agent acting for a user needs scoped, revocable, attributable credentials. Sharing a service account across all agent actions destroys your audit trail.",
+              "meta": "Core",
+              "covers": [
+                "per-agent identity",
+                "delegated user scopes",
+                "revocation",
+                "attribution in audit logs"
+              ]
+            },
+            {
+              "id": "a-en-scheduling",
+              "title": "Triggers and scheduling",
+              "detail": "Agents started by cron, webhooks or events rather than a chat message. This is where most real automation value ends up.",
+              "meta": "Depth",
+              "covers": [
+                "scheduled runs",
+                "event and webhook triggers",
+                "deduplication of triggers",
+                "unattended-run safety"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evals",
+      "title": "Part 6 - Evaluation",
+      "summary": "The skill that separates people who ship AI from people who demo it. You cannot improve a non-deterministic system you cannot measure, and almost nobody measures it well.",
+      "sections": [
+        {
+          "id": "e-found",
+          "title": "Foundations",
+          "summary": "Before any metric: what are you measuring, on what data, and against what definition of correct.",
+          "items": [
+            {
+              "id": "e-f-why",
+              "title": "Why evals are the core skill",
+              "detail": "With a non-deterministic component, evals replace the certainty that unit tests give normal software. Every other decision, from model choice to prompt change, routes through them.",
+              "meta": "Core",
+              "covers": [
+                "non-determinism and regression risk",
+                "evals as the decision instrument",
+                "vibes do not scale",
+                "eval-first development"
+              ]
+            },
+            {
+              "id": "e-f-erroranalysis",
+              "title": "Error analysis",
+              "detail": "Read a few hundred real failures, label them by cause, and count. This unglamorous exercise decides what to build next more reliably than any framework.",
+              "meta": "Core",
+              "covers": [
+                "open coding of failures",
+                "failure taxonomy",
+                "frequency over severity intuition",
+                "sampling real traffic"
+              ]
+            },
+            {
+              "id": "e-f-golden",
+              "title": "Building the golden dataset",
+              "detail": "A curated set of a few hundred real cases with agreed correct behaviour, grown from production failures rather than invented. This is the asset, the framework is not.",
+              "meta": "Core",
+              "covers": [
+                "mining traces for cases",
+                "expected behaviour annotation",
+                "stratification and coverage",
+                "keeping it fresh"
+              ]
+            },
+            {
+              "id": "e-f-criteria",
+              "title": "Defining correctness",
+              "detail": "Turn a fuzzy quality bar into specific, checkable criteria. If two people on the team score the same output differently, the criteria are not finished.",
+              "meta": "Core",
+              "covers": [
+                "task-specific rubrics",
+                "binary over Likert where possible",
+                "criteria decomposition",
+                "annotator agreement as a test"
+              ]
+            },
+            {
+              "id": "e-f-levels",
+              "title": "Unit, component and end-to-end evals",
+              "detail": "Evaluate the retriever, the extractor and the whole system separately. An end-to-end score alone tells you something broke, never what.",
+              "meta": "Core",
+              "covers": [
+                "component isolation",
+                "end-to-end scores",
+                "attributing regressions",
+                "eval pyramid"
+              ]
+            },
+            {
+              "id": "e-f-offon",
+              "title": "Offline versus online evaluation",
+              "detail": "Offline suites catch regressions before merge; online measurement catches what your dataset never contained. You need both and they disagree usefully.",
+              "meta": "Core",
+              "covers": [
+                "offline suites",
+                "online quality metrics",
+                "distribution shift between them",
+                "shadow traffic"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "e-methods",
+          "title": "Scoring methods",
+          "summary": "How a score gets produced, in rough order of how much you should trust it.",
+          "items": [
+            {
+              "id": "e-m-code",
+              "title": "Deterministic checks",
+              "detail": "Schema validity, regex, executable tests, tool-call correctness and constraint satisfaction. Cheap, exact, and always the first thing to reach for.",
+              "meta": "Core",
+              "covers": [
+                "schema and format assertions",
+                "executable verification",
+                "constraint checks",
+                "exact-match where valid"
+              ]
+            },
+            {
+              "id": "e-m-reference",
+              "title": "Reference-based metrics",
+              "detail": "Exact match, F1, BLEU, ROUGE and embedding similarity against a gold answer. Useful for extraction, poor for anything open-ended.",
+              "meta": "Depth",
+              "covers": [
+                "token overlap metrics",
+                "semantic similarity scoring",
+                "why BLEU fails on generation",
+                "multiple valid references"
+              ]
+            },
+            {
+              "id": "e-m-judge",
+              "title": "LLM as a judge",
+              "detail": "A model scores outputs against a rubric. The default method for open-ended tasks, and only as good as the rubric and the calibration behind it.",
+              "meta": "Core",
+              "covers": [
+                "rubric design",
+                "pointwise versus pairwise",
+                "requiring evidence in the verdict",
+                "judge model selection"
+              ]
+            },
+            {
+              "id": "e-m-calibration",
+              "title": "Judge calibration",
+              "detail": "Measure the judge against human labels and iterate until agreement is high enough to trust. An uncalibrated judge is a random number generator with good manners.",
+              "meta": "Core",
+              "covers": [
+                "agreement with human labels",
+                "target agreement thresholds",
+                "iterating the rubric",
+                "re-calibration over time"
+              ]
+            },
+            {
+              "id": "e-m-bias",
+              "title": "Judge biases",
+              "detail": "Position bias, verbosity bias, self-preference and overconfidence are all documented. Mitigate with randomised order, blinding and forced justification.",
+              "meta": "Core",
+              "covers": [
+                "position and verbosity bias",
+                "self-preference",
+                "order randomisation",
+                "tiered and escalating judges"
+              ]
+            },
+            {
+              "id": "e-m-human",
+              "title": "Human annotation",
+              "detail": "Guidelines, training, inter-annotator agreement and a resolution process. Human labels are the ground truth everything else is calibrated against, so treat the process seriously.",
+              "meta": "Core",
+              "covers": [
+                "annotation guidelines",
+                "inter-annotator agreement",
+                "adjudication",
+                "annotator fatigue and drift"
+              ]
+            },
+            {
+              "id": "e-m-stats",
+              "title": "Statistical rigour",
+              "detail": "Sample size, variance across runs, confidence intervals and pass@k versus pass^k. Most reported eval deltas are inside the noise.",
+              "meta": "Core",
+              "covers": [
+                "run-to-run variance",
+                "confidence intervals on scores",
+                "pass@k and pass^k",
+                "minimum detectable effect"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "e-system",
+          "title": "System-level evaluation",
+          "summary": "Scoring a pipeline or an agent, not a single completion.",
+          "items": [
+            {
+              "id": "e-s-rag",
+              "title": "RAG evaluation",
+              "detail": "Separate retrieval quality from generation quality, then measure faithfulness and answer relevance on top. A bad answer from good context is a different bug entirely.",
+              "meta": "Core",
+              "covers": [
+                "context precision and recall",
+                "faithfulness and groundedness",
+                "answer relevance",
+                "attributing failures to a stage"
+              ]
+            },
+            {
+              "id": "e-s-agent",
+              "title": "Agent trajectory evaluation",
+              "detail": "Score the path, not only the final answer: tool selection, argument correctness, step count, recovery behaviour and cost. Agents reach right answers wrongly all the time.",
+              "meta": "Core",
+              "covers": [
+                "tool selection accuracy",
+                "trajectory efficiency",
+                "recovery from injected failures",
+                "final state verification"
+              ]
+            },
+            {
+              "id": "e-s-multiturn",
+              "title": "Multi-turn and conversational evals",
+              "detail": "Simulated users, goal completion over a whole conversation, and consistency across turns. Single-turn evals miss most conversational failures.",
+              "meta": "Depth",
+              "covers": [
+                "user simulators",
+                "goal completion rate",
+                "cross-turn consistency",
+                "memory correctness over sessions"
+              ]
+            },
+            {
+              "id": "e-s-safety",
+              "title": "Safety and red-team evals",
+              "detail": "Adversarial suites for jailbreaks, injections, harmful content and data exfiltration, run as regression tests rather than one-off exercises.",
+              "meta": "Core",
+              "covers": [
+                "jailbreak suites",
+                "injection corpora",
+                "refusal and over-refusal balance",
+                "automated red teaming"
+              ]
+            },
+            {
+              "id": "e-s-nonfunctional",
+              "title": "Cost, latency and robustness as eval dimensions",
+              "detail": "Score every candidate on money and milliseconds alongside quality, plus stability under paraphrase and noise. Quality-only comparisons produce unaffordable winners.",
+              "meta": "Core",
+              "covers": [
+                "cost per task",
+                "latency distribution not mean",
+                "paraphrase robustness",
+                "graceful degradation under load"
+              ]
+            },
+            {
+              "id": "e-s-ci",
+              "title": "Evals in CI",
+              "detail": "A stratified subset on every pull request, the full suite nightly, and a score threshold that blocks a merge. This is what makes evals actually change behaviour.",
+              "meta": "Core",
+              "covers": [
+                "PR-time sampling",
+                "nightly full runs",
+                "regression gates",
+                "cost control for eval runs"
+              ]
+            },
+            {
+              "id": "e-s-online",
+              "title": "Online experimentation",
+              "detail": "Canary releases, shadow runs, A/B tests and guardrail metrics on live traffic. The final arbiter of whether the offline improvement was real.",
+              "meta": "Depth",
+              "covers": [
+                "shadow and canary deploys",
+                "A/B design for AI features",
+                "guardrail metrics",
+                "novelty effects"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "e-loop",
+          "title": "The feedback loop",
+          "summary": "Turning production into training and eval data. This is the compounding advantage.",
+          "items": [
+            {
+              "id": "e-l-feedback",
+              "title": "Capturing user feedback",
+              "detail": "Explicit ratings, and the implicit signals that are usually stronger: edits, retries, abandonment, copy actions and acceptance of a suggestion.",
+              "meta": "Core",
+              "covers": [
+                "explicit thumbs and comments",
+                "implicit acceptance signals",
+                "edit distance from the output",
+                "avoiding biased prompts for feedback"
+              ]
+            },
+            {
+              "id": "e-l-traces",
+              "title": "Trace mining and dataset curation",
+              "detail": "Promote interesting production traces into eval cases, clustering failures to find themes. Your golden set should grow every week from real traffic.",
+              "meta": "Core",
+              "covers": [
+                "promoting traces to cases",
+                "failure clustering",
+                "sampling strategy",
+                "PII scrubbing before storage"
+              ]
+            },
+            {
+              "id": "e-l-drift",
+              "title": "Drift and continuous monitoring",
+              "detail": "Input distributions move, providers update models, and judges drift from human expectations. Monitor all three or your evals quietly stop meaning anything.",
+              "meta": "Core",
+              "covers": [
+                "input distribution drift",
+                "silent provider model updates",
+                "judge drift",
+                "alerting on quality metrics"
+              ]
+            },
+            {
+              "id": "e-l-annotation",
+              "title": "Annotation tooling and labelling operations",
+              "detail": "A workflow where a domain expert can review, correct and label outputs quickly. Whoever owns the domain must be able to touch the data without an engineer.",
+              "meta": "Depth",
+              "covers": [
+                "review interfaces",
+                "expert-in-the-loop workflows",
+                "queue and priority management",
+                "labelling throughput"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Part 7 - Safety, security and governance",
+      "summary": "Instructions and data share one channel, and agents now hold real permissions. That combination is the defining security problem of this decade of software, and it is your job, not the model provider's.",
+      "sections": [
+        {
+          "id": "s-guard",
+          "title": "Guardrails",
+          "summary": "The deterministic checks around a non-deterministic component. Cheap, boring and the thing that actually holds.",
+          "items": [
+            {
+              "id": "s-g-input",
+              "title": "Input validation and screening",
+              "detail": "Length limits, language and topic checks, and classifiers for abusive or off-scope requests before you spend a token on them.",
+              "meta": "Core",
+              "href": "/learn/ai-engineering/04-safety-and-guardrails-in-ai-agents",
+              "covers": [
+                "size and rate bounds",
+                "topic and scope classifiers",
+                "language detection",
+                "cheap pre-filters"
+              ]
+            },
+            {
+              "id": "s-g-output",
+              "title": "Output validation",
+              "detail": "Schema conformance, forbidden content, link and citation checking, and blocking anything that fails before it reaches a user or a downstream system.",
+              "meta": "Core",
+              "covers": [
+                "schema and type checks",
+                "content policy filters",
+                "link and citation verification",
+                "fail-closed behaviour"
+              ]
+            },
+            {
+              "id": "s-g-moderation",
+              "title": "Content moderation",
+              "detail": "Provider moderation endpoints and your own classifiers, applied to both input and output, with a defined action per category.",
+              "meta": "Core",
+              "covers": [
+                "moderation categories",
+                "thresholds per category",
+                "action policy",
+                "false positive cost"
+              ]
+            },
+            {
+              "id": "s-g-pii",
+              "title": "PII detection and redaction",
+              "detail": "Detect and mask personal data before it leaves your boundary, and again before it is logged. Applies to prompts, tool results and traces alike.",
+              "meta": "Core",
+              "covers": [
+                "detection and entity types",
+                "reversible tokenization",
+                "redaction in logs and traces",
+                "residual risk in free text"
+              ]
+            },
+            {
+              "id": "s-g-grounding",
+              "title": "Grounding and hallucination checks",
+              "detail": "Verify claims against retrieved evidence before showing them, and prefer an honest refusal to a confident invention.",
+              "meta": "Core",
+              "covers": [
+                "claim to evidence matching",
+                "unsupported claim detection",
+                "abstention paths",
+                "confidence display"
+              ]
+            },
+            {
+              "id": "s-g-scope",
+              "title": "Scope and topic constraints",
+              "detail": "Keeping the system inside its intended job, so a support assistant does not give legal advice or write poetry about a competitor.",
+              "meta": "Core",
+              "covers": [
+                "allowed task boundaries",
+                "off-topic handling",
+                "brand and tone constraints",
+                "escalation to a human"
+              ]
+            },
+            {
+              "id": "s-g-fallback",
+              "title": "Refusals, fallbacks and degradation",
+              "detail": "What the product does when the model is down, over budget, or blocked by a guardrail. Designed fallbacks beat an error toast every time.",
+              "meta": "Core",
+              "covers": [
+                "provider outage fallback",
+                "degraded but useful modes",
+                "refusal messaging",
+                "handoff to a person"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s-sec",
+          "title": "Adversarial security",
+          "summary": "Assume every piece of text your system reads is trying to give it instructions, because eventually one will be.",
+          "items": [
+            {
+              "id": "s-s-injection",
+              "title": "Prompt injection",
+              "detail": "The top risk in the OWASP 2026 list, and structural: instructions and data share one channel with no parameterised-query equivalent. You mitigate it, you do not solve it.",
+              "meta": "Core",
+              "covers": [
+                "direct versus indirect injection",
+                "injection via retrieved documents",
+                "cross-modal injection in images and audio",
+                "no complete fix exists"
+              ]
+            },
+            {
+              "id": "s-s-exfil",
+              "title": "Data exfiltration channels",
+              "detail": "Rendered markdown images, outbound links, tool arguments and network calls can all carry data out. Every channel out of the system is an exfiltration path.",
+              "meta": "Core",
+              "covers": [
+                "image and link rendering tricks",
+                "URL parameter smuggling",
+                "egress allowlists",
+                "sanitising rendered output"
+              ]
+            },
+            {
+              "id": "s-s-agency",
+              "title": "Excessive agency",
+              "detail": "The fastest-rising risk of 2026. An agent with broad permissions turns a manipulation into a real-world action, so scope tools to the minimum that works.",
+              "meta": "Core",
+              "covers": [
+                "least-privilege tool sets",
+                "read versus write separation",
+                "approval for consequential actions",
+                "blast-radius limits"
+              ]
+            },
+            {
+              "id": "s-s-trust",
+              "title": "Trust boundaries and threat modelling",
+              "detail": "Draw where untrusted content enters, where privileges are held, and where the two meet. Most agent vulnerabilities are visible on that diagram.",
+              "meta": "Core",
+              "covers": [
+                "untrusted content sources",
+                "privilege boundaries",
+                "lethal trifecta of data, tools and egress",
+                "design review for agents"
+              ]
+            },
+            {
+              "id": "s-s-sandbox",
+              "title": "Isolation and egress control",
+              "detail": "Untrusted code and untrusted content both run inside a sandbox with no ambient credentials and an allowlisted network.",
+              "meta": "Core",
+              "covers": [
+                "container and microVM isolation",
+                "network allowlists",
+                "no ambient credentials",
+                "resource limits"
+              ]
+            },
+            {
+              "id": "s-s-jailbreak",
+              "title": "Jailbreaks and adversarial robustness",
+              "detail": "Roleplay framings, encodings, many-shot attacks and multilingual bypasses. Your guardrails must be tested against them, not assumed.",
+              "meta": "Core",
+              "covers": [
+                "known jailbreak families",
+                "encoding and obfuscation",
+                "many-shot attacks",
+                "defence in depth"
+              ]
+            },
+            {
+              "id": "s-s-supply",
+              "title": "Supply chain",
+              "detail": "Model weights, datasets, MCP servers, plugins and packages are all supply chain. A malicious MCP server is a fully trusted tool by default.",
+              "meta": "Core",
+              "covers": [
+                "model and dataset provenance",
+                "third-party MCP server review",
+                "dependency pinning",
+                "poisoned weights and data"
+              ]
+            },
+            {
+              "id": "s-s-tenancy",
+              "title": "Multi-tenancy and isolation",
+              "detail": "Separate contexts, caches, indexes and memory per tenant. Shared prompt caches and shared vector indexes are both quiet cross-tenant leaks.",
+              "meta": "Core",
+              "covers": [
+                "per-tenant indexes and memory",
+                "cache key isolation",
+                "log separation",
+                "cross-tenant test cases"
+              ]
+            },
+            {
+              "id": "s-s-secrets",
+              "title": "Secrets in prompts, logs and traces",
+              "detail": "Keys and tokens leak through system prompts, tool arguments and observability. Scrub at the boundary and assume traces will be read.",
+              "meta": "Core",
+              "covers": [
+                "never in system prompts",
+                "scrubbing before logging",
+                "trace access control",
+                "credential rotation on leak"
+              ]
+            },
+            {
+              "id": "s-s-redteam",
+              "title": "Red teaming and abuse testing",
+              "detail": "Scheduled adversarial testing by people trying to break it, plus automated attack generation folded into the eval suite.",
+              "meta": "Depth",
+              "covers": [
+                "manual red team exercises",
+                "automated attack generation",
+                "coverage across surfaces",
+                "findings into regression tests"
+              ]
+            },
+            {
+              "id": "s-s-owasp",
+              "title": "Working the standard frameworks",
+              "detail": "The OWASP GenAI Top 10 for LLM apps and the agentic companion list give you a shared vocabulary and a checklist your security team already recognises.",
+              "meta": "Core",
+              "covers": [
+                "OWASP LLM Top 10 2026",
+                "agentic application risks",
+                "MITRE ATLAS",
+                "mapping findings to controls"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s-gov",
+          "title": "Privacy, law and governance",
+          "summary": "Increasingly a hard requirement rather than a legal team problem, especially in the EU and in regulated industries.",
+          "items": [
+            {
+              "id": "s-gv-privacy",
+              "title": "Data handling and retention",
+              "detail": "What the provider does with your prompts, what training opt-out actually covers, retention windows and zero-retention options.",
+              "meta": "Core",
+              "covers": [
+                "training opt-out terms",
+                "retention windows",
+                "zero-retention endpoints",
+                "subprocessor agreements"
+              ]
+            },
+            {
+              "id": "s-gv-residency",
+              "title": "Residency and regional routing",
+              "detail": "Which region the inference happens in, and whether your contract or your law allows it. Often decides which model you may use at all.",
+              "meta": "Situational",
+              "covers": [
+                "regional endpoints",
+                "cross-border transfer rules",
+                "sovereign and on-premise deployment",
+                "provider region guarantees"
+              ]
+            },
+            {
+              "id": "s-gv-euaiact",
+              "title": "The EU AI Act",
+              "detail": "Risk tiers, prohibited practices, transparency duties and the technical documentation obligations that landed for general-purpose models in 2026.",
+              "meta": "Core",
+              "covers": [
+                "risk classification",
+                "prohibited practices",
+                "transparency and disclosure",
+                "Annex IV documentation"
+              ]
+            },
+            {
+              "id": "s-gv-frameworks",
+              "title": "Risk frameworks and certification",
+              "detail": "The NIST AI Risk Management Framework and ISO/IEC 42001 give you a structure enterprises will ask about in procurement.",
+              "meta": "Situational",
+              "covers": [
+                "NIST AI RMF govern, map, measure, manage",
+                "ISO/IEC 42001 management systems",
+                "internal AI policy",
+                "procurement questionnaires"
+              ]
+            },
+            {
+              "id": "s-gv-docs",
+              "title": "Model cards, system cards and documentation",
+              "detail": "Documented intended use, limitations, evaluation results and data provenance. Increasingly a compliance artifact rather than a courtesy.",
+              "meta": "Core",
+              "covers": [
+                "intended use and limits",
+                "evaluation evidence",
+                "data provenance",
+                "change history"
+              ]
+            },
+            {
+              "id": "s-gv-audit",
+              "title": "Audit trails and traceability",
+              "detail": "Being able to reconstruct why the system did a specific thing on a specific day, including prompt version, model version and retrieved context.",
+              "meta": "Core",
+              "covers": [
+                "immutable decision logs",
+                "version pinning in logs",
+                "retention for audit",
+                "reconstructing a past run"
+              ]
+            },
+            {
+              "id": "s-gv-ip",
+              "title": "Copyright, licensing and provenance",
+              "detail": "Training data claims, output ownership, model licence terms, and content provenance standards for generated media.",
+              "meta": "Core",
+              "covers": [
+                "model licence restrictions",
+                "output ownership and indemnity",
+                "watermarking and C2PA",
+                "third-party content in outputs"
+              ]
+            },
+            {
+              "id": "s-gv-fairness",
+              "title": "Bias, fairness and accessibility",
+              "detail": "Measuring disparate behaviour across groups, and making AI surfaces usable with a screen reader and keyboard. Both are testable, so test them.",
+              "meta": "Core",
+              "covers": [
+                "subgroup performance measurement",
+                "representational harms",
+                "accessible AI interfaces",
+                "documented mitigations"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "title": "Part 8 - Running it in production",
+      "summary": "Serving, architecture, cost and observability. This is where an AI feature stops being a project and becomes something with a pager attached to it.",
+      "sections": [
+        {
+          "id": "o-serve",
+          "title": "Inference and serving",
+          "summary": "Whether you call an API or run the GPUs yourself, the same physics decides your latency and your bill.",
+          "items": [
+            {
+              "id": "o-sv-buy",
+              "title": "Hosted API versus self-hosting",
+              "detail": "Cost curves, latency, privacy, control and operational burden. Self-hosting pays off at sustained high volume or hard data constraints, and rarely before.",
+              "meta": "Core",
+              "covers": [
+                "break-even volume",
+                "data and residency drivers",
+                "operational cost of GPUs",
+                "hybrid routing"
+              ]
+            },
+            {
+              "id": "o-sv-metrics",
+              "title": "Inference performance metrics",
+              "detail": "Time to first token, inter-token latency, total generation time and throughput. Streaming makes TTFT the number users actually feel.",
+              "meta": "Core",
+              "covers": [
+                "TTFT and TPOT",
+                "throughput versus latency",
+                "p50 against p99",
+                "concurrency effects"
+              ]
+            },
+            {
+              "id": "o-sv-engines",
+              "title": "Serving engines",
+              "detail": "vLLM, SGLang, TensorRT-LLM and friends implement continuous batching, paged attention and prefix caching. Knowing what they do explains the numbers they produce.",
+              "meta": "Depth",
+              "covers": [
+                "continuous batching",
+                "paged attention",
+                "prefix and radix caching",
+                "engine selection"
+              ]
+            },
+            {
+              "id": "o-sv-phases",
+              "title": "Prefill and decode",
+              "detail": "Prefill is compute-bound and parallel, decode is memory-bandwidth-bound and sequential. Chunked prefill and disaggregated serving both come from this asymmetry.",
+              "meta": "Depth",
+              "covers": [
+                "compute versus bandwidth bound",
+                "chunked prefill",
+                "prefill and decode disaggregation",
+                "batch composition effects"
+              ]
+            },
+            {
+              "id": "o-sv-quant",
+              "title": "Quantization for serving",
+              "detail": "FP8, INT8, AWQ, GPTQ and quantization-aware training trade a little quality for large memory and throughput gains. Always re-run your evals afterwards.",
+              "meta": "Depth",
+              "covers": [
+                "weight versus activation quantization",
+                "AWQ and GPTQ",
+                "FP8 and INT8 on modern GPUs",
+                "KV cache quantization"
+              ]
+            },
+            {
+              "id": "o-sv-hardware",
+              "title": "GPU selection and memory math",
+              "detail": "Working out whether a model plus its KV cache fits, and what batch size that leaves. Memory bandwidth, not raw FLOPs, usually sets your token rate.",
+              "meta": "Depth",
+              "covers": [
+                "VRAM budget arithmetic",
+                "bandwidth as the limiter",
+                "GPU generations and interconnect",
+                "multi-GPU sharding"
+              ]
+            },
+            {
+              "id": "o-sv-scaling",
+              "title": "Autoscaling and capacity planning",
+              "detail": "Cold starts measured in minutes, spiky demand and expensive idle capacity. Queueing and admission control usually beat scaling out.",
+              "meta": "Depth",
+              "covers": [
+                "cold start mitigation",
+                "queue depth as a scaling signal",
+                "spot and preemptible capacity",
+                "provisioned throughput"
+              ]
+            },
+            {
+              "id": "o-sv-lora",
+              "title": "Serving many fine-tunes",
+              "detail": "Multi-LoRA serving loads adapters on top of one base model, making per-customer variants affordable.",
+              "meta": "Situational",
+              "covers": [
+                "adapter hot-swapping",
+                "shared base weights",
+                "per-tenant adapters",
+                "routing to the right adapter"
+              ]
+            },
+            {
+              "id": "o-sv-edge",
+              "title": "On-device and edge inference",
+              "detail": "Small models running locally through llama.cpp, ONNX Runtime or WebGPU for privacy, offline use and zero marginal cost.",
+              "meta": "Situational",
+              "covers": [
+                "llama.cpp and GGUF",
+                "WebGPU and in-browser inference",
+                "mobile NPUs",
+                "memory bandwidth limits on device"
+              ]
+            },
+            {
+              "id": "o-sv-batch",
+              "title": "Batch and offline inference",
+              "detail": "Provider batch endpoints and offline jobs at a large discount when latency does not matter. Frequently the correct answer for enrichment and backfills.",
+              "meta": "Core",
+              "covers": [
+                "batch API discounts",
+                "offline enrichment jobs",
+                "throughput-oriented pipelines",
+                "scheduling around rate limits"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "o-arch",
+          "title": "Application architecture",
+          "summary": "The shape of the system around the model.",
+          "items": [
+            {
+              "id": "o-ar-gateway",
+              "title": "A model gateway",
+              "detail": "One internal boundary for every model call, owning keys, retries, routing, caching, logging, budgets and provider abstraction. Build or buy it early.",
+              "meta": "Core",
+              "covers": [
+                "single call boundary",
+                "key and quota management",
+                "provider abstraction",
+                "central logging and budgets"
+              ]
+            },
+            {
+              "id": "o-ar-failover",
+              "title": "Multi-provider failover",
+              "detail": "Providers have outages and rate limits. A second model behind the same interface, with its own evaluated prompt, is cheap insurance.",
+              "meta": "Core",
+              "covers": [
+                "health checks and failover",
+                "prompt portability across providers",
+                "degraded-quality fallback",
+                "regional failover"
+              ]
+            },
+            {
+              "id": "o-ar-routing",
+              "title": "Model routing and cascades",
+              "detail": "Send easy requests to a small model and escalate only when needed, verified by a confidence signal or a checker. The most reliable cost lever there is.",
+              "meta": "Core",
+              "covers": [
+                "difficulty classification",
+                "cascade with escalation",
+                "per-step model choice",
+                "measuring quality loss"
+              ]
+            },
+            {
+              "id": "o-ar-cache",
+              "title": "Response and semantic caching",
+              "detail": "Exact-match caching for repeated requests, semantic caching for near-duplicates. Semantic caching needs a similarity threshold you have actually validated.",
+              "meta": "Core",
+              "covers": [
+                "exact response cache",
+                "semantic similarity cache",
+                "threshold tuning and false hits",
+                "per-tenant cache isolation"
+              ]
+            },
+            {
+              "id": "o-ar-async",
+              "title": "Synchronous, streaming and asynchronous shapes",
+              "detail": "Three distinct architectures for sub-second answers, streamed answers and multi-minute agent runs. Picking the wrong one is expensive to undo.",
+              "meta": "Core",
+              "covers": [
+                "request-response",
+                "streamed responses end to end",
+                "job plus polling or push",
+                "choosing by latency budget"
+              ]
+            },
+            {
+              "id": "o-ar-versioning",
+              "title": "Versioning everything",
+              "detail": "Model, prompt, tool schema, index and embedding version all pinned and logged together. Without this you cannot explain last Tuesday.",
+              "meta": "Core",
+              "covers": [
+                "pinned model versions",
+                "prompt and schema versions",
+                "index and embedding versions",
+                "recording versions per request"
+              ]
+            },
+            {
+              "id": "o-ar-rollout",
+              "title": "Rollout and rollback",
+              "detail": "Feature flags, percentage rollouts, canaries and a one-step path back. AI changes need this more than normal releases because the blast radius is qualitative.",
+              "meta": "Core",
+              "covers": [
+                "feature flags for prompts and models",
+                "percentage rollouts",
+                "canary metrics",
+                "instant rollback"
+              ]
+            },
+            {
+              "id": "o-ar-migration",
+              "title": "Model deprecation and migration",
+              "detail": "Providers retire models on their schedule. Have a rehearsed migration path: re-evaluate, re-tune prompts, dual-run, then switch.",
+              "meta": "Core",
+              "covers": [
+                "deprecation timelines",
+                "re-running the eval suite",
+                "dual-running and comparison",
+                "silent update detection"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "o-cost",
+          "title": "Cost engineering",
+          "summary": "AI features have a variable cost per use, which most software engineers have never had to design around.",
+          "items": [
+            {
+              "id": "o-c-unit",
+              "title": "Unit economics",
+              "detail": "Cost per request, per task, per user and per tenant, tracked as a first-class metric. If you cannot state your cost per resolved ticket, you do not control it.",
+              "meta": "Core",
+              "covers": [
+                "cost per task not per token",
+                "input versus output pricing",
+                "attribution by tenant and feature",
+                "margin modelling"
+              ]
+            },
+            {
+              "id": "o-c-levers",
+              "title": "The cost levers",
+              "detail": "Prompt caching, batch endpoints, smaller models, shorter contexts, fewer agent steps and caching results. Apply in that order, measuring quality each time.",
+              "meta": "Core",
+              "covers": [
+                "cache hit rate",
+                "context trimming",
+                "output length control",
+                "step count reduction"
+              ]
+            },
+            {
+              "id": "o-c-budgets",
+              "title": "Budgets and spend controls",
+              "detail": "Hard per-request, per-user and per-tenant ceilings enforced in the gateway, with alerts before you find out from the invoice.",
+              "meta": "Core",
+              "covers": [
+                "per-run spend caps",
+                "tenant budgets",
+                "anomaly alerts on spend",
+                "abuse and runaway detection"
+              ]
+            },
+            {
+              "id": "o-c-gpu",
+              "title": "GPU cost management",
+              "detail": "Utilisation, right-sizing, spot capacity and reserved commitments when you self-host. Idle GPUs are the largest single waste in most AI budgets.",
+              "meta": "Situational",
+              "covers": [
+                "utilisation measurement",
+                "right-sizing instances",
+                "spot and preemptible strategy",
+                "commitment versus on-demand"
+              ]
+            },
+            {
+              "id": "o-c-tradeoff",
+              "title": "The quality, cost, latency triangle",
+              "detail": "Every architectural choice trades among the three. Being able to state the exchange rate for your product is a senior-level skill.",
+              "meta": "Core",
+              "covers": [
+                "explicit tradeoff framing",
+                "acceptable quality floors",
+                "latency budgets per surface",
+                "communicating tradeoffs to product"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "o-obs",
+          "title": "Observability and operations",
+          "summary": "You cannot fix what you cannot see, and an AI system fails in ways your existing dashboards do not show.",
+          "items": [
+            {
+              "id": "o-ob-tracing",
+              "title": "Tracing LLM and agent calls",
+              "detail": "A span per model call, tool call and retrieval, nested into one trace per request, following the OpenTelemetry GenAI semantic conventions so it is vendor-neutral.",
+              "meta": "Core",
+              "covers": [
+                "OTel GenAI conventions",
+                "span per LLM, tool and retrieval",
+                "trace and session correlation",
+                "auto-instrumentation"
+              ]
+            },
+            {
+              "id": "o-ob-payloads",
+              "title": "Logging prompts and completions",
+              "detail": "Full inputs and outputs are the only way to debug, and also the most sensitive data you hold. Sample, scrub and restrict access deliberately.",
+              "meta": "Core",
+              "covers": [
+                "sampling strategy",
+                "PII scrubbing",
+                "access control on traces",
+                "retention policy"
+              ]
+            },
+            {
+              "id": "o-ob-metrics",
+              "title": "The metrics that matter",
+              "detail": "Token usage, cost, TTFT and total latency, error and refusal rates, tool success rate, cache hit rate and quality scores from online judges.",
+              "meta": "Core",
+              "covers": [
+                "token and cost per request",
+                "latency percentiles",
+                "tool and retrieval success rates",
+                "online quality sampling"
+              ]
+            },
+            {
+              "id": "o-ob-alerting",
+              "title": "Alerting on quality",
+              "detail": "Classic alerts catch outages, not a model that got worse. Alert on refusal rate, judge scores, output length distribution and user-feedback trends.",
+              "meta": "Core",
+              "covers": [
+                "quality regression alerts",
+                "distribution shift alerts",
+                "cost spike alerts",
+                "silent failure detection"
+              ]
+            },
+            {
+              "id": "o-ob-debug",
+              "title": "Debugging non-deterministic failures",
+              "detail": "Reproduce from the recorded trace, not by re-running and hoping. Trace replay and side-by-side comparison are the core tools.",
+              "meta": "Core",
+              "covers": [
+                "trace-based reproduction",
+                "replaying with a changed prompt",
+                "diffing runs",
+                "isolating the failing step"
+              ]
+            },
+            {
+              "id": "o-ob-incident",
+              "title": "Incident response for AI systems",
+              "detail": "Runbooks for provider outages, quality regressions, cost runaways and harmful output incidents, including who can turn the feature off and how fast.",
+              "meta": "Core",
+              "covers": [
+                "kill switches",
+                "provider outage runbooks",
+                "harmful output response",
+                "postmortems for quality incidents"
+              ]
+            },
+            {
+              "id": "o-ob-slo",
+              "title": "SLOs for probabilistic systems",
+              "detail": "Availability and latency SLOs still apply; quality needs a stated acceptable failure rate instead of a promise of correctness.",
+              "meta": "Depth",
+              "covers": [
+                "quality as a rate not a guarantee",
+                "error budgets",
+                "user-visible failure definitions",
+                "SLOs product will accept"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "customizing",
+      "title": "Part 9 - Customising models",
+      "summary": "Fine-tuning is the last thing to try and the first thing everyone asks about. Know enough to say no with reasons, and enough to do it properly when the answer is yes.",
+      "sections": [
+        {
+          "id": "t-decide",
+          "title": "Deciding whether to train",
+          "summary": "The decision is usually the whole skill.",
+          "items": [
+            {
+              "id": "t-d-ladder",
+              "title": "The customisation ladder",
+              "detail": "Prompting, then tools, then retrieval, then fine-tuning, then training. Climb only when the rung below is genuinely exhausted and measured.",
+              "meta": "Core",
+              "covers": [
+                "prompt and context first",
+                "retrieval for knowledge",
+                "fine-tuning for behaviour",
+                "cost of each rung"
+              ]
+            },
+            {
+              "id": "t-d-when",
+              "title": "What fine-tuning actually buys",
+              "detail": "Format, tone, latency and cost from a smaller model, and narrow task accuracy. It is a poor way to add knowledge and a good way to add behaviour.",
+              "meta": "Core",
+              "covers": [
+                "behaviour over knowledge",
+                "shrinking to a cheaper model",
+                "consistent output formats",
+                "domain style and vocabulary"
+              ]
+            },
+            {
+              "id": "t-d-cost",
+              "title": "The total cost of a fine-tune",
+              "detail": "Data collection, training, evaluation, serving, and re-doing all of it when the base model is superseded. The training run is the cheapest part.",
+              "meta": "Core",
+              "covers": [
+                "data creation cost",
+                "maintenance across base versions",
+                "serving complexity",
+                "team capacity"
+              ]
+            },
+            {
+              "id": "t-d-baseline",
+              "title": "Baselines before training",
+              "detail": "You need an eval suite and a strong prompted baseline before a fine-tune means anything. Otherwise you cannot tell whether it helped.",
+              "meta": "Core",
+              "covers": [
+                "prompted baseline",
+                "eval suite in place first",
+                "target metric and threshold",
+                "honest comparison"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t-data",
+          "title": "Training data",
+          "summary": "The part that decides whether the run was worth it.",
+          "items": [
+            {
+              "id": "t-da-design",
+              "title": "Dataset design",
+              "detail": "Coverage of the real input distribution, correct formatting, and enough hard cases. A few thousand excellent examples beat a hundred thousand mediocre ones.",
+              "meta": "Core",
+              "covers": [
+                "distribution coverage",
+                "hard and edge cases",
+                "consistent formatting",
+                "size versus quality"
+              ]
+            },
+            {
+              "id": "t-da-synthetic",
+              "title": "Synthetic data generation",
+              "detail": "Generate with a stronger model, filter with a judge, iterate. The default scaling primitive in 2026, and only as good as the filter you put after it.",
+              "meta": "Depth",
+              "covers": [
+                "teacher generation pipelines",
+                "judge-based filtering",
+                "diversity and mode collapse",
+                "licence terms on teacher outputs"
+              ]
+            },
+            {
+              "id": "t-da-clean",
+              "title": "Cleaning, deduplication and filtering",
+              "detail": "Exact and near-duplicate removal, quality scoring and decontamination against your eval set. Duplicates in training are memorisation waiting to happen.",
+              "meta": "Core",
+              "covers": [
+                "MinHash and semantic dedup",
+                "quality scoring",
+                "eval decontamination",
+                "toxicity and PII filtering"
+              ]
+            },
+            {
+              "id": "t-da-prefs",
+              "title": "Preference and reward data",
+              "detail": "Pairwise comparisons for DPO, or a programmatic verifier for RLVR. The reward definition is the whole design, and it is where reward hacking begins.",
+              "meta": "Depth",
+              "covers": [
+                "pairwise preference collection",
+                "verifier design",
+                "reward hacking",
+                "label noise in preferences"
+              ]
+            },
+            {
+              "id": "t-da-legal",
+              "title": "Rights, consent and provenance",
+              "detail": "Whether you may train on this data, from customers or from a provider's outputs, and being able to prove where every example came from.",
+              "meta": "Core",
+              "covers": [
+                "customer data consent",
+                "provider terms on outputs",
+                "provenance records",
+                "deletion requests after training"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t-methods",
+          "title": "Post-training methods",
+          "summary": "What each technique does and when it is the right one.",
+          "items": [
+            {
+              "id": "t-m-sft",
+              "title": "Supervised fine-tuning",
+              "detail": "The workhorse: input and output pairs, standard loss. Start here and stop here unless you have a clear reason to go further.",
+              "meta": "Core",
+              "covers": [
+                "dataset formatting",
+                "masking the prompt tokens",
+                "epochs and early stopping",
+                "overfitting symptoms"
+              ]
+            },
+            {
+              "id": "t-m-peft",
+              "title": "LoRA, QLoRA and parameter-efficient tuning",
+              "detail": "Train a small number of adapter parameters instead of all of them, at a fraction of the memory. The default approach for almost everyone.",
+              "meta": "Core",
+              "covers": [
+                "rank and alpha choices",
+                "target modules",
+                "QLoRA and quantized base weights",
+                "adapter merging"
+              ]
+            },
+            {
+              "id": "t-m-full",
+              "title": "Full fine-tuning and continued pretraining",
+              "detail": "Updating all weights, or continuing pretraining on domain text. Reserved for large behaviour shifts or genuinely unfamiliar domains, and it can erase general ability.",
+              "meta": "Situational",
+              "covers": [
+                "when adapters are not enough",
+                "domain-adaptive pretraining",
+                "catastrophic forgetting",
+                "replay of general data"
+              ]
+            },
+            {
+              "id": "t-m-dpo",
+              "title": "Preference optimisation",
+              "detail": "DPO, ORPO and relatives train directly on chosen versus rejected pairs, without a separate reward model. The usual second step after SFT.",
+              "meta": "Depth",
+              "covers": [
+                "chosen and rejected pairs",
+                "DPO, ORPO, KTO",
+                "beta and reference model",
+                "when preferences beat more SFT"
+              ]
+            },
+            {
+              "id": "t-m-rl",
+              "title": "Reinforcement learning with verifiable rewards",
+              "detail": "GRPO and friends where a program can check the answer: math, code, structured extraction, tool-call correctness. Powerful, fiddly and expensive.",
+              "meta": "Depth",
+              "covers": [
+                "GRPO mechanics",
+                "verifier and environment design",
+                "reward shaping and hacking",
+                "compute requirements"
+              ]
+            },
+            {
+              "id": "t-m-distill",
+              "title": "Distilling into a small model",
+              "detail": "Use your best pipeline to generate data, train a small model to match, and serve it for a fraction of the cost and latency.",
+              "meta": "Depth",
+              "covers": [
+                "teacher trace collection",
+                "student sizing",
+                "quality gap measurement",
+                "cost and latency payoff"
+              ]
+            },
+            {
+              "id": "t-m-eval",
+              "title": "Evaluating a fine-tune",
+              "detail": "Test task gains and general-capability regressions, on held-out data that never touched training. A model that got better at one thing usually got worse at another.",
+              "meta": "Core",
+              "covers": [
+                "held-out task evaluation",
+                "general capability regression",
+                "safety regression checks",
+                "comparison against the prompted baseline"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t-infra",
+          "title": "Training infrastructure",
+          "summary": "Needed only if you actually train, and unavoidable once you do.",
+          "items": [
+            {
+              "id": "t-i-memory",
+              "title": "GPU memory and training math",
+              "detail": "Weights, gradients, optimiser state and activations, and the tricks that shrink each. Knowing this arithmetic tells you what fits before you rent anything.",
+              "meta": "Depth",
+              "covers": [
+                "optimiser state memory",
+                "gradient checkpointing",
+                "mixed precision and bf16",
+                "batch size and accumulation"
+              ]
+            },
+            {
+              "id": "t-i-distributed",
+              "title": "Distributed training",
+              "detail": "Data parallel, FSDP and ZeRO sharding, and tensor or pipeline parallelism for models that do not fit on one device.",
+              "meta": "Depth",
+              "covers": [
+                "DDP and FSDP",
+                "ZeRO stages",
+                "tensor and pipeline parallelism",
+                "interconnect bottlenecks"
+              ]
+            },
+            {
+              "id": "t-i-tracking",
+              "title": "Experiment tracking and reproducibility",
+              "detail": "Config, seed, data version and metrics recorded per run, so a result can be reproduced and compared months later.",
+              "meta": "Core",
+              "covers": [
+                "run configs and seeds",
+                "dataset versioning",
+                "metric logging",
+                "comparing runs"
+              ]
+            },
+            {
+              "id": "t-i-registry",
+              "title": "Checkpoints and a model registry",
+              "detail": "Versioned artifacts with lineage, evaluation results attached, and a promotion path from experiment to production.",
+              "meta": "Core",
+              "covers": [
+                "checkpoint storage and retention",
+                "lineage to data and code",
+                "eval results as promotion gates",
+                "rollback to a prior model"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multimodal",
+      "title": "Part 10 - Beyond text",
+      "summary": "Text-only was a phase. Most 2026 products touch documents, images, speech or video somewhere, and each modality brings its own engineering.",
+      "sections": [
+        {
+          "id": "x-vision",
+          "title": "Vision and documents",
+          "summary": "The modality with the most immediate business value, because every company is drowning in PDFs.",
+          "items": [
+            {
+              "id": "x-v-vlm",
+              "title": "Vision language models",
+              "detail": "Passing images alongside text, and what the model can and cannot see. Resolution, tiling and image token cost decide both quality and price.",
+              "meta": "Core",
+              "covers": [
+                "image token cost and resolution",
+                "tiling and detail settings",
+                "multi-image prompts",
+                "grounding and bounding boxes"
+              ]
+            },
+            {
+              "id": "x-v-docs",
+              "title": "Document understanding",
+              "detail": "Extracting structured data from invoices, contracts, forms and reports, with layout and tables preserved and every field traceable to a location.",
+              "meta": "Core",
+              "covers": [
+                "layout-aware extraction",
+                "table and form parsing",
+                "field-level provenance",
+                "confidence and human review"
+              ]
+            },
+            {
+              "id": "x-v-ocr",
+              "title": "OCR pipelines",
+              "detail": "Classic OCR versus vision models, and when each wins. VLMs handle messy layouts better; OCR engines are cheaper and more predictable at volume.",
+              "meta": "Situational",
+              "covers": [
+                "engine versus VLM tradeoffs",
+                "preprocessing and deskewing",
+                "multilingual and handwriting",
+                "accuracy measurement"
+              ]
+            },
+            {
+              "id": "x-v-imagegen",
+              "title": "Image generation and editing",
+              "detail": "Text to image, inpainting, style and structural control, and reference-conditioned editing. Prompting here is a different craft from text prompting.",
+              "meta": "Situational",
+              "covers": [
+                "guidance and sampling steps",
+                "inpainting and masks",
+                "structural conditioning",
+                "consistency across a set"
+              ]
+            },
+            {
+              "id": "x-v-video",
+              "title": "Video understanding and generation",
+              "detail": "Frame sampling, temporal reasoning and the very real token cost of video context, plus generation models that now produce usable short clips.",
+              "meta": "Situational",
+              "covers": [
+                "frame sampling strategy",
+                "temporal question answering",
+                "token cost of long video",
+                "generation quality limits"
+              ]
+            },
+            {
+              "id": "x-v-safety",
+              "title": "Visual content safety",
+              "detail": "Images can carry injected instructions, and generated images carry likeness, brand and provenance risk. Both directions need checks.",
+              "meta": "Core",
+              "covers": [
+                "text-in-image injection",
+                "likeness and brand risk",
+                "provenance metadata",
+                "moderation on generated media"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "x-audio",
+          "title": "Speech and realtime voice",
+          "summary": "The modality where latency engineering dominates everything else.",
+          "items": [
+            {
+              "id": "x-a-asr",
+              "title": "Speech recognition",
+              "detail": "Batch and streaming transcription, diarisation, timestamps and domain vocabulary. Accuracy varies enormously by accent, noise and jargon.",
+              "meta": "Core",
+              "covers": [
+                "streaming versus batch ASR",
+                "speaker diarisation",
+                "word timestamps",
+                "custom vocabulary and WER measurement"
+              ]
+            },
+            {
+              "id": "x-a-tts",
+              "title": "Speech synthesis",
+              "detail": "Voice selection, prosody control, streaming synthesis for low latency, and the consent question that voice cloning always raises.",
+              "meta": "Core",
+              "covers": [
+                "streaming TTS",
+                "prosody and SSML control",
+                "voice cloning consent",
+                "cost per minute"
+              ]
+            },
+            {
+              "id": "x-a-realtime",
+              "title": "Realtime voice agents",
+              "detail": "The pipeline is either cascaded (ASR, model, TTS) or speech-to-speech. Either way the whole design is a latency budget under about 800 milliseconds.",
+              "meta": "Depth",
+              "covers": [
+                "cascaded versus speech-to-speech",
+                "end-to-end latency budget",
+                "streaming at every stage",
+                "tool calls mid-conversation"
+              ]
+            },
+            {
+              "id": "x-a-turntaking",
+              "title": "Turn-taking and interruption",
+              "detail": "Voice activity detection, endpointing, barge-in and backchannels. Getting turn-taking wrong makes an otherwise good agent feel broken.",
+              "meta": "Depth",
+              "covers": [
+                "voice activity detection",
+                "endpointing and silence thresholds",
+                "barge-in handling",
+                "filler and thinking sounds"
+              ]
+            },
+            {
+              "id": "x-a-telephony",
+              "title": "Telephony and audio plumbing",
+              "detail": "SIP and WebRTC, codecs, jitter buffers and echo cancellation. Unavoidable if the agent answers a phone.",
+              "meta": "Situational",
+              "covers": [
+                "WebRTC and SIP integration",
+                "codecs and sample rates",
+                "jitter and packet loss",
+                "call recording and consent"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "x-other",
+          "title": "Other modalities and specialised models",
+          "summary": "Worth knowing exist, so you recognise the right tool when the problem shows up.",
+          "items": [
+            {
+              "id": "x-o-crossmodal",
+              "title": "Cross-modal retrieval",
+              "detail": "Searching images with text, audio with text, or documents by their visual layout. A shared embedding space makes it one problem instead of three.",
+              "meta": "Situational",
+              "covers": [
+                "shared embedding spaces",
+                "text-to-image search",
+                "visual document retrieval",
+                "modality gap effects"
+              ]
+            },
+            {
+              "id": "x-o-code",
+              "title": "Code models and repository context",
+              "detail": "Models specialised for code, repo-scale context strategies, and the agentic coding tools that now write a meaningful share of software.",
+              "meta": "Core",
+              "covers": [
+                "repo-scale context assembly",
+                "fill-in-the-middle",
+                "test-driven agent loops",
+                "review of generated code"
+              ]
+            },
+            {
+              "id": "x-o-timeseries",
+              "title": "Time series and tabular foundation models",
+              "detail": "Pretrained forecasters and tabular models that need no per-dataset training. Often beaten by gradient boosting, worth checking anyway.",
+              "meta": "Situational",
+              "covers": [
+                "zero-shot forecasting",
+                "tabular foundation models",
+                "comparison against GBDT baselines",
+                "covariate handling"
+              ]
+            },
+            {
+              "id": "x-o-scientific",
+              "title": "Scientific and domain models",
+              "detail": "Protein, molecule, geospatial and other domain foundation models. Relevant when your product is in that domain, and the engineering around them is the same.",
+              "meta": "Situational",
+              "covers": [
+                "domain foundation models",
+                "specialised tokenisation",
+                "domain evaluation",
+                "expert-in-the-loop requirements"
+              ]
+            },
+            {
+              "id": "x-o-embodied",
+              "title": "Action and embodied models",
+              "detail": "Vision-language-action models for robotics and UI control, where a wrong output moves something physical. Safety constraints stop being abstract.",
+              "meta": "Situational",
+              "covers": [
+                "vision-language-action models",
+                "simulation before deployment",
+                "hard safety interlocks",
+                "latency in a control loop"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Part 11 - Product sense and working method",
+      "summary": "The part nobody puts on a roadmap and everybody notices the absence of. Two engineers with identical technical knowledge produce very different systems, and this is why.",
+      "sections": [
+        {
+          "id": "w-product",
+          "title": "Building AI products",
+          "summary": "Designing for a component that is confidently wrong some of the time.",
+          "items": [
+            {
+              "id": "w-p-fit",
+              "title": "Deciding where AI belongs",
+              "detail": "Good fits tolerate imperfection, have verifiable output, or save time on something tedious. Bad fits need guaranteed correctness and have no review step.",
+              "meta": "Core",
+              "covers": [
+                "error tolerance of the task",
+                "verifiability by the user",
+                "value of the time saved",
+                "tasks to refuse outright"
+              ]
+            },
+            {
+              "id": "w-p-uncertainty",
+              "title": "Designing for uncertainty",
+              "detail": "Show sources, expose confidence honestly, make everything reversible, and make correction cheaper than starting over.",
+              "meta": "Core",
+              "covers": [
+                "citations and sources",
+                "undo and edit paths",
+                "honest confidence signals",
+                "review before side effects"
+              ]
+            },
+            {
+              "id": "w-p-latency",
+              "title": "Latency and progress UX",
+              "detail": "Stream from the first token, show real progress for long runs, and never leave a spinner alone with a user for thirty seconds.",
+              "meta": "Core",
+              "covers": [
+                "streaming and perceived latency",
+                "progress for multi-step runs",
+                "skeletons over spinners",
+                "cancellation"
+              ]
+            },
+            {
+              "id": "w-p-genui",
+              "title": "Generative and adaptive interfaces",
+              "detail": "Rendering structured model output as real UI components rather than a wall of text. Powerful, over-applied, and worse than a form for anything routine.",
+              "meta": "Depth",
+              "covers": [
+                "structured output to components",
+                "component allowlists",
+                "when a form is better",
+                "consistency and predictability"
+              ]
+            },
+            {
+              "id": "w-p-errors",
+              "title": "Error, refusal and empty-state UX",
+              "detail": "Say what happened, what the user can do, and offer the nearest thing that works. A bare refusal reads as a broken product.",
+              "meta": "Core",
+              "covers": [
+                "explaining refusals",
+                "actionable next steps",
+                "fallback offers",
+                "avoiding dead ends"
+              ]
+            },
+            {
+              "id": "w-p-feedback",
+              "title": "Feedback capture in the interface",
+              "detail": "Design the moment where a user tells you it was wrong, and make it cheap for them. This is the raw material for every future improvement.",
+              "meta": "Core",
+              "covers": [
+                "low-friction feedback",
+                "capturing the corrected output",
+                "linking feedback to the trace",
+                "closing the loop visibly"
+              ]
+            },
+            {
+              "id": "w-p-expectations",
+              "title": "Onboarding and expectation setting",
+              "detail": "Tell people what the system is good at, what it is not, and that it can be wrong. Overselling produces distrust that survives the fix.",
+              "meta": "Core",
+              "covers": [
+                "capability disclosure",
+                "AI disclosure requirements",
+                "example-led onboarding",
+                "managing first impressions"
+              ]
+            },
+            {
+              "id": "w-p-trust",
+              "title": "Trust, transparency and user control",
+              "detail": "Users should know when they are talking to a model, what it can see, what it remembers, and how to switch it off.",
+              "meta": "Core",
+              "covers": [
+                "disclosure of AI involvement",
+                "visible data access",
+                "memory and personalisation controls",
+                "opt-out paths"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w-method",
+          "title": "How to work",
+          "summary": "The loop that produces a system that keeps getting better instead of drifting.",
+          "items": [
+            {
+              "id": "w-m-loop",
+              "title": "The eval-driven development loop",
+              "detail": "Ship a thin version, collect traces, do error analysis, fix the biggest cluster, add it to the eval set, repeat. Everything else is variation on this.",
+              "meta": "Core",
+              "covers": [
+                "thin vertical slice first",
+                "error analysis cadence",
+                "one change at a time",
+                "growing the eval set continuously"
+              ]
+            },
+            {
+              "id": "w-m-prototype",
+              "title": "Prototype fast, then harden deliberately",
+              "detail": "The first version should be embarrassing and quick. The gap between that and production is guardrails, evals, observability and cost, and it is most of the work.",
+              "meta": "Core",
+              "covers": [
+                "throwaway prototypes",
+                "naming the hardening work explicitly",
+                "demo-to-production gap",
+                "resisting premature abstraction"
+              ]
+            },
+            {
+              "id": "w-m-experts",
+              "title": "Working with domain experts",
+              "detail": "The person who knows what a correct answer looks like is usually not an engineer. Get them into the annotation and rubric loop directly.",
+              "meta": "Core",
+              "covers": [
+                "expert-written rubrics",
+                "review tooling for non-engineers",
+                "extracting tacit criteria",
+                "shared failure vocabulary"
+              ]
+            },
+            {
+              "id": "w-m-reading",
+              "title": "Reading the field critically",
+              "detail": "Papers, model cards, release notes and benchmark claims, read with an eye for what was not measured. The field moves fast and most of the noise is marketing.",
+              "meta": "Core",
+              "covers": [
+                "reading papers efficiently",
+                "model and system cards",
+                "spotting cherry-picked evals",
+                "reproducing a claim cheaply"
+              ]
+            },
+            {
+              "id": "w-m-current",
+              "title": "Staying current without chasing",
+              "detail": "Track capability shifts and protocol standards, ignore the weekly framework churn. Ask what a change lets you build that you could not build last month.",
+              "meta": "Core",
+              "covers": [
+                "signal versus framework churn",
+                "capability-driven attention",
+                "re-testing assumptions periodically",
+                "avoiding rewrite treadmills"
+              ]
+            },
+            {
+              "id": "w-m-docs",
+              "title": "Documentation and runbooks",
+              "detail": "Write down why the prompt is shaped that way, what the eval set covers, and what to do at 3am. AI systems have far more undocumented reasoning than normal code.",
+              "meta": "Core",
+              "covers": [
+                "decision records for prompts",
+                "eval set documentation",
+                "operational runbooks",
+                "onboarding new engineers"
+              ]
+            },
+            {
+              "id": "w-m-agents",
+              "title": "Working with coding agents",
+              "detail": "Using AI tools well on your own work: scoping tasks, giving context, reviewing output properly, and keeping the parts you must understand yourself.",
+              "meta": "Core",
+              "covers": [
+                "task scoping for agents",
+                "repo instructions and context",
+                "reviewing generated code seriously",
+                "knowing what not to delegate"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w-judgment",
+          "title": "Judgment",
+          "summary": "The senior layer: knowing what not to build, and being able to defend it.",
+          "items": [
+            {
+              "id": "w-j-no",
+              "title": "When not to use an LLM",
+              "detail": "Deterministic rules, a database query, a regex, a classical classifier or an existing API are often better, cheaper and more testable. Say so early.",
+              "meta": "Core",
+              "covers": [
+                "rules and lookups first",
+                "classical ML baselines",
+                "cost of non-determinism",
+                "arguing the case with evidence"
+              ]
+            },
+            {
+              "id": "w-j-simple",
+              "title": "The simplest thing that works",
+              "detail": "One prompt beats a chain, a chain beats an agent, an agent beats a swarm. Add machinery only when a measurement demands it.",
+              "meta": "Core",
+              "covers": [
+                "complexity as a cost",
+                "measured justification for each layer",
+                "removing components",
+                "framework minimalism"
+              ]
+            },
+            {
+              "id": "w-j-failure",
+              "title": "Failure budgets and blast radius",
+              "detail": "Decide in advance what an acceptable failure rate is and what a failure can touch. Then build the system so a bad output cannot reach anything irreversible unreviewed.",
+              "meta": "Core",
+              "covers": [
+                "acceptable error rates",
+                "irreversible action gates",
+                "containment design",
+                "stakeholder agreement upfront"
+              ]
+            },
+            {
+              "id": "w-j-portability",
+              "title": "Portability and lock-in",
+              "detail": "Abstract the model call, keep prompts and evals in your own repo, and know what a provider switch would actually cost you.",
+              "meta": "Core",
+              "covers": [
+                "provider abstraction",
+                "owning prompts and eval data",
+                "proprietary feature dependence",
+                "exit cost estimation"
+              ]
+            },
+            {
+              "id": "w-j-economics",
+              "title": "Business framing",
+              "detail": "Being able to state the value per use, the cost per use and the payback of an AI feature. It is what gets the second version funded.",
+              "meta": "Core",
+              "covers": [
+                "value per successful task",
+                "cost per task",
+                "adoption and retention effects",
+                "communicating ROI honestly"
+              ]
+            },
+            {
+              "id": "w-j-ethics",
+              "title": "Ethical judgment in practice",
+              "detail": "Who is affected when this is wrong, who is not in the room, and whether the automation is a good idea at all. Worth asking before the launch, not after.",
+              "meta": "Core",
+              "covers": [
+                "affected parties analysis",
+                "disparate impact",
+                "automation appropriateness",
+                "raising concerns early"
+              ]
+            },
+            {
+              "id": "w-j-scope",
+              "title": "Scoping and expectation management",
+              "detail": "Translating between what leadership read about and what the technology does this quarter, without either overpromising or dismissing.",
+              "meta": "Core",
+              "covers": [
+                "demo versus product gap",
+                "phased delivery",
+                "measurable success criteria",
+                "saying no with alternatives"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

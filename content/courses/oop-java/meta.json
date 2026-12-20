@@ -1,0 +1,22 @@
+{
+  "title": "Object-Oriented Java, From the Heap Up",
+  "description": "Object-oriented programming in Java for interviews, taught with pictures: what lives on the stack and the heap, which method actually runs, and how classes relate. From the first object to SOLID, 15 design patterns and full machine-coding rounds.",
+  "status": "private",
+  "cover": "/learn/oop-java/cover.svg",
+  "sections": [
+    "Start Here",
+    "Objects and Memory",
+    "Encapsulation",
+    "Inheritance",
+    "Polymorphism",
+    "Abstraction",
+    "What Every Class Must Get Right",
+    "Java's Special Class Forms",
+    "Relationships and Types",
+    "Design Principles",
+    "Design Patterns",
+    "LLD Interviews",
+    "Interview Sprint",
+    "Visual Kit"
+  ]
+}

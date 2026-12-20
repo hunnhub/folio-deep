@@ -1,0 +1,80 @@
+<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One task done four ways: creating a storage bucket for order photos. A person clicks Create bucket in the console, a person or a script runs aws s3 mb in the AWS CLI, the application calls create_bucket through an SDK, and a CloudFormation template declares a resource of type AWS::S3::Bucket. All four arrows meet at the same AWS API call, CreateBucket, a signed HTTPS request, and every way produces the same bucket.">
+  <defs>
+    <marker id="f09w-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7c7468" />
+    </marker>
+    <marker id="f09w-arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2f7e63" />
+    </marker>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="540" fill="#f7f5ef" />
+  <rect x="20" y="20" width="920" height="500" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="56" y="70" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="24" letter-spacing="3" fill="#26221c">ONE TASK, FOUR WAYS</text>
+  <text x="56" y="102" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">Create a bucket for the bakery's order photos</text>
+
+  <!-- Tool boxes -->
+  <g fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2">
+    <rect x="56" y="128" width="400" height="80" rx="9" />
+    <rect x="56" y="222" width="400" height="80" rx="9" />
+    <rect x="56" y="316" width="400" height="80" rx="9" />
+    <rect x="56" y="410" width="400" height="80" rx="9" />
+  </g>
+
+  <!-- Tool names -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" letter-spacing="1" fill="#345f7a">
+    <text x="76" y="158">CONSOLE</text>
+    <text x="76" y="252">AWS CLI</text>
+    <text x="76" y="346">SDK</text>
+    <text x="76" y="440">CLOUDFORMATION</text>
+  </g>
+
+  <!-- Who makes the call -->
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">
+    <text x="252" y="158">a person, clicking</text>
+    <text x="252" y="252">a person or a script</text>
+    <text x="252" y="346">your application</text>
+    <text x="252" y="440">a template</text>
+  </g>
+
+  <!-- What it looks like -->
+  <rect x="76" y="170" width="160" height="28" rx="5" fill="#3a6b8a" />
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18">
+    <text x="156" y="190" text-anchor="middle" fill="#fdfcfa">Create bucket</text>
+    <text x="76" y="284" fill="#26221c">aws s3 mb s3://order-photos</text>
+    <text x="76" y="378" fill="#26221c">s3.create_bucket(Bucket=name)</text>
+    <text x="76" y="472" fill="#26221c">Type: AWS::S3::Bucket</text>
+  </g>
+
+  <!-- Arrows into the API -->
+  <g stroke="#7c7468" stroke-width="2" fill="none" marker-end="url(#f09w-arrow)">
+    <path d="M456 168 L532 168" />
+    <path d="M456 262 L532 262" />
+    <path d="M456 356 L532 356" />
+    <path d="M456 450 L532 450" />
+  </g>
+
+  <!-- The one API -->
+  <rect x="540" y="128" width="180" height="362" rx="9" fill="#fdfcfa" stroke="#9c3b27" stroke-width="2.5" />
+  <g text-anchor="middle">
+    <text x="630" y="272" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="1" fill="#9c3b27">AWS API</text>
+    <text x="630" y="308" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">CreateBucket</text>
+    <text x="630" y="352" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">a signed HTTPS</text>
+    <text x="630" y="376" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">request</text>
+  </g>
+
+  <!-- The result -->
+  <path d="M720 309 L768 309" stroke="#2f7e63" stroke-width="2" fill="none" marker-end="url(#f09w-arrow-green)" />
+  <rect x="776" y="254" width="128" height="110" rx="9" fill="#fdfcfa" stroke="#2f7e63" stroke-width="2" />
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c" text-anchor="middle">
+    <text x="840" y="302">S3</text>
+    <text x="840" y="330">bucket</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#2f7e63" text-anchor="middle">
+    <text x="840" y="398">the same result</text>
+    <text x="840" y="422">every way</text>
+  </g>
+</svg>

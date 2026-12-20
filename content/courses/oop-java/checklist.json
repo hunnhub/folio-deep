@@ -1,0 +1,883 @@
+{
+  "title": "The full curriculum",
+  "description": "All 72 lessons in the order they are taught, with the interview questions each one prepares you for. Tick a lesson once you have it. Lessons that are not written yet say so.",
+  "eyebrow": "Curriculum",
+  "itemNoun": "lesson",
+  "completeLabel": "Whole curriculum covered.",
+  "storageKey": "guide-checklist:oop-java",
+  "parts": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "summary": "What an object is, where it lives in memory, and how it guards its own data.",
+      "sections": [
+        {
+          "id": "part-0",
+          "title": "Part 0 · Start here",
+          "meta": "1 lesson",
+          "items": [
+            {
+              "id": "00-how-to-use-this-guide",
+              "title": "00 · How to use this guide",
+              "meta": "5 min",
+              "detail": "Three pictures carry this guide. Learn to read them once here.",
+              "href": "/learn/oop-java/00-how-to-use-this-guide",
+              "covers": []
+            }
+          ]
+        },
+        {
+          "id": "part-1",
+          "title": "Part 1 · Objects and memory",
+          "summary": "The stack-and-heap picture that every later lesson builds on.",
+          "meta": "9 lessons",
+          "items": [
+            {
+              "id": "01-why-objects",
+              "title": "01 · Why objects exist",
+              "meta": "Core · 14 min",
+              "detail": "An object keeps data and the rules about that data together, so no outside code can put it into an invalid state.",
+              "href": "/learn/oop-java/01-why-objects",
+              "covers": [
+                "What is OOP and why use it?"
+              ]
+            },
+            {
+              "id": "02-classes-and-objects",
+              "title": "02 · Classes and objects",
+              "meta": "Core · 10 min",
+              "detail": "A class is code and an object is memory. new makes a fresh object on the heap and hands back a way to reach it.",
+              "href": "/learn/oop-java/02-classes-and-objects",
+              "covers": [
+                "Difference between a class and an object?"
+              ]
+            },
+            {
+              "id": "03-references",
+              "title": "03 · References: the arrow, not the box",
+              "meta": "Core · 12 min",
+              "detail": "A variable of a class type holds a reference (an arrow) to an object, never the object itself. Assignment copies the arrow.",
+              "href": "/learn/oop-java/03-references",
+              "covers": [
+                "What happens when you assign one object variable to another?",
+                "What causes a NullPointerException?"
+              ]
+            },
+            {
+              "id": "04-identity-and-equality",
+              "title": "04 · Identity and equality: == vs equals",
+              "meta": "Core · 12 min",
+              "detail": "== asks \"same object?\". equals asks \"same meaning?\", and only does that if the class defines it.",
+              "href": "/learn/oop-java/04-identity-and-equality",
+              "covers": [
+                "Difference between == and equals()?",
+                "Why does == sometimes work for Strings?"
+              ]
+            },
+            {
+              "id": "05-methods-and-this",
+              "title": "05 · Methods and this",
+              "meta": "Core · 10 min",
+              "detail": "An instance method is a function with a hidden first parameter, this, which points at the object the method was called on.",
+              "href": "/learn/oop-java/05-methods-and-this",
+              "covers": [
+                "What is this? Where can't you use it?"
+              ]
+            },
+            {
+              "id": "06-pass-by-value",
+              "title": "06 · Java is always pass-by-value",
+              "meta": "Core · 12 min",
+              "detail": "Every argument is copied into the method. For objects the copy is the arrow, so a method can change the object but can never make the caller's variable point somewhere else.",
+              "href": "/learn/oop-java/06-pass-by-value",
+              "covers": [
+                "Is Java pass-by-value or pass-by-reference?"
+              ]
+            },
+            {
+              "id": "07-constructors",
+              "title": "07 · Constructors and initialization order",
+              "meta": "Core · 14 min",
+              "detail": "Building an object is a fixed sequence: default values first, then field initializers and instance blocks in source order, then the constructor body.",
+              "href": "/learn/oop-java/07-constructors",
+              "covers": [
+                "Can a constructor be private, final or static? Can it return a value?",
+                "What is constructor chaining?"
+              ]
+            },
+            {
+              "id": "08-static",
+              "title": "08 · static: belongs to the class",
+              "meta": "Core · 12 min",
+              "detail": "A static member exists once, on the class, and is shared by every instance. A static method has no this.",
+              "href": "/learn/oop-java/08-static",
+              "covers": [
+                "Why is main static?",
+                "Can you override a static method?",
+                "When do static blocks run?"
+              ]
+            },
+            {
+              "id": "09-object-lifetime-and-gc",
+              "title": "09 · Object lifetime and garbage collection",
+              "meta": "Common · 12 min",
+              "detail": "An object lives as long as some path from a GC root reaches it. The collector reclaims everything else.",
+              "href": "/learn/oop-java/09-object-lifetime-and-gc",
+              "covers": [
+                "Can Java have memory leaks?",
+                "How does GC decide what to collect?"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "part-2",
+          "title": "Part 2 · Encapsulation",
+          "meta": "3 lessons",
+          "items": [
+            {
+              "id": "10-access-modifiers",
+              "title": "10 · Access modifiers",
+              "meta": "Core · 12 min",
+              "detail": "Four levels decide who can see a member: private (the class), package-private (the package), protected (the package plus subclasses), public (everyone).",
+              "href": "/learn/oop-java/10-access-modifiers",
+              "covers": [
+                "Default vs protected?",
+                "Can a top-level class be private?"
+              ]
+            },
+            {
+              "id": "11-encapsulation-and-invariants",
+              "title": "11 · Encapsulation means protecting invariants",
+              "meta": "Core · 12 min",
+              "detail": "Encapsulation is not getters and setters. It means making invalid states impossible to reach from outside.",
+              "href": "/learn/oop-java/11-encapsulation-and-invariants",
+              "covers": [
+                "What is encapsulation? Is a class with private fields and public getters/setters encapsulated?",
+                "Encapsulation vs abstraction?"
+              ]
+            },
+            {
+              "id": "12-immutability",
+              "title": "12 · Immutability",
+              "meta": "Core · 14 min",
+              "detail": "An immutable object can't change after construction, so it is safe to share, cache, use as a map key and pass between threads.",
+              "href": "/learn/oop-java/12-immutability",
+              "covers": [
+                "How do you make a class immutable?",
+                "Why is String immutable?"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hierarchies",
+      "title": "Inheritance, polymorphism and abstraction",
+      "summary": "How classes build on each other, and how one call can run different code.",
+      "sections": [
+        {
+          "id": "part-3",
+          "title": "Part 3 · Inheritance",
+          "meta": "5 lessons",
+          "items": [
+            {
+              "id": "13-inheritance",
+              "title": "13 · Inheritance: is-a, with Object at the top",
+              "meta": "Core · 12 min",
+              "detail": "A subclass object is a superclass object with more added. It gets every accessible member, and it can add behavior or replace it.",
+              "href": "/learn/oop-java/13-inheritance",
+              "covers": [
+                "Why no multiple inheritance of classes?",
+                "What methods does Object have?"
+              ]
+            },
+            {
+              "id": "14-constructors-in-a-hierarchy",
+              "title": "14 · Constructors in a hierarchy",
+              "meta": "Core · 14 min",
+              "detail": "Every constructor calls a superclass constructor first, so objects are built from the top of the hierarchy down.",
+              "href": "/learn/oop-java/14-constructors-in-a-hierarchy",
+              "covers": [
+                "In what order do constructors and initializer blocks run?",
+                "Can you call super() and this() in the same constructor?"
+              ]
+            },
+            {
+              "id": "15-overriding",
+              "title": "15 · Overriding",
+              "meta": "Core · 12 min",
+              "detail": "A subclass replaces an inherited method by declaring the same signature, and the object's class decides which version runs.",
+              "href": "/learn/oop-java/15-overriding",
+              "covers": [
+                "Rules of method overriding?",
+                "Can an overriding method throw a new checked exception?"
+              ]
+            },
+            {
+              "id": "16-hiding-and-private-methods",
+              "title": "16 · What doesn't override: hiding and private methods",
+              "meta": "Core · 12 min",
+              "detail": "Only instance methods are chosen at run time. Fields and static methods are picked from the declared type at compile time.",
+              "href": "/learn/oop-java/16-hiding-and-private-methods",
+              "covers": [
+                "Can static methods be overridden?",
+                "What is method hiding?"
+              ]
+            },
+            {
+              "id": "17-final",
+              "title": "17 · final, and final vs finally vs finalize",
+              "meta": "Core · 10 min",
+              "detail": "Final means \"can't be changed again\". On a variable that means assign once, on a method it means no override, and on a class it means no subclass.",
+              "href": "/learn/oop-java/17-final",
+              "covers": [
+                "final vs finally vs finalize?",
+                "Why is String final?"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "part-4",
+          "title": "Part 4 · Polymorphism",
+          "meta": "4 lessons",
+          "items": [
+            {
+              "id": "18-polymorphism",
+              "title": "18 · Polymorphism: one call, many behaviors",
+              "meta": "Core · 12 min",
+              "detail": "Code written against a supertype works with every subtype, including subtypes written later.",
+              "href": "/learn/oop-java/18-polymorphism",
+              "covers": [
+                "What is polymorphism, and what are its types?"
+              ]
+            },
+            {
+              "id": "19-static-and-dynamic-type",
+              "title": "19 · Static type vs dynamic type: how a call is resolved",
+              "meta": "Core · 14 min",
+              "detail": "Every call answers two questions. The declared type decides what you may call, at compile time. The object's class decides which code runs, at run time.",
+              "href": "/learn/oop-java/19-static-and-dynamic-type",
+              "covers": [
+                "Static vs dynamic binding? Which methods are bound at compile time?"
+              ]
+            },
+            {
+              "id": "20-overloading",
+              "title": "20 · Overloading",
+              "meta": "Core · 14 min",
+              "detail": "Overloads are different methods that share a name. The compiler picks one from the declared argument types, before the program runs.",
+              "href": "/learn/oop-java/20-overloading",
+              "covers": [
+                "Overloading vs overriding?",
+                "Can you overload by return type? Overload main?"
+              ]
+            },
+            {
+              "id": "21-casting-and-pattern-matching",
+              "title": "21 · Casting, instanceof and pattern matching",
+              "meta": "Common · 12 min",
+              "detail": "A cast changes the type of the reference you look through, never the object. A wrong downcast fails at run time.",
+              "href": "/learn/oop-java/21-casting-and-pattern-matching",
+              "covers": [
+                "Upcasting vs downcasting?",
+                "When does ClassCastException happen?"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "part-5",
+          "title": "Part 5 · Abstraction",
+          "meta": "3 lessons",
+          "items": [
+            {
+              "id": "22-abstract-classes",
+              "title": "22 · Abstract classes",
+              "meta": "Core · 12 min",
+              "detail": "An abstract class is a partial implementation. It fixes what all subclasses share and leaves named gaps they must fill.",
+              "href": "/learn/oop-java/22-abstract-classes",
+              "covers": [
+                "Can an abstract class have a constructor? Can you instantiate it? Can it be final?"
+              ]
+            },
+            {
+              "id": "23-interfaces",
+              "title": "23 · Interfaces",
+              "meta": "Core · 12 min",
+              "detail": "An interface is a contract for a capability. A class can sign many of them, and callers depend on the contract instead of the class.",
+              "href": "/learn/oop-java/23-interfaces",
+              "covers": [
+                "What can an interface contain since Java 8 and 9?",
+                "Why program to an interface?"
+              ]
+            },
+            {
+              "id": "24-abstract-class-vs-interface",
+              "title": "24 · Abstract class or interface, and the diamond",
+              "meta": "Core · 14 min",
+              "detail": "Use an interface for a capability that many unrelated classes share. Use an abstract class for a family that shares state and code.",
+              "href": "/learn/oop-java/24-abstract-class-vs-interface",
+              "covers": [
+                "Abstract class vs interface?",
+                "How does Java handle the diamond problem?"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "class-craft",
+      "title": "Writing classes well",
+      "summary": "The contracts every class must keep, Java's special class forms, and how types relate.",
+      "sections": [
+        {
+          "id": "part-6",
+          "title": "Part 6 · What every class must get right",
+          "meta": "4 lessons",
+          "items": [
+            {
+              "id": "25-equals-and-hashcode",
+              "title": "25 · equals and hashCode",
+              "meta": "Core · 15 min",
+              "detail": "Equal objects must have equal hash codes, because hash-based collections use the hash to decide where to look before they ever call equals.",
+              "href": "/learn/oop-java/25-equals-and-hashcode",
+              "covers": [
+                "What is the equals/hashCode contract? What happens if you override only one?"
+              ]
+            },
+            {
+              "id": "26-comparable-and-comparator",
+              "title": "26 · Ordering: Comparable and Comparator",
+              "meta": "Core · 12 min",
+              "detail": "Comparable gives a class one natural order. Comparator lets callers sort it any other way without touching the class.",
+              "href": "/learn/oop-java/26-comparable-and-comparator",
+              "covers": [
+                "Comparable vs Comparator?"
+              ]
+            },
+            {
+              "id": "27-shallow-and-deep-copy",
+              "title": "27 · Copying objects: shallow and deep",
+              "meta": "Core · 12 min",
+              "detail": "A shallow copy duplicates the outer object but shares everything it points to. A deep copy duplicates the whole graph that the object owns.",
+              "href": "/learn/oop-java/27-shallow-and-deep-copy",
+              "covers": [
+                "Shallow vs deep copy?",
+                "How does clone() work, and why avoid it?"
+              ]
+            },
+            {
+              "id": "28-exceptions",
+              "title": "28 · Exceptions are objects too",
+              "meta": "Core · 14 min",
+              "detail": "An exception is an object thrown up the call stack until some frame catches it. Its class decides whether the compiler forces you to handle it.",
+              "href": "/learn/oop-java/28-exceptions",
+              "covers": [
+                "Checked vs unchecked?",
+                "Does finally always run?",
+                "throw vs throws?"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "part-7",
+          "title": "Part 7 · Java's special class forms",
+          "meta": "5 lessons",
+          "items": [
+            {
+              "id": "29-records",
+              "title": "29 · Records",
+              "meta": "Common · 12 min",
+              "detail": "A record is a class whose whole meaning is its data. Java writes the constructor, accessors, equals, hashCode and toString, and the fields are final.",
+              "href": "/learn/oop-java/29-records",
+              "covers": [
+                "What are records? When would you not use one?"
+              ]
+            },
+            {
+              "id": "30-enums",
+              "title": "30 · Enums are full classes",
+              "meta": "Common · 12 min",
+              "detail": "Each enum constant is a single object created when the class loads, so enums can have fields, constructors and per-constant behavior.",
+              "href": "/learn/oop-java/30-enums",
+              "covers": [
+                "Can enums have constructors and methods? Can an enum extend a class?",
+                "Why is an enum the safest singleton?"
+              ]
+            },
+            {
+              "id": "31-sealed-types",
+              "title": "31 · Sealed types and exhaustive switch",
+              "meta": "Depth · 12 min",
+              "detail": "A sealed type lists every allowed subtype, so the compiler can check that a switch handles all of them.",
+              "href": "/learn/oop-java/31-sealed-types",
+              "covers": [
+                "What are sealed classes for?",
+                "How do they change the Visitor pattern?"
+              ]
+            },
+            {
+              "id": "32-nested-and-inner-classes",
+              "title": "32 · Nested, inner, local and anonymous classes",
+              "meta": "Common · 12 min",
+              "detail": "A static nested class is just a class declared inside another. An inner class belongs to an instance of the outer class, and can keep that instance alive.",
+              "href": "/learn/oop-java/32-nested-and-inner-classes",
+              "covers": [
+                "Static nested vs inner class?",
+                "What is an anonymous class?"
+              ]
+            },
+            {
+              "id": "33-lambdas-and-functional-interfaces",
+              "title": "33 · Lambdas and functional interfaces",
+              "meta": "Common · 12 min",
+              "detail": "A lambda is a short way to create an object that implements an interface with one abstract method.",
+              "href": "/learn/oop-java/33-lambdas-and-functional-interfaces",
+              "covers": [
+                "What is a functional interface?",
+                "Lambda vs anonymous class?"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "part-8",
+          "title": "Part 8 · Relationships and types",
+          "meta": "4 lessons",
+          "items": [
+            {
+              "id": "34-association-aggregation-composition",
+              "title": "34 · Association, aggregation, composition, dependency",
+              "meta": "Core · 14 min",
+              "detail": "\"has-a\" comes in four strengths, set by ownership and lifetime: uses (dependency), knows (association), shares (aggregation), owns (composition).",
+              "href": "/learn/oop-java/34-association-aggregation-composition",
+              "covers": [
+                "Aggregation vs composition, with an example?",
+                "How do you show them in UML?"
+              ]
+            },
+            {
+              "id": "35-composition-over-inheritance",
+              "title": "35 · Composition over inheritance",
+              "meta": "Core · 14 min",
+              "detail": "Inheritance ties you to how the parent is implemented, not just to what it promises. Wrapping and delegating ties you only to the interface.",
+              "href": "/learn/oop-java/35-composition-over-inheritance",
+              "covers": [
+                "Why favor composition over inheritance?",
+                "When is inheritance the right choice?"
+              ]
+            },
+            {
+              "id": "36-generics-and-invariance",
+              "title": "36 · Generics: type parameters and invariance",
+              "meta": "Common · 14 min",
+              "detail": "Generics let a class work with any type while the compiler still checks every use. And List<Dog> is not a List<Animal>.",
+              "href": "/learn/oop-java/36-generics-and-invariance",
+              "covers": [
+                "Why is List<String> not a List<Object>?",
+                "What are bounded type parameters?"
+              ]
+            },
+            {
+              "id": "37-wildcards-and-erasure",
+              "title": "37 · Generics: wildcards, PECS and erasure",
+              "meta": "Depth · 14 min",
+              "detail": "? extends T lets you read Ts out (a producer) and ? super T lets you put Ts in (a consumer). At run time, generic types are erased.",
+              "href": "/learn/oop-java/37-wildcards-and-erasure",
+              "covers": [
+                "What is type erasure?",
+                "Explain PECS."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Design",
+      "summary": "The principles that keep code easy to change, and the patterns that put them to work.",
+      "sections": [
+        {
+          "id": "part-9",
+          "title": "Part 9 · Design principles",
+          "meta": "6 lessons",
+          "items": [
+            {
+              "id": "38-coupling-and-cohesion",
+              "title": "38 · Coupling and cohesion",
+              "meta": "Common · 12 min",
+              "detail": "Good design keeps things that change together in one place (high cohesion) and keeps the connections between places few and thin (low coupling). Every principle after this lesson is a special case of it.",
+              "href": "/learn/oop-java/38-coupling-and-cohesion",
+              "covers": [
+                "What are coupling and cohesion?",
+                "What is the Law of Demeter?"
+              ]
+            },
+            {
+              "id": "39-single-responsibility",
+              "title": "39 · Single Responsibility",
+              "meta": "Core · 12 min",
+              "detail": "A class should have one reason to change, meaning one group of people whose requests change it.",
+              "href": "/learn/oop-java/39-single-responsibility",
+              "covers": [
+                "Explain SRP with an example."
+              ]
+            },
+            {
+              "id": "40-open-closed",
+              "title": "40 · Open/Closed",
+              "meta": "Core · 12 min",
+              "detail": "Add new behavior by adding new code, not by editing code that already works.",
+              "href": "/learn/oop-java/40-open-closed",
+              "covers": [
+                "Explain OCP. How does polymorphism help?"
+              ]
+            },
+            {
+              "id": "41-liskov-substitution",
+              "title": "41 · Liskov Substitution",
+              "meta": "Core · 14 min",
+              "detail": "A subtype must keep every promise its supertype makes, so code written for the parent works unchanged with the child.",
+              "href": "/learn/oop-java/41-liskov-substitution",
+              "covers": [
+                "Explain LSP. Is a Square a Rectangle?"
+              ]
+            },
+            {
+              "id": "42-interface-segregation",
+              "title": "42 · Interface Segregation",
+              "meta": "Core · 10 min",
+              "detail": "Clients shouldn't be forced to depend on methods they don't use, so split fat interfaces by who calls them.",
+              "href": "/learn/oop-java/42-interface-segregation",
+              "covers": [
+                "Explain ISP with an example."
+              ]
+            },
+            {
+              "id": "43-dependency-inversion",
+              "title": "43 · Dependency Inversion and Dependency Injection",
+              "meta": "Core · 14 min",
+              "detail": "High-level policy shouldn't depend on low-level details. Both should depend on an abstraction, and the details get handed in from outside.",
+              "href": "/learn/oop-java/43-dependency-inversion",
+              "covers": [
+                "DIP vs DI vs IoC?",
+                "Why constructor injection over field injection?"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "part-10",
+          "title": "Part 10 · Design patterns",
+          "meta": "17 lessons",
+          "items": [
+            {
+              "id": "44-thinking-in-patterns",
+              "title": "44 · How to think in patterns",
+              "meta": "Common · 10 min",
+              "detail": "A pattern is a named, proven answer to a recurring design problem. Learn the problem first and the class diagram second.",
+              "href": "/learn/oop-java/44-thinking-in-patterns",
+              "covers": [
+                "Which design patterns have you used, and why?"
+              ]
+            },
+            {
+              "id": "45-singleton",
+              "title": "45 · Singleton",
+              "meta": "Core · 15 min",
+              "detail": "Exactly one instance and one global access point. The hard parts are thread safety and keeping it from becoming a hidden global.",
+              "href": "/learn/oop-java/45-singleton",
+              "covers": [
+                "Implement a thread-safe singleton.",
+                "How can a singleton be broken?"
+              ]
+            },
+            {
+              "id": "46-factory-method",
+              "title": "46 · Factory Method and static factories",
+              "meta": "Core · 12 min",
+              "detail": "Move the decision about which class to instantiate out of the code that uses the object.",
+              "href": "/learn/oop-java/46-factory-method",
+              "covers": [
+                "Factory vs Factory Method vs Abstract Factory?"
+              ]
+            },
+            {
+              "id": "47-abstract-factory",
+              "title": "47 · Abstract Factory",
+              "meta": "Common · 12 min",
+              "detail": "Create families of related objects that must match, without naming their concrete classes.",
+              "href": "/learn/oop-java/47-abstract-factory",
+              "covers": [
+                "Abstract Factory vs Factory Method?"
+              ]
+            },
+            {
+              "id": "48-builder",
+              "title": "48 · Builder",
+              "meta": "Core · 12 min",
+              "detail": "Build a complex immutable object step by step with named setters, then validate once in build().",
+              "href": "/learn/oop-java/48-builder",
+              "covers": [
+                "Builder vs constructors? Builder vs Factory?"
+              ]
+            },
+            {
+              "id": "49-adapter",
+              "title": "49 · Adapter",
+              "meta": "Common · 10 min",
+              "detail": "Make an existing class fit an interface it wasn't written for, by wrapping it and translating the calls.",
+              "href": "/learn/oop-java/49-adapter",
+              "covers": [
+                "What is Adapter? Class adapter vs object adapter?"
+              ]
+            },
+            {
+              "id": "50-decorator",
+              "title": "50 · Decorator",
+              "meta": "Core · 12 min",
+              "detail": "Add responsibilities to an object at run time by wrapping it in objects that share its interface.",
+              "href": "/learn/oop-java/50-decorator",
+              "covers": [
+                "Decorator vs inheritance?",
+                "Where is Decorator in the JDK?"
+              ]
+            },
+            {
+              "id": "51-proxy",
+              "title": "51 · Proxy",
+              "meta": "Common · 12 min",
+              "detail": "Stand in for another object behind the same interface to control access to it: lazily, remotely, securely, or with logging.",
+              "href": "/learn/oop-java/51-proxy",
+              "covers": [
+                "Proxy vs Decorator?"
+              ]
+            },
+            {
+              "id": "52-facade-and-the-wrappers",
+              "title": "52 · Facade, and the four wrappers compared",
+              "meta": "Common · 10 min",
+              "detail": "Give a messy subsystem one simple front door.",
+              "href": "/learn/oop-java/52-facade-and-the-wrappers",
+              "covers": [
+                "Adapter vs Decorator vs Proxy vs Facade?"
+              ]
+            },
+            {
+              "id": "53-composite",
+              "title": "53 · Composite",
+              "meta": "Common · 12 min",
+              "detail": "Treat one object and a group of objects through the same interface, so trees can be processed recursively.",
+              "href": "/learn/oop-java/53-composite",
+              "covers": [
+                "Explain Composite with a real example."
+              ]
+            },
+            {
+              "id": "54-strategy",
+              "title": "54 · Strategy",
+              "meta": "Core · 12 min",
+              "detail": "Put each interchangeable algorithm behind one interface and choose one at run time.",
+              "href": "/learn/oop-java/54-strategy",
+              "covers": [
+                "Explain Strategy. How is it different from State?"
+              ]
+            },
+            {
+              "id": "55-observer",
+              "title": "55 · Observer",
+              "meta": "Core · 12 min",
+              "detail": "When one object changes, it notifies a list of subscribers without knowing what they are.",
+              "href": "/learn/oop-java/55-observer",
+              "covers": [
+                "Explain Observer. Observer vs pub-sub?"
+              ]
+            },
+            {
+              "id": "56-command",
+              "title": "56 · Command",
+              "meta": "Common · 12 min",
+              "detail": "Turn a request into an object, so it can be queued, logged and undone.",
+              "href": "/learn/oop-java/56-command",
+              "covers": [
+                "How would you implement undo/redo?"
+              ]
+            },
+            {
+              "id": "57-state",
+              "title": "57 · State",
+              "meta": "Core · 14 min",
+              "detail": "When behavior depends on a mode, give each mode its own class and let the object switch between them.",
+              "href": "/learn/oop-java/57-state",
+              "covers": [
+                "State vs Strategy?"
+              ]
+            },
+            {
+              "id": "58-template-method",
+              "title": "58 · Template Method",
+              "meta": "Common · 10 min",
+              "detail": "A base class fixes the steps of an algorithm and lets subclasses fill in some of them.",
+              "href": "/learn/oop-java/58-template-method",
+              "covers": [
+                "Template Method vs Strategy?"
+              ]
+            },
+            {
+              "id": "59-chain-of-responsibility",
+              "title": "59 · Chain of Responsibility",
+              "meta": "Common · 12 min",
+              "detail": "Pass a request along a chain of handlers until one deals with it, so the sender doesn't need to know which one will.",
+              "href": "/learn/oop-java/59-chain-of-responsibility",
+              "covers": [
+                "Where have you seen Chain of Responsibility?"
+              ]
+            },
+            {
+              "id": "60-other-patterns",
+              "title": "60 · The other patterns, briefly",
+              "meta": "Depth · 15 min",
+              "detail": "Know the intent and one real use of each remaining pattern. Implement them only if asked.",
+              "href": "/learn/oop-java/60-other-patterns",
+              "covers": [
+                "Name some behavioral patterns."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interviews",
+      "title": "Interviews",
+      "summary": "Machine-coding rounds from requirements to running Java, then a final sprint.",
+      "sections": [
+        {
+          "id": "part-11",
+          "title": "Part 11 · Low-level design interviews",
+          "summary": "Each case study adds one new design pressure, and every one uses the same layout.",
+          "meta": "9 lessons",
+          "items": [
+            {
+              "id": "61-the-lld-interview",
+              "title": "61 · The LLD interview, step by step",
+              "meta": "Core · 15 min",
+              "detail": "Machine-coding rounds reward a process the interviewer can see: clarify, model, design, code the core, then extend.",
+              "href": "/learn/oop-java/61-the-lld-interview",
+              "covers": []
+            },
+            {
+              "id": "62-lld-parking-lot",
+              "title": "62 · Parking Lot",
+              "meta": "Core · 25 min",
+              "detail": "New pressure: modeling entities and pricing rules (Strategy, Factory). Model: ParkingLot, Level, Spot (by size), vehicle types, Ticket, FeeStrategy, and spot allocation.",
+              "href": "/learn/oop-java/62-lld-parking-lot",
+              "covers": [
+                "Asked next: several entry gates (concurrent allocation), EV charging spots, hourly vs flat pricing."
+              ]
+            },
+            {
+              "id": "63-lld-vending-machine",
+              "title": "63 · Vending Machine",
+              "meta": "Core · 25 min",
+              "detail": "New pressure: behavior that depends on mode (State). Model: states Idle, HasMoney, Dispensing and OutOfStock; inventory; coins and change.",
+              "href": "/learn/oop-java/63-lld-vending-machine",
+              "covers": [
+                "Asked next: refunds, card payment, admin restock."
+              ]
+            },
+            {
+              "id": "64-lld-tic-tac-toe",
+              "title": "64 · Tic-Tac-Toe",
+              "meta": "Core · 20 min",
+              "detail": "New pressure: a game loop with extensible rules. Model: an N×N Board, Player (human or bot, via Strategy), Move, and O(1) win checks per move using row, column and diagonal counters.",
+              "href": "/learn/oop-java/64-lld-tic-tac-toe",
+              "covers": [
+                "Asked next: more than two players, undo (Command, callback to 56)."
+              ]
+            },
+            {
+              "id": "65-lld-lru-cache",
+              "title": "65 · LRU Cache",
+              "meta": "Core · 20 min",
+              "detail": "New pressure: keeping two data structures consistent, plus generics. Model: LRUCache<K, V> built from a HashMap plus a doubly linked list, with O(1) get and put, and the invariant that the map and the list always agree.",
+              "href": "/learn/oop-java/65-lld-lru-cache",
+              "covers": [
+                "Asked next: thread safety (a lock vs ConcurrentHashMap trade-offs), and the LinkedHashMap(accessOrder = true) shortcut and why interviewers forbid it."
+              ]
+            },
+            {
+              "id": "66-lld-logger",
+              "title": "66 · Logger",
+              "meta": "Common · 20 min",
+              "detail": "New pressure: configurable handling and outputs (Chain of Responsibility, Strategy for sinks, a critique of Singleton). Model: Level, Logger, a handler chain by level, and appenders (console, file).",
+              "href": "/learn/oop-java/66-lld-logger",
+              "covers": [
+                "Asked next: async logging, custom formats."
+              ]
+            },
+            {
+              "id": "67-lld-elevator",
+              "title": "67 · Elevator System",
+              "meta": "Common · 25 min",
+              "detail": "New pressure: scheduling policy and state over time (State and Strategy). Model: an Elevator (idle, moving up, moving down, doors open), requests (internal and external), and a controller with a pluggable dispatch strategy (nearest car, SCAN).",
+              "href": "/learn/oop-java/67-lld-elevator",
+              "covers": [
+                "Asked next: several elevators, a peak-hour strategy."
+              ]
+            },
+            {
+              "id": "68-lld-splitwise",
+              "title": "68 · Splitwise",
+              "meta": "Common · 25 min",
+              "detail": "New pressure: money and domain correctness (Strategy for split types, validation). Model: User, Group, Expense, Split (equal, exact, percent), BalanceSheet. Amounts are held in integer cents.",
+              "href": "/learn/oop-java/68-lld-splitwise",
+              "covers": [
+                "Asked next: simplifying debts (greedy), several currencies."
+              ]
+            },
+            {
+              "id": "69-lld-bookmyshow",
+              "title": "69 · BookMyShow",
+              "meta": "Common · 25 min",
+              "detail": "New pressure: concurrency on shared state (seat locking). Model: Movie, Theatre, Screen, Show, Seat, Booking, Payment, and a seat hold with a timeout.",
+              "href": "/learn/oop-java/69-lld-bookmyshow",
+              "covers": [
+                "Asked next: rolling back on payment failure, notifications (Observer)."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "part-12",
+          "title": "Part 12 · Interview sprint",
+          "meta": "2 lessons",
+          "items": [
+            {
+              "id": "70-rapid-fire",
+              "title": "70 · OOP and Java rapid fire",
+              "meta": "Core · 30 min",
+              "detail": "60 of the most-asked questions grouped by part. Each answer is two sentences at most and links to the lesson that explains it. Self-graded with the existing recall reveal.",
+              "href": "/learn/oop-java/70-rapid-fire",
+              "covers": []
+            },
+            {
+              "id": "71-predict-the-output",
+              "title": "71 · Predict the output: the gauntlet",
+              "meta": "Core · 30 min",
+              "detail": "30 trick snippets from across the guide (initialization order, hiding, overloading with null, the Integer cache, the String pool, pass-by-value, return in finally, ConcurrentModificationException, equals without hashCode, TreeSet \"duplicates\"). Each shows the real output and a one-line reason.",
+              "href": "/learn/oop-java/71-predict-the-output",
+              "covers": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,901 @@
+{
+  "title": "Food, Shopping, and Prices Practice",
+  "description": "A focused A1 exercise for food and drink words, shops, quantities, euro prices, polite buying phrases, and original Goethe A1-style shopping tasks.",
+  "level": "A1",
+  "estimatedMinutes": 15,
+  "timeLimitMinutes": 12,
+  "passingScorePercent": 75,
+  "sourceBasis": [
+    "Original A1-level practice for food, drink, shops, quantities, prices, short shopping notes, signs, and speaking prompts.",
+    "Exam-style scope is informed by the official Goethe-Institut German examinations page: Goethe-Zertifikat A1 checks Hören, Lesen, Schreiben, and Sprechen and includes everyday expressions such as information about shopping.",
+    "The official Goethe-Zertifikat A1: Start Deutsch 1 Prüfungsziele/Testbeschreibung lists Essen/Trinken and shopping-related everyday topics, including food, drinks, shops, prices, paying, and short service situations.",
+    "The shopping and price tasks here are original and use transcript-style listening prompts, short signs, notes, receipts, and speaking-card questions without copying official exam or textbook questions."
+  ],
+  "glossary": [
+    { "term": "Brot", "meaning": "bread" },
+    { "term": "Käse", "meaning": "cheese" },
+    { "term": "Apfel", "meaning": "apple" },
+    { "term": "Äpfel", "meaning": "apples" },
+    { "term": "Banane", "meaning": "banana" },
+    { "term": "Tomate", "meaning": "tomato" },
+    { "term": "Tomaten", "meaning": "tomatoes" },
+    { "term": "Kartoffel", "meaning": "potato" },
+    { "term": "Kartoffeln", "meaning": "potatoes" },
+    { "term": "Milch", "meaning": "milk" },
+    { "term": "Wasser", "meaning": "water" },
+    { "term": "Kaffee", "meaning": "coffee" },
+    { "term": "Tee", "meaning": "tea" },
+    { "term": "Saft", "meaning": "juice" },
+    { "term": "Obst", "meaning": "fruit" },
+    { "term": "Gemüse", "meaning": "vegetables" },
+    { "term": "Supermarkt", "meaning": "supermarket" },
+    { "term": "Bäckerei", "meaning": "bakery" },
+    { "term": "Markt", "meaning": "market" },
+    { "term": "Geschäft", "meaning": "shop; store" },
+    { "term": "Kasse", "meaning": "checkout; till" },
+    { "term": "Einkaufszettel", "meaning": "shopping list" },
+    { "term": "Angebot", "meaning": "offer; special" },
+    { "term": "Preis", "meaning": "price" },
+    { "term": "Preise", "meaning": "prices" },
+    { "term": "bezahlen", "meaning": "to pay" },
+    { "term": "kaufen", "meaning": "to buy" },
+    { "term": "einkaufen", "meaning": "to go shopping" },
+    { "term": "kostet", "meaning": "costs, for one thing" },
+    { "term": "kosten", "meaning": "cost, for plural things" },
+    { "term": "Kilo", "meaning": "kilo" },
+    { "term": "Gramm", "meaning": "gram" },
+    { "term": "Flasche", "meaning": "bottle" },
+    { "term": "Packung", "meaning": "pack; carton" },
+    { "term": "Stück", "meaning": "piece" },
+    { "term": "Barzahlung", "meaning": "cash payment" },
+    { "term": "geöffnet", "meaning": "open" }
+  ],
+  "questions": [
+    {
+      "id": "q01-match-food-drinks",
+      "type": "matching",
+      "skill": "Food and drink vocabulary",
+      "title": "Match food and drink words",
+      "context": "You read a small shopping list.",
+      "prompt": "Match each German word to English.",
+      "pairs": [
+        {
+          "id": "brot",
+          "left": "das Brot",
+          "right": "bread",
+          "explanation": "Das Brot means bread."
+        },
+        {
+          "id": "milch",
+          "left": "die Milch",
+          "right": "milk",
+          "explanation": "Die Milch means milk."
+        },
+        {
+          "id": "wasser",
+          "left": "das Wasser",
+          "right": "water",
+          "explanation": "Das Wasser means water."
+        },
+        {
+          "id": "kaffee",
+          "left": "der Kaffee",
+          "right": "coffee",
+          "explanation": "Der Kaffee means coffee."
+        }
+      ],
+      "explanation": "Food and drink words are common in shopping notes, signs, and speaking prompts."
+    },
+    {
+      "id": "q02-sort-food-gender",
+      "type": "sort",
+      "skill": "Noun gender",
+      "title": "Sort food words by article",
+      "context": "These food words come from the lesson. Sort each one under its article.",
+      "prompt": "Put each noun under der, die, or das.",
+      "buckets": [
+        { "id": "der", "label": "der" },
+        { "id": "die", "label": "die" },
+        { "id": "das", "label": "das" }
+      ],
+      "items": [
+        { "id": "kaese", "text": "Käse", "bucketId": "der" },
+        { "id": "apfel", "text": "Apfel", "bucketId": "der" },
+        { "id": "kaffee", "text": "Kaffee", "bucketId": "der" },
+        { "id": "milch", "text": "Milch", "bucketId": "die" },
+        { "id": "banane", "text": "Banane", "bucketId": "die" },
+        { "id": "tomate", "text": "Tomate", "bucketId": "die" },
+        { "id": "brot", "text": "Brot", "bucketId": "das" },
+        { "id": "wasser", "text": "Wasser", "bucketId": "das" },
+        { "id": "gemuese", "text": "Gemüse", "bucketId": "das" }
+      ],
+      "explanation": "Learn food nouns with their articles: der Kaffee, die Milch, das Brot."
+    },
+    {
+      "id": "q03-einen-kaffee",
+      "type": "single-choice",
+      "skill": "Polite buying phrases",
+      "title": "Choose the coffee phrase",
+      "context": "You want to say: I would like a coffee.",
+      "prompt": "Ich möchte ___ Kaffee, bitte.",
+      "options": [
+        {
+          "id": "a",
+          "text": "einen",
+          "feedback": "Correct. Kaffee is masculine, so der Kaffee becomes einen Kaffee here."
+        },
+        {
+          "id": "b",
+          "text": "eine",
+          "feedback": "Eine fits feminine nouns such as eine Banane."
+        },
+        {
+          "id": "c",
+          "text": "ein",
+          "feedback": "Ein fits neuter nouns such as ein Brot, not der Kaffee in this phrase."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "In buying phrases, masculine singular direct objects use einen: einen Kaffee."
+    },
+    {
+      "id": "q04-eine-banane",
+      "type": "fill-blank",
+      "skill": "Polite buying phrases",
+      "title": "Use the banana phrase",
+      "context": "You want to say: I would like a banana.",
+      "prompt": "Ich möchte ___ Banane, bitte.",
+      "placeholder": "Type eine",
+      "acceptedAnswers": ["eine"],
+      "explanation": "Die Banane uses eine in this phrase: Ich möchte eine Banane."
+    },
+    {
+      "id": "q05-read-price-comma",
+      "type": "single-choice",
+      "skill": "Prices",
+      "title": "Read a shop price",
+      "context": "A sign says: Kaffee 2,50 Euro.",
+      "prompt": "How can you say the price?",
+      "options": [
+        {
+          "id": "a",
+          "text": "zwei Euro fünfzig",
+          "feedback": "Correct. 2,50 Euro is two euros fifty."
+        },
+        {
+          "id": "b",
+          "text": "zweihundertfünfzig Euro",
+          "feedback": "That would mean 250 euros."
+        },
+        {
+          "id": "c",
+          "text": "zwei Cent fünfzig",
+          "feedback": "The 2 is euros, not cents."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Read the number before the comma as euros and the number after the comma as cents."
+    },
+    {
+      "id": "q06-price-answer",
+      "type": "fill-blank",
+      "skill": "Prices",
+      "title": "Complete a price sentence",
+      "context": "Question: Was kostet das Brot? Answer: It costs three euros.",
+      "prompt": "Es kostet drei ___.",
+      "placeholder": "Type Euro",
+      "acceptedAnswers": ["Euro", "euro"],
+      "explanation": "After a number, German often keeps Euro unchanged: drei Euro."
+    },
+    {
+      "id": "q07-match-quantities",
+      "type": "matching",
+      "skill": "Quantities",
+      "title": "Match shopping quantities",
+      "context": "You hear or read simple quantities in a shop.",
+      "prompt": "Match each German phrase to English.",
+      "pairs": [
+        {
+          "id": "kilo",
+          "left": "ein Kilo Kartoffeln",
+          "right": "one kilo of potatoes",
+          "explanation": "Ein Kilo is one kilo."
+        },
+        {
+          "id": "gramm",
+          "left": "100 Gramm Käse",
+          "right": "100 grams of cheese",
+          "explanation": "Gramm is grams."
+        },
+        {
+          "id": "flasche",
+          "left": "eine Flasche Wasser",
+          "right": "one bottle of water",
+          "explanation": "Eine Flasche is one bottle."
+        },
+        {
+          "id": "packung",
+          "left": "eine Packung Milch",
+          "right": "one pack of milk",
+          "explanation": "Eine Packung is one pack or carton."
+        }
+      ],
+      "explanation": "Quantity words help you buy food and understand shopping notes."
+    },
+    {
+      "id": "q08-read-shopping-list",
+      "type": "multi-choice",
+      "skill": "Reading a shopping note",
+      "title": "Read a shopping list",
+      "context": "Einkaufszettel: Milch, Brot, Äpfel, 1 Kilo Kartoffeln.",
+      "prompt": "Which statements are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The list includes milk.",
+          "feedback": "Correct. Milch is on the list."
+        },
+        {
+          "id": "b",
+          "text": "The list includes bread.",
+          "feedback": "Correct. Brot is on the list."
+        },
+        {
+          "id": "c",
+          "text": "The list includes one kilo of potatoes.",
+          "feedback": "Correct. It says 1 Kilo Kartoffeln."
+        },
+        {
+          "id": "d",
+          "text": "The list includes coffee.",
+          "feedback": "Kaffee is not on this shopping list."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "In shopping notes, scan for the item words and any quantity."
+    },
+    {
+      "id": "q09-hoeren-style-market-price",
+      "type": "single-choice",
+      "skill": "Goethe-style Hören",
+      "title": "Hören-style market price",
+      "context": "You hear at the market: Guten Morgen. Die Tomaten kosten heute drei Euro achtzig das Kilo.",
+      "prompt": "How much are the tomatoes per kilo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3,80 Euro",
+          "feedback": "Correct. Drei Euro achtzig means 3,80 Euro."
+        },
+        {
+          "id": "b",
+          "text": "2,80 Euro",
+          "feedback": "The speaker says drei Euro, not zwei Euro."
+        },
+        {
+          "id": "c",
+          "text": "8,30 Euro",
+          "feedback": "The cents are achtzig, not the euro amount."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "This original Hören-style item tests key information: item plus price."
+    },
+    {
+      "id": "q10-lese-style-right-offer",
+      "type": "single-choice",
+      "skill": "Goethe-style Lesen",
+      "title": "Choose the right offer",
+      "context": "You need apples. You have 4 Euro.",
+      "prompt": "Which offer fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Äpfel: 3,50 Euro/kg",
+          "feedback": "Correct. Apples are offered and the price is under 4 Euro."
+        },
+        {
+          "id": "b",
+          "text": "Tomaten: 2,50 Euro/kg",
+          "feedback": "The price is okay, but these are tomatoes, not apples."
+        },
+        {
+          "id": "c",
+          "text": "Äpfel: 4,50 Euro/kg",
+          "feedback": "These are apples, but the price is over 4 Euro."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "For offer tasks, check both the item and the price."
+    },
+    {
+      "id": "q11-sort-shop-details",
+      "type": "sort",
+      "skill": "Reading signs",
+      "title": "Sort shop details",
+      "context": "A shop sign has different kinds of information.",
+      "prompt": "Put each detail under the right category.",
+      "buckets": [
+        { "id": "place", "label": "place" },
+        { "id": "price", "label": "price" },
+        { "id": "quantity", "label": "quantity" }
+      ],
+      "items": [
+        { "id": "baeckerei", "text": "Bäckerei", "bucketId": "place" },
+        { "id": "supermarkt", "text": "Supermarkt", "bucketId": "place" },
+        { "id": "zwei-fuenfzig", "text": "2,50 Euro", "bucketId": "price" },
+        { "id": "cent", "text": "80 Cent", "bucketId": "price" },
+        { "id": "ein-kilo", "text": "ein Kilo", "bucketId": "quantity" },
+        { "id": "hundert-gramm", "text": "100 Gramm", "bucketId": "quantity" }
+      ],
+      "explanation": "Sorting details helps you decide what a number means: price, quantity, or place."
+    },
+    {
+      "id": "q12-match-questions-answers",
+      "type": "matching",
+      "skill": "Shopping questions",
+      "title": "Match shopping questions and answers",
+      "context": "A shop conversation uses short A1 phrases.",
+      "prompt": "Match each question to the best answer.",
+      "pairs": [
+        {
+          "id": "was-kostet",
+          "left": "Was kostet das?",
+          "right": "Das kostet zwei Euro.",
+          "explanation": "Was kostet das? asks for a price."
+        },
+        {
+          "id": "was-moechten",
+          "left": "Was möchten Sie?",
+          "right": "Ich möchte ein Brot.",
+          "explanation": "Was möchten Sie? asks what you would like."
+        },
+        {
+          "id": "noch-etwas",
+          "left": "Sonst noch etwas?",
+          "right": "Nein, danke.",
+          "explanation": "Sonst noch etwas? asks if you want anything else."
+        },
+        {
+          "id": "bar-karte",
+          "left": "Bar oder mit Karte?",
+          "right": "Mit Karte, bitte.",
+          "explanation": "This asks how you want to pay."
+        }
+      ],
+      "explanation": "Short question-answer pairs are useful for speaking and listening practice."
+    },
+    {
+      "id": "q13-speaking-card-preis",
+      "type": "single-choice",
+      "skill": "Goethe-style Sprechen",
+      "title": "Ask a price question",
+      "context": "Speaking card: Thema Einkaufen, Karte Preis. You need to ask another person a question.",
+      "prompt": "Which question fits the card?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Was kostet der Käse?",
+          "feedback": "Correct. This is a simple price question."
+        },
+        {
+          "id": "b",
+          "text": "Wo wohnen Sie?",
+          "feedback": "This asks about home, not price or shopping."
+        },
+        {
+          "id": "c",
+          "text": "Wann beginnt der Kurs?",
+          "feedback": "This asks about time, not price."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "For a speaking card, build a short question from the topic word."
+    },
+    {
+      "id": "q14-speaking-answer-food",
+      "type": "single-choice",
+      "skill": "Goethe-style Sprechen",
+      "title": "Answer about food",
+      "context": "Speaking: The examiner asks, Was essen Sie gern?",
+      "prompt": "Which answer fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ich esse gern Brot und Käse.",
+          "feedback": "Correct. This answers with food."
+        },
+        {
+          "id": "b",
+          "text": "Ich wohne in Berlin.",
+          "feedback": "This answers where you live, not what you like to eat."
+        },
+        {
+          "id": "c",
+          "text": "Der Termin ist am Montag.",
+          "feedback": "This answers an appointment question."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Was essen Sie gern? asks for food you like to eat."
+    },
+    {
+      "id": "q15-writing-shopping-message",
+      "type": "single-choice",
+      "skill": "Goethe-style Schreiben message",
+      "title": "Choose a short shopping message",
+      "context": "Writing task: Ask your friend to buy milk and bread.",
+      "prompt": "Which message is clear and A1-friendly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hallo Lina, bitte kauf Milch und Brot. Danke!",
+          "feedback": "Correct. This is short, polite, and clear."
+        },
+        {
+          "id": "b",
+          "text": "Hallo Lina, Milch Brot bitte kaufst du gestern.",
+          "feedback": "The word order and time word are confusing."
+        },
+        {
+          "id": "c",
+          "text": "Hallo Lina, wie alt ist das Brot?",
+          "feedback": "This asks age and does not ask Lina to buy anything."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A simple A1 message can ask for two items and say danke."
+    },
+    {
+      "id": "q16-read-receipt",
+      "type": "multi-choice",
+      "skill": "Reading a receipt",
+      "title": "Read a small receipt",
+      "context": "Bon: Brot 3,00 Euro. Milch 1,20 Euro. Kaffee 2,50 Euro. Summe: 6,70 Euro.",
+      "prompt": "Which statements are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bread costs 3,00 Euro.",
+          "feedback": "Correct. The receipt says Brot 3,00 Euro."
+        },
+        {
+          "id": "b",
+          "text": "The coffee costs 2,50 Euro.",
+          "feedback": "Correct. The receipt says Kaffee 2,50 Euro."
+        },
+        {
+          "id": "c",
+          "text": "The total is 6,70 Euro.",
+          "feedback": "Correct. Summe means total."
+        },
+        {
+          "id": "d",
+          "text": "The milk costs 2,10 Euro.",
+          "feedback": "The milk costs 1,20 Euro, not 2,10."
+        }
+      ],
+      "correctOptionIds": ["a", "b", "c"],
+      "explanation": "Receipts often show item names, prices, and Summe for the total."
+    }
+  ],
+  "variants": [
+    {
+      "id": "version-2",
+      "title": "Version 2",
+      "description": "Fresh food words, prices, quantities, signs, and speaking prompts.",
+      "estimatedMinutes": 9,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v2-q01-einen-apfel",
+          "type": "fill-blank",
+          "skill": "Polite buying phrases",
+          "title": "Use the apple phrase",
+          "context": "You want to say: I would like an apple.",
+          "prompt": "Ich möchte ___ Apfel, bitte.",
+          "placeholder": "Type einen",
+          "acceptedAnswers": ["einen"],
+          "explanation": "Der Apfel becomes einen Apfel in this buying phrase."
+        },
+        {
+          "id": "v2-q02-price-cents",
+          "type": "single-choice",
+          "skill": "Prices",
+          "title": "Read cents",
+          "context": "A sign says: Wasser 0,80 Euro.",
+          "prompt": "How can you say the price?",
+          "options": [
+            {
+              "id": "a",
+              "text": "achtzig Cent",
+              "feedback": "Correct. 0,80 Euro is eighty cents."
+            },
+            {
+              "id": "b",
+              "text": "acht Euro",
+              "feedback": "The price is below one euro."
+            },
+            {
+              "id": "c",
+              "text": "null Cent",
+              "feedback": "The 80 after the comma means 80 cents."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "0,80 Euro can be said as achtzig Cent."
+        },
+        {
+          "id": "v2-q03-match-shop-words",
+          "type": "matching",
+          "skill": "Shop vocabulary",
+          "title": "Match shop words",
+          "context": "You read signs around a shop.",
+          "prompt": "Match each German word to English.",
+          "pairs": [
+            {
+              "id": "kasse",
+              "left": "die Kasse",
+              "right": "checkout",
+              "explanation": "Die Kasse is the checkout or till."
+            },
+            {
+              "id": "angebot",
+              "left": "das Angebot",
+              "right": "offer",
+              "explanation": "Das Angebot is an offer or special."
+            },
+            {
+              "id": "preis",
+              "left": "der Preis",
+              "right": "price",
+              "explanation": "Der Preis means price."
+            },
+            {
+              "id": "baeckerei",
+              "left": "die Bäckerei",
+              "right": "bakery",
+              "explanation": "Die Bäckerei is a bakery."
+            }
+          ],
+          "explanation": "Shop words help you understand signs and short service situations."
+        },
+        {
+          "id": "v2-q04-read-bakery-sign",
+          "type": "single-choice",
+          "skill": "Reading signs",
+          "title": "Read a bakery sign",
+          "context": "Schild: Heute frisch: Brot 3,20 Euro. Kuchen 2,80 Euro.",
+          "prompt": "How much is the bread?",
+          "options": [
+            {
+              "id": "a",
+              "text": "3,20 Euro",
+              "feedback": "Correct. Brot is 3,20 Euro."
+            },
+            {
+              "id": "b",
+              "text": "2,80 Euro",
+              "feedback": "That is the cake price."
+            },
+            {
+              "id": "c",
+              "text": "today",
+              "feedback": "Heute means today, not a price."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Find the item first, then read the price after it."
+        },
+        {
+          "id": "v2-q05-hoeren-style-quantity",
+          "type": "single-choice",
+          "skill": "Goethe-style Hören",
+          "title": "Hören-style quantity",
+          "context": "You hear: Ich möchte 100 Gramm Käse und eine Flasche Wasser, bitte.",
+          "prompt": "What quantity of cheese does the person want?",
+          "options": [
+            {
+              "id": "a",
+              "text": "100 grams",
+              "feedback": "Correct. The person says 100 Gramm Käse."
+            },
+            {
+              "id": "b",
+              "text": "one kilo",
+              "feedback": "The person says 100 Gramm, not ein Kilo."
+            },
+            {
+              "id": "c",
+              "text": "one bottle",
+              "feedback": "Eine Flasche belongs to water, not cheese."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "For listening-style shopping items, connect the quantity to the correct noun."
+        },
+        {
+          "id": "v2-q06-form-price",
+          "type": "fill-blank",
+          "skill": "Goethe-style Schreiben form",
+          "title": "Fill a price field",
+          "context": "Situation: Die Tomaten kosten 2,50 Euro pro Kilo.",
+          "prompt": "Form field: Preis: ___",
+          "placeholder": "Type 2,50 Euro",
+          "acceptedAnswers": ["2,50 Euro", "2,50", "2.50 Euro", "2.50"],
+          "explanation": "Preis asks for the price, so 2,50 Euro fits."
+        },
+        {
+          "id": "v2-q07-speaking-card-trinken",
+          "type": "single-choice",
+          "skill": "Goethe-style Sprechen",
+          "title": "Ask about drinking",
+          "context": "Speaking card: Thema Essen und Trinken, Karte trinken.",
+          "prompt": "Which question fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Was trinken Sie gern?",
+              "feedback": "Correct. This asks about drinks."
+            },
+            {
+              "id": "b",
+              "text": "Wie ist Ihre Adresse?",
+              "feedback": "This asks for an address, not a drink."
+            },
+            {
+              "id": "c",
+              "text": "Wann ist der Termin?",
+              "feedback": "This asks about an appointment."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "A speaking-card question should stay close to the theme."
+        },
+        {
+          "id": "v2-q08-short-dialogue",
+          "type": "single-choice",
+          "skill": "Shop dialogue",
+          "title": "Choose a polite reply",
+          "context": "Shopkeeper: Sonst noch etwas?",
+          "prompt": "Which reply fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nein, danke.",
+              "feedback": "Correct. This politely says no."
+            },
+            {
+              "id": "b",
+              "text": "Ich heiße Brot.",
+              "feedback": "This means I am called bread, which does not fit."
+            },
+            {
+              "id": "c",
+              "text": "Am Montag um acht.",
+              "feedback": "This answers a time question, not a shop question."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Sonst noch etwas? can be answered with Ja... or Nein, danke."
+        }
+      ]
+    },
+    {
+      "id": "version-3",
+      "title": "Version 3",
+      "description": "Different shopping lists, euro amounts, offers, and polite buying phrases.",
+      "estimatedMinutes": 9,
+      "timeLimitMinutes": 8,
+      "questions": [
+        {
+          "id": "v3-q01-ein-brot",
+          "type": "single-choice",
+          "skill": "Polite buying phrases",
+          "title": "Choose the bread phrase",
+          "context": "You want to say: I would like bread.",
+          "prompt": "Ich möchte ___ Brot, bitte.",
+          "options": [
+            {
+              "id": "a",
+              "text": "ein",
+              "feedback": "Correct. Brot is neuter: ein Brot."
+            },
+            {
+              "id": "b",
+              "text": "einen",
+              "feedback": "Einen fits masculine nouns such as einen Kaffee."
+            },
+            {
+              "id": "c",
+              "text": "eine",
+              "feedback": "Eine fits feminine nouns such as eine Banane."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Das Brot uses ein in this buying phrase."
+        },
+        {
+          "id": "v3-q02-match-drinks",
+          "type": "matching",
+          "skill": "Drink vocabulary",
+          "title": "Match drinks",
+          "context": "A cafe menu lists drinks.",
+          "prompt": "Match each German drink word to English.",
+          "pairs": [
+            {
+              "id": "kaffee",
+              "left": "der Kaffee",
+              "right": "coffee",
+              "explanation": "Der Kaffee means coffee."
+            },
+            {
+              "id": "tee",
+              "left": "der Tee",
+              "right": "tea",
+              "explanation": "Der Tee means tea."
+            },
+            {
+              "id": "saft",
+              "left": "der Saft",
+              "right": "juice",
+              "explanation": "Der Saft means juice."
+            },
+            {
+              "id": "wasser",
+              "left": "das Wasser",
+              "right": "water",
+              "explanation": "Das Wasser means water."
+            }
+          ],
+          "explanation": "Drink words are useful in cafes and speaking tasks."
+        },
+        {
+          "id": "v3-q03-read-cafe-menu",
+          "type": "multi-choice",
+          "skill": "Reading a menu",
+          "title": "Read a small cafe menu",
+          "context": "Karte: Kaffee 2,50 Euro. Tee 2,00 Euro. Wasser 1,80 Euro.",
+          "prompt": "Which statements are correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Coffee costs 2,50 Euro.",
+              "feedback": "Correct. Kaffee 2,50 Euro."
+            },
+            {
+              "id": "b",
+              "text": "Tea costs 2,00 Euro.",
+              "feedback": "Correct. Tee 2,00 Euro."
+            },
+            {
+              "id": "c",
+              "text": "Water costs 1,80 Euro.",
+              "feedback": "Correct. Wasser 1,80 Euro."
+            },
+            {
+              "id": "d",
+              "text": "Coffee is the cheapest drink.",
+              "feedback": "Water is cheaper than coffee."
+            }
+          ],
+          "correctOptionIds": ["a", "b", "c"],
+          "explanation": "Small menus test item words and prices."
+        },
+        {
+          "id": "v3-q04-hoeren-style-total",
+          "type": "single-choice",
+          "skill": "Goethe-style Hören",
+          "title": "Hören-style total price",
+          "context": "You hear at the checkout: Das Brot kostet drei Euro, die Milch ein Euro zwanzig. Zusammen vier Euro zwanzig.",
+          "prompt": "What is the total?",
+          "options": [
+            {
+              "id": "a",
+              "text": "4,20 Euro",
+              "feedback": "Correct. Zusammen vier Euro zwanzig."
+            },
+            {
+              "id": "b",
+              "text": "3,20 Euro",
+              "feedback": "That misses the milk price."
+            },
+            {
+              "id": "c",
+              "text": "1,20 Euro",
+              "feedback": "That is the milk price, not the total."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Listen for zusammen when the task asks for the total."
+        },
+        {
+          "id": "v3-q05-read-opening-hours",
+          "type": "single-choice",
+          "skill": "Reading signs",
+          "title": "Read supermarket hours",
+          "context": "Schild: Supermarkt geöffnet Mo-Sa 8-20 Uhr. Sonntag geschlossen.",
+          "prompt": "When is the supermarket open?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Monday to Saturday, 8:00 to 20:00",
+              "feedback": "Correct. Mo-Sa 8-20 Uhr."
+            },
+            {
+              "id": "b",
+              "text": "Sunday, 8:00 to 20:00",
+              "feedback": "The sign says Sunday is closed."
+            },
+            {
+              "id": "c",
+              "text": "only Monday, 8:00 to 20:00",
+              "feedback": "Mo-Sa means Monday to Saturday."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Opening-hours signs often use weekday short forms."
+        },
+        {
+          "id": "v3-q06-shopping-note-fill",
+          "type": "fill-blank",
+          "skill": "Reading a shopping note",
+          "title": "Complete a shopping note",
+          "context": "Message: Bitte kauf eine Flasche Wasser.",
+          "prompt": "Shopping list: eine Flasche ___",
+          "placeholder": "Type Wasser",
+          "acceptedAnswers": ["Wasser", "wasser"],
+          "explanation": "The message asks for one bottle of water: eine Flasche Wasser."
+        },
+        {
+          "id": "v3-q07-speaking-answer-price",
+          "type": "single-choice",
+          "skill": "Goethe-style Sprechen",
+          "title": "Answer a price question",
+          "context": "Speaking: Your partner asks, Was kostet der Kaffee?",
+          "prompt": "Which answer fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Er kostet zwei Euro fünfzig.",
+              "feedback": "Correct. This gives the coffee price."
+            },
+            {
+              "id": "b",
+              "text": "Ich trinke gern Kaffee.",
+              "feedback": "This says you like coffee, but it does not give a price."
+            },
+            {
+              "id": "c",
+              "text": "Die Bäckerei ist dort.",
+              "feedback": "This gives a place, not a price."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Was kostet...? asks for a price."
+        },
+        {
+          "id": "v3-q08-sort-food-drink",
+          "type": "sort",
+          "skill": "Food categories",
+          "title": "Sort food and drink words",
+          "context": "Sort the words by what you can eat or drink.",
+          "prompt": "Put each word under food or drink.",
+          "buckets": [
+            { "id": "food", "label": "food" },
+            { "id": "drink", "label": "drink" }
+          ],
+          "items": [
+            { "id": "brot", "text": "Brot", "bucketId": "food" },
+            { "id": "kaese", "text": "Käse", "bucketId": "food" },
+            { "id": "kartoffeln", "text": "Kartoffeln", "bucketId": "food" },
+            { "id": "wasser", "text": "Wasser", "bucketId": "drink" },
+            { "id": "tee", "text": "Tee", "bucketId": "drink" },
+            { "id": "saft", "text": "Saft", "bucketId": "drink" }
+          ],
+          "explanation": "Sorting food and drink words helps with Essen und Trinken speaking prompts."
+        }
+      ]
+    }
+  ]
+}
