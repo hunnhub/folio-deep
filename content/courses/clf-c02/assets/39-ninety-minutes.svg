@@ -1,0 +1,39 @@
+<svg viewBox="0 0 960 490" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The ninety minutes as a bar. The first 75 minutes are the first pass through all questions. With 60 minutes left on the clock, 26 questions are answered. With 30 minutes left, 52. With 15 minutes left, all 65 have an answer. The last 15 minutes are the review: first the questions without an answer, then the flagged ones, then end the exam.">
+  <rect x="0" y="0" width="960" height="490" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="458" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">NINETY MINUTES, THREE CHECKPOINTS</text>
+  <text x="56" y="102" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">minutes left on the clock</text>
+  <text x="56.0" y="138" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">90</text>
+  <path d="M56.0,148 L56.0,164" fill="none" stroke="#26221c" stroke-width="2" />
+  <text x="338.6666666666667" y="138" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#26221c">60</text>
+  <path d="M338.6666666666667,148 L338.6666666666667,164" fill="none" stroke="#26221c" stroke-width="2" />
+  <text x="621.3333333333334" y="138" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#26221c">30</text>
+  <path d="M621.3333333333334,148 L621.3333333333334,164" fill="none" stroke="#26221c" stroke-width="2" />
+  <text x="762.6666666666666" y="138" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#26221c">15</text>
+  <path d="M762.6666666666666,148 L762.6666666666666,164" fill="none" stroke="#26221c" stroke-width="2" />
+  <text x="904.0" y="138" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="end" fill="#26221c">0</text>
+  <path d="M904.0,148 L904.0,164" fill="none" stroke="#26221c" stroke-width="2" />
+  <rect x="56.0" y="164" width="282.6666666666667" height="72" rx="4" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="197.33333333333334" y="207" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" text-anchor="middle" fill="#3a6b8a">questions 1 to 26</text>
+  <rect x="338.6666666666667" y="164" width="282.6666666666667" height="72" rx="4" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="480.0" y="207" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" text-anchor="middle" fill="#3a6b8a">27 to 52</text>
+  <rect x="621.3333333333334" y="164" width="141.33333333333326" height="72" rx="4" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="692.0" y="207" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" text-anchor="middle" fill="#3a6b8a">53 to 65</text>
+  <rect x="762.6666666666666" y="164" width="141.33333333333337" height="72" rx="4" fill="#e3efe9" stroke="#2f7e63" stroke-width="2" />
+  <text x="833.3333333333333" y="207" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" text-anchor="middle" fill="#2f7e63">review</text>
+  <path d="M338.6666666666667,236 L338.6666666666667,254" fill="none" stroke="#9c3b27" stroke-width="2" />
+  <text x="338.6666666666667" y="280" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#9c3b27">26 answered</text>
+  <path d="M621.3333333333334,236 L621.3333333333334,254" fill="none" stroke="#9c3b27" stroke-width="2" />
+  <text x="621.3333333333334" y="280" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#9c3b27">52 answered</text>
+  <path d="M762.6666666666666,236 L762.6666666666666,254" fill="none" stroke="#9c3b27" stroke-width="2" />
+  <text x="762.6666666666666" y="280" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#9c3b27">65 answered</text>
+  <path d="M40,314 L920,314" fill="none" stroke="#e0d9cb" stroke-width="1.5" />
+  <text x="56" y="352" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">on the way through</text>
+  <text x="56" y="386" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#26221c">Pick the best option you have.</text>
+  <text x="56" y="416" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#26221c">Not sure? Flag it as well.</text>
+  <text x="56" y="446" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#26221c">After two minutes, go on.</text>
+  <text x="510" y="352" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#2f7e63">in the review</text>
+  <text x="510" y="386" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#26221c">1. Questions without an answer</text>
+  <text x="510" y="416" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#26221c">2. Flagged questions</text>
+  <text x="510" y="446" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#26221c">3. End the exam</text>
+</svg>
