@@ -1,0 +1,29 @@
+<svg viewBox="0 0 960 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The same 150 GB of files in two kinds of storage. In a 500 GB Amazon EBS volume, 500 GB are billed: while its server runs, while its server is stopped, and while it is attached to nothing. In Amazon S3 or Amazon EFS, only the 150 GB that are stored are billed.">
+  <rect x="0" y="0" width="960" height="470" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="438" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" letter-spacing="1" fill="#26221c">150 GB OF FILES, TWO KINDS OF BILL</text>
+  <text x="40" y="170" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">EBS volume,</text>
+  <text x="40" y="194" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">500 GB (gp3)</text>
+  <rect x="290" y="84" width="440" height="48" rx="6" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2.5" />
+  <rect x="290" y="84" width="132" height="48" rx="6" fill="#3a6b8a" stroke="#3a6b8a" stroke-width="2.5" />
+  <text x="356" y="115" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#fdfcfa">files</text>
+  <text x="580" y="115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">server is running</text>
+  <text x="748" y="115" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">500 GB billed</text>
+  <rect x="290" y="150" width="440" height="48" rx="6" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2.5" />
+  <rect x="290" y="150" width="132" height="48" rx="6" fill="#3a6b8a" stroke="#3a6b8a" stroke-width="2.5" />
+  <text x="356" y="181" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#fdfcfa">files</text>
+  <text x="580" y="181" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">server is stopped</text>
+  <text x="748" y="181" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">500 GB billed</text>
+  <rect x="290" y="216" width="440" height="48" rx="6" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2.5" />
+  <rect x="290" y="216" width="132" height="48" rx="6" fill="#3a6b8a" stroke="#3a6b8a" stroke-width="2.5" />
+  <text x="356" y="247" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#fdfcfa">files</text>
+  <text x="580" y="247" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">attached to nothing</text>
+  <text x="748" y="247" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">500 GB billed</text>
+  <path d="M40,294 L920,294" fill="none" stroke="#e0d9cb" stroke-width="1.5" />
+  <text x="40" y="340" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">S3 or EFS,</text>
+  <text x="40" y="364" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">no fixed size</text>
+  <rect x="290" y="322" width="132" height="48" rx="6" fill="#3a6b8a" stroke="#3a6b8a" stroke-width="2.5" />
+  <text x="356" y="353" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#fdfcfa">files</text>
+  <text x="748" y="353" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#2f7e63">150 GB billed</text>
+  <text x="290" y="418" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">EBS bills the size you reserved. S3 and EFS bill what is in them.</text>
+</svg>
