@@ -51,6 +51,7 @@ import { usesVisualKit } from "@/lib/lesson-blocks/visual-kit";
 import { CloudKitEnhancer } from "@/components/cloud-kit";
 import { usesCloudKit } from "@/lib/lesson-blocks/cloud-kit";
 import { getAccessibleLessonWithContext } from "@/lib/learn-access";
+import { lessonLabel } from "@/lib/lesson-number";
 
 type Props = { params: Promise<{ course: string; lesson: string }> };
 
@@ -134,10 +135,10 @@ export default async function LessonPage({ params }: Props) {
   const reviewHref = hasMistakeBank ? `/learn/${course}/review` : null;
 
   const lessonMeta = {
-    index,
-    total,
+    number: current.number,
     readingTime: current.readingTime,
   };
+  const currentLabel = lessonLabel(current.number);
 
   const topicsHref = getCourseChecklist(course)
     ? `/learn/${course}/topics`
@@ -171,7 +172,7 @@ export default async function LessonPage({ params }: Props) {
       />
       <ReadingProgress />
 
-      <CourseNavDrawer position={{ index, total }}>
+      <CourseNavDrawer position={{ number: current.number }}>
         <CourseSidebar
           courseSlug={data.slug}
           courseTitle={data.title}
@@ -189,7 +190,8 @@ export default async function LessonPage({ params }: Props) {
         <article className="mx-auto max-w-3xl py-10 lg:py-16">
             <header>
               <p className="label">
-                {current.section} · Lesson {index + 1} of {total}
+                {current.section}
+                {currentLabel ? ` · ${currentLabel}` : ""}
               </p>
               <h1 className="mt-4 text-balance font-display text-3xl font-semibold leading-tight tracking-tight sm:text-[2.5rem]">
                 {current.title}

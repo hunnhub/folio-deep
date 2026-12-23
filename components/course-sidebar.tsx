@@ -16,6 +16,7 @@ import {
   RotateCcwIcon,
 } from "@/components/learn-icons";
 import { useDueCount } from "@/components/review/study-store";
+import { formatLessonNumber, lessonLabel } from "@/lib/lesson-number";
 
 type SidebarExercise = {
   href: string;
@@ -132,8 +133,8 @@ export function CourseSidebar({
   topicsHref?: string | null;
   /** The mistake bank and readiness page of an exam-prep guide. */
   reviewHref?: string | null;
-  /** Position + length of the current lesson, for the header meta. */
-  current?: { index: number; total: number; readingTime: number };
+  /** The current lesson's own number and length, for the header meta. */
+  current?: { number: number | null; readingTime: number };
 }) {
   const pathname = usePathname();
   const { completed, hydrated, isComplete, setComplete } =
@@ -163,7 +164,7 @@ export function CourseSidebar({
     if (link) followActiveLink(link);
   }, [activeId]);
 
-  let counter = 0;
+  const currentLabel = current ? lessonLabel(current.number) : null;
 
   return (
     <div>
@@ -176,8 +177,8 @@ export function CourseSidebar({
 
       {current && (
         <p className="label mt-3 text-[0.56rem] text-faint">
-          Lesson {current.index + 1} of {current.total} · {current.readingTime}{" "}
-          min
+          {currentLabel ? `${currentLabel} · ` : ""}
+          {current.readingTime} min
         </p>
       )}
 
@@ -305,7 +306,7 @@ export function CourseSidebar({
               </p>
               <ul className="-mx-2">
                 {section.lessons.map((lesson) => {
-                  const number = ++counter;
+                  const number = formatLessonNumber(lesson.number);
                   const href = `/learn/${courseSlug}/${lesson.slug}`;
                   const active = pathname === href;
                   const finished = isComplete(lesson.slug);
@@ -341,7 +342,7 @@ export function CourseSidebar({
                           {finished ? (
                             <CheckIcon className="h-3.5 w-3.5" />
                           ) : (
-                            String(number).padStart(2, "0")
+                            number
                           )}
                         </span>
                         <span className={active ? "font-medium" : undefined}>

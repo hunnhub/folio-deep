@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CloseIcon, ListIcon } from "@/components/learn-icons";
+import { lessonLabel } from "@/lib/lesson-number";
 
 /**
  * The course contents on small screens. A slim bar pinned just under the site
@@ -15,10 +16,11 @@ export function CourseNavDrawer({
   position,
 }: {
   children: React.ReactNode;
-  /** The reader's place in the guide, shown beside the Contents button. */
-  position?: { index: number; total: number };
+  /** The current lesson's own number, shown beside the Contents button. */
+  position?: { number: number | null };
 }) {
   const [open, setOpen] = useState(false);
+  const label = position ? lessonLabel(position.number) : null;
 
   // While open: lock body scroll and close on Escape.
   useEffect(() => {
@@ -51,11 +53,8 @@ export function CourseNavDrawer({
             <ListIcon className="h-[1.125rem] w-[1.125rem]" />
             Contents
           </button>
-          {position && (
-            <span className="label text-[0.6rem] text-faint">
-              Lesson {position.index + 1}{" "}
-              <span className="text-faint/70">/ {position.total}</span>
-            </span>
+          {label && (
+            <span className="label text-[0.6rem] text-faint">{label}</span>
           )}
         </div>
       </div>
