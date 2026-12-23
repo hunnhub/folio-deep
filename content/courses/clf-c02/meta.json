@@ -23,6 +23,15 @@
       "questions": 65,
       "minutes": 90
     },
+    "realScreen": {
+      "clock": "Top right, with a warning when 5 minutes are left",
+      "flag": "Top right",
+      "move": "Bottom left",
+      "review": "Opens after the last question",
+      "board": "In online exams, empty again if the connection drops",
+      "display": "AWS doesn't mention it",
+      "aids": "AWS doesn't mention them"
+    },
     "domains": [
       {
         "code": "1",
