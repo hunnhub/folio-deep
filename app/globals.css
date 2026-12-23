@@ -394,11 +394,20 @@
 .prose ol {
   padding-left: 1.4em;
 }
+/* Tailwind's reset removes the numbers of every list. Lists written in Markdown
+   get them back; lists inside components carry a class and keep their own look. */
+.prose ol:where(:not([class])) {
+  list-style: decimal;
+}
 .prose li + li {
   margin-top: 0.5em;
 }
 .prose li::marker {
   color: var(--faint);
+}
+.prose ol:where(:not([class])) > li::marker {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 .prose ul > li::marker {
   content: "–  ";
