@@ -1,0 +1,75 @@
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AWS Systems Manager in the middle controls many servers at once, EC2 instances in AWS as well as servers in a company&#x27;s own building. Four of its tools are shown: Patch Manager installs updates, Run Command runs one command everywhere, Session Manager opens a shell without open ports, and Parameter Store keeps settings.">
+  <defs>
+    <marker id="f30m-arrow-26221c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="480" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="448" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <rect x="40" y="44" width="400" height="388" rx="10" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="240" y="82" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" text-anchor="middle" fill="#3a6b8a">Systems Manager</text>
+  <rect x="60" y="102" width="360" height="68" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="1.5" />
+  <text x="80" y="131" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#3a6b8a">Patch Manager</text>
+  <text x="80" y="156" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">install updates</text>
+  <rect x="60" y="182" width="360" height="68" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="1.5" />
+  <text x="80" y="211" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#3a6b8a">Run Command</text>
+  <text x="80" y="236" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">one command, all servers</text>
+  <rect x="60" y="262" width="360" height="68" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="1.5" />
+  <text x="80" y="291" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#3a6b8a">Session Manager</text>
+  <text x="80" y="316" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">a shell without open ports</text>
+  <rect x="60" y="342" width="360" height="68" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="1.5" />
+  <text x="80" y="371" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#3a6b8a">Parameter Store</text>
+  <text x="80" y="396" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">keep settings</text>
+
+  <!-- AWS -->
+  <rect x="560" y="44" width="360" height="176" rx="10" fill="#e3efe9" stroke="#2f7e63" stroke-width="2" />
+  <text x="580" y="80" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#2f7e63">EC2 instances in AWS</text>
+  <rect x="582" y="100" width="42" height="58" rx="4" fill="#fdfcfa" stroke="#2f7e63" stroke-width="1.5" />
+  <path d="M591,114 L615,114" fill="none" stroke="#2f7e63" stroke-width="2" />
+  <path d="M591,124 L615,124" fill="none" stroke="#2f7e63" stroke-width="2" />
+  <circle cx="595" cy="144" r="4" fill="#2f7e63" />
+  <rect x="636" y="100" width="42" height="58" rx="4" fill="#fdfcfa" stroke="#2f7e63" stroke-width="1.5" />
+  <path d="M645,114 L669,114" fill="none" stroke="#2f7e63" stroke-width="2" />
+  <path d="M645,124 L669,124" fill="none" stroke="#2f7e63" stroke-width="2" />
+  <circle cx="649" cy="144" r="4" fill="#2f7e63" />
+  <rect x="690" y="100" width="42" height="58" rx="4" fill="#fdfcfa" stroke="#2f7e63" stroke-width="1.5" />
+  <path d="M699,114 L723,114" fill="none" stroke="#2f7e63" stroke-width="2" />
+  <path d="M699,124 L723,124" fill="none" stroke="#2f7e63" stroke-width="2" />
+  <circle cx="703" cy="144" r="4" fill="#2f7e63" />
+  <rect x="744" y="100" width="42" height="58" rx="4" fill="#fdfcfa" stroke="#2f7e63" stroke-width="1.5" />
+  <path d="M753,114 L777,114" fill="none" stroke="#2f7e63" stroke-width="2" />
+  <path d="M753,124 L777,124" fill="none" stroke="#2f7e63" stroke-width="2" />
+  <circle cx="757" cy="144" r="4" fill="#2f7e63" />
+  <rect x="798" y="100" width="42" height="58" rx="4" fill="#fdfcfa" stroke="#2f7e63" stroke-width="1.5" />
+  <path d="M807,114 L831,114" fill="none" stroke="#2f7e63" stroke-width="2" />
+  <path d="M807,124 L831,124" fill="none" stroke="#2f7e63" stroke-width="2" />
+  <circle cx="811" cy="144" r="4" fill="#2f7e63" />
+  <rect x="852" y="100" width="42" height="58" rx="4" fill="#fdfcfa" stroke="#2f7e63" stroke-width="1.5" />
+  <path d="M861,114 L885,114" fill="none" stroke="#2f7e63" stroke-width="2" />
+  <path d="M861,124 L885,124" fill="none" stroke="#2f7e63" stroke-width="2" />
+  <circle cx="865" cy="144" r="4" fill="#2f7e63" />
+  <text x="580" y="196" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">and so on, 300 of them</text>
+
+  <!-- own -->
+  <rect x="560" y="256" width="360" height="176" rx="10" fill="#efebe2" stroke="#7c7468" stroke-width="2" />
+  <text x="580" y="292" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">your own building</text>
+  <rect x="582" y="312" width="42" height="58" rx="4" fill="#fdfcfa" stroke="#7c7468" stroke-width="1.5" />
+  <path d="M591,326 L615,326" fill="none" stroke="#7c7468" stroke-width="2" />
+  <path d="M591,336 L615,336" fill="none" stroke="#7c7468" stroke-width="2" />
+  <circle cx="595" cy="356" r="4" fill="#7c7468" />
+  <rect x="636" y="312" width="42" height="58" rx="4" fill="#fdfcfa" stroke="#7c7468" stroke-width="1.5" />
+  <path d="M645,326 L669,326" fill="none" stroke="#7c7468" stroke-width="2" />
+  <path d="M645,336 L669,336" fill="none" stroke="#7c7468" stroke-width="2" />
+  <circle cx="649" cy="356" r="4" fill="#7c7468" />
+  <rect x="690" y="312" width="42" height="58" rx="4" fill="#fdfcfa" stroke="#7c7468" stroke-width="1.5" />
+  <path d="M699,326 L723,326" fill="none" stroke="#7c7468" stroke-width="2" />
+  <path d="M699,336 L723,336" fill="none" stroke="#7c7468" stroke-width="2" />
+  <circle cx="703" cy="356" r="4" fill="#7c7468" />
+  <rect x="744" y="312" width="42" height="58" rx="4" fill="#fdfcfa" stroke="#7c7468" stroke-width="1.5" />
+  <path d="M753,326 L777,326" fill="none" stroke="#7c7468" stroke-width="2" />
+  <path d="M753,336 L777,336" fill="none" stroke="#7c7468" stroke-width="2" />
+  <circle cx="757" cy="356" r="4" fill="#7c7468" />
+  <text x="580" y="408" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">the same tools work here too</text>
+  <path d="M440,238 C500,238 500,132 554,132" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f30m-arrow-26221c)" />
+  <path d="M440,238 C500,238 500,344 554,344" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f30m-arrow-26221c)" />
+</svg>
