@@ -1,0 +1,46 @@
+<svg viewBox="0 0 960 632" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One exam question taken apart. The story: a theater runs its MySQL database on one EC2 instance. That a colleague who has left set it up six years ago is only scenery. What must be true: the database must keep working if a whole Availability Zone fails. The word that decides: LEAST operational overhead. Below, four options are checked against both. MySQL on two EC2 instances in two zones survives a zone failure but is not little work. A larger EC2 instance does neither. Amazon RDS in one zone is little work but does not survive. Amazon RDS with Multi-AZ does both and is the answer.">
+  <rect x="0" y="0" width="960" height="632" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="600" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">ONE QUESTION, TAKEN APART</text>
+  <rect x="40" y="82" width="880" height="238" rx="8" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="68" y="120.0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#26221c">A theater runs its MySQL database on one EC2 instance.</text>
+  <path d="M662,113.0 L690,113.0" fill="none" stroke="#7c7468" stroke-width="2" />
+  <text x="702" y="119.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">the story</text>
+  <text x="68" y="158.0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#7c7468">A colleague who has left set it up six years ago.</text>
+  <path d="M662,151.0 L690,151.0" fill="none" stroke="#7c7468" stroke-width="2" />
+  <text x="702" y="157.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">scenery</text>
+  <rect x="56" y="178" width="590" height="66" rx="6" fill="#e6eef3" />
+  <path d="M662,211.0 L690,211.0" fill="none" stroke="#3a6b8a" stroke-width="2" />
+  <text x="702" y="217.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">must be true</text>
+  <rect x="56" y="258" width="590" height="44" rx="6" fill="#f3e3dd" />
+  <text x="68" y="287.0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#9c3b27">Which solution has the LEAST operational overhead?</text>
+  <path d="M662,280.0 L690,280.0" fill="none" stroke="#9c3b27" stroke-width="2" />
+  <text x="702" y="286.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">decides</text>
+  <text x="68" y="204" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#26221c">The database must keep working if a whole</text>
+  <text x="68" y="232" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#26221c">Availability Zone fails.</text>
+
+  <!-- elimination -->
+  <text x="56" y="364" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">the four options</text>
+  <text x="662" y="364" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">survives?</text>
+  <text x="826" y="364" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">little work?</text>
+  <rect x="40" y="380" width="880" height="48" rx="8" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="60" y="411" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">A</text>
+  <text x="92" y="411" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#26221c">MySQL on two EC2 instances, in two zones</text>
+  <text x="662" y="411" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#2f7e63">yes</text>
+  <text x="826" y="411" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">no</text>
+  <rect x="40" y="436" width="880" height="48" rx="8" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="60" y="467" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">B</text>
+  <text x="92" y="467" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#26221c">MySQL on one larger EC2 instance</text>
+  <text x="662" y="467" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">no</text>
+  <text x="826" y="467" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">no</text>
+  <rect x="40" y="492" width="880" height="48" rx="8" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="60" y="523" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">C</text>
+  <text x="92" y="523" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#26221c">Amazon RDS for MySQL, in one zone</text>
+  <text x="662" y="523" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">no</text>
+  <text x="826" y="523" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#2f7e63">yes</text>
+  <rect x="40" y="548" width="880" height="48" rx="8" fill="#e3efe9" stroke="#2f7e63" stroke-width="2" />
+  <text x="60" y="579" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#2f7e63">D</text>
+  <text x="92" y="579" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#26221c">Amazon RDS for MySQL, Multi-AZ</text>
+  <text x="662" y="579" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#2f7e63">yes</text>
+  <text x="826" y="579" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#2f7e63">yes</text>
+</svg>
