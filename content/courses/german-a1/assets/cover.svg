@@ -1,0 +1,101 @@
+<svg viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="German A1: the articles der, die and das changing to den and dem across the nominative, accusative and dative, and two sentences showing that the verb always takes second place.">
+  <defs>
+    <pattern id="de-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="1.4" fill="#d3c8b4" fill-opacity="0.5" />
+    </pattern>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="1200" height="675" fill="#f7f5ef" />
+  <rect x="28" y="28" width="1144" height="619" fill="url(#de-grid)" />
+  <rect x="28" y="28" width="1144" height="619" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="72" y="104" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="27" letter-spacing="6" fill="#26221c">GERMAN A1</text>
+  <text x="72" y="134" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" letter-spacing="3.5" fill="#7c7468">FROM THE FIRST HALLO</text>
+  <text x="1128" y="104" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" letter-spacing="2" fill="#9c3b27">Goethe A1</text>
+  <text x="1128" y="134" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="2.5" fill="#7c7468">HÖREN · LESEN · SCHREIBEN · SPRECHEN</text>
+
+  <!-- Left: the article follows the case. Tinted cells are the forms that change. -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+    <text x="72" y="216" font-size="14" letter-spacing="3" fill="#7c7468">THE ARTICLE FOLLOWS THE CASE</text>
+
+    <!-- Column heads: one colour per gender -->
+    <rect x="224" y="236" width="104" height="4" rx="2" fill="#3a6b8a" />
+    <rect x="340" y="236" width="104" height="4" rx="2" fill="#9c3b27" />
+    <rect x="456" y="236" width="104" height="4" rx="2" fill="#2f7e63" />
+
+    <text x="72" y="301" font-size="16" fill="#7c7468">Nominativ</text>
+    <text x="72" y="377" font-size="16" fill="#7c7468">Akkusativ</text>
+    <text x="72" y="453" font-size="16" fill="#7c7468">Dativ</text>
+
+    <!-- Nominativ -->
+    <rect x="224" y="256" width="104" height="64" rx="9" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+    <text x="276" y="296" text-anchor="middle" font-size="22" fill="#345f7a">der</text>
+    <rect x="340" y="256" width="104" height="64" rx="9" fill="#fdfcfa" stroke="#9c3b27" stroke-width="2" />
+    <text x="392" y="296" text-anchor="middle" font-size="22" fill="#8a3422">die</text>
+    <rect x="456" y="256" width="104" height="64" rx="9" fill="#fdfcfa" stroke="#2f7e63" stroke-width="2" />
+    <text x="508" y="296" text-anchor="middle" font-size="22" fill="#2f6b50">das</text>
+
+    <!-- Akkusativ: only the masculine moves -->
+    <rect x="224" y="332" width="104" height="64" rx="9" fill="#eef1f5" stroke="#3a6b8a" stroke-width="2" />
+    <text x="276" y="372" text-anchor="middle" font-size="22" font-weight="700" fill="#345f7a">den</text>
+    <rect x="340" y="332" width="104" height="64" rx="9" fill="#fdfcfa" stroke="#9c3b27" stroke-width="2" />
+    <text x="392" y="372" text-anchor="middle" font-size="22" fill="#8a3422">die</text>
+    <rect x="456" y="332" width="104" height="64" rx="9" fill="#fdfcfa" stroke="#2f7e63" stroke-width="2" />
+    <text x="508" y="372" text-anchor="middle" font-size="22" fill="#2f6b50">das</text>
+
+    <!-- Dativ: all three move -->
+    <rect x="224" y="408" width="104" height="64" rx="9" fill="#eef1f5" stroke="#3a6b8a" stroke-width="2" />
+    <text x="276" y="448" text-anchor="middle" font-size="22" font-weight="700" fill="#345f7a">dem</text>
+    <rect x="340" y="408" width="104" height="64" rx="9" fill="#f6e7e0" stroke="#9c3b27" stroke-width="2" />
+    <text x="392" y="448" text-anchor="middle" font-size="22" font-weight="700" fill="#8a3422">der</text>
+    <rect x="456" y="408" width="104" height="64" rx="9" fill="#eef4ef" stroke="#2f7e63" stroke-width="2" />
+    <text x="508" y="448" text-anchor="middle" font-size="22" font-weight="700" fill="#2f6b50">dem</text>
+
+    <text x="224" y="510" font-size="13" letter-spacing="1" fill="#a99c81">masculine · feminine · neuter</text>
+  </g>
+
+  <!-- Right: the conjugated verb holds slot 2, whatever comes first -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+    <text x="640" y="216" font-size="14" letter-spacing="3" fill="#7c7468">THE VERB TAKES SLOT 2</text>
+
+    <!-- The fixed slot, drawn first so the words sit on top -->
+    <line x1="815" y1="252" x2="815" y2="484" stroke="#9c3b27" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round" />
+
+    <!-- Ich wohne in Siegen. -->
+    <g font-size="13" fill="#a99c81">
+      <text x="646" y="290">1</text>
+      <text x="764" y="290" fill="#9c3b27">2</text>
+      <text x="892" y="290">3</text>
+    </g>
+    <rect x="640" y="300" width="104" height="60" rx="9" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+    <text x="692" y="337" text-anchor="middle" font-size="20" fill="#26221c">Ich</text>
+    <rect x="758" y="300" width="114" height="60" rx="9" fill="#f6e7e0" stroke="#9c3b27" stroke-width="2" />
+    <text x="815" y="337" text-anchor="middle" font-size="20" fill="#8a3422">wohne</text>
+    <rect x="886" y="300" width="170" height="60" rx="9" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+    <text x="971" y="337" text-anchor="middle" font-size="20" fill="#26221c">in Siegen.</text>
+
+    <!-- Heute lerne ich Deutsch. -->
+    <g font-size="13" fill="#a99c81">
+      <text x="646" y="400">1</text>
+      <text x="764" y="400" fill="#9c3b27">2</text>
+      <text x="892" y="400">3</text>
+      <text x="976" y="400">4</text>
+    </g>
+    <rect x="640" y="410" width="104" height="60" rx="9" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+    <text x="692" y="447" text-anchor="middle" font-size="20" fill="#26221c">Heute</text>
+    <rect x="758" y="410" width="114" height="60" rx="9" fill="#f6e7e0" stroke="#9c3b27" stroke-width="2" />
+    <text x="815" y="447" text-anchor="middle" font-size="20" fill="#8a3422">lerne</text>
+    <rect x="886" y="410" width="70" height="60" rx="9" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+    <text x="921" y="447" text-anchor="middle" font-size="20" fill="#26221c">ich</text>
+    <rect x="970" y="410" width="140" height="60" rx="9" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+    <text x="1040" y="447" text-anchor="middle" font-size="20" fill="#26221c">Deutsch.</text>
+
+    <text x="640" y="510" font-size="13" letter-spacing="1" fill="#a99c81">move a word to the front, the verb stays put</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="72" y1="592" x2="1128" y2="592" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="600" y="624" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" letter-spacing="1.5" fill="#6e675b">sounds, articles, word order, the cases, and the Goethe A1 exam</text>
+</svg>
