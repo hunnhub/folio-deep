@@ -1,0 +1,105 @@
+<svg viewBox="0 0 960 576" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five instance types drawn to scale by what they contain. A compute optimized c7g.large has 2 vCPUs and 4 GiB of memory. A general purpose m7g.large has 2 vCPUs and 8 GiB. A memory optimized r7g.large has 2 vCPUs and 16 GiB. A storage optimized i7i.large has 2 vCPUs, 16 GiB and its own fast local disk. An accelerated computing g6.xlarge has 4 vCPUs, 16 GiB and a GPU.">
+  <rect x="0" y="0" width="960" height="576" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="544" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">WHAT EACH FAMILY HAS MORE OF</text>
+  <text x="330" y="98" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">vCPUs</text>
+  <text x="456" y="98" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">memory</text>
+  <text x="760" y="98" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">extra part</text>
+  <rect x="32" y="112" width="896" height="72" rx="8" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="48" y="143" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Compute optimized</text>
+  <text x="48" y="169" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">c7g.large</text>
+  <rect x="330" y="136" width="18" height="24" rx="3" fill="#3a6b8a" />
+  <rect x="354" y="136" width="18" height="24" rx="3" fill="#3a6b8a" />
+  <rect x="456" y="136" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="469" y="136" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="482" y="136" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="495" y="136" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <text x="518" y="155" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">4 GiB</text>
+  <rect x="32" y="194" width="896" height="72" rx="8" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="48" y="225" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">General purpose</text>
+  <text x="48" y="251" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">m7g.large</text>
+  <rect x="330" y="218" width="18" height="24" rx="3" fill="#3a6b8a" />
+  <rect x="354" y="218" width="18" height="24" rx="3" fill="#3a6b8a" />
+  <rect x="456" y="218" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="469" y="218" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="482" y="218" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="495" y="218" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="508" y="218" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="521" y="218" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="534" y="218" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="547" y="218" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <text x="570" y="237" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">8 GiB</text>
+  <rect x="32" y="276" width="896" height="72" rx="8" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="48" y="307" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Memory optimized</text>
+  <text x="48" y="333" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">r7g.large</text>
+  <rect x="330" y="300" width="18" height="24" rx="3" fill="#3a6b8a" />
+  <rect x="354" y="300" width="18" height="24" rx="3" fill="#3a6b8a" />
+  <rect x="456" y="300" width="9" height="24" rx="2" fill="#9c3b27" />
+  <rect x="469" y="300" width="9" height="24" rx="2" fill="#9c3b27" />
+  <rect x="482" y="300" width="9" height="24" rx="2" fill="#9c3b27" />
+  <rect x="495" y="300" width="9" height="24" rx="2" fill="#9c3b27" />
+  <rect x="508" y="300" width="9" height="24" rx="2" fill="#9c3b27" />
+  <rect x="521" y="300" width="9" height="24" rx="2" fill="#9c3b27" />
+  <rect x="534" y="300" width="9" height="24" rx="2" fill="#9c3b27" />
+  <rect x="547" y="300" width="9" height="24" rx="2" fill="#9c3b27" />
+  <rect x="560" y="300" width="9" height="24" rx="2" fill="#9c3b27" />
+  <rect x="573" y="300" width="9" height="24" rx="2" fill="#9c3b27" />
+  <rect x="586" y="300" width="9" height="24" rx="2" fill="#9c3b27" />
+  <rect x="599" y="300" width="9" height="24" rx="2" fill="#9c3b27" />
+  <rect x="612" y="300" width="9" height="24" rx="2" fill="#9c3b27" />
+  <rect x="625" y="300" width="9" height="24" rx="2" fill="#9c3b27" />
+  <rect x="638" y="300" width="9" height="24" rx="2" fill="#9c3b27" />
+  <rect x="651" y="300" width="9" height="24" rx="2" fill="#9c3b27" />
+  <text x="674" y="319" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">16 GiB</text>
+  <rect x="32" y="358" width="896" height="72" rx="8" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="48" y="389" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Storage optimized</text>
+  <text x="48" y="415" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">i7i.large</text>
+  <rect x="330" y="382" width="18" height="24" rx="3" fill="#3a6b8a" />
+  <rect x="354" y="382" width="18" height="24" rx="3" fill="#3a6b8a" />
+  <rect x="456" y="382" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="469" y="382" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="482" y="382" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="495" y="382" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="508" y="382" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="521" y="382" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="534" y="382" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="547" y="382" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="560" y="382" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="573" y="382" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="586" y="382" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="599" y="382" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="612" y="382" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="625" y="382" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="638" y="382" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="651" y="382" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <text x="674" y="401" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">16 GiB</text>
+  <rect x="760" y="374" width="152" height="40" rx="6" fill="#f3e3dd" stroke="#9c3b27" stroke-width="1.5" />
+  <text x="836" y="400" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">local disks</text>
+  <rect x="32" y="440" width="896" height="72" rx="8" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="48" y="471" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Accelerated</text>
+  <text x="48" y="497" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">g6.xlarge</text>
+  <rect x="330" y="464" width="18" height="24" rx="3" fill="#3a6b8a" />
+  <rect x="354" y="464" width="18" height="24" rx="3" fill="#3a6b8a" />
+  <rect x="378" y="464" width="18" height="24" rx="3" fill="#3a6b8a" />
+  <rect x="402" y="464" width="18" height="24" rx="3" fill="#3a6b8a" />
+  <rect x="456" y="464" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="469" y="464" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="482" y="464" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="495" y="464" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="508" y="464" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="521" y="464" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="534" y="464" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="547" y="464" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="560" y="464" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="573" y="464" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="586" y="464" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="599" y="464" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="612" y="464" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="625" y="464" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="638" y="464" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <rect x="651" y="464" width="9" height="24" rx="2" fill="#bf7034" fill-opacity="0.55" />
+  <text x="674" y="483" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">16 GiB</text>
+  <rect x="760" y="456" width="152" height="40" rx="6" fill="#f3e3dd" stroke="#9c3b27" stroke-width="1.5" />
+  <text x="836" y="482" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">GPU</text>
+  <text x="40" y="546" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">One bar is one vCPU or one GiB. Sizes at the time of writing.</text>
+</svg>
