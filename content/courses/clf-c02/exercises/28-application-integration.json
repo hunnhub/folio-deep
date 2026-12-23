@@ -1,0 +1,406 @@
+{
+  "title": "Practice set: messages, events and business apps",
+  "description": "Twelve exam-style questions on Amazon SQS, Amazon SNS, Amazon EventBridge, AWS Step Functions, Amazon SES and Amazon Connect, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statement 3.8 (application integration and business application services) and the in-scope services list",
+    "AWS Decision Guide, Amazon SQS, Amazon SNS, or Amazon EventBridge?",
+    "Amazon SQS Developer Guide, What is Amazon Simple Queue Service?, and Amazon SNS Developer Guide, What is Amazon SNS? (fanout)",
+    "Amazon EventBridge User Guide, What is Amazon EventBridge?",
+    "AWS Step Functions Developer Guide, What is Step Functions?",
+    "Amazon SES Developer Guide, What is Amazon SES?, and Amazon Connect Administrator Guide, introduction"
+  ],
+  "questions": [
+    {
+      "id": "q01-ticket-rush",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "When the concert goes on sale",
+      "prompt": "A ticket website sends orders to a payment program. When a big concert goes on sale, orders arrive ten times faster than payments can be processed. The company wants to keep the orders safe until the payment program can take them. Which AWS service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon SNS",
+          "feedback": "SNS pushes messages immediately. The payment program would still be flooded."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EventBridge",
+          "feedback": "EventBridge routes events to targets at once. It is not a place where work waits for a free worker."
+        },
+        {
+          "id": "c",
+          "text": "Amazon SES",
+          "feedback": "SES sends emails."
+        },
+        {
+          "id": "d",
+          "text": "Amazon SQS",
+          "feedback": "Correct. A queue stores the orders, and the payment program takes them at its own speed."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "A rush that a slow receiver works through later needs a queue: Amazon SQS."
+    },
+    {
+      "id": "q02-alarm-to-engineers",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "Wake somebody up",
+      "prompt": "An Amazon CloudWatch alarm watches a web server. When it goes off, five engineers should receive an email and a text message. Which AWS service delivers these notifications?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon SNS",
+          "feedback": "Correct. The alarm publishes to an SNS topic, and SNS pushes the message to every subscriber by email and text message."
+        },
+        {
+          "id": "b",
+          "text": "Amazon SQS",
+          "feedback": "A queue waits for a program to pick up its messages. It does not write to people."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Connect",
+          "feedback": "Connect is a contact center for customers and agents."
+        },
+        {
+          "id": "d",
+          "text": "AWS Step Functions",
+          "feedback": "Step Functions coordinates workflows and is not needed to send one alert."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Alerts to many people at once: Amazon SNS."
+    },
+    {
+      "id": "q03-saas-events",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "A new lead in another app",
+      "prompt": "A company uses a sales application from another vendor. When a new contact is created there, an AWS Lambda function should run. The company wants to define this with rules and without writing its own connection. Which service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Direct Connect",
+          "feedback": "Direct Connect is a private network line between a company and AWS."
+        },
+        {
+          "id": "b",
+          "text": "Amazon SQS",
+          "feedback": "A queue has no rules for events from other vendors' applications."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EventBridge",
+          "feedback": "Correct. EventBridge can receive events from other companies' applications and route them to targets by rule."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Athena",
+          "feedback": "Athena runs SQL queries on files in Amazon S3."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Events from AWS services, other apps and your own code, sent on by rules: Amazon EventBridge."
+    },
+    {
+      "id": "q04-loan-approval",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "Six steps to a loan",
+      "prompt": "A bank approves loans in six steps, some automatic and some done by an employee. Each step depends on the one before. The bank wants to model this as a visual workflow that calls several AWS services. Which service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS CodePipeline",
+          "feedback": "CodePipeline automates the steps of releasing software, not of approving loans."
+        },
+        {
+          "id": "b",
+          "text": "AWS Step Functions",
+          "feedback": "Correct. Step Functions coordinates several steps and services in a visual workflow."
+        },
+        {
+          "id": "c",
+          "text": "Amazon SNS",
+          "feedback": "SNS broadcasts a message and does not keep track of steps."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Redshift",
+          "feedback": "Redshift is a data warehouse."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Coordinate several steps in order: AWS Step Functions."
+    },
+    {
+      "id": "q05-password-reset-mail",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "Forgot your password?",
+      "prompt": "A developer wants an application to send password reset emails and receipts to customers. Which AWS service is designed for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon SQS",
+          "feedback": "SQS passes messages between programs, not to customers' mailboxes."
+        },
+        {
+          "id": "b",
+          "text": "Amazon WorkSpaces",
+          "feedback": "WorkSpaces provides virtual desktops."
+        },
+        {
+          "id": "c",
+          "text": "Amazon SES",
+          "feedback": "Correct. SES is an email platform for applications, and single emails such as receipts and resets are a typical use."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Connect",
+          "feedback": "Connect gives service agents phone lines and chat."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Applications that send email to customers use Amazon SES."
+    },
+    {
+      "id": "q06-call-center-move",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "No more phone cabinet",
+      "prompt": "An airline wants to replace the phone system of its customer service with a service in the cloud. Agents should take calls and chats in a browser. Which AWS service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Connect",
+          "feedback": "Correct. Amazon Connect is a cloud contact center for calls and chats."
+        },
+        {
+          "id": "b",
+          "text": "AWS Direct Connect",
+          "feedback": "This is a network line into AWS. The names are similar, and the jobs are not."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Lex",
+          "feedback": "Lex can add a bot to a contact center, but it is not the contact center."
+        },
+        {
+          "id": "d",
+          "text": "Amazon SNS",
+          "feedback": "SNS sends notifications. Agents cannot take calls with it."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Contact center means Amazon Connect. AWS Direct Connect is a network line."
+    },
+    {
+      "id": "q07-why-decouple",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "What is gained",
+      "prompt": "What is the main benefit of placing an Amazon SQS queue between two parts of an application?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both parts must now be updated at the same time.",
+          "feedback": "The opposite is true: loosely coupled parts can be changed separately."
+        },
+        {
+          "id": "b",
+          "text": "Data is encrypted only while it is in the queue.",
+          "feedback": "Encryption is possible in many services. It is not why a queue is placed between two parts."
+        },
+        {
+          "id": "c",
+          "text": "The application no longer needs AWS Regions.",
+          "feedback": "Every queue lives in a Region, like most AWS resources."
+        },
+        {
+          "id": "d",
+          "text": "If one part slows down or fails, the other can keep working.",
+          "feedback": "Correct. This is what loose coupling means. Messages wait in the queue until the other part is back."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "A queue decouples: one side can fail or slow down without stopping the other."
+    },
+    {
+      "id": "q08-nightly-report",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "Every night at two",
+      "prompt": "A company wants an AWS Lambda function to run every night at 2:00 a.m., without keeping a server running for it. Which AWS service can start the function on this schedule?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon SES",
+          "feedback": "SES sends email."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EventBridge",
+          "feedback": "Correct. EventBridge can start targets on a schedule as well as in response to events."
+        },
+        {
+          "id": "c",
+          "text": "Elastic Load Balancing",
+          "feedback": "A load balancer distributes requests that arrive and has no schedule."
+        },
+        {
+          "id": "d",
+          "text": "Amazon SQS",
+          "feedback": "A queue passes messages on. It does not start anything at a set time every night."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Start something on a schedule or in response to an event: Amazon EventBridge."
+    },
+    {
+      "id": "q09-pull-or-push",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "Who makes the first move?",
+      "prompt": "How do Amazon SQS and Amazon SNS differ in the way messages are delivered?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Receivers pull messages from SQS, and SNS pushes messages to subscribers.",
+          "feedback": "Correct. An SQS message waits until a receiver asks for it. An SNS message is sent at once to every subscriber."
+        },
+        {
+          "id": "b",
+          "text": "SQS works only with people, and SNS works only with databases.",
+          "feedback": "SQS connects programs. SNS reaches both people and programs."
+        },
+        {
+          "id": "c",
+          "text": "SQS sends emails, and SNS stores files.",
+          "feedback": "Neither is right. SQS is a queue, and SNS sends notifications."
+        },
+        {
+          "id": "d",
+          "text": "There is no difference except the price.",
+          "feedback": "They work in different ways: one is a queue and the other is a broadcast."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "SQS: the receiver pulls. SNS: the service pushes."
+    },
+    {
+      "id": "q10-two-teams-one-order",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "One order, two teams",
+      "prompt": "Every new order must reach both the shipping system and the billing system. Each system works at its own speed and must get its own copy. What should the company do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Put one SQS queue between the shop and both systems, and let them share it.",
+          "feedback": "Each message in a queue is meant for one receiver. One of the systems would miss orders."
+        },
+        {
+          "id": "b",
+          "text": "Send each order by Amazon SES to both systems.",
+          "feedback": "SES is for email and not for connecting programs."
+        },
+        {
+          "id": "c",
+          "text": "Publish each order to an SNS topic with two SQS queues as subscribers.",
+          "feedback": "Correct. SNS copies the message into both queues, and each system works through its own queue. This is called fanout."
+        },
+        {
+          "id": "d",
+          "text": "Let the shop wait until both systems have answered.",
+          "feedback": "Then a slow system would slow the shop down again."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "SNS copies the message, and SQS lets each system take its time. Together they are the fanout pattern."
+    },
+    {
+      "id": "q11-decoupling-services",
+      "type": "multi-choice",
+      "skill": "Task 3.8",
+      "title": "Loosely coupled",
+      "prompt": "Which AWS services help to build loosely coupled applications by passing messages between their parts? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EBS",
+          "feedback": "EBS provides disks for EC2 instances."
+        },
+        {
+          "id": "b",
+          "text": "Amazon SQS",
+          "feedback": "Correct. A queue lets the parts work independently of each other."
+        },
+        {
+          "id": "c",
+          "text": "AWS Artifact",
+          "feedback": "Artifact is where compliance reports are downloaded."
+        },
+        {
+          "id": "d",
+          "text": "AWS Shield",
+          "feedback": "Shield protects against DDoS attacks."
+        },
+        {
+          "id": "e",
+          "text": "Amazon SNS",
+          "feedback": "Correct. With a topic, the sender does not need to know who receives the message."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "e"
+      ],
+      "explanation": "SQS, SNS and EventBridge are the messaging services that decouple applications."
+    },
+    {
+      "id": "q12-business-pair",
+      "type": "multi-choice",
+      "skill": "Task 3.8",
+      "title": "Two needs of a retailer",
+      "prompt": "A retailer needs a contact center for customer calls and a way to send newsletters by email. Which AWS services meet these needs? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Connect",
+          "feedback": "Correct. Connect is the cloud contact center."
+        },
+        {
+          "id": "b",
+          "text": "Amazon SES",
+          "feedback": "Correct. SES sends large numbers of emails, such as newsletters."
+        },
+        {
+          "id": "c",
+          "text": "AWS Transit Gateway",
+          "feedback": "Transit Gateway connects networks with each other."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Quick",
+          "feedback": "Quick shows business data in dashboards."
+        },
+        {
+          "id": "e",
+          "text": "AWS X-Ray",
+          "feedback": "X-Ray follows requests through an application to find problems."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b"
+      ],
+      "explanation": "The two business application services of the exam: Amazon Connect for calls and Amazon SES for email."
+    }
+  ]
+}
