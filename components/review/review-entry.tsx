@@ -7,7 +7,7 @@ import {
   NEW_CARDS_PER_DAY,
   useReviewSchedule,
 } from "@/lib/use-review-schedule";
-import { ArrowRightIcon, LayersIcon } from "@/components/learn-icons";
+import { ArrowRightIcon } from "@/components/learn-icons";
 
 /**
  * The review call to action on a course overview. It reads the same
@@ -47,40 +47,46 @@ export function ReviewEntry({
       ? `${waiting} ${waiting === 1 ? "card" : "cards"} ready`
       : "You are all caught up";
 
+  const parts: string[] = [];
+  if (hydrated) {
+    parts.push(`${due} due now`);
+    if (newAvailable > 0) parts.push(`${newAvailable} new today`);
+    if (mature > 0) parts.push(`${mature} in long-term memory`);
+  }
+  const detail = hydrated
+    ? `${joinPhrases(parts)}, from ${deck.length} words in this guide.`
+    : `${deck.length} words in this guide.`;
+
   return (
-    <div className="rounded-xl border border-line bg-surface/50 p-5">
-      <div className="label flex items-center justify-between">
-        <span>Daily review</span>
-        <span className="inline-flex items-center gap-1 text-faint">
-          <LayersIcon className="h-3.5 w-3.5" />
-          {deck.length} words
-        </span>
-      </div>
-
-      <p className="mt-2 font-display text-lg text-ink">{headline}</p>
-
-      {hydrated && (
-        <p className="mt-1 text-xs text-muted">
-          {due} due
-          {newAvailable > 0 ? ` · ${newAvailable} new today` : ""}
-          {mature > 0 ? ` · ${mature} in memory` : ""}
-        </p>
-      )}
+    <section aria-label="Daily review" className="min-w-0">
+      <h2 className="text-sm font-medium text-muted">Daily review</h2>
+      <p className="mt-2 font-display text-lg font-semibold leading-snug text-ink">
+        {headline}
+      </p>
+      <p className="mt-1.5 text-sm leading-relaxed text-muted">
+        {detail.charAt(0).toUpperCase() + detail.slice(1)}
+      </p>
 
       <Link
         href={reviewHref}
-        className="group mt-4 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm text-paper transition-opacity hover:opacity-90"
+        className="group mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-accent"
       >
         {waiting > 0 ? "Start review" : "Open review"}
         <ArrowRightIcon
           aria-hidden
-          className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+          className="h-3.5 w-3.5 text-accent transition-transform duration-200 group-hover:translate-x-0.5"
         />
       </Link>
 
-      <p className="mt-3 text-xs text-faint">
+      <p className="mt-3 text-xs leading-relaxed text-faint">
         Spaced repetition. Saved privately on this device.
       </p>
-    </div>
+    </section>
   );
+}
+
+/** "a", "a and b", "a, b and c". */
+function joinPhrases(parts: string[]): string {
+  if (parts.length <= 1) return parts.join("");
+  return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
 }

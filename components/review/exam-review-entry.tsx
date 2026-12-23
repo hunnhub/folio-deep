@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ExamRoomConfig } from "@/lib/exercise-types";
-import { ArrowRightIcon, TargetIcon } from "@/components/learn-icons";
+import { ArrowRightIcon } from "@/components/learn-icons";
 import { readiness } from "./readiness";
 import { useDueCount, useExamLedger, useMistakeBank } from "./study-store";
 
@@ -28,50 +28,55 @@ export function ExamReviewEntry({
 
   const headline =
     due === null
-      ? "Mistake bank"
+      ? "Your mistake bank"
       : due > 0
         ? `${due} ${due === 1 ? "question" : "questions"} to review`
         : saved > 0
           ? "Nothing due right now"
           : "No mistakes saved yet";
 
+  const savedSentence =
+    due === null
+      ? null
+      : saved === 0
+        ? null
+        : `${saved} ${saved === 1 ? "question is" : "questions are"} saved from your exam simulations.`;
+
+  const readinessSentence = !ready
+    ? null
+    : ready.estimate === null
+      ? ready.answered === 0
+        ? "Readiness appears after your first exam simulation."
+        : "Readiness needs a few more exam answers."
+      : `Readiness is ${ready.estimate}% across ${ready.covered} of ${room.domains.length} ${room.sectionLabel.toLowerCase()}s, against a pass line of ${ready.pass}%.`;
+
   return (
-    <div className="rounded-xl border border-line bg-surface/50 p-5">
-      <div className="label flex items-center justify-between">
-        <span>Review</span>
-        <span className="inline-flex items-center gap-1 text-faint">
-          <TargetIcon className="h-3.5 w-3.5" />
-          {saved} saved
-        </span>
-      </div>
-
-      <p className="mt-2 font-display text-lg text-ink">{headline}</p>
-
-      {ready && (
-        <p className="mt-1 text-xs text-muted">
-          {ready.estimate === null
-            ? ready.answered === 0
-              ? "Readiness appears after your first exam simulation."
-              : "Readiness needs a few more exam answers."
-            : `Readiness ${ready.estimate}% from ${ready.covered} of ${room.domains.length} ${room.sectionLabel.toLowerCase()}s · pass line ${ready.pass}%`}
+    <section aria-label="Review" className="min-w-0">
+      <h2 className="text-sm font-medium text-muted">Review</h2>
+      <p className="mt-2 font-display text-lg font-semibold leading-snug text-ink">
+        {headline}
+      </p>
+      {(savedSentence || readinessSentence) && (
+        <p className="mt-1.5 text-sm leading-relaxed text-muted">
+          {[savedSentence, readinessSentence].filter(Boolean).join(" ")}
         </p>
       )}
 
       <Link
         href={reviewHref}
-        className="group mt-4 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm text-paper transition-opacity hover:opacity-90"
+        className="group mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-accent"
       >
         {due && due > 0 ? "Start review" : "Open review"}
         <ArrowRightIcon
           aria-hidden
-          className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+          className="h-3.5 w-3.5 text-accent transition-transform duration-200 group-hover:translate-x-0.5"
         />
       </Link>
 
-      <p className="mt-3 text-xs text-faint">
-        Missed questions come back on a spaced schedule. Saved privately on this
-        device.
+      <p className="mt-3 text-xs leading-relaxed text-faint">
+        Missed questions come back on a spaced schedule. Saved privately on
+        this device.
       </p>
-    </div>
+    </section>
   );
 }
