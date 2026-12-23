@@ -1,19 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import type {
-  ExamRoomConfig,
-  ExerciseQuestion,
-  LessonExercise,
-} from "@/lib/exercise-types";
-import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  CheckIcon,
-  FlagIcon,
-  RotateCcwIcon,
-} from "@/components/learn-icons";
+import { useMemo, useRef, useState } from "react";
+import type { ExamRoomConfig, ExerciseQuestion, LessonExercise } from "@/lib/exercise-types";
+import { ArrowLeftIcon, CheckIcon, FlagIcon } from "@/components/learn-icons";
 import {
   answerIsReady,
   answerLabel,
@@ -21,27 +11,32 @@ import {
   scoreExercise,
   scoreQuestion,
 } from "@/components/exercises/exercise-utils";
-import { LETTERS, domainOf, formatClock, type ExamResult } from "./exam-store";
+import { CrossIcon } from "./exam-icons";
+import { selectedIds } from "./exam-question";
+import { isChoice, isComplete } from "./exam-question";
+import { LETTERS, domainOf, formatMinutes, formatSpan, formatWhen, type ExamResult } from "./exam-store";
 
 /**
- * The score report, laid out like the real one: pass or not, the score
- * against the pass mark, then each domain marked "Meets competencies" or
- * "Needs improvement", and finally every question with every option
+ * The score report, laid out like a printed one: the result, a table by
+ * domain, how the time was used, and then every question with every option
  * explained.
  */
 
 type Filter = "all" | "wrong" | "flagged" | "blank";
 
-type DomainRow = {
-  code: string;
-  title: string;
-  total: number;
-  correct: number;
-  tasks: Array<{ task: string; total: number; correct: number }>;
+type Row = {
+  q: ExerciseQuestion;
+  n: number;
+  correct: boolean;
+  blank: boolean;
+  flagged: boolean;
+  /** Seconds on the screen, when the exam recorded them. */
+  seconds: number | null;
 };
 
 export function ExamReport({
   backHref,
+  earlier,
   exercise,
   onRetake,
   questions,
@@ -51,267 +46,165 @@ export function ExamReport({
   variantTitle,
 }: {
   backHref: string;
+  /** Scores of earlier attempts, newest first, for the scale. */
+  earlier: number[];
   exercise: LessonExercise;
   onRetake: () => void;
   questions: ExerciseQuestion[];
   result: ExamResult;
   /** The guide's review page, where wrong answers wait in the mistake bank. */
-  reviewHref?: string;
+  reviewHref: string;
   room: ExamRoomConfig;
   variantTitle?: string;
 }) {
-  const [filter, setFilter] = useState<Filter>("all");
   const score = scoreExercise({ ...exercise, questions }, result.answers);
   const pass = exercise.passingScorePercent;
   const passed = score.percent >= pass;
-  const flagged = useMemo(() => new Set(result.flagged), [result.flagged]);
+  const total = questions.length;
 
-  const marks = useMemo(
-    () =>
-      questions.map((q) => ({
-        correct: scoreQuestion(q, result.answers[q.id]).correct,
-        blank: !answerIsReady(q, result.answers[q.id]),
-      })),
-    [questions, result.answers]
-  );
+  const rows = useMemo<Row[]>(() => {
+    const flagged = new Set(result.flagged);
+    const spent = result.spent;
+    return questions.map((q, i) => ({
+      q,
+      n: i + 1,
+      correct: scoreQuestion(q, result.answers[q.id]).correct,
+      blank: !answerIsReady(q, result.answers[q.id]),
+      flagged: flagged.has(q.id),
+      seconds: spent ? Math.round((spent[q.id] ?? 0) / 1000) : null,
+    }));
+  }, [questions, result]);
 
-  const domains = useMemo<DomainRow[]>(() => {
-    const rows = new Map<string, DomainRow>();
-    const taskRows = new Map<string, Map<string, { total: number; correct: number }>>();
-    questions.forEach((q, i) => {
-      const { domain, task } = domainOf(q);
-      const title =
-        room.domains.find((d) => d.code === domain)?.title ?? (domain === "Other" ? "Other" : "");
-      const row = rows.get(domain) ?? { code: domain, title, total: 0, correct: 0, tasks: [] };
-      row.total += 1;
-      if (marks[i].correct) row.correct += 1;
-      rows.set(domain, row);
-      const tasks = taskRows.get(domain) ?? new Map();
-      const t = tasks.get(task) ?? { total: 0, correct: 0 };
-      t.total += 1;
-      if (marks[i].correct) t.correct += 1;
-      tasks.set(task, t);
-      taskRows.set(domain, tasks);
-    });
-    const order = room.domains.map((d) => d.code);
-    return [...rows.values()]
-      .map((row) => ({
-        ...row,
-        tasks: [...(taskRows.get(row.code) ?? new Map()).entries()]
-          .map(([task, t]) => ({ task, ...t }))
-          .sort((a, b) => a.task.localeCompare(b.task, undefined, { numeric: true })),
-      }))
-      .sort((a, b) => {
-        const ia = order.indexOf(a.code);
-        const ib = order.indexOf(b.code);
-        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
-      });
-  }, [marks, questions, room.domains]);
+  const wrong = rows.filter((r) => !r.correct).length;
+  const [filter, setFilter] = useState<Filter>(wrong > 0 ? "wrong" : "all");
+  const list = useRef<HTMLOListElement>(null);
 
-  const wrongCount = marks.filter((m) => !m.correct).length;
-  const bankedCount = marks.filter((m) => !m.correct && !m.blank).length;
-  const blankCount = marks.filter((m) => m.blank).length;
-  const finished = new Date(result.finishedAt);
+  const blank = rows.filter((r) => r.blank).length;
+  const partly = rows.filter(
+    (r) => !r.blank && isChoice(r.q) && !isComplete(r.q, result.answers[r.q.id])
+  ).length;
+  const banked = wrong - blank;
 
-  const tabs: Array<[Filter, string, number]> = [
-    ["all", "All", questions.length],
-    ["wrong", "Wrong", wrongCount],
-    ["flagged", "Flagged", flagged.size],
-    ["blank", "Unanswered", blankCount],
-  ];
+  /** Opens one question in the list, from a bar of the time chart. */
+  function show(n: number) {
+    if (filter !== "all") setFilter("all");
+    window.setTimeout(() => {
+      const item = list.current?.querySelector<HTMLDetailsElement>(`[data-n="${n}"]`);
+      if (!item) return;
+      item.open = true;
+      item.scrollIntoView({ block: "start" });
+      item.querySelector("summary")?.focus({ preventScroll: true });
+    }, 0);
+  }
 
   return (
-    <div className="er-report">
-      <header className="er-top er-top--report">
-        <div className="er-top__id">
-          <span className="er-top__exam">{room.examName}</span>
-          <span className="er-top__set">
-            Score report · {exercise.title}
-            {variantTitle ? ` · ${variantTitle}` : ""}
-          </span>
-        </div>
-        <div className="er-top__meta">
-          <span className="er-top__date">
-            {finished.toLocaleString(undefined, {
-              day: "numeric",
-              month: "short",
-              hour: "2-digit",
-              minute: "2-digit",
-            })}
-          </span>
-        </div>
-      </header>
+    <div className="er-doc">
+      <nav className="er-doc__nav">
+        <Link href={backHref}>
+          <ArrowLeftIcon className="er-icon" />
+          Back to the lesson
+        </Link>
+        <button type="button" className="er-link" onClick={onRetake}>
+          Take it again
+        </button>
+      </nav>
 
-      <main className="er-report__body">
-        <section className="er-verdict" data-pass={passed ? "" : undefined}>
-          <div className="er-verdict__main">
-            <p className="er-eyebrow">Result</p>
-            <h1 className="er-verdict__word">{passed ? "Pass" : "Not yet"}</h1>
-            <p className="er-verdict__line">
-              {score.correctCount} of {questions.length} correct.{" "}
-              {passed
-                ? score.percent === 100
-                  ? "A perfect set."
-                  : `You cleared the ${pass}% pass mark.`
-                : `The pass mark is ${pass}%, so ${Math.max(
-                    1,
-                    Math.ceil((pass / 100) * questions.length) - score.correctCount
-                  )} more correct would have passed.`}
-            </p>
-            {result.timedOut && (
-              <p className="er-verdict__note">
-                Time ran out. Unanswered questions counted as wrong.
-              </p>
-            )}
+      <main className="er-report">
+        <header className="er-report__head">
+          <p>
+            {room.examName}
+            <br />
+            {exercise.title}
+            {variantTitle ? `, ${variantTitle.toLowerCase()}` : ""}, {formatWhen(result.finishedAt)}
+          </p>
+          <h1>Score report</h1>
+        </header>
+
+        <section className="er-result" data-pass={passed ? "" : undefined} aria-label="Result">
+          <p className="er-result__word">
+            <span>{passed ? "Pass" : "Not passed"}</span> <b>{score.percent}%</b>
+          </p>
+          <p className="er-result__line">
+            {score.correctCount} of {total} right.{" "}
+            {`You needed ${Math.ceil((pass / 100) * total)}.`}
+            {result.timedOut && " Time ran out, and open questions counted as wrong."}
+          </p>
+          <Scale earlier={earlier} pass={pass} percent={score.percent} />
+        </section>
+
+        <dl className="er-list er-report__facts">
+          <div>
+            <dt>Time used</dt>
+            <dd>
+              {formatMinutes(result.usedSeconds)} of {formatMinutes(result.limitSeconds)}
+            </dd>
           </div>
-
-          <ScoreDial percent={score.percent} pass={pass} passed={passed} />
-
-          <div className="er-scale" style={{ "--score": score.percent, "--pass": pass } as React.CSSProperties}>
-            <div className="er-scale__track">
-              <span className="er-scale__fill" />
-              <span className="er-scale__mark">
-                <span>Pass {pass}%</span>
-              </span>
-            </div>
-            <div className="er-scale__ends" aria-hidden="true">
-              <span>0</span>
-              <span>100</span>
-            </div>
+          <div>
+            <dt>Unanswered</dt>
+            <dd>
+              {[blank > 0 && `${blank}`, partly > 0 && `${partly} only partly answered`]
+                .filter(Boolean)
+                .join(", ") || "None"}
+            </dd>
           </div>
-
-          <dl className="er-verdict__facts">
+          <FlagFact rows={rows} />
+          <ChangeFact questions={questions} result={result} />
+          {result.guess && (
             <div>
-              <dt>Score</dt>
-              <dd>{score.percent}%</dd>
+              <dt>Your guess</dt>
+              <dd>{describeGuess(result.guess, score.percent)}</dd>
             </div>
+          )}
+          {result.away && result.away.count > 0 && (
             <div>
-              <dt>Time used</dt>
+              <dt>Left the exam</dt>
               <dd>
-                {formatClock(result.usedSeconds)}
-                <small> of {formatClock(result.limitSeconds)}</small>
+                {result.away.count === 1 ? "Once" : `${result.away.count} times`}, for{" "}
+                {formatSpan(result.away.seconds)} in total. On the real day, that can end the exam
               </dd>
             </div>
+          )}
+          {banked > 0 && (
             <div>
-              <dt>Unanswered</dt>
-              <dd>{blankCount}</dd>
+              <dt>Mistake bank</dt>
+              <dd>
+                {banked} wrong {banked === 1 ? "answer comes" : "answers come"} back the next
+                morning on the <Link href={reviewHref}>review page</Link>
+              </dd>
             </div>
-            <div>
-              <dt>Flagged</dt>
-              <dd>{flagged.size}</dd>
-            </div>
-          </dl>
-        </section>
+          )}
+        </dl>
 
-        {reviewHref && bankedCount > 0 && (
-          <Link href={reviewHref} className="er-banked">
-            <RotateCcwIcon className="er-icon" />
-            <span>
-              <b>
-                {bankedCount} wrong {bankedCount === 1 ? "answer is" : "answers are"} now in your
-                mistake bank.
-              </b>{" "}
-              {bankedCount === 1 ? "It comes" : "They come"} back tomorrow morning, and
-              this set counts toward your exam readiness.
-            </span>
-            <ArrowRightIcon className="er-icon er-banked__go" />
-          </Link>
-        )}
+        <DomainTable pass={pass} room={room} rows={rows} />
+        <TimeSection onOpen={show} result={result} rows={rows} />
 
-        <section className="er-panel">
-          <h2 className="er-panel__title">Performance by {room.sectionLabel.toLowerCase()}</h2>
-          <p className="er-panel__lead">
-            The real score report marks each {room.sectionLabel.toLowerCase()} the same
-            way: you either meet the competencies or need improvement. Here the line is
-            the {pass}% pass mark.
-          </p>
-          <ul className="er-domains">
-            {domains.map((row, i) => {
-              const percent = Math.round((row.correct / row.total) * 100);
-              const ok = percent >= pass;
-              return (
-                <li key={row.code} className="er-domain" style={{ "--i": i } as React.CSSProperties}>
-                  <div className="er-domain__head">
-                    <span className="er-domain__name">
-                      {/^\d+$/.test(row.code) && (
-                        <span className="er-domain__code">
-                          {room.sectionLabel} {row.code}
-                        </span>
-                      )}
-                      {row.title || row.code}
-                    </span>
-                    <span className="er-badge" data-ok={ok ? "" : undefined}>
-                      {ok ? "Meets competencies" : "Needs improvement"}
-                    </span>
-                  </div>
-                  <div className="er-domain__bar" style={{ "--p": percent, "--pass": pass } as React.CSSProperties}>
-                    <span />
-                  </div>
-                  <p className="er-domain__meta">
-                    <b>
-                      {row.correct} of {row.total}
-                    </b>{" "}
-                    correct
-                    {row.tasks.length > 0 &&
-                      row.tasks.map((t) => (
-                        <span key={t.task} className="er-domain__task">
-                          Task {t.task}: {t.correct}/{t.total}
-                        </span>
-                      ))}
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        <section className="er-panel">
-          <div className="er-panel__row">
-            <h2 className="er-panel__title">Every question, explained</h2>
-            <div className="er-filters" role="group" aria-label="Show">
-              {tabs.map(([key, label, count]) => (
-                <button
-                  key={key}
-                  type="button"
-                  aria-pressed={filter === key}
-                  disabled={count === 0 && key !== "all"}
-                  onClick={() => setFilter(key)}
-                >
-                  {label} <span>{count}</span>
-                </button>
-              ))}
-            </div>
+        <section aria-labelledby="er-questions">
+          <div className="er-report__row">
+            <h2 id="er-questions">Every question, explained</h2>
+            <FilterTabs filter={filter} onFilter={setFilter} rows={rows} />
           </div>
-
-          <ol className="er-answers">
-            {questions.map((q, i) => {
-              const mark = marks[i];
-              if (filter === "wrong" && mark.correct) return null;
-              if (filter === "flagged" && !flagged.has(q.id)) return null;
-              if (filter === "blank" && !mark.blank) return null;
-              return (
-                <li key={q.id}>
-                  <AnswerItem
-                    answer={result.answers[q.id]}
-                    correct={mark.correct}
-                    blank={mark.blank}
-                    flagged={flagged.has(q.id)}
-                    index={i}
-                    question={q}
-                  />
+          <ol className="er-answers" ref={list}>
+            {rows
+              .filter(
+                (r) =>
+                  filter === "all" ||
+                  (filter === "wrong" && !r.correct) ||
+                  (filter === "flagged" && r.flagged) ||
+                  (filter === "blank" && r.blank)
+              )
+              .map((row) => (
+                <li key={row.q.id}>
+                  <AnswerItem answer={result.answers[row.q.id]} row={row} />
                 </li>
-              );
-            })}
+              ))}
           </ol>
         </section>
 
-        <div className="er-report__actions">
-          <button type="button" className="er-btn er-btn--primary er-btn--big" onClick={onRetake}>
-            <RotateCcwIcon className="er-btn__icon" />
+        <div className="er-report__end">
+          <button type="button" className="er-btn er-btn--primary" onClick={onRetake}>
             Take it again
           </button>
-          <Link href={backHref} className="er-btn er-btn--quiet">
-            <ArrowLeftIcon className="er-btn__icon" />
+          <Link href={backHref} className="er-btn">
             Back to the lesson
           </Link>
         </div>
@@ -320,158 +213,421 @@ export function ExamReport({
   );
 }
 
-function AnswerItem({
-  answer,
-  blank,
-  correct,
-  flagged,
-  index,
-  question,
-}: {
-  answer: ExamResult["answers"][string] | undefined;
-  blank: boolean;
-  correct: boolean;
-  flagged: boolean;
-  index: number;
-  question: ExerciseQuestion;
-}) {
-  const choice = question.type === "single-choice" || question.type === "multi-choice";
-  const picked =
-    question.type === "single-choice"
-      ? answer?.type === "single-choice" && answer.optionId
-        ? [answer.optionId]
-        : []
-      : question.type === "multi-choice" && answer?.type === "multi-choice"
-        ? answer.optionIds
-        : [];
-  const right =
-    question.type === "single-choice"
-      ? [question.correctOptionId]
-      : question.type === "multi-choice"
-        ? question.correctOptionIds
-        : [];
-  const { task } = domainOf(question);
+/* ── The result ─────────────────────────────────────────────────────────── */
+
+/** 0 to 100 percent with the pass mark, this attempt, and the ones before it. */
+function Scale({ earlier, pass, percent }: { earlier: number[]; pass: number; percent: number }) {
+  const at = (value: number) => ({ "--at": value }) as React.CSSProperties;
+  return (
+    <div
+      className="er-scale"
+      role="img"
+      aria-label={`${percent}% on a scale to 100%. The pass mark is ${pass}%.${
+        earlier.length > 0 ? ` Earlier attempts: ${earlier.map((p) => `${p}%`).join(", ")}.` : ""
+      }`}
+    >
+      <span className="er-scale__line" />
+      <span className="er-scale__fill" style={at(percent)} />
+      <span className="er-scale__pass" style={at(pass)}>
+        <span>Pass mark {pass}%</span>
+      </span>
+      {earlier.map((value, i) => (
+        <span key={i} className="er-scale__old" style={at(value)} />
+      ))}
+      <span className="er-scale__now" style={at(percent)} />
+      {earlier.length > 0 && (
+        <span className="er-scale__note">Hollow dots are your earlier attempts</span>
+      )}
+    </div>
+  );
+}
+
+function FlagFact({ rows }: { rows: Row[] }) {
+  const flagged = rows.filter((r) => r.flagged);
+  const right = flagged.filter((r) => r.correct).length;
+  return (
+    <div>
+      <dt>Flagged</dt>
+      <dd>
+        {flagged.length === 0
+          ? "None"
+          : flagged.length === 1
+            ? `1, answered ${right === 1 ? "right" : "wrong"}`
+            : `${flagged.length}, ${
+                right === 0 ? "none" : right === flagged.length ? "all" : right
+              } of them right`}
+      </dd>
+    </div>
+  );
+}
+
+/** Whether going back and changing answers helped. */
+function ChangeFact({ questions, result }: { questions: ExerciseQuestion[]; result: ExamResult }) {
+  const first = result.first;
+  if (!first) return null;
+  let better = 0;
+  let worse = 0;
+  let same = 0;
+  for (const q of questions) {
+    const before = first[q.id];
+    if (!before) continue;
+    const after = result.answers[q.id];
+    const key = (a: typeof after) => [...selectedIds(q, a)].sort().join();
+    const changed =
+      q.type === "single-choice" || q.type === "multi-choice"
+        ? key(before) !== key(after)
+        : JSON.stringify(before) !== JSON.stringify(after);
+    if (!changed) continue;
+    const was = scoreQuestion(q, before).correct;
+    const is = scoreQuestion(q, after).correct;
+    if (!was && is) better += 1;
+    else if (was && !is) worse += 1;
+    else same += 1;
+  }
+  const kinds = [
+    better > 0 && `${better} from wrong to right`,
+    worse > 0 && `${worse} from right to wrong`,
+    same > 0 && `${same} from wrong to wrong`,
+  ].filter(Boolean);
+  return (
+    <div>
+      <dt>Changed answers</dt>
+      <dd>{kinds.length === 0 ? "None after leaving a question" : kinds.join(", ")}</dd>
+    </div>
+  );
+}
+
+function describeGuess([low, high]: [number, number], percent: number): string {
+  const range = low === 0 ? "under 60%" : high === 100 ? "90% or more" : `${low} to ${high}%`;
+  const verdict =
+    percent > high ? "better than you felt" : percent < low ? "lower than you felt" : "right on";
+  return `You expected ${range}. The score is ${verdict}`;
+}
+
+/* ── By domain ──────────────────────────────────────────────────────────── */
+
+function DomainTable({ pass, room, rows }: { pass: number; room: ExamRoomConfig; rows: Row[] }) {
+  const domains = useMemo(() => {
+    const map = new Map<string, { rows: Row[]; tasks: Map<string, Row[]> }>();
+    for (const row of rows) {
+      const { domain, task } = domainOf(row.q);
+      const entry = map.get(domain) ?? { rows: [], tasks: new Map<string, Row[]>() };
+      entry.rows.push(row);
+      entry.tasks.set(task, [...(entry.tasks.get(task) ?? []), row]);
+      map.set(domain, entry);
+    }
+    const order = room.domains.map((d) => d.code);
+    const rank = (code: string) => (order.includes(code) ? order.indexOf(code) : order.length);
+    return [...map.entries()]
+      .sort((a, b) => rank(a[0]) - rank(b[0]))
+      .map(([code, entry]) => ({
+        code,
+        title: room.domains.find((d) => d.code === code)?.title,
+        right: entry.rows.filter((r) => r.correct).length,
+        total: entry.rows.length,
+        tasks: [...entry.tasks.entries()]
+          .map(([task, items]) => ({
+            task,
+            right: items.filter((r) => r.correct).length,
+            total: items.length,
+          }))
+          .sort((a, b) => a.task.localeCompare(b.task, undefined, { numeric: true })),
+      }));
+  }, [room.domains, rows]);
+  const label = room.sectionLabel;
 
   return (
-    <details className="er-ans" data-ok={correct ? "" : undefined} open={!correct}>
-      <summary className="er-ans__sum">
-        <span className="er-ans__n">{index + 1}</span>
-        <span className="er-ans__icon" aria-label={correct ? "Correct" : blank ? "Unanswered" : "Wrong"}>
-          {correct ? <CheckIcon className="er-icon" /> : <CrossIcon />}
-        </span>
-        <span className="er-ans__stem">{question.title ?? question.prompt}</span>
-        <span className="er-ans__tags">
-          {flagged && <FlagIcon className="er-ans__flag" aria-label="Flagged" />}
-          {question.skill && <span className="er-ans__task">Task {task}</span>}
+    <section aria-labelledby="er-domains">
+      <h2 id="er-domains">By {label.toLowerCase()}</h2>
+      <table className="er-table er-table--domains">
+        <thead>
+          <tr>
+            <th scope="col">{label}</th>
+            <th scope="col">Right</th>
+            <th scope="col">Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          {domains.map((d) => {
+            const percent = Math.round((d.right / d.total) * 100);
+            return (
+              <tr key={d.code}>
+                <th scope="row">
+                  {d.title ? `${d.code}. ${d.title}` : d.code}
+                  {d.tasks.length > 0 && d.title && (
+                    <span className="er-table__sub">
+                      {d.tasks.map((t) => (
+                        <span key={t.task} data-low={t.right / t.total < pass / 100 ? "" : undefined}>
+                          Task {t.task}: {t.right}/{t.total}
+                        </span>
+                      ))}
+                    </span>
+                  )}
+                </th>
+                <td>
+                  <span className="er-meter" style={{ "--p": percent, "--pass": pass } as React.CSSProperties}>
+                    <span />
+                  </span>
+                  {d.right} of {d.total}
+                </td>
+                <td>{percent >= pass ? "Meets competencies" : <b>Needs improvement</b>}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p className="er-note">
+        The two results use the wording of a real score report. Here the line between them is the{" "}
+        {pass}% pass mark.
+      </p>
+    </section>
+  );
+}
+
+/* ── How the time was used ──────────────────────────────────────────────── */
+
+function TimeSection({
+  onOpen,
+  result,
+  rows,
+}: {
+  onOpen: (n: number) => void;
+  result: ExamResult;
+  rows: Row[];
+}) {
+  const [at, setAt] = useState<number | null>(null);
+  const timed = rows.filter((r) => r.seconds !== null);
+  if (timed.length === 0 || timed.every((r) => r.seconds === 0)) return null;
+
+  const plan = result.limitSeconds / rows.length;
+  const longest = Math.max(...timed.map((r) => r.seconds ?? 0));
+  const step = [30, 60, 120, 300, 600, 1200].find((s) => longest / s <= 4) ?? 3600;
+  const top = Math.max(step, Math.ceil(Math.max(longest, plan * 1.15) / step) * step);
+  const ticks = Array.from({ length: Math.round(top / step) + 1 }, (_, i) => i * step);
+  const mean = (items: Row[]) =>
+    items.length === 0
+      ? null
+      : items.reduce((sum, r) => sum + (r.seconds ?? 0), 0) / items.length;
+  const right = mean(timed.filter((r) => r.correct));
+  const wrong = mean(timed.filter((r) => !r.correct && !r.blank));
+  const slow = [...timed]
+    .sort((a, b) => (b.seconds ?? 0) - (a.seconds ?? 0))
+    .slice(0, 3)
+    .map((r) => r.n)
+    .sort((a, b) => a - b);
+  const active = at === null ? null : rows[at];
+
+  return (
+    <section aria-labelledby="er-time">
+      <h2 id="er-time">How you used the time</h2>
+      <p>
+        {right !== null && `A right answer took you ${formatSpan(right)} on average`}
+        {right !== null && wrong !== null && `, a wrong one ${formatSpan(wrong)}`}
+        {right === null && wrong !== null && `A wrong answer took you ${formatSpan(wrong)} on average`}
+        {(right !== null || wrong !== null) && ". "}
+        {rows.length > 3 && `Questions ${slow[0]}, ${slow[1]} and ${slow[2]} took the longest.`}
+      </p>
+
+      <figure className="er-time">
+        <figcaption>
+          <span>
+            <i data-kind="right" /> Right
+          </span>
+          <span>
+            <i data-kind="wrong" /> Wrong or unanswered
+          </span>
+          <span>
+            <i data-kind="plan" /> Plan, {formatSpan(plan)}
+          </span>
+          <span className="er-time__read" aria-live="off">
+            {active
+              ? `Question ${active.n}: ${formatSpan(active.seconds ?? 0)}, ${stateOf(active).toLowerCase()}`
+              : "Select a bar to open its question"}
+          </span>
+        </figcaption>
+        <div className="er-time__plot" onPointerLeave={() => setAt(null)}>
+          <div className="er-time__grid" aria-hidden="true">
+            {ticks.map((t) => (
+              <span key={t} style={{ "--at": (t / top) * 100 } as React.CSSProperties}>
+                {t === 0 ? "0" : t < 60 ? `${t} s` : `${t / 60} min`}
+              </span>
+            ))}
+          </div>
+          <div className="er-time__bars">
+            {rows.map((r, i) => (
+              <button
+                key={r.q.id}
+                type="button"
+                data-kind={r.correct ? "right" : "wrong"}
+                aria-label={`Question ${r.n}, ${formatSpan(r.seconds ?? 0)}, ${stateOf(r).toLowerCase()}`}
+                onPointerEnter={() => setAt(i)}
+                onFocus={() => setAt(i)}
+                onBlur={() => setAt(null)}
+                onClick={() => onOpen(r.n)}
+                style={{ "--h": ((r.seconds ?? 0) / top) * 100 } as React.CSSProperties}
+              >
+                <span />
+              </button>
+            ))}
+            <span
+              className="er-time__plan"
+              style={{ "--at": (plan / top) * 100 } as React.CSSProperties}
+            />
+          </div>
+          <div className="er-time__axis" aria-hidden="true">
+            {rows.map((r) => (
+              <span key={r.q.id}>
+                {r.n === 1 || r.n % (rows.length > 30 ? 10 : 5) === 0 ? r.n : ""}
+              </span>
+            ))}
+          </div>
+        </div>
+      </figure>
+
+      {result.pace && result.pace.length > 0 && (
+        <table className="er-table er-table--pace">
+          <thead>
+            <tr>
+              <th scope="col">On the clock</th>
+              <th scope="col">Answered</th>
+              <th scope="col">The plan</th>
+            </tr>
+          </thead>
+          <tbody>
+            {result.pace.map((p) => (
+              <tr key={p.left}>
+                <th scope="row">{Math.round(p.left / 60)} minutes left</th>
+                <td>
+                  <b>{p.answered}</b>
+                </td>
+                <td>{p.plan}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
+  );
+}
+
+const stateOf = (row: Row) => (row.correct ? "Right" : row.blank ? "Unanswered" : "Wrong");
+
+/* ── Every question ─────────────────────────────────────────────────────── */
+
+function FilterTabs({
+  filter,
+  onFilter,
+  rows,
+}: {
+  filter: Filter;
+  onFilter: (filter: Filter) => void;
+  rows: Row[];
+}) {
+  const tabs: Array<[Filter, string, number]> = [
+    ["wrong", "Wrong", rows.filter((r) => !r.correct).length],
+    ["flagged", "Flagged", rows.filter((r) => r.flagged).length],
+    ["blank", "Unanswered", rows.filter((r) => r.blank).length],
+    ["all", "All", rows.length],
+  ];
+  return (
+    <div className="er-filters" role="group" aria-label="Show">
+      {tabs
+        .filter(([key, , count]) => key === "all" || count > 0)
+        .map(([key, label, count]) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={filter === key}
+            onClick={() => onFilter(key)}
+          >
+            {label} ({count})
+          </button>
+        ))}
+    </div>
+  );
+}
+
+function AnswerItem({
+  answer,
+  row,
+}: {
+  answer: ExamResult["answers"][string] | undefined;
+  row: Row;
+}) {
+  const { q, blank, correct } = row;
+  const picked = selectedIds(q, answer);
+  const right =
+    q.type === "single-choice"
+      ? [q.correctOptionId]
+      : q.type === "multi-choice"
+        ? q.correctOptionIds
+        : [];
+
+  return (
+    <details className="er-ans" data-ok={correct ? "" : undefined} data-n={row.n}>
+      <summary>
+        <span className="er-ans__n">{row.n}</span>
+        <span className="er-ans__stem">{q.prompt}</span>
+        <span className="er-ans__meta">
+          {row.flagged && <FlagIcon className="er-icon" aria-label="Flagged" />}
+          {row.seconds !== null && row.seconds > 0 && <span>{formatSpan(row.seconds)}</span>}
+          <b>{stateOf(row)}</b>
         </span>
       </summary>
 
       <div className="er-ans__body">
-        {question.context && <p className="er-ans__context">{question.context}</p>}
-        <p className="er-ans__prompt">{question.prompt}</p>
-        {blank && <p className="er-ans__blank">You left this one unanswered.</p>}
-
-        {choice ? (
+        {q.context && <p>{q.context}</p>}
+        {blank && <p>You left this one unanswered.</p>}
+        {q.type === "single-choice" || q.type === "multi-choice" ? (
           <ul className="er-ans__opts">
-            {question.options.map((option, i) => {
+            {q.options.map((option, i) => {
               const isRight = right.includes(option.id);
               const isPicked = picked.includes(option.id);
               return (
                 <li
                   key={option.id}
-                  className="er-ans__opt"
                   data-right={isRight ? "" : undefined}
                   data-picked={isPicked ? "" : undefined}
                 >
-                  <span className="er-ans__key">{LETTERS[i]}</span>
-                  <div className="er-ans__copy">
-                    <p className="er-ans__text">{option.text}</p>
+                  <span className="er-ans__icon">
+                    {isRight ? <CheckIcon className="er-icon" /> : isPicked ? <CrossIcon /> : null}
+                  </span>
+                  <span className="er-ans__key">{LETTERS[i]}.</span>
+                  <div>
+                    <p className="er-ans__text">
+                      {option.text}
+                      {(isRight || isPicked) && (
+                        <span>
+                          {isRight && isPicked
+                            ? "Right, and your answer"
+                            : isRight
+                              ? "Right answer"
+                              : "Your answer"}
+                        </span>
+                      )}
+                    </p>
                     {option.feedback && <p className="er-ans__why">{option.feedback}</p>}
                   </div>
-                  <span className="er-ans__tagline">
-                    {isRight && isPicked
-                      ? "Your answer · correct"
-                      : isRight
-                        ? "Correct answer"
-                        : isPicked
-                          ? "Your answer"
-                          : ""}
-                  </span>
                 </li>
               );
             })}
           </ul>
         ) : (
-          <div className="er-ans__pair">
-            <p>
-              <span>Your answer</span>
-              {answerLabel(question, answer)}
-            </p>
-            <p>
-              <span>Correct answer</span>
-              {correctAnswerLabel(question)}
-            </p>
-          </div>
+          <dl className="er-list">
+            <div>
+              <dt>Your answer</dt>
+              <dd>{answerLabel(q, answer)}</dd>
+            </div>
+            <div>
+              <dt>Right answer</dt>
+              <dd>{correctAnswerLabel(q)}</dd>
+            </div>
+          </dl>
         )}
-
-        <p className="er-ans__expl">
-          <span>The rule</span>
-          {question.explanation}
+        <p className="er-ans__rule">
+          <b>Remember:</b> {q.explanation}
         </p>
       </div>
     </details>
-  );
-}
-
-export function ScoreDial({
-  display,
-  label = "score",
-  pass,
-  passed,
-  percent,
-}: {
-  /** Shown in the middle instead of the percent, e.g. when there is no score yet. */
-  display?: string;
-  label?: string;
-  pass: number;
-  passed: boolean;
-  percent: number;
-}) {
-  const r = 46;
-  const c = 2 * Math.PI * r;
-  return (
-    <div className="er-dial" data-pass={passed ? "" : undefined} style={{ "--p": percent } as React.CSSProperties}>
-      <svg viewBox="0 0 120 120" aria-hidden="true">
-        <circle className="er-dial__track" cx="60" cy="60" r={r} />
-        <circle
-          className="er-dial__fill"
-          cx="60"
-          cy="60"
-          r={r}
-          strokeDasharray={c}
-          style={{ "--c": c } as React.CSSProperties}
-        />
-        <line
-          className="er-dial__pass"
-          x1="100"
-          y1="60"
-          x2="112"
-          y2="60"
-          transform={`rotate(${pass * 3.6} 60 60)`}
-        />
-      </svg>
-      <p className="er-dial__value">
-        <b>{display ?? `${percent}%`}</b>
-        <span>{label}</span>
-      </p>
-    </div>
-  );
-}
-
-function CrossIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="er-icon">
-      <path d="M7 7l10 10M17 7L7 17" />
-    </svg>
   );
 }

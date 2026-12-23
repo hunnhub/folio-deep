@@ -4,25 +4,14 @@ import Link from "next/link";
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
   type ReactNode,
 } from "react";
-import type {
-  ExamRoomConfig,
-  ExerciseAnswer,
-  ExerciseQuestion,
-  LessonExercise,
-  MultiChoiceQuestion,
-  SingleChoiceQuestion,
-} from "@/lib/exercise-types";
-import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  ClockIcon,
-  FlagIcon,
-} from "@/components/learn-icons";
+import type { ExamRoomConfig, ExerciseAnswer, LessonExercise } from "@/lib/exercise-types";
+import { ArrowLeftIcon, ArrowRightIcon, FlagIcon } from "@/components/learn-icons";
 import { ExerciseQuestionCard } from "@/components/exercises/exercise-question-card";
 import {
   answerIsReady,
@@ -32,61 +21,59 @@ import {
 import { useExerciseAttempts } from "@/components/exercises/use-exercise-attempts";
 import { recordExamAnswers, recordMisses } from "@/components/review/study-store";
 import { examQuestionId } from "@/lib/question-ids";
-import { ExamReport } from "./exam-report";
+import { BoardIcon, ExitIcon, FullscreenIcon, TextSizeIcon } from "./exam-icons";
 import {
-  COUNT_WORDS,
+  ChoiceView,
+  isChoice,
+  isComplete,
+  needed,
+  selectedIds,
+  type ChoiceQuestion,
+} from "./exam-question";
+import { ExamReport } from "./exam-report";
+import { DisplayPanel, GuessScreen, ReadyScreen, ReviewScreen } from "./exam-screens";
+import { ExamStart } from "./exam-start";
+import {
   LETTERS,
   domainOf,
   examVariants,
   formatClock,
+  formatSpan,
   isResult,
   isSession,
   limitMinutes,
+  paceCheckpoints,
   removeStored,
   resultKey,
   sessionKey,
+  useExamPrefs,
   useStored,
   writeStored,
   type ExamResult,
   type ExamSession,
 } from "./exam-store";
+import { Whiteboard } from "./exam-whiteboard";
+import { enterFullscreen, leaveFullscreen, useFullscreen } from "./use-fullscreen";
 
 /**
  * The exam room: every practice set in a course with an `examRoom` config
- * runs like the real test. One briefing, one Begin button, a clock that
- * cannot be paused, no feedback until the exam ends, flags and a review
- * screen, then a score report by domain with every option explained.
+ * runs like the real test. The exam fills the screen, laid out like the
+ * software in a test center: the exam, the clock, the question number and the
+ * flag at the top, the way forward and back at the bottom left, and nothing
+ * else but the question. There are no answers before the end.
+ *
+ * A full-length mock has two more screens, as the real exam does: one before
+ * the clock starts, and one between the last question and the result.
  */
 
-type Stage = "brief" | "exam" | "review" | "report";
-type ReviewFilter = "all" | "unanswered" | "flagged";
-type ChoiceQuestion = SingleChoiceQuestion | MultiChoiceQuestion;
+type Stage = "start" | "ready" | "exam" | "review" | "guess" | "report";
 
-const isChoice = (q: ExerciseQuestion): q is ChoiceQuestion =>
-  q.type === "single-choice" || q.type === "multi-choice";
+/** A walk through some of the questions, started from the review screen. */
+type Group = { name: string; indexes: number[] };
 
-const needed = (q: ChoiceQuestion) =>
-  q.type === "multi-choice" ? q.correctOptionIds.length : 1;
-
-function selectedIds(
-  q: ChoiceQuestion,
-  answer: ExerciseAnswer | undefined,
-): string[] {
-  if (q.type === "single-choice") {
-    return answer?.type === "single-choice" && answer.optionId
-      ? [answer.optionId]
-      : [];
-  }
-  return answer?.type === "multi-choice" ? answer.optionIds : [];
-}
-
-/** A short excerpt of the stem for the review grid. */
-function excerpt(q: ExerciseQuestion, max = 92): string {
-  const text = q.prompt.replace(/\s*\((?:Choose|Select) [A-Z]+\.\)\s*$/i, "");
-  return text.length > max
-    ? `${text.slice(0, max).replace(/\s+\S*$/, "")}…`
-    : text;
-}
+const LOW_SECONDS = 300;
+const NOTICE_MS = 14_000;
+const REFUSED = "The browser refused full screen. Try F11 instead.";
 
 export function ExamRoom({
   backHref,
@@ -104,79 +91,269 @@ export function ExamRoom({
   const rKey = resultKey(exercise.courseSlug, exercise.lessonSlug);
   const storedSession = useStored(sKey, isSession);
   const storedResult = useStored(rKey, isResult);
+  const [prefs, setPrefs] = useExamPrefs();
+  const fullscreen = useFullscreen();
   const { attempts, hydrated, recordAttempt } = useExerciseAttempts(
     exercise.courseSlug,
-    exercise.lessonSlug,
+    exercise.lessonSlug
   );
 
-  const [stage, setStage] = useState<Stage>("brief");
+  const [stage, setStage] = useState<Stage>("start");
   const [session, setSession] = useState<ExamSession | null>(null);
   const [result, setResult] = useState<ExamResult | null>(null);
   const [chosenVariant, setChosenVariant] = useState(variants[0].id);
   const [now, setNow] = useState(0);
-  const [dir, setDir] = useState<"next" | "prev">("next");
-  const [filter, setFilter] = useState<ReviewFilter>("all");
-  const [confirmEnd, setConfirmEnd] = useState(false);
+  const [group, setGroup] = useState<Group | null>(null);
+  const [ask, setAsk] = useState<"end" | "leave" | null>(null);
   const [limitNote, setLimitNote] = useState(0);
-  const endDialog = useRef<HTMLDialogElement>(null);
-  const timeDialog = useRef<HTMLDialogElement>(null);
-  const headingRef = useRef<HTMLParagraphElement>(null);
+  const [boardOpen, setBoardOpen] = useState(false);
+  const [displayOpen, setDisplayOpen] = useState(false);
+  const [clockHidden, setClockHidden] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const main = useRef<HTMLElement>(null);
+  const displayMenu = useRef<HTMLDivElement>(null);
+  /** The latest session, for the clock and the window's own events. */
+  const live = useRef<{ session: ExamSession | null; stage: Stage }>({ session: null, stage });
+  /** Since when the current question has been on the screen. */
+  const shownSince = useRef<number | null>(null);
+  const hiddenSince = useRef<number | null>(null);
+  const lastLeft = useRef<number | null>(null);
+  const noticeTimer = useRef(0);
 
   const variantFor = useCallback(
     (id: string) => variants.find((v) => v.id === id) ?? variants[0],
-    [variants],
+    [variants]
   );
-  const activeVariant = variantFor(
-    session?.variantId ?? result?.variantId ?? chosenVariant,
-  );
+  const activeVariant = variantFor(session?.variantId ?? result?.variantId ?? chosenVariant);
   const questions = activeVariant.questions;
   const limit = limitMinutes(exercise, activeVariant, room);
+  const checkpoints = useMemo(
+    () => paceCheckpoints(limit, questions.length),
+    [limit, questions.length]
+  );
   const inExam = (stage === "exam" || stage === "review") && session !== null;
   const remaining =
-    session && now
-      ? Math.max(0, Math.ceil((session.deadline - now) / 1000))
-      : limit * 60;
-  const timeUp =
-    inExam && now > 0 && session !== null && now >= session.deadline;
+    session && now ? Math.max(0, Math.ceil((session.deadline - now) / 1000)) : limit * 60;
+  const timeUp = inExam && now > 0 && session !== null && now >= session.deadline;
 
-  /* The clock: re-render twice a second while an exam is open. */
-  useEffect(() => {
-    if (!inExam) return;
-    const tick = () => setNow(Date.now());
-    const first = window.setTimeout(tick, 0);
-    const id = window.setInterval(tick, 500);
-    return () => {
-      window.clearTimeout(first);
-      window.clearInterval(id);
-    };
-  }, [inExam]);
-
-  /* Dialogs are native <dialog>s, opened from state. */
-  useEffect(() => {
-    const d = endDialog.current;
-    if (!d) return;
-    if (confirmEnd && !d.open) d.showModal();
-    if (!confirmEnd && d.open) d.close();
-  }, [confirmEnd]);
-  useEffect(() => {
-    const d = timeDialog.current;
-    if (!d) return;
-    if (timeUp && !d.open) d.showModal();
-    if (!timeUp && d.open) d.close();
-  }, [timeUp]);
+  useLayoutEffect(() => {
+    live.current = { session, stage };
+  });
 
   const commit = useCallback(
     (next: ExamSession) => {
       setSession(next);
       writeStored(sKey, next);
     },
-    [sKey],
+    [sKey]
   );
 
+  const say = useCallback((text: string) => {
+    window.clearTimeout(noticeTimer.current);
+    setNotice(text);
+    noticeTimer.current = window.setTimeout(() => setNotice(null), NOTICE_MS);
+  }, []);
+
+  const fillScreen = useCallback(async () => {
+    if (!(await enterFullscreen())) say(REFUSED);
+  }, [say]);
+
+  /** Adds the time since the question came up, and stops counting. */
+  const addTime = useCallback(
+    (s: ExamSession): ExamSession => {
+      const since = shownSince.current;
+      const q = questions[s.index];
+      shownSince.current = null;
+      if (since === null || !q) return s;
+      const until = Math.max(since, Math.min(Date.now(), s.deadline));
+      const spent = (s.spent?.[q.id] ?? 0) + until - since;
+      return { ...s, spent: { ...s.spent, [q.id]: spent } };
+    },
+    [questions]
+  );
+
+  /** What leaving a question records: its time, and its first answer. */
+  const leaveQuestion = useCallback(
+    (s: ExamSession): ExamSession => {
+      const timed = addTime(s);
+      const q = questions[s.index];
+      const answer = q && s.answers[q.id];
+      if (!q || !answer || s.first?.[q.id] || !answerIsReady(q, answer)) return timed;
+      return { ...timed, first: { ...s.first, [q.id]: answer } };
+    },
+    [addTime, questions]
+  );
+
+  /* ── The clock and the window ──────────────────────────────────────── */
+
+  useEffect(() => {
+    if (!inExam) return;
+    const tick = () => {
+      const at = Date.now();
+      setNow(at);
+      const s = live.current.session;
+      if (!s) return;
+      const left = Math.ceil((s.deadline - at) / 1000);
+      const before = lastLeft.current;
+      lastLeft.current = left;
+      if (before === null || left <= 0) return;
+      const stop = checkpoints.find((c) => before > c.left && left <= c.left);
+      if (stop) {
+        const answered = questions.filter((q) => isComplete(q, s.answers[q.id])).length;
+        commit({ ...s, pace: [...(s.pace ?? []), { ...stop, answered }] });
+        if (prefs.aids) {
+          say(`${stop.left / 60} minutes left: ${answered} answered, the plan is ${stop.plan}.`);
+        }
+      }
+      if (limit > 10 && before > LOW_SECONDS && left <= LOW_SECONDS) say("5 minutes left.");
+    };
+    const first = window.setTimeout(tick, 0);
+    const id = window.setInterval(tick, 500);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(id);
+    };
+  }, [checkpoints, commit, inExam, limit, prefs.aids, questions, say]);
+
+  /* Leaving the window: the time away doesn't belong to any question. */
+  useEffect(() => {
+    if (!inExam) return;
+    const onChange = () => {
+      const { session: s, stage: at } = live.current;
+      if (!s) return;
+      if (document.visibilityState === "hidden") {
+        hiddenSince.current = Date.now();
+        commit(addTime(s));
+        return;
+      }
+      if (at === "exam") shownSince.current = Date.now();
+      const since = hiddenSince.current;
+      hiddenSince.current = null;
+      if (since === null) return;
+      const seconds = Math.max(1, Math.round((Date.now() - since) / 1000));
+      commit({
+        ...s,
+        away: {
+          count: (s.away?.count ?? 0) + 1,
+          seconds: (s.away?.seconds ?? 0) + seconds,
+        },
+      });
+      say(`You were away for ${formatSpan(seconds)}. The clock kept running.`);
+    };
+    document.addEventListener("visibilitychange", onChange);
+    return () => document.removeEventListener("visibilitychange", onChange);
+  }, [addTime, commit, inExam, say]);
+
+  /* Keep the display awake: reading a long question touches no key. */
+  useEffect(() => {
+    if (!inExam || !("wakeLock" in navigator)) return;
+    let lock: WakeLockSentinel | null = null;
+    let over = false;
+    const request = () => {
+      if (document.visibilityState !== "visible") return;
+      navigator.wakeLock
+        .request("screen")
+        .then((next) => {
+          if (over) void next.release();
+          else lock = next;
+        })
+        .catch(() => {
+          // Refused, for example on a low battery: the exam runs all the same.
+        });
+    };
+    request();
+    document.addEventListener("visibilitychange", request);
+    return () => {
+      over = true;
+      void lock?.release();
+      document.removeEventListener("visibilitychange", request);
+    };
+  }, [inExam]);
+
+  /* The site's search opens on "/" and Ctrl+K. Not in an exam. */
+  useEffect(() => {
+    if (stage === "start" || stage === "report") return;
+    const onKey = (event: KeyboardEvent) => {
+      const typing = (event.target as Element | null)?.closest?.("input, textarea");
+      const search =
+        (event.key === "/" && !typing) ||
+        ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k");
+      if (!search) return;
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [stage]);
+
+  /* Going anywhere else on the site ends full screen. */
+  useEffect(
+    () => () => {
+      window.clearTimeout(noticeTimer.current);
+      leaveFullscreen();
+    },
+    []
+  );
+
+  /* The text and colors panel closes on a click outside it, or Escape. */
+  useEffect(() => {
+    if (!displayOpen) return;
+    const onDown = (event: PointerEvent) => {
+      if (!displayMenu.current?.contains(event.target as Node)) setDisplayOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setDisplayOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [displayOpen]);
+
+  /* ── Beginning and ending ──────────────────────────────────────────── */
+
+  const isFull = (count: number) => count >= (room.pace?.questions ?? 50);
+
+  function show(next: Stage) {
+    setStage(next);
+    setLimitNote(0);
+    window.scrollTo({ top: 0 });
+    main.current?.scrollTo({ top: 0 });
+  }
+
+  function start(variantId: string) {
+    setResult(null);
+    setChosenVariant(variantId);
+    if (isFull(variantFor(variantId).questions.length)) {
+      fillScreen();
+      show("ready");
+    } else {
+      begin(variantId);
+    }
+  }
+
+  function open(next: ExamSession) {
+    const at = Date.now();
+    setResult(null);
+    setGroup(null);
+    setBoardOpen(false);
+    setNotice(null);
+    setNow(at);
+    lastLeft.current = null;
+    hiddenSince.current = null;
+    shownSince.current = at;
+    commit(next);
+    show("exam");
+  }
+
   function begin(variantId: string) {
+    fillScreen();
     const variant = variantFor(variantId);
     const startedAt = Date.now();
-    const next: ExamSession = {
+    open({
       v: 1,
       variantId: variant.id,
       startedAt,
@@ -185,31 +362,25 @@ export function ExamRoom({
       answers: {},
       flagged: [],
       ruledOut: {},
-    };
-    commit(next);
-    setResult(null);
-    setDir("next");
-    setFilter("all");
-    setNow(startedAt);
-    setStage("exam");
-    window.scrollTo({ top: 0 });
+      spent: {},
+      first: {},
+      away: { count: 0, seconds: 0 },
+    });
   }
 
   function resume(saved: ExamSession) {
-    setSession(saved);
-    setResult(null);
-    setNow(Date.now());
-    setStage("exam");
-    window.scrollTo({ top: 0 });
+    fillScreen();
+    open(saved);
   }
 
   function finish(from: ExamSession, timedOut: boolean) {
     const variant = variantFor(from.variantId);
+    const last = stage === "exam" ? leaveQuestion(from) : from;
     const finishedAt = Math.min(Date.now(), from.deadline);
     const limitSeconds = limitMinutes(exercise, variant, room) * 60;
     const usedSeconds = Math.min(
       limitSeconds,
-      Math.max(0, Math.round((finishedAt - from.startedAt) / 1000)),
+      Math.max(0, Math.round((finishedAt - from.startedAt) / 1000))
     );
     const done: ExamResult = {
       v: 1,
@@ -219,13 +390,14 @@ export function ExamRoom({
       limitSeconds,
       usedSeconds,
       timedOut,
-      answers: from.answers,
-      flagged: from.flagged,
+      answers: last.answers,
+      flagged: last.flagged,
+      spent: last.spent,
+      first: last.first,
+      away: last.away,
+      pace: last.pace,
     };
-    const score = scoreExercise(
-      { ...exercise, questions: variant.questions },
-      from.answers,
-    );
+    const score = scoreExercise({ ...exercise, questions: variant.questions }, from.answers);
     recordAttempt({
       courseSlug: exercise.courseSlug,
       lessonSlug: exercise.lessonSlug,
@@ -244,75 +416,102 @@ export function ExamRoom({
     });
     // Feed the review page: every answered question goes to the readiness
     // ledger, and every wrong one to the mistake bank. Blanks go to neither.
-    const answered = variant.questions.filter((q) => answerIsReady(q, from.answers[q.id]));
-    const marked = answered.map((q) => ({
-      q,
-      id: examQuestionId(exercise.lessonSlug, variant.id, q.id),
-      ok: scoreQuestion(q, from.answers[q.id]).correct,
-    }));
+    const marked = variant.questions
+      .filter((q) => answerIsReady(q, from.answers[q.id]))
+      .map((q) => ({
+        q,
+        id: examQuestionId(exercise.lessonSlug, variant.id, q.id),
+        ok: scoreQuestion(q, from.answers[q.id]).correct,
+      }));
     recordExamAnswers(
       exercise.courseSlug,
-      marked.map(({ q, id, ok }) => ({ id, lesson: exercise.lessonSlug, ...domainOf(q), ok })),
+      marked.map(({ q, id, ok }) => ({ id, lesson: exercise.lessonSlug, ...domainOf(q), ok }))
     );
     recordMisses(
       exercise.courseSlug,
       marked
         .filter((m) => !m.ok)
-        .map((m) => ({ id: m.id, lesson: exercise.lessonSlug, from: "exam" as const })),
+        .map((m) => ({ id: m.id, lesson: exercise.lessonSlug, from: "exam" as const }))
     );
     writeStored(rKey, done);
     removeStored(sKey);
-    setConfirmEnd(false);
+    setAsk(null);
     setSession(null);
     setResult(done);
-    setStage("report");
-    window.scrollTo({ top: 0 });
+    if (stage !== "start" && isFull(variant.questions.length)) show("guess");
+    else openReport(done);
   }
 
-  function discard() {
-    removeStored(sKey);
-    setSession(null);
+  function openReport(done: ExamResult) {
+    leaveFullscreen();
+    setResult(done);
+    show("report");
+  }
+
+  function guess(range?: [number, number]) {
+    if (!result) return;
+    const done = range ? { ...result, guess: range } : result;
+    if (range) writeStored(rKey, done);
+    openReport(done);
   }
 
   /* ── Moving around ─────────────────────────────────────────────────── */
 
   const goTo = useCallback(
     (index: number) => {
-      if (!session) return;
-      const clamped = Math.max(0, Math.min(index, questions.length - 1));
-      setDir(clamped >= session.index ? "next" : "prev");
-      commit({ ...session, index: clamped });
+      if (!session || timeUp) return;
+      const to = Math.max(0, Math.min(index, questions.length - 1));
+      const next = stage === "exam" ? leaveQuestion(session) : session;
+      shownSince.current = Date.now();
+      commit({ ...next, index: to });
       setStage("exam");
       setLimitNote(0);
-      requestAnimationFrame(() =>
-        headingRef.current?.focus({ preventScroll: true }),
-      );
-      window.scrollTo({ top: 0 });
     },
-    [commit, questions.length, session],
+    [commit, leaveQuestion, questions.length, session, stage, timeUp]
   );
 
-  function openReview() {
-    setFilter("all");
+  const openReview = useCallback(() => {
+    if (!session || timeUp) return;
+    if (stage === "exam") commit(leaveQuestion(session));
+    setGroup(null);
     setStage("review");
-    window.scrollTo({ top: 0 });
+    setLimitNote(0);
+  }, [commit, leaveQuestion, session, stage, timeUp]);
+
+  /** One step forward or back, inside the group being reviewed if there is one. */
+  const step = useCallback(
+    (by: 1 | -1) => {
+      if (!session) return;
+      const order = group?.indexes ?? questions.map((_, i) => i);
+      const at = order.indexOf(session.index) + by;
+      if (at >= order.length) openReview();
+      else if (at >= 0) goTo(order[at]);
+    },
+    [goTo, group, openReview, questions, session]
+  );
+
+  function openGroup(name: string, indexes: number[]) {
+    if (indexes.length === 0) return;
+    setGroup(indexes.length === questions.length ? null : { name, indexes });
+    goTo(indexes[0]);
   }
 
-  function next() {
-    if (!session) return;
-    if (session.index >= questions.length - 1) openReview();
-    else goTo(session.index + 1);
-  }
+  const index = session ? Math.min(session.index, questions.length - 1) : 0;
+
+  /* A new screen starts at its top, and the arrow and page keys scroll it. */
+  useEffect(() => {
+    main.current?.scrollTo({ top: 0 });
+    if (!document.activeElement?.closest(".er-nav")) main.current?.focus({ preventScroll: true });
+  }, [index, stage]);
+
+  /* ── Answering ─────────────────────────────────────────────────────── */
 
   const setAnswer = useCallback(
     (questionId: string, answer: ExerciseAnswer) => {
-      if (!session) return;
-      commit({
-        ...session,
-        answers: { ...session.answers, [questionId]: answer },
-      });
+      if (!session || timeUp) return;
+      commit({ ...session, answers: { ...session.answers, [questionId]: answer } });
     },
-    [commit, session],
+    [commit, session, timeUp]
   );
 
   const pick = useCallback(
@@ -322,15 +521,10 @@ export function ExamRoom({
       const ruledOut = ruled.includes(optionId)
         ? { ...session.ruledOut, [q.id]: ruled.filter((id) => id !== optionId) }
         : session.ruledOut;
+      const save = (answer: ExerciseAnswer) =>
+        commit({ ...session, ruledOut, answers: { ...session.answers, [q.id]: answer } });
       if (q.type === "single-choice") {
-        commit({
-          ...session,
-          ruledOut,
-          answers: {
-            ...session.answers,
-            [q.id]: { type: "single-choice", optionId },
-          },
-        });
+        save({ type: "single-choice", optionId });
         return;
       }
       const current = selectedIds(q, session.answers[q.id]);
@@ -340,30 +534,20 @@ export function ExamRoom({
         return;
       }
       setLimitNote(0);
-      const optionIds = has
-        ? current.filter((id) => id !== optionId)
-        : [...current, optionId];
-      commit({
-        ...session,
-        ruledOut,
-        answers: {
-          ...session.answers,
-          [q.id]: { type: "multi-choice", optionIds },
-        },
+      save({
+        type: "multi-choice",
+        optionIds: has ? current.filter((id) => id !== optionId) : [...current, optionId],
       });
     },
-    [commit, session, timeUp],
+    [commit, session, timeUp]
   );
 
   const ruleOut = useCallback(
     (q: ChoiceQuestion, optionId: string) => {
-      if (!session || timeUp) return;
+      if (!session || timeUp || !prefs.aids) return;
       const ruled = session.ruledOut[q.id] ?? [];
       const isRuled = ruled.includes(optionId);
-      const nextRuled = isRuled
-        ? ruled.filter((id) => id !== optionId)
-        : [...ruled, optionId];
-      // Ruling out a picked option unpicks it, as crossing it out on paper would.
+      // Crossing out a picked option unpicks it, as it would on paper.
       const picked = selectedIds(q, session.answers[q.id]);
       let answers = session.answers;
       if (!isRuled && picked.includes(optionId)) {
@@ -372,19 +556,19 @@ export function ExamRoom({
           [q.id]:
             q.type === "single-choice"
               ? { type: "single-choice" }
-              : {
-                  type: "multi-choice",
-                  optionIds: picked.filter((id) => id !== optionId),
-                },
+              : { type: "multi-choice", optionIds: picked.filter((id) => id !== optionId) },
         };
       }
       commit({
         ...session,
         answers,
-        ruledOut: { ...session.ruledOut, [q.id]: nextRuled },
+        ruledOut: {
+          ...session.ruledOut,
+          [q.id]: isRuled ? ruled.filter((id) => id !== optionId) : [...ruled, optionId],
+        },
       });
     },
-    [commit, session, timeUp],
+    [commit, prefs.aids, session, timeUp]
   );
 
   const toggleFlag = useCallback(
@@ -395,921 +579,456 @@ export function ExamRoom({
         : [...session.flagged, questionId];
       commit({ ...session, flagged });
     },
-    [commit, session, timeUp],
+    [commit, session, timeUp]
   );
 
-  /* Keyboard: A to E (or 1 to 5) pick, arrows move, F flags. */
+  /* Keyboard: A to E (or 1 to 5) pick, with Shift cross out, arrows move,
+     F flags, W opens the whiteboard. */
   useEffect(() => {
     if (stage !== "exam" || !session) return;
-    const q = questions[session.index];
+    const q = questions[index];
     const onKey = (event: KeyboardEvent) => {
-      if (
-        event.defaultPrevented ||
-        event.altKey ||
-        event.ctrlKey ||
-        event.metaKey
-      )
-        return;
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
       const target = event.target as Element | null;
-      if (
-        target?.closest(
-          "input, textarea, select, dialog, [contenteditable=true]",
-        )
-      )
-        return;
-      if (event.key === "ArrowRight") {
+      if (target?.closest?.("input, textarea, select, dialog, [contenteditable=true]")) return;
+      const key = event.key.toUpperCase();
+      if (key === "ARROWRIGHT" || key === "ARROWLEFT") {
         event.preventDefault();
-        next();
-      } else if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        goTo(session.index - 1);
-      } else if (event.key.toLowerCase() === "f") {
+        step(key === "ARROWRIGHT" ? 1 : -1);
+      } else if (key === "F") {
         toggleFlag(q.id);
+      } else if (key === "W") {
+        event.preventDefault();
+        setBoardOpen((was) => !was);
       } else if (isChoice(q)) {
-        const key = event.key.toUpperCase();
         const at = /^[1-9]$/.test(key) ? Number(key) - 1 : LETTERS.indexOf(key);
         const option = at >= 0 ? q.options[at] : undefined;
-        if (option) {
-          event.preventDefault();
-          pick(q, option.id);
-        }
+        if (!option) return;
+        event.preventDefault();
+        if (event.shiftKey) ruleOut(q, option.id);
+        else pick(q, option.id);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-    // `next` closes over the same session; listing it would re-bind every render.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stage, session, questions, goTo, pick, toggleFlag]);
+  }, [index, pick, questions, ruleOut, session, stage, step, toggleFlag]);
 
   /* ── Screens ────────────────────────────────────────────────────────── */
 
+  const look = {
+    "data-scheme": prefs.scheme,
+    "data-size": prefs.size || undefined,
+  };
+
   if (stage === "report" && result) {
     return (
-      <ExamReport
-        backHref={backHref}
-        exercise={exercise}
-        onRetake={() => begin(result.variantId)}
-        questions={variantFor(result.variantId).questions}
-        result={result}
-        reviewHref={`/learn/${exercise.courseSlug}/review`}
-        room={room}
-        variantTitle={
-          variants.length > 1 ? variantFor(result.variantId).title : undefined
-        }
-      />
+      <div className="er-root" {...look}>
+        <ExamReport
+          backHref={backHref}
+          earlier={attempts
+            .slice(1)
+            .filter((a) => a.variantId === result.variantId)
+            .slice(0, 5)
+            .map((a) => a.scorePercent)}
+          exercise={exercise}
+          onRetake={() => start(result.variantId)}
+          questions={questions}
+          result={result}
+          reviewHref={`/learn/${exercise.courseSlug}/review`}
+          room={room}
+          variantTitle={variants.length > 1 ? activeVariant.title : undefined}
+        />
+      </div>
     );
   }
 
-  if (stage === "brief" || !session) {
+  if (stage === "start" || (inExam === false && stage !== "ready" && stage !== "guess")) {
     return (
-      <Briefing
-        attempts={attempts}
-        backHref={backHref}
-        chosenVariant={chosenVariant}
-        courseTitle={courseTitle}
-        exercise={exercise}
-        hydrated={hydrated}
-        onBegin={begin}
-        onChooseVariant={setChosenVariant}
-        onDiscard={discard}
-        onFinishExpired={(saved) => finish(saved, true)}
-        onOpenReport={(saved) => {
-          setResult(saved);
-          setStage("report");
-          window.scrollTo({ top: 0 });
-        }}
-        onResume={resume}
-        room={room}
-        storedResult={storedResult}
-        storedSession={storedSession}
-        variants={variants}
-      />
+      <div className="er-root" {...look}>
+        <ExamStart
+          attempts={attempts}
+          backHref={backHref}
+          chosenVariant={chosenVariant}
+          courseTitle={courseTitle}
+          exercise={exercise}
+          hydrated={hydrated}
+          onChooseVariant={setChosenVariant}
+          onDiscard={() => removeStored(sKey)}
+          onFinishExpired={(saved) => finish(saved, true)}
+          onOpenReport={openReport}
+          onPrefs={setPrefs}
+          onResume={resume}
+          onStart={start}
+          prefs={prefs}
+          room={room}
+          storedResult={storedResult}
+          storedSession={storedSession}
+          variants={variants}
+        />
+      </div>
     );
   }
 
-  const index = Math.min(session.index, questions.length - 1);
   const question = questions[index];
-  const answeredCount = questions.filter((q) =>
-    answerIsReady(q, session.answers[q.id]),
-  ).length;
-  const unanswered = questions.length - answeredCount;
-  const flaggedSet = new Set(session.flagged);
-  const tone = remaining <= 60 ? "critical" : remaining <= 300 ? "low" : "calm";
+  const answers = session?.answers ?? {};
+  const flagged = new Set(session?.flagged);
+  const isFlagged = flagged.has(question.id);
+  const incomplete = questions.flatMap((q, i) => (isComplete(q, answers[q.id]) ? [] : [i]));
+  const flaggedAt = questions.flatMap((q, i) => (flagged.has(q.id) ? [i] : []));
+  const complete = questions.length - incomplete.length;
+  const order = group?.indexes ?? questions.map((_, i) => i);
+  const place = order.indexOf(index);
+  const low = remaining <= LOW_SECONDS;
+  const hideTime = clockHidden && !low;
 
   return (
-    <div className="er" data-stage={stage}>
-      <div className="er-head">
-        <header className="er-top">
-          <div className="er-top__id">
-            <span className="er-top__exam">{room.examName}</span>
-            <span className="er-top__set">{exercise.title}</span>
-          </div>
-          <div className="er-top__meta">
-            <div
-              className="er-clock"
-              data-tone={tone}
-              role="timer"
-              aria-live="off"
-            >
-              <ClockIcon className="er-clock__icon" />
-              <span className="er-clock__label">Time remaining</span>
-              <span className="er-clock__time">{formatClock(remaining)}</span>
-            </div>
-            <div className="er-count">
-              {stage === "review" ? (
-                <span>Review</span>
-              ) : (
-                <>
-                  <b>{index + 1}</b>
-                  <span> of {questions.length}</span>
-                </>
-              )}
-            </div>
-            <Link
-              className="er-top__exit"
-              href={backHref}
-              title="Your answers and the clock are saved. The clock keeps running."
-            >
-              Save and exit
-            </Link>
-          </div>
-        </header>
-
-        <div className="er-track" aria-hidden="true">
-          {questions.map((q, i) => (
-            <span
-              key={q.id}
-              data-answered={
-                answerIsReady(q, session.answers[q.id]) ? "" : undefined
-              }
-              data-flagged={flaggedSet.has(q.id) ? "" : undefined}
-              data-current={stage === "exam" && i === index ? "" : undefined}
-            />
-          ))}
-        </div>
-      </div>
-
-      {stage === "exam" ? (
-        <main className="er-body">
-          <div className="er-bar">
-            <p className="er-bar__q" ref={headingRef} tabIndex={-1}>
-              Question {index + 1}
-            </p>
+    <div className="er-root er" {...look} data-stage={stage}>
+      <header className="er-bar">
+        <p className="er-bar__exam">
+          <b>{room.examName}</b>
+          <span>{exercise.title}</span>
+        </p>
+        {stage !== "guess" && (
+          <div className="er-bar__meta">
             <button
               type="button"
-              className="er-flag"
-              aria-pressed={flaggedSet.has(question.id)}
+              className="er-clock"
+              data-low={inExam && low ? "" : undefined}
+              onClick={() => setClockHidden((was) => !was)}
+              title={hideTime ? "Show the time" : "Hide the time"}
+            >
+              {hideTime ? (
+                "Show time"
+              ) : (
+                <>
+                  <span>Time remaining</span> <b role="timer">{formatClock(remaining)}</b>
+                </>
+              )}
+            </button>
+            <p className="er-bar__count" aria-live="polite">
+              {stage === "exam"
+                ? `Question ${index + 1} of ${questions.length}`
+                : stage === "review"
+                  ? "Review screen"
+                  : `${questions.length} questions`}
+            </p>
+          </div>
+        )}
+      </header>
+
+      {inExam && (
+        <div className="er-tools">
+          <Tool
+            icon={<BoardIcon />}
+            label="Whiteboard"
+            pressed={boardOpen}
+            onClick={() => setBoardOpen((was) => !was)}
+          />
+          <div className="er-tools__menu" ref={displayMenu}>
+            <Tool
+              icon={<TextSizeIcon />}
+              label="Text and colors"
+              pressed={displayOpen}
+              onClick={() => setDisplayOpen((was) => !was)}
+            />
+            {displayOpen && <DisplayPanel onChange={setPrefs} prefs={prefs} />}
+          </div>
+          {fullscreen.supported && !fullscreen.active && (
+            <Tool icon={<FullscreenIcon />} label="Full screen" onClick={fillScreen} />
+          )}
+          <Tool icon={<ExitIcon />} label="Leave" onClick={() => setAsk("leave")} />
+          <p className="er-tools__notice" role="status">
+            {notice === REFUSED && fullscreen.active ? null : notice}
+          </p>
+          {stage === "exam" && (
+            <button
+              type="button"
+              className="er-tool er-flag"
+              aria-pressed={isFlagged}
               onClick={() => toggleFlag(question.id)}
             >
-              <FlagIcon className="er-flag__icon" />
-              {flaggedSet.has(question.id)
-                ? "Flagged for review"
-                : "Flag for review"}
+              <FlagIcon className="er-icon" />
+              <span>{isFlagged ? "Flagged for review" : "Flag for review"}</span>
             </button>
-          </div>
-
-          <div className="er-stage" key={question.id} data-dir={dir}>
-            {isChoice(question) ? (
-              <ChoiceView
-                answer={session.answers[question.id]}
-                limitNote={limitNote}
-                onPick={(optionId) => pick(question, optionId)}
-                onRuleOut={(optionId) => ruleOut(question, optionId)}
-                question={question}
-                ruledOut={session.ruledOut[question.id] ?? []}
-              />
-            ) : (
-              <div className="er-legacy">
-                <ExerciseQuestionCard
-                  answer={session.answers[question.id]}
-                  current
-                  flagged={flaggedSet.has(question.id)}
-                  index={index}
-                  onAnswerChange={(answer) => setAnswer(question.id, answer)}
-                  onToggleFlag={() => toggleFlag(question.id)}
-                  question={question}
-                  showFeedback={false}
-                  total={questions.length}
-                />
-              </div>
-            )}
-          </div>
-        </main>
-      ) : (
-        <ReviewScreen
-          answers={session.answers}
-          filter={filter}
-          flagged={flaggedSet}
-          onFilter={setFilter}
-          onOpen={goTo}
-          questions={questions}
-          unanswered={unanswered}
-        />
+          )}
+        </div>
       )}
 
-      <footer className="er-foot">
-        <div className="er-foot__inner">
-          {stage === "exam" ? (
-            <>
-              <button
-                type="button"
-                className="er-btn"
-                onClick={() => goTo(index - 1)}
-                disabled={index === 0}
-              >
-                <ArrowLeftIcon className="er-btn__icon" />
-                <span className="er-hide-sm">Previous</span>
-              </button>
-              <button
-                type="button"
-                className="er-btn er-btn--quiet"
-                onClick={openReview}
-              >
-                <GridIcon />
-                <span>
-                  Review screen
-                  <span className="er-btn__meta">
-                    {answeredCount}/{questions.length} answered
-                  </span>
-                </span>
+      <div className="er-work">
+        <main
+          ref={main}
+          className="er-main"
+          tabIndex={-1}
+          aria-label={stage === "exam" ? `Question ${index + 1}` : undefined}
+        >
+          {stage === "ready" && (
+            <ReadyScreen aids={prefs.aids} count={questions.length} minutes={limit} room={room} />
+          )}
+          {stage === "guess" && <GuessScreen onGuess={guess} timedOut={result?.timedOut ?? false} />}
+          {stage === "review" && (
+            <ReviewScreen
+              answers={answers}
+              flagged={flagged}
+              onOpen={(i) => {
+                setGroup(null);
+                goTo(i);
+              }}
+              questions={questions}
+            />
+          )}
+          {stage === "exam" && session && (
+            <div className="er-page" key={question.id}>
+              {isChoice(question) ? (
+                <ChoiceView
+                  aids={prefs.aids}
+                  answer={answers[question.id]}
+                  limitNote={limitNote}
+                  marks={session.marks?.[question.id] ?? []}
+                  onMarks={(marks) =>
+                    commit({ ...session, marks: { ...session.marks, [question.id]: marks } })
+                  }
+                  onPick={(optionId) => pick(question, optionId)}
+                  onRuleOut={(optionId) => ruleOut(question, optionId)}
+                  question={question}
+                  ruledOut={session.ruledOut[question.id] ?? []}
+                />
+              ) : (
+                <div className="er-legacy">
+                  <ExerciseQuestionCard
+                    answer={answers[question.id]}
+                    current
+                    flagged={isFlagged}
+                    index={index}
+                    onAnswerChange={(answer) => setAnswer(question.id, answer)}
+                    onToggleFlag={() => toggleFlag(question.id)}
+                    question={question}
+                    showFeedback={false}
+                    total={questions.length}
+                  />
+                </div>
+              )}
+            </div>
+          )}
+        </main>
+        {inExam && session && boardOpen && (
+          <Whiteboard
+            board={session.board}
+            onChange={(board) => commit({ ...session, board })}
+            onClose={() => setBoardOpen(false)}
+          />
+        )}
+      </div>
+
+      {stage === "ready" && (
+        <footer className="er-nav">
+          <button
+            type="button"
+            className="er-btn"
+            onClick={() => {
+              leaveFullscreen();
+              show("start");
+            }}
+          >
+            <ArrowLeftIcon className="er-icon" />
+            Back
+          </button>
+          <button
+            type="button"
+            className="er-btn er-btn--go er-nav__end"
+            onClick={() => begin(chosenVariant)}
+          >
+            Start the clock
+            <ArrowRightIcon className="er-icon" />
+          </button>
+        </footer>
+      )}
+      {stage === "exam" && (
+        <footer className="er-nav">
+          <button
+            type="button"
+            className="er-btn"
+            onClick={() => step(-1)}
+            disabled={place <= 0}
+          >
+            <ArrowLeftIcon className="er-icon" />
+            Previous
+          </button>
+          <button type="button" className="er-btn er-btn--go" onClick={() => step(1)}>
+            Next
+            <ArrowRightIcon className="er-icon" />
+          </button>
+          {group && (
+            <p className="er-nav__group">
+              Reviewing {group.name}: {place + 1} of {order.length}
+            </p>
+          )}
+          <button type="button" className="er-btn er-btn--plain er-nav__end" onClick={openReview}>
+            Review screen
+            <span className="er-nav__count">
+              {complete} of {questions.length} complete
+            </span>
+          </button>
+        </footer>
+      )}
+      {stage === "review" && (
+        <footer className="er-nav er-nav--review">
+          <button
+            type="button"
+            className="er-btn"
+            onClick={() => openGroup("all", questions.map((_, i) => i))}
+          >
+            Review all
+          </button>
+          <button
+            type="button"
+            className="er-btn"
+            disabled={incomplete.length === 0}
+            onClick={() => openGroup("incomplete", incomplete)}
+          >
+            Review incomplete ({incomplete.length})
+          </button>
+          <button
+            type="button"
+            className="er-btn"
+            disabled={flaggedAt.length === 0}
+            onClick={() => openGroup("flagged", flaggedAt)}
+          >
+            Review flagged ({flaggedAt.length})
+          </button>
+          <button
+            type="button"
+            className="er-btn er-btn--go er-nav__end"
+            onClick={() => setAsk("end")}
+          >
+            End review
+          </button>
+        </footer>
+      )}
+
+      {session && (
+        <>
+          <Ask open={ask === "end" && !timeUp} title="End the exam?" onClose={() => setAsk(null)}>
+            <p>
+              {incomplete.length > 0
+                ? `${incomplete.length} ${incomplete.length === 1 ? "question is" : "questions are"} incomplete and will count as wrong. A guess costs nothing.`
+                : "Every question has an answer."}
+              {` You have ${formatClock(remaining)} left. `}
+              After this, you can&apos;t change an answer.
+            </p>
+            <div className="er-dialog__actions">
+              <button type="button" className="er-btn" onClick={() => setAsk(null)}>
+                Go back
               </button>
               <button
                 type="button"
                 className="er-btn er-btn--primary"
-                onClick={next}
+                onClick={() => finish(session, false)}
               >
-                {index === questions.length - 1 ? "Go to review" : "Next"}
-                <ArrowRightIcon className="er-btn__icon" />
+                End the exam
               </button>
-            </>
-          ) : (
-            <>
-              <button
-                type="button"
-                className="er-btn"
-                onClick={() => goTo(index)}
-              >
-                <ArrowLeftIcon className="er-btn__icon" />
-                Back to question {index + 1}
-              </button>
-              <span className="er-foot__hint">
-                Ending the exam locks your answers and opens the score report.
-              </span>
-              <button
-                type="button"
-                className="er-btn er-btn--end"
-                onClick={() => setConfirmEnd(true)}
-              >
-                End exam
-              </button>
-            </>
-          )}
-        </div>
-        {stage === "exam" && (
-          <p className="er-keys" aria-hidden="true">
-            <kbd>A</kbd> to <kbd>E</kbd> choose · <kbd>←</kbd> <kbd>→</kbd> move
-            · <kbd>F</kbd> flag
-          </p>
-        )}
-      </footer>
-
-      <dialog
-        ref={endDialog}
-        className="er-dialog"
-        aria-labelledby="er-end-title"
-        onClose={() => setConfirmEnd(false)}
-      >
-        <p className="er-dialog__eyebrow">End exam</p>
-        <h2 id="er-end-title" className="er-dialog__title">
-          {unanswered > 0
-            ? "Some questions are still unanswered"
-            : "Ready to end the exam?"}
-        </h2>
-        <p className="er-dialog__body">
-          {unanswered > 0
-            ? `${unanswered} ${unanswered === 1 ? "question is" : "questions are"} unanswered and will count as wrong. A guess costs nothing, so answer every one before you end.`
-            : "Every question has an answer."}
-          {session.flagged.length > 0 &&
-            ` You flagged ${session.flagged.length} ${session.flagged.length === 1 ? "question" : "questions"} to look at again.`}{" "}
-          After this, answers can&apos;t change.
-        </p>
-        <div className="er-dialog__actions">
-          <button
-            type="button"
-            className="er-btn"
-            onClick={() => setConfirmEnd(false)}
+            </div>
+          </Ask>
+          <Ask
+            open={ask === "leave" && !timeUp}
+            title="Leave with the clock running?"
+            onClose={() => setAsk(null)}
           >
-            Keep working
-          </button>
-          <button
-            type="button"
-            className="er-btn er-btn--end"
-            onClick={() => finish(session, false)}
-          >
-            End exam
-          </button>
-        </div>
-      </dialog>
-
-      <dialog
-        ref={timeDialog}
-        className="er-dialog"
-        aria-labelledby="er-time-title"
-        onCancel={(event) => event.preventDefault()}
-      >
-        <p className="er-dialog__eyebrow">Time</p>
-        <h2 id="er-time-title" className="er-dialog__title">
-          Time is up
-        </h2>
-        <p className="er-dialog__body">
-          The exam has ended, as it would in the test center. Questions you
-          didn&apos;t answer count as wrong.
-        </p>
-        <div className="er-dialog__actions">
-          <button
-            type="button"
-            className="er-btn er-btn--primary"
-            onClick={() => finish(session, true)}
-          >
-            See the score report
-          </button>
-        </div>
-      </dialog>
-    </div>
-  );
-}
-
-/* ── One choice question ────────────────────────────────────────────────── */
-
-function ChoiceView({
-  answer,
-  limitNote,
-  onPick,
-  onRuleOut,
-  question,
-  ruledOut,
-}: {
-  answer: ExerciseAnswer | undefined;
-  limitNote: number;
-  onPick: (optionId: string) => void;
-  onRuleOut: (optionId: string) => void;
-  question: ChoiceQuestion;
-  ruledOut: string[];
-}) {
-  const multi = question.type === "multi-choice";
-  const need = needed(question);
-  const picked = selectedIds(question, answer);
-  const stemId = `er-stem-${question.id}`;
-
-  return (
-    <section className="er-q" aria-labelledby={stemId}>
-      {question.context && <p className="er-q__context">{question.context}</p>}
-      <p className="er-q__stem" id={stemId}>
-        {question.prompt}
-      </p>
-      {multi && (
-        <p
-          className="er-q__need"
-          data-full={picked.length === need ? "" : undefined}
-          data-warn={limitNote > 0 ? "" : undefined}
-          key={limitNote}
-        >
-          {limitNote > 0
-            ? `You can select only ${COUNT_WORDS[need]}. Clear one first.`
-            : `Select ${COUNT_WORDS[need]}. ${picked.length} of ${need} selected.`}
-        </p>
-      )}
-      <div
-        className="er-opts"
-        role={multi ? "group" : "radiogroup"}
-        aria-labelledby={stemId}
-        data-kind={multi ? "multi" : "single"}
-      >
-        {question.options.map((option, i) => {
-          const isPicked = picked.includes(option.id);
-          const isRuled = ruledOut.includes(option.id);
-          return (
-            <div
-              key={option.id}
-              className="er-opt"
-              data-picked={isPicked ? "" : undefined}
-              data-ruled={isRuled ? "" : undefined}
-            >
-              <button
-                type="button"
-                className="er-opt__pick"
-                role={multi ? "checkbox" : "radio"}
-                aria-checked={isPicked}
-                onClick={() => onPick(option.id)}
-              >
-                <span className="er-opt__ctl" aria-hidden="true" />
-                <span className="er-opt__key" aria-hidden="true">
-                  {LETTERS[i]}
-                </span>
-                <span className="er-opt__text">
-                  <span className="er-sr">{LETTERS[i]}. </span>
-                  {option.text}
-                </span>
-              </button>
-              <button
-                type="button"
-                className="er-opt__rule"
-                aria-pressed={isRuled}
-                aria-label={
-                  isRuled
-                    ? `Bring back option ${LETTERS[i]}`
-                    : `Rule out option ${LETTERS[i]}`
-                }
-                title={
-                  isRuled ? "Bring this option back" : "Rule out this option"
-                }
-                onClick={() => onRuleOut(option.id)}
-              >
-                <StrikeIcon />
-              </button>
-            </div>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
-/* ── The review screen ──────────────────────────────────────────────────── */
-
-function ReviewScreen({
-  answers,
-  filter,
-  flagged,
-  onFilter,
-  onOpen,
-  questions,
-  unanswered,
-}: {
-  answers: ExamSession["answers"];
-  filter: ReviewFilter;
-  flagged: Set<string>;
-  onFilter: (filter: ReviewFilter) => void;
-  onOpen: (index: number) => void;
-  questions: ExerciseQuestion[];
-  unanswered: number;
-}) {
-  const answered = questions.length - unanswered;
-  const tabs: Array<[ReviewFilter, string, number]> = [
-    ["all", "All", questions.length],
-    ["unanswered", "Unanswered", unanswered],
-    ["flagged", "Flagged", flagged.size],
-  ];
-
-  return (
-    <main className="er-body er-review">
-      <div className="er-review__head">
-        <h1 className="er-review__title">Review your answers</h1>
-        <p className="er-review__lead">
-          Open any question to check or change it. The clock is still running.
-        </p>
-      </div>
-
-      <dl className="er-stats">
-        <div>
-          <dt>Answered</dt>
-          <dd>{answered}</dd>
-        </div>
-        <div data-warn={unanswered > 0 ? "" : undefined}>
-          <dt>Unanswered</dt>
-          <dd>{unanswered}</dd>
-        </div>
-        <div>
-          <dt>Flagged</dt>
-          <dd>{flagged.size}</dd>
-        </div>
-      </dl>
-
-      <div className="er-filters" role="group" aria-label="Show">
-        {tabs.map(([key, label, count]) => (
-          <button
-            key={key}
-            type="button"
-            aria-pressed={filter === key}
-            disabled={count === 0 && key !== "all"}
-            onClick={() => onFilter(key)}
-          >
-            {label} <span>{count}</span>
-          </button>
-        ))}
-      </div>
-
-      <ol className="er-grid">
-        {questions.map((q, i) => {
-          const isAnswered = answerIsReady(q, answers[q.id]);
-          const isFlagged = flagged.has(q.id);
-          if (filter === "unanswered" && isAnswered) return null;
-          if (filter === "flagged" && !isFlagged) return null;
-          return (
-            <li key={q.id} style={{ "--i": i } as React.CSSProperties}>
-              <button
-                type="button"
-                className="er-tile"
-                data-answered={isAnswered ? "" : undefined}
-                data-flagged={isFlagged ? "" : undefined}
-                onClick={() => onOpen(i)}
-              >
-                <span className="er-tile__top">
-                  <span className="er-tile__n">{i + 1}</span>
-                  <span className="er-tile__status">
-                    {isAnswered ? "Answered" : "Unanswered"}
-                  </span>
-                  {isFlagged && (
-                    <FlagIcon className="er-tile__flag" aria-label="Flagged" />
-                  )}
-                </span>
-                <span className="er-tile__stem">{excerpt(q)}</span>
-              </button>
-            </li>
-          );
-        })}
-      </ol>
-    </main>
-  );
-}
-
-/* ── The briefing ───────────────────────────────────────────────────────── */
-
-function Briefing({
-  attempts,
-  backHref,
-  chosenVariant,
-  courseTitle,
-  exercise,
-  hydrated,
-  onBegin,
-  onChooseVariant,
-  onDiscard,
-  onFinishExpired,
-  onOpenReport,
-  onResume,
-  room,
-  storedResult,
-  storedSession,
-  variants,
-}: {
-  attempts: ReturnType<typeof useExerciseAttempts>["attempts"];
-  backHref: string;
-  chosenVariant: string;
-  courseTitle: string;
-  exercise: LessonExercise;
-  hydrated: boolean;
-  onBegin: (variantId: string) => void;
-  onChooseVariant: (id: string) => void;
-  onDiscard: () => void;
-  onFinishExpired: (saved: ExamSession) => void;
-  onOpenReport: (saved: ExamResult) => void;
-  onResume: (saved: ExamSession) => void;
-  room: ExamRoomConfig;
-  storedResult: ExamResult | null;
-  storedSession: ExamSession | null;
-  variants: ReturnType<typeof examVariants>;
-}) {
-  const variant = variants.find((v) => v.id === chosenVariant) ?? variants[0];
-  const minutes = limitMinutes(exercise, variant, room);
-  const hasMulti = variant.questions.some((q) => q.type === "multi-choice");
-  const hasOther = variant.questions.some((q) => !isChoice(q));
-  const format = hasOther
-    ? "Mixed question types"
-    : hasMulti
-      ? "Multiple choice and multiple response"
-      : "Multiple choice";
-  const paceSeconds = room.pace
-    ? Math.round((room.pace.minutes * 60) / room.pace.questions)
-    : null;
-  // Read once per render; the briefing re-renders when storage changes.
-  const [openedAt] = useState(() => Date.now());
-  const saved =
-    storedSession && variants.some((v) => v.id === storedSession.variantId)
-      ? storedSession
-      : null;
-  const savedLeft = saved ? Math.ceil((saved.deadline - openedAt) / 1000) : 0;
-  const savedAnswered = saved
-    ? (variants.find((v) => v.id === saved.variantId)?.questions ?? []).filter(
-        (q) => answerIsReady(q, saved.answers[q.id]),
-      ).length
-    : 0;
-
-  const rules: Array<[ReactNode, string]> = [
-    [
-      <ClockIcon key="c" />,
-      `The clock starts when you press Begin and can't be paused. Leaving the page saves your answers, but the clock keeps running, as it would in a test center.`,
-    ],
-    [
-      <EyeOffIcon key="e" />,
-      "No answers and no explanations until you end the exam, exactly like the real one.",
-    ],
-    [
-      <FlagIcon key="f" />,
-      "Flag any question you want to come back to. The review screen lists every question with its status.",
-    ],
-    [
-      <StrikeIcon key="s" />,
-      "Rule out options you are sure are wrong, so the ones left are easier to compare. It's the elimination habit lesson 00 teaches.",
-    ],
-    [
-      <CheckBoxIcon key="b" />,
-      hasMulti
-        ? "Multiple response questions say how many to select. You need every correct option; there is no partial credit."
-        : "Each question has exactly one correct answer.",
-    ],
-    [
-      <BlankIcon key="u" />,
-      "An unanswered question counts as wrong and a wrong answer costs nothing extra, so answer every question.",
-    ],
-  ];
-
-  return (
-    <div className="er-brief-wrap">
-      <nav className="er-brief__nav">
-        <Link href={backHref} className="er-brief__back">
-          <ArrowLeftIcon className="er-btn__icon" />
-          {courseTitle}
-        </Link>
-      </nav>
-
-      <main className="er-brief">
-        <section className="er-brief__card">
-          <p className="er-eyebrow">Exam simulation · {room.examName}</p>
-          <h1 className="er-brief__title">{exercise.title}</h1>
-          <p className="er-brief__lead">{exercise.description}</p>
-
-          <dl className="er-facts">
-            <div>
-              <dt>Questions</dt>
-              <dd>{variant.questions.length}</dd>
-            </div>
-            <div>
-              <dt>Time</dt>
-              <dd>{minutes} min</dd>
-            </div>
-            <div>
-              <dt>To pass</dt>
-              <dd>{exercise.passingScorePercent}%</dd>
-            </div>
-            <div className="er-facts__wide">
-              <dt>Format</dt>
-              <dd>{format}</dd>
-            </div>
-          </dl>
-
-          {paceSeconds && room.pace && (
-            <p className="er-pace">
-              <span className="er-pace__dot" aria-hidden="true" />
-              The same pace as the real exam: {room.pace.questions} questions in{" "}
-              {room.pace.minutes} minutes, about {paceSeconds} seconds a
-              question.
+            <p>
+              {`You have ${formatClock(remaining)} left, and the clock keeps running while you are away. `}
+              Your answers are saved, so you can come back.
             </p>
-          )}
-
-          <h2 className="er-brief__h">How it works</h2>
-          <ul className="er-rules">
-            {rules.map(([icon, text]) => (
-              <li key={text}>
-                <span className="er-rules__icon" aria-hidden="true">
-                  {icon}
-                </span>
-                <span>{text}</span>
-              </li>
-            ))}
-          </ul>
-
-          {variants.length > 1 && !saved && (
-            <div
-              className="er-sets"
-              role="radiogroup"
-              aria-label="Question set"
-            >
-              {variants.map((v) => (
-                <button
-                  key={v.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={v.id === variant.id}
-                  onClick={() => onChooseVariant(v.id)}
-                >
-                  <b>{v.title}</b>
-                  <span>{v.questions.length} questions</span>
-                </button>
-              ))}
+            <div className="er-dialog__actions">
+              <button type="button" className="er-btn" onClick={() => setAsk(null)}>
+                Stay
+              </button>
+              <Link
+                href={backHref}
+                className="er-btn er-btn--primary"
+                onClick={() => commit(stage === "exam" ? addTime(session) : session)}
+              >
+                Leave
+              </Link>
             </div>
-          )}
-
-          <div className="er-brief__actions">
-            {hydrated && saved && savedLeft > 0 ? (
-              <>
-                <button
-                  type="button"
-                  className="er-btn er-btn--primary er-btn--big"
-                  onClick={() => onResume(saved)}
-                >
-                  Resume exam
-                  <span className="er-btn__meta">
-                    {formatClock(savedLeft)} left · {savedAnswered} answered
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  className="er-btn er-btn--quiet"
-                  onClick={onDiscard}
-                >
-                  Discard it and start over
-                </button>
-              </>
-            ) : hydrated && saved ? (
-              <>
-                <button
-                  type="button"
-                  className="er-btn er-btn--primary er-btn--big"
-                  onClick={() => onFinishExpired(saved)}
-                >
-                  Your last exam ran out of time. See its report
-                </button>
-                <button
-                  type="button"
-                  className="er-btn er-btn--quiet"
-                  onClick={onDiscard}
-                >
-                  Discard it
-                </button>
-              </>
-            ) : (
+          </Ask>
+          <Ask open={timeUp} title="Time is up">
+            <p>
+              The exam has ended, as it would in the test center. Your answers are saved.
+              {incomplete.length > 0 &&
+                ` ${incomplete.length} incomplete ${incomplete.length === 1 ? "question counts" : "questions count"} as wrong.`}
+            </p>
+            <div className="er-dialog__actions">
               <button
                 type="button"
-                className="er-btn er-btn--primary er-btn--big"
-                onClick={() => onBegin(variant.id)}
+                className="er-btn er-btn--primary"
+                onClick={() => finish(session, true)}
               >
-                Begin exam
-                <ArrowRightIcon className="er-btn__icon" />
+                Continue
               </button>
-            )}
-          </div>
-        </section>
-
-        <aside className="er-brief__side">
-          {hydrated && storedResult && (
-            <section className="er-side">
-              <p className="er-side__label">Last result</p>
-              <LastResult
-                exercise={exercise}
-                result={storedResult}
-                variants={variants}
-              />
-              <button
-                type="button"
-                className="er-btn er-btn--quiet er-btn--block"
-                onClick={() => onOpenReport(storedResult)}
-              >
-                Open the score report
-              </button>
-            </section>
-          )}
-
-          <section className="er-side">
-            <p className="er-side__label">Your attempts</p>
-            {hydrated && attempts.length > 0 ? (
-              <ol className="er-attempts">
-                {attempts.slice(0, 5).map((attempt) => (
-                  <li key={attempt.id}>
-                    <span className="er-attempts__when">
-                      {new Date(attempt.completedAt).toLocaleString(undefined, {
-                        month: "short",
-                        day: "numeric",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
-                    </span>
-                    <span
-                      className="er-attempts__score"
-                      data-pass={attempt.passed ? "" : undefined}
-                    >
-                      {attempt.scorePercent}%
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <p className="er-side__empty">
-                None yet. Results stay in this browser only.
-              </p>
-            )}
-          </section>
-
-          {exercise.sourceBasis && exercise.sourceBasis.length > 0 && (
-            <section className="er-side">
-              <p className="er-side__label">Written against</p>
-              <ul className="er-side__list">
-                {exercise.sourceBasis.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
-          )}
-        </aside>
-      </main>
+            </div>
+          </Ask>
+        </>
+      )}
     </div>
   );
 }
 
-function LastResult({
-  exercise,
-  result,
-  variants,
+function Tool({
+  icon,
+  label,
+  onClick,
+  pressed,
 }: {
-  exercise: LessonExercise;
-  result: ExamResult;
-  variants: ReturnType<typeof examVariants>;
+  icon: ReactNode;
+  label: string;
+  onClick: () => void;
+  pressed?: boolean;
 }) {
-  const variant =
-    variants.find((v) => v.id === result.variantId) ?? variants[0];
-  const score = scoreExercise(
-    { ...exercise, questions: variant.questions },
-    result.answers,
-  );
-  const passed = score.percent >= exercise.passingScorePercent;
   return (
-    <p className="er-last" data-pass={passed ? "" : undefined}>
-      <b>{score.percent}%</b>
-      <span>
-        {passed ? "Pass" : "Not yet"} · {score.correctCount} of{" "}
-        {variant.questions.length} correct
-      </span>
-    </p>
-  );
-}
-
-/* ── Small icons only the exam room uses ────────────────────────────────── */
-
-function Svg({ children }: { children: ReactNode }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-      className="er-icon"
+    <button
+      type="button"
+      className="er-tool"
+      aria-label={label}
+      aria-pressed={pressed}
+      title={label}
+      onClick={onClick}
     >
+      {icon}
+      <span>{label}</span>
+    </button>
+  );
+}
+
+/** A native modal dialog, opened from state. Without onClose it can't be dismissed. */
+function Ask({
+  children,
+  onClose,
+  open,
+  title,
+}: {
+  children: ReactNode;
+  onClose?: () => void;
+  open: boolean;
+  title: string;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+  return (
+    <dialog
+      ref={ref}
+      className="er-dialog"
+      aria-label={title}
+      onCancel={(event) => {
+        if (!onClose) event.preventDefault();
+      }}
+      onClose={onClose}
+    >
+      <h2>{title}</h2>
       {children}
-    </svg>
-  );
-}
-
-function GridIcon() {
-  return (
-    <Svg>
-      <rect x="4" y="4" width="6" height="6" rx="1.2" />
-      <rect x="14" y="4" width="6" height="6" rx="1.2" />
-      <rect x="4" y="14" width="6" height="6" rx="1.2" />
-      <rect x="14" y="14" width="6" height="6" rx="1.2" />
-    </Svg>
-  );
-}
-
-function StrikeIcon() {
-  return (
-    <Svg>
-      <path d="M5 12h14" />
-      <path d="M8 7.5c.6-1.6 2.2-2.5 4.2-2.5 2.3 0 3.8 1.1 3.8 2.6" />
-      <path d="M16 16.4c-.6 1.6-2.2 2.6-4.3 2.6-2.4 0-4-1.2-4-2.9" />
-    </Svg>
-  );
-}
-
-function EyeOffIcon() {
-  return (
-    <Svg>
-      <path d="M3 3l18 18" />
-      <path d="M10.6 5.1A9.7 9.7 0 0 1 12 5c5 0 8.5 4.3 9.5 7-.4 1-1.2 2.4-2.5 3.7" />
-      <path d="M6.2 6.6C4.3 7.9 3 9.8 2.5 12c1 2.7 4.5 7 9.5 7 1.7 0 3.2-.5 4.5-1.2" />
-      <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
-    </Svg>
-  );
-}
-
-function CheckBoxIcon() {
-  return (
-    <Svg>
-      <rect x="4" y="4" width="16" height="16" rx="3" />
-      <path d="m8.5 12 2.5 2.5 4.5-5" />
-    </Svg>
-  );
-}
-
-function BlankIcon() {
-  return (
-    <Svg>
-      <circle cx="12" cy="12" r="8" strokeDasharray="3 3" />
-      <path d="M12 8v4.5" />
-      <path d="M12 15.5v.01" />
-    </Svg>
+    </dialog>
   );
 }

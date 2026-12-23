@@ -10,9 +10,7 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   CheckIcon,
-  RotateCcwIcon,
 } from "@/components/learn-icons";
-import { ScoreDial } from "@/components/exam-room/exam-report";
 import { readiness, ENOUGH_ANSWERS } from "./readiness";
 import {
   forgetQuestions,
@@ -162,90 +160,83 @@ export function ExamReview({
   );
 
   const top = (
-    <header className="er-top rv-top">
-      <div className="er-top__id">
-        <span className="er-top__exam">{room.examName}</span>
-        <span className="er-top__set">
-          {stage === "session" || stage === "loading"
-            ? "Mistake bank review"
-            : "Review"}
-        </span>
-      </div>
-      <div className="er-top__meta">
-        {stage === "session" ? (
-          <button
-            type="button"
-            className="er-top__exit"
-            onClick={() => setStage("done")}
-          >
-            End review
-          </button>
-        ) : (
-          <Link href={backHref} className="er-top__exit">
-            Back to the guide
-          </Link>
-        )}
-      </div>
-    </header>
+    <nav className="er-doc__nav">
+      <Link href={backHref}>
+        <ArrowLeftIcon className="er-icon" />
+        Back to the guide
+      </Link>
+      {stage === "session" && (
+        <button
+          type="button"
+          className="er-link"
+          onClick={() => setStage("done")}
+        >
+          End the review
+        </button>
+      )}
+    </nav>
   );
 
   if (stage === "session") {
     const turn = turns[position];
     const firstShowings = turns.filter((t) => !t.again).length;
     return (
-      <div className="er-report rv">
-        {top}
-        <div className="rv-progress" aria-hidden="true">
-          <span style={{ width: `${(position / turns.length) * 100}%` }} />
+      <div className="er-root rv">
+        <div className="er-doc">
+          {top}
+          <main className="rv-session" ref={topRef} tabIndex={-1}>
+            {turn && (
+              <ReviewCard
+                key={`${turn.question.id}-${position}`}
+                again={turn.again}
+                count={`${Math.min(position + 1, firstShowings)} of ${firstShowings}`}
+                last={position + 1 >= turns.length}
+                onAnswer={answer}
+                question={turn.question}
+              />
+            )}
+          </main>
         </div>
-        <main className="rv-session" ref={topRef} tabIndex={-1}>
-          {turn && (
-            <ReviewCard
-              key={`${turn.question.id}-${position}`}
-              again={turn.again}
-              count={`${Math.min(position + 1, firstShowings)} of ${firstShowings}`}
-              last={position + 1 >= turns.length}
-              onAnswer={answer}
-              question={turn.question}
-            />
-          )}
-        </main>
       </div>
     );
   }
 
   if (stage === "done") {
     return (
-      <div className="er-report rv">
-        {top}
-        <main className="er-report__body rv-body">
-          <DoneCard
-            backHref={backHref}
-            bank={bank}
-            now={now}
-            onHome={() => setStage("home")}
-            tally={tally}
-          />
-        </main>
+      <div className="er-root rv">
+        <div className="er-doc">
+          {top}
+          <main className="rv-body">
+            <DoneCard
+              backHref={backHref}
+              bank={bank}
+              now={now}
+              onHome={() => setStage("home")}
+              tally={tally}
+            />
+          </main>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="er-report rv">
-      {top}
-      <main className="er-report__body rv-body">
-        <BankPanel
-          bank={bank}
-          dueCount={dueIds.length}
-          error={error}
-          lessons={lessons}
-          loading={stage === "loading"}
-          now={now}
-          onStart={start}
-        />
-        <ReadinessPanel ledger={ledger} room={room} />
-      </main>
+    <div className="er-root rv">
+      <div className="er-doc">
+        {top}
+        <main className="rv-body">
+          <BankPanel
+            bank={bank}
+            dueCount={dueIds.length}
+            error={error}
+            lessons={lessons}
+            loading={stage === "loading"}
+            now={now}
+            onStart={start}
+          />
+          <ReadinessPanel ledger={ledger} room={room} />
+        </main>
+      </div>
     </div>
   );
 }
@@ -307,20 +298,18 @@ function BankPanel({
 
   return (
     <section
-      className="er-panel rv-bank"
+      className="rv-bank"
       aria-labelledby="rv-bank-title"
       data-due={dueCount > 0 ? "" : undefined}
     >
       <div className="rv-bank__main">
-        <p className="er-eyebrow">Mistake bank</p>
-        <h1 id="rv-bank-title" className="rv-bank__title">
-          {headline}
-        </h1>
+        <p className="rv-bank__name">Mistake bank</p>
+        <h1 id="rv-bank-title">{headline}</h1>
         {bank && total > 0 && (
           <p className="rv-bank__meta">
             {total} saved
-            {next ? ` · next one ${formatWhen(next, now)}` : ""}
-            {learned > 0 ? ` · ${learned} learned` : ""}
+            {learned > 0 ? `, ${learned} of them learned` : ""}
+            {next ? `. The next one comes ${formatWhen(next, now)}` : ""}.
           </p>
         )}
         <p className="rv-bank__lead">
@@ -331,29 +320,25 @@ function BankPanel({
 
         {total > 0 && (
           <div className="rv-bank__actions">
+            {dueCount > 0 && (
+              <button
+                type="button"
+                className="er-btn er-btn--primary er-btn--big"
+                disabled={loading}
+                onClick={() => onStart("due")}
+              >
+                {loading ? "Loading…" : `Review ${dueCount} due`}
+              </button>
+            )}
             <button
               type="button"
-              className="er-btn er-btn--primary er-btn--big"
-              disabled={dueCount === 0 || loading}
-              onClick={() => onStart("due")}
-            >
-              {loading
-                ? "Loading…"
-                : dueCount > 0
-                  ? `Review ${dueCount} due`
-                  : "Nothing due"}
-              {!loading && dueCount > 0 && (
-                <ArrowRightIcon className="er-btn__icon" />
-              )}
-            </button>
-            <button
-              type="button"
-              className="er-btn er-btn--quiet"
+              className="er-btn er-btn--big"
               disabled={loading}
               onClick={() => onStart("all")}
             >
-              <RotateCcwIcon className="er-btn__icon" />
-              Practice all {Math.min(total, PRACTICE_CAP)}
+              {loading && dueCount === 0
+                ? "Loading…"
+                : `Practice ${total > PRACTICE_CAP ? PRACTICE_CAP : `all ${total}`} now`}
             </button>
           </div>
         )}
@@ -367,10 +352,10 @@ function BankPanel({
       {bank && total > 0 && (
         <div className="rv-bank__side">
           <figure className="rv-forecast">
-            <figcaption>Coming up</figcaption>
+            <figcaption>Due in the next seven days</figcaption>
             <ol>
               {days.map((day, i) => (
-                <li key={day.label} style={{ "--i": i } as React.CSSProperties}>
+                <li key={day.label}>
                   <span className="rv-forecast__n">{day.count || ""}</span>
                   <span
                     className="rv-forecast__bar"
@@ -386,11 +371,12 @@ function BankPanel({
             <ul className="rv-lessons">
               {byLesson.map((row) => (
                 <li key={row.slug}>
-                  <span className="rv-lessons__n">{row.slug.slice(0, 2)}</span>
-                  <span className="rv-lessons__title">{row.title}</span>
+                  <span className="rv-lessons__title">
+                    {Number(row.slug.slice(0, 2))}. {row.title}
+                  </span>
                   <span className="rv-lessons__count">
                     {row.saved}
-                    {row.due > 0 && <b> · {row.due} due</b>}
+                    {row.due > 0 && <b>, {row.due} due</b>}
                   </span>
                 </li>
               ))}
@@ -482,8 +468,8 @@ function ReviewCard({
           {again ? "Once more" : `Question ${count}`}
         </span>
         <span className="rv-card__from">
-          Lesson {question.lesson.slice(0, 2)} · {question.source}
-          {question.task ? ` · Task ${question.task}` : ""}
+          Lesson {Number(question.lesson.slice(0, 2))}, {question.source}
+          {question.task ? `, task ${question.task}` : ""}
         </span>
       </div>
 
@@ -523,7 +509,7 @@ function ReviewCard({
                 aria-disabled={graded}
                 onClick={() => pick(option.id)}
               >
-                <span className="rv-opt__key">{LETTERS[i]}</span>
+                <span className="rv-opt__key">{LETTERS[i]}.</span>
                 <span className="rv-opt__text">{option.text}</span>
                 {graded && (option.correct || isPicked) && (
                   <span className="rv-opt__mark" aria-hidden="true">
@@ -571,7 +557,7 @@ function ReviewCard({
           </p>
           {question.rule && (
             <p className="rv-card__rule">
-              <span>The rule</span>
+              <b>Remember:</b>{" "}
               {question.rule}
             </p>
           )}
@@ -584,7 +570,7 @@ function ReviewCard({
                   onClick={() => onAnswer("good")}
                 >
                   {last ? "Finish" : "Next"}
-                  <ArrowRightIcon className="er-btn__icon" />
+                  <ArrowRightIcon className="er-icon" />
                 </button>
               ) : (
                 <>
@@ -594,11 +580,11 @@ function ReviewCard({
                     onClick={() => onAnswer("good")}
                   >
                     I knew it
-                    <ArrowRightIcon className="er-btn__icon" />
+                    <ArrowRightIcon className="er-icon" />
                   </button>
                   <button
                     type="button"
-                    className="er-btn er-btn--quiet"
+                    className="er-btn"
                     onClick={() => onAnswer("hard")}
                   >
                     I guessed
@@ -616,7 +602,7 @@ function ReviewCard({
                   onClick={() => onAnswer("again")}
                 >
                   {again ? (last ? "Finish" : "Next") : "Next"}
-                  <ArrowRightIcon className="er-btn__icon" />
+                  <ArrowRightIcon className="er-icon" />
                 </button>
                 <span className="rv-card__hint">
                   {again
@@ -630,8 +616,7 @@ function ReviewCard({
       )}
 
       <p className="rv-keys" aria-hidden="true">
-        <kbd>A</kbd> to <kbd>{LETTERS[question.options.length - 1]}</kbd> answer
-        · <kbd>Enter</kbd> next
+        Keys: A to {LETTERS[question.options.length - 1]} answer, Enter goes on.
       </p>
     </article>
   );
@@ -658,9 +643,9 @@ function DoneCard({
     )[1]?.count ?? 0;
   const reviewed = tally.right + tally.wrong;
   return (
-    <section className="er-panel rv-done">
-      <p className="er-eyebrow">Review finished</p>
-      <h1 className="rv-done__title">
+    <section className="rv-done">
+      <p className="rv-bank__name">Review finished</p>
+      <h1>
         {reviewed === 0
           ? "Nothing reviewed this time"
           : `${tally.right} of ${reviewed} right`}
@@ -679,8 +664,8 @@ function DoneCard({
         >
           Back to review
         </button>
-        <Link href={backHref} className="er-btn er-btn--quiet">
-          <ArrowLeftIcon className="er-btn__icon" />
+        <Link href={backHref} className="er-btn">
+          <ArrowLeftIcon className="er-icon" />
           Back to the guide
         </Link>
       </div>
@@ -699,121 +684,86 @@ function ReadinessPanel({
 }) {
   const label = room.sectionLabel;
   if (!ledger) {
-    return (
-      <section className="er-panel rv-ready" aria-label="Exam readiness" />
-    );
+    return <section className="rv-ready" aria-label="Exam readiness" />;
   }
   const r = readiness(ledger, room);
   const total = room.domains.length;
 
   return (
-    <section className="er-panel rv-ready" aria-labelledby="rv-ready-title">
-      <div className="rv-ready__head">
-        <div>
-          <p className="er-eyebrow">Exam readiness</p>
-          <h2 id="rv-ready-title" className="er-panel__title">
-            {r.estimate === null
-              ? r.answered === 0
-                ? "No exam simulations yet"
-                : "Not enough answers for an estimate yet"
-              : r.estimate >= r.pass
-                ? `Above the ${r.pass}% line`
-                : `Below the ${r.pass}% line`}
-          </h2>
-          <p className="er-panel__lead">
-            {r.answered === 0
-              ? `Finish an exam simulation and your score per ${label.toLowerCase()} shows up here, weighted like the real exam.`
-              : `From your latest answer to ${r.answered} exam-simulation ${r.answered === 1 ? "question" : "questions"}. A ${label.toLowerCase()} counts once it has ${ENOUGH_ANSWERS} answers, and each counts by its share of the real exam.`}
-          </p>
-        </div>
-        <div
-          className="rv-ready__dial"
-          data-pass={
-            r.estimate !== null && r.estimate >= r.pass ? "" : undefined
-          }
+    <section className="rv-ready" aria-labelledby="rv-ready-title">
+      <h2 id="rv-ready-title">Exam readiness</h2>
+      {r.estimate !== null && (
+        <p
+          className="rv-ready__figure"
+          data-pass={r.estimate >= r.pass ? "" : undefined}
         >
-          <ScoreDial
-            display={r.estimate === null ? "?" : undefined}
-            label={
-              r.estimate === null
-                ? "no estimate"
-                : r.covered === total
-                  ? "estimate"
-                  : `${r.covered}/${total} ${label.toLowerCase()}s`
-            }
-            pass={r.pass}
-            passed={r.estimate !== null && r.estimate >= r.pass}
-            percent={r.estimate ?? 0}
-          />
-        </div>
-      </div>
+          <b>{r.estimate}%</b>{" "}
+          <span>
+            {r.estimate >= r.pass ? "above" : "below"} the {r.pass}% line
+            {r.covered < total &&
+              `, from ${r.covered} of ${total} ${label.toLowerCase()}s`}
+          </span>
+        </p>
+      )}
+      <p className="rv-ready__lead">
+        {r.answered === 0
+          ? `Finish an exam simulation and your score per ${label.toLowerCase()} shows up here, weighted like the real exam.`
+          : `${r.estimate === null ? "Not enough answers for an estimate yet. The table counts" : "This counts"} your latest answer to ${r.answered} exam-simulation ${r.answered === 1 ? "question" : "questions"}. A ${label.toLowerCase()} joins the estimate once it has ${ENOUGH_ANSWERS} answers, weighted by its share of the real exam.`}
+      </p>
 
-      <ul className="er-domains rv-domains">
-        {r.domains.map((d, i) => {
-          const ok = d.percent !== null && d.enough && d.percent >= r.pass;
-          const state =
-            d.percent === null ? "none" : !d.enough ? "few" : ok ? "ok" : "low";
-          return (
-            <li
-              key={d.code}
-              className="er-domain rv-domain"
-              data-state={state}
-              style={{ "--i": i } as React.CSSProperties}
-            >
-              <div className="er-domain__head">
-                <span className="er-domain__name">
-                  <span className="er-domain__code">
-                    {label} {d.code}
+      <table className="er-table rv-domains">
+        <thead>
+          <tr>
+            <th scope="col">{label}</th>
+            <th scope="col">Share of the exam</th>
+            <th scope="col">Right</th>
+            <th scope="col">Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          {r.domains.map((d) => {
+            const ok = d.percent !== null && d.percent >= r.pass;
+            return (
+              <tr key={d.code}>
+                <th scope="row">
+                  {d.code}. {d.title}
+                </th>
+                <td>{d.weight > 0 ? `${d.weight}%` : ""}</td>
+                <td>
+                  <span
+                    className="er-meter"
+                    style={
+                      {
+                        "--p": d.percent ?? 0,
+                        "--pass": r.pass,
+                      } as React.CSSProperties
+                    }
+                  >
+                    <span />
                   </span>
-                  {d.title}
-                  {d.weight > 0 && (
-                    <span className="rv-weight">{d.weight}% of the exam</span>
+                  {d.percent === null ? "none" : `${d.correct} of ${d.answered}`}
+                </td>
+                <td>
+                  {d.percent === null ? (
+                    "No answers yet"
+                  ) : !d.enough ? (
+                    `${d.answered} of ${ENOUGH_ANSWERS} answers needed`
+                  ) : ok ? (
+                    "Meets competencies"
+                  ) : (
+                    <b>Needs improvement</b>
                   )}
-                </span>
-                <span
-                  className="er-badge"
-                  data-ok={ok ? "" : undefined}
-                  data-state={state}
-                >
-                  {state === "none"
-                    ? "No answers yet"
-                    : state === "few"
-                      ? `${d.answered} of ${ENOUGH_ANSWERS} answers`
-                      : ok
-                        ? "Meets competencies"
-                        : "Needs improvement"}
-                </span>
-              </div>
-              <div
-                className="er-domain__bar"
-                style={
-                  {
-                    "--p": d.percent ?? 0,
-                    "--pass": r.pass,
-                  } as React.CSSProperties
-                }
-              >
-                <span />
-              </div>
-              <p className="er-domain__meta">
-                {d.percent === null ? (
-                  "No exam-simulation answers here yet."
-                ) : (
-                  <>
-                    <b>
-                      {d.correct} of {d.answered}
-                    </b>{" "}
-                    right ({d.percent}%)
-                    {r.focus === d.code && (
-                      <span className="rv-focus">Most points lost here</span>
-                    )}
-                  </>
-                )}
-              </p>
-            </li>
-          );
-        })}
-      </ul>
+                  {r.focus === d.code && (
+                    <span className="er-table__sub">
+                      You lose the most points here
+                    </span>
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
 
       {r.weakTasks.length > 0 && (
         <div className="rv-weak">
