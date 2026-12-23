@@ -1,0 +1,406 @@
+{
+  "title": "Practice set: databases on AWS",
+  "description": "Twelve exam-style questions on managed and self-managed databases, Amazon RDS, Aurora, DynamoDB, DocumentDB, Neptune, ElastiCache and database migration, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statement 3.4 (EC2 hosted or managed databases, relational, NoSQL and memory-based databases, migration tools)",
+    "Amazon RDS User Guide, What is Amazon RDS?, Multi-AZ DB instance deployments, and Working with DB instance read replicas",
+    "Amazon Aurora User Guide, What is Amazon Aurora?, and Amazon Aurora storage reliability",
+    "Amazon DynamoDB Developer Guide, What is Amazon DynamoDB?, and Amazon DocumentDB Developer Guide, What is Amazon DocumentDB?",
+    "Amazon Neptune User Guide, What is Amazon Neptune?, and Amazon ElastiCache User Guide, What is Amazon ElastiCache?",
+    "AWS Database Migration Service User Guide and FAQs, and AWS Schema Conversion Tool User Guide"
+  ],
+  "questions": [
+    {
+      "id": "q01-self-managed-reason",
+      "type": "single-choice",
+      "skill": "Task 3.4",
+      "title": "A reason to run it yourself",
+      "prompt": "Which requirement is the BEST reason to run a database on Amazon EC2 instead of using Amazon RDS?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The team wants automatic backups.",
+          "feedback": "Amazon RDS makes automatic backups. This speaks for the managed service."
+        },
+        {
+          "id": "b",
+          "text": "The team wants a standby in another Availability Zone.",
+          "feedback": "RDS offers this with its Multi-AZ setting. On EC2 the team would have to build it."
+        },
+        {
+          "id": "c",
+          "text": "The team must install its own monitoring agent in the operating system under the database.",
+          "feedback": "Correct. RDS gives no access to the operating system. On EC2 the team controls it and can install anything."
+        },
+        {
+          "id": "d",
+          "text": "The team wants fewer maintenance tasks.",
+          "feedback": "EC2 brings more maintenance, because patching and backups become the team's work."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Access to the operating system is something only a self-managed database on EC2 can give."
+    },
+    {
+      "id": "q02-sql-server-managed",
+      "type": "single-choice",
+      "skill": "Task 3.4",
+      "title": "SQL Server without the upkeep",
+      "prompt": "A company runs Microsoft SQL Server and wants AWS to take over patching and backups. The database engine must stay the same. Which service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon RDS",
+          "feedback": "Correct. RDS supports SQL Server, along with MySQL, PostgreSQL, MariaDB, Oracle and Db2, and takes care of patching and backups."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Aurora",
+          "feedback": "Aurora works with MySQL and PostgreSQL. The company would have to change its engine."
+        },
+        {
+          "id": "c",
+          "text": "Amazon DynamoDB",
+          "feedback": "DynamoDB is a NoSQL database. The data and the application would have to be redesigned."
+        },
+        {
+          "id": "d",
+          "text": "Amazon DocumentDB",
+          "feedback": "DocumentDB works with programs written for MongoDB, not with SQL Server."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A managed relational database with the engine kept as it is: Amazon RDS."
+    },
+    {
+      "id": "q03-faster-postgres",
+      "type": "single-choice",
+      "skill": "Task 3.4",
+      "title": "More speed, same PostgreSQL",
+      "prompt": "A software company has outgrown its PostgreSQL database. It wants a managed relational database with much higher throughput, and its application must keep using PostgreSQL drivers and tools. Which service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon ElastiCache",
+          "feedback": "A cache can take over repeated reads, but it is not a relational database."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Neptune",
+          "feedback": "Neptune is a graph database and does not work as a PostgreSQL replacement."
+        },
+        {
+          "id": "c",
+          "text": "Amazon DynamoDB",
+          "feedback": "DynamoDB is fast at any size, but it is not relational and does not work with PostgreSQL drivers."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Aurora",
+          "feedback": "Correct. Aurora is compatible with PostgreSQL and MySQL and is built for much higher throughput than the standard engines."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Compatible with MySQL or PostgreSQL and built for high performance: Amazon Aurora."
+    },
+    {
+      "id": "q04-sessions-at-scale",
+      "type": "single-choice",
+      "skill": "Task 3.4",
+      "title": "Millions of sessions",
+      "prompt": "A streaming service must store a small record for each viewer session and find it by session ID. Traffic jumps from almost nothing to millions of requests at the start of big events. The team wants a serverless NoSQL database. Which service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Aurora",
+          "feedback": "Aurora is a relational database. The scenario asks for NoSQL and simple lookups by one ID."
+        },
+        {
+          "id": "b",
+          "text": "Amazon DynamoDB",
+          "feedback": "Correct. It is serverless, finds items by key in single-digit milliseconds, and keeps that speed at any scale."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Redshift",
+          "feedback": "Redshift analyzes large amounts of historical data. It is not made for millions of small lookups."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EFS",
+          "feedback": "EFS is a shared file system, not a database."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Serverless, NoSQL and lookups by key at any scale: Amazon DynamoDB."
+    },
+    {
+      "id": "q05-mongodb-move",
+      "type": "single-choice",
+      "skill": "Task 3.4",
+      "title": "Written for MongoDB",
+      "prompt": "A retailer keeps its product catalog as JSON documents in a MongoDB database that it runs itself. It wants a managed AWS database that works with its existing MongoDB code and tools. Which service should it choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon RDS for MySQL",
+          "feedback": "MySQL keeps data in tables. The MongoDB code would have to be rewritten."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Neptune",
+          "feedback": "Neptune stores graphs and does not work with MongoDB code."
+        },
+        {
+          "id": "c",
+          "text": "Amazon DocumentDB",
+          "feedback": "Correct. DocumentDB is a managed document database that is compatible with MongoDB, so existing code and tools can be used."
+        },
+        {
+          "id": "d",
+          "text": "Amazon ElastiCache",
+          "feedback": "ElastiCache is an in-memory cache, and it is not compatible with MongoDB."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "MongoDB in the scenario points to Amazon DocumentDB."
+    },
+    {
+      "id": "q06-friend-suggestions",
+      "type": "single-choice",
+      "skill": "Task 3.4",
+      "title": "People you may know",
+      "prompt": "A social network wants to suggest new contacts by following connections: friends of friends who joined the same groups. Which type of AWS database fits this work BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A graph database, Amazon Neptune",
+          "feedback": "Correct. Graph databases store the connections themselves and follow them quickly over many steps."
+        },
+        {
+          "id": "b",
+          "text": "A key-value database, Amazon DynamoDB",
+          "feedback": "It finds one item by its key very fast, but it is not made for following connections over several steps."
+        },
+        {
+          "id": "c",
+          "text": "A data warehouse, Amazon Redshift",
+          "feedback": "A warehouse is for large reports over historical data."
+        },
+        {
+          "id": "d",
+          "text": "An in-memory cache, Amazon ElastiCache",
+          "feedback": "A cache speeds up reads that repeat. It does not work out who is connected to whom."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Recommendations based on connections are a typical use of a graph database."
+    },
+    {
+      "id": "q07-cache-in-front",
+      "type": "single-choice",
+      "skill": "Task 3.4",
+      "title": "Take the pressure off",
+      "prompt": "An online shop's Amazon Aurora database is overloaded, because every page view asks it for the same 50 product details. The shop wants to answer these requests in microseconds without asking the database each time. Which service should it add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon S3 Glacier",
+          "feedback": "These storage classes are for archives. They would not speed up a shop page."
+        },
+        {
+          "id": "b",
+          "text": "AWS DMS",
+          "feedback": "DMS copies databases. It would not reduce repeated reads."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EC2 Auto Scaling",
+          "feedback": "More web servers would send the same questions to the same database."
+        },
+        {
+          "id": "d",
+          "text": "Amazon ElastiCache",
+          "feedback": "Correct. It keeps the product details in memory, so repeated reads never reach the database."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Repeated reads plus in-memory speed: put Amazon ElastiCache in front of the database."
+    },
+    {
+      "id": "q08-zone-failure",
+      "type": "single-choice",
+      "skill": "Task 3.4",
+      "title": "When a zone goes dark",
+      "prompt": "A company uses a Multi-AZ deployment with one standby for its Amazon RDS database. The Availability Zone of the primary database fails. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The company must restore the latest snapshot in another zone.",
+          "feedback": "That would be the way without Multi-AZ, and data since the snapshot would be missing."
+        },
+        {
+          "id": "b",
+          "text": "RDS fails over to the standby in the other Availability Zone automatically.",
+          "feedback": "Correct. The standby has received every change at the same time as the primary, so RDS can switch to it without human action."
+        },
+        {
+          "id": "c",
+          "text": "The database is unavailable until the zone recovers.",
+          "feedback": "That is what Multi-AZ prevents."
+        },
+        {
+          "id": "d",
+          "text": "Read replicas in the failed zone take over the writes.",
+          "feedback": "Replicas in a failed zone fail with it, and a read replica answers only reads."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Multi-AZ keeps a synchronized standby in another zone and switches to it automatically."
+    },
+    {
+      "id": "q09-reports-for-analysts",
+      "type": "single-choice",
+      "skill": "Task 3.4",
+      "title": "Analysts and customers",
+      "prompt": "An online bank's analysts run heavy read queries on its Amazon RDS for MySQL database, and customers notice delays. The analysts can work with data that is a few seconds old. What is the MOST suitable change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a read replica and point the analysts to it",
+          "feedback": "Correct. The replica answers the heavy reads, and being a few seconds behind is acceptable to the analysts."
+        },
+        {
+          "id": "b",
+          "text": "Turn on Multi-AZ with one standby and point the analysts to the standby",
+          "feedback": "A single standby is there for a failure and does not answer any queries."
+        },
+        {
+          "id": "c",
+          "text": "Store the database files in Amazon S3",
+          "feedback": "A running relational database cannot work from S3 objects."
+        },
+        {
+          "id": "d",
+          "text": "Take more frequent snapshots",
+          "feedback": "More backups do not remove any load from the primary database."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Heavy reads that can be a little behind belong on a read replica."
+    },
+    {
+      "id": "q10-convert-the-structure",
+      "type": "single-choice",
+      "skill": "Task 3.4",
+      "title": "A different engine",
+      "prompt": "A company is moving from Oracle to Amazon Aurora PostgreSQL. Before any data is copied, the tables, views and stored procedures must be turned into their PostgreSQL form. Which tool does this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Application Migration Service",
+          "feedback": "It moves whole servers to AWS as they are. It does not convert databases."
+        },
+        {
+          "id": "b",
+          "text": "AWS Backup",
+          "feedback": "AWS Backup makes and manages copies. It does not convert a schema."
+        },
+        {
+          "id": "c",
+          "text": "AWS Schema Conversion Tool (AWS SCT)",
+          "feedback": "Correct. SCT converts the structure and the stored code of a database from one engine to another."
+        },
+        {
+          "id": "d",
+          "text": "AWS Storage Gateway",
+          "feedback": "It connects programs on premises to AWS storage and has nothing to do with schemas."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "SCT converts the schema when the engine changes. DMS then moves the data."
+    },
+    {
+      "id": "q11-nosql-two",
+      "type": "multi-choice",
+      "skill": "Task 3.4",
+      "title": "Name the NoSQL databases",
+      "prompt": "A company is looking for NoSQL databases for two new applications. Which AWS services are NoSQL databases? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon DynamoDB",
+          "feedback": "Correct. DynamoDB is a key-value and document database."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Aurora",
+          "feedback": "Aurora is relational and compatible with MySQL and PostgreSQL."
+        },
+        {
+          "id": "c",
+          "text": "Amazon RDS",
+          "feedback": "RDS runs relational databases."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EBS",
+          "feedback": "EBS provides disks for EC2 instances. It is storage, not a database."
+        },
+        {
+          "id": "e",
+          "text": "Amazon DocumentDB",
+          "feedback": "Correct. DocumentDB stores JSON-like documents and works with MongoDB code."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "e"
+      ],
+      "explanation": "DynamoDB and DocumentDB are NoSQL databases. RDS and Aurora are relational."
+    },
+    {
+      "id": "q12-managed-benefits",
+      "type": "multi-choice",
+      "skill": "Task 3.4",
+      "title": "What AWS takes over",
+      "prompt": "A company moves its MySQL database from an Amazon EC2 instance to Amazon RDS. Which tasks does AWS take over? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deciding which employees may read the customer table",
+          "feedback": "Access to the data stays with the customer in every AWS service."
+        },
+        {
+          "id": "b",
+          "text": "Installing security patches for the operating system",
+          "feedback": "Correct. On RDS, AWS patches the operating system under the database."
+        },
+        {
+          "id": "c",
+          "text": "Writing the SQL queries of the application",
+          "feedback": "The application and its queries belong to the company."
+        },
+        {
+          "id": "d",
+          "text": "Making the regular backups of the database",
+          "feedback": "Correct. RDS takes automatic backups. The company chooses how long to keep them."
+        },
+        {
+          "id": "e",
+          "text": "Designing the tables",
+          "feedback": "How the data is organized remains the company's decision."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "With a managed database, AWS runs the machinery (patches, backups, recovery). Data, design and access stay with you."
+    }
+  ]
+}
