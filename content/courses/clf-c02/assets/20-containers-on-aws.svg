@@ -1,0 +1,48 @@
+<svg viewBox="0 0 960 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three steps from code to a running container. First, the container image is stored in Amazon ECR, the image registry. Second, an orchestrator, Amazon ECS or Amazon EKS, decides which containers run and where. Third, the containers run on compute: either EC2 instances that you manage, or AWS Fargate, where AWS manages the servers.">
+  <defs>
+    <marker id="f20c-arrow-26221c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="500" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="468" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">FROM IMAGE TO RUNNING CONTAINER</text>
+  <text x="40" y="104" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">1  Store</text>
+  <text x="40" y="130" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">the image</text>
+  <text x="332" y="104" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">2  Orchestrate</text>
+  <text x="332" y="130" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">what runs, and where</text>
+  <text x="656" y="104" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">3  Run</text>
+  <text x="656" y="130" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">on some compute</text>
+
+  <!-- Registry -->
+  <rect x="40" y="238" width="232" height="96" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="156" y="278" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#3a6b8a">Amazon ECR</text>
+  <text x="156" y="308" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">image registry</text>
+
+  <!-- Orchestrators -->
+  <rect x="332" y="164" width="264" height="96" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="464" y="204" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#3a6b8a">Amazon ECS</text>
+  <text x="464" y="234" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">AWS's own</text>
+  <rect x="332" y="312" width="264" height="96" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="464" y="352" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#3a6b8a">Amazon EKS</text>
+  <text x="464" y="382" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">managed Kubernetes</text>
+  <text x="464" y="293" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#7c7468">or</text>
+
+  <!-- Compute -->
+  <rect x="656" y="164" width="264" height="96" rx="8" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <text x="788" y="204" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#9c3b27">Amazon EC2</text>
+  <text x="788" y="234" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">you manage servers</text>
+  <rect x="656" y="312" width="264" height="96" rx="8" fill="#e3efe9" stroke="#2f7e63" stroke-width="2" />
+  <text x="788" y="352" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#2f7e63">AWS Fargate</text>
+  <text x="788" y="382" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">AWS manages servers</text>
+  <text x="788" y="293" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#7c7468">or</text>
+
+  <!-- Arrows -->
+  <path d="M272,276 C300,270 300,214 326,212" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f20c-arrow-26221c)" />
+  <path d="M272,296 C300,302 300,358 326,360" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f20c-arrow-26221c)" />
+  <path d="M596,200 L650,200" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f20c-arrow-26221c)" />
+  <path d="M596,372 L650,372" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f20c-arrow-26221c)" />
+  <path d="M596,232 L650,334" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f20c-arrow-26221c)" />
+  <path d="M596,340 L650,238" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f20c-arrow-26221c)" />
+  <text x="40" y="452" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">Either orchestrator works with either kind of compute.</text>
+</svg>
