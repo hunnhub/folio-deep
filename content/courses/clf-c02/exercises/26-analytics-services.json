@@ -1,0 +1,406 @@
+{
+  "title": "Practice set: analytics services",
+  "description": "Twelve exam-style questions on Amazon Kinesis, AWS Glue, Amazon Athena, Amazon Redshift, Amazon EMR, Amazon OpenSearch Service and Amazon Quick, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statement 3.7 (services for data analytics) and the in-scope analytics services",
+    "Amazon Athena User Guide, What is Amazon Athena?, and When should I use Athena?",
+    "Amazon Kinesis Data Streams Developer Guide, What is Amazon Kinesis Data Streams?, and Amazon Data Firehose Developer Guide",
+    "AWS Glue Developer Guide, What is AWS Glue?, and Amazon EMR Management Guide, What is Amazon EMR?",
+    "Amazon Redshift Database Developer Guide, introduction, and Amazon OpenSearch Service Developer Guide, What is Amazon OpenSearch Service?",
+    "AWS Quick User Guide, What is AWS Quick? (formerly Amazon QuickSight)"
+  ],
+  "questions": [
+    {
+      "id": "q01-clicks-in-real-time",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "While they are still shopping",
+      "prompt": "An online shop wants to analyze its visitors' clicks while they are still on the site and show matching offers within seconds. Which AWS service is designed to take in and process this stream of data?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Kinesis",
+          "feedback": "Correct. Kinesis collects streaming data such as clicks and lets programs process it in real time."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Redshift",
+          "feedback": "A data warehouse is for reports over stored data, not for reacting to clicks within seconds."
+        },
+        {
+          "id": "c",
+          "text": "AWS Glue",
+          "feedback": "Glue prepares data for analysis. The need here is to catch and process a live stream."
+        },
+        {
+          "id": "d",
+          "text": "Amazon S3 Glacier",
+          "feedback": "These storage classes are archives for data that is hardly ever read."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Continuous data that must be processed at once is the job of Amazon Kinesis."
+    },
+    {
+      "id": "q02-five-years-of-reports",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "The same reports every morning",
+      "prompt": "A retail chain wants to combine five years of sales, stock and supplier data in one place that is built for complex analysis. Hundreds of employees will run demanding reports on it every day. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon DynamoDB",
+          "feedback": "DynamoDB finds single items by key very quickly. It is not built for complex reports over years of data."
+        },
+        {
+          "id": "b",
+          "text": "Amazon RDS",
+          "feedback": "RDS runs the databases behind applications. Heavy analysis over many years would slow such a database down."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Redshift",
+          "feedback": "Correct. Redshift is a data warehouse, built for complex queries over very large amounts of structured data."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Kinesis",
+          "feedback": "Kinesis takes in live streams. This data is historical and already stored."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "One central place for heavy, regular analysis is a data warehouse: Amazon Redshift."
+    },
+    {
+      "id": "q03-one-question-on-s3",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "A question, not a project",
+      "prompt": "An auditor needs a one-time answer from CSV files in an Amazon S3 bucket. The auditor knows SQL. The answer is needed today, and no infrastructure should be created. Which service should be used?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EMR",
+          "feedback": "EMR would need a cluster and a program for a single question."
+        },
+        {
+          "id": "b",
+          "text": "Amazon OpenSearch Service",
+          "feedback": "It would need a search cluster, and the files would have to be loaded into it first."
+        },
+        {
+          "id": "c",
+          "text": "Amazon RDS",
+          "feedback": "The files would have to be imported into a new database before anyone could ask a question."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Athena",
+          "feedback": "Correct. Athena runs SQL directly on the files in S3 and is ready at once, with nothing to create."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Ad hoc SQL on files in S3: Amazon Athena."
+    },
+    {
+      "id": "q04-hadoop-cluster",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "Leaving the Hadoop servers behind",
+      "prompt": "A research group runs Apache Hadoop on aging servers and spends much of its time keeping the cluster alive. It wants to keep using Hadoop on AWS with less work. Which service should it choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Glue",
+          "feedback": "Glue is serverless ETL. A group that wants to keep its own Hadoop programs needs a service that runs Hadoop."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EMR",
+          "feedback": "Correct. EMR simplifies running big data frameworks such as Hadoop and Spark on AWS."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Athena",
+          "feedback": "Athena answers SQL queries. It does not run Hadoop programs."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Quick",
+          "feedback": "Quick shows data in dashboards."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Hadoop or Spark by name points to Amazon EMR."
+    },
+    {
+      "id": "q05-clean-and-catalog",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "Three spellings of one street",
+      "prompt": "A city collects data from three departments. Names and dates are written differently in each source. The city wants a serverless service that finds the data, brings it into one form and keeps a catalog of it. Which service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Glue",
+          "feedback": "Correct. Glue is a serverless data integration service for ETL, and it includes a central data catalog."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Kinesis",
+          "feedback": "Kinesis is for data that streams in real time. It is not a tool for bringing stored sources into one form."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Quick",
+          "feedback": "Quick would show the three spellings as three streets. The cleaning has to happen before."
+        },
+        {
+          "id": "d",
+          "text": "AWS Config",
+          "feedback": "AWS Config records how AWS resources are set up. It does not clean data."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Find, clean, combine and catalog data without servers: AWS Glue."
+    },
+    {
+      "id": "q06-search-box",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "A search box for the shop",
+      "prompt": "A shop with 900,000 products wants customers to find products by typing free text, including words with small spelling mistakes. Which AWS service is designed for this kind of search?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Redshift",
+          "feedback": "A warehouse is built for reports, not for a search box that customers use."
+        },
+        {
+          "id": "b",
+          "text": "AWS Glue",
+          "feedback": "Glue prepares data and offers no search for customers."
+        },
+        {
+          "id": "c",
+          "text": "Amazon OpenSearch Service",
+          "feedback": "Correct. OpenSearch is a search and analytics engine, and this service runs it for you."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Kinesis",
+          "feedback": "Kinesis processes streams of data and does not provide text search."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Full-text search and log analytics belong to Amazon OpenSearch Service."
+    },
+    {
+      "id": "q07-manager-dashboards",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "A chart for every branch",
+      "prompt": "A bank wants its branch managers to see interactive charts of their figures. The data is already in Amazon Redshift. The managers do not know SQL. Which service should the bank add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Athena",
+          "feedback": "Athena needs SQL and returns rows, not charts."
+        },
+        {
+          "id": "b",
+          "text": "AWS X-Ray",
+          "feedback": "X-Ray follows requests through an application to find errors."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EMR",
+          "feedback": "EMR runs big data programs and does not create charts for managers."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Quick",
+          "feedback": "Correct. Quick connects to sources such as Redshift and shows the data as interactive dashboards."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Business users who want to see charts need Amazon Quick, formerly Amazon QuickSight."
+    },
+    {
+      "id": "q08-logs-of-the-moment",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "Finding the error",
+      "prompt": "An operations team wants to search millions of application log lines almost as soon as they are written, filter them by error text and spot unusual patterns. Which service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Glue",
+          "feedback": "Glue prepares data for later analysis. It is not a place to search fresh log lines."
+        },
+        {
+          "id": "b",
+          "text": "Amazon OpenSearch Service",
+          "feedback": "Correct. Log analytics and near real-time monitoring of applications are typical uses of OpenSearch."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Quick",
+          "feedback": "Quick shows dashboards for business data. It is not a tool for searching single log lines."
+        },
+        {
+          "id": "d",
+          "text": "AWS Backup",
+          "feedback": "AWS Backup manages copies of data and does not search anything."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Searching logs quickly by their text: Amazon OpenSearch Service."
+    },
+    {
+      "id": "q09-order-of-steps",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "The next step",
+      "prompt": "A company already streams sensor data with Amazon Kinesis and stores it in Amazon S3. The files are in several formats, and analysts say they cannot use them in this state. Which service should the company add NEXT?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Glue",
+          "feedback": "Correct. The data has been collected and stored. What is missing is the preparation, and that is ETL."
+        },
+        {
+          "id": "b",
+          "text": "A second Amazon Kinesis stream",
+          "feedback": "Collecting already works. Another stream would not clean the files."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Quick",
+          "feedback": "Charts come at the end. The data has to be cleaned before it can be shown."
+        },
+        {
+          "id": "d",
+          "text": "Amazon S3 Glacier Deep Archive",
+          "feedback": "Moving the files to an archive would make them harder to reach and would not clean them."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Collect, store, prepare, ask, show. After storing comes preparing, with AWS Glue."
+    },
+    {
+      "id": "q10-athena-or-redshift",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "Two services that speak SQL",
+      "prompt": "What is the main difference between Amazon Athena and Amazon Redshift?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Athena works only with video, and Redshift works only with text.",
+          "feedback": "Both work with structured data that is asked about in SQL."
+        },
+        {
+          "id": "b",
+          "text": "Athena must be installed on Amazon EC2, and Redshift must be installed on premises.",
+          "feedback": "Both are AWS services. Nobody installs them on their own servers."
+        },
+        {
+          "id": "c",
+          "text": "Athena queries files where they are in Amazon S3, and Redshift is a data warehouse built for regular, complex analysis.",
+          "feedback": "Correct. Athena needs no setup and suits occasional questions. Redshift suits demanding reports that run all the time."
+        },
+        {
+          "id": "d",
+          "text": "Athena stores data permanently, and Redshift deletes data after each query.",
+          "feedback": "Athena reads data that stays in S3, and Redshift keeps the data you load into it."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Athena goes to the data in S3. Redshift is a warehouse that holds the data for heavy use."
+    },
+    {
+      "id": "q11-serverless-pair",
+      "type": "multi-choice",
+      "skill": "Task 3.7",
+      "title": "No servers, please",
+      "prompt": "A small team wants to clean its data in Amazon S3 and then query it with SQL, without managing any servers. Which AWS services should it use? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EC2 with a database installed by the team",
+          "feedback": "This is a server the team would have to manage."
+        },
+        {
+          "id": "b",
+          "text": "AWS Glue",
+          "feedback": "Correct. Glue cleans and prepares the data and is serverless."
+        },
+        {
+          "id": "c",
+          "text": "A self-managed Apache Hadoop cluster",
+          "feedback": "A cluster means servers, which the team wants to avoid."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Athena",
+          "feedback": "Correct. Athena runs SQL on the prepared files in S3 and is serverless too."
+        },
+        {
+          "id": "e",
+          "text": "AWS Outposts",
+          "feedback": "Outposts brings AWS hardware into a company's own building."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "Glue to prepare and Athena to ask: a common serverless pair on top of Amazon S3."
+    },
+    {
+      "id": "q12-match-the-job",
+      "type": "multi-choice",
+      "skill": "Task 3.7",
+      "title": "Service and job",
+      "prompt": "Which pairs of AWS service and job are correct? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Quick: running Apache Spark clusters",
+          "feedback": "Spark clusters belong to Amazon EMR."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Kinesis: processing streaming data in real time",
+          "feedback": "Correct. This is what Kinesis is built for."
+        },
+        {
+          "id": "c",
+          "text": "AWS Glue: showing dashboards to managers",
+          "feedback": "Dashboards belong to Amazon Quick. Glue prepares data."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Athena: storing backups of databases",
+          "feedback": "Athena queries files in Amazon S3. It stores no backups."
+        },
+        {
+          "id": "e",
+          "text": "Amazon Redshift: data warehousing",
+          "feedback": "Correct. Redshift is AWS's data warehouse service."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "e"
+      ],
+      "explanation": "Kinesis streams, Glue prepares, Athena queries files in S3, Redshift is the warehouse, EMR runs Spark and Hadoop, and Quick shows charts."
+    }
+  ]
+}
