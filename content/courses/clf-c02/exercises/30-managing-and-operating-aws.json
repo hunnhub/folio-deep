@@ -1,0 +1,406 @@
+{
+  "title": "Practice set: managing and operating AWS",
+  "description": "Twelve exam-style questions on AWS Systems Manager, Service Catalog, License Manager, Service Quotas, Compute Optimizer, the Health Dashboard and the other management services, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statements 1.4, 3.1 and 4.3, and the in-scope management and governance services",
+    "AWS Systems Manager User Guide, What is AWS Systems Manager?, Patch Manager, Run Command and Session Manager",
+    "AWS Service Catalog Administrator Guide, What Is Service Catalog?, and AWS License Manager User Guide, What is AWS License Manager?",
+    "Service Quotas User Guide, What is Service Quotas?, and AWS Compute Optimizer User Guide, What is AWS Compute Optimizer?",
+    "AWS Health User Guide, What is AWS Health? and the AWS Health Dashboard",
+    "AWS Trusted Advisor, AWS Support User Guide; AWS Auto Scaling User Guide, What is a scaling plan?"
+  ],
+  "questions": [
+    {
+      "id": "q01-no-ssh-port",
+      "type": "single-choice",
+      "skill": "Task 3.1",
+      "title": "A door that stays shut",
+      "prompt": "A security team wants administrators to open a command line on Amazon EC2 instances without opening an inbound SSH port and without handing out SSH keys. Which AWS service makes this possible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Direct Connect",
+          "feedback": "A private network line would still leave the question of ports and keys open."
+        },
+        {
+          "id": "b",
+          "text": "AWS Service Catalog",
+          "feedback": "Service Catalog offers approved products and does not open sessions on servers."
+        },
+        {
+          "id": "c",
+          "text": "AWS Systems Manager",
+          "feedback": "Correct. Session Manager, one of its tools, opens a shell from the browser or the CLI with no inbound port and no SSH key."
+        },
+        {
+          "id": "d",
+          "text": "Amazon GuardDuty",
+          "feedback": "GuardDuty looks for signs of threats. It gives nobody access to a server."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "A session on a server without open ports or keys: Session Manager in AWS Systems Manager."
+    },
+    {
+      "id": "q02-one-command-everywhere",
+      "type": "single-choice",
+      "skill": "Task 3.1",
+      "title": "The same command, 400 times",
+      "prompt": "An administrator must run one command on 400 Amazon EC2 instances and wants to avoid connecting to each of them. Which AWS service should be used?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Systems Manager",
+          "feedback": "Correct. Its Run Command tool runs a command on many managed servers at once."
+        },
+        {
+          "id": "b",
+          "text": "AWS X-Ray",
+          "feedback": "X-Ray traces requests through an application."
+        },
+        {
+          "id": "c",
+          "text": "AWS Compute Optimizer",
+          "feedback": "Compute Optimizer recommends sizes and runs no commands."
+        },
+        {
+          "id": "d",
+          "text": "AWS Control Tower",
+          "feedback": "Control Tower sets up and governs accounts. It does not operate single servers."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Operational tasks on many servers at once: AWS Systems Manager."
+    },
+    {
+      "id": "q03-ready-made-environments",
+      "type": "single-choice",
+      "skill": "Task 3.1",
+      "title": "Pick one from the list",
+      "prompt": "A bank wants its developers to launch databases and test environments themselves. Every product must follow the bank's rules, and nothing else may be launched. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Marketplace",
+          "feedback": "Marketplace offers products of other vendors to every AWS customer, not a bank's own approved list."
+        },
+        {
+          "id": "b",
+          "text": "AWS CodeBuild",
+          "feedback": "CodeBuild compiles and tests source code."
+        },
+        {
+          "id": "c",
+          "text": "AWS Artifact",
+          "feedback": "Artifact is the place for compliance reports and agreements."
+        },
+        {
+          "id": "d",
+          "text": "AWS Service Catalog",
+          "feedback": "Correct. The bank puts approved products into a catalog, and developers launch them on their own."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "A list of approved products for self-service: AWS Service Catalog."
+    },
+    {
+      "id": "q04-oracle-audit",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "The vendor sends an auditor",
+      "prompt": "A company uses database licenses from a software vendor on AWS and in its own data center. It must be able to prove that it never uses more licenses than it has bought. Which AWS service helps?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Audit Manager",
+          "feedback": "Audit Manager collects evidence about controls and regulations. It does not count software licenses."
+        },
+        {
+          "id": "b",
+          "text": "AWS License Manager",
+          "feedback": "Correct. License Manager tracks licenses across AWS and on-premises servers and can enforce the limits."
+        },
+        {
+          "id": "c",
+          "text": "Service Quotas",
+          "feedback": "Service Quotas is about the limits of AWS services, not about licenses of other vendors."
+        },
+        {
+          "id": "d",
+          "text": "AWS Budgets",
+          "feedback": "Budgets watches spending. It does not count licenses."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Track software licenses and stay within them: AWS License Manager."
+    },
+    {
+      "id": "q05-new-region-new-limit",
+      "type": "single-choice",
+      "skill": "Task 3.1",
+      "title": "Not one server more",
+      "prompt": "A growing company learns that its next launch will go beyond the default number of resources allowed in its account. Where can it see the current limits and ask for higher ones?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Service Quotas",
+          "feedback": "Correct. It shows the quotas of AWS services in one place and accepts requests for an increase."
+        },
+        {
+          "id": "b",
+          "text": "AWS Pricing Calculator",
+          "feedback": "The calculator estimates costs. It does not know or change limits."
+        },
+        {
+          "id": "c",
+          "text": "AWS Organizations",
+          "feedback": "Organizations groups accounts. A quota request is made in Service Quotas."
+        },
+        {
+          "id": "d",
+          "text": "AWS CloudTrail",
+          "feedback": "CloudTrail records API calls."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "See limits and request increases: Service Quotas."
+    },
+    {
+      "id": "q06-maintenance-on-thursday",
+      "type": "single-choice",
+      "skill": "Task 4.3",
+      "title": "A restart is planned",
+      "prompt": "AWS plans maintenance that will restart two of a company's Amazon EC2 instances. Where does the company see such events for its own account?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Trusted Advisor",
+          "feedback": "Trusted Advisor checks the account against good practice. It does not announce maintenance."
+        },
+        {
+          "id": "b",
+          "text": "Amazon CloudWatch",
+          "feedback": "CloudWatch shows how the instances perform, not what AWS is planning."
+        },
+        {
+          "id": "c",
+          "text": "AWS re:Post",
+          "feedback": "re:Post is a community for questions and answers."
+        },
+        {
+          "id": "d",
+          "text": "AWS Health Dashboard",
+          "feedback": "Correct. The dashboard shows open and scheduled events that affect the resources in an account."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Planned maintenance and AWS events that touch your account: AWS Health Dashboard."
+    },
+    {
+      "id": "q07-too-big-or-too-small",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "Three years later",
+      "prompt": "A company moved to AWS three years ago and has never changed the sizes of its servers. Which AWS service studies their real use and recommends better sizes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Auto Scaling",
+          "feedback": "Auto Scaling changes how many resources run. It does not suggest another size."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Inspector",
+          "feedback": "Inspector looks for vulnerabilities."
+        },
+        {
+          "id": "c",
+          "text": "AWS Compute Optimizer",
+          "feedback": "Correct. It compares real use with the size and recommends a better fit."
+        },
+        {
+          "id": "d",
+          "text": "AWS License Manager",
+          "feedback": "License Manager counts software licenses."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Rightsizing recommendations from real use: AWS Compute Optimizer."
+    },
+    {
+      "id": "q08-review-one-design",
+      "type": "single-choice",
+      "skill": "Task 1.2",
+      "title": "A second look at the design",
+      "prompt": "A team is about to launch a new application. It wants to compare its design with AWS best practices by answering a set of questions, and receive a list of risks. Which AWS tool is made for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Health Dashboard",
+          "feedback": "It shows events in AWS services and says nothing about a design."
+        },
+        {
+          "id": "b",
+          "text": "AWS Well-Architected Tool",
+          "feedback": "Correct. A team answers questions about one workload and gets its risks and a plan for improvement."
+        },
+        {
+          "id": "c",
+          "text": "AWS Systems Manager",
+          "feedback": "Systems Manager operates running servers."
+        },
+        {
+          "id": "d",
+          "text": "AWS Config",
+          "feedback": "Config records and checks the settings of resources. It does not ask a team about its design."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "A guided review of one workload: AWS Well-Architected Tool."
+    },
+    {
+      "id": "q09-find-or-fix",
+      "type": "single-choice",
+      "skill": "Task 3.1",
+      "title": "The hole and the patch",
+      "prompt": "Amazon Inspector reports that 80 Amazon EC2 instances have a known vulnerability. Which AWS service can install the missing update on all of them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Systems Manager",
+          "feedback": "Correct. Inspector finds the problem, and Patch Manager in Systems Manager installs the update."
+        },
+        {
+          "id": "b",
+          "text": "AWS Shield",
+          "feedback": "Shield protects against DDoS attacks."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Detective",
+          "feedback": "Detective helps to investigate security findings. It does not install updates."
+        },
+        {
+          "id": "d",
+          "text": "AWS CloudTrail",
+          "feedback": "CloudTrail keeps a record of API calls."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Inspector finds the hole. Systems Manager closes it."
+    },
+    {
+      "id": "q10-look-over-everything",
+      "type": "single-choice",
+      "skill": "Task 4.3",
+      "title": "One look at the whole account",
+      "prompt": "A company wants one AWS tool to look over its whole account and point out idle resources, ports that are open to everybody and limits that are nearly reached. Which one does this automatically?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Compute Optimizer",
+          "feedback": "It looks only at whether resources have the right size. Open ports are not its subject."
+        },
+        {
+          "id": "b",
+          "text": "AWS Well-Architected Tool",
+          "feedback": "It reviews the design of one workload, and people have to answer its questions."
+        },
+        {
+          "id": "c",
+          "text": "AWS Health Dashboard",
+          "feedback": "It shows events in AWS services. It does not judge how the company has set up its account."
+        },
+        {
+          "id": "d",
+          "text": "AWS Trusted Advisor",
+          "feedback": "Correct. Its automatic checks cover cost, security, limits and more across the account."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Automatic checks across the whole account: AWS Trusted Advisor."
+    },
+    {
+      "id": "q11-systems-manager-jobs",
+      "type": "multi-choice",
+      "skill": "Task 3.1",
+      "title": "From the toolbox",
+      "prompt": "Which tasks can AWS Systems Manager perform? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Install operating system patches on a group of servers",
+          "feedback": "Correct. This is what Patch Manager does."
+        },
+        {
+          "id": "b",
+          "text": "Sell software licenses from other vendors",
+          "feedback": "Software from other vendors is sold in AWS Marketplace."
+        },
+        {
+          "id": "c",
+          "text": "Store configuration values for applications",
+          "feedback": "Correct. Parameter Store keeps settings, as plain text or encrypted."
+        },
+        {
+          "id": "d",
+          "text": "Protect a website against DDoS attacks",
+          "feedback": "That is the job of AWS Shield."
+        },
+        {
+          "id": "e",
+          "text": "Create a dedicated network line to AWS",
+          "feedback": "That is the job of AWS Direct Connect."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "Systems Manager is a toolbox: Patch Manager, Run Command, Session Manager, Parameter Store and more."
+    },
+    {
+      "id": "q12-advice-only",
+      "type": "multi-choice",
+      "skill": "Task 4.3",
+      "title": "Tools that advise",
+      "prompt": "Which AWS services give recommendations that can help a company to lower its costs? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Shield",
+          "feedback": "Shield protects against DDoS attacks."
+        },
+        {
+          "id": "b",
+          "text": "AWS Trusted Advisor",
+          "feedback": "Correct. Cost optimization is one of its categories, with checks for idle or little-used resources."
+        },
+        {
+          "id": "c",
+          "text": "AWS CodePipeline",
+          "feedback": "CodePipeline releases software."
+        },
+        {
+          "id": "d",
+          "text": "AWS Compute Optimizer",
+          "feedback": "Correct. It recommends sizes that fit the real use, which often costs less."
+        },
+        {
+          "id": "e",
+          "text": "AWS Health Dashboard",
+          "feedback": "It informs about events in AWS services, not about savings."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "Trusted Advisor looks at the whole account, and Compute Optimizer looks at sizes. Both can save money."
+    }
+  ]
+}
