@@ -34,7 +34,7 @@
         },
         {
           "id": "c",
-          "text": "AWS is responsible for security of the cloud, and the company is responsible for security in the cloud, which depends on the services it uses.",
+          "text": "AWS is responsible for security of the cloud, and the company for security in the cloud.",
           "feedback": "Correct. This is AWS's own split. The customer's part grows or shrinks with the services it chooses."
         },
         {
@@ -161,7 +161,7 @@
         },
         {
           "id": "b",
-          "text": "The startup, because controlling access to its data in S3 is security in the cloud.",
+          "text": "The startup, because it controls access to its data.",
           "feedback": "Correct. Bucket policies and Block Public Access are the customer's settings. AWS even blocked public access by default, and the startup's employee turned that off."
         },
         {
@@ -391,7 +391,7 @@
         },
         {
           "id": "c",
-          "text": "The company, which must choose and turn on the right encryption settings in each service.",
+          "text": "The company, which chooses the encryption settings of each service.",
           "feedback": "Correct. S3 encrypts new objects by default, but checking that every service meets the regulator's rule, and changing settings where needed, is the company's job."
         },
         {
