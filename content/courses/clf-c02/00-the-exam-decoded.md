@@ -136,6 +136,9 @@ The **Topics** page of this guide lists every skill in AWS's official exam guide
 > [!TIP]
 > If English is not your first language, AWS offers an accommodation called ESL +30: thirty extra minutes. Request it in your AWS Certification account before you book. AWS arranges accommodations before registration, so an exam that is already booked may need to be rescheduled to get the extra time, which is possible until 24 hours before the appointment.
 
+> [!WARNING]
+> Compare your ID with your AWS Certification account today, not the evening before the exam. First name, last name and date of birth must be the same in both, or you won't be let in, and a correction can take two business days. A test center wants two IDs: one from a government, with your photo, date of birth and signature, and a second one with your name and a signature or photo. The online exam needs one. If you have no such ID from the country you test in, bring your passport.
+
 ## A practice account, if you want one
 
 You don't need an AWS account to pass. Clicking through the real console does make services stick, though, so here is the safe way to set one up.
