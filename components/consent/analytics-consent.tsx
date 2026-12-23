@@ -135,10 +135,12 @@ export function AnalyticsConsent({ measurementId }: { measurementId: string }) {
     setReopened(false);
   }
 
-  // Leave the initial opt-in prompt until the player returns to the guide.
-  // Unset consent continues to load no analytics; explicit settings still open.
-  const inGame = pathname === "/learn/oop-java/play";
-  const showBanner = (consent === "unset" && !inGame) || (consent !== "pending" && reopened);
+  // Leave the initial opt-in prompt until the reader returns from a game or an
+  // exam, which fill the screen. Unset consent continues to load no analytics;
+  // explicit settings still open.
+  const immersed =
+    pathname === "/learn/oop-java/play" || /^\/learn\/.+\/exercise$/.test(pathname);
+  const showBanner = (consent === "unset" && !immersed) || (consent !== "pending" && reopened);
   const button =
     "inline-flex h-10 flex-1 items-center justify-center rounded-md border border-line-strong bg-paper px-4 font-display text-[0.92rem] text-ink transition-colors hover:border-ink focus-visible:border-ink";
 
