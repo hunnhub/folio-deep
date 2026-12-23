@@ -61,3 +61,44 @@
 [data-theme="dark"] .shelf-guide:focus-within .guide-cover {
   box-shadow: 0 0 0 1px var(--faint);
 }
+
+/* ── Lesson strip ────────────────────────────────────────────────────────── */
+
+.lesson-strip {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 28rem;
+}
+
+.lesson-strip > span {
+  flex: 1 1 0;
+  min-width: 2px;
+  max-width: 0.625rem;
+  height: 0.5rem;
+  border-radius: 1.5px;
+  background: color-mix(in oklab, var(--ink) 24%, transparent);
+}
+
+.lesson-strip > [data-state="done"] {
+  background: var(--accent);
+}
+
+.lesson-strip > [data-state="planned"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+[data-theme="dark"] .lesson-strip > [data-state="planned"] {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 22%, transparent);
+}
+
+.lesson-strip > [data-state="next"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.lesson-strip--large > span {
+  height: 0.625rem;
+  max-width: 0.875rem;
+}
