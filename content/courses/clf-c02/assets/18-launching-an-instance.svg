@@ -1,0 +1,55 @@
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six choices lead to one running EC2 instance. The two that matter most are the AMI, which decides the software it starts with, and the instance type, which decides the hardware. The other four are the network and Availability Zone, the security group that acts as its firewall, the key pair used to log in, and the storage attached to it.">
+  <defs>
+    <marker id="f18l-arrow-26221c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="560" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="528" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">SIX CHOICES, ONE SERVER</text>
+
+  <!-- The two that matter most -->
+  <rect x="40" y="86" width="430" height="92" rx="8" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <text x="60" y="122" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" fill="#9c3b27">AMI</text>
+  <text x="60" y="154" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">the software it starts with</text>
+  <rect x="490" y="86" width="430" height="92" rx="8" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <text x="510" y="122" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" fill="#9c3b27">Instance type</text>
+  <text x="510" y="154" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">CPU, memory, disk, network</text>
+
+  <!-- The other four -->
+  <rect x="40" y="214" width="205" height="84" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="56" y="248" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Network</text>
+  <text x="56" y="276" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">which zone</text>
+  <rect x="265" y="214" width="205" height="84" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="281" y="248" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Security group</text>
+  <text x="281" y="276" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">its firewall</text>
+  <rect x="490" y="214" width="205" height="84" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="506" y="248" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Key pair</text>
+  <text x="506" y="276" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">how you log in</text>
+  <rect x="715" y="214" width="205" height="84" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="731" y="248" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Storage</text>
+  <text x="731" y="276" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">where data lives</text>
+
+  <!-- Arrows into the launch -->
+  <path d="M142,298 L142,330" fill="none" stroke="#26221c" stroke-width="2" />
+  <path d="M367,298 L367,330" fill="none" stroke="#26221c" stroke-width="2" />
+  <path d="M592,298 L592,330" fill="none" stroke="#26221c" stroke-width="2" />
+  <path d="M817,298 L817,330" fill="none" stroke="#26221c" stroke-width="2" />
+  <path d="M255,178 L255,330" fill="none" stroke="#26221c" stroke-width="2" />
+  <path d="M705,178 L705,330" fill="none" stroke="#26221c" stroke-width="2" />
+  <path d="M142,330 L817,330" fill="none" stroke="#26221c" stroke-width="2" />
+  <path d="M480,330 L480,372" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f18l-arrow-26221c)" />
+  <text x="498" y="360" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">launch</text>
+
+  <!-- The instance -->
+  <rect x="270" y="378" width="420" height="140" rx="10" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2.5" />
+  <text x="480" y="408" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#26221c">EC2 INSTANCE</text>
+  <rect x="290" y="424" width="380" height="32" rx="8" fill="#f3e3dd" />
+  <text x="480" y="446" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">your software + OS</text>
+  <rect x="290" y="464" width="380" height="32" rx="8" fill="#e6eef3" />
+  <text x="480" y="486" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">virtual hardware</text>
+  <text x="40" y="446" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">yours to patch</text>
+  <text x="920" y="486" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="end" fill="#3a6b8a">from AWS</text>
+  <path d="M200,441 L284,441" fill="none" stroke="#9c3b27" stroke-width="1.5" stroke-dasharray="4 4" />
+  <path d="M676,481 L824,481" fill="none" stroke="#3a6b8a" stroke-width="1.5" stroke-dasharray="4 4" />
+</svg>
