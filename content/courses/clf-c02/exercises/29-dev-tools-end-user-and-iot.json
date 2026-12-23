@@ -1,0 +1,406 @@
+{
+  "title": "Practice set: tools for developers, desktops and devices",
+  "description": "Twelve exam-style questions on AWS CodeBuild, CodePipeline, X-Ray, Amazon WorkSpaces, AppStream 2.0, WorkSpaces Secure Browser, AWS Amplify and AWS IoT Core, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statement 3.8 (developer tools, end-user computing, frontend web and mobile, IoT) and the in-scope services list",
+    "AWS CodeBuild User Guide, What is AWS CodeBuild?, and AWS CodePipeline User Guide, What is AWS CodePipeline?",
+    "AWS X-Ray Developer Guide, What is AWS X-Ray?",
+    "Amazon WorkSpaces Administration Guide, What is Amazon WorkSpaces?; Amazon WorkSpaces Applications (formerly Amazon AppStream 2.0) Administration Guide; Amazon WorkSpaces Secure Browser product page",
+    "AWS Amplify User Guide, welcome page",
+    "AWS IoT Core Developer Guide, What is AWS IoT?, and Managing devices with AWS IoT"
+  ],
+  "questions": [
+    {
+      "id": "q01-build-server-gone",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "The build server in the corner",
+      "prompt": "A team compiles its code and runs its tests on an old server that somebody has to maintain. It wants a managed service that does exactly this job and is billed only while it works. Which AWS service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS X-Ray",
+          "feedback": "X-Ray follows requests in a running application. It does not compile code."
+        },
+        {
+          "id": "b",
+          "text": "AWS CodeBuild",
+          "feedback": "Correct. CodeBuild compiles source code, runs tests and produces packages, and it is billed by the build minute."
+        },
+        {
+          "id": "c",
+          "text": "Amazon WorkSpaces",
+          "feedback": "WorkSpaces provides virtual desktops for people."
+        },
+        {
+          "id": "d",
+          "text": "AWS Systems Manager",
+          "feedback": "Systems Manager operates existing servers. It is not a build service."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Compile and test: AWS CodeBuild."
+    },
+    {
+      "id": "q02-friday-release",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "Releasing on a Friday",
+      "prompt": "A company releases software by hand, following a list of 14 steps, and steps are often forgotten. It wants every release to go through the same stages automatically. Which AWS service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS CodeBuild",
+          "feedback": "CodeBuild covers the build and test step, not the whole list from code to servers."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EventBridge",
+          "feedback": "EventBridge routes events. It does not model a release process."
+        },
+        {
+          "id": "c",
+          "text": "AWS Artifact",
+          "feedback": "Artifact holds compliance reports, in spite of its name."
+        },
+        {
+          "id": "d",
+          "text": "AWS CodePipeline",
+          "feedback": "Correct. CodePipeline automates all the stages of a software release."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "The whole release process, from the code to the running application: AWS CodePipeline."
+    },
+    {
+      "id": "q03-slow-checkout",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "Where do the seconds go?",
+      "prompt": "Customers complain that the checkout of a web application is slow. It uses an API, several AWS Lambda functions and a database. The developers want a map of the application that shows how long each part takes per request. Which service provides this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS X-Ray",
+          "feedback": "Correct. X-Ray traces requests and draws a map of the parts with their times and errors."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Inspector",
+          "feedback": "Inspector looks for software vulnerabilities, not for slow parts."
+        },
+        {
+          "id": "c",
+          "text": "AWS Trusted Advisor",
+          "feedback": "Trusted Advisor checks an account against good practice. It does not follow requests."
+        },
+        {
+          "id": "d",
+          "text": "AWS CloudTrail",
+          "feedback": "CloudTrail records calls to AWS APIs for auditing."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Trace requests and find the bottleneck: AWS X-Ray."
+    },
+    {
+      "id": "q04-desktops-for-a-merger",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "Two hundred new colleagues",
+      "prompt": "After a merger, 200 people need company desktops within a few days. They have their own laptops, and company data must not be stored on them. Which AWS service should the company use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EC2 Auto Scaling",
+          "feedback": "It changes the number of servers for an application. It does not give people desktops."
+        },
+        {
+          "id": "b",
+          "text": "AWS Amplify",
+          "feedback": "Amplify is for building web and mobile apps."
+        },
+        {
+          "id": "c",
+          "text": "Amazon WorkSpaces",
+          "feedback": "Correct. WorkSpaces provides virtual desktops that run in AWS and are shown on the people's own devices."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EFS",
+          "feedback": "EFS is shared file storage for servers."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Virtual desktops for people: Amazon WorkSpaces."
+    },
+    {
+      "id": "q05-one-old-program",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "The program that only runs on Windows",
+      "prompt": "A company has one Windows program that its partners need twice a year. The partners use many kinds of computers and should open the program in a browser, without installing it. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon AppStream 2.0",
+          "feedback": "Correct. AppStream 2.0 streams a desktop application to a browser. AWS now calls it Amazon WorkSpaces Applications."
+        },
+        {
+          "id": "b",
+          "text": "AWS CodePipeline",
+          "feedback": "CodePipeline releases software to servers. It does not show it to users."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Lightsail",
+          "feedback": "Lightsail offers simple virtual servers and websites, not streamed Windows applications."
+        },
+        {
+          "id": "d",
+          "text": "AWS IoT Core",
+          "feedback": "IoT Core connects devices such as sensors."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A single desktop application in a browser: Amazon AppStream 2.0."
+    },
+    {
+      "id": "q06-contractors-intranet",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "Only the internal website",
+      "prompt": "Contractors must open two internal websites from their own computers. The company wants no page content to stay on those computers, and the contractors do not need a desktop or any other program. Which service is made for this case?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Direct Connect",
+          "feedback": "A dedicated network line is for connecting buildings, not for a contractor's browser."
+        },
+        {
+          "id": "b",
+          "text": "Amazon WorkSpaces",
+          "feedback": "A whole desktop would work, but it is far more than two websites require."
+        },
+        {
+          "id": "c",
+          "text": "Amazon CloudFront",
+          "feedback": "CloudFront brings public content closer to users."
+        },
+        {
+          "id": "d",
+          "text": "Amazon WorkSpaces Secure Browser",
+          "feedback": "Correct. It streams a browser that runs in AWS, so page content is not left on the user's computer."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Access to internal websites and nothing else: Amazon WorkSpaces Secure Browser."
+    },
+    {
+      "id": "q07-frontend-team",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "A small team without server experience",
+      "prompt": "Three frontend developers want to build and host a web app with user sign-in. They do not want to set up each AWS service themselves. Which AWS service is designed for them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Batch",
+          "feedback": "Batch runs large numbers of computing jobs."
+        },
+        {
+          "id": "b",
+          "text": "AWS Amplify",
+          "feedback": "Correct. Amplify builds and hosts web and mobile apps and adds pieces such as sign-in and data."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EMR",
+          "feedback": "EMR runs big data programs."
+        },
+        {
+          "id": "d",
+          "text": "AWS Outposts",
+          "feedback": "Outposts places AWS hardware in a company's own building."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Frontend developers with a web or mobile app: AWS Amplify."
+    },
+    {
+      "id": "q08-smart-meters",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "Meters in every cellar",
+      "prompt": "A water company installs one million online meters. It needs a service that connects the meters securely, keeps a register of them and passes their messages to other AWS services. Which service should it choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Connect",
+          "feedback": "Connect is a contact center for customer calls."
+        },
+        {
+          "id": "b",
+          "text": "Amazon SQS",
+          "feedback": "A queue passes messages between programs. It does not manage a million devices."
+        },
+        {
+          "id": "c",
+          "text": "AWS IoT Core",
+          "feedback": "Correct. IoT Core connects devices, keeps a register of them and routes their messages."
+        },
+        {
+          "id": "d",
+          "text": "AWS Transit Gateway",
+          "feedback": "Transit Gateway connects networks."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Connect and manage devices: AWS IoT Core."
+    },
+    {
+      "id": "q09-build-or-pipeline",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "The step and the chain",
+      "prompt": "How are AWS CodeBuild and AWS CodePipeline related?",
+      "options": [
+        {
+          "id": "a",
+          "text": "CodeBuild can be one stage in a release process that CodePipeline automates.",
+          "feedback": "Correct. CodePipeline runs the whole chain, and CodeBuild often does the build and test stage in it."
+        },
+        {
+          "id": "b",
+          "text": "CodePipeline is the old name of CodeBuild.",
+          "feedback": "They are two separate services that work together."
+        },
+        {
+          "id": "c",
+          "text": "CodeBuild stores the source code, and CodePipeline deletes it.",
+          "feedback": "CodeBuild compiles and tests. Neither service has this job."
+        },
+        {
+          "id": "d",
+          "text": "CodePipeline is for hardware, and CodeBuild is for software.",
+          "feedback": "Both are for software."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "CodeBuild is a step. CodePipeline is the chain around it."
+    },
+    {
+      "id": "q10-xray-or-cloudwatch",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "Two ways of looking",
+      "prompt": "An operations team already gets an alarm from Amazon CloudWatch when response times rise. What does AWS X-Ray add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It restarts the servers automatically.",
+          "feedback": "X-Ray observes. It does not restart anything."
+        },
+        {
+          "id": "b",
+          "text": "It shows who changed a security group.",
+          "feedback": "Changes made through AWS APIs are recorded by CloudTrail."
+        },
+        {
+          "id": "c",
+          "text": "It gives a list of cheaper instance types.",
+          "feedback": "Recommendations about instance sizes come from AWS Compute Optimizer."
+        },
+        {
+          "id": "d",
+          "text": "It shows which part of the application makes a request slow.",
+          "feedback": "Correct. CloudWatch tells the team that something is slow, and X-Ray shows where along the request."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "CloudWatch: something is wrong. X-Ray: here is where."
+    },
+    {
+      "id": "q11-vm-output-on-screen",
+      "type": "multi-choice",
+      "skill": "Task 3.8",
+      "title": "Shown on somebody else's screen",
+      "prompt": "Which AWS services show the output of virtual machines that run in AWS on the computers of end users? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS CodeBuild",
+          "feedback": "CodeBuild compiles and tests code without showing users anything."
+        },
+        {
+          "id": "b",
+          "text": "Amazon WorkSpaces",
+          "feedback": "Correct. It shows a whole virtual desktop."
+        },
+        {
+          "id": "c",
+          "text": "AWS X-Ray",
+          "feedback": "X-Ray traces requests for developers."
+        },
+        {
+          "id": "d",
+          "text": "Amazon AppStream 2.0",
+          "feedback": "Correct. It shows a single application that runs in AWS."
+        },
+        {
+          "id": "e",
+          "text": "AWS IoT Core",
+          "feedback": "IoT Core exchanges messages with devices."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "End-user computing on the exam: WorkSpaces, AppStream 2.0 and WorkSpaces Secure Browser."
+    },
+    {
+      "id": "q12-develop-and-deploy",
+      "type": "multi-choice",
+      "skill": "Task 3.8",
+      "title": "Tools of the trade",
+      "prompt": "Which AWS services help developers to automate building and releasing their software? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS CodePipeline",
+          "feedback": "Correct. It automates the stages of a release."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Macie",
+          "feedback": "Macie looks for sensitive data in Amazon S3."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Polly",
+          "feedback": "Polly turns text into speech."
+        },
+        {
+          "id": "d",
+          "text": "AWS CodeBuild",
+          "feedback": "Correct. It compiles the code and runs the tests."
+        },
+        {
+          "id": "e",
+          "text": "Amazon Route 53",
+          "feedback": "Route 53 turns domain names into addresses."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "d"
+      ],
+      "explanation": "CodeBuild builds and tests, CodePipeline releases, and X-Ray finds problems afterward."
+    }
+  ]
+}
