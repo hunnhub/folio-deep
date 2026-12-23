@@ -1,0 +1,678 @@
+{
+  "title": "Checkpoint: Billing and Support",
+  "description": "Twenty new exam-style questions across the three Domain 4 task statements, sat in one go at the real exam's pace. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 28,
+  "timeLimitMinutes": 28,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, Content Domain 4 (12% of scored content): task statements 4.1 to 4.3: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
+    "Amazon EC2 User Guide, Spot Instance interruptions: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-interruptions.html",
+    "Amazon EC2 User Guide, Sell Reserved Instances in the Reserved Instance Marketplace, and Exchange Convertible Reserved Instances (the Region is fixed for the term): https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-market-general.html and https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-convertible-exchange.html",
+    "Savings Plans User Guide, Savings Plans types: https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+    "Amazon EC2 User Guide, Dedicated Hosts and Dedicated Instances (host affinity, visibility of the host): https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html and https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html",
+    "Amazon EC2 User Guide, Capacity Reservations: pricing, billing discounts for used and unused capacity, and cancellation: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-reservations-pricing-billing.html",
+    "Amazon EC2 On-Demand pricing, section Data Transfer; Amazon S3 pricing; Amazon EBS pricing: https://aws.amazon.com/ec2/pricing/on-demand/, https://aws.amazon.com/s3/pricing/ and https://aws.amazon.com/ebs/pricing/",
+    "AWS Pricing Calculator User Guide, What is AWS Pricing Calculator?, and Generating Amazon EC2 estimates (data transfer costs): https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html and https://docs.aws.amazon.com/pricing-calculator/latest/userguide/ec2-estimates.html",
+    "AWS Cost Management User Guide, Managing your costs with AWS Budgets, and Forecasting with Cost Explorer: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html and https://docs.aws.amazon.com/cost-management/latest/userguide/ce-forecast.html",
+    "AWS Billing User Guide, Consolidating billing for AWS Organizations, and Organizing and tracking costs using AWS cost allocation tags: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html and https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html",
+    "AWS Organizations User Guide, Accessing member accounts (invited accounts get no access role by themselves): https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_access.html",
+    "AWS Support User Guide, AWS Support Plans, and Case management (response times); AWS Enterprise Support plan page (tasks of the Technical Account Manager): https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html and https://aws.amazon.com/premiumsupport/plans/enterprise/",
+    "AWS Support FAQs (no custom code development or system administration): https://aws.amazon.com/premiumsupport/faqs/",
+    "AWS Marketplace Buyer Guide, What is AWS Marketplace?, and the AWS Professional Services home page: https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html and https://aws.amazon.com/professional-services/"
+  ],
+  "questions": [
+    {
+      "id": "q01-gone-after-two-minutes",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "Gone after two minutes",
+      "prompt": "An animation studio renders its films on Amazon EC2. Last night AWS shut down ten of its instances, two minutes after sending a notice. The other instances kept running, and nobody at the studio had changed anything. What is the MOST likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The ten instances were Spot Instances, and AWS needed the capacity back.",
+          "feedback": "Correct. Spot Instances use spare capacity. AWS can take them back at any time and gives two minutes of warning."
+        },
+        {
+          "id": "b",
+          "text": "The hourly commitment of the studio's Savings Plan had been used up.",
+          "feedback": "Usage above the commitment is billed at On-Demand prices. The bill changes, but no instance is shut down."
+        },
+        {
+          "id": "c",
+          "text": "The term of the studio's Reserved Instances had come to an end.",
+          "feedback": "When the term ends, the discount ends. The instances themselves would have kept running at On-Demand prices."
+        },
+        {
+          "id": "d",
+          "text": "The studio's Capacity Reservation for the ten instances had been canceled.",
+          "feedback": "Without the reservation, the studio can no longer be sure that new instances start. Those that are running stay on."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Only one way of paying gives AWS the right to take a server back: Spot. All the others change the bill and leave the servers alone. Lesson 32 covers them."
+    },
+    {
+      "id": "q02-six-hours-a-month",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "Six hours a month",
+      "prompt": "A water company calculates its customers' water bills on one large Amazon EC2 instance. The work takes six hours on the last day of each month and must not be interrupted. The rest of the month, the instance is stopped. The company expects to work like this for at least three years. Which purchasing option is the MOST cost-effective?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A Standard Reserved Instance for three years, All Upfront",
+          "feedback": "It has a large discount for each hour, but the company would pay for all hours of three years and use fewer than one in a hundred."
+        },
+        {
+          "id": "b",
+          "text": "Spot Instances",
+          "feedback": "Six hours would be cheapest this way, but AWS could take the instance back in the middle of the billing run, and the company rules that out."
+        },
+        {
+          "id": "c",
+          "text": "On-Demand Instances",
+          "feedback": "Correct. The company pays for about six hours a month and nothing in between, and AWS does not interrupt the work."
+        },
+        {
+          "id": "d",
+          "text": "An EC2 Instance Savings Plan for three years",
+          "feedback": "The company would owe the agreed amount for every hour, day and night, although the instance runs on one day a month."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "\"For three years\" sounds like a commitment. But a commitment pays off only for servers that run most of the time, and this one hardly ever does."
+    },
+    {
+      "id": "q03-a-way-out",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "A way out",
+      "prompt": "A company wants a discount for its Amazon EC2 instances and is ready to commit for three years. The project might end early, though. In that case, the company wants to sell the rest of the term to another AWS customer. What should it buy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A Compute Savings Plan",
+          "feedback": "It is flexible about what runs, but not about the promise. The company can't pass the plan on to another customer and would pay until the term is over."
+        },
+        {
+          "id": "b",
+          "text": "Convertible Reserved Instances",
+          "feedback": "They can be exchanged for others of equal or greater value. That helps when needs change, but they can't be sold when the need is gone."
+        },
+        {
+          "id": "c",
+          "text": "An EC2 Instance Savings Plan",
+          "feedback": "Its discount is large, but if the project ends, the company can't sell the plan and has to pay the hourly amount to the end."
+        },
+        {
+          "id": "d",
+          "text": "Standard Reserved Instances",
+          "feedback": "Correct. They are the only one of the four that can be sold on the Reserved Instance Marketplace."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Standard Reserved Instances can be sold, and Convertible ones can be exchanged. A Savings Plan can't be sold and has to be paid until its term is over."
+    },
+    {
+      "id": "q04-two-moves-ahead",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "Two moves ahead",
+      "prompt": "A company runs m7i instances on Amazon EC2 in the Ohio Region day and night and is about to commit for three years. Next year it will move all of them to the Frankfurt Region. A year later it will switch to a different instance family. Which option keeps a discount through both changes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Regional Standard Reserved Instances",
+          "feedback": "\"Regional\" means that the discount covers all zones of one Region. It would stay in Ohio, and it would not follow to another family either."
+        },
+        {
+          "id": "b",
+          "text": "A Compute Savings Plan",
+          "feedback": "Correct. It covers EC2 in every Region and every instance family, so neither move takes the discount away."
+        },
+        {
+          "id": "c",
+          "text": "Convertible Reserved Instances",
+          "feedback": "An exchange could deal with the new family. But a Reserved Instance can't move to another Region, so the discount would be lost next year."
+        },
+        {
+          "id": "d",
+          "text": "An EC2 Instance Savings Plan",
+          "feedback": "It has the larger discount, but only for one family in one Region. The first move would already leave it behind."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Check each change against each option. A new family alone would leave two answers, and the new Region leaves only the Compute Savings Plan."
+    },
+    {
+      "id": "q05-same-machine-again",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "Back on the same machine",
+      "prompt": "A laboratory uses Dedicated Instances, because its data may not be processed on hardware shared with other customers. A new rule goes further. One application must return to the same physical server each time it is stopped and started, and the laboratory must be able to say which server that is. What should it use for this application?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dedicated Instances, as before",
+          "feedback": "They keep other customers away, but after a stop and a start the application may be on another server, and the laboratory can't see which one."
+        },
+        {
+          "id": "b",
+          "text": "A zonal Reserved Instance",
+          "feedback": "It holds capacity in one Availability Zone and lowers the price. Which server in the zone is used remains up to AWS."
+        },
+        {
+          "id": "c",
+          "text": "A Dedicated Host",
+          "feedback": "Correct. The laboratory gets one physical server that it can identify, and it decides which instances run there."
+        },
+        {
+          "id": "d",
+          "text": "An On-Demand Capacity Reservation",
+          "feedback": "It makes sure that an instance can start in one zone. It doesn't tie the application to a certain server."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Both dedicated options keep other customers away. Only the Dedicated Host lets you see the server and choose what runs on it."
+    },
+    {
+      "id": "q06-ready-for-the-worst",
+      "type": "multi-choice",
+      "skill": "Task 4.1",
+      "title": "Ready for the worst",
+      "prompt": "A pension fund keeps a second copy of its payment system in another Region for emergencies. The copy is switched off. For the next three years, the fund must be certain that 30 Amazon EC2 instances can start there at any moment. It also wants to pay less than the On-Demand price for this. Which options should it combine? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Spot Instances",
+          "feedback": "They have the biggest discount, but they depend on spare capacity. In an emergency there might be none left."
+        },
+        {
+          "id": "b",
+          "text": "On-Demand Capacity Reservations",
+          "feedback": "Correct. They hold the 30 instances free for the fund, whether they are running or not."
+        },
+        {
+          "id": "c",
+          "text": "Dedicated Instances",
+          "feedback": "They would keep other customers off the hardware, which nobody asked for. They don't guarantee a start, and they don't lower the price."
+        },
+        {
+          "id": "d",
+          "text": "An Auto Scaling group",
+          "feedback": "It can start instances by itself, but it can't create capacity. If AWS has none free at that moment, its launches fail too."
+        },
+        {
+          "id": "e",
+          "text": "A Compute Savings Plan",
+          "feedback": "Correct. Its discount also applies to reserved capacity, even while the instances are switched off."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "e"
+      ],
+      "explanation": "Certainty and a lower price are two different things to buy. The Capacity Reservation brings the first, and the Savings Plan the second."
+    },
+    {
+      "id": "q07-thirty-terabytes-home",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "Thirty terabytes back home",
+      "prompt": "For two years, an aquarium has sent its video recordings over the internet to Amazon S3 Standard. The bill never showed a charge for data transfer. In March, the aquarium downloads 30 TB of recordings to its own building, again over the internet, and the March bill has a large data transfer charge. What explains it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The free amount for incoming data was used up after two years.",
+          "feedback": "Incoming data from the internet has no free amount that could run out. All of it is free."
+        },
+        {
+          "id": "b",
+          "text": "AWS charges for an upload at the moment the data is read for the first time.",
+          "feedback": "The uploads stay free, whatever happens to the recordings later. The charge belongs to the way back."
+        },
+        {
+          "id": "c",
+          "text": "S3 Standard charges a retrieval fee when objects are downloaded.",
+          "feedback": "S3 Standard has no retrieval fee. That fee belongs to the colder classes, and it isn't a data transfer charge."
+        },
+        {
+          "id": "d",
+          "text": "Data that leaves AWS for the internet is charged, and data that comes in is not.",
+          "feedback": "Correct. The recordings came in for free, and in March 30 TB went out."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "The direction decides: in from the internet is free, out to the internet is charged. Lesson 33 follows every arrow."
+    },
+    {
+      "id": "q08-emptied-on-the-same-day",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "Emptied on the same day",
+      "prompt": "A project is over. The team deletes all files in an Amazon S3 bucket and all files on a gp3 Amazon EBS volume, but it keeps the empty bucket and the empty volume. The objects were in S3 Standard, and S3 Versioning was never turned on. What happens to the two storage charges?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The charge for the bucket ends, and the charge for the volume stays the same.",
+          "feedback": "Correct. S3 bills what is stored, and that is now nothing. The gp3 volume is billed for the size the team once chose."
+        },
+        {
+          "id": "b",
+          "text": "The charge for the volume ends, and the charge for the bucket stays the same.",
+          "feedback": "It is the other way round. An empty bucket has no storage to bill, while the volume keeps its full size."
+        },
+        {
+          "id": "c",
+          "text": "Both charges end, because neither the bucket nor the volume contains any files.",
+          "feedback": "That is true for the bucket. A gp3 volume costs the same whether it is full or empty."
+        },
+        {
+          "id": "d",
+          "text": "Both charges stay the same until the bucket and the volume are deleted.",
+          "feedback": "That is true for the volume. The charge for S3 storage follows the stored data and not the bucket."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "S3 is billed by what you store, and a gp3 volume by its size. To end the second charge, delete the volume."
+    },
+    {
+      "id": "q09-four-hundred-or-nine-hundred",
+      "type": "single-choice",
+      "skill": "Task 4.2",
+      "title": "Four hundred or nine hundred?",
+      "prompt": "Before its launch, a podcast platform used the public AWS Pricing Calculator website and got an estimate of $400 a month. The first full month then cost $900. Almost all of the difference is data transfer out to listeners. What is the MOST likely reason for the low estimate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The calculator leaves out data transfer, because AWS bills it separately.",
+          "feedback": "Data transfer can be part of an estimate and appears on the same AWS bill. Somebody has to enter how much is expected."
+        },
+        {
+          "id": "b",
+          "text": "The team did not enter the expected traffic to its listeners.",
+          "feedback": "Correct. The calculator prices only what is typed in. It can't know that thousands of people will download episodes."
+        },
+        {
+          "id": "c",
+          "text": "The calculator had not yet read the real usage of the account.",
+          "feedback": "The public website never looks into an AWS account. It needs none and works with the entries alone."
+        },
+        {
+          "id": "d",
+          "text": "AWS raises its prices once an application has real users.",
+          "feedback": "AWS has no separate price for applications with real users. The amount of traffic grew, not the price of a gigabyte."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "An estimate is only as good as its entries. Think of compute, storage and data transfer out before you trust the total."
+    },
+    {
+      "id": "q10-the-email-came-on-time",
+      "type": "single-choice",
+      "skill": "Task 4.2",
+      "title": "The email came on time",
+      "prompt": "A company sets a monthly budget of $2,000 in AWS Budgets, with an email when the costs reach that amount. The email arrives on 19 May, but the Amazon EC2 instances run on, and the month ends at $3,100. Why did the spending not stop at $2,000?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A budget only sends a message, unless an action is attached to it.",
+          "feedback": "Correct. The email was all the company had set up. A budget action could have stopped chosen instances or blocked new ones."
+        },
+        {
+          "id": "b",
+          "text": "A budget can stop spending only in accounts that have AWS Enterprise Support.",
+          "feedback": "AWS Budgets works the same on every support plan. What was missing is an action in the budget."
+        },
+        {
+          "id": "c",
+          "text": "A budget takes effect in the month after it was created.",
+          "feedback": "The email in May shows that the budget was already working."
+        },
+        {
+          "id": "d",
+          "text": "A spending limit has to be set in AWS Cost Explorer.",
+          "feedback": "Cost Explorer has no limits to set. It shows past costs and a forecast, and it would not have stopped the instances either."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "AWS Budgets is an alarm. It becomes a brake only with a budget action."
+    },
+    {
+      "id": "q11-before-the-budget-meeting",
+      "type": "single-choice",
+      "skill": "Task 4.2",
+      "title": "Before the budget meeting",
+      "prompt": "The finance team of a bicycle maker is preparing the budget for the next six months. The company's AWS workloads have been running for 14 months, and nothing will be added. The team wants a chart that continues the past costs into this period, without typing in a list of services. Which AWS tool fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Budgets",
+          "feedback": "The word \"budget\" in the scenario points here, but this tool compares costs with a limit and sends a warning. It doesn't chart the next six months."
+        },
+        {
+          "id": "b",
+          "text": "AWS Pricing Calculator",
+          "feedback": "It is made for estimating things that are planned. It draws no chart of past costs, and on its website somebody would have to describe every service first."
+        },
+        {
+          "id": "c",
+          "text": "AWS Cost Explorer",
+          "feedback": "Correct. It draws a forecast from the company's own past usage, up to 18 months ahead."
+        },
+        {
+          "id": "d",
+          "text": "AWS Cost and Usage Report",
+          "feedback": "It lists in great detail what has already been used. It contains no costs for months that are still to come."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "A look ahead at something that already runs is a forecast in Cost Explorer. A look ahead at something that doesn't exist yet is an estimate in the Pricing Calculator."
+    },
+    {
+      "id": "q12-when-a-chart-is-not-enough",
+      "type": "single-choice",
+      "skill": "Task 4.2",
+      "title": "When a chart is not enough",
+      "prompt": "A company already uses AWS Cost Explorer. For which of these tasks should it set up an AWS Cost and Usage Report as well?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Finding out which AWS service cost the most in the last quarter",
+          "feedback": "Cost Explorer already does this. One chart, grouped by service, gives the answer."
+        },
+        {
+          "id": "b",
+          "text": "Getting an email when this month's costs come close to a limit",
+          "feedback": "No report sends such an email. The company would set up AWS Budgets."
+        },
+        {
+          "id": "c",
+          "text": "Working out a monthly price for an application that is still an idea",
+          "feedback": "There is no usage to report yet. This is a task for the AWS Pricing Calculator."
+        },
+        {
+          "id": "d",
+          "text": "Loading the hourly costs of every resource into its own database",
+          "feedback": "Correct. The report arrives as files in Amazon S3, with a line for each resource and hour, ready to be loaded."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Cost Explorer is for looking. The Cost and Usage Report is raw data for your own tools."
+    },
+    {
+      "id": "q13-the-secret-recipes",
+      "type": "single-choice",
+      "skill": "Task 4.2",
+      "title": "The secret recipes",
+      "prompt": "A cosmetics group has bought a small perfume maker. It invites the perfume maker's AWS account to join its organization in AWS Organizations, so that there is only one bill. The perfume maker keeps its secret recipes in Amazon S3 and is worried. What happens when the account joins?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Everybody at the group can read the recipes, because the group now pays for the storage.",
+          "feedback": "Paying for storage gives nobody the right to open it. Access still depends on the permissions in the perfume maker's account."
+        },
+        {
+          "id": "b",
+          "text": "The group pays the bill and sees the costs, but it gets no access to the recipes.",
+          "feedback": "Correct. Only the bills are joined. The account keeps its own users, resources and permissions."
+        },
+        {
+          "id": "c",
+          "text": "The recipes are moved to the group's management account, where the bill is paid.",
+          "feedback": "Joining an organization moves no data. The bucket stays in the perfume maker's account."
+        },
+        {
+          "id": "d",
+          "text": "The recipes stay private only if the perfume maker goes on paying its own bill.",
+          "feedback": "Who pays and who may read are separate questions. In an organization, the management account pays, and the recipes stay private."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Consolidated billing joins the bills, not the accounts. Lesson 34 shows what the management account gets to see."
+    },
+    {
+      "id": "q14-what-the-tag-can-do",
+      "type": "multi-choice",
+      "skill": "Task 4.2",
+      "title": "What the tag can do now",
+      "prompt": "A company puts the tag cost-center on all of its AWS resources for the first time and activates it for cost allocation. What can the company expect from the tag in the coming months? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Costs that can be grouped by cost center in AWS Cost Explorer",
+          "feedback": "Correct. Once a tag is activated, Cost Explorer can group and filter by it."
+        },
+        {
+          "id": "b",
+          "text": "A lower price for all resources that carry the tag",
+          "feedback": "A tag sorts costs and never lowers them. The company pays the same as before and knows better what for."
+        },
+        {
+          "id": "c",
+          "text": "A column with the tag in the AWS Cost and Usage Report",
+          "feedback": "Correct. Every activated tag becomes a column, so each line shows which cost center it belongs to."
+        },
+        {
+          "id": "d",
+          "text": "An email when one cost center spends more than planned",
+          "feedback": "A tag sends nothing. The company could create a budget that filters by the tag, but that is a second step."
+        },
+        {
+          "id": "e",
+          "text": "A report that splits last year's costs by cost center",
+          "feedback": "Tags don't work backward. Last year, no resource had this tag, so those costs stay untagged."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "An activated tag shows up in the cost reports, from now on. It changes no price and sends no message."
+    },
+    {
+      "id": "q15-one-step-down",
+      "type": "single-choice",
+      "skill": "Task 4.3",
+      "title": "One step down?",
+      "prompt": "A company pays for AWS Enterprise Support and wants to save money. It needs technical cases at any hour, all AWS Trusted Advisor checks and the AWS Health API. If its most critical system is down, a first answer within 30 minutes is fast enough. It has never worked with its Technical Account Manager and doesn't plan to. Which plan meets these needs at the LOWEST cost?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Business Support+",
+          "feedback": "Correct. It has all three features, and its target for a business-critical system that is down is 30 minutes."
+        },
+        {
+          "id": "b",
+          "text": "AWS Enterprise Support, as before",
+          "feedback": "It meets every need, but the company would go on paying for a Technical Account Manager and for 15 minutes instead of 30."
+        },
+        {
+          "id": "c",
+          "text": "Basic Support",
+          "feedback": "It is the cheapest, but it has no technical cases, no Health API and only some of the Trusted Advisor checks."
+        },
+        {
+          "id": "d",
+          "text": "AWS Unified Operations",
+          "feedback": "This is a step up. It adds monitoring by AWS and a five-minute answer, and costs even more than today's plan."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The rule for choosing a plan also works on the way down: take the lowest one that still has everything the company uses. Lesson 35 has the table."
+    },
+    {
+      "id": "q16-what-is-she-there-for",
+      "type": "multi-choice",
+      "skill": "Task 4.3",
+      "title": "A fixed contact at AWS",
+      "prompt": "A company moves up to AWS Enterprise Support and gets a designated Technical Account Manager. Which kinds of help can it expect from this person? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Writing the program code for the company's new customer portal",
+          "feedback": "That is a development project. The company would do it itself or pay AWS Professional Services or an AWS Partner for it."
+        },
+        {
+          "id": "b",
+          "text": "Helping the company to prepare for its busiest week of the year",
+          "feedback": "Correct. Planning ahead for important events is a typical part of this work."
+        },
+        {
+          "id": "c",
+          "text": "Installing the monthly updates on the company's Amazon EC2 instances",
+          "feedback": "The guest operating system is the customer's responsibility on every support plan. A Technical Account Manager can advise on updates, but doesn't run the servers."
+        },
+        {
+          "id": "d",
+          "text": "Reviewing the architecture regularly and suggesting ways to save",
+          "feedback": "Correct. A Technical Account Manager knows the company's systems, reviews them with the team and also looks at the costs."
+        },
+        {
+          "id": "e",
+          "text": "Deciding what happens to other customers who misuse AWS",
+          "feedback": "Reports of abuse go to the AWS Trust and Safety team, whichever plan a company has."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "A Technical Account Manager advises and plans ahead, but doesn't build or run systems for the customer."
+    },
+    {
+      "id": "q17-two-things-to-look-up",
+      "type": "multi-choice",
+      "skill": "Task 4.3",
+      "title": "Two things to look up",
+      "prompt": "A chain of climbing halls has AWS Business Support+. It wants to find resources in its account that cost money although hardly anybody uses them. It also wants to see in advance when maintenance by AWS will affect its servers. Which AWS tools should it open? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Health Dashboard",
+          "feedback": "Correct. It shows events at AWS that affect the chain's own account, including planned maintenance."
+        },
+        {
+          "id": "b",
+          "text": "AWS CloudTrail",
+          "feedback": "It records who did what in the account. It judges neither the use of a resource nor its cost, and AWS doesn't announce maintenance there."
+        },
+        {
+          "id": "c",
+          "text": "AWS Pricing Calculator",
+          "feedback": "It estimates the price of a plan that somebody types in. It doesn't know what is running in the account."
+        },
+        {
+          "id": "d",
+          "text": "AWS Artifact",
+          "feedback": "Here the chain could download compliance reports about AWS. They say nothing about its own servers."
+        },
+        {
+          "id": "e",
+          "text": "AWS Trusted Advisor",
+          "feedback": "Correct. Its cost optimization checks point out idle and little-used resources, and the chain's plan includes all checks."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "e"
+      ],
+      "explanation": "Trusted Advisor looks at your account. The Health Dashboard looks at what happens at AWS."
+    },
+    {
+      "id": "q18-four-messages",
+      "type": "single-choice",
+      "skill": "Task 4.3",
+      "title": "Four messages in the morning",
+      "prompt": "Four colleagues write to the cloud team on the same morning. Which request should the team answer with a link to the AWS Knowledge Center?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"I'd like to hear what other customers think of a new AWS service.\"",
+          "feedback": "Opinions of other customers are on AWS re:Post. The Knowledge Center contains AWS's own articles."
+        },
+        {
+          "id": "b",
+          "text": "\"Our database has been down since eight. Somebody at AWS must look at it.\"",
+          "feedback": "An article can't look at a database. This needs a technical case in AWS Support Center."
+        },
+        {
+          "id": "c",
+          "text": "\"I need a guide for moving 300 applications to AWS, step by step.\"",
+          "feedback": "This is a whole project, and AWS Prescriptive Guidance has the guides for it. A Knowledge Center article deals with one problem."
+        },
+        {
+          "id": "d",
+          "text": "\"I get a well-known error message. Has AWS written down how to fix it?\"",
+          "feedback": "Correct. The Knowledge Center has AWS's answers to the problems that customers ask about most often."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "One common problem, answered by AWS: Knowledge Center. Listen to what the person wants, and the place follows from it."
+    },
+    {
+      "id": "q19-behind-the-counter",
+      "type": "single-choice",
+      "skill": "Task 4.3",
+      "title": "From behind the counter",
+      "prompt": "A small company has written a scheduling program for dentists that runs on AWS. It wants to sell the program to AWS customers all over the world, and they should pay for it through their AWS bill. Which type of partner is this company, and where should it offer the program?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A system integrator, in AWS Marketplace",
+          "feedback": "The place is right. But a system integrator sells the work of its people, and this company sells a finished product."
+        },
+        {
+          "id": "b",
+          "text": "An independent software vendor, in AWS Marketplace",
+          "feedback": "Correct. It sells software of its own, and AWS Marketplace puts the price on the customer's AWS bill."
+        },
+        {
+          "id": "c",
+          "text": "An independent software vendor, in AWS Service Catalog",
+          "feedback": "The type is right. But Service Catalog is where a company lists approved products for its own employees. It is not a shop for the world."
+        },
+        {
+          "id": "d",
+          "text": "A system integrator, in AWS Service Catalog",
+          "feedback": "Neither part fits. The company builds no systems for single customers, and Service Catalog has no buyers from outside."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "A product of its own makes the company an independent software vendor, and AWS Marketplace is the shop for such products."
+    },
+    {
+      "id": "q20-not-a-support-case",
+      "type": "single-choice",
+      "skill": "Task 4.3",
+      "title": "Not a case for support",
+      "prompt": "A flower importer has AWS Business Support+. It opens a technical case and asks AWS to write a program that brings orders from an old system into Amazon RDS. The answer is that AWS Support doesn't write programs for customers. Where can the importer get this work done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "From support engineers, after moving up to AWS Enterprise Support",
+          "feedback": "A higher plan brings faster answers and a Technical Account Manager. Support engineers don't write a customer's programs on any plan."
+        },
+        {
+          "id": "b",
+          "text": "From an AWS solutions architect, at no extra charge",
+          "feedback": "A solutions architect can suggest a good design for the import. The importer would still need somebody to write the program."
+        },
+        {
+          "id": "c",
+          "text": "From AWS Professional Services or an AWS Partner, as a paid project",
+          "feedback": "Correct. Both work on projects like this together with the customer, and both are paid for it."
+        },
+        {
+          "id": "d",
+          "text": "From the experts on AWS re:Post, by posting the task there",
+          "feedback": "People on re:Post answer questions in their own time. Nobody there takes on a project for a company."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Support finds problems, and solutions architects advise. When something has to be built, it is a paid project."
+    }
+  ]
+}
