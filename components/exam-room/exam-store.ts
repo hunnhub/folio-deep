@@ -11,11 +11,31 @@ import type {
 
 /**
  * Storage for the exam room. An exam in progress is saved on every answer, so
- * a reload, a closed tab or "Save and exit" never loses it; the deadline is a
+ * a reload, a closed tab or "Leave" never loses it; the deadline is a
  * timestamp, so the clock keeps running while the page is closed, as it would
  * in a test center. The last finished exam is kept too, so its report can be
  * opened again.
  */
+
+/**
+ * How the exam was sat, for the second half of the report. All of it is
+ * optional: exams saved before these were recorded still open.
+ */
+export type ExamTrace = {
+  /** Milliseconds each question was on the screen. */
+  spent?: Record<string, number>;
+  /** The answer a question had when it was left for the first time. */
+  first?: ExerciseAnswers;
+  /** Times the exam window was left, and for how long in total. */
+  away?: { count: number; seconds: number };
+  /** How many questions had an answer at each pace checkpoint. */
+  pace?: ExamPace[];
+};
+
+export type ExamPace = { left: number; answered: number; plan: number };
+
+/** The whiteboard: typed notes and drawn lines, each a flat [x, y, x, y, ...]. */
+export type ExamBoard = { text: string; strokes: number[][] };
 
 export type ExamSession = {
   v: 1;
@@ -26,7 +46,11 @@ export type ExamSession = {
   answers: ExerciseAnswers;
   flagged: string[];
   ruledOut: Record<string, string[]>;
-};
+} & ExamTrace & {
+    /** Marked passages of each question's text, as [start, end) offsets. */
+    marks?: Record<string, Array<[number, number]>>;
+    board?: ExamBoard;
+  };
 
 export type ExamResult = {
   v: 1;
@@ -38,9 +62,24 @@ export type ExamResult = {
   timedOut: boolean;
   answers: ExerciseAnswers;
   flagged: string[];
+  /** The percent range the learner expected before seeing the result. */
+  guess?: [number, number];
+} & ExamTrace;
+
+/** Settings of the room itself, kept for every exam in this browser. */
+export type ExamPrefs = {
+  v: 1;
+  /** Text size step: 0 is normal. */
+  size: 0 | 1 | 2;
+  /** No scheme means the site's own light or dark theme. */
+  scheme?: "light" | "cream" | "dark";
+  /** Crossing out options, marking text and pace notes. */
+  aids: boolean;
 };
 
 const EVENT = "exam-room-storage";
+const PREFS_KEY = "exam-prefs";
+const DEFAULT_PREFS: ExamPrefs = { v: 1, size: 0, aids: true };
 
 export const sessionKey = (course: string, lesson: string) =>
   `exam-session:${course}:${lesson}`;
@@ -130,6 +169,40 @@ export function isResult(value: unknown): value is ExamResult {
   );
 }
 
+const isPrefs = (value: unknown): value is ExamPrefs =>
+  isRecord(value) &&
+  value.v === 1 &&
+  (value.size === 0 || value.size === 1 || value.size === 2) &&
+  typeof value.aids === "boolean";
+
+export function useExamPrefs(): [ExamPrefs, (next: ExamPrefs) => void] {
+  const stored = useStored(PREFS_KEY, isPrefs);
+  return [stored ?? DEFAULT_PREFS, savePrefs];
+}
+
+function savePrefs(next: ExamPrefs) {
+  writeStored(PREFS_KEY, next);
+}
+
+/**
+ * The pace checkpoints of a full-length exam, from the clock's point of view:
+ * two fifths answered with two thirds of the time left, four fifths with one
+ * third left, everything with one sixth left. For 65 questions in 90 minutes
+ * that is 26, 52 and 65 with 60, 30 and 15 minutes to go. Shorter sets have
+ * none: they are over before a checkpoint would help.
+ */
+export function paceCheckpoints(minutes: number, questions: number): Array<{ left: number; plan: number }> {
+  if (minutes < 60) return [];
+  return [
+    { left: 2 / 3, plan: 2 / 5 },
+    { left: 1 / 3, plan: 4 / 5 },
+    { left: 1 / 6, plan: 1 },
+  ].map(({ left, plan }) => ({
+    left: Math.round(minutes * left) * 60,
+    plan: Math.round(questions * plan),
+  }));
+}
+
 /** The first set is the exercise's own questions; `variants` adds more. */
 export function examVariants(
   exercise: LessonExercise
@@ -184,6 +257,27 @@ export function formatClock(totalSeconds: number): string {
   const seconds = s % 60;
   const mm = hours > 0 ? String(minutes).padStart(2, "0") : String(minutes);
   return `${hours > 0 ? `${hours}:` : ""}${mm}:${String(seconds).padStart(2, "0")}`;
+}
+
+/** 45 s, 72 min: how long an exam took. */
+export function formatMinutes(totalSeconds: number): string {
+  return totalSeconds < 60 ? `${totalSeconds} s` : `${Math.round(totalSeconds / 60)} min`;
+}
+
+/** 45 s, 2:05 min: how long a question took. */
+export function formatSpan(totalSeconds: number): string {
+  const s = Math.round(totalSeconds);
+  return s < 60 ? `${s} s` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} min`;
+}
+
+/** 23 Dec, 00:49 */
+export function formatWhen(when: string | number): string {
+  return new Date(when).toLocaleString("en-GB", {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
 export const COUNT_WORDS = ["zero", "one", "two", "three", "four", "five"];
