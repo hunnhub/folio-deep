@@ -1,0 +1,406 @@
+{
+  "title": "Practice set: connectivity, DNS and the edge",
+  "description": "Twelve exam-style questions on Amazon Route 53, CloudFront, Global Accelerator, VPN, Direct Connect, Transit Gateway, PrivateLink and API Gateway, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statement 3.5 (the purpose of Amazon Route 53, network connectivity options to AWS) and the in-scope networking services",
+    "Amazon Route 53 Developer Guide, What is Amazon Route 53?, and Choosing a routing policy",
+    "Amazon CloudFront Developer Guide, What is Amazon CloudFront?, and AWS Global Accelerator Developer Guide and FAQs",
+    "AWS Site-to-Site VPN User Guide, AWS Client VPN Administrator Guide, and AWS Direct Connect User Guide, including Encryption in AWS Direct Connect",
+    "AWS Transit Gateway guide, What is AWS Transit Gateway?, and AWS PrivateLink Guide, What is AWS PrivateLink?",
+    "Amazon API Gateway Developer Guide, What is Amazon API Gateway?"
+  ],
+  "questions": [
+    {
+      "id": "q01-buy-a-name",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "A name for the shop",
+      "prompt": "A founder wants to register the domain name for a new shop and have browsers find the shop's servers by that name. Which AWS service can do both?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon CloudFront",
+          "feedback": "CloudFront delivers content from edge locations. It does not register domain names."
+        },
+        {
+          "id": "b",
+          "text": "AWS Certificate Manager",
+          "feedback": "ACM provides TLS certificates for a domain. It does not register the domain or answer DNS questions."
+        },
+        {
+          "id": "c",
+          "text": "Amazon VPC",
+          "feedback": "A VPC is a private network in AWS and has no part in registering public names."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Route 53",
+          "feedback": "Correct. Route 53 registers domains and answers the DNS questions that turn a name into an address."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Registering domains and answering DNS questions are both the work of Amazon Route 53."
+    },
+    {
+      "id": "q02-nearest-region-dns",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "The fastest Region for each user",
+      "prompt": "A company runs the same application in three AWS Regions. It wants DNS to send each user to the Region that responds to that user with the lowest delay. What should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An Application Load Balancer",
+          "feedback": "It shares traffic among targets inside one Region."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Route 53 with latency routing",
+          "feedback": "Correct. With this policy, Route 53 answers with the Region that gives the user the lowest latency."
+        },
+        {
+          "id": "c",
+          "text": "A NAT gateway in each Region",
+          "feedback": "A NAT gateway lets private servers reach the internet. It does not guide users."
+        },
+        {
+          "id": "d",
+          "text": "AWS Transit Gateway",
+          "feedback": "It connects networks such as VPCs, not website visitors."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Choosing a Region through DNS by speed is latency routing in Route 53."
+    },
+    {
+      "id": "q03-videos-around-the-world",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "Videos that start at once",
+      "prompt": "A training company stores its course videos in Amazon S3 in Ireland. Students in South America wait a long time for them to start. Which AWS service improves this by keeping copies close to the students?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon CloudFront",
+          "feedback": "Correct. It caches the videos at edge locations near the students, so most requests never travel to Ireland."
+        },
+        {
+          "id": "b",
+          "text": "AWS Global Accelerator",
+          "feedback": "It speeds up the path to an application but keeps no copies of content."
+        },
+        {
+          "id": "c",
+          "text": "AWS Direct Connect",
+          "feedback": "It links a company's building with AWS. Students at home cannot use it."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EFS",
+          "feedback": "EFS is a shared file system for servers, not a way to deliver videos worldwide."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Copies of content at edge locations: Amazon CloudFront."
+    },
+    {
+      "id": "q04-voice-calls-fixed-ip",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "Calls across the ocean",
+      "prompt": "A company offers voice calls over UDP from servers in two AWS Regions. Its business customers must enter fixed IP addresses in their firewalls. The company wants better call quality for users worldwide and a fast switch if one Region fails. Which service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon CloudFront",
+          "feedback": "CloudFront works with HTTP and HTTPS content. Live voice traffic over UDP cannot be cached."
+        },
+        {
+          "id": "b",
+          "text": "Amazon API Gateway",
+          "feedback": "It publishes APIs for programs to call and does not carry voice traffic over UDP."
+        },
+        {
+          "id": "c",
+          "text": "AWS Global Accelerator",
+          "feedback": "Correct. It provides static IP addresses, carries UDP over the AWS global network and moves traffic to a healthy Region quickly."
+        },
+        {
+          "id": "d",
+          "text": "AWS Client VPN",
+          "feedback": "It connects employees to private networks, not customers to a public voice service."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "UDP, static IP addresses and several Regions: AWS Global Accelerator."
+    },
+    {
+      "id": "q05-running-by-tomorrow",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "Connected by tomorrow",
+      "prompt": "A company must connect its office network with its Amazon VPC by tomorrow. The connection has to be encrypted, and it may use the existing internet line. Which option fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Site-to-Site VPN",
+          "feedback": "Correct. It builds encrypted tunnels over the internet connection that is already there, so it can be set up quickly."
+        },
+        {
+          "id": "b",
+          "text": "AWS Direct Connect",
+          "feedback": "A dedicated line takes far longer than a day to arrange, and it is not encrypted by default."
+        },
+        {
+          "id": "c",
+          "text": "AWS PrivateLink",
+          "feedback": "PrivateLink gives a VPC private access to a service. It does not connect an office network."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Route 53",
+          "feedback": "Route 53 answers DNS questions and builds no connections."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Quick, encrypted and over the internet: Site-to-Site VPN."
+    },
+    {
+      "id": "q06-steady-and-private",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "Ten terabytes a night",
+      "prompt": "A hospital group sends ten terabytes of scans from its data center to AWS every night. The transfer over the internet is slow and its speed changes from day to day. The group wants a dedicated connection with consistent performance. Which service should it choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Client VPN",
+          "feedback": "It connects single users and also depends on the internet."
+        },
+        {
+          "id": "b",
+          "text": "Amazon CloudFront",
+          "feedback": "CloudFront brings content to users. It is not a link between a data center and AWS."
+        },
+        {
+          "id": "c",
+          "text": "AWS Site-to-Site VPN",
+          "feedback": "It would add encryption, but the traffic would still cross the same unsteady internet."
+        },
+        {
+          "id": "d",
+          "text": "AWS Direct Connect",
+          "feedback": "Correct. It is a dedicated private connection that bypasses the internet and gives more consistent performance."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Dedicated, large volumes, consistent performance: AWS Direct Connect."
+    },
+    {
+      "id": "q07-private-and-encrypted",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "Private and encrypted",
+      "prompt": "A government agency uses AWS Direct Connect. A new rule says that all traffic between the agency and AWS must also be encrypted on the way. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing has to change, because Direct Connect always encrypts traffic.",
+          "feedback": "Direct Connect does not encrypt traffic by default."
+        },
+        {
+          "id": "b",
+          "text": "The agency must replace Direct Connect with Amazon CloudFront.",
+          "feedback": "CloudFront does not connect a building with AWS."
+        },
+        {
+          "id": "c",
+          "text": "The agency can run a VPN over the Direct Connect connection.",
+          "feedback": "Correct. This adds an encrypted tunnel to the private line, so the traffic is both private and encrypted."
+        },
+        {
+          "id": "d",
+          "text": "Traffic to AWS cannot be encrypted on a private line.",
+          "feedback": "It can, for example with a VPN over the connection."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Private is not the same as encrypted. Combine Direct Connect with a VPN to get both."
+    },
+    {
+      "id": "q08-web-of-peerings",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "Too many connections",
+      "prompt": "A company has grown to 45 VPCs, joined in pairs by hundreds of peering connections. It wants each VPC to connect only once and still reach the others. Which service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Global Accelerator",
+          "feedback": "It brings users' traffic to an application. It does not join VPCs."
+        },
+        {
+          "id": "b",
+          "text": "AWS Transit Gateway",
+          "feedback": "Correct. It is a central hub. Every VPC connects to it once, and it passes traffic between them."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Route 53",
+          "feedback": "Route 53 answers DNS questions and does not carry traffic between networks."
+        },
+        {
+          "id": "d",
+          "text": "A larger internet gateway",
+          "feedback": "An internet gateway has no size to choose, and it connects a VPC only with the internet."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "A hub in place of many pairs: AWS Transit Gateway."
+    },
+    {
+      "id": "q09-private-entrance",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "Without the public internet",
+      "prompt": "An application in a private subnet has to use a software vendor's service, which runs in the vendor's own VPC on AWS. The traffic must not cross the public internet, and the two networks must not be fully joined. Which AWS service is designed for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS PrivateLink",
+          "feedback": "Correct. It gives the application a private entrance to that one service, without opening either network to the other."
+        },
+        {
+          "id": "b",
+          "text": "A NAT gateway",
+          "feedback": "It lets private servers reach the internet, which the requirement rules out."
+        },
+        {
+          "id": "c",
+          "text": "AWS Client VPN",
+          "feedback": "It connects people with laptops to a network."
+        },
+        {
+          "id": "d",
+          "text": "Amazon CloudFront",
+          "feedback": "CloudFront delivers public content through edge locations."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Private access to a single service, without the internet: AWS PrivateLink."
+    },
+    {
+      "id": "q10-publish-an-api",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "A front door for functions",
+      "prompt": "A team has written several AWS Lambda functions and wants mobile apps to call them through a managed REST API with access control and monitoring. Which AWS service should it put in front of the functions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An internet gateway",
+          "feedback": "It connects a VPC with the internet. It knows nothing about APIs."
+        },
+        {
+          "id": "b",
+          "text": "AWS Transit Gateway",
+          "feedback": "It joins networks and does not publish APIs."
+        },
+        {
+          "id": "c",
+          "text": "AWS Direct Connect",
+          "feedback": "It is a private line for a company's building, not an entrance for mobile apps."
+        },
+        {
+          "id": "d",
+          "text": "Amazon API Gateway",
+          "feedback": "Correct. It creates, publishes, protects and monitors APIs, and it often stands in front of Lambda functions."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Publishing and managing APIs is the job of Amazon API Gateway."
+    },
+    {
+      "id": "q11-route-53-can",
+      "type": "multi-choice",
+      "skill": "Task 3.5",
+      "title": "What Route 53 can do",
+      "prompt": "Which tasks can Amazon Route 53 perform? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cache images at edge locations",
+          "feedback": "That is Amazon CloudFront."
+        },
+        {
+          "id": "b",
+          "text": "Check the health of a website and stop sending users to it when it fails",
+          "feedback": "Correct. Health checks combined with DNS routing let Route 53 leave out sites that do not answer."
+        },
+        {
+          "id": "c",
+          "text": "Translate domain names into IP addresses",
+          "feedback": "Correct. This is DNS, the main purpose of Route 53."
+        },
+        {
+          "id": "d",
+          "text": "Block web requests that contain SQL injection",
+          "feedback": "That is AWS WAF."
+        },
+        {
+          "id": "e",
+          "text": "Create an encrypted tunnel to an office",
+          "feedback": "That is AWS Site-to-Site VPN."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "c"
+      ],
+      "explanation": "Route 53 registers domains, answers DNS questions and checks health."
+    },
+    {
+      "id": "q12-hybrid-links",
+      "type": "multi-choice",
+      "skill": "Task 3.5",
+      "title": "From the building to the cloud",
+      "prompt": "A company wants to connect its own data center with AWS as part of a hybrid deployment. Which AWS services are made for this? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Direct Connect",
+          "feedback": "Correct. It is a dedicated private connection between a company's building and AWS."
+        },
+        {
+          "id": "b",
+          "text": "A NAT gateway",
+          "feedback": "It serves private subnets inside a VPC and does not connect a data center."
+        },
+        {
+          "id": "c",
+          "text": "Amazon CloudFront",
+          "feedback": "It delivers content to users and does not join networks."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Inspector",
+          "feedback": "It scans workloads for weaknesses and connects nothing."
+        },
+        {
+          "id": "e",
+          "text": "AWS Site-to-Site VPN",
+          "feedback": "Correct. It connects the data center's network with AWS through encrypted tunnels over the internet."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "e"
+      ],
+      "explanation": "The two ways to join a data center with AWS are Direct Connect (private line) and Site-to-Site VPN (encrypted, over the internet)."
+    }
+  ]
+}
