@@ -1,0 +1,37 @@
+<svg viewBox="0 0 960 590" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two kinds of AWS Partner. AWS gives both of them training and certification, events and discounts. An independent software vendor writes software, sells it through AWS Marketplace, and the ferry company gets a product on its AWS bill. A system integrator designs, builds and connects systems, and the ferry company gets people for a project.">
+  <defs>
+    <marker id="f35p-arrow-26221c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+    <marker id="f35p-arrow-2f7e63" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f7e63" />
+    </marker>
+    <marker id="f35p-arrow-3a6b8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3a6b8a" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="590" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="558" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <rect x="350" y="40" width="260" height="56" rx="8" fill="#26221c" stroke="#26221c" stroke-width="2" />
+  <text x="480" y="75" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#fdfcfa">AWS</text>
+  <path d="M400,96 L250,184" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f35p-arrow-26221c)" />
+  <path d="M560,96 L710,184" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f35p-arrow-26221c)" />
+  <text x="480" y="136" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#7c7468">training, certification,</text>
+  <text x="480" y="162" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#7c7468">events, discounts</text>
+  <rect x="40" y="190" width="400" height="96" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="240" y="228" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">independent software vendor</text>
+  <text x="240" y="260" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">writes a product</text>
+  <rect x="520" y="190" width="400" height="96" rx="8" fill="#e3efe9" stroke="#2f7e63" stroke-width="2" />
+  <text x="720" y="228" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#2f7e63">system integrator</text>
+  <text x="720" y="260" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">designs, builds and connects</text>
+  <path d="M240,286 L240,336" fill="none" stroke="#3a6b8a" stroke-width="2" marker-end="url(#f35p-arrow-3a6b8a)" />
+  <rect x="40" y="342" width="400" height="84" rx="8" fill="#fdfcfa" stroke="#9c3b27" stroke-width="2" />
+  <text x="240" y="376" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">AWS Marketplace</text>
+  <text x="240" y="406" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">find it, buy it, start it</text>
+  <path d="M240,426 L240,484" fill="none" stroke="#3a6b8a" stroke-width="2" marker-end="url(#f35p-arrow-3a6b8a)" />
+  <text x="258" y="462" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">software, on the AWS bill</text>
+  <path d="M720,286 L720,484" fill="none" stroke="#2f7e63" stroke-width="2" marker-end="url(#f35p-arrow-2f7e63)" />
+  <text x="702" y="392" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="end" fill="#7c7468">people, for a project</text>
+  <rect x="40" y="490" width="880" height="60" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="480" y="527" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">the ferry company</text>
+</svg>
