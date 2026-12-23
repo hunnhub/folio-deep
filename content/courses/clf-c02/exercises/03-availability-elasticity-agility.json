@@ -87,7 +87,7 @@
       "options": [
         {
           "id": "a",
-          "text": "It is scalable but not elastic, because its capacity never shrinks when demand falls.",
+          "text": "It is scalable but not elastic, because it never shrinks.",
           "feedback": "Correct. It can grow, so it is scalable. It never releases capacity at night, so it is not elastic, and it pays for about 40 idle instances every night."
         },
         {
@@ -226,7 +226,7 @@
         },
         {
           "id": "d",
-          "text": "The instance must be stopped during the change, so the application is briefly unavailable.",
+          "text": "The application is unavailable while the instance is stopped.",
           "feedback": "Correct. AWS requires stopping an instance to change its type and advises planning for the downtime. That restart is one of the costs of vertical scaling."
         }
       ],
@@ -382,7 +382,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Use automatic scaling to add instances when traffic rises and remove them when it falls.",
+          "text": "Add and remove instances automatically as traffic changes.",
           "feedback": "Correct. Elastic capacity serves the spike and stops costing money when it ends, which is the most cost-effective way to handle unpredictable peaks."
         },
         {
