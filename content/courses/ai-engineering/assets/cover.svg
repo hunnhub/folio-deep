@@ -1,0 +1,84 @@
+<svg viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI engineering: a sentence split into four tokens, then an agent loop in which the context goes to the model, the model calls a tool, and the observation comes back into the context, with memory beside it and guardrails around the model and its tools.">
+  <defs>
+    <pattern id="ai-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="1.4" fill="#d3c8b4" fill-opacity="0.5" />
+    </pattern>
+    <marker id="ai-arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+    <marker id="ai-arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9c3b27" />
+    </marker>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="1200" height="675" fill="#f7f5ef" />
+  <rect x="28" y="28" width="1144" height="619" fill="url(#ai-grid)" />
+  <rect x="28" y="28" width="1144" height="619" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="72" y="104" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="27" letter-spacing="6" fill="#26221c">AI ENGINEERING</text>
+  <text x="72" y="134" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15" letter-spacing="3.5" fill="#7c7468">FROM FIRST PRINCIPLES</text>
+  <text x="1128" y="104" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" letter-spacing="2" fill="#9c3b27">LLM systems</text>
+  <text x="1128" y="134" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="2.5" fill="#7c7468">TOKENS · AGENTS · MEMORY</text>
+
+  <!-- Text into tokens: the leading space belongs to the token -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+    <text x="72" y="190" font-size="14" letter-spacing="3" fill="#7c7468">TEXT INTO TOKENS</text>
+    <text x="72" y="238" font-size="20" fill="#26221c">"Hello, world!"</text>
+    <path d="M268,231 L314,231" fill="none" stroke="#26221c" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ai-arrow-ink)" />
+
+    <rect x="334" y="210" width="86" height="40" rx="7" fill="#eef1f5" stroke="#3a6b8a" stroke-width="1.8" />
+    <text x="377" y="237" text-anchor="middle" font-size="18" fill="#345f7a">Hello</text>
+    <rect x="428" y="210" width="34" height="40" rx="7" fill="#eef1f5" stroke="#3a6b8a" stroke-width="1.8" />
+    <text x="445" y="237" text-anchor="middle" font-size="18" fill="#345f7a">,</text>
+    <rect x="470" y="210" width="104" height="40" rx="7" fill="#eef1f5" stroke="#3a6b8a" stroke-width="1.8" />
+    <text x="522" y="237" text-anchor="middle" font-size="18" fill="#345f7a">␣world</text>
+    <rect x="582" y="210" width="34" height="40" rx="7" fill="#eef1f5" stroke="#3a6b8a" stroke-width="1.8" />
+    <text x="599" y="237" text-anchor="middle" font-size="18" fill="#345f7a">!</text>
+
+    <text x="634" y="236" font-size="13" letter-spacing="1" fill="#a99c81">4 tokens</text>
+  </g>
+
+  <!-- Guardrails around the model and what it may call -->
+  <rect x="392" y="282" width="640" height="150" rx="14" fill="#fbfaf6" fill-opacity="0.7" stroke="#d3c8b4" stroke-width="1.6" stroke-dasharray="6 6" />
+  <text x="1012" y="306" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="13" letter-spacing="2.5" fill="#7c7468">GUARDRAILS</text>
+
+  <!-- The loop's connections, drawn first so the boxes sit on top -->
+  <g fill="none" stroke-width="2.4" stroke-linecap="round">
+    <path d="M332,366 L404,366" stroke="#26221c" marker-end="url(#ai-arrow-ink)" />
+    <path d="M672,366 L744,366" stroke="#26221c" marker-end="url(#ai-arrow-ink)" />
+    <!-- The observation goes back into the context -->
+    <path d="M882,414 L882,458 Q882,478 862,478 L282,478 Q262,478 262,458 L262,420" stroke="#9c3b27" marker-end="url(#ai-arrow-accent)" />
+    <!-- Memory is recalled into the context -->
+    <path d="M147,414 L147,452" stroke="#a99c81" stroke-width="2" stroke-dasharray="3 7" />
+  </g>
+
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace">
+    <!-- Context -->
+    <rect x="72" y="318" width="260" height="96" rx="9" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+    <text x="92" y="356" font-size="19" fill="#345f7a">Context</text>
+    <text x="92" y="386" font-size="13" fill="#7c7468">what the model can see</text>
+
+    <!-- Model -->
+    <rect x="412" y="318" width="260" height="96" rx="9" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+    <text x="432" y="356" font-size="19" fill="#26221c">Model</text>
+    <text x="432" y="386" font-size="13" fill="#7c7468">predicts the next token</text>
+
+    <!-- Tool call -->
+    <rect x="752" y="318" width="260" height="96" rx="9" fill="#eef4ef" stroke="#2f7e63" stroke-width="2" />
+    <text x="772" y="356" font-size="19" fill="#2f6b50">Tool call</text>
+    <text x="772" y="386" font-size="13" fill="#7c7468">search, run code, call an API</text>
+
+    <!-- Memory -->
+    <path d="M72,470 v46 a75,14 0 0 0 150,0 v-46" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+    <ellipse cx="147" cy="470" rx="75" ry="14" fill="#eef1f5" stroke="#3a6b8a" stroke-width="2" />
+    <text x="147" y="508" text-anchor="middle" font-size="18" fill="#345f7a">Memory</text>
+
+    <text x="572" y="506" text-anchor="middle" font-size="13" letter-spacing="2.5" fill="#9c3b27">OBSERVE, THEN DECIDE AGAIN</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="72" y1="592" x2="1128" y2="592" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="600" y="624" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" letter-spacing="1.5" fill="#6e675b">tokens, models, agents, memory, and the guardrails around them</text>
+</svg>

@@ -2,7 +2,7 @@
   "title": "AI Engineering, From First Principles",
   "description": "A practical guide to building reliable AI systems: start with the foundations, then learn how agents, tools, memory, evaluation, and production concerns fit together.",
   "status": "private",
-  "cover": "/learn/ai-engineering/cover.webp",
+  "cover": "/learn/ai-engineering/cover.svg",
   "sections": [
     "Introduction",
     "AI Agents",
