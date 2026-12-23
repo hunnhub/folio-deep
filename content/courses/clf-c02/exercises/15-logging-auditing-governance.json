@@ -1,0 +1,409 @@
+{
+  "title": "Practice set: logging, auditing and governance",
+  "description": "Twelve exam-style questions on telling AWS CloudTrail, Amazon CloudWatch and AWS Config apart, on IAM access reports, and on governing many accounts with AWS Organizations, service control policies and AWS Control Tower, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statements 2.2 and 2.3, and its in-scope service list (Management and Governance: AWS CloudTrail, Amazon CloudWatch, AWS Config, AWS Control Tower, AWS Organizations)",
+    "AWS CloudTrail User Guide: What is AWS CloudTrail? (event history of 90 days of management events at no charge, trails delivering to Amazon S3, one free copy of management events): https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+    "AWS CloudTrail User Guide: CloudTrail concepts (management events, data events not logged by default, multi-Region trails, organization trails that member accounts cannot alter): https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html",
+    "AWS CloudTrail User Guide: AWS Management Console sign-in events (root user sign-ins are logged) and Creating CloudWatch alarms for CloudTrail events: examples (trail to CloudWatch Logs, metric filter, alarm, Amazon SNS)",
+    "Amazon CloudWatch User Guide: What is Amazon CloudWatch? and Using Amazon CloudWatch alarms (actions: Amazon SNS notification, Amazon EC2 action, EC2 Auto Scaling action): https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html",
+    "AWS Config Developer Guide: What is AWS Config?, Evaluating resources with AWS Config rules, the restricted-ssh managed rule, Conformance packs, Working with the configuration recorder: https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+    "IAM User Guide: Generate credential reports for your AWS account (https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html) and Refine permissions in AWS using last accessed information (https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.html)",
+    "AWS Organizations User Guide: What is AWS Organizations?, Terminology and concepts, Service control policies (SCPs), Resource control policies (RCPs), Billing and pricing (no additional charge): https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+    "AWS Control Tower User Guide: What is AWS Control Tower?, How controls work, How AWS Control Tower works (https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html), and the AWS Control Tower pricing page (aws.amazon.com/controltower/pricing)"
+  ],
+  "questions": [
+    {
+      "id": "q01-seven-years-of-api-logs",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "Logs for the auditors",
+      "prompt": "A company's auditors require a record of the management API calls made in the company's AWS account, kept for seven years in durable storage. What should the company do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rely on the AWS CloudTrail event history, which every account has from the start.",
+          "feedback": "Event history is on by default, but it shows only the past 90 days of management events. Seven years needs a trail."
+        },
+        {
+          "id": "b",
+          "text": "Create an Amazon CloudWatch dashboard of the account's metrics.",
+          "feedback": "Dashboards chart performance metrics. They don't record API calls, and nothing on them is an audit record."
+        },
+        {
+          "id": "c",
+          "text": "Turn on AWS Config recording for all resource types.",
+          "feedback": "Config records resource configurations and how they change. It is not a record of the API calls themselves, such as sign-ins or who called what."
+        },
+        {
+          "id": "d",
+          "text": "Create an AWS CloudTrail trail that delivers events to an Amazon S3 bucket, and keep the log files for seven years.",
+          "feedback": "Correct. A trail delivers CloudTrail events to an S3 bucket, where they stay for as long as the company keeps them. One copy of management events is delivered at no CloudTrail charge; S3 bills for the storage."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "CloudTrail is the record of API calls. Its event history covers 90 days; a trail that delivers to Amazon S3 keeps events for as long as you need."
+    },
+    {
+      "id": "q02-stop-an-idle-instance",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "An alarm that saves money",
+      "prompt": "A development team often forgets to stop a large Amazon EC2 test instance at the end of the day. The team wants the instance stopped automatically whenever its CPU utilization stays below 5% for three hours. Which solution meets this requirement with the LEAST effort?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An AWS Config rule that marks the instance noncompliant",
+          "feedback": "Config evaluates configuration settings, such as encryption or open ports. Low CPU is a performance metric, and a noncompliant mark doesn't stop anything."
+        },
+        {
+          "id": "b",
+          "text": "An Amazon CloudWatch alarm on the instance's CPU utilization, with an EC2 stop action",
+          "feedback": "Correct. A CloudWatch alarm watches a metric against a threshold over a period of time, and one of the actions it can take is stopping an EC2 instance."
+        },
+        {
+          "id": "c",
+          "text": "An AWS CloudTrail trail that records when the instance was started",
+          "feedback": "CloudTrail records who started the instance and when. It doesn't watch CPU or act when usage is low."
+        },
+        {
+          "id": "d",
+          "text": "A weekly review of the IAM credential report",
+          "feedback": "The credential report lists users' passwords, access keys and MFA. It knows nothing about an instance's CPU, and a weekly review is manual work."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "A number crossing a threshold, with an automatic response, is a CloudWatch alarm. Alarm actions can notify through Amazon SNS, act on an EC2 instance or scale an Auto Scaling group."
+    },
+    {
+      "id": "q03-rules-on-a-past-date",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "The rules on a past date",
+      "prompt": "During an audit, a company must show exactly which inbound rules a particular security group had on 3 March, and every change to that security group since then. Which AWS service provides this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Config",
+          "feedback": "Correct. Config keeps the configuration history of each resource it records, so the security group's rules can be viewed as they were at any point while recording was on, with every change since."
+        },
+        {
+          "id": "b",
+          "text": "Amazon CloudWatch",
+          "feedback": "CloudWatch shows metrics and logs about how resources perform. It doesn't keep a history of a security group's rules."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Inspector",
+          "feedback": "Inspector scans workloads for software vulnerabilities and unintended network exposure. It reports current risks, not the group's configuration on a past date."
+        },
+        {
+          "id": "d",
+          "text": "AWS Trusted Advisor",
+          "feedback": "Trusted Advisor checks the account against best practices as it is now, such as ports open to the world. It keeps no timeline of past configurations."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "What a resource's configuration was on a past date, and how it has changed since, is AWS Config's configuration history."
+    },
+    {
+      "id": "q04-unencrypted-volumes",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "Checking a company rule",
+      "prompt": "A company's security policy states that every Amazon EBS volume must be encrypted. The security team wants all volumes, including new ones, evaluated against this policy continuously, and a list of the volumes that break it. Which AWS service should the team use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS CloudTrail",
+          "feedback": "CloudTrail records the API call that created each volume, but it doesn't evaluate volumes against a policy or list the ones that break it."
+        },
+        {
+          "id": "b",
+          "text": "Amazon CloudWatch",
+          "feedback": "CloudWatch tracks how volumes perform, such as reads and writes. Whether a volume is encrypted is a configuration setting, not a metric."
+        },
+        {
+          "id": "c",
+          "text": "AWS Config",
+          "feedback": "Correct. A Config rule describes the setting the company wants, and Config evaluates each volume as it is created or changed, marking it compliant or noncompliant."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Inspector",
+          "feedback": "Inspector looks for software vulnerabilities and network exposure in EC2 instances, container images and Lambda functions. It doesn't check volume settings against a company policy."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Whether resource settings comply with rules is AWS Config: rules, continuous evaluation, and a compliant or noncompliant result for each resource."
+    },
+    {
+      "id": "q05-an-mfa-audit",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "An MFA audit",
+      "prompt": "An external auditor asks a company for a list of every IAM user in its AWS account, showing whether each user has MFA enabled, when each password was last used and when each access key was last rotated. What is the MOST efficient way to produce this list?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Search the AWS CloudTrail event history for each user's sign-ins.",
+          "feedback": "Event history holds individual events from the past 90 days, not each user's current MFA setting or the age of each key. Building the list by hand would be slow."
+        },
+        {
+          "id": "b",
+          "text": "Download the IAM credential report.",
+          "feedback": "Correct. The credential report is a CSV file with one row per user and columns such as mfa_active, password_last_used and access_key_1_last_rotated. It is made for audits like this."
+        },
+        {
+          "id": "c",
+          "text": "View the IAM last accessed information for each user.",
+          "feedback": "Last accessed information shows which services each identity uses, one identity at a time. It doesn't list MFA status or key rotation dates."
+        },
+        {
+          "id": "d",
+          "text": "Create an Amazon CloudWatch dashboard for IAM.",
+          "feedback": "CloudWatch dashboards chart metrics. The state of users' credentials is not performance data."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The state of every user's credentials (passwords, access keys and MFA devices) in one file is the IAM credential report."
+    },
+    {
+      "id": "q06-eu-regions-only",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "Keeping resources in the EU",
+      "prompt": "A company uses AWS Organizations for 20 accounts. A new regulation requires that no one in any member account, including the account administrators, can create resources outside the EU Regions. Which solution meets this requirement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An AWS Config rule in each account that flags resources created outside the EU",
+          "feedback": "Config detects a noncompliant resource after it exists. The requirement is that no one can create it in the first place."
+        },
+        {
+          "id": "b",
+          "text": "An IAM policy in each account that denies actions outside the EU",
+          "feedback": "Account administrators can edit or detach IAM policies in their own accounts, so this doesn't bind the administrators."
+        },
+        {
+          "id": "c",
+          "text": "An AWS CloudTrail trail that records every resource created outside the EU",
+          "feedback": "CloudTrail records what happened. It doesn't stop anything from happening."
+        },
+        {
+          "id": "d",
+          "text": "A service control policy, attached to the organization root, that denies requests to Regions outside the EU",
+          "feedback": "Correct. An SCP sets the maximum permissions for every IAM user and role in the member accounts, administrators and member root users included, and nobody inside a member account can remove it."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Preventing an action across member accounts, even for their administrators, is a service control policy. Config and CloudTrail detect and record; they don't prevent."
+    },
+    {
+      "id": "q07-what-an-scp-grants",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "What an SCP gives",
+      "prompt": "An administrator attaches a service control policy that allows all Amazon S3 actions to an OU in AWS Organizations. A new IAM user is then created in an account in that OU, with no IAM policies attached. What can the new user do in Amazon S3?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Every Amazon S3 action, because the SCP allows it",
+          "feedback": "This is the trap. An SCP never grants permissions; it only sets the ceiling for what IAM policies can grant."
+        },
+        {
+          "id": "b",
+          "text": "Only read objects, because new users get read access by default",
+          "feedback": "New IAM users get no permissions by default, read access included."
+        },
+        {
+          "id": "c",
+          "text": "Nothing, because no IAM policy grants the user any permission",
+          "feedback": "Correct. The user's effective permissions are the overlap of what the SCPs allow and what IAM policies grant. With no IAM policy, the overlap is empty."
+        },
+        {
+          "id": "d",
+          "text": "Every Amazon S3 action, but only after the root user approves each request",
+          "feedback": "There is no approval step. Permissions come from policies, and this user has none that grant anything."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "An SCP sets the maximum permissions and grants nothing. A user needs an IAM policy that allows the action, and every SCP above the account must allow it too."
+    },
+    {
+      "id": "q08-accounts-from-a-template",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "Accounts from a template",
+      "prompt": "A company creates several new AWS accounts every month. Each new account must start with the company's approved configuration, central logging and governance controls already in place, inside a multi-account environment that follows AWS best practices. Which AWS service is designed for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Control Tower",
+          "feedback": "Correct. Control Tower's Account Factory provisions new accounts from a configurable template with pre-approved settings, and the landing zone's logging and controls apply to each new account."
+        },
+        {
+          "id": "b",
+          "text": "AWS CloudFormation",
+          "feedback": "CloudFormation creates resources from templates. On its own it doesn't provide a governed multi-account environment with accounts, logging and controls set up for you."
+        },
+        {
+          "id": "c",
+          "text": "AWS IAM Identity Center",
+          "feedback": "Identity Center gives people single sign-on to many accounts. It doesn't create accounts or apply governance controls to them."
+        },
+        {
+          "id": "d",
+          "text": "Amazon CloudWatch",
+          "feedback": "CloudWatch monitors performance and raises alarms. It doesn't create or govern accounts."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "New accounts created from a pre-approved template inside a governed, best-practice landing zone point to AWS Control Tower and its Account Factory."
+    },
+    {
+      "id": "q09-errors-and-api-activity",
+      "type": "multi-choice",
+      "skill": "Task 2.2",
+      "title": "Two requirements, two services",
+      "prompt": "A company runs a web application behind an Application Load Balancer. It wants to be alerted when the load balancer returns more than 100 server errors in a minute. It also needs the API activity of a former employee's IAM user during that employee's last month. Which AWS services meet these requirements? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Config",
+          "feedback": "Config records resource configurations and their compliance. It neither counts server errors nor lists the API calls a user made."
+        },
+        {
+          "id": "b",
+          "text": "Amazon CloudWatch",
+          "feedback": "Correct. Load balancers send metrics, such as counts of server errors, to CloudWatch, and an alarm notifies the team when a threshold is crossed."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Inspector",
+          "feedback": "Inspector scans workloads for software vulnerabilities. It neither alerts on error counts nor records API calls."
+        },
+        {
+          "id": "d",
+          "text": "The IAM credential report",
+          "feedback": "The credential report shows when the user's password and access keys were last used, not each API call the user made."
+        },
+        {
+          "id": "e",
+          "text": "AWS CloudTrail",
+          "feedback": "Correct. CloudTrail records API activity with the identity that made each call. A month of management events is within event history's 90 days, and a trail keeps them longer."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "e"
+      ],
+      "explanation": "A metric crossing a threshold is CloudWatch; a record of who called which API is CloudTrail. Many questions pair the two."
+    },
+    {
+      "id": "q10-root-sign-in-alert",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "An alert on root",
+      "prompt": "As part of protecting its root user, a company wants its security team to receive an email within minutes whenever anyone signs in to the AWS Management Console as the root user. Which solution meets this requirement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Generate the IAM credential report every day and check when the root password was last used.",
+          "feedback": "The report does show when the root password was last used, but a daily manual check is not an email within minutes."
+        },
+        {
+          "id": "b",
+          "text": "Turn on an AWS Config rule that checks whether the root user has MFA enabled.",
+          "feedback": "That rule checks a setting. A sign-in is an event, and a compliant MFA setting says nothing about who just signed in."
+        },
+        {
+          "id": "c",
+          "text": "Send AWS CloudTrail events to Amazon CloudWatch Logs, add a metric filter for root sign-ins, and create a CloudWatch alarm that notifies through Amazon SNS.",
+          "feedback": "Correct. CloudTrail logs every console sign-in, the root user's included. The metric filter counts root sign-ins, and the alarm emails the team as soon as the count reaches 1."
+        },
+        {
+          "id": "d",
+          "text": "Attach an IAM policy to the root user that sends an email at each sign-in.",
+          "feedback": "IAM policies allow or deny actions; they send no email. And no IAM policy in the account can be applied to the root user."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "CloudTrail records the sign-in, a CloudWatch metric filter and alarm turn it into an alert, and Amazon SNS sends the email. This is the root sign-in alert that AWS recommends as part of protecting the root user."
+    },
+    {
+      "id": "q11-one-log-for-every-account",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "One log for every account",
+      "prompt": "A company has 15 AWS accounts in AWS Organizations. It wants the API activity of every account delivered to one Amazon S3 bucket, and administrators in the member accounts must not be able to turn this logging off. What should the company do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask each account's administrator to create a trail that sends events to the central bucket.",
+          "feedback": "Each trail would belong to its own account, so that account's administrators could stop or delete it."
+        },
+        {
+          "id": "b",
+          "text": "Create an organization trail in AWS CloudTrail from the management account.",
+          "feedback": "Correct. An organization trail delivers events from the management account and every member account to the same S3 bucket, and users in member accounts cannot delete it, turn its logging off or change it."
+        },
+        {
+          "id": "c",
+          "text": "Set up an AWS Config aggregator in a central account.",
+          "feedback": "An aggregator gathers configuration and compliance data from many accounts. It doesn't deliver logs of API activity."
+        },
+        {
+          "id": "d",
+          "text": "Create a cross-account Amazon CloudWatch dashboard.",
+          "feedback": "A dashboard displays metrics and logs from several accounts. It isn't a protected record of every account's API calls."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Logging every account's API calls to one place that member accounts can't alter is a CloudTrail organization trail."
+    },
+    {
+      "id": "q12-unused-credentials-and-permissions",
+      "type": "multi-choice",
+      "skill": "Task 2.2",
+      "title": "Cleaning up access",
+      "prompt": "A company is applying the principle of least privilege to an AWS account it has used for years. The security team wants to find IAM users' passwords and access keys that have not been used recently, and permissions that identities have but never use. Which features should the team use? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The IAM credential report",
+          "feedback": "Correct. It lists every user's credentials with when each password and access key was last used, so stale credentials stand out."
+        },
+        {
+          "id": "b",
+          "text": "Amazon CloudWatch alarms",
+          "feedback": "Alarms watch metrics such as CPU utilization. They don't review credentials or permissions."
+        },
+        {
+          "id": "c",
+          "text": "AWS Config conformance packs",
+          "feedback": "Conformance packs evaluate resource configurations against sets of rules. They don't show which permissions an identity uses."
+        },
+        {
+          "id": "d",
+          "text": "IAM last accessed information",
+          "feedback": "Correct. It shows which services each user, group, role or policy allows and when each was last used, so unused permissions can be removed."
+        },
+        {
+          "id": "e",
+          "text": "Amazon GuardDuty",
+          "feedback": "GuardDuty detects threats, such as stolen credentials being used. Credentials and permissions that sit unused are not threats it reports."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "d"
+      ],
+      "explanation": "IAM's access reports support least privilege: the credential report finds unused credentials, and last accessed information finds unused permissions."
+    }
+  ]
+}
