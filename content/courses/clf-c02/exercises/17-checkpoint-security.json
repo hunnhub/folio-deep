@@ -1,0 +1,671 @@
+{
+  "title": "Checkpoint: Security",
+  "description": "Twenty new exam-style questions across all four Domain 2 task statements, sat in one go at the real exam's pace. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 28,
+  "timeLimitMinutes": 28,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, Content Domain 2 (30% of scored content): task statements 2.1 (the AWS shared responsibility model), 2.2 (AWS Cloud security, governance, and compliance concepts), 2.3 (AWS access management capabilities) and 2.4 (components and resources for security): https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain2.html",
+    "CLF-C02 exam guide v1.3, in-scope services list: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "AWS Shared Responsibility Model: security of and in the cloud, the host operating system and virtualization layer, inherited and shared controls (patch management): https://aws.amazon.com/compliance/shared-responsibility-model/",
+    "Amazon EC2 User Guide, Security in Amazon EC2; Amazon RDS User Guide, comparison of responsibilities with Amazon EC2 (AWS patches the operating system and database software); AWS Lambda Developer Guide, shared responsibility model for Lambda runtime management: https://docs.aws.amazon.com/lambda/latest/dg/runtime-management-shared.html",
+    "Amazon RDS User Guide, Using SSL/TLS to encrypt a connection to a DB instance: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html, and Encrypting Amazon RDS resources (storage, backups and snapshots)",
+    "AWS KMS Developer Guide, What is AWS KMS (HSMs operated by AWS, customer managed keys); AWS CloudHSM User Guide, What is AWS CloudHSM (single-tenant HSMs in your VPC, HSM users managed outside IAM): https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html",
+    "AWS Certificate Manager User Guide: integrated services and managed renewal of ACM-issued certificates: https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html",
+    "AWS CloudTrail User Guide: Logging data events (S3 object-level operations such as GetObject, recorded in trails when added): https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html",
+    "Amazon Inspector User Guide: scanning Amazon EC2 instances and AWS Lambda functions for software vulnerabilities, and rescanning when new CVEs are published: https://docs.aws.amazon.com/inspector/latest/user/scanning-lambda.html; Amazon GuardDuty User Guide, foundational data sources and threat intelligence; Amazon Detective User Guide, What is Amazon Detective; AWS Security Hub User Guide",
+    "IAM User Guide: Refine permissions in AWS using last accessed information, including viewing last accessed information for AWS Organizations roots, OUs and accounts from the management account: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.html; Generate credential reports for your AWS account",
+    "AWS Organizations User Guide, Service control policies; AWS Control Tower User Guide, Account Factory",
+    "AWS Artifact User Guide, What is AWS Artifact; AWS Services in Scope by Compliance Program; AWS compliance pages for PCI DSS and IRAP (IRAP reports available in AWS Artifact): https://aws.amazon.com/compliance/irap/",
+    "IAM User Guide, AWS account root user: Tasks that require root user credentials (changing the root email address of a standalone account, editing or deleting an S3 bucket policy that denies all principals) and Root user best practices: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
+    "IAM User Guide: Use an IAM role to grant permissions to applications running on Amazon EC2 instances; Security best practices in IAM (temporary credentials, least privilege); Managed policies and inline policies",
+    "AWS Secrets Manager User Guide, What is AWS Secrets Manager and Rotate secrets; AWS Systems Manager User Guide, Parameter Store (SecureString, standard parameters at no additional charge, no rotation)",
+    "AWS IAM Identity Center User Guide, What is IAM Identity Center (external identity providers such as Microsoft Entra ID); Amazon Cognito Developer Guide, What is Amazon Cognito (social sign-in with Apple and Google); AWS Directory Service Administration Guide",
+    "AWS Firewall Manager Developer Guide (WAF policies applied across an organization, including new accounts and resources); AWS WAF Developer Guide, AWS Marketplace managed rule groups: https://docs.aws.amazon.com/waf/latest/developerguide/marketplace-managed-rule-groups.html; AWS Shield Advanced overview",
+    "AWS Cloud Security site and AWS Security Bulletins: https://aws.amazon.com/security/security-bulletins/; AWS Security Blog; AWS Knowledge Center on AWS re:Post; AWS Trust and Safety abuse reporting",
+    "AWS Support User Guide, AWS Trusted Advisor check reference: security checks (Amazon EBS Public Snapshots, Amazon RDS Public Snapshots, Amazon S3 Bucket Permissions) available with Basic Support"
+  ],
+  "questions": [
+    {
+      "id": "q01-who-patches-what",
+      "type": "multi-choice",
+      "skill": "Task 2.1",
+      "title": "One flaw, three services",
+      "prompt": "A ticketing company runs its website on Amazon EC2 instances, its booking database on Amazon RDS for PostgreSQL, and a function that emails tickets on AWS Lambda. A serious security flaw is announced in a widely used operating system component, and patched versions are released. Under the AWS shared responsibility model, which tasks are AWS's responsibility? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Patching the operating system of the EC2 instances",
+          "feedback": "On EC2 the guest operating system is the company's, including its updates and security patches. AWS may have supplied the image, but the company holds the login, so the patching is the company's."
+        },
+        {
+          "id": "b",
+          "text": "Updating the open-source libraries that the company packaged with its Lambda function code",
+          "feedback": "The function's code and every library packaged with it belong to the company. Lambda takes care of what runs under the code, not what the company ships inside it."
+        },
+        {
+          "id": "c",
+          "text": "Patching the operating system that runs under the RDS DB instance",
+          "feedback": "Correct. Amazon RDS gives the company no login to the server underneath. AWS installs and patches its operating system, along with the database engine."
+        },
+        {
+          "id": "d",
+          "text": "Choosing which addresses the RDS DB instance's security group allows to connect",
+          "feedback": "Network access to the database is the company's configuration on every service. A managed database moves the patching to AWS, never the decision about who can connect."
+        },
+        {
+          "id": "e",
+          "text": "Applying security updates to the operating system and language runtime that run the Lambda function",
+          "feedback": "Correct. Lambda manages the servers, their operating system and the runtime, and with the default settings it applies runtime security updates itself."
+        }
+      ],
+      "correctOptionIds": ["c", "e"],
+      "explanation": "Whoever can log in to an operating system patches it. On EC2 that is the company; on RDS and Lambda nobody gives the company that login, so AWS patches the operating system, and on Lambda the runtime too. Code, libraries and access settings stay with the company on every service."
+    },
+    {
+      "id": "q02-patching-as-shared-control",
+      "type": "single-choice",
+      "skill": "Task 2.1",
+      "title": "One row of the controls matrix",
+      "prompt": "A company runs its applications on Amazon EC2 and is filling in a controls matrix for its auditors, using the control categories of the AWS shared responsibility model. Which entry for patch management is accurate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Inherited: AWS patches the infrastructure and every operating system that runs on it, so the company has nothing to do.",
+          "feedback": "AWS's example of an inherited control is physical and environmental controls. The guest operating systems on EC2 are the company's to patch, so patch management cannot be inherited whole."
+        },
+        {
+          "id": "b",
+          "text": "Customer-specific: the company patches everything, including the host servers its instances run on.",
+          "feedback": "The company cannot reach the host servers, let alone patch them. Patching the infrastructure is AWS's half of the control."
+        },
+        {
+          "id": "c",
+          "text": "Shared: AWS and the company patch the guest operating systems together, so either side can apply a missing patch.",
+          "feedback": "Shared never means one task done jointly. AWS does not touch the guest operating system on EC2, and the company never patches AWS's infrastructure: each half belongs to one side."
+        },
+        {
+          "id": "d",
+          "text": "Shared: AWS patches flaws within its infrastructure, and the company patches its guest operating systems and applications.",
+          "feedback": "Correct. This is how AWS describes patch management: the same kind of work, done by each side in its own layer."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Patch management, configuration management, and awareness and training are shared controls: each side does the same kind of work on its own part. Physical and environmental controls are inherited from AWS, and zone security is customer-specific."
+    },
+    {
+      "id": "q03-isolating-instances",
+      "type": "single-choice",
+      "skill": "Task 2.1",
+      "title": "Neighbors on the same hardware",
+      "prompt": "A hospital is moving its patient portal to Amazon EC2. Its risk committee worries that instances belonging to other AWS customers may run on the same physical servers as the hospital's. Under the AWS shared responsibility model, which task is AWS's responsibility?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Writing security group rules so that only the hospital's own systems can reach its instances",
+          "feedback": "AWS provides security groups, but the rules in them are the hospital's configuration. Deciding what may reach the instances is security in the cloud."
+        },
+        {
+          "id": "b",
+          "text": "Maintaining the virtualization layer that separates customers on a shared server",
+          "feedback": "Correct. AWS manages everything from the host operating system and virtualization layer down to the facilities, and that layer is what isolates one customer's instances from another's."
+        },
+        {
+          "id": "c",
+          "text": "Encrypting the EBS volumes that hold the portal's data",
+          "feedback": "Encryption is a choice about the hospital's data. AWS offers AWS KMS and encryption settings, but deciding to turn them on stays with the hospital."
+        },
+        {
+          "id": "d",
+          "text": "Deciding which IAM users may stop or terminate the portal's instances",
+          "feedback": "Permissions are always the customer's decision, set in IAM, on every service."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The host operating system and the virtualization layer sit on AWS's side of the line, under the guest operating system. Firewall rules, encryption choices and permissions sit on the customer's side, whichever service runs the workload."
+    },
+    {
+      "id": "q04-what-never-moves",
+      "type": "single-choice",
+      "skill": "Task 2.1",
+      "title": "Nothing left to secure?",
+      "prompt": "A company is moving its workloads from Amazon EC2 to AWS Lambda and Amazon RDS. Its CTO tells the board that once the move is done, AWS will be responsible for all of the company's security. Which responsibility will the company still have on EC2, Lambda and RDS alike?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Patching the operating system that its code or its database runs on",
+          "feedback": "That moves to AWS on Lambda and RDS. Only on EC2 is the operating system the company's to patch."
+        },
+        {
+          "id": "b",
+          "text": "Patching the database engine",
+          "feedback": "On RDS, AWS patches the engine. The company patches a database engine only when it installs one itself, on EC2."
+        },
+        {
+          "id": "c",
+          "text": "Deciding who can access its data, with IAM permissions, and protecting the data itself",
+          "feedback": "Correct. Data and access are security in the cloud on every service. A managed or serverless service moves machinery to AWS, never the decision about who gets in."
+        },
+        {
+          "id": "d",
+          "text": "Securing the physical servers and the network inside AWS data centers",
+          "feedback": "Physical security is AWS's on every service, before and after the move. It was never the company's."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "The middle of the stack moves with the service: the operating system, the engine and the runtime pass to AWS on RDS and Lambda. The top and the bottom never move: the company's data and access are always its own, and the facilities and hardware are always AWS's."
+    },
+    {
+      "id": "q05-encrypt-app-to-database",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "Encrypted on disk, readable on the wire",
+      "prompt": "An audit of a company's order system finds that its Amazon RDS database, with its backups and snapshots, is encrypted with an AWS KMS key. It also finds that the application on Amazon EC2 sends queries to the database and receives customer records over unencrypted connections. Which action closes the gap the audit found?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Re-create the database encrypted with a customer managed KMS key",
+          "feedback": "That changes the key that protects data at rest, which is already encrypted. The connections between the application and the database would still carry readable data."
+        },
+        {
+          "id": "b",
+          "text": "Move the company's encryption keys into AWS CloudHSM",
+          "feedback": "CloudHSM changes where keys are held. It encrypts no traffic by itself, and the gap is the network, not the keys."
+        },
+        {
+          "id": "c",
+          "text": "Store the database password in AWS Secrets Manager",
+          "feedback": "A good practice for the password, but the queries and the customer records would still travel unencrypted."
+        },
+        {
+          "id": "d",
+          "text": "Connect the application to the database over SSL/TLS",
+          "feedback": "Correct. TLS encrypts data in transit between the application and the database. Encryption at rest protects data only where it is stored."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "At rest and in transit need separate protection. The audit found data at rest already encrypted and data in transit exposed, so the fix is TLS on the connections, not another change to storage encryption or keys."
+    },
+    {
+      "id": "q06-dedicated-keys-and-certificates",
+      "type": "multi-choice",
+      "skill": "Task 2.2",
+      "title": "Card keys and a merchant portal",
+      "prompt": "A card payment processor is moving to AWS. The card networks' rules require the keys that protect card data to be generated and stored in hardware security modules (HSMs) that no other AWS customer uses, with the HSM users created and managed by the processor's own security team. Its public merchant portal also needs TLS certificates that are renewed automatically. Which AWS services meet these requirements? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS CloudHSM",
+          "feedback": "Correct. CloudHSM provides single-tenant HSMs in the processor's own VPC, and the processor's team creates the HSM users and the keys itself, outside IAM."
+        },
+        {
+          "id": "b",
+          "text": "AWS Key Management Service (AWS KMS) with customer managed keys",
+          "feedback": "Tempting, because the processor would control the key policies. But KMS runs on HSMs that AWS operates for all its customers, and the rules require a device no other customer uses."
+        },
+        {
+          "id": "c",
+          "text": "AWS Secrets Manager",
+          "feedback": "Secrets Manager stores and rotates secrets such as passwords and API keys. It neither provides dedicated HSMs nor issues certificates."
+        },
+        {
+          "id": "d",
+          "text": "AWS Certificate Manager (ACM)",
+          "feedback": "Correct. ACM issues public TLS certificates, puts them in place on services such as Elastic Load Balancing and Amazon CloudFront, and renews the certificates it issued automatically."
+        },
+        {
+          "id": "e",
+          "text": "AWS Shield Advanced",
+          "feedback": "Shield Advanced protects against DDoS attacks. It encrypts nothing and holds no keys or certificates."
+        }
+      ],
+      "correctOptionIds": ["a", "d"],
+      "explanation": "Single-tenant HSMs that the customer administers point to CloudHSM; every other key requirement points to KMS. TLS certificates that renew themselves point to ACM."
+    },
+    {
+      "id": "q07-who-downloaded-the-file",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "Who opened the file",
+      "prompt": "A law firm keeps confidential case files in an Amazon S3 bucket, and its administrators have recorded every request to the bucket's objects since the bucket was created. A client's file has now leaked, and the firm must find out which IAM identities downloaded that object last week, and when. Which AWS service can provide this record?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Macie",
+          "feedback": "Macie finds sensitive data in S3 objects and flags risky bucket settings. It can tell the firm the file is sensitive, not who downloaded it."
+        },
+        {
+          "id": "b",
+          "text": "AWS Config",
+          "feedback": "Config records how the bucket is configured over time. Downloading an object changes no configuration, so it leaves nothing in Config."
+        },
+        {
+          "id": "c",
+          "text": "AWS CloudTrail data events",
+          "feedback": "Correct. Each download is a GetObject call, which is a data event. A trail that records data events for the bucket logs the identity, the time and the source IP address of every one."
+        },
+        {
+          "id": "d",
+          "text": "Amazon CloudWatch metrics for the bucket",
+          "feedback": "CloudWatch can count the requests to the bucket, which shows how busy it is. A count does not say which identity made each request."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Who did what, and when, is CloudTrail, including reads of the data itself once data events are recorded. Config shows configuration, CloudWatch shows numbers, and Macie shows what is sensitive."
+    },
+    {
+      "id": "q08-scan-functions-for-a-cve",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "A flaw in a popular library",
+      "prompt": "A critical vulnerability with a published CVE is found in a popular open-source logging library. A company runs 300 AWS Lambda functions and 50 Amazon EC2 instances, and it must find out which of them include the vulnerable library, without building or running scanning tools of its own. Which AWS service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon GuardDuty",
+          "feedback": "GuardDuty watches activity, such as API calls, network traffic and DNS lookups, for signs of an attack. It does not inventory the software inside functions or on instances."
+        },
+        {
+          "id": "b",
+          "text": "AWS Security Hub",
+          "feedback": "Tempting, because Security Hub would show the results in one place. But it collects the findings other services raise; it does not scan software for vulnerabilities itself."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Detective",
+          "feedback": "Detective investigates the root cause of a finding that already exists. Nothing has happened yet: the task is to find weak software before anyone exploits it."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Inspector",
+          "feedback": "Correct. Inspector discovers EC2 instances and Lambda functions by itself and scans them for software vulnerabilities, rescanning when a new CVE is published."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Weak software on workloads is Inspector. GuardDuty watches behavior, Detective investigates findings, and Security Hub gathers everyone's findings into one view."
+    },
+    {
+      "id": "q09-payments-and-government",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "Card payments and a government client",
+      "prompt": "An Australian fintech company processes card payments on AWS and has just won a contract with an Australian government agency. Its CTO asks which compliance programs apply and where the company can get AWS's evidence for them. Which answer is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "PCI DSS for the card payments and IRAP for the government agency, with AWS's reports for both downloaded from AWS Artifact",
+          "feedback": "Correct. Card payments bring PCI DSS anywhere in the world, and IRAP is the Australian government's program. AWS Artifact provides AWS's reports for both, as evidence for AWS's half."
+        },
+        {
+          "id": "b",
+          "text": "HIPAA for the card payments and FedRAMP for the government agency, with AWS's evidence taken from AWS Trusted Advisor",
+          "feedback": "HIPAA protects US health information and FedRAMP is for US federal agencies, so neither fits. Trusted Advisor checks account settings; it holds no audit reports."
+        },
+        {
+          "id": "c",
+          "text": "ISO 27001 only, because AWS's certification covers every customer's application and no other evidence is needed",
+          "feedback": "AWS's certifications cover AWS's infrastructure and services, not the company's application. The industry and the country each bring a program of their own, and the company's half needs its own evidence."
+        },
+        {
+          "id": "d",
+          "text": "PCI DSS and IRAP, with AWS's reports requested by opening a case with AWS Support",
+          "feedback": "The programs are right, but AWS's audit reports are self-service: AWS Artifact provides them on demand in the console, with no case to open."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Compliance needs come from the industry (card payments bring PCI DSS) and from the place (Australian government work brings IRAP). AWS's reports for both are in AWS Artifact, and the company still checks that each service it uses is in scope for each program."
+    },
+    {
+      "id": "q10-before-tightening-an-scp",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "Before lowering the ceiling",
+      "prompt": "A company uses AWS Organizations. It plans to attach a service control policy to its Research OU that denies every AWS service the OU's accounts have not used in the past year, and it must not block any service that a workload still uses. What should the company review first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The IAM credential report from each account in the OU",
+          "feedback": "The credential report lists IAM users and the state of their passwords, access keys and MFA. It says nothing about which services the accounts use."
+        },
+        {
+          "id": "b",
+          "text": "IAM last accessed information for the Research OU",
+          "feedback": "Correct. Last accessed information for an OU or account shows which services its accounts have used and when, which is the evidence a safe SCP is built on."
+        },
+        {
+          "id": "c",
+          "text": "AWS Control Tower's Account Factory",
+          "feedback": "Account Factory creates new accounts from a preconfigured template. It does not report which services existing accounts use."
+        },
+        {
+          "id": "d",
+          "text": "Amazon CloudWatch dashboards for the OU's accounts",
+          "feedback": "Dashboards chart metrics about resources and applications. They do not show which AWS services the accounts' identities call."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Unused permissions are found with IAM last accessed information, for one identity or, from the management account, for a whole OU or account. The credential report answers a different question: the state of each user's credentials."
+    },
+    {
+      "id": "q11-role-not-stored-keys",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "Rotated keys or no keys",
+      "prompt": "An application on Amazon EC2 instances reads and writes items in an Amazon DynamoDB table. A developer proposes creating an IAM user for the application and storing its access keys in AWS Secrets Manager, rotated every 30 days. What is the MOST secure way to give the application access to the table?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Attach an IAM role to the instances with a policy that allows only the needed actions on that table",
+          "feedback": "Correct. The application receives temporary credentials that AWS renews automatically, so there are no long-term keys to store, rotate or leak, and the policy allows only what the application needs."
+        },
+        {
+          "id": "b",
+          "text": "Follow the proposal, because Secrets Manager encrypts the keys and rotates them",
+          "feedback": "Better than keys in code, but the application still runs on the long-term access keys of an IAM user, which something must store, fetch and rotate. A role removes the keys altogether."
+        },
+        {
+          "id": "c",
+          "text": "Store the access keys in AWS Systems Manager Parameter Store as a SecureString",
+          "feedback": "The keys would be encrypted, but they are still long-term credentials, and Parameter Store cannot rotate them."
+        },
+        {
+          "id": "d",
+          "text": "Use the root user's access keys, stored in Secrets Manager, so that the application is never denied",
+          "feedback": "Root access keys have complete access to the account, and AWS recommends that the root user has no access keys at all."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "For code running on AWS, the most secure credential is one that is never stored: an IAM role gives temporary credentials. Storing and rotating long-term keys, however carefully, is second best."
+    },
+    {
+      "id": "q12-support-team-permissions",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "Six engineers, two instances",
+      "prompt": "Six support engineers each need to read one application's log group in Amazon CloudWatch Logs and reboot two specific Amazon EC2 instances, and nothing else. Engineers join and leave the team every few months. Which approach follows the principle of least privilege with the LEAST effort to manage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Attach the AWS managed PowerUserAccess policy to a SupportEngineers group and add each engineer's IAM user to it",
+          "feedback": "The group makes joiners and leavers easy, but PowerUserAccess allows almost every action on almost every service, far more than reading one log group and rebooting two instances."
+        },
+        {
+          "id": "b",
+          "text": "Attach an inline policy that allows only those actions to each engineer's IAM user",
+          "feedback": "The permissions are right, but six copies mean six edits for every change, and each new engineer needs another copy."
+        },
+        {
+          "id": "c",
+          "text": "Create one IAM user with a policy that allows only those actions, and share its credentials among the engineers",
+          "feedback": "The permissions are narrow, but a shared login hides who did what, and every engineer who leaves keeps the password."
+        },
+        {
+          "id": "d",
+          "text": "Attach a customer managed policy with only those permissions to a group, and add each engineer's IAM user",
+          "feedback": "Correct. A custom policy grants exactly what the job needs, and the group means a joiner is added and a leaver removed in one step."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Least privilege comes from the policy: a custom policy with only the needed actions on the needed resources. Easy management comes from the group. Each person still gets an identity of their own."
+    },
+    {
+      "id": "q13-bucket-policy-locks-everyone-out",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "A bucket nobody can open",
+      "prompt": "In a company's standalone AWS account, an administrator saved an Amazon S3 bucket policy that denies all actions to all principals. Now no one, including the administrators who have AdministratorAccess, can read the bucket or change its policy. How can the company fix the bucket policy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Have an administrator attach another IAM policy that allows all S3 actions",
+          "feedback": "An explicit Deny beats any number of Allows, so a new Allow changes nothing for any IAM identity."
+        },
+        {
+          "id": "b",
+          "text": "Open a case with AWS Support and ask AWS to delete the bucket policy",
+          "feedback": "Bucket policies are the customer's configuration. AWS does not edit them for you, and the account already has an identity that can."
+        },
+        {
+          "id": "c",
+          "text": "Sign in as the root user and edit or delete the bucket policy",
+          "feedback": "Correct. Editing or deleting an S3 bucket policy that denies all principals is on AWS's list of tasks that require the root user."
+        },
+        {
+          "id": "d",
+          "text": "Wait 24 hours, after which S3 removes bucket policies that deny every principal",
+          "feedback": "S3 never removes a policy by itself. The policy stays in force until someone allowed to change it does so."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "When every IAM identity is locked out, the root user is the way back in: restoring a locked-out administrator and fixing a bucket policy that denies everyone are both root-only tasks."
+    },
+    {
+      "id": "q14-root-email-of-a-leaver",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "A founder's personal mailbox",
+      "prompt": "A company's standalone AWS account was opened with a co-founder's personal email address, which is still the root user's sign-in. The co-founder leaves the company next week. Following AWS best practices, what should the company do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sign in as the root user and change its email address to one the company controls",
+          "feedback": "Correct. Changing the root user's email address is a root-only task in a standalone account, and AWS recommends an address the business controls, so the account never depends on one person."
+        },
+        {
+          "id": "b",
+          "text": "Ask an IAM administrator to change the root user's email address in the IAM console",
+          "feedback": "In a standalone account, only the root user can change its own email address, password or access keys. No IAM permission covers it."
+        },
+        {
+          "id": "c",
+          "text": "Leave the root user as it is and create an IAM administrator for the co-founder's replacement",
+          "feedback": "Daily work does belong with an administrative identity, but the root user would still sign in with the leaver's address, and any root password reset would go to the leaver's personal mailbox."
+        },
+        {
+          "id": "d",
+          "text": "Delete the root user, so that the leaver's email address can no longer sign in",
+          "feedback": "The root user comes with a standalone account and cannot be deleted. The fix is to change its credentials and protect them."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The root user's email address and password are its own credentials, changed only by signing in as the root user in a standalone account. Protecting it means a business mailbox, a strong unshared password, MFA, no access keys, and an administrative identity for everyday work."
+    },
+    {
+      "id": "q15-workforce-and-customers",
+      "type": "multi-choice",
+      "skill": "Task 2.3",
+      "title": "Staff on Entra ID, customers on Apple",
+      "prompt": "A company has two sign-in needs. Its 900 employees, already managed in Microsoft Entra ID, must sign in once and reach the 8 AWS accounts they are assigned. The customers of its new mobile app must be able to create accounts and sign in with their Apple or Google identities. Which AWS services meet these needs? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS IAM Identity Center, with Entra ID as its identity source",
+          "feedback": "Correct. Identity Center federates with Entra ID, so employees sign in once with the identities they already have and open each assigned account with temporary credentials."
+        },
+        {
+          "id": "b",
+          "text": "An IAM user for every employee in each of the 8 accounts",
+          "feedback": "That creates thousands of new long-term identities and ignores the Entra ID logins the employees already have."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Cognito",
+          "feedback": "Correct. Cognito adds sign-up and sign-in to web and mobile apps for their customers, including sign-in with social identity providers such as Apple and Google."
+        },
+        {
+          "id": "d",
+          "text": "AWS Directory Service",
+          "feedback": "Directory Service runs or connects Microsoft Active Directory. The employees are in Entra ID, and the app's customers need sign-in for an app, not a corporate directory."
+        },
+        {
+          "id": "e",
+          "text": "Cross-account IAM roles for the app's customers",
+          "feedback": "Cross-account roles let people from one AWS account work in another. The app's customers should never get access to the company's AWS accounts."
+        }
+      ],
+      "correctOptionIds": ["a", "c"],
+      "explanation": "Employees signing in to AWS accounts is IAM Identity Center, federated with the identity provider they already use. Customers signing in to your app is Amazon Cognito."
+    },
+    {
+      "id": "q16-password-and-settings",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "One password, forty settings",
+      "prompt": "An application needs 40 configuration values, such as endpoint URLs and feature settings, and one database password. The security team requires the password to rotate automatically every 30 days. The configuration values are not secret, and the finance team wants them stored at no additional cost. Which approach meets all of these requirements?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Store all 41 values in AWS Secrets Manager",
+          "feedback": "The password would rotate, but Secrets Manager is billed per secret per month, so the 40 configuration values would add the cost the finance team wants to avoid."
+        },
+        {
+          "id": "b",
+          "text": "Store the password in AWS Secrets Manager and the values in Systems Manager Parameter Store",
+          "feedback": "Correct. Secrets Manager rotates the password automatically, and Parameter Store keeps the configuration values as standard parameters at no additional charge."
+        },
+        {
+          "id": "c",
+          "text": "Store all 41 values in AWS Systems Manager Parameter Store, with the password as a SecureString",
+          "feedback": "Parameter Store keeps the settings at no extra cost and can encrypt the password, but it has no automatic rotation."
+        },
+        {
+          "id": "d",
+          "text": "Store the password in AWS KMS and the configuration values in AWS Systems Manager Parameter Store",
+          "feedback": "KMS creates and controls encryption keys. It does not store a database password or rotate it."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Each requirement points to one service: automatic rotation of a credential is Secrets Manager, and configuration values at no extra cost are Parameter Store. Using both side by side is normal."
+    },
+    {
+      "id": "q17-rules-everywhere-and-threat-alerts",
+      "type": "multi-choice",
+      "skill": "Task 2.4",
+      "title": "Fifteen accounts, two requirements",
+      "prompt": "A company runs 15 AWS accounts in AWS Organizations and adds more every quarter. The security team requires two things: the same AWS WAF rules against SQL injection and cross-site scripting on every Application Load Balancer in every account, including accounts created later; and an alert whenever an instance in any account communicates with IP addresses known for malware. Which AWS services meet these requirements? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Shield Advanced",
+          "feedback": "Shield Advanced adds DDoS protection, a response team and cost protection for the resources you choose. It neither spreads WAF rules across accounts nor watches instances' traffic for malware."
+        },
+        {
+          "id": "b",
+          "text": "AWS Firewall Manager",
+          "feedback": "Correct. Firewall Manager sets WAF rules once and applies them across the organization's accounts and resources, including accounts and resources added later."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Inspector",
+          "feedback": "Inspector scans instances for vulnerable software and unintended network exposure. Contact with known malicious addresses is activity, which another service watches."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Detective",
+          "feedback": "Detective investigates a finding after it has been raised. It is not the service that raises the alert."
+        },
+        {
+          "id": "e",
+          "text": "Amazon GuardDuty",
+          "feedback": "Correct. GuardDuty reads VPC Flow Logs and DNS logs and compares them with threat intelligence, such as lists of known malicious IP addresses, so contact with one raises a finding."
+        }
+      ],
+      "correctOptionIds": ["b", "e"],
+      "explanation": "Firewall rules across many accounts, new ones included, are Firewall Manager, while WAF does the filtering where it is attached. Suspicious activity, such as contact with known bad addresses, is GuardDuty; Inspector looks at software, and Detective investigates afterwards."
+    },
+    {
+      "id": "q18-vendor-rules-for-waf",
+      "type": "single-choice",
+      "skill": "Task 2.4",
+      "title": "Rules written by a vendor",
+      "prompt": "A company already protects its website with AWS WAF. Its security team wants ready-made WAF rule sets that a well-known security vendor writes and keeps up to date, subscribed to in a few clicks and paid for on the company's AWS bill. Where should the team look?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Firewall Manager",
+          "feedback": "Firewall Manager applies rules across many accounts. It does not sell rule sets written by third-party vendors."
+        },
+        {
+          "id": "b",
+          "text": "AWS Artifact",
+          "feedback": "Artifact holds compliance documents, including some Marketplace vendors' reports, but it sells nothing."
+        },
+        {
+          "id": "c",
+          "text": "AWS Marketplace",
+          "feedback": "Correct. AWS Marketplace sells third-party security products, including managed rule groups for AWS WAF from security vendors, billed on the AWS bill."
+        },
+        {
+          "id": "d",
+          "text": "AWS Shield Advanced",
+          "feedback": "Shield Advanced is AWS's own paid DDoS protection. It includes AWS WAF for the resources it protects, but not a vendor's rule sets."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Third-party security products, from firewalls to WAF rule sets, are bought in AWS Marketplace and billed through AWS. Configuring and using them stays the customer's job."
+    },
+    {
+      "id": "q19-official-word-on-a-flaw",
+      "type": "single-choice",
+      "skill": "Task 2.4",
+      "title": "AWS's notice about a new flaw",
+      "prompt": "A widely reported vulnerability affects a feature found in many processors. A company's security lead wants AWS's own official notice on whether AWS services are affected and what, if anything, customers need to do. Where should she look?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The AWS Trust and Safety team",
+          "feedback": "Trust and Safety handles reports of AWS resources used for abuse, such as attacks or spam coming from AWS addresses. It does not publish notices about vulnerabilities."
+        },
+        {
+          "id": "b",
+          "text": "The AWS security bulletins",
+          "feedback": "Correct. AWS Security Center, AWS's security pages, publishes security bulletins: AWS's notices about vulnerabilities that affect its services and what customers should do about them."
+        },
+        {
+          "id": "c",
+          "text": "AWS Knowledge Center",
+          "feedback": "Knowledge Center answers common technical questions step by step, such as troubleshooting an error. AWS's official notice about one specific vulnerability is a bulletin."
+        },
+        {
+          "id": "d",
+          "text": "AWS Security Blog",
+          "feedback": "Tempting, but the blog announces new security features and explains how to use them. AWS's notices about specific vulnerabilities, and the actions they need, are published as security bulletins."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "AWS security information lives in three places: security bulletins and best-practice guidance on AWS Security Center, new features and how-tos on the AWS Security Blog, and answers to common questions in AWS Knowledge Center. The Trust and Safety team takes abuse reports."
+    },
+    {
+      "id": "q20-public-snapshots-on-basic",
+      "type": "single-choice",
+      "skill": "Task 2.4",
+      "title": "Public snapshots, no extra cost",
+      "prompt": "A startup on Basic Support learns that an engineer once made a database snapshot public by mistake. It wants an AWS service, at no additional cost, that inspects its account and flags any Amazon EBS or Amazon RDS snapshot that any AWS account can copy, and any S3 bucket that lets everyone list or upload objects. Which service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Trusted Advisor",
+          "feedback": "Correct. Its security checks include public EBS and RDS snapshots and S3 bucket permissions, and they are among the checks every account gets on Basic Support."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Macie",
+          "feedback": "Macie finds sensitive data inside S3 objects and flags public buckets, but it is a paid service and it does not look at EBS or RDS snapshots."
+        },
+        {
+          "id": "c",
+          "text": "AWS Security Hub",
+          "feedback": "Security Hub collects findings and checks accounts against security standards, but it is a paid service, and the requirement is a check at no additional cost."
+        },
+        {
+          "id": "d",
+          "text": "AWS Well-Architected Tool",
+          "feedback": "The Well-Architected Tool guides a team through questions about one workload's design. It does not inspect the account's snapshots and buckets."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Risky settings, such as public snapshots, open bucket permissions, open ports and a root user without MFA, are Trusted Advisor's security checks, and a core set comes with every plan. Macie looks at what is inside S3, and Security Hub gathers findings."
+    }
+  ]
+}
