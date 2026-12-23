@@ -1,0 +1,417 @@
+{
+  "title": "Practice set: compliance and where to find security help",
+  "description": "Twelve exam-style questions on AWS Artifact, compliance by industry, place and service, AWS Marketplace, AWS's security resources and Trusted Advisor's security checks, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statements 2.2 and 2.4, and the in-scope service list",
+    "AWS Artifact User Guide: What is AWS Artifact, and Managing agreements in AWS Artifact (BAA, organization agreements)",
+    "AWS Compliance Programs page, AWS Services in Scope by Compliance Program, the HIPAA Eligible Services Reference and the AWS FedRAMP compliance page",
+    "Amazon S3 User Guide: Compliance validation for Amazon S3",
+    "AWS Marketplace Buyer Guide: What is AWS Marketplace, and the AWS Marketplace security solutions page",
+    "AWS What's New, March 2023: AWS re:Post now includes AWS Knowledge Center articles",
+    "AWS Cloud Security site (aws.amazon.com/security), AWS Security Bulletins and the AWS Security Blog",
+    "AWS Support User Guide: AWS Trusted Advisor, the Trusted Advisor check reference and the security checks",
+    "AWS Abuse Signal API User Guide (reports handled by AWS Trust and Safety)"
+  ],
+  "questions": [
+    {
+      "id": "q01-audit-reports-today",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "Auditors' reports, today",
+      "prompt": "An insurance company's internal audit team wants to read independent auditors' reports on AWS's security controls before it approves moving workloads to AWS. The team wants the reports today, without waiting to contact anyone at AWS. What should the team use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Config",
+          "feedback": "Config records and evaluates the settings of the company's own resources. It holds no reports about AWS's controls."
+        },
+        {
+          "id": "b",
+          "text": "AWS Trusted Advisor",
+          "feedback": "Trusted Advisor checks an account for best-practice gaps. It does not provide auditors' reports about AWS."
+        },
+        {
+          "id": "c",
+          "text": "AWS Artifact",
+          "feedback": "Correct. Artifact gives on-demand downloads of AWS's audit reports, such as SOC reports, and certifications, at no cost."
+        },
+        {
+          "id": "d",
+          "text": "AWS Security Blog",
+          "feedback": "The blog explains security features and practices. Formal audit reports are downloaded from Artifact, not read on a blog."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Auditors' reports and certifications about AWS itself come from AWS Artifact, on demand and free of charge."
+    },
+    {
+      "id": "q02-accept-the-baa",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "Putting the BAA in place",
+      "prompt": "A telehealth startup in the United States will store protected health information (PHI) on AWS. Its lawyer says HIPAA requires a business associate addendum (BAA) with AWS before any PHI is stored. How does the startup put this agreement in place?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn on Amazon Macie to classify the PHI.",
+          "feedback": "Macie finds sensitive data in Amazon S3. It does not create a legal agreement with AWS."
+        },
+        {
+          "id": "b",
+          "text": "Store the PHI only in AWS Regions in the United States.",
+          "feedback": "Choosing a Region decides where the data lives. It does not put an agreement with AWS in place."
+        },
+        {
+          "id": "c",
+          "text": "Subscribe to AWS Business Support+.",
+          "feedback": "A support plan buys help from AWS engineers. It is not how a BAA is reviewed or accepted."
+        },
+        {
+          "id": "d",
+          "text": "Review and accept the BAA in AWS Artifact.",
+          "feedback": "Correct. Artifact is where an account, or a whole AWS Organizations organization, reviews and accepts agreements such as the BAA."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "The BAA is accepted in AWS Artifact. It is required before PHI is stored on AWS, but it does not by itself make the startup HIPAA compliant."
+    },
+    {
+      "id": "q03-after-the-baa",
+      "type": "multi-choice",
+      "skill": "Task 2.2",
+      "title": "After the BAA",
+      "prompt": "A hospital group has accepted the business associate addendum (BAA) with AWS in AWS Artifact. Which statements about its HIPAA compliance on AWS are true? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS is now responsible for the hospital group's HIPAA compliance.",
+          "feedback": "AWS's pages say customers remain responsible for their own HIPAA compliance. The BAA covers AWS's side, not the hospital's."
+        },
+        {
+          "id": "b",
+          "text": "The hospital group must still configure the services it uses to meet HIPAA requirements.",
+          "feedback": "Correct. Eligible services still have to be set up properly, for example with the right access controls and encryption, and that is the customer's job."
+        },
+        {
+          "id": "c",
+          "text": "Every AWS service may now store protected health information.",
+          "feedback": "Only services on AWS's HIPAA Eligible Services Reference should hold protected health information."
+        },
+        {
+          "id": "d",
+          "text": "AWS will audit the hospital group's applications for HIPAA compliance every year.",
+          "feedback": "AWS has its own infrastructure audited. Proving the hospital's own controls is the hospital's work."
+        },
+        {
+          "id": "e",
+          "text": "Protected health information should be stored only in services that AWS lists as HIPAA eligible.",
+          "feedback": "Correct. PHI belongs only in services on AWS's list of HIPAA eligible services."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "e"
+      ],
+      "explanation": "The BAA is necessary but not sufficient. PHI goes only into HIPAA eligible services, and the customer configures them and remains responsible for its own HIPAA compliance."
+    },
+    {
+      "id": "q04-new-service-in-scope",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "A new service in a PCI environment",
+      "prompt": "A payment company keeps its cardholder data environment on Amazon EC2 and Amazon RDS. An architect wants to add a recently launched AWS service to that environment. Before the next PCI DSS assessment, what should the architect confirm first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That AWS Shield Standard protects the new service.",
+          "feedback": "Shield Standard protects every customer against common DDoS attacks. It says nothing about PCI DSS scope."
+        },
+        {
+          "id": "b",
+          "text": "That the service is listed as in scope for PCI DSS on the AWS Services in Scope by Compliance Program page.",
+          "feedback": "Correct. Each program covers a specific list of services, and a recently launched service may not be on the PCI DSS list yet."
+        },
+        {
+          "id": "c",
+          "text": "That the service runs in the same Availability Zone as the RDS database.",
+          "feedback": "Availability Zones affect resilience and latency, not whether a service is covered by PCI DSS."
+        },
+        {
+          "id": "d",
+          "text": "Nothing, because PCI DSS covers every AWS service from the day it launches.",
+          "feedback": "Scope is per service. AWS adds services to a program at its next assessment, so a new service can be missing from the list."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Compliance varies by service. Check the program's tab on the AWS Services in Scope by Compliance Program page before promising an assessor that a service is covered."
+    },
+    {
+      "id": "q05-fedramp-region",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "The right service, the wrong Region",
+      "prompt": "A software company is building a system for a US federal agency and must use AWS services within AWS's FedRAMP authorization. A developer confirms that the services are in scope for FedRAMP and proposes deploying them in the Europe (Frankfurt) Region, close to the development team. What is wrong with this plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing. A service that is in scope for FedRAMP is in scope in every Region.",
+          "feedback": "Scope can depend on the Region. AWS's FedRAMP authorization covers AWS GovCloud (US) and specific US Regions only."
+        },
+        {
+          "id": "b",
+          "text": "FedRAMP applies only to products bought in AWS Marketplace.",
+          "feedback": "FedRAMP is a US government program for cloud services, and AWS's own services are assessed against it."
+        },
+        {
+          "id": "c",
+          "text": "AWS's FedRAMP authorization covers AWS GovCloud (US) and specific US Regions, so the Region must be checked as well as the service.",
+          "feedback": "Correct. Compliance can vary by Region. Frankfurt is outside AWS's FedRAMP authorization, even for services that are in scope."
+        },
+        {
+          "id": "d",
+          "text": "US federal agencies may use only on-premises data centers.",
+          "feedback": "US federal agencies do use the cloud. FedRAMP exists to authorize cloud services for them."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Check the program, the service and the Region. AWS's FedRAMP authorization covers AWS GovCloud (US) and four US Regions: Northern Virginia, Ohio, Oregon and Northern California."
+    },
+    {
+      "id": "q06-your-own-evidence",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "The auditor's next question",
+      "prompt": "During a SOC 2 audit of an online retailer that runs entirely on AWS, the auditor accepts AWS's SOC 2 report from AWS Artifact as evidence for the physical data center controls. The auditor then asks how the retailer controls which employees can delete customer orders. What must the retailer provide?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its own evidence, such as its IAM policies and records of access reviews.",
+          "feedback": "Correct. Who can do what in the retailer's account is security in the cloud, so the retailer proves it with its own records."
+        },
+        {
+          "id": "b",
+          "text": "AWS's SOC 2 report again, because it covers every control on AWS.",
+          "feedback": "AWS's report covers AWS's controls, such as the data centers. It cannot speak for the retailer's IAM permissions."
+        },
+        {
+          "id": "c",
+          "text": "A letter from AWS Support confirming the retailer's permissions.",
+          "feedback": "AWS does not vouch for how a customer configures its own access. The permissions are the retailer's decision, and so is the evidence."
+        },
+        {
+          "id": "d",
+          "text": "The AWS Services in Scope by Compliance Program page.",
+          "feedback": "That page shows which AWS services a program covers. It says nothing about the retailer's employees."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Artifact proves AWS's half of an audit. Access to the customer's own resources is the customer's half, proved with its own evidence."
+    },
+    {
+      "id": "q07-marketplace-benefits",
+      "type": "multi-choice",
+      "skill": "Task 2.4",
+      "title": "Why buy through Marketplace",
+      "prompt": "A company wants to run a third-party endpoint protection product on its Amazon EC2 instances and is considering buying it through AWS Marketplace. Which are benefits of buying the product through AWS Marketplace? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS becomes responsible for configuring the product.",
+          "feedback": "A third-party product does not change the shared responsibility model. Configuring it stays with the company."
+        },
+        {
+          "id": "b",
+          "text": "The charges appear on the company's AWS bill.",
+          "feedback": "Correct. AWS handles billing and payment for Marketplace products, and AWS pays the seller."
+        },
+        {
+          "id": "c",
+          "text": "Every product in AWS Marketplace is free of charge.",
+          "feedback": "Some products are free, but most are paid, with options such as free trials, hourly, annual and bring your own license."
+        },
+        {
+          "id": "d",
+          "text": "The product can be launched in a few clicks, for example from a preconfigured Amazon Machine Image.",
+          "feedback": "Correct. Marketplace products come ready to deploy as Amazon Machine Images, SaaS subscriptions or other formats."
+        },
+        {
+          "id": "e",
+          "text": "Products bought in AWS Marketplace remove the need for security groups.",
+          "feedback": "Endpoint protection runs on the instance. Security group rules still decide which traffic can reach it."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "AWS Marketplace sells third-party software, including security products, that deploys quickly and is billed on the AWS bill. The customer still configures and runs it."
+    },
+    {
+      "id": "q08-compare-scanners",
+      "type": "single-choice",
+      "skill": "Task 2.4",
+      "title": "Trying several vendors",
+      "prompt": "A security team wants to try commercial vulnerability scanners from several different security vendors, using free trials, before it picks one to run on AWS. Where can the team find and subscribe to these products?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Inspector",
+          "feedback": "Inspector is AWS's own vulnerability management service. The team wants to compare products from several third-party vendors."
+        },
+        {
+          "id": "b",
+          "text": "AWS Artifact",
+          "feedback": "Artifact provides compliance reports and agreements. It does not sell software or offer trials."
+        },
+        {
+          "id": "c",
+          "text": "AWS Knowledge Center",
+          "feedback": "Knowledge Center articles answer common technical questions. They do not sell vendors' products."
+        },
+        {
+          "id": "d",
+          "text": "AWS Marketplace",
+          "feedback": "Correct. Marketplace lists third-party security products from many vendors, often with free trials, and bills them through AWS."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Third-party security products, from firewalls to vulnerability scanners, are found and bought in AWS Marketplace."
+    },
+    {
+      "id": "q09-knowledge-center",
+      "type": "single-choice",
+      "skill": "Task 2.4",
+      "title": "An official answer to a common error",
+      "prompt": "A developer gets an Access Denied error when she reads an object from an Amazon S3 bucket in her own account. She wants an official, step-by-step troubleshooting article written by AWS for this common problem. Where should she look first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Artifact",
+          "feedback": "Artifact holds compliance reports and agreements, not troubleshooting guides."
+        },
+        {
+          "id": "b",
+          "text": "AWS Knowledge Center",
+          "feedback": "Correct. Knowledge Center articles, now on AWS re:Post, are written by an AWS team to answer the questions customers ask most often."
+        },
+        {
+          "id": "c",
+          "text": "AWS Security Blog",
+          "feedback": "The blog announces and explains security features. It is not organized around fixing one common error."
+        },
+        {
+          "id": "d",
+          "text": "AWS Trust and Safety team",
+          "feedback": "Trust and Safety handles reports of AWS resources used for abuse. An error in your own account is not abuse."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Official answers to the most common technical questions are AWS Knowledge Center articles, which live on AWS re:Post."
+    },
+    {
+      "id": "q10-read-about-security",
+      "type": "multi-choice",
+      "skill": "Task 2.4",
+      "title": "Where to read about security",
+      "prompt": "A newly hired security engineer wants to read AWS's own guidance on security best practices and keep up with new AWS security features. Which AWS resources should the engineer use? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Artifact",
+          "feedback": "Artifact holds audit reports and agreements. They prove compliance; they are not guidance on best practices."
+        },
+        {
+          "id": "b",
+          "text": "AWS Marketplace",
+          "feedback": "Marketplace is a catalog of third-party products to buy, not a source of AWS's own guidance."
+        },
+        {
+          "id": "c",
+          "text": "AWS Security Blog",
+          "feedback": "Correct. The blog publishes AWS's security announcements, walkthroughs and best practices."
+        },
+        {
+          "id": "d",
+          "text": "AWS Trust and Safety team",
+          "feedback": "Trust and Safety takes reports of abuse of AWS resources. It does not publish guidance to read."
+        },
+        {
+          "id": "e",
+          "text": "AWS Security Center",
+          "feedback": "Correct. AWS's security pages lead to security learning resources, best-practice guidance and the security bulletins."
+        }
+      ],
+      "correctOptionIds": [
+        "c",
+        "e"
+      ],
+      "explanation": "The exam guide names three places for AWS security information: the AWS Knowledge Center, the AWS Security Center and the AWS Security Blog."
+    },
+    {
+      "id": "q11-root-mfa-open-ports",
+      "type": "single-choice",
+      "skill": "Task 2.4",
+      "title": "Two easy mistakes to find",
+      "prompt": "A startup on Basic Support wants an AWS service, at no additional cost, that tells it whether its root user has MFA turned on and whether any security group leaves risky ports open to the whole internet. Which service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Well-Architected Tool",
+          "feedback": "The Tool guides people through a question-based review of one workload. It does not scan account settings."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Inspector",
+          "feedback": "Inspector is a paid service that scans EC2 instances, container images and Lambda functions for vulnerabilities. It does not check whether the root user has MFA."
+        },
+        {
+          "id": "c",
+          "text": "AWS Trusted Advisor",
+          "feedback": "Correct. The MFA on root account check and the check for security groups with specific ports unrestricted are both included on Basic Support."
+        },
+        {
+          "id": "d",
+          "text": "AWS Artifact",
+          "feedback": "Artifact provides AWS's compliance reports. It does not inspect the startup's account."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Trusted Advisor's security checks flag risky settings such as a root user without MFA and open ports, and a few of them come with every account."
+    },
+    {
+      "id": "q12-basic-support-checks",
+      "type": "single-choice",
+      "skill": "Task 2.4",
+      "title": "A missing check",
+      "prompt": "A company's AWS account is on Basic Support. In AWS Trusted Advisor, the security team sees the checks for S3 bucket permissions and root user MFA, but not the Exposed Access Keys check. What explains this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Basic Support includes only selected security checks; the full set comes with Business Support+, Enterprise Support or Unified Operations.",
+          "feedback": "Correct. Basic Support gets all service limits checks and a few security and fault tolerance checks. The higher plans unlock every check."
+        },
+        {
+          "id": "b",
+          "text": "Exposed Access Keys is an AWS Security Hub control, not a Trusted Advisor check.",
+          "feedback": "Exposed Access Keys is a Trusted Advisor security check. It is part of the full set."
+        },
+        {
+          "id": "c",
+          "text": "The check appears only after a review in the AWS Well-Architected Tool.",
+          "feedback": "Trusted Advisor checks run on their own. The Well-Architected Tool is a separate, question-based review."
+        },
+        {
+          "id": "d",
+          "text": "The check must be bought separately in AWS Marketplace.",
+          "feedback": "Trusted Advisor checks come with AWS support plans, not from Marketplace sellers."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Every account gets some Trusted Advisor checks. The full set, including Exposed Access Keys, comes with Business Support+, Enterprise Support or Unified Operations."
+    }
+  ]
+}
