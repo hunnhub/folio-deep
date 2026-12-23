@@ -1,0 +1,63 @@
+<svg viewBox="0 0 960 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A map of data transfers around one AWS Region, with free arrows in green and charged arrows in red. Free: from cameras on the internet into Amazon S3, between S3 and a server in the same Region, between two servers in one Availability Zone, and from S3 to CloudFront. Charged a little: from a server in zone A to a server in zone B, and from the Region to another Region. Charged most: from S3 to viewers on the internet, and from CloudFront to viewers.">
+  <defs>
+    <marker id="f33m-arrow-2f7e63" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f7e63" />
+    </marker>
+    <marker id="f33m-arrow-9c3b27" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9c3b27" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="640" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="608" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- legend -->
+  <path d="M40,56 L96,56" fill="none" stroke="#2f7e63" stroke-width="3" marker-end="url(#f33m-arrow-2f7e63)" />
+  <text x="108" y="62" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#2f7e63">free</text>
+  <path d="M196,56 L252,56" fill="none" stroke="#9c3b27" stroke-width="3" marker-end="url(#f33m-arrow-9c3b27)" />
+  <text x="264" y="62" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">you pay: $ a little, $$$ the most</text>
+
+  <!-- region -->
+  <rect x="236" y="92" width="420" height="392" rx="10" fill="none" stroke="#3a6b8a" stroke-width="2" />
+  <text x="256" y="122" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">Region</text>
+  <rect x="256" y="136" width="150" height="206" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" stroke-dasharray="6 5" />
+  <text x="331" y="162" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">zone A</text>
+  <rect x="486" y="136" width="150" height="206" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" stroke-dasharray="6 5" />
+  <text x="561" y="162" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">zone B</text>
+  <rect x="276" y="176" width="110" height="42" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="331" y="203" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">server</text>
+  <rect x="276" y="284" width="110" height="42" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="331" y="311" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">server</text>
+  <rect x="506" y="284" width="110" height="42" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="561" y="311" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">server</text>
+  <path d="M331,221 L331,281" fill="none" stroke="#2f7e63" stroke-width="3" marker-start="url(#f33m-arrow-2f7e63)" marker-end="url(#f33m-arrow-2f7e63)" />
+  <text x="343" y="258" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#2f7e63">free</text>
+  <path d="M389,305 L503,305" fill="none" stroke="#9c3b27" stroke-width="3" marker-start="url(#f33m-arrow-9c3b27)" marker-end="url(#f33m-arrow-9c3b27)" />
+  <text x="446" y="293" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" text-anchor="middle" fill="#9c3b27">$</text>
+  <rect x="256" y="400" width="380" height="58" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="446" y="435" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">Amazon S3</text>
+  <path d="M331,329 L331,397" fill="none" stroke="#2f7e63" stroke-width="3" marker-start="url(#f33m-arrow-2f7e63)" marker-end="url(#f33m-arrow-2f7e63)" />
+  <text x="343" y="376" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#2f7e63">free</text>
+
+  <!-- outside -->
+  <rect x="40" y="400" width="130" height="58" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="105" y="435" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">cameras</text>
+  <text x="105" y="390" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#7c7468">internet</text>
+  <path d="M170,429 L252,429" fill="none" stroke="#2f7e63" stroke-width="3" marker-end="url(#f33m-arrow-2f7e63)" />
+  <text x="203" y="417" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#2f7e63">free</text>
+  <rect x="790" y="140" width="130" height="72" rx="10" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="855" y="170" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">another</text>
+  <text x="855" y="194" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">Region</text>
+  <path d="M656,176 L784,176" fill="none" stroke="#9c3b27" stroke-width="3" marker-end="url(#f33m-arrow-9c3b27)" />
+  <text x="720" y="164" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" text-anchor="middle" fill="#9c3b27">$</text>
+  <rect x="790" y="400" width="130" height="58" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="855" y="435" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">viewers</text>
+  <text x="855" y="390" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#7c7468">internet</text>
+  <path d="M636,429 L784,429" fill="none" stroke="#9c3b27" stroke-width="5" marker-end="url(#f33m-arrow-9c3b27)" />
+  <text x="720" y="417" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" text-anchor="middle" fill="#9c3b27">$$$</text>
+  <rect x="366" y="544" width="160" height="58" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="446" y="579" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">CloudFront</text>
+  <path d="M446,458 L446,538" fill="none" stroke="#2f7e63" stroke-width="3" marker-end="url(#f33m-arrow-2f7e63)" />
+  <text x="458" y="520" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#2f7e63">free</text>
+  <path d="M526,573 H855 V464" fill="none" stroke="#9c3b27" stroke-width="5" marker-end="url(#f33m-arrow-9c3b27)" />
+  <text x="690" y="561" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" text-anchor="middle" fill="#9c3b27">$$$</text>
+</svg>
