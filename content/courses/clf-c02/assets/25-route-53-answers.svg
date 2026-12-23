@@ -1,0 +1,36 @@
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Route 53 answering a question. A browser asks where ski-rental.example is. Route 53 has two addresses, a main site and a backup site, and checks the health of both. The main site doesn&#x27;t answer its health check, so Route 53 replies with the address of the backup site, and the browser goes there directly.">
+  <defs>
+    <marker id="f25r-arrow-26221c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+    <marker id="f25r-arrow-2f7e63" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f7e63" />
+    </marker>
+    <marker id="f25r-arrow-9c3b27" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9c3b27" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="480" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="448" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">ROUTE 53 GIVES THE ADDRESS</text>
+  <rect x="40" y="200" width="170" height="72" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="125" y="243" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">browser</text>
+  <rect x="400" y="96" width="200" height="120" rx="10" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2.5" />
+  <text x="500" y="146" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#3a6b8a">Route 53</text>
+  <text x="500" y="176" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#7c7468">DNS</text>
+  <rect x="716" y="96" width="204" height="76" rx="8" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" stroke-dasharray="6 4" />
+  <text x="818" y="128" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">main site</text>
+  <text x="818" y="154" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">no answer</text>
+  <rect x="716" y="300" width="204" height="76" rx="8" fill="#e3efe9" stroke="#2f7e63" stroke-width="2" />
+  <text x="818" y="332" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#2f7e63">backup site</text>
+  <text x="818" y="358" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#2f7e63">healthy</text>
+  <path d="M150,200 C170,130 280,124 394,130" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f25r-arrow-26221c)" />
+  <text x="228" y="116" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">1  where is it?</text>
+  <path d="M400,186 C320,190 260,204 216,222" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f25r-arrow-26221c)" />
+  <text x="262" y="236" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">2  the address</text>
+  <path d="M600,134 L710,134" fill="none" stroke="#9c3b27" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#f25r-arrow-9c3b27)" />
+  <path d="M560,216 C580,280 640,316 710,324" fill="none" stroke="#2f7e63" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#f25r-arrow-2f7e63)" />
+  <text x="612" y="236" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">health checks</text>
+  <path d="M125,272 C140,380 420,420 700,360" fill="none" stroke="#26221c" stroke-width="2.5" marker-end="url(#f25r-arrow-26221c)" />
+  <text x="300" y="430" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">3  goes there directly, not through Route 53</text>
+</svg>
