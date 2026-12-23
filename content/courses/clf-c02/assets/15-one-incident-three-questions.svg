@@ -1,0 +1,112 @@
+<svg viewBox="0 0 960 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One change seen by three services. A banner says: Saturday 02:13, the security group web-sg was opened so that SSH, port 22, accepts connections from 0.0.0.0/0, the whole internet. Three columns answer three questions. CloudTrail, who did what, when, from where: at 02:13:07 user sam opened SSH from IP address 198.51.100.7 using the AWS CLI; event history keeps 90 days; it records API calls and sign-ins. CloudWatch, how is it performing and has a line been crossed: the CPU of web-1 stays low, then climbs past the 80 percent threshold, and the alarm fires at 02:43 and emails the team; it records metrics, logs and alarms. Config, how is it configured and is it compliant: at 02:12 the group allowed 10.0.0.0/16 and was compliant, at 02:13 it allowed 0.0.0.0/0 and the rule restricted-ssh marked it noncompliant; it records settings over time and checks rules.">
+  <defs>
+    <marker id="f15i-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="580" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="548" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Title -->
+  <text x="40" y="56" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="3" fill="#26221c">ONE CHANGE AT 02:13, THREE QUESTIONS</text>
+
+  <!-- The incident -->
+  <rect x="32" y="76" width="896" height="60" rx="10" fill="#fdfcfa" stroke="#9c3b27" stroke-width="2" />
+  <text x="52" y="113" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">Sat 02:13</text>
+  <text x="182" y="113" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">web-sg opened: SSH (port 22) from 0.0.0.0/0, the whole internet</text>
+
+  <!-- Arrows to the three services -->
+  <g stroke="#26221c" stroke-width="2">
+    <line x1="176" y1="137" x2="176" y2="168" marker-end="url(#f15i-arrow)" />
+    <line x1="480" y1="137" x2="480" y2="168" marker-end="url(#f15i-arrow)" />
+    <line x1="784" y1="137" x2="784" y2="168" marker-end="url(#f15i-arrow)" />
+  </g>
+
+  <!-- Columns -->
+  <g fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2">
+    <rect x="32" y="172" width="288" height="384" rx="10" />
+    <rect x="336" y="172" width="288" height="384" rx="10" />
+    <rect x="640" y="172" width="288" height="384" rx="10" />
+  </g>
+  <g stroke="#e4dfd4" stroke-width="1.5">
+    <line x1="48" y1="284" x2="304" y2="284" />
+    <line x1="352" y1="284" x2="608" y2="284" />
+    <line x1="656" y1="284" x2="912" y2="284" />
+  </g>
+
+  <!-- Service names -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" fill="#26221c">
+    <text x="52" y="208">CloudTrail</text>
+    <text x="356" y="208">CloudWatch</text>
+    <text x="660" y="208">Config</text>
+  </g>
+
+  <!-- Their questions -->
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">
+    <text x="52" y="240">Who did what,</text>
+    <text x="52" y="264">when, from where?</text>
+    <text x="356" y="240">How is it performing?</text>
+    <text x="356" y="264">Has a line been crossed?</text>
+    <text x="660" y="240">How is it configured?</text>
+    <text x="660" y="264">Is that compliant?</text>
+  </g>
+
+  <!-- CloudTrail: the event record -->
+  <rect x="52" y="302" width="248" height="178" rx="6" fill="#f7f5ef" stroke="#e4dfd4" stroke-width="1.5" />
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">
+    <text x="68" y="336">time</text>
+    <text x="68" y="368">who</text>
+    <text x="68" y="400">what</text>
+    <text x="68" y="432">from</text>
+    <text x="68" y="464">how</text>
+  </g>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">
+    <text x="132" y="336">02:13:07</text>
+    <text x="132" y="368" fill="#9c3b27">user sam</text>
+    <text x="132" y="400">opened SSH</text>
+    <text x="132" y="432">198.51.100.7</text>
+    <text x="132" y="464">AWS CLI</text>
+  </g>
+
+  <!-- CloudWatch: the metric and the alarm -->
+  <text x="356" y="310" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">CPU of web-1</text>
+  <line x1="360" y1="452" x2="604" y2="452" stroke="#7c7468" stroke-width="1.5" />
+  <line x1="360" y1="340" x2="604" y2="340" stroke="#9c3b27" stroke-width="2" stroke-dasharray="6 5" />
+  <polyline points="360,428 392,424 424,430 456,425 488,429 515,426 527,380 539,318 560,316 582,320 604,317" fill="none" stroke="#3a6b8a" stroke-width="3" stroke-linejoin="round" />
+  <circle cx="531" cy="340" r="6" fill="#9c3b27" />
+  <text x="372" y="368" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">ALARM 02:43</text>
+  <text x="604" y="364" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">80%</text>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">
+    <text x="360" y="476">02:00</text>
+    <text x="604" y="476" text-anchor="end">03:00</text>
+  </g>
+
+  <!-- Config: two configuration states -->
+  <rect x="660" y="302" width="248" height="74" rx="6" fill="#f7f5ef" stroke="#e4dfd4" stroke-width="1.5" />
+  <rect x="660" y="406" width="248" height="74" rx="6" fill="#f7f5ef" stroke="#e4dfd4" stroke-width="1.5" />
+  <line x1="784" y1="377" x2="784" y2="402" stroke="#26221c" stroke-width="2" marker-end="url(#f15i-arrow)" />
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18">
+    <text x="676" y="330" fill="#7c7468">02:12</text>
+    <text x="746" y="330" fill="#26221c">10.0.0.0/16</text>
+    <text x="676" y="434" fill="#7c7468">02:13</text>
+    <text x="746" y="434" fill="#9c3b27">0.0.0.0/0</text>
+  </g>
+  <rect x="676" y="342" width="114" height="26" rx="4" fill="none" stroke="#2f7e63" stroke-width="1.5" />
+  <text x="684" y="361" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#2f7e63">COMPLIANT</text>
+  <rect x="676" y="446" width="146" height="26" rx="4" fill="none" stroke="#9c3b27" stroke-width="1.5" />
+  <text x="684" y="465" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">NONCOMPLIANT</text>
+
+  <!-- What each one adds -->
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">
+    <text x="52" y="510">event history: 90 days</text>
+    <text x="356" y="510">the alarm emails the team</text>
+    <text x="660" y="510">rule: restricted-ssh</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">
+    <text x="52" y="538">API calls and sign-ins</text>
+    <text x="356" y="538">metrics, logs, alarms</text>
+    <text x="660" y="538">settings over time, rules</text>
+  </g>
+</svg>
