@@ -1,0 +1,88 @@
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A map of seven AI services by input and output. Speech goes into Amazon Transcribe and comes out as text. Text goes into Amazon Polly and comes out as speech. Text goes into Amazon Translate and comes out in another language. Text goes into Amazon Comprehend and comes out as mood, topics and names. Photos and videos go into Amazon Rekognition and come out as a list of what they show. Scanned documents go into Amazon Textract and come out as text, form fields and tables. A question goes into Amazon Lex and comes out as a chatbot&#x27;s reply.">
+  <defs>
+    <marker id="f27i-arrow-2f7e63" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f7e63" />
+    </marker>
+    <marker id="f27i-arrow-3a6b8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3a6b8a" />
+    </marker>
+    <marker id="f27i-arrow-9c3b27" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9c3b27" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="600" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="568" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="60" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">what goes in</text>
+  <text x="480" y="60" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#7c7468">service</text>
+  <text x="664" y="60" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">what comes out</text>
+
+  <!-- Transcribe -->
+  <rect x="40" y="80" width="228" height="54" rx="8" fill="#fdfcfa" stroke="#d9d2c4" stroke-width="1.5" />
+  <text x="154" y="113" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" text-anchor="middle" fill="#26221c">speech</text>
+  <path d="M268,107 L366,107" fill="none" stroke="#3a6b8a" stroke-width="2" marker-end="url(#f27i-arrow-3a6b8a)" />
+  <rect x="372" y="80" width="216" height="54" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="480" y="114" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#3a6b8a">Transcribe</text>
+  <path d="M588,107 L658,107" fill="none" stroke="#3a6b8a" stroke-width="2" marker-end="url(#f27i-arrow-3a6b8a)" />
+  <rect x="664" y="80" width="256" height="54" rx="8" fill="#fdfcfa" stroke="#d9d2c4" stroke-width="1.5" />
+  <text x="792" y="113" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" text-anchor="middle" fill="#26221c">text</text>
+
+  <!-- Polly -->
+  <rect x="40" y="150" width="228" height="54" rx="8" fill="#fdfcfa" stroke="#d9d2c4" stroke-width="1.5" />
+  <text x="154" y="183" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" text-anchor="middle" fill="#26221c">text</text>
+  <path d="M268,177 L366,177" fill="none" stroke="#3a6b8a" stroke-width="2" marker-end="url(#f27i-arrow-3a6b8a)" />
+  <rect x="372" y="150" width="216" height="54" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="480" y="184" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#3a6b8a">Polly</text>
+  <path d="M588,177 L658,177" fill="none" stroke="#3a6b8a" stroke-width="2" marker-end="url(#f27i-arrow-3a6b8a)" />
+  <rect x="664" y="150" width="256" height="54" rx="8" fill="#fdfcfa" stroke="#d9d2c4" stroke-width="1.5" />
+  <text x="792" y="183" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" text-anchor="middle" fill="#26221c">speech</text>
+
+  <!-- Translate -->
+  <rect x="40" y="220" width="228" height="54" rx="8" fill="#fdfcfa" stroke="#d9d2c4" stroke-width="1.5" />
+  <text x="154" y="253" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" text-anchor="middle" fill="#26221c">text</text>
+  <path d="M268,247 L366,247" fill="none" stroke="#3a6b8a" stroke-width="2" marker-end="url(#f27i-arrow-3a6b8a)" />
+  <rect x="372" y="220" width="216" height="54" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="480" y="254" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#3a6b8a">Translate</text>
+  <path d="M588,247 L658,247" fill="none" stroke="#3a6b8a" stroke-width="2" marker-end="url(#f27i-arrow-3a6b8a)" />
+  <rect x="664" y="220" width="256" height="54" rx="8" fill="#fdfcfa" stroke="#d9d2c4" stroke-width="1.5" />
+  <text x="792" y="253" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" text-anchor="middle" fill="#26221c">another language</text>
+
+  <!-- Comprehend -->
+  <rect x="40" y="290" width="228" height="54" rx="8" fill="#fdfcfa" stroke="#d9d2c4" stroke-width="1.5" />
+  <text x="154" y="323" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" text-anchor="middle" fill="#26221c">text</text>
+  <path d="M268,317 L366,317" fill="none" stroke="#3a6b8a" stroke-width="2" marker-end="url(#f27i-arrow-3a6b8a)" />
+  <rect x="372" y="290" width="216" height="54" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="480" y="324" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#3a6b8a">Comprehend</text>
+  <path d="M588,317 L658,317" fill="none" stroke="#3a6b8a" stroke-width="2" marker-end="url(#f27i-arrow-3a6b8a)" />
+  <rect x="664" y="290" width="256" height="54" rx="8" fill="#fdfcfa" stroke="#d9d2c4" stroke-width="1.5" />
+  <text x="792" y="323" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" text-anchor="middle" fill="#26221c">mood, topics, names</text>
+
+  <!-- Rekognition -->
+  <rect x="40" y="360" width="228" height="54" rx="8" fill="#fdfcfa" stroke="#d9d2c4" stroke-width="1.5" />
+  <text x="154" y="393" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" text-anchor="middle" fill="#26221c">photos, videos</text>
+  <path d="M268,387 L366,387" fill="none" stroke="#9c3b27" stroke-width="2" marker-end="url(#f27i-arrow-9c3b27)" />
+  <rect x="372" y="360" width="216" height="54" rx="8" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <text x="480" y="394" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#9c3b27">Rekognition</text>
+  <path d="M588,387 L658,387" fill="none" stroke="#9c3b27" stroke-width="2" marker-end="url(#f27i-arrow-9c3b27)" />
+  <rect x="664" y="360" width="256" height="54" rx="8" fill="#fdfcfa" stroke="#d9d2c4" stroke-width="1.5" />
+  <text x="792" y="393" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" text-anchor="middle" fill="#26221c">what they show</text>
+
+  <!-- Textract -->
+  <rect x="40" y="430" width="228" height="54" rx="8" fill="#fdfcfa" stroke="#d9d2c4" stroke-width="1.5" />
+  <text x="154" y="463" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" text-anchor="middle" fill="#26221c">scanned pages</text>
+  <path d="M268,457 L366,457" fill="none" stroke="#9c3b27" stroke-width="2" marker-end="url(#f27i-arrow-9c3b27)" />
+  <rect x="372" y="430" width="216" height="54" rx="8" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <text x="480" y="464" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#9c3b27">Textract</text>
+  <path d="M588,457 L658,457" fill="none" stroke="#9c3b27" stroke-width="2" marker-end="url(#f27i-arrow-9c3b27)" />
+  <rect x="664" y="430" width="256" height="54" rx="8" fill="#fdfcfa" stroke="#d9d2c4" stroke-width="1.5" />
+  <text x="792" y="463" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" text-anchor="middle" fill="#26221c">text, fields, tables</text>
+
+  <!-- Lex -->
+  <rect x="40" y="500" width="228" height="54" rx="8" fill="#fdfcfa" stroke="#d9d2c4" stroke-width="1.5" />
+  <text x="154" y="533" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" text-anchor="middle" fill="#26221c">a question</text>
+  <path d="M268,527 L366,527" fill="none" stroke="#2f7e63" stroke-width="2" marker-end="url(#f27i-arrow-2f7e63)" />
+  <rect x="372" y="500" width="216" height="54" rx="8" fill="#e3efe9" stroke="#2f7e63" stroke-width="2" />
+  <text x="480" y="534" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#2f7e63">Lex</text>
+  <path d="M588,527 L658,527" fill="none" stroke="#2f7e63" stroke-width="2" marker-end="url(#f27i-arrow-2f7e63)" />
+  <rect x="664" y="500" width="256" height="54" rx="8" fill="#fdfcfa" stroke="#d9d2c4" stroke-width="1.5" />
+  <text x="792" y="533" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" text-anchor="middle" fill="#26221c">a chatbot's reply</text>
+</svg>
