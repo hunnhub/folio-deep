@@ -1,0 +1,74 @@
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Where to go for what, as eight rows from the question you have to the place that answers it. Get AWS's audit reports or the BAA: AWS Artifact. Check whether a service is in scope for a compliance program: the AWS Services in Scope by Compliance Program page. Fix one specific problem step by step: AWS Knowledge Center. Read AWS security guidance and bulletins: AWS Security Center. Follow new security features and how-tos: AWS Security Blog. Buy a third-party firewall or antivirus: AWS Marketplace. Report an AWS IP address attacking you: the AWS Trust and Safety team. Find open ports or a root user without MFA: AWS Trusted Advisor.">
+  <defs>
+    <marker id="f16w-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="600" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="568" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Title and column headers -->
+  <text x="40" y="54" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="3" fill="#26221c">WHERE TO GO FOR WHAT</text>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" letter-spacing="2" fill="#7c7468">
+    <text x="40" y="92">YOU WANT TO</text>
+    <text x="596" y="92">GO TO</text>
+  </g>
+
+  <!-- Question boxes -->
+  <g fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5">
+    <rect x="40" y="108" width="500" height="48" rx="8" />
+    <rect x="40" y="164" width="500" height="48" rx="8" />
+    <rect x="40" y="234" width="500" height="48" rx="8" />
+    <rect x="40" y="290" width="500" height="48" rx="8" />
+    <rect x="40" y="346" width="500" height="48" rx="8" />
+    <rect x="40" y="416" width="500" height="48" rx="8" />
+    <rect x="40" y="472" width="500" height="48" rx="8" />
+    <rect x="40" y="528" width="500" height="48" rx="8" />
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">
+    <text x="58" y="139">get AWS's audit reports or the BAA</text>
+    <text x="58" y="195">check a service is in scope for a program</text>
+    <text x="58" y="265">fix one specific problem, step by step</text>
+    <text x="58" y="321">read AWS security guidance and bulletins</text>
+    <text x="58" y="377">follow new security features and how-tos</text>
+    <text x="58" y="447">buy a third-party firewall or antivirus</text>
+    <text x="58" y="503">report an AWS IP address attacking you</text>
+    <text x="58" y="559">find open ports or a root user without MFA</text>
+  </g>
+
+  <!-- Arrows -->
+  <g stroke="#26221c" stroke-width="2" marker-end="url(#f16w-arrow)">
+    <line x1="546" y1="132" x2="590" y2="132" />
+    <line x1="546" y1="188" x2="590" y2="188" />
+    <line x1="546" y1="258" x2="590" y2="258" />
+    <line x1="546" y1="314" x2="590" y2="314" />
+    <line x1="546" y1="370" x2="590" y2="370" />
+    <line x1="546" y1="440" x2="590" y2="440" />
+    <line x1="546" y1="496" x2="590" y2="496" />
+    <line x1="546" y1="552" x2="590" y2="552" />
+  </g>
+
+  <!-- Answer boxes: Artifact is the one the exam asks most -->
+  <rect x="596" y="108" width="324" height="48" rx="8" fill="#f4e3dc" stroke="#9c3b27" stroke-width="2" />
+  <g fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2">
+    <rect x="596" y="164" width="324" height="48" rx="8" />
+    <rect x="596" y="234" width="324" height="48" rx="8" />
+    <rect x="596" y="290" width="324" height="48" rx="8" />
+    <rect x="596" y="346" width="324" height="48" rx="8" />
+    <rect x="596" y="416" width="324" height="48" rx="8" />
+    <rect x="596" y="472" width="324" height="48" rx="8" />
+    <rect x="596" y="528" width="324" height="48" rx="8" />
+  </g>
+  <text x="614" y="139" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">AWS Artifact</text>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">
+    <text x="614" y="195">Services in Scope page</text>
+    <text x="614" y="265">AWS Knowledge Center</text>
+    <text x="614" y="321">AWS Security Center</text>
+    <text x="614" y="377">AWS Security Blog</text>
+    <text x="614" y="447">AWS Marketplace</text>
+    <text x="614" y="503">AWS Trust and Safety</text>
+    <text x="614" y="559">AWS Trusted Advisor</text>
+  </g>
+</svg>
