@@ -1,0 +1,406 @@
+{
+  "title": "Practice set: VPC and network security",
+  "description": "Twelve exam-style questions on VPCs, subnets, gateways, route tables, security groups and network ACLs, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statement 3.5 (components of a VPC, security in a VPC)",
+    "Amazon VPC User Guide, What is Amazon VPC?, Subnets for your VPC, and Configure route tables",
+    "Amazon VPC User Guide, Enable internet access for a VPC using an internet gateway, and NAT gateways",
+    "Amazon VPC User Guide, Control traffic to your AWS resources using security groups, and Control subnet traffic with network access control lists",
+    "Amazon VPC User Guide, Infrastructure security in Amazon VPC (comparison of security groups and network ACLs)",
+    "Amazon Inspector User Guide, What is Amazon Inspector? (software vulnerabilities and unintended network exposure)"
+  ],
+  "questions": [
+    {
+      "id": "q01-own-network",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "A network of its own",
+      "prompt": "A company wants to launch AWS resources in a logically isolated network that it controls, with IP address ranges it chooses. Which AWS service provides this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon VPC",
+          "feedback": "Correct. A VPC is an isolated virtual network in which the company chooses address ranges, subnets and gateways."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Route 53",
+          "feedback": "Route 53 is a DNS service. It translates names into addresses and does not provide a network for resources."
+        },
+        {
+          "id": "c",
+          "text": "Elastic Load Balancing",
+          "feedback": "A load balancer shares traffic among servers inside a network. It is not the network."
+        },
+        {
+          "id": "d",
+          "text": "AWS Organizations",
+          "feedback": "Organizations manages several AWS accounts together, not networks."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "An isolated virtual network that you control is Amazon VPC."
+    },
+    {
+      "id": "q02-subnet-and-zone",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "How far a subnet reaches",
+      "prompt": "Which statement about subnets in an Amazon VPC is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A subnet spans all Availability Zones of a Region.",
+          "feedback": "The VPC does. Each of its subnets sits in one zone."
+        },
+        {
+          "id": "b",
+          "text": "A subnet can be shared by VPCs in different Regions.",
+          "feedback": "A subnet belongs to one VPC, and a VPC belongs to one Region."
+        },
+        {
+          "id": "c",
+          "text": "A subnet is always reachable from the internet.",
+          "feedback": "Only a public subnet has a direct route to the internet."
+        },
+        {
+          "id": "d",
+          "text": "A subnet is located in exactly one Availability Zone.",
+          "feedback": "Correct. To survive the failure of a zone, you use subnets in two or more zones."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "VPC: one Region, all its zones. Subnet: one zone."
+    },
+    {
+      "id": "q03-front-door",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "No visitors yet",
+      "prompt": "A company has launched a web server in a new VPC with a public IP address and a security group that allows HTTPS. Nobody on the internet can reach it, because the VPC has no connection to the internet at all. Which component is missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A NAT gateway",
+          "feedback": "A NAT gateway lets private servers start connections to the outside. Visitors could not come in through it."
+        },
+        {
+          "id": "b",
+          "text": "An internet gateway with a route to it",
+          "feedback": "Correct. The internet gateway connects the VPC with the internet, and the route table has to send internet traffic to it."
+        },
+        {
+          "id": "c",
+          "text": "A second security group",
+          "feedback": "The existing group already allows HTTPS. There is simply no path from the internet to the server."
+        },
+        {
+          "id": "d",
+          "text": "A network ACL",
+          "feedback": "A network ACL filters traffic. It does not create a connection to the internet."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "A VPC gets its connection to the internet from an internet gateway plus a route in the route table."
+    },
+    {
+      "id": "q04-patching-in-private",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "Updates for a hidden server",
+      "prompt": "A database server in a private subnet must fetch patches from the vendor's website. The security team insists that no connection from the internet to the server is possible. What should the company set up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A public IP address for the database server",
+          "feedback": "On its own this does not work without a route, and the aim is to keep the server hidden, not to expose it."
+        },
+        {
+          "id": "b",
+          "text": "A route from the private subnet to an internet gateway",
+          "feedback": "That would make the subnet public."
+        },
+        {
+          "id": "c",
+          "text": "A NAT gateway that the private subnet uses for outbound traffic",
+          "feedback": "Correct. The server can start connections to the vendor and get the replies, and nobody outside can start one to the server."
+        },
+        {
+          "id": "d",
+          "text": "A read replica in a public subnet",
+          "feedback": "A replica would put a copy of the data in reach of the internet and would not bring any patches."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Private servers that need to reach out, without being reached, use a NAT gateway."
+    },
+    {
+      "id": "q05-signposts",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "Which way does it go?",
+      "prompt": "Which component of an Amazon VPC determines where network traffic from a subnet is directed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A security group",
+          "feedback": "A security group decides what may reach or leave an instance, not which way it goes."
+        },
+        {
+          "id": "b",
+          "text": "A key pair",
+          "feedback": "A key pair proves who may log in to an EC2 instance."
+        },
+        {
+          "id": "c",
+          "text": "An Elastic IP address",
+          "feedback": "This is a fixed public address. It does not direct the traffic of a subnet."
+        },
+        {
+          "id": "d",
+          "text": "A route table",
+          "feedback": "Correct. Its routes say where traffic goes, for example to an internet gateway or a NAT gateway."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Route tables direct traffic. Security groups and network ACLs filter it."
+    },
+    {
+      "id": "q06-only-from-the-web-tier",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "Only the web servers may ask",
+      "prompt": "A database on an Amazon EC2 instance should accept connections only from the company's web servers, which are added and removed all day by Auto Scaling. What is the MOST suitable way to set this up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A security group rule that allows the web servers' security group",
+          "feedback": "Correct. A rule can name another security group, so new web servers are covered as soon as they start."
+        },
+        {
+          "id": "b",
+          "text": "A security group rule that denies everybody except the web servers",
+          "feedback": "Security groups have no deny rules. Everything that is not allowed is refused anyway."
+        },
+        {
+          "id": "c",
+          "text": "A network ACL with one rule for each web server's IP address",
+          "feedback": "The addresses change all day, so somebody would have to rewrite the rules again and again."
+        },
+        {
+          "id": "d",
+          "text": "A strong database password instead of any network rule",
+          "feedback": "A password is needed as well, but the database would still accept connections from everywhere."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A security group can refer to another security group, which fits servers that come and go."
+    },
+    {
+      "id": "q07-forgetful-guard",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "The replies never arrive",
+      "prompt": "An administrator adds a network ACL rule that allows inbound HTTPS requests to a subnet. The requests arrive at the server, but visitors never get a reply. What is the MOST likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Network ACLs can only deny traffic.",
+          "feedback": "They can allow and deny. The inbound rule in the scenario is an allow rule."
+        },
+        {
+          "id": "b",
+          "text": "Network ACLs are stateless, and no outbound rule allows the replies.",
+          "feedback": "Correct. A network ACL does not remember the request, so the reply needs its own rule."
+        },
+        {
+          "id": "c",
+          "text": "The security group of the server is stateless.",
+          "feedback": "Security groups are stateful. They let replies out automatically."
+        },
+        {
+          "id": "d",
+          "text": "The subnet needs a NAT gateway for replies.",
+          "feedback": "Replies to visitors go back through the internet gateway. A NAT gateway is for connections started by private servers."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Stateless means that each direction needs its own rule. That is the network ACL."
+    },
+    {
+      "id": "q08-instance-firewall",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "A firewall per instance",
+      "prompt": "Which feature acts as a virtual firewall that controls inbound and outbound traffic for a single Amazon EC2 instance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A network ACL",
+          "feedback": "A network ACL works at the edge of a subnet and covers everything in it."
+        },
+        {
+          "id": "b",
+          "text": "AWS Shield",
+          "feedback": "Shield protects against DDoS attacks. It has no rules for single instances."
+        },
+        {
+          "id": "c",
+          "text": "A security group",
+          "feedback": "Correct. A security group is attached to the instance and lists the traffic that is allowed."
+        },
+        {
+          "id": "d",
+          "text": "A route table",
+          "feedback": "A route table directs traffic and does not filter it."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Instance level: security group. Subnet level: network ACL."
+    },
+    {
+      "id": "q09-exposed-ports",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "Looking for open doors",
+      "prompt": "A security team wants to be told automatically if any of its Amazon EC2 instances can be reached from the internet without need or runs software with known vulnerabilities. Which AWS service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Inspector",
+          "feedback": "Correct. Inspector scans EC2 instances for software vulnerabilities and unintended network exposure and reports what it finds."
+        },
+        {
+          "id": "b",
+          "text": "A network ACL",
+          "feedback": "It enforces rules but does not check whether instances are exposed or out of date."
+        },
+        {
+          "id": "c",
+          "text": "AWS Artifact",
+          "feedback": "Artifact offers AWS's compliance reports for download. It does not scan instances."
+        },
+        {
+          "id": "d",
+          "text": "Amazon VPC route tables",
+          "feedback": "Route tables direct traffic. They do not report any weaknesses."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Inspector looks for weaknesses. Security groups and network ACLs enforce rules."
+    },
+    {
+      "id": "q10-surprise-on-the-bill",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "What does the network cost?",
+      "prompt": "A company creates a VPC with subnets, route tables, security groups, an internet gateway and a NAT gateway. Which of these components has an hourly charge?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The route tables",
+          "feedback": "There is no charge for route tables."
+        },
+        {
+          "id": "b",
+          "text": "The internet gateway",
+          "feedback": "The internet gateway itself is free. Only data transfer out to the internet is billed."
+        },
+        {
+          "id": "c",
+          "text": "The security groups",
+          "feedback": "Security groups cost nothing."
+        },
+        {
+          "id": "d",
+          "text": "The NAT gateway",
+          "feedback": "Correct. A NAT gateway is billed for every hour it exists and for the data that passes through it."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "A VPC and most of its parts are free. A NAT gateway is the usual exception."
+    },
+    {
+      "id": "q11-security-group-facts",
+      "type": "multi-choice",
+      "skill": "Task 3.5",
+      "title": "True for security groups",
+      "prompt": "Which statements about security groups are correct? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are stateful, so replies to allowed traffic are allowed automatically.",
+          "feedback": "Correct. A security group remembers the connections it has let through."
+        },
+        {
+          "id": "b",
+          "text": "They can contain rules that deny a specific IP address.",
+          "feedback": "Security groups have only allow rules. A network ACL can deny."
+        },
+        {
+          "id": "c",
+          "text": "They evaluate their rules in the order of their numbers.",
+          "feedback": "That is how a network ACL works. A security group looks at all its rules together."
+        },
+        {
+          "id": "d",
+          "text": "They control traffic for instances.",
+          "feedback": "Correct. A security group is attached to an instance and acts as its firewall."
+        },
+        {
+          "id": "e",
+          "text": "They connect a VPC to the internet.",
+          "feedback": "An internet gateway does that."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "d"
+      ],
+      "explanation": "Security group: instance level, allow rules only, stateful."
+    },
+    {
+      "id": "q12-two-tier-design",
+      "type": "multi-choice",
+      "skill": "Task 3.5",
+      "title": "Where does each server go?",
+      "prompt": "A company runs an online shop with public web servers and a database that holds customer data. Which placements follow AWS good practice? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Web servers and database in the same public subnet, to keep the design simple",
+          "feedback": "The database would sit in a subnet with a direct route to the internet for no benefit."
+        },
+        {
+          "id": "b",
+          "text": "Web servers in public subnets in two Availability Zones",
+          "feedback": "Correct. Visitors can reach them, and the shop survives the failure of a zone."
+        },
+        {
+          "id": "c",
+          "text": "All servers in one private subnet without any gateway or load balancer",
+          "feedback": "Visitors would have no way to reach the shop."
+        },
+        {
+          "id": "d",
+          "text": "The database in private subnets",
+          "feedback": "Correct. A private subnet has no direct route to the internet, which protects the customer data."
+        },
+        {
+          "id": "e",
+          "text": "The database outside any VPC, so that it cannot be attacked",
+          "feedback": "A database such as Amazon RDS always runs in a VPC. The private subnet is what shields it."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "What the public must reach goes into public subnets. Everything else belongs in private ones, spread over at least two zones."
+    }
+  ]
+}
