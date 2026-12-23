@@ -1,0 +1,406 @@
+{
+  "title": "Practice set: EC2 fundamentals",
+  "description": "Twelve exam-style questions on Amazon EC2: AMIs, instance families, instance states, and choosing between EC2 and a managed service, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statement 3.3 (appropriate use of EC2 instance types), with the related skill in 3.4 (EC2 hosted or AWS managed databases)",
+    "Amazon EC2 User Guide, What is Amazon EC2?, Amazon Machine Images in Amazon EC2, and Amazon EC2 key pairs",
+    "Amazon EC2 User Guide, Amazon EC2 instance state changes (billing by instance state)",
+    "Amazon EC2 instance types (aws.amazon.com/ec2/instance-types): the families and their example workloads",
+    "Amazon EC2 Instance Types guide, naming conventions and specifications",
+    "Amazon RDS User Guide, What is Amazon RDS? (responsibilities on Amazon EC2 and on Amazon RDS)"
+  ],
+  "questions": [
+    {
+      "id": "q01-no-part-stands-out",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "Nothing stands out",
+      "prompt": "A software company wants to move its internal code repository and a small company website to Amazon EC2. Neither puts unusual demands on the processor, memory or disks. Which instance family is the MOST suitable starting point?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Accelerated computing",
+          "feedback": "GPUs and other special chips would sit unused. Nothing here needs graphics or machine learning."
+        },
+        {
+          "id": "b",
+          "text": "General purpose",
+          "feedback": "Correct. General purpose instances balance compute, memory and networking, and AWS names web servers and code repositories as typical uses."
+        },
+        {
+          "id": "c",
+          "text": "Memory optimized",
+          "feedback": "This family is for large data sets held in memory. The scenario says memory demand is ordinary, so the extra memory would be wasted."
+        },
+        {
+          "id": "d",
+          "text": "Storage optimized",
+          "feedback": "This family is for heavy reading and writing on local disks, which neither workload does."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "When no single part is the bottleneck, start with general purpose and measure from there."
+    },
+    {
+      "id": "q02-overnight-simulation-batch",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "Processors flat out",
+      "prompt": "An engineering firm runs a batch of structural calculations every night. The calculations keep every vCPU at 100% for hours, use little memory and write only a small results file. Which EC2 instance family should the firm choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memory optimized",
+          "feedback": "The calculations use little memory, so a family that adds memory does not remove the bottleneck."
+        },
+        {
+          "id": "b",
+          "text": "General purpose",
+          "feedback": "It would run, but the firm would pay for memory it does not use while the processors, the real limit, stay no faster."
+        },
+        {
+          "id": "c",
+          "text": "Storage optimized",
+          "feedback": "Writing one small results file puts almost no load on a disk."
+        },
+        {
+          "id": "d",
+          "text": "Compute optimized",
+          "feedback": "Correct. The work is limited by processing power, and AWS names batch processing as a typical compute optimized workload."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Batch work with the processors at 100% and memory to spare is compute bound: compute optimized."
+    },
+    {
+      "id": "q03-local-disk-throughput",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "Terabytes from local disks",
+      "prompt": "A company runs its own high-throughput database on Amazon EC2. The database constantly reads and writes many terabytes on disks inside the server and needs very low latency for each operation. Which instance family is designed for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Storage optimized",
+          "feedback": "Correct. Storage optimized instances are designed for high read and write access to very large data sets on local storage, with low-latency random operations."
+        },
+        {
+          "id": "b",
+          "text": "Compute optimized",
+          "feedback": "The scenario is limited by reading and writing data, not by calculation."
+        },
+        {
+          "id": "c",
+          "text": "Memory optimized",
+          "feedback": "Tempting, because databases often like memory, but this one works from disk: many terabytes read and written on local storage."
+        },
+        {
+          "id": "d",
+          "text": "Accelerated computing",
+          "feedback": "Accelerators speed up calculations such as machine learning. They do nothing for disk access."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Very large data sets read from and written to local disks point to storage optimized."
+    },
+    {
+      "id": "q04-train-a-model",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "Training needs a special chip",
+      "prompt": "A hospital research team wants to train a deep learning model on X-ray images. Its software is written to run on GPUs. Which EC2 instance family should the team use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Compute optimized",
+          "feedback": "These have fast ordinary processors but no GPUs, so the team's software could not use the hardware it was written for."
+        },
+        {
+          "id": "b",
+          "text": "General purpose",
+          "feedback": "A balanced instance has no GPU. Training would be very slow or would not run."
+        },
+        {
+          "id": "c",
+          "text": "Accelerated computing",
+          "feedback": "Correct. Accelerated computing instances add hardware accelerators such as GPUs, which machine learning training relies on."
+        },
+        {
+          "id": "d",
+          "text": "Storage optimized",
+          "feedback": "Fast local disks help with reading files, but the requirement is a GPU."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "GPU or another hardware accelerator in the scenario: accelerated computing."
+    },
+    {
+      "id": "q05-in-memory-database",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "All of it in memory",
+      "prompt": "A retailer is moving an in-memory database to Amazon EC2. The whole database, about 700 GB, has to fit in the memory of one instance. Which instance family is the MOST appropriate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "General purpose",
+          "feedback": "A general purpose instance with that much memory would also bring many processors the database does not need."
+        },
+        {
+          "id": "b",
+          "text": "Memory optimized",
+          "feedback": "Correct. Memory optimized instances have the most memory for each vCPU, and AWS names in-memory databases as a typical use."
+        },
+        {
+          "id": "c",
+          "text": "Storage optimized",
+          "feedback": "The database lives in memory, not on local disks, so faster disks do not help."
+        },
+        {
+          "id": "d",
+          "text": "Compute optimized",
+          "feedback": "This family has the least memory for each vCPU, the opposite of what the database needs."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "An in-memory database runs out of memory first, so it belongs on memory optimized instances."
+    },
+    {
+      "id": "q06-ready-made-appliance",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "A server that arrives ready",
+      "prompt": "A company wants to run a security vendor's firewall software on Amazon EC2. It wants to launch an instance with the vendor's software already installed and configured, and to pay for the software on its AWS bill. What should the company use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A key pair from the vendor",
+          "feedback": "A key pair proves who may log in to an instance. It contains no software."
+        },
+        {
+          "id": "b",
+          "text": "A security group shared by the vendor",
+          "feedback": "A security group is a set of firewall rules around an instance. It does not install software on it."
+        },
+        {
+          "id": "c",
+          "text": "A larger instance type",
+          "feedback": "The instance type decides the hardware. It says nothing about the software installed."
+        },
+        {
+          "id": "d",
+          "text": "An AMI from AWS Marketplace",
+          "feedback": "Correct. Vendors sell AMIs in AWS Marketplace with their product preinstalled, and the charges appear on the AWS bill."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "An AMI carries the software, and AWS Marketplace is where vendors sell ready-made ones."
+    },
+    {
+      "id": "q07-same-server-new-region",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "The same server, another Region",
+      "prompt": "A company launches all its web servers in the Europe (Frankfurt) Region from its own AMI. It wants to launch identical servers in the Asia Pacific (Tokyo) Region. What must it do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Copy the AMI to the Tokyo Region",
+          "feedback": "Correct. An AMI belongs to one Region. After it is copied, the company can launch identical instances in Tokyo."
+        },
+        {
+          "id": "b",
+          "text": "Copy the key pair to the vendor of the operating system",
+          "feedback": "Key pairs are for logging in and have nothing to do with where an image is available. Nobody else should ever receive the private key."
+        },
+        {
+          "id": "c",
+          "text": "Move the running instances from Frankfurt to Tokyo",
+          "feedback": "A running instance cannot be moved to another Region. A copy of the image is how the same server is started elsewhere."
+        },
+        {
+          "id": "d",
+          "text": "Nothing, because an AMI can be used from every Region",
+          "feedback": "An AMI is specific to the Region it is in, so it has to be copied before Tokyo can use it."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "AMIs are regional. Copy one to a second Region to launch the same server there."
+    },
+    {
+      "id": "q08-between-two-courses",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "Quiet for a month",
+      "prompt": "A training company uses 20 EC2 instances with Amazon EBS volumes for a course that runs every second month. Between courses nobody uses the instances, but the exercises saved on their volumes must be there for the next course. What should the company do between courses to reduce cost?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave the instances running, because idle instances are not billed",
+          "feedback": "A running instance is billed by the second whether or not anybody uses it."
+        },
+        {
+          "id": "b",
+          "text": "Terminate the instances",
+          "feedback": "Terminating deletes the instances for good, and by default the root volume goes with them. The company would have to set up everything again."
+        },
+        {
+          "id": "c",
+          "text": "Stop the instances",
+          "feedback": "Correct. A stopped instance has no instance charge and can be started again, and its EBS volumes keep the exercises. Only the storage is billed."
+        },
+        {
+          "id": "d",
+          "text": "Reboot the instances",
+          "feedback": "A reboot restarts the operating system. The instance keeps running and keeps being billed."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Stop pauses the instance charge and keeps the EBS data. Terminate deletes the instance."
+    },
+    {
+      "id": "q09-unsupported-extension",
+      "type": "single-choice",
+      "skill": "Task 3.4",
+      "title": "The extension RDS does not have",
+      "prompt": "A mapping company's database depends on a custom extension that its developers compile and install in the operating system themselves. The managed database services do not support it. The company accepts that it will do the patching and backups. Where should it run the database?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon RDS",
+          "feedback": "RDS gives no access to the server's operating system, and the scenario says that managed services do not support the extension."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EC2",
+          "feedback": "Correct. On EC2 the company controls the operating system and can install anything, in exchange for doing the patching and backups itself."
+        },
+        {
+          "id": "c",
+          "text": "AWS Lambda",
+          "feedback": "Lambda runs short pieces of code when something happens. It is not a place to run a database."
+        },
+        {
+          "id": "d",
+          "text": "Amazon DynamoDB",
+          "feedback": "DynamoDB is a managed NoSQL database, so it accepts no custom extension in an operating system."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Needing the operating system, for example to install an unsupported extension, is the classic reason to host a database on EC2."
+    },
+    {
+      "id": "q10-least-admin-database",
+      "type": "single-choice",
+      "skill": "Task 3.4",
+      "title": "Nobody to look after it",
+      "prompt": "A three-person startup needs a standard MySQL database for its web shop. Nobody on the team has time to patch servers or manage backups. Which option meets the need with the LEAST operational overhead?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Install MySQL on a memory optimized EC2 instance",
+          "feedback": "More memory does not change who does the work. The team would still patch and back up the server and the database."
+        },
+        {
+          "id": "b",
+          "text": "Install MySQL on two EC2 instances in different Availability Zones",
+          "feedback": "This adds availability and doubles the work: two servers to patch and a copy to keep in step."
+        },
+        {
+          "id": "c",
+          "text": "Launch an EC2 instance from a Marketplace AMI with MySQL installed",
+          "feedback": "The AMI saves the first installation. Every patch and backup afterwards is still the team's job."
+        },
+        {
+          "id": "d",
+          "text": "Use Amazon RDS for MySQL",
+          "feedback": "Correct. RDS patches the operating system and the database and takes the backups, so the team only uses the database."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "A standard database and \"least operational overhead\" point to the managed service, Amazon RDS."
+    },
+    {
+      "id": "q11-what-you-choose",
+      "type": "multi-choice",
+      "skill": "Task 3.3",
+      "title": "Your choices at launch",
+      "prompt": "A company is about to launch its first Amazon EC2 instance. Which of the following does the company choose? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Amazon Machine Image that the instance starts from",
+          "feedback": "Correct. The AMI decides the operating system and the software the instance starts with, and an AMI must be named at launch."
+        },
+        {
+          "id": "b",
+          "text": "The version of the virtualization software on the physical server",
+          "feedback": "The virtualization layer is AWS's responsibility. Customers never see or choose its version."
+        },
+        {
+          "id": "c",
+          "text": "The instance type, which sets the CPU, memory, storage and network capacity",
+          "feedback": "Correct. The instance type decides the hardware the instance gets."
+        },
+        {
+          "id": "d",
+          "text": "The building in which the physical server stands",
+          "feedback": "The company chooses a Region and an Availability Zone. AWS does not let customers pick a building."
+        },
+        {
+          "id": "e",
+          "text": "The schedule on which AWS replaces failed hardware",
+          "feedback": "Maintaining and replacing hardware is AWS's work and AWS's decision."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "The customer picks the software (AMI) and the hardware profile (instance type). The building, the physical servers and the virtualization are AWS's."
+    },
+    {
+      "id": "q12-when-ec2-fits",
+      "type": "multi-choice",
+      "skill": "Task 3.3",
+      "title": "Reasons to pick EC2",
+      "prompt": "A company is deciding between Amazon EC2 and managed AWS services for several applications. Which requirements are reasons to choose Amazon EC2? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The team wants AWS to patch the operating system.",
+          "feedback": "That is a reason to choose a managed service. On EC2 the customer patches the guest operating system."
+        },
+        {
+          "id": "b",
+          "text": "An application needs a specific operating system version with a custom kernel setting.",
+          "feedback": "Correct. Only a server whose operating system the company controls allows this, and on AWS that means EC2."
+        },
+        {
+          "id": "c",
+          "text": "The code should run only when a file arrives, with nothing to pay in between.",
+          "feedback": "That describes AWS Lambda. An EC2 instance waiting for files is billed while it waits."
+        },
+        {
+          "id": "d",
+          "text": "A packaged business application must be installed on a server with administrator rights.",
+          "feedback": "Correct. On EC2 the company has administrator access and can install any software the operating system supports."
+        },
+        {
+          "id": "e",
+          "text": "The company wants the least operational overhead.",
+          "feedback": "EC2 is the compute service that leaves the most work with the customer."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "Control of the operating system and the freedom to install anything are what EC2 offers and managed services give up."
+    }
+  ]
+}
