@@ -1,0 +1,73 @@
+<svg viewBox="0 0 960 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six shapes of work and the way to buy compute for each. Steady work all year: Savings Plans or Reserved Instances. Unpredictable or short work: On-Demand. Work that can stop and continue: Spot Instances. Work that must have room in one zone: a Capacity Reservation. Software whose license counts cores: a Dedicated Host. A rule against shared hardware: Dedicated Instances.">
+  <defs>
+    <marker id="f32a-arrow-26221c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="630" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="598" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">WHAT SHAPE IS THE WORK?</text>
+  <text x="40" y="98" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">How do you pay for the hours?</text>
+  <rect x="40" y="112" width="104" height="62" rx="6" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="162" y="139" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">steady, all day</text>
+  <text x="162" y="163" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">and all year</text>
+  <path d="M410,143 L464,143" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f32a-arrow-26221c)" />
+  <rect x="472" y="112" width="448" height="62" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="490" y="138" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">Savings Plans or Reserved Instances</text>
+  <text x="490" y="162" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">a promise for 1 or 3 years, a lower price</text>
+  <rect x="40" y="186" width="104" height="62" rx="6" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="162" y="213" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">unpredictable, short,</text>
+  <text x="162" y="237" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">or still new</text>
+  <path d="M410,217 L464,217" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f32a-arrow-26221c)" />
+  <rect x="472" y="186" width="448" height="62" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="490" y="212" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">On-Demand</text>
+  <text x="490" y="236" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">no promise, stop whenever you like</text>
+  <rect x="40" y="260" width="104" height="62" rx="6" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="162" y="287" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">can stop halfway</text>
+  <text x="162" y="311" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">and continue later</text>
+  <path d="M410,291 L464,291" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f32a-arrow-26221c)" />
+  <rect x="472" y="260" width="448" height="62" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="490" y="286" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">Spot Instances</text>
+  <text x="490" y="310" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">spare servers, the biggest discount</text>
+  <text x="40" y="364" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">Do you need something special from the hardware?</text>
+  <rect x="40" y="378" width="104" height="62" rx="6" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="162" y="405" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">must have room in one</text>
+  <text x="162" y="429" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">zone at a set moment</text>
+  <path d="M410,409 L464,409" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f32a-arrow-26221c)" />
+  <rect x="472" y="378" width="448" height="62" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="490" y="404" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Capacity Reservation</text>
+  <text x="490" y="428" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">servers held for you, no discount</text>
+  <rect x="40" y="452" width="104" height="62" rx="6" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="162" y="479" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">license counts sockets</text>
+  <text x="162" y="503" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">or processor cores</text>
+  <path d="M410,483 L464,483" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f32a-arrow-26221c)" />
+  <rect x="472" y="452" width="448" height="62" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="490" y="478" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Dedicated Host</text>
+  <text x="490" y="502" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">a whole server whose parts you can see</text>
+  <rect x="40" y="526" width="104" height="62" rx="6" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="162" y="553" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">rule: no hardware shared</text>
+  <text x="162" y="577" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">with other customers</text>
+  <path d="M410,557 L464,557" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f32a-arrow-26221c)" />
+  <rect x="472" y="526" width="448" height="62" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="490" y="552" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Dedicated Instances</text>
+  <text x="490" y="576" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">hardware that only your account uses</text>
+
+  <!-- icons -->
+  <path d="M52,162 V134 H132 V162 Z" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <path d="M52,232 L62,228 L70,233 L78,200 L86,226 L98,230 L108,212 L116,232 L132,228" fill="none" stroke="#9c3b27" stroke-width="2.5" />
+  <rect x="52" y="280" width="22" height="24" rx="2" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <rect x="82" y="280" width="12" height="24" rx="2" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <rect x="102" y="280" width="30" height="24" rx="2" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <rect x="76" y="388" width="32" height="42" rx="2" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <path d="M52,430 H132" fill="none" stroke="#9c3b27" stroke-width="2" />
+  <rect x="70" y="383" width="44" height="47" rx="3" fill="none" stroke="#9c3b27" stroke-width="1.5" stroke-dasharray="4 3" />
+  <rect x="74" y="465" width="36" height="36" rx="3" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <path d="M66,474 H74 M110,474 H118" fill="none" stroke="#9c3b27" stroke-width="2" />
+  <path d="M83,457 V465 M83,501 V509" fill="none" stroke="#9c3b27" stroke-width="2" />
+  <path d="M66,483 H74 M110,483 H118" fill="none" stroke="#9c3b27" stroke-width="2" />
+  <path d="M92,457 V465 M92,501 V509" fill="none" stroke="#9c3b27" stroke-width="2" />
+  <path d="M66,492 H74 M110,492 H118" fill="none" stroke="#9c3b27" stroke-width="2" />
+  <path d="M101,457 V465 M101,501 V509" fill="none" stroke="#9c3b27" stroke-width="2" />
+  <rect x="74" y="554" width="36" height="26" rx="3" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <path d="M81,554 V545 A11,11 0 0 1 103,545 V554" fill="none" stroke="#9c3b27" stroke-width="2.5" />
+</svg>
