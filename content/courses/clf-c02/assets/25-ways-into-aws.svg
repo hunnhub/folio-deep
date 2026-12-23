@@ -1,0 +1,42 @@
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three private ways into a VPC. An office connects with AWS Site-to-Site VPN, an encrypted tunnel through the internet that is quick to set up. A data center connects with AWS Direct Connect, a dedicated private line that avoids the internet. A single person with a laptop connects with AWS Client VPN. A Transit Gateway acts as the hub and passes the traffic on to several VPCs.">
+  <defs>
+    <marker id="f25w-arrow-26221c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+    <marker id="f25w-arrow-2f7e63" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f7e63" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="560" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="528" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">THREE PRIVATE WAYS IN</text>
+  <rect x="600" y="84" width="324" height="440" rx="12" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" />
+  <text x="620" y="114" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">AWS</text>
+  <rect x="624" y="236" width="118" height="124" rx="10" fill="#fdfcfa" stroke="#9c3b27" stroke-width="2.5" />
+  <text x="683" y="292" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">Transit</text>
+  <text x="683" y="316" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">Gateway</text>
+  <rect x="806" y="140" width="98" height="64" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="855" y="179" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">VPC 1</text>
+  <rect x="806" y="266" width="98" height="64" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="855" y="305" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">VPC 2</text>
+  <rect x="806" y="392" width="98" height="64" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="855" y="431" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">VPC 3</text>
+  <path d="M742,270 L800,184" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f25w-arrow-26221c)" />
+  <path d="M742,298 L800,298" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f25w-arrow-26221c)" />
+  <path d="M742,326 L800,412" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f25w-arrow-26221c)" />
+  <rect x="40" y="102" width="150" height="72" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="115" y="145" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">office</text>
+  <path d="M190,138 H520 C580,138 560,262 618,262" fill="none" stroke="#2f7e63" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#f25w-arrow-2f7e63)" />
+  <text x="212" y="124" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Site-to-Site VPN</text>
+  <text x="212" y="168" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">encrypted, over the internet</text>
+  <rect x="40" y="262" width="150" height="72" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="115" y="305" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">data center</text>
+  <path d="M190,298 L618,298" fill="none" stroke="#26221c" stroke-width="4" marker-end="url(#f25w-arrow-26221c)" />
+  <text x="212" y="284" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Direct Connect</text>
+  <text x="212" y="328" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">private line, no internet</text>
+  <rect x="40" y="422" width="150" height="72" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="115" y="465" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">one laptop</text>
+  <path d="M190,458 H520 C580,458 560,334 618,334" fill="none" stroke="#2f7e63" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#f25w-arrow-2f7e63)" />
+  <text x="212" y="444" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Client VPN</text>
+  <text x="212" y="488" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">for single people</text>
+</svg>
