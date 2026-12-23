@@ -143,7 +143,7 @@ The **Topics** page of this guide lists every skill in AWS's official exam guide
 
 You don't need an AWS account to pass. Clicking through the real console does make services stick, though, so here is the safe way to set one up.
 
-New AWS accounts created since July 15, 2025 start on the **Free plan**: $100 in credits at sign-up, up to $100 more for trying certain services, for six months or until the credits run out. You still need a payment method to sign up, and you are not charged on the Free plan unless you upgrade to a paid plan.
+New AWS accounts created since July 15, 2025 start on the **Free plan**: $100 in credits at sign-up, up to $100 more for trying certain services, for six months or until the credits run out. Most new customers no longer need a payment method to sign up, though AWS may ask for one to check who you are. You are not charged on the Free plan unless you upgrade to a paid plan.
 
 Do two things on the first day. Turn on multi-factor authentication (MFA) for the root user, the all-powerful login you signed up with, and then stop using it for everyday work; lesson 12 explains why. Then open AWS Budgets and create a budget that emails you when spending goes above zero; lesson 34 covers Budgets. Both are exam topics, so the setup is study too.
 
