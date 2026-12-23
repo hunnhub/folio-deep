@@ -1,0 +1,80 @@
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An AWS Organizations tree and what one user can do. At the top is the root. Under it sit the management account, which SCPs never limit; the Production OU, with only the default SCP FullAWSAccess, holding accounts prod-shop and prod-data; and the Sandbox OU, with an SCP that allows only the EU Regions, holding accounts dev-ana and dev-ben. Below, three bars for ana, an administrator in dev-ana. Her IAM policy, AdministratorAccess, allows every action in every Region. The SCP allows only the EU Regions, and the rest is denied by the SCP. Her effective permissions are the overlap: every action, EU Regions only. A note says an SCP grants nothing: with no IAM policy, ana could do nothing at all.">
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="600" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="568" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Title -->
+  <text x="40" y="56" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="3" fill="#26221c">AN SCP SETS THE CEILING, IAM GRANTS UNDER IT</text>
+
+  <!-- Tree connectors -->
+  <g fill="none" stroke="#7c7468" stroke-width="1.5">
+    <path d="M480,120 V136 M180,136 H780 M180,136 V150 M480,136 V150 M780,136 V150" />
+    <path d="M480,222 V234 M420,234 H540 M420,234 V244 M540,234 V244" />
+    <path d="M780,222 V234 M720,234 H840 M720,234 V244 M840,234 V244" />
+  </g>
+
+  <!-- Root -->
+  <rect x="400" y="76" width="160" height="44" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="480" y="105" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">Root</text>
+
+  <!-- Management account and the two OUs -->
+  <rect x="60" y="150" width="240" height="72" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <rect x="360" y="150" width="240" height="72" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <rect x="660" y="150" width="240" height="72" rx="8" fill="#fdfcfa" stroke="#9c3b27" stroke-width="2.5" />
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">
+    <text x="76" y="180">management account</text>
+    <text x="376" y="180">OU: Production</text>
+    <text x="676" y="180">OU: Sandbox</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18">
+    <text x="76" y="208" fill="#7c7468">never limited by SCPs</text>
+    <text x="376" y="208" fill="#7c7468">SCP: FullAWSAccess</text>
+    <text x="676" y="208" fill="#9c3b27">SCP: EU Regions only</text>
+  </g>
+
+  <!-- Member accounts -->
+  <g fill="#fdfcfa" stroke="#3a6b8a" stroke-width="1.5">
+    <rect x="364" y="244" width="112" height="40" rx="6" />
+    <rect x="484" y="244" width="112" height="40" rx="6" />
+    <rect x="664" y="244" width="112" height="40" rx="6" />
+    <rect x="784" y="244" width="112" height="40" rx="6" />
+  </g>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c" text-anchor="middle">
+    <text x="420" y="270">prod-shop</text>
+    <text x="540" y="270">prod-data</text>
+    <text x="720" y="270">dev-ana</text>
+    <text x="840" y="270">dev-ben</text>
+  </g>
+
+  <!-- Divider -->
+  <line x1="32" y1="310" x2="928" y2="310" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- What ana can do -->
+  <text x="52" y="346" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">Ana is an administrator in dev-ana. What can she actually do?</text>
+
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">
+    <text x="52" y="398">IAM policy</text>
+    <text x="52" y="456">SCP</text>
+    <text x="52" y="514">Effective</text>
+  </g>
+
+  <!-- Row 1: the IAM policy allows everything -->
+  <rect x="240" y="370" width="660" height="44" rx="6" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="256" y="398" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">AdministratorAccess: every action, every Region</text>
+
+  <!-- Row 2: the SCP allows only the EU -->
+  <rect x="240" y="428" width="320" height="44" rx="6" fill="#fdfcfa" stroke="#9c3b27" stroke-width="2" />
+  <rect x="566" y="428" width="334" height="44" rx="6" fill="none" stroke="#7c7468" stroke-width="1.5" stroke-dasharray="5 5" />
+  <text x="256" y="456" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#9c3b27">only the EU Regions</text>
+  <text x="582" y="456" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">denied by the SCP</text>
+
+  <!-- Row 3: the overlap -->
+  <rect x="240" y="486" width="320" height="44" rx="6" fill="#fdfcfa" stroke="#2f7e63" stroke-width="2.5" />
+  <text x="256" y="514" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#2f7e63">every action, EU Regions only</text>
+
+  <!-- The ceiling -->
+  <line x1="563" y1="420" x2="563" y2="538" stroke="#9c3b27" stroke-width="2" stroke-dasharray="6 5" />
+
+  <!-- The trap -->
+  <text x="52" y="566" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">An SCP grants nothing: with no IAM policy, ana could do nothing at all.</text>
+</svg>
