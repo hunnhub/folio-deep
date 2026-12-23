@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useSyncExternalStore } from "react";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
 
 /**
  * Per-course lesson completion, persisted in the browser. Progress is private
@@ -49,6 +49,50 @@ function subscribeToProgress(courseSlug: string, onStoreChange: () => void) {
 function subscribeHydration(onStoreChange: () => void) {
   queueMicrotask(onStoreChange);
   return () => {};
+}
+
+/**
+ * Completed lessons for several guides at once, for views that list guides
+ * (the shelf). Read-only; each guide's array is the same cached snapshot
+ * useCourseProgress returns. Empty for every guide until hydration.
+ */
+export function useCoursesProgress(
+  courseSlugs: readonly string[]
+): Record<string, string[]> {
+  const key = courseSlugs.join("|");
+  const signature = useSyncExternalStore(
+    useCallback((onStoreChange: () => void) => {
+      function onStorage(event: StorageEvent) {
+        if (event.key?.startsWith("course-progress:")) onStoreChange();
+      }
+      window.addEventListener("storage", onStorage);
+      window.addEventListener(EVENT, onStoreChange);
+      return () => {
+        window.removeEventListener("storage", onStorage);
+        window.removeEventListener(EVENT, onStoreChange);
+      };
+    }, []),
+    // A plain string, so an unchanged store compares equal between reads.
+    useCallback(() => {
+      try {
+        return key
+          .split("|")
+          .map((slug) => localStorage.getItem(keyFor(slug)) ?? "")
+          .join("\n");
+      } catch {
+        return "";
+      }
+    }, [key]),
+    () => ""
+  );
+
+  return useMemo(() => {
+    const progress: Record<string, string[]> = {};
+    for (const slug of key.split("|")) {
+      progress[slug] = signature === "" ? EMPTY : readSnapshot(slug);
+    }
+    return progress;
+  }, [key, signature]);
 }
 
 export function useCourseProgress(courseSlug: string) {
