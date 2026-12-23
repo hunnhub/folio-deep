@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { isCourseVisible, type CourseVisibilityOptions } from "./courses";
+import { EXAM_TOOLS } from "./exercise-types";
 import type {
   ExamRoomConfig,
   ExerciseOption,
@@ -288,6 +289,17 @@ export function readExamRoom(courseSlug: string): ExamRoomConfig | undefined {
     const paceQuestions = asNumber(pace?.questions);
     const paceMinutes = asNumber(pace?.minutes);
     const passPercent = asNumber(room.passPercent);
+    const screen =
+      room.realScreen && typeof room.realScreen === "object"
+        ? (room.realScreen as Record<string, unknown>)
+        : {};
+    const realScreen = Object.fromEntries(
+      EXAM_TOOLS.flatMap((tool) => {
+        const text = asString(screen[tool]);
+        return text ? [[tool, text]] : [];
+      })
+    ) as ExamRoomConfig["realScreen"];
+    const examDay = asStringArray(room.examDay);
     return {
       examName,
       sectionLabel: asString(room.sectionLabel) ?? "Section",
@@ -296,6 +308,8 @@ export function readExamRoom(courseSlug: string): ExamRoomConfig | undefined {
       ...(paceQuestions && paceMinutes
         ? { pace: { questions: paceQuestions, minutes: paceMinutes } }
         : {}),
+      ...(realScreen && Object.keys(realScreen).length > 0 ? { realScreen } : {}),
+      ...(examDay && examDay.length > 0 ? { examDay } : {}),
     };
   } catch {
     return undefined;

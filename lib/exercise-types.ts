@@ -21,9 +21,28 @@ export type ExamRoomConfig = {
   domains: ExamRoomDomain[];
   /** Rough share of correct answers needed to pass; the readiness meter's line. Default 70. */
   passPercent?: number;
-  /** The real exam's pace, for the briefing: e.g. 65 questions in 90 minutes. */
+  /** The real exam's pace, for the start page: e.g. 65 questions in 90 minutes. */
   pace?: { questions: number; minutes: number };
+  /**
+   * What the real test screen has, tool by tool, so the start page can say
+   * which parts of this room are the real thing and which are only a study
+   * aid. Tools left out are not compared.
+   */
+  realScreen?: Partial<Record<ExamTool, string>>;
+  /** Shown before the clock of a full-length mock starts: what exam day is like. */
+  examDay?: string[];
 };
+
+export const EXAM_TOOLS = [
+  "clock",
+  "flag",
+  "move",
+  "review",
+  "board",
+  "display",
+  "aids",
+] as const;
+export type ExamTool = (typeof EXAM_TOOLS)[number];
 
 export type ExerciseOption = {
   id: string;
