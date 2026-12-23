@@ -102,3 +102,68 @@
   height: 0.625rem;
   max-width: 0.875rem;
 }
+
+/* ── Bookmark ribbon ─────────────────────────────────────────────────────── */
+
+.bookmark-ribbon {
+  position: absolute;
+  top: -1px;
+  right: 1.25rem;
+  width: 0.75rem;
+  height: 1.75rem;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+}
+
+/* The same mark, small, on the lesson the reader is up to. */
+.lesson-row[data-next="true"] .lesson-row__mark::before {
+  content: "";
+  position: absolute;
+  left: -0.875rem;
+  top: 0.2rem;
+  width: 0.375rem;
+  height: 0.875rem;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+}
+
+/* ── Buttons on the desk ─────────────────────────────────────────────────── */
+
+.desk-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  background: var(--ink);
+  padding: 0 1.15rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--paper);
+  transition: background-color 0.2s ease;
+}
+.desk-button:hover {
+  background: var(--accent-strong);
+}
+[data-theme="dark"] .desk-button:hover {
+  background: var(--accent);
+  color: #1a1916;
+}
+.desk-button svg {
+  transition: transform 0.2s ease;
+}
+.desk-button:hover svg {
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-cover,
+  .desk-button svg {
+    transition: none;
+  }
+  .shelf-guide:hover .guide-cover,
+  .shelf-guide:focus-within .guide-cover,
+  .desk-button:hover svg {
+    transform: none;
+  }
+}
