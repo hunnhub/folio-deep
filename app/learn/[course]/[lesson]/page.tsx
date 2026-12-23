@@ -51,6 +51,7 @@ import { usesVisualKit } from "@/lib/lesson-blocks/visual-kit";
 import { CloudKitEnhancer } from "@/components/cloud-kit";
 import { usesCloudKit } from "@/lib/lesson-blocks/cloud-kit";
 import { getAccessibleLessonWithContext } from "@/lib/learn-access";
+import { LessonBookmark } from "@/components/lesson-bookmark";
 import { lessonLabel } from "@/lib/lesson-number";
 
 type Props = { params: Promise<{ course: string; lesson: string }> };
@@ -171,6 +172,7 @@ export default async function LessonPage({ params }: Props) {
         )}
       />
       <ReadingProgress />
+      <LessonBookmark courseSlug={data.slug} lessonSlug={current.slug} />
 
       <CourseNavDrawer position={{ number: current.number }}>
         <CourseSidebar
