@@ -180,7 +180,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Attach a policy with only the interns' permissions to the Interns group, because IAM groups cannot contain other groups.",
+          "text": "Attach a policy with only the interns' permissions to the Interns group.",
           "feedback": "Correct. Groups hold users only, so nesting is not possible. A separate policy on the Interns group gives interns exactly their subset, which is least privilege."
         },
         {
@@ -322,7 +322,7 @@
         },
         {
           "id": "c",
-          "text": "Give each engineer an individual identity, and grant their shared permissions through a group.",
+          "text": "Give each engineer an individual identity, and put them in one group.",
           "feedback": "Correct. One identity per person makes every action traceable, and a group keeps their identical permissions easy to manage."
         },
         {
@@ -382,7 +382,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Replace AdministratorAccess with a policy that allows only deploying Lambda functions and reading their logs.",
+          "text": "Replace AdministratorAccess with a policy for only those two tasks.",
           "feedback": "Correct. Least privilege starts from what the job needs. A mistake or a stolen password can then only do what the job allowed."
         },
         {
