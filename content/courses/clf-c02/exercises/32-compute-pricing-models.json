@@ -1,0 +1,409 @@
+{
+  "title": "Practice set: paying for compute",
+  "description": "Twelve exam-style questions on On-Demand and Spot Instances, Reserved Instances, Savings Plans, dedicated hardware and Capacity Reservations, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statement 4.1 (compute purchasing options, Reserved Instance flexibility, Reserved Instance behavior in AWS Organizations)",
+    "Amazon EC2 User Guide, Amazon EC2 billing and purchasing options, https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
+    "Amazon EC2 User Guide, Reserved Instances: overview, offering classes, regional and zonal scope, how discounts are applied, exchanging, and the Reserved Instance Marketplace, https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html",
+    "Savings Plans User Guide, Savings Plans types, and Compute Savings Plans and Reserved Instances, https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+    "AWS Savings Plans FAQs (payment options, Database Savings Plans, AWS Organizations), https://aws.amazon.com/savingsplans/faqs/",
+    "AWS Billing User Guide, Reserved Instances and Savings Plans discount sharing, https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html",
+    "Amazon EC2 User Guide, Spot Instances, Spot best practices and interruption notices, https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+    "Amazon EC2 User Guide, Dedicated Hosts and Dedicated Instances, https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
+    "Amazon EC2 User Guide, On-Demand Capacity Reservations, pricing and billing, https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html"
+  ],
+  "questions": [
+    {
+      "id": "q01-gene-samples",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "Forty thousand samples",
+      "prompt": "A research lab will analyze 40,000 gene samples on Amazon EC2 over the next two months. Each sample is a separate task of about ten minutes, and a task that fails is simply run again. There is no fixed deadline. Which purchasing option costs the LEAST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On-Demand Instances",
+          "feedback": "They would work, but the lab would pay the full price for safety from interruptions that it does not need."
+        },
+        {
+          "id": "b",
+          "text": "Standard Reserved Instances",
+          "feedback": "The shortest term is one year. The lab would go on paying for ten months after the last sample."
+        },
+        {
+          "id": "c",
+          "text": "Spot Instances",
+          "feedback": "Correct. Small tasks that can be repeated lose almost nothing when an instance is taken back, and Spot has the biggest discount."
+        },
+        {
+          "id": "d",
+          "text": "Dedicated Hosts",
+          "feedback": "A whole physical server costs more, and nothing in the scenario asks for separate hardware or a license tied to it."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Many small tasks, repeatable, no deadline: that is work for spare capacity, so choose Spot Instances."
+    },
+    {
+      "id": "q02-first-launch",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "A launch into the unknown",
+      "prompt": "A startup is about to release its first mobile game. The game servers must run without interruption, and nobody can say whether there will be a thousand players or a million. The founders want to watch the real usage for some months before they sign anything. Which option should they use for now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Convertible Reserved Instances",
+          "feedback": "They can be exchanged for another kind of instance later, but the startup would already be bound to pay for at least a year."
+        },
+        {
+          "id": "b",
+          "text": "On-Demand Instances",
+          "feedback": "Correct. The startup can add and remove servers as players come and go, and it owes nothing beyond what it uses. Once the usage is known, it can commit."
+        },
+        {
+          "id": "c",
+          "text": "Spot Instances",
+          "feedback": "AWS can take them back at two minutes' notice, and players would be thrown out of their games."
+        },
+        {
+          "id": "d",
+          "text": "A Compute Savings Plan",
+          "feedback": "It is flexible about the kind of instance, but it is still a promise to spend a fixed amount every hour for one or three years."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Unknown usage and no interruptions allowed: start On-Demand, measure, and commit later."
+    },
+    {
+      "id": "q03-nothing-will-change",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "Four servers, three years",
+      "prompt": "A hospital runs its records system on four Amazon EC2 instances of the same type, day and night. The vendor has fixed this setup for the next three years. The hospital has the budget to pay in advance and wants the LOWEST total price. Which option should it choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Convertible Reserved Instances for three years, All Upfront",
+          "feedback": "The hospital would give up part of the discount for the right to exchange. The setup is fixed, so it would never use that right."
+        },
+        {
+          "id": "b",
+          "text": "Standard Reserved Instances for one year, No Upfront",
+          "feedback": "This gives a discount, but a shorter term and monthly payment both make it smaller than it could be."
+        },
+        {
+          "id": "c",
+          "text": "On-Demand Instances",
+          "feedback": "For servers that never stop, this is the most expensive of the four options."
+        },
+        {
+          "id": "d",
+          "text": "Standard Reserved Instances for three years, All Upfront",
+          "feedback": "Correct. The Standard class, the longest term and full payment in advance each increase the discount, and the hospital needs none of the flexibility it gives up."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "The more you promise, the lower the price: Standard class, three years, All Upfront."
+    },
+    {
+      "id": "q04-same-family-new-sizes",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "One family, many sizes",
+      "prompt": "A company runs Amazon EC2 instances of one family in the Ireland Region all year. It often changes the instance sizes and switches between Windows and Linux. It has no plans to leave the Region or the family. Which Savings Plan offers it the LARGEST discount?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An EC2 Instance Savings Plan",
+          "feedback": "Correct. It covers any size and operating system within one family in one Region, which is exactly how the company works, and its discount is larger than that of a Compute Savings Plan."
+        },
+        {
+          "id": "b",
+          "text": "A Compute Savings Plan",
+          "feedback": "It would apply here too, but its discount is smaller. The company would pay for freedom it has no plans to use."
+        },
+        {
+          "id": "c",
+          "text": "A SageMaker AI Savings Plan",
+          "feedback": "It covers machine learning instances in Amazon SageMaker AI. The company's EC2 instances would get nothing from it."
+        },
+        {
+          "id": "d",
+          "text": "A Database Savings Plan",
+          "feedback": "It covers managed database services such as Amazon RDS, not servers on Amazon EC2."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "If the family and the Region stay the same, the EC2 Instance Savings Plan beats the broader Compute Savings Plan on price."
+    },
+    {
+      "id": "q05-ten-and-thirty",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "Ten at night, thirty at noon",
+      "prompt": "A web shop never needs fewer than 10 Amazon EC2 instances. During the day it may need up to 30, and the peaks follow no pattern. No instance may be interrupted while it serves customers. The shop expects this to stay the same for years. Which approach is the MOST cost-effective?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buy a three-year Savings Plan that covers 30 instances",
+          "feedback": "For much of the day, up to 20 of those instances would not exist, and the shop would pay for them anyway."
+        },
+        {
+          "id": "b",
+          "text": "Run all instances On-Demand",
+          "feedback": "This avoids any promise, but the 10 instances that never stop would be billed at the full price for years."
+        },
+        {
+          "id": "c",
+          "text": "Buy a Savings Plan that covers 10 instances, and run the others On-Demand",
+          "feedback": "Correct. The commitment fits the part that is always in use, and the shop pays for the peaks only while they last."
+        },
+        {
+          "id": "d",
+          "text": "Buy a Savings Plan that covers 10 instances, and run the others as Spot Instances",
+          "feedback": "The price would be lower still, but AWS could take back instances while customers are using them, which the shop rules out."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Commit to what always runs and pay On-Demand for the rest, unless the rest may be interrupted."
+    },
+    {
+      "id": "q06-next-generation",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "Two years from now",
+      "prompt": "A company wants to buy Reserved Instances for three years, because its servers run around the clock. Its engineers expect to move to a different instance family halfway through the term. Which Reserved Instances should the company buy so that it can keep a discount after the move?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Standard Reserved Instances with a regional scope",
+          "feedback": "A regional scope lets the discount follow other sizes of the same family. A different family is outside it."
+        },
+        {
+          "id": "b",
+          "text": "Standard Reserved Instances with a zonal scope",
+          "feedback": "A zonal reservation is the least flexible kind: one zone, one family and one size."
+        },
+        {
+          "id": "c",
+          "text": "Any Reserved Instances, because the discount covers all instance families",
+          "feedback": "A Reserved Instance discount applies only to instances that match it. It never spreads to other families by itself."
+        },
+        {
+          "id": "d",
+          "text": "Convertible Reserved Instances",
+          "feedback": "Correct. They can be exchanged during the term for others of equal or greater value, also with a different instance family."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "A new instance family in the middle of the term calls for an exchange, and only Convertible Reserved Instances allow it."
+    },
+    {
+      "id": "q07-regulator-says-no",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "Nobody else on the machine",
+      "prompt": "A regulator tells an insurance company that its Amazon EC2 instances may not run on physical servers used by other AWS customers. The company has no licenses tied to hardware and doesn't need to see or choose the servers. It wants to pay per instance. What should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dedicated Instances",
+          "feedback": "Correct. They run on hardware used only by the company's account, and the company pays per instance."
+        },
+        {
+          "id": "b",
+          "text": "A Dedicated Host",
+          "feedback": "It would satisfy the regulator, but the company would pay for a whole server and get control over placement that it doesn't need."
+        },
+        {
+          "id": "c",
+          "text": "A separate Amazon VPC with private subnets",
+          "feedback": "A VPC separates networks. The instances in it can still share a physical server with other customers."
+        },
+        {
+          "id": "d",
+          "text": "Zonal Reserved Instances",
+          "feedback": "They bring a discount and hold capacity in one zone. With normal tenancy, the hardware is still shared."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "No shared hardware, and nothing else: Dedicated Instances. Choose a Dedicated Host when a license or control over the server is involved."
+    },
+    {
+      "id": "q08-launch-failed",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "Paid for, but not there",
+      "prompt": "A company bought regional Reserved Instances for 20 servers. On a busy day it tries to start 20 matching instances, and AWS reports that there is not enough capacity in the chosen Availability Zone. The company thought its purchase had made this impossible. What did it misunderstand?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reserved Instances hold capacity only if they were paid All Upfront.",
+          "feedback": "The payment option changes the price. It has no influence on capacity."
+        },
+        {
+          "id": "b",
+          "text": "Regional Reserved Instances are a billing discount and hold no capacity.",
+          "feedback": "Correct. Capacity is held by zonal Reserved Instances or by Capacity Reservations, both for one Availability Zone."
+        },
+        {
+          "id": "c",
+          "text": "Reserved Instances hold capacity only in the first year of the term.",
+          "feedback": "The term sets how long the discount lasts. A regional reservation holds no capacity in any year."
+        },
+        {
+          "id": "d",
+          "text": "Reserved Instances must be exchanged for Convertible ones before use.",
+          "feedback": "Both classes work from the start, and neither class holds capacity with a regional scope."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Regional means a discount in the whole Region and no capacity. Zonal means one zone, with capacity."
+    },
+    {
+      "id": "q09-one-becomes-two",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "One large server becomes two",
+      "prompt": "A company owns one regional Standard Reserved Instance for a Linux m7g.2xlarge instance with default tenancy. It replaces that server with two m7g.xlarge instances in the same Region. Each is half the size of the old one. What happens to the discount?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is lost, because the instance type no longer matches exactly.",
+          "feedback": "A zonal reservation would need an exact match. This one is regional, for Linux on normal shared hardware."
+        },
+        {
+          "id": "b",
+          "text": "It covers both new instances automatically.",
+          "feedback": "Correct. A regional reservation for Linux follows the size within the family, and two instances of half the size add up to the original."
+        },
+        {
+          "id": "c",
+          "text": "It covers one of the new instances, and the other is billed On-Demand.",
+          "feedback": "The discount is measured by size and not by the number of servers. Two halves use it up completely."
+        },
+        {
+          "id": "d",
+          "text": "It stops until the company exchanges the reservation.",
+          "feedback": "No exchange is needed within the family, and a Standard Reserved Instance could not be exchanged anyway."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Instance size flexibility: a regional Linux reservation applies to any size in its family, in proportion to the size."
+    },
+    {
+      "id": "q10-three-idle-reservations",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "Left over in one account",
+      "prompt": "A retail group uses AWS Organizations with the default billing settings. Its warehouse account owns ten Reserved Instances but currently runs only seven matching instances. Its marketing account runs three matching instances in the same Region and has bought nothing. How are the three marketing instances billed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At the On-Demand price, because a discount never leaves the account that bought it",
+          "feedback": "That is the case only if the group has turned discount sharing off. The default is on."
+        },
+        {
+          "id": "b",
+          "text": "At the On-Demand price, until the warehouse account sells it three reservations on the Reserved Instance Marketplace",
+          "feedback": "The marketplace is for selling to other AWS customers. Inside an organization, no sale is needed."
+        },
+        {
+          "id": "c",
+          "text": "At the Reserved Instance price, because unused discounts are shared across the organization",
+          "feedback": "Correct. The warehouse account uses seven of the ten, and the other three apply to matching instances in the group's other accounts."
+        },
+        {
+          "id": "d",
+          "text": "At the Spot price, because the reservations are currently unused",
+          "feedback": "Spot is a separate way to buy spare AWS capacity. An unused reservation has nothing to do with it."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "In an organization, a Reserved Instance serves its owner first, and what is left goes to matching instances in other accounts."
+    },
+    {
+      "id": "q11-fit-for-spot",
+      "type": "multi-choice",
+      "skill": "Task 4.1",
+      "title": "What may be interrupted",
+      "prompt": "A software company wants to cut its Amazon EC2 costs with Spot Instances. Which of its workloads are suitable? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The only database server of its billing system",
+          "feedback": "If AWS takes the instance back, the billing system is down. A single database has no second server to continue the work."
+        },
+        {
+          "id": "b",
+          "text": "A nightly job that makes small versions of new images and continues with the next image after a restart",
+          "feedback": "Correct. The job remembers where it was, so an interruption only delays it a little."
+        },
+        {
+          "id": "c",
+          "text": "A live video stream of the yearly customer conference",
+          "feedback": "A stream that stops in the middle of a talk can't be made up for later."
+        },
+        {
+          "id": "d",
+          "text": "A program whose license requires that it always runs on the same physical server",
+          "feedback": "That needs a Dedicated Host, where the company decides which server an instance runs on. A Spot Instance can be taken back at any time."
+        },
+        {
+          "id": "e",
+          "text": "Automated tests of new code, where a test that is cut off runs again",
+          "feedback": "Correct. Repeating a test costs a few minutes and nobody outside the team notices."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "e"
+      ],
+      "explanation": "Spot fits work that can stop, repeat and continue. It doesn't fit single points of failure or live events."
+    },
+    {
+      "id": "q12-tax-week",
+      "type": "multi-choice",
+      "skill": "Task 4.1",
+      "title": "The last week before the deadline",
+      "prompt": "A tax office must be certain that 40 more Amazon EC2 instances can start in one Availability Zone during the week before the filing deadline. It considers an On-Demand Capacity Reservation and already has a Compute Savings Plan. Which statements are correct? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The office pays for the reserved capacity even in hours when no instances run in it.",
+          "feedback": "Correct. AWS holds the capacity back for the office, so it is billed from the start of the reservation until it is canceled."
+        },
+        {
+          "id": "b",
+          "text": "The office must keep the reservation for at least one year.",
+          "feedback": "A one-year term belongs to Reserved Instances and Savings Plans. A Capacity Reservation can be canceled after the week is over."
+        },
+        {
+          "id": "c",
+          "text": "The reservation includes a discount of its own of up to 72%.",
+          "feedback": "A Capacity Reservation is priced like On-Demand use. A discount has to come from somewhere else."
+        },
+        {
+          "id": "d",
+          "text": "The Savings Plan can lower the price of the reserved capacity.",
+          "feedback": "Correct. Savings Plans discounts also apply to Capacity Reservations, as long as the hourly commitment has room left."
+        },
+        {
+          "id": "e",
+          "text": "The reservation holds capacity in every Availability Zone of the Region.",
+          "feedback": "It is made for one Availability Zone. A second zone would need a second reservation."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "d"
+      ],
+      "explanation": "A Capacity Reservation gives certainty in one zone at the On-Demand price. For a lower price, combine it with a Savings Plan or a regional Reserved Instance."
+    }
+  ]
+}
