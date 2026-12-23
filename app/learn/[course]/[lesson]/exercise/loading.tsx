@@ -20,14 +20,6 @@ export default function ExerciseLoading() {
           <div className="skeleton h-4 w-full" />
           <div className="skeleton h-4 w-[76%]" />
         </div>
-
-        <div className="mt-10 space-y-3" aria-hidden>
-          {Array.from({ length: 4 }, (_, i) => (
-            <div key={i} className="skeleton h-12 w-full rounded-lg" />
-          ))}
-        </div>
-
-        <div className="skeleton mt-8 h-11 w-40 rounded-full" aria-hidden />
       </div>
     </div>
   );
