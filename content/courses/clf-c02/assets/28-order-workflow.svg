@@ -1,0 +1,35 @@
+<svg viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A workflow in AWS Step Functions. Step one charges the card. Step two asks whether the flowers are in stock. If yes, the order is packed and the driver is booked. If no, the money is refunded and the customer is told.">
+  <defs>
+    <marker id="f28w-arrow-26221c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+    <marker id="f28w-arrow-2f7e63" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f7e63" />
+    </marker>
+    <marker id="f28w-arrow-9c3b27" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9c3b27" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="400" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="368" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">ONE ORDER, STEP BY STEP</text>
+  <rect x="40" y="186" width="170" height="72" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="125" y="229" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">charge card</text>
+  <path d="M210,222 L276,222" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f28w-arrow-26221c)" />
+  <path d="M366,158 L450,222 L366,286 L282,222 Z" fill="#fdfcfa" stroke="#bf7034" stroke-width="2" />
+  <text x="366" y="228" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">in stock?</text>
+  <path d="M366,158 V130 H524" fill="none" stroke="#2f7e63" stroke-width="2" marker-end="url(#f28w-arrow-2f7e63)" />
+  <text x="446" y="118" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#2f7e63">yes</text>
+  <path d="M366,286 V322 H524" fill="none" stroke="#9c3b27" stroke-width="2" marker-end="url(#f28w-arrow-9c3b27)" />
+  <text x="446" y="310" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">no</text>
+  <rect x="530" y="94" width="140" height="72" rx="8" fill="#e3efe9" stroke="#2f7e63" stroke-width="2" />
+  <text x="600" y="137" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#2f7e63">pack</text>
+  <path d="M670,130 L732,130" fill="none" stroke="#2f7e63" stroke-width="2" marker-end="url(#f28w-arrow-2f7e63)" />
+  <rect x="738" y="94" width="182" height="72" rx="8" fill="#e3efe9" stroke="#2f7e63" stroke-width="2" />
+  <text x="829" y="137" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#2f7e63">book driver</text>
+  <rect x="530" y="286" width="140" height="72" rx="8" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <text x="600" y="329" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">refund</text>
+  <path d="M670,322 L732,322" fill="none" stroke="#9c3b27" stroke-width="2" marker-end="url(#f28w-arrow-9c3b27)" />
+  <rect x="738" y="286" width="182" height="72" rx="8" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <text x="829" y="329" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">tell customer</text>
+</svg>
