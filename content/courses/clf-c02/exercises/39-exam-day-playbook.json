@@ -1,0 +1,410 @@
+{
+  "title": "Practice set: the word that decides",
+  "description": "Twelve exam-style questions from all four domains that train technique. Each one turns on a requirement word or on a detail meant to pull you the wrong way, and the report names it.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statements 1.2, 1.3, 1.4, 2.2, 2.3, 2.4, 3.3, 3.4, 3.6, 3.7, 4.1 and 4.2",
+    "AWS Certification, Before Testing, During Testing and After Testing policy pages, and the AWS Certification FAQs (read December 2026)",
+    "Pearson VUE, Online testing for Amazon Web Services (OnVUE), and the Candidate Rules Agreement, version 2.3, December 2026",
+    "Kruger, Wirtz and Miller, Counterfactual Thinking and the First Instinct Fallacy, Journal of Personality and Social Psychology 88(5), 2005, as summarized by NYU Stern",
+    "AWS Elastic Disaster Recovery User Guide, What is Elastic Disaster Recovery?",
+    "Amazon S3 User Guide, Hosting a static website using Amazon S3, and Amazon Aurora User Guide, What is Amazon Aurora?",
+    "Amazon ECS Developer Guide, AWS Fargate and Amazon EFS volumes",
+    "IAM User Guide, Access to AWS accounts owned by third parties",
+    "Amazon GuardDuty User Guide, Amazon Comprehend Developer Guide and AWS CloudHSM User Guide, introductions",
+    "AWS pages on Amazon EC2 Spot Instances and Savings Plans, and AWS Cost Management User Guide, AWS Cost Explorer"
+  ],
+  "questions": [
+    {
+      "id": "q01-choir-website",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "Forty pages and one volunteer",
+      "prompt": "A choir's website has 40 pages and a few hundred photos. Every visitor sees the same pages, and no program runs behind them. One volunteer looks after the site in her free time. Which way of hosting it on AWS has the LEAST operational overhead?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A web server on an Amazon EC2 instance",
+          "feedback": "This would show the pages. But the volunteer would have an operating system and a web server to keep up to date."
+        },
+        {
+          "id": "b",
+          "text": "Static website hosting in Amazon S3",
+          "feedback": "Correct. The pages are only files, and S3 delivers them. There is no server for the volunteer to look after."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Lightsail with a ready-made web server",
+          "feedback": "This is easier to start than Amazon EC2 and would work. It is still a server that somebody has to update."
+        },
+        {
+          "id": "d",
+          "text": "A web application in AWS Elastic Beanstalk",
+          "feedback": "It would work, but Elastic Beanstalk sets up servers to run program code, and this site has no program."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The words that decide are \"LEAST operational overhead\". All four options would show the pages. Only Amazon S3 leaves no server behind, and \"no program runs behind them\" is the detail that makes it possible."
+    },
+    {
+      "id": "q02-who-resized-the-server",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "The one question left",
+      "prompt": "At 3 a.m., an Amazon CloudWatch alarm reported that the CPU of a wine trader's order server was at 98 percent. The engineers soon found the cause: the afternoon before, somebody had switched the server to a much smaller instance type. The owner has one question left. Who made that change? Where should the engineers look?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon CloudWatch",
+          "feedback": "CloudWatch measured the CPU and raised the alarm. Its metrics show how busy the server was, not who changed it."
+        },
+        {
+          "id": "b",
+          "text": "AWS Compute Optimizer",
+          "feedback": "It recommends instance sizes that fit the real use. It does not say who chose this one."
+        },
+        {
+          "id": "c",
+          "text": "AWS Health Dashboard",
+          "feedback": "It shows events on the AWS side, such as planned maintenance. This change was made from within the company's account."
+        },
+        {
+          "id": "d",
+          "text": "AWS CloudTrail",
+          "feedback": "Correct. Changing an instance type is a call to AWS, and CloudTrail records who made each call, when and from where."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "The word that decides is \"who\". The alarm, the CPU and the instance size fill most of the story and point to other services, but the question at the end is about a person."
+    },
+    {
+      "id": "q03-flooded-server-room",
+      "type": "single-choice",
+      "skill": "Task 1.3",
+      "title": "Two weeks",
+      "prompt": "A furniture maker's server room was flooded. The insurance pays for rented hardware for two weeks, and by then all 12 application servers must run on AWS. The IT lead would also like to rebuild the software with containers one day. Which migration strategy should the company use now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Refactor",
+          "feedback": "Rebuilding the software is the plan for \"one day\". It takes far longer than the two weeks the company has."
+        },
+        {
+          "id": "b",
+          "text": "Rehost",
+          "feedback": "Correct. Moving the servers as they are is the quickest way, and nothing stops the company from rebuilding the software later."
+        },
+        {
+          "id": "c",
+          "text": "Repurchase",
+          "feedback": "New products would have to be chosen, filled with data and learned by the staff. Nothing in the story says that the software should be replaced."
+        },
+        {
+          "id": "d",
+          "text": "Retire",
+          "feedback": "Retiring means switching off applications that nobody needs. These servers are needed again within two weeks."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The words that decide are \"two weeks\" and \"now\". The wish for containers is real, but it belongs to later and must not choose today's answer."
+    },
+    {
+      "id": "q04-newspaper-archive",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "The finance manager's idea",
+      "prompt": "A newspaper runs the search of its archive on two Amazon EC2 instances, day and night. Nothing about this will change for the next three years. If the search stops, the editors can't work. The finance manager has read that Spot Instances are the cheapest and wants to use them. Which option is the MOST cost-effective one that meets the need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Spot Instances",
+          "feedback": "They have the lowest price, but AWS can take them back when it needs the capacity. Then the search stops, and so do the editors."
+        },
+        {
+          "id": "b",
+          "text": "On-Demand Instances",
+          "feedback": "The search would run without interruption. But the newspaper would pay the full price for three years of steady use."
+        },
+        {
+          "id": "c",
+          "text": "A three-year EC2 Instance Savings Plan",
+          "feedback": "Correct. The use is steady and known for three years, so a commitment brings a large discount, and the instances are not interrupted."
+        },
+        {
+          "id": "d",
+          "text": "On-Demand Dedicated Hosts",
+          "feedback": "This reserves whole physical servers for the newspaper. It costs more, and nothing in the story asks for it."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "\"MOST cost-effective\" counts only among the options that meet the need. \"If the search stops, the editors can't work\" removes Spot Instances. What somebody in the story prefers is an opinion, not a requirement."
+    },
+    {
+      "id": "q05-converter-and-folder",
+      "type": "multi-choice",
+      "skill": "Task 3.3",
+      "title": "Containers and a shared folder",
+      "prompt": "A translation agency wants to run its document converter on AWS. The converter is packed as Linux containers, and all running containers read and write the same folder. The agency has two employees and wants the LEAST operational overhead. Which solutions should it choose for the containers and for the folder? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run the containers on Amazon ECS with AWS Fargate",
+          "feedback": "Correct. ECS starts the containers and Fargate provides the computing power, so the agency has no servers to manage."
+        },
+        {
+          "id": "b",
+          "text": "Install Docker on a group of Amazon EC2 instances and run the containers there",
+          "feedback": "The converter would run. But the two employees would have to patch and scale the instances."
+        },
+        {
+          "id": "c",
+          "text": "Keep the folder on an Amazon EC2 instance that shares it over the network",
+          "feedback": "The containers could reach the folder. But this is one more server to look after, and if it fails, the converter stops."
+        },
+        {
+          "id": "d",
+          "text": "Keep the folder on Amazon EFS",
+          "feedback": "Correct. EFS is a managed file system that many containers can use at the same time, also on Fargate."
+        },
+        {
+          "id": "e",
+          "text": "Keep the folder inside one of the containers",
+          "feedback": "The other containers could not use it, and its content would be lost when that container is replaced."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "d"
+      ],
+      "explanation": "There are two needs, containers and a folder, and each has a managed and a self-managed option that would work. \"LEAST operational overhead\" picks the managed one both times."
+    },
+    {
+      "id": "q06-already-inside",
+      "type": "single-choice",
+      "skill": "Task 2.4",
+      "title": "A warning, not a scan",
+      "prompt": "A fashion house checks its Amazon EC2 instances for missing patches every day and finds nothing. It now also wants an automatic warning if somebody is already misusing the AWS account or a server, for example with a stolen password. Which AWS service should it add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Inspector",
+          "feedback": "Inspector looks for weaknesses that somebody could use one day. The company already has a check of that kind."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Macie",
+          "feedback": "Macie finds personal and other sensitive data in Amazon S3. The company did not ask where its data is."
+        },
+        {
+          "id": "c",
+          "text": "Amazon GuardDuty",
+          "feedback": "Correct. GuardDuty watches the activity in the account and on the network and reports signs of misuse, such as stolen credentials."
+        },
+        {
+          "id": "d",
+          "text": "AWS WAF",
+          "feedback": "WAF filters web requests before they reach an application. A sign-in to the AWS account with a stolen password does not pass through it."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "The words that decide are \"already misusing\". A weakness that somebody could use is a case for Amazon Inspector. Signs that somebody is doing it now are a case for Amazon GuardDuty."
+    },
+    {
+      "id": "q07-three-zones-one-pillar",
+      "type": "single-choice",
+      "skill": "Task 1.2",
+      "title": "Sensitive, expensive, back online",
+      "prompt": "A pension fund calls its payment system its most sensitive and most expensive application. Last spring it was down for five hours because one Availability Zone had failed. Since then, the fund runs the system in three zones and practices a failover every quarter. Which pillar of the AWS Well-Architected Framework does this change support MOST directly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reliability",
+          "feedback": "Correct. The change lets the system survive the failure of a zone, and the practice shows that recovery really works."
+        },
+        {
+          "id": "b",
+          "text": "Security",
+          "feedback": "The data is sensitive, but the change does not protect it from anybody. It keeps the system running."
+        },
+        {
+          "id": "c",
+          "text": "Cost optimization",
+          "feedback": "Three zones do not make the system cheaper. \"Most expensive\" only describes it."
+        },
+        {
+          "id": "d",
+          "text": "Performance efficiency",
+          "feedback": "Nobody complained that the system was slow. It was down."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The words that decide are \"this change\". The question is about what the fund did, not about what the system is. \"Sensitive\" and \"expensive\" are there to pull you to two other pillars."
+    },
+    {
+      "id": "q08-nobody-can-change-it",
+      "type": "single-choice",
+      "skill": "Task 3.4",
+      "title": "The program nobody can change",
+      "prompt": "A dental clinic's appointment program works only with a MySQL database. The company that wrote it no longer exists, so nobody can change the program. The disk of the database server has filled up twice this year. The clinic wants storage that grows by itself and no database software to maintain. Where should it move the data?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon DynamoDB",
+          "feedback": "It grows without limit and needs no maintenance. But it does not understand MySQL, so the program would have to be rewritten."
+        },
+        {
+          "id": "b",
+          "text": "MySQL on a larger Amazon EC2 instance",
+          "feedback": "The program would keep working. But the clinic would still maintain MySQL, and a larger disk can fill up too."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Redshift",
+          "feedback": "Redshift is a data warehouse for analyzing large amounts of data. It cannot stand in for a MySQL database behind an appointment program."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Aurora with MySQL compatibility",
+          "feedback": "Correct. The program can use it like a MySQL database, AWS maintains it, and its storage grows by itself."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "The words that decide are \"nobody can change the program\". They remove Amazon DynamoDB, although it meets both wishes at the end of the story. A demand always comes before a wish."
+    },
+    {
+      "id": "q09-smaller-bill-same-uptime",
+      "type": "multi-choice",
+      "skill": "Task 1.4",
+      "title": "A smaller bill for the radio station",
+      "prompt": "A radio station runs its website on 12 Amazon EC2 instances, six in each of two Availability Zones, day and night. At night almost nobody visits. Even in the busiest hour, the instances use less than 15 percent of their processor and memory. The station wants a lower bill, and the website must stay highly available. Which changes meet BOTH requirements? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move all instances into one Availability Zone.",
+          "feedback": "If that zone failed, the website would be gone. It would no longer be highly available."
+        },
+        {
+          "id": "b",
+          "text": "Change the instances to a smaller size that fits their real use.",
+          "feedback": "Correct. Smaller instances cost less, and there are still instances in both zones."
+        },
+        {
+          "id": "c",
+          "text": "Replace the instances with one very large instance.",
+          "feedback": "One instance is a single point of failure, however large it is."
+        },
+        {
+          "id": "d",
+          "text": "Let an Auto Scaling group remove instances at night and keep at least one in each zone.",
+          "feedback": "Correct. The station stops paying for instances that nobody needs at night, and each zone keeps one that is running."
+        },
+        {
+          "id": "e",
+          "text": "Run a second copy of the website in another AWS Region.",
+          "feedback": "This would survive even more failures, but it raises the bill."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "The word that decides is \"BOTH\". Three options meet only one of the two requirements. Check each option against the price and against the failure of a zone."
+    },
+    {
+      "id": "q10-spent-budget",
+      "type": "single-choice",
+      "skill": "Task 4.2",
+      "title": "Where did the money go?",
+      "prompt": "A zoo set a budget of $60,000 for AWS this year. By the end of June it has spent $45,000, and most of the increase came in April. The director wants to see which AWS service caused it. Which tool should the zoo open?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Budgets",
+          "feedback": "It compares spending with a limit and sends a warning. That would have helped in April. It is not the tool for finding the cause afterward."
+        },
+        {
+          "id": "b",
+          "text": "AWS Cost Explorer",
+          "feedback": "Correct. It shows past costs in charts and can group them by service, so the increase in April and its cause become visible."
+        },
+        {
+          "id": "c",
+          "text": "AWS Pricing Calculator",
+          "feedback": "It estimates what planned resources will cost. The zoo wants to understand money that is already spent."
+        },
+        {
+          "id": "d",
+          "text": "AWS Organizations",
+          "feedback": "It manages several AWS accounts together. It does not break down the costs of a month by service."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The words that decide are \"which AWS service caused it\", a look back at past costs. The word \"budget\" in the story matches the name of a wrong option, and that is the trap."
+    },
+    {
+      "id": "q11-auditor-for-two-weeks",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "A guest for two weeks",
+      "prompt": "For two weeks, an outside auditor has to look at the settings of a company's AWS account without changing anything. The auditor's firm has an AWS account of its own. Which way of giving access is the MOST secure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An IAM role with read-only permissions that the auditor's account is allowed to assume",
+          "feedback": "Correct. The auditor receives temporary credentials that expire by themselves and only allow reading. Nobody has to send a password or a key."
+        },
+        {
+          "id": "b",
+          "text": "An IAM user with read-only permissions, whose access keys are sent to the auditor",
+          "feedback": "This would work. But the keys stay valid until somebody remembers to delete them, and they could be copied on the way."
+        },
+        {
+          "id": "c",
+          "text": "The password of the root user, which is changed after two weeks",
+          "feedback": "The root user can do everything in the account. The auditor only needs to read."
+        },
+        {
+          "id": "d",
+          "text": "An IAM user with administrator permissions, protected by MFA",
+          "feedback": "MFA makes the sign-in safer. Afterward the auditor could still change or delete anything."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The words that decide are \"MOST secure\". Two options give read-only access. The role wins because its credentials are temporary, while access keys last until somebody deletes them."
+    },
+    {
+      "id": "q12-letters-about-the-tram",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "12,000 letters",
+      "prompt": "A city has received 12,000 handwritten letters about a new tram line. Volunteers have already typed them into text files. Now the city wants to know how many letters are positive, negative or neutral. Which AWS service answers this with the LEAST effort?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Textract",
+          "feedback": "Textract reads text from scanned pages, including handwriting. The volunteers have already done that part."
+        },
+        {
+          "id": "b",
+          "text": "Amazon SageMaker AI",
+          "feedback": "A team could build and train its own model with it, and that might work. It is by far the most effort of the four."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Comprehend",
+          "feedback": "Correct. Comprehend finds out whether a text is positive, negative or neutral, and it is ready to use."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Rekognition",
+          "feedback": "Rekognition analyzes pictures and videos. The letters are text files now."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Two details decide. \"Already typed\" removes Amazon Textract, although \"handwritten\" points to it. \"LEAST effort\" picks the finished service over building a model."
+    }
+  ]
+}
