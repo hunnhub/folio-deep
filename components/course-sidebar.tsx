@@ -236,8 +236,8 @@ export function CourseSidebar({
               <span>{exercise.exam ? "Exam simulation" : "Attempt exercise"}</span>
               <PendingDot />
             </span>
-            <span className="mt-1.5 block font-mono text-[0.58rem] text-faint">
-              {exercise.questionCount} questions · {exercise.estimatedMinutes}{" "}
+            <span className="mt-1 block text-[0.75rem] text-muted">
+              {exercise.questionCount} questions, {exercise.estimatedMinutes}{" "}
               min{exercise.exam ? " on the clock" : ""}
             </span>
           </Link>
