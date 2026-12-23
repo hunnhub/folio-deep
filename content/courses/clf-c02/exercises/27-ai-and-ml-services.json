@@ -1,0 +1,406 @@
+{
+  "title": "Practice set: AI and machine learning services",
+  "description": "Twelve exam-style questions on Amazon SageMaker AI, Lex, Polly, Transcribe, Translate, Comprehend, Rekognition, Textract and Amazon Q, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statement 3.7 (AI/ML services and the tasks that they accomplish) and the in-scope machine learning services",
+    "Amazon SageMaker AI Developer Guide, What is Amazon SageMaker AI?",
+    "Amazon Transcribe, Amazon Polly, Amazon Translate and Amazon Comprehend Developer Guides, introductions",
+    "Amazon Rekognition Developer Guide, What is Amazon Rekognition?, and Amazon Textract Developer Guide, What is Amazon Textract?",
+    "Amazon Lex V2 Developer Guide, What is Amazon Lex V2?",
+    "Amazon Q Business User Guide and Amazon Q Developer User Guide, introductions"
+  ],
+  "questions": [
+    {
+      "id": "q01-hotline-recordings",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "What was said on the phone",
+      "prompt": "A phone company records its support calls and wants each call as written text, so that it can be searched later. Which AWS service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Polly",
+          "feedback": "Polly creates speech from text, which is the opposite direction."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Comprehend",
+          "feedback": "Comprehend could analyze the text afterward. It cannot create text from a recording."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Transcribe",
+          "feedback": "Correct. Transcribe is automatic speech recognition: audio goes in and text comes out."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Textract",
+          "feedback": "Textract takes text from scanned documents, not from sound."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Speech to text is Amazon Transcribe."
+    },
+    {
+      "id": "q02-booking-bot",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "A table for two",
+      "prompt": "A restaurant chain wants guests to book a table by writing or speaking to an automatic assistant that understands sentences such as \"a table for two tomorrow at eight\". Which service is built for creating this assistant?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Lex",
+          "feedback": "Correct. Lex builds conversational interfaces with voice and text, and it works out what the guest wants."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Polly",
+          "feedback": "Polly can speak a reply, but it does not understand the guest."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Translate",
+          "feedback": "Translate changes the language of a text and holds no conversation."
+        },
+        {
+          "id": "d",
+          "text": "Amazon SNS",
+          "feedback": "SNS sends messages out. It does not understand replies in natural language."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Chatbots and voice bots are built with Amazon Lex."
+    },
+    {
+      "id": "q03-shop-in-nine-languages",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "Nine languages",
+      "prompt": "A shop writes its product descriptions in German and wants to show them in nine more languages automatically. Which AWS service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Comprehend",
+          "feedback": "Comprehend can tell which language a text is written in, but it does not translate it."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Transcribe",
+          "feedback": "Transcribe writes down speech."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Rekognition",
+          "feedback": "Rekognition analyzes images and videos."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Translate",
+          "feedback": "Correct. Translate turns text from one language into another."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Text from one language into another: Amazon Translate."
+    },
+    {
+      "id": "q04-wildlife-cameras",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "What walked past the camera",
+      "prompt": "A nature park has 300 cameras that take photos when something moves. The rangers want to sort the photos by what they show, such as an animal, a person or a vehicle. Which ready-made service can do this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Textract",
+          "feedback": "Textract is made for documents such as forms and invoices."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Rekognition",
+          "feedback": "Correct. Rekognition detects objects, people and scenes in images and videos."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Polly",
+          "feedback": "Polly produces speech and cannot look at photos."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Athena",
+          "feedback": "Athena runs SQL queries on files. It does not see what is in a photo."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "What a photo or video shows: Amazon Rekognition."
+    },
+    {
+      "id": "q05-invoices",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "The invoice pile",
+      "prompt": "An accounting office wants to read supplier names, dates and amounts from scanned invoices and store them in a database. Which AWS service should read the invoices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Rekognition",
+          "feedback": "It would describe the picture. Fields and amounts on a document are a job for another service."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Translate",
+          "feedback": "The invoices do not need another language. They need to be read first."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Lex",
+          "feedback": "Lex runs conversations and reads no scans."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Textract",
+          "feedback": "Correct. Textract extracts text, fields and tables from documents, and it has special support for invoices and receipts."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Data from scanned documents: Amazon Textract."
+    },
+    {
+      "id": "q06-machine-failure-model",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "When will the machine fail?",
+      "prompt": "A factory has recorded sensor data from its machines for eight years. Its data scientists want to train a model of their own that predicts failures, and run it on managed infrastructure. Which service should they use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon SageMaker AI",
+          "feedback": "Correct. SageMaker AI is for building, training and deploying your own ML models."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Comprehend",
+          "feedback": "Comprehend is trained to understand text, not vibrations and temperatures."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Quick",
+          "feedback": "Quick shows data in charts. The team wants to train a model."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Lex",
+          "feedback": "Lex is for conversations with people."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A model of your own, trained on your own data, is built with Amazon SageMaker AI."
+    },
+    {
+      "id": "q07-station-announcements",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "The voice on platform four",
+      "prompt": "A railway company writes its announcements as text at short notice and wants them spoken in a natural voice right away. Which AWS service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Transcribe",
+          "feedback": "Transcribe would write down an announcement that somebody has already spoken."
+        },
+        {
+          "id": "b",
+          "text": "Amazon SES",
+          "feedback": "SES sends emails."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Polly",
+          "feedback": "Correct. Polly turns text into lifelike speech."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Comprehend",
+          "feedback": "Comprehend looks for meaning in a text and does not speak."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Text to speech is Amazon Polly."
+    },
+    {
+      "id": "q08-names-in-articles",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "People, places, companies",
+      "prompt": "A publisher wants to find all people, places and companies that are named in 200,000 articles, and the main topics of each article. Which AWS service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Textract",
+          "feedback": "Textract takes text out of documents. The articles are already text, and now their meaning is wanted."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Comprehend",
+          "feedback": "Correct. Comprehend uses natural language processing to find names, key phrases, topics and moods in text."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Rekognition",
+          "feedback": "Rekognition looks at images and videos."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Kinesis",
+          "feedback": "Kinesis carries streams of data and does not analyze language."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Insights from text with natural language processing: Amazon Comprehend."
+    },
+    {
+      "id": "q09-assistant-for-staff",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "Ask the handbook",
+      "prompt": "A company wants an assistant with generative AI that answers employees' questions from the company's own documents, and one that helps its developers with code. Which AWS service name covers both?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Q",
+          "feedback": "Correct. Amazon Q is AWS's generative AI assistant, for questions about company data and for developers."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Polly",
+          "feedback": "Polly reads text aloud. It answers no questions."
+        },
+        {
+          "id": "c",
+          "text": "AWS Config",
+          "feedback": "AWS Config records how AWS resources are configured."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Textract",
+          "feedback": "Textract reads scanned documents, but it does not answer questions in a chat like an assistant for staff."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A generative AI assistant for company data and for code: Amazon Q."
+    },
+    {
+      "id": "q10-ready-made-first",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "The shortest way",
+      "prompt": "A small theater wants subtitles for its recorded plays. It has no machine learning knowledge and little time. Which approach is MOST suitable?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Train a speech model with Amazon SageMaker AI.",
+          "feedback": "This needs examples, knowledge and time, and a finished service already does the job."
+        },
+        {
+          "id": "b",
+          "text": "Run an open source speech program on Amazon EC2.",
+          "feedback": "The theater would have to install and maintain it."
+        },
+        {
+          "id": "c",
+          "text": "Send the recordings to Amazon Polly.",
+          "feedback": "Polly creates speech. The theater needs text."
+        },
+        {
+          "id": "d",
+          "text": "Send the recordings to Amazon Transcribe.",
+          "feedback": "Correct. Transcribe is ready to use and creates text from recordings, which is what subtitles need."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "For a common task, choose the finished AI service before you think about training a model."
+    },
+    {
+      "id": "q11-pipeline-of-calls",
+      "type": "multi-choice",
+      "skill": "Task 3.7",
+      "title": "From call to mood",
+      "prompt": "A company has audio recordings of support calls. It wants to turn them into text and then find out whether the callers were satisfied or annoyed. Which AWS services should it combine? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Polly",
+          "feedback": "Polly would turn text back into speech."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Transcribe",
+          "feedback": "Correct. The first step is to turn the recordings into text."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Rekognition",
+          "feedback": "There are no images or videos in this scenario."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Comprehend",
+          "feedback": "Correct. The second step is to find the mood in the text, which is called sentiment analysis."
+        },
+        {
+          "id": "e",
+          "text": "Amazon Textract",
+          "feedback": "Textract works on scanned documents, not on recordings."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "Transcribe writes down the call, and Comprehend finds the mood in the text."
+    },
+    {
+      "id": "q12-true-about-ai",
+      "type": "multi-choice",
+      "skill": "Task 3.7",
+      "title": "Match the service",
+      "prompt": "Which statements about AWS AI services are correct? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Lex stores data for a data warehouse.",
+          "feedback": "A data warehouse is Amazon Redshift. Lex builds chatbots."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Translate detects objects in photos.",
+          "feedback": "Objects in photos are the job of Amazon Rekognition."
+        },
+        {
+          "id": "c",
+          "text": "Amazon SageMaker AI is used to build, train and deploy ML models.",
+          "feedback": "Correct. This is how AWS describes the service."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Rekognition can only be used by customers who have trained their own model.",
+          "feedback": "Rekognition comes with trained models. You send a picture and get a result."
+        },
+        {
+          "id": "e",
+          "text": "Amazon Textract can read handwriting and tables in scanned documents.",
+          "feedback": "Correct. Textract takes text, handwriting, forms and tables out of scans."
+        }
+      ],
+      "correctOptionIds": [
+        "c",
+        "e"
+      ],
+      "explanation": "SageMaker AI is for your own models. Services such as Textract, Lex and Rekognition are ready to use."
+    }
+  ]
+}
