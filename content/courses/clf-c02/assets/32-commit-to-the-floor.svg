@@ -1,0 +1,35 @@
+<svg viewBox="0 0 960 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One week of the newspaper website. Eight servers run at every hour of every day. Above them, more servers come and go: up to twelve on normal days, and twenty on Thursday when a story goes viral. The eight that never stop are worth a commitment. Everything above them is paid On-Demand.">
+  <rect x="0" y="0" width="960" height="500" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="468" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">COMMIT TO THE FLOOR</text>
+
+  <!-- On-Demand on top -->
+  <path d="M92,288 V288 H106 V288 H120 V260 H134 V246 H148 V232 H162 V246 H176 V232 H190 V274 H204 V288 H218 V288 H232 V260 H246 V246 H260 V232 H274 V246 H288 V232 H302 V274 H316 V288 H330 V288 H344 V260 H358 V246 H372 V232 H386 V246 H400 V232 H414 V274 H428 V288 H442 V288 H456 V260 H470 V232 H484 V120 H498 V120 H512 V176 H526 V260 H540 V288 H554 V288 H568 V260 H582 V246 H596 V232 H610 V246 H624 V232 H638 V274 H652 V288 H666 V288 H680 V274 H694 V260 H708 V260 H722 V260 H736 V246 H750 V274 H764 V288 H778 V288 H792 V274 H806 V260 H820 V260 H834 V260 H848 V246 H862 V274 H876 V288 Z" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+
+  <!-- the floor -->
+  <rect x="92" y="288" width="784" height="112" fill="#3a6b8a" />
+  <text x="484" y="338" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#fdfcfa">8 servers that never stop</text>
+  <text x="484" y="368" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#fdfcfa">Savings Plan or Reserved Instances</text>
+  <text x="112" y="176" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#9c3b27">whatever comes on top:</text>
+  <text x="112" y="202" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">On-Demand</text>
+  <text x="528" y="134" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">Thursday: a story</text>
+  <text x="528" y="158" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">goes viral, 20 servers</text>
+  <text x="80" y="126" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="end" fill="#7c7468">20</text>
+  <text x="80" y="294" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="end" fill="#7c7468">8</text>
+  <text x="80" y="406" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="end" fill="#7c7468">0</text>
+  <path d="M92,120 H476" fill="none" stroke="#cfc8b8" stroke-width="1.5" stroke-dasharray="4 5" />
+  <text x="148" y="430" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#7c7468">Mon</text>
+  <text x="260" y="430" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#7c7468">Tue</text>
+  <path d="M204,400 V408" fill="none" stroke="#7c7468" stroke-width="1.5" />
+  <text x="372" y="430" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#7c7468">Wed</text>
+  <path d="M316,400 V408" fill="none" stroke="#7c7468" stroke-width="1.5" />
+  <text x="484" y="430" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#7c7468">Thu</text>
+  <path d="M428,400 V408" fill="none" stroke="#7c7468" stroke-width="1.5" />
+  <text x="596" y="430" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#7c7468">Fri</text>
+  <path d="M540,400 V408" fill="none" stroke="#7c7468" stroke-width="1.5" />
+  <text x="708" y="430" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#7c7468">Sat</text>
+  <path d="M652,400 V408" fill="none" stroke="#7c7468" stroke-width="1.5" />
+  <text x="820" y="430" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#7c7468">Sun</text>
+  <path d="M764,400 V408" fill="none" stroke="#7c7468" stroke-width="1.5" />
+  <text x="484" y="470" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#7c7468">servers running, hour by hour, over one week</text>
+</svg>
