@@ -1,0 +1,673 @@
+{
+  "title": "Checkpoint: Technology",
+  "description": "Twenty new exam-style questions across all eight Domain 3 task statements, sat in one go at the real exam's pace. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 28,
+  "timeLimitMinutes": 28,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, Content Domain 3 (34% of scored content): task statements 3.1 to 3.8: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html",
+    "CLF-C02 exam guide v1.3, in-scope services list: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/clf-02-in-scope-services.html",
+    "AWS global infrastructure: Regions, Availability Zones and their independence",
+    "Amazon EC2 User Guide, instance types and instance store; AWS Fargate and AWS Lambda Developer Guides; Amazon EKS User Guide",
+    "Amazon ElastiCache User Guide and AWS Database Migration Service User Guide, introductions",
+    "Amazon VPC User Guide, internet gateways, route tables, security groups and network ACLs; Amazon Route 53 Developer Guide, DNS failover",
+    "Amazon S3 User Guide, storage classes and use cases",
+    "Amazon Kinesis product page; Amazon Rekognition Developer Guide, face comparison",
+    "Amazon SQS, AWS CodePipeline, AWS X-Ray and Amazon WorkSpaces guides, introductions"
+  ],
+  "questions": [
+    {
+      "id": "q01-no-server-room",
+      "type": "single-choice",
+      "skill": "Task 3.1",
+      "title": "No room for a server",
+      "prompt": "A startup works from a small office without a single server. Its website, its databases and its backups all run on AWS, and the staff reach them over the internet. Which deployment model does the startup use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hybrid deployment",
+          "feedback": "Hybrid means that systems in the cloud are connected with systems in a building of your own. The startup has none there."
+        },
+        {
+          "id": "b",
+          "text": "Cloud deployment",
+          "feedback": "Correct. Every part of the application runs in the cloud."
+        },
+        {
+          "id": "c",
+          "text": "On-premises deployment",
+          "feedback": "Then the servers would stand in the startup's own rooms."
+        },
+        {
+          "id": "d",
+          "text": "Multi-Region deployment",
+          "feedback": "This says in how many AWS Regions something runs. It is not one of the deployment models."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Everything in the cloud: cloud deployment. Both, connected: hybrid. Lesson 02 covers the models."
+    },
+    {
+      "id": "q02-same-twenty-servers",
+      "type": "single-choice",
+      "skill": "Task 3.1",
+      "title": "Again next month",
+      "prompt": "A company will have to create the same set of networks, servers and databases every month for a new customer. Every copy must be identical. Which way of creating them fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Let an experienced employee build each copy in the AWS Management Console.",
+          "feedback": "Even an experienced person clicks something differently one day, and it takes hours each month."
+        },
+        {
+          "id": "b",
+          "text": "Create a copy with the AWS mobile app.",
+          "feedback": "The app is for watching and small changes on the go."
+        },
+        {
+          "id": "c",
+          "text": "Open a support case for each new customer.",
+          "feedback": "AWS Support answers questions. It does not build environments."
+        },
+        {
+          "id": "d",
+          "text": "Describe the environment in an AWS CloudFormation template and use it each month.",
+          "feedback": "Correct. The template is infrastructure as code, so every copy comes out the same."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "A repeatable process calls for infrastructure as code. Lesson 09 covers CloudFormation."
+    },
+    {
+      "id": "q03-fault-in-one-building",
+      "type": "single-choice",
+      "skill": "Task 3.2",
+      "title": "What a zone is good for",
+      "prompt": "Why does an application that runs in two Availability Zones of a Region usually survive a fire in one data center?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The zones do not share single points of failure, so the other zone keeps working.",
+          "feedback": "Correct. Zones have separate buildings, power and networking, so a fault in one does not take down the other."
+        },
+        {
+          "id": "b",
+          "text": "AWS moves the building's servers to another Region within seconds.",
+          "feedback": "AWS does not move an application to another Region on its own."
+        },
+        {
+          "id": "c",
+          "text": "Each Availability Zone is located on a different continent.",
+          "feedback": "All zones of a Region are in the same area."
+        },
+        {
+          "id": "d",
+          "text": "Edge locations take over the servers of the zone.",
+          "feedback": "Edge locations answer requests close to users. They do not replace the servers of a zone."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Availability Zones fail separately. Lesson 08 covers them."
+    },
+    {
+      "id": "q04-when-more-regions",
+      "type": "multi-choice",
+      "skill": "Task 3.2",
+      "title": "More than one Region",
+      "prompt": "A company runs its application in three Availability Zones of one Region. For which goals would it need a second Region? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "To survive the failure of a single data center",
+          "feedback": "Several Availability Zones in one Region already cover this."
+        },
+        {
+          "id": "b",
+          "text": "To give users on another continent shorter waiting times",
+          "feedback": "Correct. A Region close to them shortens the way for every request."
+        },
+        {
+          "id": "c",
+          "text": "To create more IAM users",
+          "feedback": "IAM is a global service. A second Region changes nothing for its users."
+        },
+        {
+          "id": "d",
+          "text": "To keep working if the whole first Region fails",
+          "feedback": "Correct. Only a second Region helps when an entire Region is not available."
+        },
+        {
+          "id": "e",
+          "text": "To receive one bill for several accounts",
+          "feedback": "This is consolidated billing in AWS Organizations and has nothing to do with Regions."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "Zones protect against the loss of a data center. Regions protect against the loss of a Region and bring you closer to users far away."
+    },
+    {
+      "id": "q05-a-bit-of-everything",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "A bit of everything",
+      "prompt": "A small company runs a website with a light database on one Amazon EC2 instance. It needs a balance of processor, memory and network and no strong point in any of them. Which instance family fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Accelerated computing",
+          "feedback": "These instances have special chips, for example for machine learning. The website would never use them."
+        },
+        {
+          "id": "b",
+          "text": "Memory optimized",
+          "feedback": "This family is for work that keeps very large amounts of data in memory."
+        },
+        {
+          "id": "c",
+          "text": "General purpose",
+          "feedback": "Correct. General purpose instances balance processor, memory and network, which suits small websites."
+        },
+        {
+          "id": "d",
+          "text": "Storage optimized",
+          "feedback": "This family is for reading and writing huge amounts of data on local disks."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Balanced needs mean general purpose. Lesson 18 covers the instance families."
+    },
+    {
+      "id": "q06-container-all-day",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "It never stops",
+      "prompt": "A team has packed an application into a container. It has to run without interruption for months. The team does not want to manage any servers. Which AWS option fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Fargate",
+          "feedback": "Correct. Fargate runs containers without servers to manage, for as long as they are needed."
+        },
+        {
+          "id": "b",
+          "text": "AWS Lambda",
+          "feedback": "Lambda is serverless too, but it is for short tasks with a time limit and not for a program that never stops."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EC2",
+          "feedback": "The team would have to manage the instances and patch them."
+        },
+        {
+          "id": "d",
+          "text": "Amazon ECR",
+          "feedback": "ECR stores container images. It does not run them."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Containers without servers: Fargate. Short tasks that start on demand: Lambda. Lesson 20 compares them."
+    },
+    {
+      "id": "q07-six-web-servers",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "One address, six servers",
+      "prompt": "A ticket shop has grown from one web server to six. Customers should keep using one address, and every request should go to a server that is working. What should the shop put in front of its servers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Auto Scaling",
+          "feedback": "Auto Scaling changes how many servers run. It does not hand out the requests among them."
+        },
+        {
+          "id": "b",
+          "text": "A NAT gateway",
+          "feedback": "A NAT gateway lets private servers reach the internet. It does not receive customers' requests."
+        },
+        {
+          "id": "c",
+          "text": "AWS Batch",
+          "feedback": "Batch works through a list of computing jobs. It has nothing to do with visitors of a website."
+        },
+        {
+          "id": "d",
+          "text": "Elastic Load Balancing",
+          "feedback": "Correct. A load balancer offers one address, checks the health of the servers and sends requests only to those that answer."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "One entrance in front of many servers: Elastic Load Balancing. Lesson 19 compares it with Auto Scaling."
+    },
+    {
+      "id": "q08-leaderboard",
+      "type": "single-choice",
+      "skill": "Task 3.4",
+      "title": "Who is in first place?",
+      "prompt": "An online game shows a list of the best players that changes many times a second. It must be read with very low delay from memory. If the list is lost, it can be built again from the main database. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Redshift",
+          "feedback": "Redshift is a data warehouse for reports, not for a list that is read all the time."
+        },
+        {
+          "id": "b",
+          "text": "Amazon ElastiCache",
+          "feedback": "Correct. ElastiCache keeps data in memory, which makes it very fast, and data that can be rebuilt is a good fit for it."
+        },
+        {
+          "id": "c",
+          "text": "Amazon S3 Glacier Deep Archive",
+          "feedback": "This storage class is an archive. Getting data back takes hours."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Neptune",
+          "feedback": "Neptune is a graph database for data full of connections."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "In memory and very fast: Amazon ElastiCache. Lesson 23 covers the databases by purpose."
+    },
+    {
+      "id": "q09-move-while-open",
+      "type": "single-choice",
+      "skill": "Task 3.4",
+      "title": "Moving house during opening hours",
+      "prompt": "A shop wants to move its MySQL database from its own server to Amazon RDS for MySQL. The shop has to stay open while the data is copied. Which AWS service is made for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Schema Conversion Tool",
+          "feedback": "It converts tables and code for a different database engine. Here the engine stays MySQL."
+        },
+        {
+          "id": "b",
+          "text": "AWS Glue",
+          "feedback": "Glue prepares data for analysis. It is not the tool for moving a live database."
+        },
+        {
+          "id": "c",
+          "text": "AWS Database Migration Service",
+          "feedback": "Correct. DMS copies the data and passes on new changes while the old database stays in use."
+        },
+        {
+          "id": "d",
+          "text": "AWS CodePipeline",
+          "feedback": "CodePipeline automates software releases."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Move a database that stays in use: AWS DMS. A different engine also needs its schema converted."
+    },
+    {
+      "id": "q10-one-bad-address",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "One address must stay out",
+      "prompt": "A company sees attacks on one of its subnets from a single IP address. It wants to block this address for the whole subnet with an explicit deny rule. Which feature should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A network ACL",
+          "feedback": "Correct. A network ACL guards a subnet and can have rules that deny traffic."
+        },
+        {
+          "id": "b",
+          "text": "A security group",
+          "feedback": "A security group has only allow rules, and it guards single resources."
+        },
+        {
+          "id": "c",
+          "text": "A NAT gateway",
+          "feedback": "A NAT gateway lets private resources reach the internet. It has no deny rules for attackers."
+        },
+        {
+          "id": "d",
+          "text": "An IAM policy",
+          "feedback": "IAM decides who may call AWS APIs. It does not filter network traffic to a subnet."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Deny an address for a whole subnet: network ACL. Lesson 24 compares both guards."
+    },
+    {
+      "id": "q11-make-it-public",
+      "type": "multi-choice",
+      "skill": "Task 3.5",
+      "title": "What makes a subnet public?",
+      "prompt": "A company wants web servers in a new subnet to be reachable from the internet. The servers have public IP addresses, and the security group allows the traffic. What else does the VPC need? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "An AWS Direct Connect line",
+          "feedback": "Direct Connect links a company's own building with AWS. The public internet needs something else."
+        },
+        {
+          "id": "b",
+          "text": "An internet gateway attached to the VPC",
+          "feedback": "Correct. It is the door between the VPC and the internet."
+        },
+        {
+          "id": "c",
+          "text": "A second Availability Zone",
+          "feedback": "This would improve availability but would not open a way to the internet."
+        },
+        {
+          "id": "d",
+          "text": "A virtual private gateway",
+          "feedback": "This is the AWS end of a VPN connection."
+        },
+        {
+          "id": "e",
+          "text": "A route from the subnet to the internet gateway",
+          "feedback": "Correct. The route table of the subnet has to send internet traffic to the gateway."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "e"
+      ],
+      "explanation": "A subnet is public when its route table points to an internet gateway."
+    },
+    {
+      "id": "q12-five-percent",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "Five visitors out of a hundred",
+      "prompt": "A company has built a new version of its website and runs it beside the old one, at a different address. At first, about 5% of the people who type the usual domain name should land on the new version. Which AWS service can divide the visitors like this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Transit Gateway",
+          "feedback": "Transit Gateway connects networks with each other. Visitors' browsers never ask it where a website is."
+        },
+        {
+          "id": "b",
+          "text": "AWS PrivateLink",
+          "feedback": "PrivateLink gives private access to a service from inside a VPC. These visitors come from the internet."
+        },
+        {
+          "id": "c",
+          "text": "AWS Site-to-Site VPN",
+          "feedback": "A VPN connects a company's network with AWS. It does not divide the visitors of a website."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Route 53",
+          "feedback": "Correct. Route 53 answers the question where a name leads, and with weighted routing it gives a small share of visitors the new address."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Decide by DNS where visitors go: Amazon Route 53. Lesson 25 covers its routing choices."
+    },
+    {
+      "id": "q13-tax-files",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "Ten years in a drawer",
+      "prompt": "A company has to keep tax files for ten years. Nobody expects to read them. If an authority asks, there are two days to deliver them. Which Amazon S3 storage class has the LOWEST storage cost for this case?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S3 Standard-IA",
+          "feedback": "It opens files at once, and that speed costs far more than needed here."
+        },
+        {
+          "id": "b",
+          "text": "S3 Glacier Instant Retrieval",
+          "feedback": "It is for archives that must open in milliseconds. This company has two days."
+        },
+        {
+          "id": "c",
+          "text": "S3 Glacier Deep Archive",
+          "feedback": "Correct. It is the cheapest class, and its standard retrieval within 12 hours is fast enough."
+        },
+        {
+          "id": "d",
+          "text": "S3 Standard",
+          "feedback": "It is meant for data that is read often and has the highest storage price of these four."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Hardly ever read and hours of waiting are fine: S3 Glacier Deep Archive."
+    },
+    {
+      "id": "q14-old-photos-come-back",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "Suddenly popular again",
+      "prompt": "A news site keeps millions of photos in Amazon S3. Most are never opened again, but now and then an old one becomes popular for a week, and nobody can predict which. The site wants to save storage costs without paying retrieval fees. What should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S3 Intelligent-Tiering",
+          "feedback": "Correct. It watches each photo, moves it to a cheaper tier when nobody opens it and back when somebody does, with no retrieval fee."
+        },
+        {
+          "id": "b",
+          "text": "S3 Glacier Flexible Retrieval",
+          "feedback": "A popular photo would first need minutes or hours to come back from the archive."
+        },
+        {
+          "id": "c",
+          "text": "S3 One Zone-IA",
+          "feedback": "Every opened photo would cost a retrieval fee, and the only copy would sit in a single Availability Zone."
+        },
+        {
+          "id": "d",
+          "text": "A lifecycle rule that moves all photos to S3 Standard-IA after 30 days",
+          "feedback": "The rule cannot know which photos become popular again, and each of those would cost retrieval fees."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Unknown or changing access: S3 Intelligent-Tiering. A pattern that you know: a lifecycle rule."
+    },
+    {
+      "id": "q15-who-stores-what",
+      "type": "multi-choice",
+      "skill": "Task 3.6",
+      "title": "Service and purpose",
+      "prompt": "A team is choosing storage for several systems. Which pairs of need and AWS service fit together? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Files that must survive when the instance stops: instance store",
+          "feedback": "An instance store loses its data when the instance stops. Amazon EBS would keep it."
+        },
+        {
+          "id": "b",
+          "text": "A folder that many Linux instances open at the same time: Amazon EFS",
+          "feedback": "Correct. EFS is a shared file system for many Linux instances."
+        },
+        {
+          "id": "c",
+          "text": "A list of players that is read from memory: Amazon S3 Glacier",
+          "feedback": "Glacier classes are archives. Data in memory is a job for Amazon ElastiCache."
+        },
+        {
+          "id": "d",
+          "text": "The disk of a database that runs on one Amazon EC2 instance: Amazon EBS",
+          "feedback": "Correct. EBS volumes are block storage for instances and suit data that changes all the time."
+        },
+        {
+          "id": "e",
+          "text": "Automatic copies of many AWS services under one policy: AWS Storage Gateway",
+          "feedback": "Storage Gateway links a company's own systems with AWS storage. AWS Backup manages the copies."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "EBS is a disk for an instance, EFS is a shared folder, S3 holds objects, and an instance store forgets."
+    },
+    {
+      "id": "q16-live-cameras",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "Cameras at the station",
+      "prompt": "A railway company wants to send live video from 500 station cameras to AWS, so that programs can analyze it as it arrives. Which AWS service is designed to take in this video?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Athena",
+          "feedback": "Athena asks SQL questions about files in Amazon S3."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Quick",
+          "feedback": "Quick shows business data in charts."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Translate",
+          "feedback": "Translate works on text."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Kinesis",
+          "feedback": "Correct. Kinesis takes in streaming data, including video, for processing in real time."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Data or video that streams in live: Amazon Kinesis. Lesson 26 covers analytics."
+    },
+    {
+      "id": "q17-selfie-check",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "Is it the same person?",
+      "prompt": "A car-sharing app asks new customers for a photo of themselves. It wants to compare the face with the photo on their driving license. Which AWS service can compare the two faces?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Rekognition",
+          "feedback": "Correct. Rekognition analyzes images and can compare the faces in two of them."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Textract",
+          "feedback": "Textract would read the name and number on the license. It does not compare faces."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Comprehend",
+          "feedback": "Comprehend looks for meaning in text."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Polly",
+          "feedback": "Polly turns text into speech."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Faces, objects and scenes: Amazon Rekognition. Text on documents: Amazon Textract."
+    },
+    {
+      "id": "q18-two-hours-offline",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "Closed for maintenance",
+      "prompt": "A warehouse program is switched off for two hours every Sunday. Orders from the website during that time must not be lost and should be worked through afterward. Which AWS service should the company put between the website and the program?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon SNS",
+          "feedback": "SNS sends a message out at once. A program that is switched off would miss it."
+        },
+        {
+          "id": "b",
+          "text": "Amazon SQS",
+          "feedback": "Correct. The queue keeps the orders until the program is back and asks for them."
+        },
+        {
+          "id": "c",
+          "text": "Amazon CloudFront",
+          "feedback": "CloudFront keeps copies of content near users. It does not store orders."
+        },
+        {
+          "id": "d",
+          "text": "Amazon SES",
+          "feedback": "SES sends emails."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Messages that must wait for a receiver: Amazon SQS. Lesson 28 compares the messaging services."
+    },
+    {
+      "id": "q19-release-and-trace",
+      "type": "multi-choice",
+      "skill": "Task 3.8",
+      "title": "Before and after the release",
+      "prompt": "A development team has two wishes. Every code change should pass through the same release stages automatically, and slow requests in the running application should be followed from part to part. Which AWS services meet these wishes? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS X-Ray",
+          "feedback": "Correct. X-Ray traces requests through the running application."
+        },
+        {
+          "id": "b",
+          "text": "AWS IoT Core",
+          "feedback": "IoT Core connects devices."
+        },
+        {
+          "id": "c",
+          "text": "AWS CodePipeline",
+          "feedback": "Correct. CodePipeline automates the stages of a release."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Connect",
+          "feedback": "Connect is a contact center."
+        },
+        {
+          "id": "e",
+          "text": "AWS Artifact",
+          "feedback": "Artifact holds compliance reports."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "CodePipeline is for the way to production, and X-Ray is for what happens there."
+    },
+    {
+      "id": "q20-designers-desktop",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "The same desktop everywhere",
+      "prompt": "Employees of an advertising agency switch between a tablet, a laptop and a computer at home. Each one wants the same personal desktop with all programs and files on every device. Which AWS service should the agency use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon AppStream 2.0",
+          "feedback": "AppStream 2.0 streams single applications and not a personal desktop with everything on it."
+        },
+        {
+          "id": "b",
+          "text": "AWS Amplify",
+          "feedback": "Amplify is for building web and mobile apps."
+        },
+        {
+          "id": "c",
+          "text": "Amazon WorkSpaces",
+          "feedback": "Correct. WorkSpaces gives each person a virtual desktop that looks the same from every device."
+        },
+        {
+          "id": "d",
+          "text": "AWS Systems Manager",
+          "feedback": "Systems Manager is for administrators who operate servers."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "A personal desktop from any device: Amazon WorkSpaces. Lesson 29 compares the three services."
+    }
+  ]
+}
