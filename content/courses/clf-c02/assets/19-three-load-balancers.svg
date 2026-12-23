@@ -1,0 +1,51 @@
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three load balancers. The Application Load Balancer reads the web request: requests for /menu go to the menu servers and requests for /orders go to the order servers. The Network Load Balancer looks only at the address and port, and passes millions of TCP or UDP requests per second to the servers from a fixed IP address. The Gateway Load Balancer sends all traffic through a group of firewall appliances, and then on to the application.">
+  <defs>
+    <marker id="f19b-arrow-26221c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="600" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="568" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">HOW MUCH DOES IT READ?</text>
+  <rect x="32" y="80" width="896" height="154" rx="8" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="52" y="118" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">Application</text>
+  <text x="52" y="148" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">reads the web request</text>
+  <text x="52" y="174" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">HTTP, HTTPS</text>
+  <rect x="32" y="248" width="896" height="154" rx="8" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="52" y="286" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">Network</text>
+  <text x="52" y="316" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">reads address and port</text>
+  <text x="52" y="342" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">TCP, UDP, very fast</text>
+  <rect x="32" y="416" width="896" height="154" rx="8" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="52" y="454" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">Gateway</text>
+  <text x="52" y="484" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">passes every packet on</text>
+  <text x="52" y="510" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">for security appliances</text>
+  <rect x="396" y="132" width="86" height="50" rx="25" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="439" y="163" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">ALB</text>
+  <rect x="396" y="300" width="86" height="50" rx="25" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="439" y="331" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">NLB</text>
+  <rect x="396" y="468" width="86" height="50" rx="25" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="439" y="499" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">GWLB</text>
+  <path d="M316,157 L390,157" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f19b-arrow-26221c)" />
+  <path d="M316,325 L390,325" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f19b-arrow-26221c)" />
+  <path d="M316,493 L390,493" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f19b-arrow-26221c)" />
+  <path d="M482,145 C540,140 560,120 640,118" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f19b-arrow-26221c)" />
+  <path d="M482,169 C540,174 560,196 640,198" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f19b-arrow-26221c)" />
+  <text x="522" y="112" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">/menu</text>
+  <text x="516" y="216" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">/orders</text>
+  <rect x="648" y="96" width="210" height="44" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="753" y="124" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">menu servers</text>
+  <rect x="648" y="176" width="210" height="44" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="753" y="204" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">order servers</text>
+  <path d="M488,311 L640,311" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f19b-arrow-26221c)" />
+  <path d="M488,325 L640,325" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f19b-arrow-26221c)" />
+  <path d="M488,339 L640,339" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f19b-arrow-26221c)" />
+  <text x="500" y="298" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">fixed IP</text>
+  <rect x="648" y="300" width="210" height="50" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="753" y="331" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">your servers</text>
+  <path d="M482,493 L540,493" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f19b-arrow-26221c)" />
+  <rect x="548" y="468" width="150" height="50" rx="8" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <text x="623" y="499" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">firewalls</text>
+  <path d="M698,493 L752,493" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f19b-arrow-26221c)" />
+  <rect x="760" y="468" width="140" height="50" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="830" y="499" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">your app</text>
+</svg>
