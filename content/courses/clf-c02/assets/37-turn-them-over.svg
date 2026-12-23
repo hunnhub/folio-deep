@@ -1,0 +1,34 @@
+<svg viewBox="0 0 960 444" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two overlapping boxes. On the left, what only Secrets Manager does: it changes the value by itself, on a schedule, for a fee per secret. On the right, what is true only of Parameter Store: it changes nothing by itself, and standard parameters cost nothing extra. In the overlap, what both do: keep a value outside the code, encrypt it, hand it to your program. Below, the question that separates them: must the value change by itself? Yes leads to Secrets Manager, no leads to Parameter Store.">
+  <defs>
+    <marker id="f37t-arrow-9c3b27" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9c3b27" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="444" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="412" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">WHERE THEY DIFFER</text>
+  <rect x="40" y="92" width="560" height="196" rx="10" fill="#e6eef3" fill-opacity="0.75" stroke="#3a6b8a" stroke-width="2" />
+  <rect x="360" y="92" width="560" height="196" rx="10" fill="#e3efe9" fill-opacity="0.75" stroke="#2f7e63" stroke-width="2" />
+  <rect x="361" y="93" width="238" height="194" rx="0" fill="#efeadf" />
+  <path d="M600,92 L600,288" fill="none" stroke="#3a6b8a" stroke-width="2" />
+  <path d="M360,92 L360,288" fill="none" stroke="#2f7e63" stroke-width="2" />
+  <text x="200" y="130" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#3a6b8a">Secrets Manager</text>
+  <text x="480" y="130" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#7c7468">both</text>
+  <text x="760" y="130" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#2f7e63">Parameter Store</text>
+  <text x="200" y="176" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">changes the value itself,</text>
+  <text x="480" y="176" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#7c7468">keep it out of the code</text>
+  <text x="760" y="176" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">changes nothing itself,</text>
+  <text x="200" y="208" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">on a schedule,</text>
+  <text x="480" y="208" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#7c7468">can encrypt it</text>
+  <text x="760" y="208" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">standard parameters</text>
+  <text x="200" y="240" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">for a fee per secret</text>
+  <text x="480" y="240" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#7c7468">hand it to your program</text>
+  <text x="760" y="240" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">at no extra cost</text>
+  <text x="480" y="322" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#7c7468">true of both, so it never decides</text>
+  <rect x="276" y="348" width="408" height="56" rx="8" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <text x="480" y="382" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">must it change by itself?</text>
+  <path d="M276,376 H200 V296" fill="none" stroke="#9c3b27" stroke-width="2" marker-end="url(#f37t-arrow-9c3b27)" />
+  <path d="M684,376 H760 V296" fill="none" stroke="#9c3b27" stroke-width="2" marker-end="url(#f37t-arrow-9c3b27)" />
+  <text x="188" y="350" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="end" fill="#9c3b27">yes</text>
+  <text x="772" y="350" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">no</text>
+</svg>
