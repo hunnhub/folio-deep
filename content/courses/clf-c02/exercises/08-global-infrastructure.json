@@ -57,7 +57,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Each zone has its own redundant power, and zones do not share generators or cooling equipment.",
+          "text": "Each zone has its own redundant power and cooling.",
           "feedback": "Correct. AWS designs zones so that common points of failure are not shared, and supplies them from different power substations."
         },
         {
@@ -93,7 +93,7 @@
         },
         {
           "id": "b",
-          "text": "Store Japanese customers' data in a Region in Japan and Brazilian customers' data in a Region in Brazil.",
+          "text": "Store Japanese data in a Region in Japan and Brazilian data in a Region in Brazil.",
           "feedback": "Correct. Data sovereignty is one of the reasons to use more than one Region: each country's data stays in a Region inside that country."
         },
         {
@@ -134,7 +134,7 @@
         },
         {
           "id": "d",
-          "text": "Run the instances in two different Availability Zones behind the load balancer.",
+          "text": "Run the two instances in different Availability Zones.",
           "feedback": "Correct. Zones do not share points of failure, so when one zone has a problem, the load balancer sends customers to the instance in the other zone."
         }
       ],
@@ -160,12 +160,12 @@
         },
         {
           "id": "c",
-          "text": "Also run the platform in a second Region, ready to take traffic if the first Region fails.",
+          "text": "Also run the platform in a second Region that can take over.",
           "feedback": "Correct. Surviving the loss of a whole Region needs the workload in another Region. This is business continuity, one of the reasons to use more than one Region."
         },
         {
           "id": "d",
-          "text": "Put Amazon CloudFront in front of the platform.",
+          "text": "Put Amazon CloudFront in front of the platform, close to its customers.",
           "feedback": "CloudFront caches content close to users. Trades must still be processed by the platform, which would be down with its Region."
         }
       ],
@@ -181,7 +181,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Deliver the videos through Amazon CloudFront so that they are cached at edge locations near the students.",
+          "text": "Deliver the videos through Amazon CloudFront.",
           "feedback": "Correct. Content that does not change is ideal for caching. After the first request, students get the videos from a nearby edge location instead of from Ireland."
         },
         {
@@ -287,8 +287,8 @@
         },
         {
           "id": "b",
-          "text": "Resources belong to the Region they were created in, and AWS does not copy them to other Regions automatically.",
-          "feedback": "Correct. Regions are isolated from each other, so the console shows only the resources of the Region you have selected."
+          "text": "The EC2 console shows only the instances of the selected Region.",
+          "feedback": "Correct. Regions are isolated from each other, and AWS copies nothing between them by itself. The instances still run in Ohio and appear again when she switches back."
         },
         {
           "id": "c",
@@ -323,7 +323,7 @@
         },
         {
           "id": "c",
-          "text": "The company can deploy its store in existing AWS Regions near each market within minutes, paying only for what it uses.",
+          "text": "It can deploy the store in existing AWS Regions near each market in minutes.",
           "feedback": "Correct. AWS has already built Regions around the world, so expansion becomes a deployment instead of a construction project: speed of deployment and global reach."
         },
         {
@@ -349,7 +349,7 @@
         },
         {
           "id": "b",
-          "text": "Zones are many kilometers apart, within about 100 km of each other, and linked by low-latency fiber that supports synchronous replication.",
+          "text": "Zones are many kilometers apart and linked by fiber with low latency.",
           "feedback": "Correct. The distance keeps one flood or fire from reaching two zones, and the fast links let every write reach the standby before it is confirmed."
         },
         {
