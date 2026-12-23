@@ -1,0 +1,58 @@
+<svg viewBox="0 0 960 476" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A request travels from the internet to a server and its data and meets four guards. In front stand Shield, which stops floods, and WAF, which stops harmful web requests. At the edge of the subnet stands the network ACL, which can deny an address. Around the server stands the security group, which lets in only who is on its list. Below, three services only look: GuardDuty at the activity in the account, Inspector at the software on the server, Macie at the data in Amazon S3.">
+  <defs>
+    <marker id="f37g-arrow-26221c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+    <marker id="f37g-arrow-3a6b8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3a6b8a" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="476" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="444" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">WHO STANDS WHERE</text>
+  <text x="40" y="98" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">these block</text>
+  <rect x="526" y="84" width="284" height="206" rx="8" fill="none" stroke="#b9b1a2" stroke-width="1.5" stroke-dasharray="7 6" />
+  <text x="796" y="108" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="end" fill="#7c7468">subnet</text>
+  <rect x="40" y="176" width="98" height="48" rx="24" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="89" y="206" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">internet</text>
+  <rect x="168" y="120" width="118" height="156" rx="8" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <text x="227.0" y="152" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">Shield</text>
+  <text x="227.0" y="206" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">stops</text>
+  <text x="227.0" y="232" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">floods</text>
+  <rect x="314" y="120" width="118" height="156" rx="8" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <text x="373.0" y="152" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">WAF</text>
+  <text x="373.0" y="206" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">stops bad</text>
+  <text x="373.0" y="232" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">requests</text>
+  <rect x="462" y="120" width="128" height="156" rx="8" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <text x="526.0" y="152" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">network</text>
+  <text x="526.0" y="176" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">ACL</text>
+  <text x="526.0" y="216" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">can deny</text>
+  <text x="526.0" y="242" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">an address</text>
+  <rect x="622" y="120" width="168" height="156" rx="8" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <text x="706" y="150" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">security group</text>
+  <rect x="650" y="166" width="112" height="44" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="706" y="194" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">server</text>
+  <text x="706" y="236" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">lets in only who</text>
+  <text x="706" y="260" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">is on its list</text>
+  <rect x="826" y="166" width="98" height="64" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="875" y="193" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">data</text>
+  <text x="875" y="217" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">in S3</text>
+  <path d="M138,200 L164,200" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f37g-arrow-26221c)" />
+  <path d="M286,200 L310,200" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f37g-arrow-26221c)" />
+  <path d="M432,200 L458,200" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f37g-arrow-26221c)" />
+  <path d="M590,190 L646,190" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f37g-arrow-26221c)" />
+  <path d="M762,190 L822,190" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f37g-arrow-26221c)" />
+  <path d="M40,316 L920,316" fill="none" stroke="#e0d9cb" stroke-width="1.5" />
+  <text x="40" y="350" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">these only look</text>
+  <rect x="168" y="366" width="422" height="72" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="379.0" y="396" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">GuardDuty</text>
+  <text x="379.0" y="422" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">at all activity in the account</text>
+  <rect x="622" y="366" width="168" height="72" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="706.0" y="396" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">Inspector</text>
+  <text x="706.0" y="422" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">at the software</text>
+  <rect x="806" y="366" width="118" height="72" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="865.0" y="396" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">Macie</text>
+  <text x="865.0" y="422" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">at the data</text>
+  <path d="M706,366 L706,282" fill="none" stroke="#3a6b8a" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#f37g-arrow-3a6b8a)" />
+  <path d="M875,366 L875,236" fill="none" stroke="#3a6b8a" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#f37g-arrow-3a6b8a)" />
+</svg>
