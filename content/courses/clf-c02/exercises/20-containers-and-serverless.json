@@ -1,0 +1,406 @@
+{
+  "title": "Practice set: containers and serverless",
+  "description": "Twelve exam-style questions on containers, AWS Fargate, AWS Lambda and the other compute services, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statement 3.3 (container options and serverless compute options), and the list of in-scope compute, container and serverless services",
+    "Amazon ECS Developer Guide, What is Amazon Elastic Container Service?, and the AWS Fargate developer guide for Amazon ECS",
+    "Amazon EKS User Guide, What is Amazon EKS?, and Amazon ECR User Guide, What is Amazon Elastic Container Registry?",
+    "AWS Lambda Developer Guide, What is AWS Lambda?, event-driven architectures, and Configure Lambda function timeout",
+    "AWS What's New, 19 November 2026: AWS Lambda raises the maximum timeout of event functions from 15 to 30 minutes",
+    "Product pages and user guides for AWS Batch, Amazon Lightsail, AWS Elastic Beanstalk and AWS Outposts"
+  ],
+  "questions": [
+    {
+      "id": "q01-works-on-my-machine",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "It works on my laptop",
+      "prompt": "An application runs correctly on a developer's laptop but fails on the test server, because the two machines have different versions of a library. Which approach solves this kind of problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Moving the application to a larger EC2 instance type",
+          "feedback": "A larger server still has whatever library version is installed on it. Size was never the problem."
+        },
+        {
+          "id": "b",
+          "text": "Packaging the application and its libraries as a container",
+          "feedback": "Correct. A container image carries the exact library versions the program needs, so it behaves the same on every machine."
+        },
+        {
+          "id": "c",
+          "text": "Placing an Application Load Balancer in front of the test server",
+          "feedback": "A load balancer shares traffic among servers. It has no influence on the libraries installed on them."
+        },
+        {
+          "id": "d",
+          "text": "Storing the source code in Amazon S3",
+          "feedback": "The code itself is fine. What differs is the environment around it."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "A container packages a program together with everything it depends on, which is why it runs the same everywhere."
+    },
+    {
+      "id": "q02-where-images-live",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "A home for the images",
+      "prompt": "A development team builds container images and needs a private, managed place in AWS to store them, so that Amazon ECS can fetch them when it starts containers. Which service should the team use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon ECR",
+          "feedback": "Correct. Amazon Elastic Container Registry is the managed registry for container images, and ECS and EKS pull images from it."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EKS",
+          "feedback": "EKS runs Kubernetes clusters. It uses images but does not store them."
+        },
+        {
+          "id": "c",
+          "text": "AWS Fargate",
+          "feedback": "Fargate runs containers. It has nowhere to keep a team's images."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Machine Images",
+          "feedback": "AMIs are templates for whole EC2 instances, not a registry for container images."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "R is for registry: ECR stores container images, while ECS and EKS run them."
+    },
+    {
+      "id": "q03-simplest-orchestrator",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "Containers, kept simple",
+      "prompt": "A startup wants to run eight containers on AWS. Nobody on the team knows Kubernetes and nobody wants to learn it. The startup is looking for a fully managed AWS service that starts the containers, restarts failed ones and keeps the right number running. Which service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EKS",
+          "feedback": "It would do the job, but EKS is Kubernetes, which the team does not know and does not want to learn."
+        },
+        {
+          "id": "b",
+          "text": "AWS Batch",
+          "feedback": "Batch works through jobs that start and end. The startup wants containers that keep running."
+        },
+        {
+          "id": "c",
+          "text": "Amazon ECR",
+          "feedback": "ECR stores the images but never starts a container."
+        },
+        {
+          "id": "d",
+          "text": "Amazon ECS",
+          "feedback": "Correct. ECS is AWS's own container orchestration service: it places containers, replaces failed ones and keeps the number you ask for, with no Kubernetes involved."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Containers without a need for Kubernetes: Amazon ECS is the simpler choice."
+    },
+    {
+      "id": "q04-patching-under-containers",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "Tired of patching",
+      "prompt": "A company runs its containers with Amazon ECS on Amazon EC2 instances. The team spends a day every week patching those instances and deciding how many it needs. It wants to keep ECS and its container images but stop managing servers. What should it do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rewrite each container as an AWS Lambda function",
+          "feedback": "That would remove the servers, but rewriting everything is a large project, and the company wants to keep its images and ECS."
+        },
+        {
+          "id": "b",
+          "text": "Move the containers to Amazon Lightsail",
+          "feedback": "Lightsail is meant for small, simple projects and would mean leaving ECS."
+        },
+        {
+          "id": "c",
+          "text": "Run the ECS containers on AWS Fargate",
+          "feedback": "Correct. Fargate is serverless compute for ECS and EKS. The images and ECS stay, and AWS looks after the servers underneath."
+        },
+        {
+          "id": "d",
+          "text": "Switch from Amazon ECS to Amazon EKS on the same instances",
+          "feedback": "A different orchestrator on the same EC2 instances leaves the team with the same patching."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "To keep containers and lose the servers, change the compute from EC2 to Fargate."
+    },
+    {
+      "id": "q05-what-lambda-charges",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "The bill for a function",
+      "prompt": "A company replaces a small server with an AWS Lambda function that runs a few hundred times a day. What is the company charged for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A fixed monthly price for each function",
+          "feedback": "Lambda has no monthly price per function. A function that never runs has no compute charge."
+        },
+        {
+          "id": "b",
+          "text": "The number of requests and how long the function runs",
+          "feedback": "Correct. Lambda bills for each request and for running time, which also depends on the memory you give the function."
+        },
+        {
+          "id": "c",
+          "text": "Every hour of the day, at a lower rate than Amazon EC2",
+          "feedback": "That is how a server is billed. Lambda charges only when the function runs."
+        },
+        {
+          "id": "d",
+          "text": "The number of servers that AWS uses to run the function",
+          "feedback": "Customers never see or pay for those servers directly. That is what makes the service serverless."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Lambda charges for requests and duration. No runs means no compute charge."
+    },
+    {
+      "id": "q06-nightly-schedule",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "Three minutes a night",
+      "prompt": "Every night at 02:00 a hotel chain runs a script that deletes expired reservations. It takes about three minutes. At present an Amazon EC2 instance runs all day only for this script. Which change gives the lowest cost with the LEAST operational overhead?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run the script as an AWS Lambda function on a schedule",
+          "feedback": "Correct. A time on the clock can be the event that starts the function. The chain pays for about three minutes a night and has no server to patch."
+        },
+        {
+          "id": "b",
+          "text": "Move the script to a smaller EC2 instance that runs all day",
+          "feedback": "Cheaper than before, but still a server that is billed and patched around the clock for three minutes of work."
+        },
+        {
+          "id": "c",
+          "text": "Run the script on two EC2 instances behind a load balancer",
+          "feedback": "That adds cost and work, and a nightly script receives no traffic to balance."
+        },
+        {
+          "id": "d",
+          "text": "Install AWS Outposts to run the script on premises",
+          "feedback": "Outposts brings racks of AWS hardware into a company's building, which is far too much for a small script."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Short work that starts at a set time or on an event belongs on Lambda."
+    },
+    {
+      "id": "q07-jobs-in-a-queue",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "Fifty thousand jobs",
+      "prompt": "A pharmaceutical company has to run 50,000 separate simulation jobs. Each takes between one and six hours. The company wants AWS to start suitable compute, work through the queue of jobs and shut the compute down at the end. Which service is designed for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Lambda",
+          "feedback": "A single run of a function is limited to minutes, and these jobs take hours."
+        },
+        {
+          "id": "b",
+          "text": "AWS Elastic Beanstalk",
+          "feedback": "Beanstalk deploys web applications that keep running. It does not manage a queue of jobs."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Lightsail",
+          "feedback": "Lightsail offers simple servers at a fixed monthly price. It would leave all the job planning to the company."
+        },
+        {
+          "id": "d",
+          "text": "AWS Batch",
+          "feedback": "Correct. Batch plans and runs large numbers of batch jobs, and starts and stops the compute they need."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Many jobs in a queue, each with a start and an end: AWS Batch."
+    },
+    {
+      "id": "q08-florist-website",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "One website, one price",
+      "prompt": "A florist with no cloud experience wants a small website on AWS. The most important requirements are an easy start and the same low bill every month. Which service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EC2 with an Auto Scaling group",
+          "feedback": "It would work, but there is a lot to set up, and the bill changes with usage."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EKS",
+          "feedback": "A Kubernetes cluster is far more than a florist's website needs, and it takes experience to run."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Lightsail",
+          "feedback": "Correct. Lightsail bundles a virtual server, storage and networking for a low, predictable monthly price and is made for simple projects."
+        },
+        {
+          "id": "d",
+          "text": "AWS Outposts",
+          "feedback": "Outposts is AWS hardware for a company's own data center."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Simple, little experience and a predictable monthly price are the marks of Amazon Lightsail."
+    },
+    {
+      "id": "q09-hospital-on-site",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "The data cannot leave",
+      "prompt": "A hospital wants to use Amazon EC2 and other AWS services for a system whose patient data must be processed inside the hospital's own building. AWS should deliver, install and maintain the hardware. Which service meets these requirements?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Outposts",
+          "feedback": "Correct. Outposts extends AWS infrastructure and services to a customer's own site on hardware that AWS manages."
+        },
+        {
+          "id": "b",
+          "text": "AWS Fargate",
+          "feedback": "Fargate runs containers in an AWS Region without visible servers. It does not bring hardware to the hospital."
+        },
+        {
+          "id": "c",
+          "text": "An AWS Local Zone",
+          "feedback": "A Local Zone is an AWS site near a large city. The data would still leave the hospital's building."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Lightsail",
+          "feedback": "Lightsail servers run in AWS Regions, not on the customer's premises."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "AWS services on AWS-managed hardware inside your own building: AWS Outposts."
+    },
+    {
+      "id": "q10-beanstalk-or-lambda",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "Both take your code",
+      "prompt": "A developer asks how AWS Elastic Beanstalk differs from AWS Lambda, since both start with uploading code. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Elastic Beanstalk can run only containers, while Lambda can run only websites.",
+          "feedback": "Neither half is true. Beanstalk deploys web applications in many languages, and Lambda runs functions for all kinds of events."
+        },
+        {
+          "id": "b",
+          "text": "Elastic Beanstalk sets up servers in your account that keep running, while Lambda runs a function when an event arrives and then stops.",
+          "feedback": "Correct. Beanstalk automates a normal web application environment. Lambda has no servers for you to see and no cost while nothing runs."
+        },
+        {
+          "id": "c",
+          "text": "Lambda needs a load balancer that you create, while Elastic Beanstalk does not support load balancing.",
+          "feedback": "Lambda needs no load balancer, and Beanstalk can create one for the application."
+        },
+        {
+          "id": "d",
+          "text": "They are two names for the same service.",
+          "feedback": "They are separate services with different ways of running code and different bills."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Beanstalk: a web application on servers it builds for you. Lambda: a function that runs per event."
+    },
+    {
+      "id": "q11-the-serverless-ones",
+      "type": "multi-choice",
+      "skill": "Task 3.3",
+      "title": "Name the serverless compute",
+      "prompt": "A company has decided to use only serverless compute for a new product, so that it never has to manage servers. Which AWS services meet this requirement? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EC2",
+          "feedback": "EC2 rents out virtual servers. The customer chooses, patches and scales them."
+        },
+        {
+          "id": "b",
+          "text": "AWS Lambda",
+          "feedback": "Correct. Lambda runs code in response to events, and AWS manages all the servers."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Lightsail",
+          "feedback": "Lightsail is simpler than EC2, but it still gives you a virtual server to look after."
+        },
+        {
+          "id": "d",
+          "text": "AWS Outposts",
+          "feedback": "Outposts is physical hardware in your own building, as far from serverless as AWS gets."
+        },
+        {
+          "id": "e",
+          "text": "AWS Fargate",
+          "feedback": "Correct. Fargate runs containers without any servers for the customer to manage."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "e"
+      ],
+      "explanation": "The two serverless compute services in the exam guide are AWS Lambda (code) and AWS Fargate (containers)."
+    },
+    {
+      "id": "q12-when-lambda-fits",
+      "type": "multi-choice",
+      "skill": "Task 3.3",
+      "title": "Good jobs for Lambda",
+      "prompt": "A company is reviewing its workloads to see which could move to AWS Lambda. Which workloads are a good fit? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "A program that makes a thumbnail whenever a user uploads a picture",
+          "feedback": "Correct. The upload is an event, the work takes seconds, and nothing runs between uploads."
+        },
+        {
+          "id": "b",
+          "text": "A video rendering job that runs for ten hours without a break",
+          "feedback": "A run of a function is limited to minutes. This job belongs on EC2, Fargate or AWS Batch."
+        },
+        {
+          "id": "c",
+          "text": "A packaged application that must be installed on a Windows server",
+          "feedback": "Lambda gives no access to an operating system, so there is nowhere to install it."
+        },
+        {
+          "id": "d",
+          "text": "A small function behind an API that receives between zero and thousands of requests an hour",
+          "feedback": "Correct. Lambda starts as many copies as the requests need and costs nothing for compute when none arrive."
+        },
+        {
+          "id": "e",
+          "text": "A database that must keep its data on a disk attached to the server",
+          "feedback": "Lambda functions start and stop and are not a place to run a database."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "d"
+      ],
+      "explanation": "Lambda suits short pieces of work started by events, especially when traffic is uneven or often zero."
+    }
+  ]
+}
