@@ -1,0 +1,45 @@
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AWS Storage Gateway sits in the office between local programs and AWS. The File Gateway offers a shared folder and stores the files as objects in Amazon S3. The Volume Gateway offers disks and keeps their data in AWS, with EBS snapshots. The Tape Gateway offers virtual tapes, stored in Amazon S3 and S3 Glacier. Recently used data stays in a cache in the office.">
+  <defs>
+    <marker id="f22g-arrow-26221c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="560" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="528" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">ONE GATEWAY, THREE DISGUISES</text>
+  <rect x="32" y="86" width="590" height="436" rx="12" fill="none" stroke="#b9b1a2" stroke-width="1.5" stroke-dasharray="8 6" />
+  <text x="52" y="116" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">your office</text>
+  <rect x="660" y="86" width="268" height="436" rx="12" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" />
+  <text x="680" y="116" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">AWS</text>
+  <rect x="276" y="132" width="326" height="374" rx="10" fill="#fdfcfa" stroke="#9c3b27" stroke-width="2.5" />
+  <text x="439" y="164" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#9c3b27">Storage Gateway</text>
+  <rect x="52" y="192" width="150" height="50" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="127" y="223" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">people</text>
+  <rect x="294" y="184" width="290" height="68" rx="8" fill="#f3e3dd" />
+  <text x="312" y="213" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">File Gateway</text>
+  <text x="312" y="239" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">looks like a shared folder</text>
+  <rect x="680" y="192" width="228" height="50" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="794" y="223" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">S3 objects</text>
+  <path d="M202,217 L288,217" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f22g-arrow-26221c)" />
+  <path d="M584,217 L674,217" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f22g-arrow-26221c)" />
+  <rect x="52" y="276" width="150" height="50" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="127" y="307" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">servers</text>
+  <rect x="294" y="268" width="290" height="68" rx="8" fill="#f3e3dd" />
+  <text x="312" y="297" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Volume Gateway</text>
+  <text x="312" y="323" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">looks like a disk</text>
+  <rect x="680" y="276" width="228" height="50" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="794" y="307" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">EBS snapshots</text>
+  <path d="M202,301 L288,301" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f22g-arrow-26221c)" />
+  <path d="M584,301 L674,301" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f22g-arrow-26221c)" />
+  <rect x="52" y="360" width="150" height="50" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="127" y="391" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">backup tool</text>
+  <rect x="294" y="352" width="290" height="68" rx="8" fill="#f3e3dd" />
+  <text x="312" y="381" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Tape Gateway</text>
+  <text x="312" y="407" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">looks like a tape library</text>
+  <rect x="680" y="360" width="228" height="50" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="794" y="391" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">S3 and Glacier</text>
+  <path d="M202,385 L288,385" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f22g-arrow-26221c)" />
+  <path d="M584,385 L674,385" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f22g-arrow-26221c)" />
+  <rect x="294" y="440" width="290" height="48" rx="6" fill="#f7efe2" stroke="#bf7034" stroke-width="2" stroke-dasharray="6 4" />
+  <text x="439" y="470" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#bf7034">cache: recent data</text>
+</svg>
