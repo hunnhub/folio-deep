@@ -52,6 +52,11 @@ export type LessonMeta = {
   description?: string;
   section: string;
   order: number;
+  /**
+   * The number the lesson goes by, the one other lessons cite ("lesson 10
+   * covers this"). Null for an unnumbered appendix page. See numberLessons.
+   */
+  number: number | null;
   readingTime: number;
 };
 
@@ -158,6 +163,7 @@ function readLessonFile(
           ? data.section.trim()
           : "Lessons",
       order,
+      number: null,
       readingTime: readingTime(content),
       content,
     },
@@ -168,16 +174,84 @@ function parseLesson(dir: string, courseSlug: string, file: string): Lesson {
   return readLessonFile(dir, courseSlug, file).lesson;
 }
 
+/** The number a lesson's file name starts with, "39" in "39-exam-day-playbook". */
+function fileNumber(lesson: Lesson): number | null {
+  const match = /^(\d+)-/.exec(lesson.slug);
+  return match ? Number(match[1]) : null;
+}
+
+/**
+ * Gives every lesson the number it goes by. Lessons cite each other by number
+ * ("lesson 10 covers this"), and that number is their `order`, so a course
+ * whose orders run 0, 1, 2 ... (or 1, 2, 3 ...) without a gap shows them as
+ * they are. Lessons pushed past that run into sections of their own, like a
+ * reference page at order 999, are an appendix and get no number. The same
+ * holds for a run with gaps when the file names carry the same numbers
+ * ("39-exam-day-playbook" at order 39): the missing lessons are only not
+ * written yet. A course whose orders are only a sort key, with gaps between
+ * its sections, is numbered by position from 1 instead.
+ *
+ * The choice is made over every lesson file, drafts included, so a draft held
+ * back in production never shifts the numbers of the lessons after it.
+ */
+function numberLessons(
+  files: { lesson: Lesson; draft: boolean }[]
+): Lesson[] {
+  const visible = files
+    .filter(({ draft }) => !isProduction || !draft)
+    .map(({ lesson }) => lesson);
+  if (files.length === 0) return visible;
+
+  const start = files[0].lesson.order;
+  let run = 0;
+  while (run < files.length && files[run].lesson.order === start + run) {
+    run += 1;
+  }
+  const runSections = new Set(
+    files.slice(0, run).map(({ lesson }) => lesson.section)
+  );
+  const appendix = files.slice(run);
+  const ownNumbers =
+    (start === 0 || start === 1) &&
+    appendix.length < run &&
+    appendix.every(({ lesson }) => !runSections.has(lesson.section));
+
+  const named = files.filter(({ lesson }) => fileNumber(lesson) === lesson.order);
+  const namedSections = new Set(named.map(({ lesson }) => lesson.section));
+  const unnamed = files.filter((file) => !named.includes(file));
+  const numbersInNames =
+    unnamed.length < named.length &&
+    unnamed.every(({ lesson }) => !namedSections.has(lesson.section));
+
+  if (numbersInNames) {
+    named.forEach(({ lesson }) => {
+      lesson.number = lesson.order;
+    });
+  } else if (ownNumbers) {
+    files.forEach(({ lesson }, index) => {
+      lesson.number = index < run ? lesson.order : null;
+    });
+  } else {
+    visible.forEach((lesson, index) => {
+      lesson.number = index + 1;
+    });
+  }
+  return visible;
+}
+
 // One read and one frontmatter parse per lesson: the draft flag rides along
 // with the parse instead of costing a second pass over every file on disk.
 function readLessons(dir: string, courseSlug: string): Lesson[] {
-  return fs
+  const files = fs
     .readdirSync(dir)
     .filter((file) => file.endsWith(".md"))
     .map((file) => readLessonFile(dir, courseSlug, file))
-    .filter(({ draft }) => !isProduction || !draft)
-    .map(({ lesson }) => lesson)
-    .sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
+    .sort(
+      (a, b) =>
+        a.lesson.order - b.lesson.order ||
+        a.lesson.slug.localeCompare(b.lesson.slug)
+    );
+  return numberLessons(files);
 }
 
 function stripContent(lesson: Lesson): LessonMeta {
@@ -294,6 +368,8 @@ export function getLessonWithContext(
   const lesson = parseLesson(dir, courseSlug, `${lessonSlug}.md`);
   const index = course.lessons.findIndex((l) => l.slug === lessonSlug);
   if (index === -1) return null;
+  // The number depends on the whole course, so take it from the course read.
+  lesson.number = course.lessons[index].number;
 
   return {
     course,
