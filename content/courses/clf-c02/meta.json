@@ -32,6 +32,12 @@
       "display": "AWS doesn't mention it",
       "aids": "AWS doesn't mention them"
     },
+    "examDay": [
+      "First you accept the code of conduct. You get 5 minutes for it, and if you let them pass, the exam is over.",
+      "Then the screen shows your name and your exam. Check both before you go on.",
+      "There are no breaks. Online, you can't stand up, leave the camera's view or read a question aloud.",
+      "After the last question there is a short survey. Most AWS exams don't show the result on the screen: it comes by email within five business days."
+    ],
     "domains": [
       {
         "code": "1",
