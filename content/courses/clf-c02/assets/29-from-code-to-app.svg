@@ -1,0 +1,40 @@
+<svg viewBox="0 0 960 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The path of a code change. AWS CodePipeline is the conveyor belt around the whole release: the source stage takes the changed code, the build stage uses AWS CodeBuild to compile and test it, and the deploy stage puts it on the servers. Behind the pipeline is the running app, where AWS X-Ray follows single requests and shows which part is slow.">
+  <defs>
+    <marker id="f29c-arrow-26221c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="430" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="398" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <rect x="40" y="44" width="880" height="166" rx="10" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="60" y="78" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#3a6b8a">CodePipeline: the whole release</text>
+  <rect x="60" y="100" width="236" height="88" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="178" y="138" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#26221c">source</text>
+  <text x="178" y="168" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">the changed code</text>
+  <rect x="362" y="100" width="236" height="88" rx="8" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <text x="480" y="138" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#9c3b27">CodeBuild</text>
+  <text x="480" y="168" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">compile and test</text>
+  <rect x="664" y="100" width="236" height="88" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="782" y="138" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#26221c">deploy</text>
+  <text x="782" y="168" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">onto the servers</text>
+  <path d="M296,144 L356,144" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f29c-arrow-26221c)" />
+  <path d="M598,144 L658,144" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f29c-arrow-26221c)" />
+  <path d="M782,210 V282" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f29c-arrow-26221c)" />
+
+  <!-- running app -->
+  <text x="40" y="276" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#2f7e63">X-Ray: one request, step by step</text>
+  <rect x="664" y="288" width="236" height="94" rx="8" fill="#e3efe9" stroke="#2f7e63" stroke-width="2" />
+  <text x="782" y="328" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#2f7e63">running app</text>
+  <text x="782" y="358" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">used by farmers</text>
+
+  <!-- trace -->
+  <text x="40" y="314" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">app</text>
+  <rect x="170" y="298" width="316" height="20" rx="3" fill="#2f7e63" />
+  <text x="505" y="314" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#2f7e63">4.0 s</text>
+  <text x="40" y="346" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">function</text>
+  <rect x="178" y="330" width="308" height="20" rx="3" fill="#2f7e63" />
+  <text x="505" y="346" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#2f7e63">3.9 s</text>
+  <text x="40" y="378" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">database</text>
+  <rect x="186" y="362" width="300" height="20" rx="3" fill="#9c3b27" />
+  <text x="505" y="378" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">3.8 s</text>
+</svg>
