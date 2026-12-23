@@ -1,0 +1,413 @@
+{
+  "title": "Practice set: keyword rapid fire",
+  "description": "Twelve short exam-style questions across all four domains. Each has one phrase that decides it and can be answered in about 30 seconds, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statements 1.2, 1.3, 2.1, 2.2, 2.3, 2.4, 3.4, 3.5, 3.7, 3.8 and 4.1",
+    "AWS Well-Architected Framework, Cost optimization pillar (spend that stays visible and attributable to teams): https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html",
+    "AWS Prescriptive Guidance, About the migration strategies (relocate and rehost): https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
+    "An Overview of the AWS Cloud Adoption Framework, Security perspective: https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/security-perspective.html",
+    "AWS Shared Responsibility Model (inherited, shared and customer specific controls): https://aws.amazon.com/compliance/shared-responsibility-model/",
+    "IAM User Guide, Resilience in AWS Identity and Access Management (IAM is available globally): https://docs.aws.amazon.com/IAM/latest/UserGuide/disaster-recovery-resiliency.html",
+    "AWS Organizations User Guide, Service control policies (SCPs): https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+    "Amazon GuardDuty User Guide, What is Amazon GuardDuty?: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+    "Amazon DynamoDB Developer Guide, Choosing between relational (SQL) and NoSQL: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SQLtoNoSQL.WhyDynamoDB.html",
+    "Amazon SNS Developer Guide, Email subscription setup and management (the body of an email cannot be customized), and Amazon SES Developer Guide, What is Amazon SES?: https://docs.aws.amazon.com/sns/latest/dg/sns-email-notifications.html",
+    "Amazon VPC User Guide, VPC basics (a VPC spans the Availability Zones of a Region): https://docs.aws.amazon.com/vpc/latest/userguide/vpc-subnet-basics.html",
+    "Amazon Translate Developer Guide, What is Amazon Translate? (speak translated content with Amazon Polly): https://docs.aws.amazon.com/translate/latest/dg/what-is.html",
+    "Amazon EC2 Reserved Instances (All Upfront, Partial Upfront and No Upfront): https://aws.amazon.com/ec2/pricing/reserved-instances/"
+  ],
+  "questions": [
+    {
+      "id": "q01-bill-by-department",
+      "type": "single-choice",
+      "skill": "Task 1.2",
+      "title": "Every department gets its own bill",
+      "prompt": "A company starts to charge each department for the AWS resources that the department uses. Since then, the departments look for ways to use less. Which pillar of the AWS Well-Architected Framework does this support MOST directly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Operational excellence",
+          "feedback": "This pillar is about running workloads well: documented steps, small changes and learning from incidents. Nothing here changes how a workload is run."
+        },
+        {
+          "id": "b",
+          "text": "Performance efficiency",
+          "feedback": "This pillar is about resources that fit the need and work fast. The departments are not trying to get faster."
+        },
+        {
+          "id": "c",
+          "text": "Cost optimization",
+          "feedback": "Correct. Attributing spending to the teams that cause it is one of the design principles of this pillar."
+        },
+        {
+          "id": "d",
+          "text": "Sustainability",
+          "feedback": "Lower use may also save energy. But the company acts through a bill, and money is the reason the departments react to."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "When spending is measured and assigned to the people who cause it, the stem is about cost optimization."
+    },
+    {
+      "id": "q02-platform-moves",
+      "type": "single-choice",
+      "skill": "Task 1.3",
+      "title": "The same platform, only elsewhere",
+      "prompt": "A company runs 200 servers on VMware in its data center. It wants to move this whole platform to a cloud version of the same platform. The servers, the applications and the way the staff work should stay as they are. Which migration strategy is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rehost",
+          "feedback": "A rehost would move each server to Amazon EC2, and the VMware platform would be gone. The company wants to keep the platform."
+        },
+        {
+          "id": "b",
+          "text": "Relocate",
+          "feedback": "Correct. The platform moves in one go to its cloud version, without new hardware, rewritten applications or different daily work."
+        },
+        {
+          "id": "c",
+          "text": "Replatform",
+          "feedback": "A replatform makes a few improvements on the way, such as a managed database. Here nothing is to be changed."
+        },
+        {
+          "id": "d",
+          "text": "Repurchase",
+          "feedback": "In a repurchase, the company drops its application and buys another product, often as SaaS. These applications stay."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Servers that move to Amazon EC2 as they are: rehost. A VMware platform that stays a VMware platform: relocate."
+    },
+    {
+      "id": "q03-caf-confidential",
+      "type": "single-choice",
+      "skill": "Task 1.3",
+      "title": "Nobody may read it, nobody may change it",
+      "prompt": "A hospital group prepares its move to AWS. One team has to make sure that patient data in the cloud stays confidential, that nobody changes it unnoticed, and that threats are found early. Which perspective of the AWS Cloud Adoption Framework (AWS CAF) guides this team?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Governance",
+          "feedback": "This perspective controls the risks, the spending and the benefits of the cloud program as a whole. It does not protect single records."
+        },
+        {
+          "id": "b",
+          "text": "Operations",
+          "feedback": "Operations keeps services running at the agreed level, with monitoring and incident handling. The goal here is protected data."
+        },
+        {
+          "id": "c",
+          "text": "Platform",
+          "feedback": "Platform is about the architecture and about building the cloud environment. The team in the question protects what is stored in it."
+        },
+        {
+          "id": "d",
+          "text": "Security",
+          "feedback": "Correct. This perspective covers the confidentiality, integrity and availability of data, and threat detection belongs to it."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Confidentiality, integrity and threat detection are the words of the Security perspective."
+    },
+    {
+      "id": "q04-only-yours",
+      "type": "single-choice",
+      "skill": "Task 2.1",
+      "title": "Yours alone",
+      "prompt": "A company checks who has to take care of which security control when it runs an application on Amazon EC2. For which of these does the company have to do everything itself, because AWS has no part in it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Protecting the data center buildings against fire",
+          "feedback": "This is the work of AWS alone, which runs the buildings. The company inherits this control."
+        },
+        {
+          "id": "b",
+          "text": "Patch management",
+          "feedback": "This control is shared. AWS patches its infrastructure, and the customer patches its own guest operating systems and applications."
+        },
+        {
+          "id": "c",
+          "text": "Awareness and training",
+          "feedback": "This control is shared too. AWS trains its own employees, and the customer trains its own."
+        },
+        {
+          "id": "d",
+          "text": "Deciding in which part of a network credit card data may be kept",
+          "feedback": "Correct. Only the company knows what its data is and where it may go. AWS calls this zone security and counts it as customer specific."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Buildings: inherited from AWS. Patches, configuration and training: shared. Where your own data may go: yours alone."
+    },
+    {
+      "id": "q05-twelve-production-accounts",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "One rule for the production accounts",
+      "prompt": "A company has 30 accounts in AWS Organizations. The same service control policy should apply to the 12 production accounts, and later to every production account that is added. The other accounts should not be affected. What is the simplest way to set this up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Attach the policy to each of the 12 accounts",
+          "feedback": "It works today. But somebody would have to remember the policy for every new production account."
+        },
+        {
+          "id": "b",
+          "text": "Put the production accounts in an organizational unit and attach the policy to it",
+          "feedback": "Correct. The policy applies to all accounts in the organizational unit (OU). A new production account only has to be placed there."
+        },
+        {
+          "id": "c",
+          "text": "Attach the policy to the root of the organization, above all accounts",
+          "feedback": "From there, the policy would also apply to the 18 accounts that should not be affected."
+        },
+        {
+          "id": "d",
+          "text": "Attach the policy to an IAM group that contains the administrators of the 12 accounts",
+          "feedback": "A service control policy cannot be attached to an IAM group. It is attached to the root of the organization, to OUs or to accounts."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "One policy for a group of accounts, today and later: put them in an OU and attach the policy there."
+    },
+    {
+      "id": "q06-one-user-every-region",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "A new user and a second Region",
+      "prompt": "An administrator creates an IAM user for a new colleague while the AWS Management Console is set to the Europe (Frankfurt) Region. The colleague will also work with resources in the Asia Pacific (Tokyo) Region. What does the administrator have to do about the user in Tokyo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a second IAM user with the same name in the Tokyo Region",
+          "feedback": "An account cannot have two IAM users with the same name, and it does not need them. The first user already works everywhere."
+        },
+        {
+          "id": "b",
+          "text": "Copy the IAM user from Frankfurt to Tokyo",
+          "feedback": "Copying between Regions is needed for things such as Amazon Machine Images. IAM users do not belong to a Region."
+        },
+        {
+          "id": "c",
+          "text": "Nothing, because IAM users are valid in all Regions",
+          "feedback": "Correct. IAM is a global service. What the user may do in Tokyo depends only on her permissions."
+        },
+        {
+          "id": "d",
+          "text": "Attach an extra policy, because a policy counts only where it was created",
+          "feedback": "Policies are global too. An extra one is needed only if the present policy limits the user to certain Regions."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "IAM is global: users, groups, roles and policies are created once and apply in every Region."
+    },
+    {
+      "id": "q07-look-or-stop",
+      "type": "multi-choice",
+      "skill": "Task 2.4",
+      "title": "Guards and lookouts",
+      "prompt": "A security team sorts its AWS tools into two lists: those that stop harmful traffic, and those that only look for problems and report them. Which tools belong on the list of those that only report? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS WAF",
+          "feedback": "WAF can block web requests that match its rules, so it stops traffic."
+        },
+        {
+          "id": "b",
+          "text": "Amazon GuardDuty",
+          "feedback": "Correct. It reports suspicious activity as findings. Stopping it is up to the team or to other tools."
+        },
+        {
+          "id": "c",
+          "text": "AWS Shield",
+          "feedback": "Shield protects against DDoS attacks by keeping their traffic away from the resources."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Inspector",
+          "feedback": "Correct. It lists known vulnerabilities and open network paths, but it neither fixes nor blocks them."
+        },
+        {
+          "id": "e",
+          "text": "Network ACLs",
+          "feedback": "A network ACL can deny traffic at the edge of a subnet, so it belongs on the other list."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "GuardDuty, Inspector, Macie and Detective look and report. Shield, WAF, network ACLs and security groups control traffic."
+    },
+    {
+      "id": "q08-tables-that-refer",
+      "type": "single-choice",
+      "skill": "Task 3.4",
+      "title": "Customers, orders, invoices",
+      "prompt": "A wholesaler's order system keeps customers, orders and invoices in tables that refer to one another. The developers use SQL to join these tables. The wholesaler wants AWS to run the database and look after backups and patches. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon RDS",
+          "feedback": "Correct. Tables that refer to one another, read with SQL, are the work of a relational database, and RDS is a managed one."
+        },
+        {
+          "id": "b",
+          "text": "Amazon DynamoDB",
+          "feedback": "DynamoDB is managed too, but it is a NoSQL database. It finds items by their key and does not join tables."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Redshift",
+          "feedback": "Redshift can join tables with SQL, but it is a data warehouse for analyzing large amounts of data, not for the daily work of an order system."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Neptune",
+          "feedback": "Neptune is a graph database, made for following long chains of links. The order system has ordinary tables and uses SQL."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Tables that belong together, SQL and joins: a relational database, and Amazon RDS runs it for you."
+    },
+    {
+      "id": "q09-two-kinds-of-email",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "Two emails, two senders",
+      "prompt": "An online shop needs two kinds of email. Customers should get order confirmations in the design of the shop, with its logo. And three engineers should get a plain message when an Amazon CloudWatch alarm goes off. The shop wants to use the service that is made for each case. Which choice is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon SNS for the confirmations, Amazon SES for the alarm",
+          "feedback": "This is the wrong way round. SNS sends plain notices without a design, and an alarm notifies people through an SNS topic."
+        },
+        {
+          "id": "b",
+          "text": "Amazon SES for the confirmations, Amazon SNS for the alarm",
+          "feedback": "Correct. SES sends designed emails to customers, and SNS sends short notices to everybody who has subscribed to a topic."
+        },
+        {
+          "id": "c",
+          "text": "Amazon SNS for the confirmations and the alarm",
+          "feedback": "SNS suits the alarm. But the body of its emails cannot be designed, and customers would first have to subscribe to a topic."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Connect for the confirmations, Amazon SQS for the alarm",
+          "feedback": "Connect is a contact center for talking to customers, and SQS keeps messages until a program fetches them. Neither fits here."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The word email fits two services. Designed emails to customers are for SES, and notices to subscribers are for SNS."
+    },
+    {
+      "id": "q10-vpc-to-tokyo",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "May a VPC cross the sea?",
+      "prompt": "A game company runs its servers in a VPC in the Europe (Frankfurt) Region. It now wants to start servers in the Asia Pacific (Tokyo) Region as well. A developer suggests adding a subnet in Tokyo to the VPC. What is the correct answer to this idea?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It works, because a VPC reaches across all Regions of an account",
+          "feedback": "A VPC reaches across all Availability Zones of its Region, but it never leaves this Region."
+        },
+        {
+          "id": "b",
+          "text": "It works only if the subnet in Tokyo is a private subnet",
+          "feedback": "Whether a subnet is public or private depends on its route table. It does not change where a VPC can be."
+        },
+        {
+          "id": "c",
+          "text": "It does not work, because a VPC can have only one subnet",
+          "feedback": "A VPC can have many subnets, and each of them lies in one Availability Zone of the Region."
+        },
+        {
+          "id": "d",
+          "text": "It does not work, and the company needs a second VPC in Tokyo",
+          "feedback": "Correct. A VPC belongs to exactly one Region. For servers in Tokyo, the company uses a VPC there."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "A Region holds the VPC, and an Availability Zone holds the subnet."
+    },
+    {
+      "id": "q11-speak-spanish",
+      "type": "multi-choice",
+      "skill": "Task 3.7",
+      "title": "From English text to Spanish speech",
+      "prompt": "A bus company writes its travel news in English. Its app should offer the same news as spoken Spanish. The company wants to do this with ready-made AI services. Which AWS services should it combine? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Transcribe",
+          "feedback": "Transcribe turns speech into text. The company starts with text and needs speech at the end."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Translate",
+          "feedback": "Correct. It turns the English text into Spanish text, which is the first of the two steps."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Lex",
+          "feedback": "Lex is for building chatbots that hold a conversation. The app only reads news aloud."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Comprehend",
+          "feedback": "Comprehend finds topics, names and moods in a text. It does not change the language or create sound."
+        },
+        {
+          "id": "e",
+          "text": "Amazon Polly",
+          "feedback": "Correct. It reads the translated text aloud in a natural voice, which is the second step."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "e"
+      ],
+      "explanation": "Follow the data: English text to Spanish text is Translate, and Spanish text to speech is Polly."
+    },
+    {
+      "id": "q12-discount-empty-pockets",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "A discount without paying now",
+      "prompt": "A young company will run the same two Amazon EC2 instances day and night for at least a year. It wants a lower price than On-Demand, but it cannot pay anything in advance. Its work must never be interrupted. What should it choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A one-year Reserved Instance with All Upfront payment",
+          "feedback": "It has the lowest price of the one-year payment options, but the whole year has to be paid on the first day."
+        },
+        {
+          "id": "b",
+          "text": "A one-year Reserved Instance with No Upfront payment",
+          "feedback": "Correct. The company commits to a year, pays month by month, and still gets a discount on the On-Demand price."
+        },
+        {
+          "id": "c",
+          "text": "Spot Instances, paid for by the second",
+          "feedback": "They need no advance payment and are cheap, but AWS can take them back at any time. The work must not be interrupted."
+        },
+        {
+          "id": "d",
+          "text": "An On-Demand Capacity Reservation",
+          "feedback": "It holds capacity for the instances, but by itself it gives no discount."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Reserved Instances can be paid All Upfront, Partial Upfront or No Upfront. Each of them is cheaper than On-Demand."
+    }
+  ]
+}
