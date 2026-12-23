@@ -27,7 +27,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Instead of buying hardware up front, it pays for IT resources as an ongoing cost while it uses them.",
+          "text": "It pays for IT resources as an ongoing cost while it uses them.",
           "feedback": "Correct. Capital expenditure buys assets such as servers before they are used. On AWS that purchase becomes an operating expense paid as you go."
         },
         {
@@ -358,7 +358,7 @@
         },
         {
           "id": "b",
-          "text": "They stay about the same, because hardware, space, power and staff are mostly fixed costs.",
+          "text": "They stay about the same, because most are fixed costs.",
           "feedback": "Correct. A data center costs nearly the same whether its servers are busy or idle. That is the fixed expense the cloud trades for variable expense."
         },
         {
