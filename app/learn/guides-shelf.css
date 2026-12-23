@@ -1,0 +1,63 @@
+/*
+  The guides index and a guide's overview: the study desk.
+
+  Three small pieces carry it, used the same way on both pages:
+  - a cover plate, every guide framed alike, sitting on the page like a card
+    on a desk;
+  - a lesson strip, one tick per lesson: read, written, or still planned;
+  - a terracotta bookmark ribbon that marks where the reader left off.
+*/
+
+/* ── Cover plate ─────────────────────────────────────────────────────────── */
+
+.guide-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #f7f5ef;
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    0 14px 26px -22px rgba(38, 34, 28, 0.55);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.guide-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The plates are drawn on paper and stay light; in the dark theme they are
+   eased down a little so they sit in the room instead of glowing. */
+[data-theme="dark"] .guide-cover {
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+[data-theme="dark"] .guide-cover img {
+  filter: brightness(0.86) saturate(0.92);
+}
+
+.guide-cover--empty {
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--faint);
+  font-size: 1.5rem;
+}
+
+/* Lifts a touch when its guide is hovered or focused. */
+.shelf-guide:hover .guide-cover,
+.shelf-guide:focus-within .guide-cover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    0 18px 30px -22px rgba(38, 34, 28, 0.6);
+}
+[data-theme="dark"] .shelf-guide:hover .guide-cover,
+[data-theme="dark"] .shelf-guide:focus-within .guide-cover {
+  box-shadow: 0 0 0 1px var(--faint);
+}
