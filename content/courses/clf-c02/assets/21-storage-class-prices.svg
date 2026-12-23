@@ -1,0 +1,39 @@
+<svg viewBox="0 0 960 584" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six S3 storage classes with the monthly price for one terabyte and the time to get an object back. S3 Standard 23 dollars, milliseconds. Standard-IA 12 dollars 50, milliseconds. One Zone-IA 10 dollars, milliseconds. Glacier Instant Retrieval 4 dollars, milliseconds. Glacier Flexible Retrieval 3 dollars 60, minutes to hours. Glacier Deep Archive about 1 dollar, 12 to 48 hours.">
+  <rect x="0" y="0" width="960" height="584" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="552" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">CHEAPER TO KEEP, SLOWER TO GET</text>
+  <text x="290" y="100" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">to keep 1 TB for a month</text>
+  <text x="700" y="100" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">to get it back</text>
+  <rect x="32" y="118" width="896" height="56" rx="8" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="48" y="153" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Standard</text>
+  <rect x="290" y="132" width="285" height="28" rx="3" fill="#3a6b8a" />
+  <text x="587" y="153" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">$23.00</text>
+  <text x="700" y="153" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#2f7e63">milliseconds</text>
+  <rect x="32" y="184" width="896" height="56" rx="8" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="48" y="219" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Standard-IA</text>
+  <rect x="290" y="198" width="155" height="28" rx="3" fill="#3a6b8a" />
+  <text x="457" y="219" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">$12.50</text>
+  <text x="700" y="219" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#2f7e63">milliseconds</text>
+  <rect x="32" y="250" width="896" height="56" rx="8" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="48" y="285" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">One Zone-IA</text>
+  <rect x="290" y="264" width="124" height="28" rx="3" fill="#bf7034" />
+  <text x="426" y="285" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">$10.00</text>
+  <text x="700" y="285" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#2f7e63">milliseconds</text>
+  <rect x="32" y="316" width="896" height="56" rx="8" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="48" y="351" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Glacier Instant</text>
+  <rect x="290" y="330" width="50" height="28" rx="3" fill="#3a6b8a" />
+  <text x="352" y="351" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">$4.00</text>
+  <text x="700" y="351" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#2f7e63">milliseconds</text>
+  <rect x="32" y="396" width="896" height="56" rx="8" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="48" y="431" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Glacier Flexible</text>
+  <rect x="290" y="410" width="45" height="28" rx="3" fill="#3a6b8a" />
+  <text x="347" y="431" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">$3.60</text>
+  <text x="700" y="431" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">minutes to 12 h</text>
+  <rect x="32" y="462" width="896" height="56" rx="8" fill="#fdfcfa" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="48" y="497" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">Deep Archive</text>
+  <rect x="290" y="476" width="12" height="28" rx="3" fill="#3a6b8a" />
+  <text x="314" y="497" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">$0.99</text>
+  <text x="700" y="497" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">12 to 48 hours</text>
+  <path d="M40,385 L920,385" fill="none" stroke="#9c3b27" stroke-width="1.5" stroke-dasharray="6 5" />
+  <text x="40" y="554" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#bf7034">Only One Zone-IA sits in a single Availability Zone.</text>
+</svg>
