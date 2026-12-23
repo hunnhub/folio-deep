@@ -1,0 +1,41 @@
+<svg viewBox="0 0 960 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A request on its way to a web server passes two guards. The first is the network ACL at the edge of the subnet: it can allow or deny, and it checks the reply again on the way out because it is stateless. The second is the security group around the server: it has only allow rules, and it lets the reply out by itself because it is stateful.">
+  <defs>
+    <marker id="f24g-arrow-26221c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+    <marker id="f24g-arrow-2f7e63" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f7e63" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="500" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="468" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">TWO GUARDS, TWO MEMORIES</text>
+  <rect x="40" y="212" width="130" height="56" rx="28" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="105" y="246" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">visitor</text>
+  <rect x="262" y="92" width="658" height="284" rx="12" fill="none" stroke="#b9b1a2" stroke-width="1.5" stroke-dasharray="7 5" />
+  <text x="902" y="120" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="end" fill="#7c7468">subnet</text>
+  <rect x="232" y="130" width="156" height="220" rx="8" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2.5" />
+  <text x="310" y="164" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">network</text>
+  <text x="310" y="188" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">ACL</text>
+  <rect x="520" y="130" width="156" height="220" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2.5" />
+  <text x="598" y="164" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">security</text>
+  <text x="598" y="188" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">group</text>
+  <rect x="764" y="200" width="130" height="80" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="829" y="246" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">server</text>
+  <path d="M170,228 L226,228" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f24g-arrow-26221c)" />
+  <path d="M388,228 L514,228" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f24g-arrow-26221c)" />
+  <path d="M676,228 L758,228" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f24g-arrow-26221c)" />
+  <path d="M764,262 L682,262" fill="none" stroke="#2f7e63" stroke-width="2" marker-end="url(#f24g-arrow-2f7e63)" />
+  <path d="M520,262 L394,262" fill="none" stroke="#2f7e63" stroke-width="2" marker-end="url(#f24g-arrow-2f7e63)" />
+  <path d="M232,262 L176,262" fill="none" stroke="#2f7e63" stroke-width="2" marker-end="url(#f24g-arrow-2f7e63)" />
+  <text x="310" y="234" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">checked</text>
+  <text x="310" y="310" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">checked again</text>
+  <text x="598" y="234" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">checked</text>
+  <text x="598" y="310" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">remembered</text>
+  <text x="454" y="216" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">request</text>
+  <text x="454" y="290" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#2f7e63">reply</text>
+  <text x="232" y="416" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">allow and deny</text>
+  <text x="232" y="444" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">forgets: stateless</text>
+  <text x="520" y="416" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">allow only</text>
+  <text x="520" y="444" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">remembers: stateful</text>
+</svg>
