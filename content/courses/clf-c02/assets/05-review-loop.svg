@@ -14,7 +14,7 @@
 
   <!-- Header -->
   <text x="48" y="60" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="24" letter-spacing="2" fill="#26221c">A WELL-ARCHITECTED REVIEW</text>
-  <text x="912" y="60" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">in the AWS Well-Architected Tool</text>
+  <text x="880" y="60" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">in the AWS Well-Architected Tool</text>
 
   <!-- Steps -->
   <g stroke="#7c7468" stroke-width="2" fill="none" marker-end="url(#f05r-arrow)">
