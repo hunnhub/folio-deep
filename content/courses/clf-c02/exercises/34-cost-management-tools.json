@@ -1,0 +1,410 @@
+{
+  "title": "Practice set: cost management tools and the AWS bill",
+  "description": "Twelve exam-style questions on the AWS Pricing Calculator, AWS Budgets, AWS Cost Explorer, the AWS Cost and Usage Report, consolidated billing, cost allocation tags and the AWS Free Tier, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statement 4.2 (resources for billing, budget and cost management)",
+    "AWS Cost Management User Guide, Analyzing your costs and usage with AWS Cost Explorer (13 months back, 18 months of forecast): https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+    "AWS Cost Management User Guide, Managing your costs with AWS Budgets, and Configuring budget actions: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+    "AWS Pricing Calculator User Guide, What is AWS Pricing Calculator?, and AWS Cost Management User Guide, Generating estimates with Pricing Calculator (the in-console version): https://docs.aws.amazon.com/cost-management/latest/userguide/pricing-calculator.html",
+    "AWS Data Exports User Guide, What are AWS Cost and Usage Reports?, and What is AWS Data Exports?: https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html",
+    "AWS Billing User Guide, Consolidating billing for AWS Organizations, Volume discounts, and Reserved Instances and Savings Plans discount sharing: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
+    "AWS Billing User Guide, Organizing and tracking costs using AWS cost allocation tags, Using AWS-generated tags, and Backfill cost allocation tags: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html",
+    "AWS Billing User Guide, Explore AWS services with AWS Free Tier, and Choosing a plan; AWS Free Tier Terms (current and legacy): https://aws.amazon.com/free/terms/",
+    "Amazon CloudWatch User Guide, Create a billing alarm to monitor your estimated AWS charges: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/monitor_estimated_charges_with_cloudwatch.html",
+    "Amazon S3 pricing (S3 Standard storage tiers): https://aws.amazon.com/s3/pricing/"
+  ],
+  "questions": [
+    {
+      "id": "q01-bill-doubled",
+      "type": "single-choice",
+      "skill": "Task 4.2",
+      "title": "Twice as much as in spring",
+      "prompt": "A news website spends twice as much on AWS as it did half a year ago, although it has the same number of readers. The operations manager wants to look at a chart of the past six months and find out which services are responsible. Which AWS tool should the manager open?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Budgets",
+          "feedback": "A budget could report that a limit was passed. It does not explain which services made the cost grow over half a year."
+        },
+        {
+          "id": "b",
+          "text": "AWS Cost Explorer",
+          "feedback": "Correct. It charts past costs month by month and can split them by service, so the ones that grew stand out."
+        },
+        {
+          "id": "c",
+          "text": "AWS Pricing Calculator",
+          "feedback": "It prices a plan that somebody types in. The question here is about money already spent."
+        },
+        {
+          "id": "d",
+          "text": "AWS Health Dashboard",
+          "feedback": "It reports on problems and maintenance in AWS services, not on what they cost the website."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Looking back at spending and searching for the cause is the job of AWS Cost Explorer."
+    },
+    {
+      "id": "q02-student-lab-limit",
+      "type": "single-choice",
+      "skill": "Task 4.2",
+      "title": "When the lab money is used up",
+      "prompt": "A university gives students an AWS account for a course. Once the monthly cost has reached $300, students must no longer be able to launch new Amazon EC2 instances. This has to happen automatically, and the university does not want to write code for it. What should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A forecast in AWS Cost Explorer",
+          "feedback": "The forecast may show that $300 will be reached, but it changes nothing in the account."
+        },
+        {
+          "id": "b",
+          "text": "A service control policy attached to the account today",
+          "feedback": "The policy would block new instances from the first day. A policy alone does not know what the account has spent."
+        },
+        {
+          "id": "c",
+          "text": "AWS Trusted Advisor cost optimization checks",
+          "feedback": "The checks recommend savings. They do not take away permissions when an amount is reached."
+        },
+        {
+          "id": "d",
+          "text": "An action attached to a budget in AWS Budgets",
+          "feedback": "Correct. When the cost reaches the threshold, the action can apply a policy that denies launching instances, with no code to write."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "A plain budget only sends a message. With a budget action, AWS Budgets can also restrict permissions at the threshold."
+    },
+    {
+      "id": "q03-two-designs",
+      "type": "single-choice",
+      "skill": "Task 4.2",
+      "title": "Servers or functions",
+      "prompt": "An architect has two ideas for a new image service. One runs on Amazon EC2, and the other uses AWS Lambda. Nothing has been built so far. The architect wants to put the expected monthly price of both ideas next to each other for a meeting. Which tool fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Pricing Calculator",
+          "feedback": "Correct. The architect enters both designs and gets an estimate for each before anything is built."
+        },
+        {
+          "id": "b",
+          "text": "AWS Compute Optimizer",
+          "feedback": "It judges resources that have been running for a while. Neither design has any yet."
+        },
+        {
+          "id": "c",
+          "text": "AWS Cost Explorer",
+          "feedback": "Its forecast continues the costs of the past. It knows nothing about a service that does not exist yet."
+        },
+        {
+          "id": "d",
+          "text": "AWS Cost and Usage Report",
+          "feedback": "It lists what has already been used, line by line. There is no usage to list."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Prices of designs that exist only on paper come from the AWS Pricing Calculator."
+    },
+    {
+      "id": "q04-bought-two-firms",
+      "type": "single-choice",
+      "skill": "Task 4.2",
+      "title": "Three companies, three credit cards",
+      "prompt": "A logistics group has bought two smaller firms. Each firm runs its workloads in its own AWS account and pays with its own credit card. The group wants to make one payment for everything and leave the workloads where they are. What should it do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move all resources into the account of the group and close the other two",
+          "feedback": "This would lead to one payment too, but every workload would have to be moved. The group wants to leave them in place."
+        },
+        {
+          "id": "b",
+          "text": "Put the same cost allocation tag on the resources of all three accounts",
+          "feedback": "Tags sort costs in reports. There would still be three bills and three payments."
+        },
+        {
+          "id": "c",
+          "text": "Join the accounts in AWS Organizations and use consolidated billing",
+          "feedback": "Correct. The management account pays one bill for all accounts, and the workloads stay in the accounts they are in."
+        },
+        {
+          "id": "d",
+          "text": "Create a budget in each account and send all alerts to the group",
+          "feedback": "The group would be warned about spending in every account, but each firm would go on paying by itself."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "One payment for several accounts, without moving anything: consolidated billing in AWS Organizations."
+    },
+    {
+      "id": "q05-cheaper-after-joining",
+      "type": "single-choice",
+      "skill": "Task 4.2",
+      "title": "Same usage, smaller total",
+      "prompt": "Two sister companies each store 45 TB in Amazon S3 Standard. After their accounts join the same organization in AWS Organizations, they store exactly as much as before, but together they pay less for it. What is the reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS adds up the storage of both accounts, and part of it falls into a cheaper price tier",
+          "feedback": "Correct. For pricing, the organization counts as one account with 90 TB, and S3 storage beyond 50 TB has a lower price per GB."
+        },
+        {
+          "id": "b",
+          "text": "AWS gives every member account of an organization a fixed percentage off",
+          "feedback": "There is no such discount for membership. The saving comes only from the usage that is added up."
+        },
+        {
+          "id": "c",
+          "text": "AWS stores the data of both accounts only once",
+          "feedback": "Each account keeps its own data. Joining an organization does not move or merge any objects."
+        },
+        {
+          "id": "d",
+          "text": "AWS moves the data to a storage class with a lower price",
+          "feedback": "The storage class changes only if the companies change it, for example with a lifecycle rule. Consolidated billing never touches it."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Consolidated billing adds up the usage of all accounts, so volume discounts are reached sooner."
+    },
+    {
+      "id": "q06-project-in-four-accounts",
+      "type": "single-choice",
+      "skill": "Task 4.2",
+      "title": "One project, four accounts",
+      "prompt": "A car maker develops a parking app. Its servers, databases and storage are spread over four AWS accounts, and other projects use the same accounts. The finance team wants to see the total cost of the parking app in AWS Cost Explorer. What should the company do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn on consolidated billing and compare the totals of the four accounts",
+          "feedback": "The totals of the accounts also contain the other projects, so the parking app would stay hidden."
+        },
+        {
+          "id": "b",
+          "text": "Put one user-defined tag on all resources of the app and activate it for cost allocation",
+          "feedback": "Correct. The tag marks the app in every account, and once it is activated, Cost Explorer can filter by it."
+        },
+        {
+          "id": "c",
+          "text": "Set a cost budget in each of the four accounts",
+          "feedback": "Each budget would follow a whole account. It would not separate the app from the other projects."
+        },
+        {
+          "id": "d",
+          "text": "Give the developers of the app their own IAM group in each account",
+          "feedback": "An IAM group decides what people may do. Costs are not sorted by it."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Accounts split costs account by account. A tag follows one project through all of them."
+    },
+    {
+      "id": "q07-who-started-it",
+      "type": "single-choice",
+      "skill": "Task 4.2",
+      "title": "Who started this server?",
+      "prompt": "In its cost reports, a company wants to see which user created the resources behind each cost. The engineers have no time to label anything themselves. What should the company do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask AWS Config to record the configuration of all resources",
+          "feedback": "AWS Config shows how a resource is set up over time. It adds nothing to a cost report."
+        },
+        {
+          "id": "b",
+          "text": "Search AWS CloudTrail for the API calls that created resources",
+          "feedback": "CloudTrail knows who created a resource, but somebody would have to match its events with the costs by hand."
+        },
+        {
+          "id": "c",
+          "text": "Create a user-defined tag called owner and activate it",
+          "feedback": "A user-defined tag needs somebody to put it on each resource. The engineers have no time for that."
+        },
+        {
+          "id": "d",
+          "text": "Activate the AWS-generated tag createdBy for cost allocation",
+          "feedback": "Correct. AWS adds this tag to supported resources created from then on, and it appears in the cost reports."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "AWS-generated tags such as createdBy are added by AWS. They only have to be activated."
+    },
+    {
+      "id": "q08-tag-in-june",
+      "type": "single-choice",
+      "skill": "Task 4.2",
+      "title": "A tag that comes late",
+      "prompt": "A company has run the same Amazon EC2 instances since January. On 1 June, it puts the tag department on them for the first time and activates the tag for cost allocation. In July, it groups the costs of the year by this tag in AWS Cost Explorer. How do the costs from January to May appear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Under the right department, because AWS applies a new tag to the whole year",
+          "feedback": "Tags count from the day they are on the resource. AWS does not add them to earlier usage."
+        },
+        {
+          "id": "b",
+          "text": "Under the AWS-generated tag createdBy",
+          "feedback": "This tag has to be activated too, and it names a creator. It does not step in for a missing department tag."
+        },
+        {
+          "id": "c",
+          "text": "As costs without this tag",
+          "feedback": "Correct. The instances had no department tag in those months, so their costs stay untagged."
+        },
+        {
+          "id": "d",
+          "text": "Not at all, because Cost Explorer hides untagged resources",
+          "feedback": "Untagged costs stay in the report and are shown as such. Otherwise the total would be wrong."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Tags do not work backward. Even a backfill only applies a missing activation to earlier months. It cannot add a tag that was not on the resource."
+    },
+    {
+      "id": "q09-idle-reservations",
+      "type": "single-choice",
+      "skill": "Task 4.2",
+      "title": "Paid for and not used",
+      "prompt": "A bank has bought Reserved Instances. The cloud team wants a message on any day on which less than 80 percent of the reserved hours are used. Nobody wants to check a report every day. Which AWS service should the team set up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Budgets",
+          "feedback": "Correct. Budgets can follow how much of the Reserved Instances is used and send an alert when the share falls below 80 percent."
+        },
+        {
+          "id": "b",
+          "text": "AWS Cost Explorer",
+          "feedback": "It has a report on how much of the reservations is used, but somebody would have to open it every day."
+        },
+        {
+          "id": "c",
+          "text": "AWS Pricing Calculator",
+          "feedback": "It could have estimated the price of the reservations before the purchase. It does not follow their use."
+        },
+        {
+          "id": "d",
+          "text": "AWS Compute Optimizer",
+          "feedback": "It recommends better sizes for resources. It does not send a message when a reservation is used too little."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "AWS Budgets can watch cost, usage, and how well Reserved Instances and Savings Plans are used. In all cases, it writes to you."
+    },
+    {
+      "id": "q10-dashboards-from-raw-data",
+      "type": "single-choice",
+      "skill": "Task 4.2",
+      "title": "Every line of the bill",
+      "prompt": "A streaming company builds its own cost dashboards. Its data team needs the most detailed cost and usage data that AWS offers, with tags and resource IDs, delivered regularly to an Amazon S3 bucket. What should the team set up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An export of Amazon CloudWatch metrics",
+          "feedback": "Metrics describe performance, such as CPU use. They do not contain the cost of each resource."
+        },
+        {
+          "id": "b",
+          "text": "A monthly invoice sent as a PDF by email",
+          "feedback": "An invoice shows the charges for a month. It is made for paying and has no line for each resource."
+        },
+        {
+          "id": "c",
+          "text": "An AWS Cost and Usage Report",
+          "feedback": "Correct. It contains line items with resource IDs and tags, and AWS keeps delivering updated files to the bucket."
+        },
+        {
+          "id": "d",
+          "text": "A saved report in AWS Cost Explorer",
+          "feedback": "A saved report is a chart with its filters, opened in the console. It does not deliver detailed files to a bucket."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "The most detailed cost data, as files in Amazon S3, is the AWS Cost and Usage Report."
+    },
+    {
+      "id": "q11-jobs-for-cost-explorer",
+      "type": "multi-choice",
+      "skill": "Task 4.2",
+      "title": "What Cost Explorer can do",
+      "prompt": "A company has used AWS for two years and has just started to use AWS Cost Explorer. Which tasks can it do with this tool? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Send a text message to the finance team when a monthly limit is passed",
+          "feedback": "Cost Explorer does not send alerts about a limit. This is a task for AWS Budgets with an Amazon SNS topic."
+        },
+        {
+          "id": "b",
+          "text": "Compare the cost of each AWS Region over the last three months",
+          "feedback": "Correct. Cost Explorer charts past costs and can group them by Region."
+        },
+        {
+          "id": "c",
+          "text": "Lower the price per GB by adding up the storage of several accounts",
+          "feedback": "A reporting tool does not change prices. Usage is added up by consolidated billing in AWS Organizations."
+        },
+        {
+          "id": "d",
+          "text": "Stop Amazon EC2 instances when the forecast is too high",
+          "feedback": "Cost Explorer only shows information. A budget action in AWS Budgets can stop instances."
+        },
+        {
+          "id": "e",
+          "text": "See how much the company will probably spend in the next three months",
+          "feedback": "Correct. Cost Explorer draws a forecast from the past usage of the company."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "e"
+      ],
+      "explanation": "Cost Explorer shows: past costs, split in many ways, and a forecast. It does not warn and it does not act."
+    },
+    {
+      "id": "q12-first-account",
+      "type": "multi-choice",
+      "skill": "Task 4.2",
+      "title": "Trying AWS without a bill",
+      "prompt": "A student who has never had an AWS account opens one today and is on the Free plan of the AWS Free Tier. Which statements about this plan are correct? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The student can use a small Amazon EC2 instance for free for 12 months",
+          "feedback": "This was the model for accounts opened before 15 July 2025. A new account works with credits, and its Free plan is shorter."
+        },
+        {
+          "id": "b",
+          "text": "The student is not charged unless the account is upgraded to the paid plan",
+          "feedback": "Correct. Usage on the Free plan is covered by the always free amounts and the credits."
+        },
+        {
+          "id": "c",
+          "text": "Every AWS service can be used, as long as credits are left",
+          "feedback": "Some services would use up the credits very quickly and are not available on the Free plan. The paid plan has all of them."
+        },
+        {
+          "id": "d",
+          "text": "The plan ends after six months, or earlier if the credits are used up",
+          "feedback": "Correct. Whichever comes first ends the Free plan, and the student can upgrade to keep the account."
+        },
+        {
+          "id": "e",
+          "text": "Unused credits are paid out in money when the plan ends",
+          "feedback": "Credits only pay for usage on AWS. They are never paid out."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "Accounts opened since 15 July 2025 start with credits. The Free plan costs nothing and lasts six months at most."
+    }
+  ]
+}
