@@ -1,0 +1,412 @@
+{
+  "title": "Practice set: the look-alike services",
+  "description": "Twelve exam-style questions that each put two look-alike services among the options, from all four domains of the exam, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statements 1.1, 2.2, 2.3, 2.4, 3.3, 3.4, 3.5, 3.8, 4.1 and 4.2",
+    "AWS IAM User Guide, Logging IAM and AWS STS API calls with AWS CloudTrail (console sign-in events), and Generate credential reports for your AWS account: https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html",
+    "Amazon SNS Developer Guide, What is Amazon SNS?: https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
+    "Amazon EC2 User Guide, Regional and zonal Reserved Instances (scope): https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html",
+    "Amazon EKS User Guide, Simplify compute management with AWS Fargate: https://docs.aws.amazon.com/eks/latest/userguide/fargate.html",
+    "Amazon VPC User Guide, Infrastructure security in Amazon VPC (security groups and network ACLs): https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
+    "AWS Cost Management User Guide, Forecasting with Cost Explorer: https://docs.aws.amazon.com/cost-management/latest/userguide/ce-forecast.html",
+    "Amazon RDS User Guide, Creating a read replica in a different AWS Region: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.XRgn.html",
+    "AWS Security Hub User Guide, Standards reference (CIS AWS Foundations Benchmark): https://docs.aws.amazon.com/securityhub/latest/userguide/standards-reference.html",
+    "AWS Client VPN Administrator Guide, What is AWS Client VPN?: https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html",
+    "Amazon CloudWatch User Guide, Using Amazon CloudWatch dashboards: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Dashboards.html",
+    "AWS Directory Service Administration Guide, What is AWS Directory Service?: https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html"
+  ],
+  "questions": [
+    {
+      "id": "q01-every-sign-in",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "A borrowed password",
+      "prompt": "An estate agency suspects that a stranger has been using one employee's password for the AWS Management Console. The security officer wants to see every sign-in of this user during the past four weeks, each with its time and IP address. Which AWS service or feature has this information?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The IAM credential report",
+          "feedback": "The report has one row per user and shows only when the password was last used. Earlier sign-ins and IP addresses are missing."
+        },
+        {
+          "id": "b",
+          "text": "AWS CloudTrail",
+          "feedback": "Correct. Console sign-ins are recorded as events, and each event names the user, the time and the IP address."
+        },
+        {
+          "id": "c",
+          "text": "Amazon CloudWatch",
+          "feedback": "CloudWatch collects numbers and logs about how systems run. It knows about sign-ins only if somebody has sent CloudTrail's events there."
+        },
+        {
+          "id": "d",
+          "text": "AWS Config",
+          "feedback": "Config records how resources are set up. A sign-in changes no setting, so it leaves nothing for Config to record."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The credential report and CloudTrail both know something about passwords. The report gives the present state of each user, and CloudTrail gives the story, event by event."
+    },
+    {
+      "id": "q02-song-titles",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "Now on the air",
+      "prompt": "Whenever a new song starts, a radio station wants to tell the apps of 14 partner companies its title. All 14 need every title at the same moment. Four minutes later the title is out of date, so nothing has to be stored for later. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Simple Queue Service (Amazon SQS)",
+          "feedback": "In a queue, a title would wait until one app takes it and deletes it. The other 13 would never see that title."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Simple Email Service (Amazon SES)",
+          "feedback": "SES sends emails to people. The receivers here are programs, and an inbox is not where they look for the next title."
+        },
+        {
+          "id": "c",
+          "text": "AWS Step Functions",
+          "feedback": "Step Functions leads one process through several steps in order. There is only one step here, and it has 14 receivers."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Simple Notification Service (Amazon SNS)",
+          "feedback": "Correct. The station publishes each title once, and SNS pushes it to all 14 subscribers at the same time."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Ask whether the message has to wait. If it may be forgotten after a moment and everybody needs it now, SNS pushes it out. If one worker should pick it up later, it belongs in SQS."
+    },
+    {
+      "id": "q03-four-servers-two-zones",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "Four servers move apart",
+      "prompt": "An online language school runs four web servers behind a load balancer, all of them in one Availability Zone. Now it moves two of the four to a second zone. There are still four servers, day and night. What does the school improve with this step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Elasticity",
+          "feedback": "Elasticity means that capacity follows demand. The number of servers is four at noon and four at night, so nothing follows anything."
+        },
+        {
+          "id": "b",
+          "text": "Scalability",
+          "feedback": "Scalability is about growing when there is more to do. The school can serve exactly as many students as before."
+        },
+        {
+          "id": "c",
+          "text": "High availability",
+          "feedback": "Correct. If one zone fails, the two servers in the other zone go on answering, so the lessons continue."
+        },
+        {
+          "id": "d",
+          "text": "Agility",
+          "feedback": "Agility is how quickly the school can try and launch something new. Two servers in another place don't change that."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "The number stays the same and only the place changes. More places protect against a failure, and that is high availability. More servers would be scaling."
+    },
+    {
+      "id": "q04-six-at-the-toll-road",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "Six servers at the toll road",
+      "prompt": "The operator of a toll road will run the same six Amazon EC2 instances in one Availability Zone for the next three years. It wants to pay less than the On-Demand price, and it wants AWS to hold the capacity for these six instances in that zone. Which single purchase gives the operator both?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Regional Reserved Instances",
+          "feedback": "They lower the price in every zone of the Region, but they don't hold any capacity."
+        },
+        {
+          "id": "b",
+          "text": "Zonal Reserved Instances",
+          "feedback": "Correct. They lower the price for three years and hold the capacity in the chosen zone."
+        },
+        {
+          "id": "c",
+          "text": "An On-Demand Capacity Reservation",
+          "feedback": "It holds the capacity in one zone, but the operator would pay the full On-Demand price for it."
+        },
+        {
+          "id": "d",
+          "text": "A Compute Savings Plan",
+          "feedback": "It lowers the price for a promised amount per hour. If the zone is full, it doesn't help."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Two wishes need two checks: does it lower the price, and does it hold capacity? Of all Reserved Instances and Savings Plans, only the zonal Reserved Instance passes both."
+    },
+    {
+      "id": "q05-keep-kubernetes",
+      "type": "multi-choice",
+      "skill": "Task 3.3",
+      "title": "Kubernetes without the servers",
+      "prompt": "In its own data center, a map publisher manages its containers with Kubernetes. It wants to keep working with Kubernetes on AWS, but nobody on the team wants to choose, patch or scale servers any longer. Which AWS services should the publisher combine? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Elastic Container Service (Amazon ECS)",
+          "feedback": "ECS decides where containers run too, but it is AWS's own system and not Kubernetes."
+        },
+        {
+          "id": "b",
+          "text": "AWS Fargate",
+          "feedback": "Correct. Fargate runs the containers without any servers that the team would have to look after."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EC2",
+          "feedback": "On EC2 instances, the team would still choose and patch servers, and that is the work it wants to get rid of."
+        },
+        {
+          "id": "d",
+          "text": "AWS Lambda",
+          "feedback": "Lambda runs functions when something happens. It is not a place where Kubernetes runs its containers."
+        },
+        {
+          "id": "e",
+          "text": "Amazon Elastic Kubernetes Service (Amazon EKS)",
+          "feedback": "Correct. EKS is Kubernetes run by AWS, so the team keeps the tool it knows."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "e"
+      ],
+      "explanation": "There are two questions here. Who manages the containers: ECS, or EKS for Kubernetes? And what do they run on: your own EC2 instances, or Fargate?"
+    },
+    {
+      "id": "q06-one-open-port",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "The port that must stay shut",
+      "prompt": "Developers start their own test servers in one subnet of a VPC and choose the security groups themselves. No server in this subnet may ever be reached from the internet through the remote desktop port, even if a developer opens that port by mistake. What should the company use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A deny rule in the subnet's network ACL",
+          "feedback": "Correct. The network ACL checks all traffic at the edge of the subnet, whatever the security group of a single server allows."
+        },
+        {
+          "id": "b",
+          "text": "A strict security group that all developers are told to choose",
+          "feedback": "It protects only the servers that really get it. One developer who picks another group is enough to open the port."
+        },
+        {
+          "id": "c",
+          "text": "A rule in AWS WAF against remote desktop traffic",
+          "feedback": "WAF reads web requests, for example at a load balancer or at CloudFront. Remote desktop traffic to a server never passes through it."
+        },
+        {
+          "id": "d",
+          "text": "The security checks of AWS Trusted Advisor",
+          "feedback": "Trusted Advisor can report a port that is open to the world. It closes nothing, so the server could be reached in the meantime."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A security group stands at a server, and a network ACL stands at the subnet. A rule that must hold for every server, whatever its owner does, belongs at the subnet."
+    },
+    {
+      "id": "q07-a-bigger-exhibition",
+      "type": "single-choice",
+      "skill": "Task 4.2",
+      "title": "Ten servers on paper",
+      "prompt": "A museum has been using AWS for two years. For an exhibition next summer it plans ten more Amazon EC2 instances and a second database. Before anyone creates them, the director wants a rough monthly price for these additions. Which AWS tool should the museum use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Cost Explorer",
+          "feedback": "Its forecast continues the costs of the past. It can't know about servers that exist only in a plan."
+        },
+        {
+          "id": "b",
+          "text": "AWS Budgets",
+          "feedback": "A budget compares costs with an amount that somebody has set, and sends a message. The director is still looking for that amount."
+        },
+        {
+          "id": "c",
+          "text": "AWS Pricing Calculator",
+          "feedback": "Correct. The museum enters the planned servers and the database, and the calculator estimates their monthly price."
+        },
+        {
+          "id": "d",
+          "text": "AWS Cost and Usage Report",
+          "feedback": "The report lists what has already been used, line by line. The additions are not in it."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Cost Explorer and the Pricing Calculator can both talk about the future. Cost Explorer continues what is already running, and the calculator prices what somebody plans."
+    },
+    {
+      "id": "q08-slow-in-sydney",
+      "type": "single-choice",
+      "skill": "Task 3.4",
+      "title": "Slow pages in Sydney",
+      "prompt": "A travel guide keeps its texts in an Amazon RDS for MySQL database in Ireland. It also has web servers in Sydney, but there every page has to wait for the database in Ireland. New texts are written only in Europe, and they may reach Sydney a few seconds late. Which change is the BEST way to make the pages in Sydney faster?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A read replica in the Sydney Region",
+          "feedback": "Correct. The servers in Sydney read from a copy nearby. A delay of a few seconds is allowed, and nobody writes there."
+        },
+        {
+          "id": "b",
+          "text": "A Multi-AZ deployment of the database",
+          "feedback": "It puts a standby into another zone of the same Region. That helps when a zone fails, but the pages in Sydney would still wait for Ireland."
+        },
+        {
+          "id": "c",
+          "text": "A larger instance for the database in Ireland",
+          "feedback": "The database would work faster, but the way from Sydney to Ireland would be just as long."
+        },
+        {
+          "id": "d",
+          "text": "An Amazon Redshift cluster in Sydney",
+          "feedback": "Redshift is built for big reports over years of data. A web page needs one short text at once."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Both a standby and a read replica are second copies of a database. The standby waits for a failure. The replica answers reads, and it can do so in another Region."
+    },
+    {
+      "id": "q09-twenty-accounts-one-benchmark",
+      "type": "single-choice",
+      "skill": "Task 2.4",
+      "title": "Proof for twenty accounts",
+      "prompt": "An insurance company has to prove that the settings in its 20 AWS accounts follow the CIS AWS Foundations Benchmark, a public list of security rules. The checks must run automatically, and the results of all accounts must come together in one place. Which AWS service is made for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon GuardDuty",
+          "feedback": "GuardDuty looks for suspicious activity, such as a stolen key in use. It doesn't compare settings with a public list of rules."
+        },
+        {
+          "id": "b",
+          "text": "AWS Trusted Advisor",
+          "feedback": "Trusted Advisor gives advice from AWS's own checks on cost, security and limits. It doesn't measure accounts against the CIS benchmark."
+        },
+        {
+          "id": "c",
+          "text": "AWS Artifact",
+          "feedback": "Artifact offers reports about AWS's own compliance for download. It says nothing about how the insurer has set up its accounts."
+        },
+        {
+          "id": "d",
+          "text": "AWS Security Hub",
+          "feedback": "Correct. It checks accounts against security standards such as the CIS benchmark and shows the results of all accounts together."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Many services can say something about security. Security Hub is the one that measures your accounts against a published standard and collects the results."
+    },
+    {
+      "id": "q10-price-list",
+      "type": "multi-choice",
+      "skill": "Task 3.5",
+      "title": "The wine merchant's price list",
+      "prompt": "A wine merchant keeps its price list on a server in its VPC, closed to the internet. The network of the head office, with 40 people, should be connected as a whole, without new software on any computer there. Twelve sales representatives must be able to open the list from hotels. All traffic must be encrypted, and it may travel over the internet. Which options does the merchant need? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Client VPN",
+          "feedback": "Correct. Each representative connects a laptop to the VPC from wherever there is internet."
+        },
+        {
+          "id": "b",
+          "text": "AWS Direct Connect",
+          "feedback": "A private line of its own takes time to set up and is not needed, because the traffic may use the internet. It also doesn't reach into hotels."
+        },
+        {
+          "id": "c",
+          "text": "AWS Site-to-Site VPN",
+          "feedback": "Correct. It joins the whole office network to the VPC through an encrypted tunnel, so the computers there need nothing new."
+        },
+        {
+          "id": "d",
+          "text": "AWS Transit Gateway",
+          "feedback": "It is a hub for joining many networks. The merchant has one VPC, and the hub alone would connect neither the office nor the hotels."
+        },
+        {
+          "id": "e",
+          "text": "Amazon CloudFront",
+          "feedback": "CloudFront delivers content to visitors from places near them. The price list is not for the public."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "Ask whether a place or a person wants to come in. A whole office takes Site-to-Site VPN, and a person with a laptop takes Client VPN."
+    },
+    {
+      "id": "q11-screen-on-the-wall",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "The screen on the wall",
+      "prompt": "An operations team is hanging a screen on its office wall. It should always show the processor load of the team's Amazon EC2 instances and the number of errors at its load balancer. Which AWS service provides a dashboard for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon CloudWatch",
+          "feedback": "Correct. It already collects these numbers from EC2 and the load balancer, and it can show them together on a dashboard."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Quick",
+          "feedback": "It turns business data, such as sales per country, into charts. It isn't the place where AWS services report their load and errors."
+        },
+        {
+          "id": "c",
+          "text": "AWS Health Dashboard",
+          "feedback": "It shows outages and maintenance on the side of AWS. How busy the team's own servers are is not its subject."
+        },
+        {
+          "id": "d",
+          "text": "AWS Trusted Advisor",
+          "feedback": "It checks an account and gives advice, for example about unused resources. It doesn't follow load and errors as they change."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Three services have something called a dashboard. Ask what it should show: your systems, your business numbers, or the state of AWS."
+    },
+    {
+      "id": "q12-join-the-domain",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "A domain without the work",
+      "prompt": "A company moves a Windows application to Amazon EC2. The servers have to join a Microsoft Active Directory domain, but the company doesn't want to install and maintain the directory servers for it. Which AWS service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS IAM Identity Center",
+          "feedback": "It gives employees one sign-in for many AWS accounts and can use a company's directory for that. Servers can't join it as a domain."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Cognito",
+          "feedback": "Cognito handles the sign-in of customers in a web or mobile app. It has nothing that a Windows server could join."
+        },
+        {
+          "id": "c",
+          "text": "AWS Directory Service",
+          "feedback": "Correct. It runs a real Microsoft Active Directory as a managed service, and EC2 instances can join its domain."
+        },
+        {
+          "id": "d",
+          "text": "AWS Systems Manager",
+          "feedback": "It can patch and control these servers from one place, but it doesn't provide a directory."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "\"Active Directory\" fits two services. If people want to sign in to AWS accounts, it is IAM Identity Center. If servers or programs need the directory itself, it is Directory Service."
+    }
+  ]
+}
