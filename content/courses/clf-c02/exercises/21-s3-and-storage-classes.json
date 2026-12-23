@@ -1,0 +1,405 @@
+{
+  "title": "Practice set: Amazon S3 and its storage classes",
+  "description": "Twelve exam-style questions on buckets and objects, durability and availability, S3 storage classes, lifecycle policies and versioning, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statement 3.6 (uses for object storage, differences in S3 storage classes, use cases for lifecycle policies)",
+    "Amazon S3 User Guide, What is Amazon S3?, and Understanding and managing Amazon S3 storage classes",
+    "Amazon S3 User Guide, Managing the lifecycle of objects, and Retaining multiple versions of objects with S3 Versioning",
+    "Amazon S3 User Guide, Hosting a static website using Amazon S3, and Restoring an archived object",
+    "Amazon S3 FAQs (durability and availability) and Amazon S3 pricing, US East (N. Virginia), read on 22 December 2026"
+  ],
+  "questions": [
+    {
+      "id": "q01-object-storage-fit",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "A job for object storage",
+      "prompt": "Which workload is the BEST fit for Amazon S3?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The boot disk of an Amazon EC2 instance",
+          "feedback": "An operating system needs a block storage volume attached to the instance, which is what Amazon EBS provides."
+        },
+        {
+          "id": "b",
+          "text": "A transactional database that changes small pieces of data many times a second",
+          "feedback": "Databases like this need block storage. In S3 an object is replaced as a whole."
+        },
+        {
+          "id": "c",
+          "text": "A temporary cache inside the memory of a server",
+          "feedback": "Memory is part of the server, and S3 is storage reached over the network."
+        },
+        {
+          "id": "d",
+          "text": "A growing library of product videos that customers watch through a website",
+          "feedback": "Correct. Large files, written once and read many times, with no limit on their number, are what object storage is made for."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Files that are stored whole and read many times suit object storage. Disks for operating systems and databases are block storage."
+    },
+    {
+      "id": "q02-what-eleven-nines-means",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "Eleven nines of what?",
+      "prompt": "A manager reads that Amazon S3 is designed for 99.999999999% durability. What does this figure describe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How likely it is that a stored object is still there after a year",
+          "feedback": "Correct. Durability is about not losing data. S3 reaches it by keeping redundant copies and repairing them."
+        },
+        {
+          "id": "b",
+          "text": "The share of the year in which requests to S3 succeed",
+          "feedback": "That is availability, which is 99.99% by design for S3 Standard."
+        },
+        {
+          "id": "c",
+          "text": "The share of deleted objects that AWS can bring back",
+          "feedback": "AWS does not recover objects that a customer deletes. S3 Versioning is the feature for that."
+        },
+        {
+          "id": "d",
+          "text": "How much of the bucket is encrypted",
+          "feedback": "New objects are encrypted by default, but this figure has nothing to do with encryption."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Durability: is it still there? Availability: can I reach it now?"
+    },
+    {
+      "id": "q03-busy-website-images",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "Opened all day",
+      "prompt": "An online shop keeps its current product images in Amazon S3. Each image is loaded thousands of times a day. Which storage class is the MOST cost-effective?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S3 Glacier Instant Retrieval",
+          "feedback": "It opens in milliseconds, but its retrieval fee is charged for every gigabyte read, which would add up quickly here."
+        },
+        {
+          "id": "b",
+          "text": "S3 Standard-IA",
+          "feedback": "The storage is cheaper, but thousands of reads a day would each bring a retrieval fee."
+        },
+        {
+          "id": "c",
+          "text": "S3 Standard",
+          "feedback": "Correct. It has no retrieval fee, which makes it the cheapest overall for data that is read all the time."
+        },
+        {
+          "id": "d",
+          "text": "S3 Glacier Deep Archive",
+          "feedback": "The images would first have to be restored, which takes hours."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "A low storage price is not a low bill. Data that is read often belongs in S3 Standard."
+    },
+    {
+      "id": "q04-only-copy-rarely-read",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "Rare, urgent and irreplaceable",
+      "prompt": "A company keeps disaster recovery files in Amazon S3. They are read about once a month, must open immediately when needed, and are the only copy. Which storage class fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S3 One Zone-IA",
+          "feedback": "The access pattern fits, but the files sit in one Availability Zone. If it is destroyed, the only copy is gone."
+        },
+        {
+          "id": "b",
+          "text": "S3 Standard-IA",
+          "feedback": "Correct. It opens in milliseconds, costs less to store than S3 Standard, and keeps the data in at least three Availability Zones."
+        },
+        {
+          "id": "c",
+          "text": "S3 Glacier Flexible Retrieval",
+          "feedback": "Restoring takes minutes to hours, and in a disaster the files are needed immediately."
+        },
+        {
+          "id": "d",
+          "text": "S3 Standard",
+          "feedback": "It would work, but the company would pay the full storage price for files read once a month."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Infrequent, immediate and irreplaceable data belongs in S3 Standard-IA. Only replaceable data can go to One Zone-IA."
+    },
+    {
+      "id": "q05-replaceable-reports",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "It can be made again",
+      "prompt": "A company creates PDF copies of its reports and stores them in Amazon S3. They are opened about once a month and must open at once. If a PDF is lost, it can be created again from the original in minutes. Which storage class has the LOWEST storage cost and still fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S3 One Zone-IA",
+          "feedback": "Correct. It opens in milliseconds and costs less than Standard-IA because it uses one Availability Zone. Losing a PDF would do little harm."
+        },
+        {
+          "id": "b",
+          "text": "S3 Standard-IA",
+          "feedback": "It fits, but the company would pay more to protect files that it can create again."
+        },
+        {
+          "id": "c",
+          "text": "S3 Standard",
+          "feedback": "This has the highest storage price of these options, for files that are rarely opened."
+        },
+        {
+          "id": "d",
+          "text": "S3 Glacier Deep Archive",
+          "feedback": "Its storage is cheapest, but a restore takes hours, and the PDFs must open at once."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Infrequently read and easy to re-create: S3 One Zone-IA."
+    },
+    {
+      "id": "q06-wait-a-few-hours",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "Tomorrow is too late",
+      "prompt": "A film company archives raw footage that it needs once or twice a year. When an editor asks for a clip, it must arrive within five hours. The company wants the lowest storage cost that meets this. Which storage class should it choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S3 Glacier Deep Archive",
+          "feedback": "The storage is cheaper still, but a restore can take 12 hours or more."
+        },
+        {
+          "id": "b",
+          "text": "S3 Standard-IA",
+          "feedback": "It opens at once, but the storage costs several times more for speed the editor does not need."
+        },
+        {
+          "id": "c",
+          "text": "S3 Intelligent-Tiering",
+          "feedback": "It is meant for unknown patterns, and this one is known: once or twice a year."
+        },
+        {
+          "id": "d",
+          "text": "S3 Glacier Flexible Retrieval",
+          "feedback": "Correct. Its standard restores take three to five hours, and its storage price is lower than that of any class that opens in milliseconds."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Match the restore time to the deadline: Flexible Retrieval takes minutes to hours, Deep Archive up to 12 hours or more."
+    },
+    {
+      "id": "q07-known-cooling-pattern",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "Cold after ninety days",
+      "prompt": "A company knows that its sales reports are read daily for 90 days and hardly ever after that. It wants S3 to move them to a cheaper storage class at that point without manual work. What should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S3 Versioning",
+          "feedback": "Versioning keeps earlier versions of an object. It moves nothing to another class."
+        },
+        {
+          "id": "b",
+          "text": "An S3 bucket policy",
+          "feedback": "A bucket policy controls who may use the bucket, not where objects are stored."
+        },
+        {
+          "id": "c",
+          "text": "An S3 Lifecycle policy",
+          "feedback": "Correct. A transition rule moves objects to a cheaper class once they reach the age you set."
+        },
+        {
+          "id": "d",
+          "text": "A second AWS Region",
+          "feedback": "Another Region changes where the data is kept, not its storage class."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "A known age at which data cools is what a lifecycle policy needs."
+    },
+    {
+      "id": "q08-deleted-by-mistake",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "Bringing a file back",
+      "prompt": "S3 Versioning is turned on for a bucket. An employee deletes a spreadsheet by mistake. What happens to the spreadsheet?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is deleted for good, because versioning only covers overwriting",
+          "feedback": "Versioning covers deletion too."
+        },
+        {
+          "id": "b",
+          "text": "S3 adds a delete marker, and the spreadsheet can be brought back",
+          "feedback": "Correct. The earlier version stays in the bucket. Removing the delete marker makes the file visible again."
+        },
+        {
+          "id": "c",
+          "text": "AWS Support restores it from a tape backup",
+          "feedback": "AWS keeps no such backup for customers. Protecting data with versioning or backups is the customer's part."
+        },
+        {
+          "id": "d",
+          "text": "S3 refuses to delete it until versioning is turned off",
+          "feedback": "The delete request succeeds. It hides the file instead of removing its data."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "With versioning on, a normal delete only adds a marker on top. The data is still there."
+    },
+    {
+      "id": "q09-versions-on-the-bill",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "A bill that keeps growing",
+      "prompt": "A team turned on S3 Versioning a year ago. Its files are replaced every day, and the storage bill keeps growing although the number of files has not changed. What is the MOST suitable way to lower the bill and still be able to undo recent mistakes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a lifecycle rule that deletes older versions after 30 days",
+          "feedback": "Correct. Every version is stored and billed in full. The rule removes the old ones and keeps the recent ones for recovery."
+        },
+        {
+          "id": "b",
+          "text": "Delete the bucket every month and create it again",
+          "feedback": "That would remove the current files along with the old versions."
+        },
+        {
+          "id": "c",
+          "text": "Move the bucket to another Availability Zone",
+          "feedback": "A bucket is created in a Region. You do not place it in one zone, and the old versions would still be there."
+        },
+        {
+          "id": "d",
+          "text": "Make the bucket public",
+          "feedback": "Opening the bucket saves nothing and exposes the files."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Versioning keeps every version in full. Pair it with a lifecycle rule that expires old versions."
+    },
+    {
+      "id": "q10-static-site-no-servers",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "A site without servers",
+      "prompt": "A museum wants to publish a small website made of HTML pages, pictures and style sheets. The pages are the same for every visitor. The museum wants to run no servers. Which AWS service can host these files?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EC2",
+          "feedback": "EC2 could serve the pages, but it is a server that the museum would have to run and patch."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EBS",
+          "feedback": "EBS provides disks for EC2 instances. It cannot serve a website by itself."
+        },
+        {
+          "id": "c",
+          "text": "Amazon ECR",
+          "feedback": "ECR stores container images, not websites."
+        },
+        {
+          "id": "d",
+          "text": "Amazon S3",
+          "feedback": "Correct. S3 can host a static website directly from a bucket, with no servers to manage."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Pages that are the same for everybody are static content, and S3 can host them without a server."
+    },
+    {
+      "id": "q11-storage-class-facts",
+      "type": "multi-choice",
+      "skill": "Task 3.6",
+      "title": "True for S3 classes",
+      "prompt": "Which statements about Amazon S3 storage classes are correct? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "S3 One Zone-IA stores data in a single Availability Zone.",
+          "feedback": "Correct. That makes it cheaper than Standard-IA and suitable only for data that can be re-created."
+        },
+        {
+          "id": "b",
+          "text": "Every S3 Glacier storage class needs hours to return an object.",
+          "feedback": "S3 Glacier Instant Retrieval returns objects in milliseconds."
+        },
+        {
+          "id": "c",
+          "text": "S3 Standard charges a retrieval fee for every gigabyte read.",
+          "feedback": "S3 Standard has no retrieval fee. The infrequent access and Glacier classes do."
+        },
+        {
+          "id": "d",
+          "text": "S3 Intelligent-Tiering moves objects between access tiers as their use changes.",
+          "feedback": "Correct. It watches how objects are used and charges a small monitoring fee, with no retrieval fees."
+        },
+        {
+          "id": "e",
+          "text": "All objects in a bucket must have the same storage class.",
+          "feedback": "The storage class belongs to each object, so one bucket can hold objects in several classes."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "d"
+      ],
+      "explanation": "Storage class is set per object, One Zone-IA gives up the extra zones, and Intelligent-Tiering follows changing use."
+    },
+    {
+      "id": "q12-lifecycle-actions",
+      "type": "multi-choice",
+      "skill": "Task 3.6",
+      "title": "What a rule can do",
+      "prompt": "A company is writing an S3 Lifecycle policy for its log bucket. Which actions can the policy perform? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give an auditor permission to read the logs",
+          "feedback": "Access is granted with IAM policies and bucket policies, not with lifecycle rules."
+        },
+        {
+          "id": "b",
+          "text": "Move logs to S3 Glacier Flexible Retrieval 60 days after they are created",
+          "feedback": "Correct. This is a transition action, which moves objects to a colder class at a given age."
+        },
+        {
+          "id": "c",
+          "text": "Search the logs for failed logins",
+          "feedback": "Lifecycle rules look at the age of objects, not at what they contain."
+        },
+        {
+          "id": "d",
+          "text": "Restore logs that were deleted by mistake",
+          "feedback": "A deleted object can be recovered only if versioning kept an earlier version."
+        },
+        {
+          "id": "e",
+          "text": "Delete logs two years after they are created",
+          "feedback": "Correct. This is an expiration action, which removes objects at a given age."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "e"
+      ],
+      "explanation": "Lifecycle policies have two kinds of action: transition (to a cheaper class) and expiration (delete)."
+    }
+  ]
+}
