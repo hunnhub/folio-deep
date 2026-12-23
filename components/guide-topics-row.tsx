@@ -34,33 +34,34 @@ export function GuideTopicsRow({
   // clamp rather than ever showing a count above the total.
   const done = Math.min(completed.length, total);
 
-  const covered = hydrated ? `${done}/${total} covered` : `${total} ${itemNoun}s`;
+  const plural = (n: number) => `${itemNoun}${n === 1 ? "" : "s"}`;
+  const covered = hydrated
+    ? `${done} of ${total} ${plural(total)} covered`
+    : `${total} ${plural(total)}`;
   const count =
     writing && writing.linked > 0 && writing.written < writing.linked
-      ? `${covered} · ${writing.written}/${writing.linked} written`
+      ? `${covered}, lessons written for ${writing.written} so far`
       : covered;
 
   // Same row shape as a lesson: a marker in the gutter, then the title with
-  // everything else stacked beneath it. See the lesson list on the guide
-  // overview for why the count sits under the title on small screens.
+  // the description and the count stacked beneath it.
   return (
     <Link
       href={href}
-      className="group grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline gap-x-3 py-4 sm:grid-cols-[2rem_minmax(0,1fr)_auto] sm:gap-x-4"
+      className="group grid grid-cols-[2rem_minmax(0,1fr)] items-baseline gap-x-3 py-4 sm:grid-cols-[2.25rem_minmax(0,1fr)] sm:gap-x-4"
     >
-      <span className="label text-faint sm:w-6">
-        <ListIcon aria-hidden className="h-3.5 w-3.5" />
+      <span className="text-faint">
+        <ListIcon aria-hidden className="h-4 w-4 translate-y-0.5" />
       </span>
       <span className="min-w-0">
-        <PendingTitle className="block break-words font-display text-lg leading-snug text-ink transition-colors group-hover:text-accent">
+        <PendingTitle className="block break-words font-display text-[1.05rem] font-semibold leading-snug text-ink transition-colors group-hover:text-accent sm:text-lg">
           {title}
         </PendingTitle>
         <span className="mt-1 line-clamp-2 break-words text-sm leading-relaxed text-muted sm:line-clamp-none">
           {description}
         </span>
-        <span className="label mt-2 block text-faint sm:hidden">{count}</span>
+        <span className="mt-2 block text-sm text-faint">{count}.</span>
       </span>
-      <span className="label hidden shrink-0 text-faint sm:block">{count}</span>
     </Link>
   );
 }
