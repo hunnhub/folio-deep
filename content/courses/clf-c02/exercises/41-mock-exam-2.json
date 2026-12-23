@@ -1,0 +1,2111 @@
+{
+  "title": "Mock exam 2",
+  "description": "The second full mock exam: 65 new exam-style questions, weighted like the real exam and sat in one go at its pace. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 90,
+  "timeLimitMinutes": 90,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, all four content domains and their weights: https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html",
+    "Overview of Amazon Web Services, Six advantages of cloud computing: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+    "AWS Well-Architected Framework, design principles for sustainability; Performance Efficiency Pillar, design principles; Operational Excellence Pillar: https://docs.aws.amazon.com/wellarchitected/latest/framework/sus-design-principles.html, https://docs.aws.amazon.com/wellarchitected/latest/performance-efficiency-pillar/design-principles.html and https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/operational-excellence.html",
+    "AWS Well-Architected, Sustainability Pillar, SUS03-BP04 (smaller payloads for customer devices) and SUS03-BP01 (work that is not urgent): https://docs.aws.amazon.com/wellarchitected/latest/sustainability-pillar/sus_sus_software_a5.html and https://docs.aws.amazon.com/wellarchitected/latest/sustainability-pillar/sus_sus_software_a2.html",
+    "AWS Cloud Adoption Framework, Governance perspective: https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/governance-perspective.html",
+    "AWS Prescriptive Guidance, migration strategies (retire, replatform); AWS Application Discovery Service User Guide: https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html and https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html",
+    "IAM User Guide, tasks that require root user credentials, switching to a role, managed policies, password policy: https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-tasks.html, https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-console.html, https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html and https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html",
+    "AWS Data Privacy FAQ (content stays in the Region the customer chooses), and AWS Regions: https://aws.amazon.com/compliance/data-privacy-faq/ and https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+    "AWS Config Developer Guide, required-tags rule; AWS Control Tower User Guide, What is AWS Control Tower?: https://docs.aws.amazon.com/config/latest/developerguide/required-tags.html and https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
+    "User guides of AWS Firewall Manager, Amazon Detective, AWS Security Hub, Amazon Macie and Amazon Cognito: https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html, https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html, https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html, https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html and https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
+    "AWS CloudHSM User Guide, HSM users; Amazon CloudWatch User Guide, custom metrics: https://docs.aws.amazon.com/cloudhsm/latest/userguide/hsm-users.html and https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html",
+    "AWS Outposts rack FAQs, and AWS Outposts User Guide, maintenance: https://aws.amazon.com/outposts/rack/faqs/ and https://docs.aws.amazon.com/outposts/latest/userguide/outpost-maintenance.html",
+    "Amazon Aurora User Guide, high availability; Amazon RDS User Guide, What is Amazon RDS?, and SQL Server licensing; Amazon ElastiCache: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html, https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html, https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/SQLServer.Concepts.General.Licensing.html and https://aws.amazon.com/elasticache/",
+    "Amazon VPC guides, NAT gateways, VPC peering, AWS Transit Gateway: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html, https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html and https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
+    "Amazon CloudFront Developer Guide, how content is delivered; AWS Global Accelerator FAQs: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html and https://aws.amazon.com/global-accelerator/faqs/",
+    "Amazon S3 User Guide, storage classes and archive retrieval options; Amazon EFS pricing; AWS Backup Developer Guide: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html, https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html, https://aws.amazon.com/efs/pricing/ and https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+    "Developer guides of AWS Glue, Amazon Lex V2, Amazon SNS and AWS IoT Core: https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html, https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html, https://docs.aws.amazon.com/sns/latest/dg/welcome.html and https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html",
+    "Savings Plans User Guide; Amazon EC2 User Guide, exchange of Convertible Reserved Instances, and Dedicated Host billing; Amazon S3 pricing: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html, https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-convertible-exchange.html, https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-billing.html and https://aws.amazon.com/s3/pricing/",
+    "AWS Cost Management User Guide, Cost Explorer; AWS Billing User Guide, consolidated billing: https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html and https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
+    "AWS Enterprise Support, AWS Marketplace Buyer Guide and AWS Professional Services: https://aws.amazon.com/premiumsupport/plans/enterprise/, https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html and https://aws.amazon.com/professional-services/"
+  ],
+  "questions": [
+    {
+      "id": "q01-former-volunteer",
+      "type": "single-choice",
+      "skill": "Task 2.1",
+      "title": "She can still read them",
+      "prompt": "A volunteer left a charity three months ago. She can still open the lists of donors that the charity keeps in an Amazon S3 bucket. Which task is the charity's own responsibility under the AWS shared responsibility model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Taking away her permission to read the files",
+          "feedback": "Correct. The customer decides who may open its data in Amazon S3, and has to change this when people leave."
+        },
+        {
+          "id": "b",
+          "text": "Installing updates on the servers of Amazon S3",
+          "feedback": "S3 is a managed service. AWS patches the servers, and the charity never sees them."
+        },
+        {
+          "id": "c",
+          "text": "Replacing the disks of Amazon S3 when they fail",
+          "feedback": "The hardware behind Amazon S3 belongs to AWS, and AWS replaces it without the charity noticing."
+        },
+        {
+          "id": "d",
+          "text": "Guarding the buildings where the files are stored",
+          "feedback": "AWS protects its data centers. That would not keep out somebody who still has permission to read the files."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "AWS keeps the storage running and safe. Who may read what is in it is always decided by the customer."
+    },
+    {
+      "id": "q02-best-in-the-browser",
+      "type": "single-choice",
+      "skill": "Task 3.1",
+      "title": "Best done in the browser",
+      "prompt": "For which task is the AWS Management Console the BEST choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reading exam results from a database table inside a mobile app",
+          "feedback": "No person sits in front of a screen here. The app calls AWS itself, through an AWS SDK."
+        },
+        {
+          "id": "b",
+          "text": "Looking up one setting of a server to answer a colleague's question",
+          "feedback": "Correct. It is a single look, and the console shows it after a few clicks, with nothing to write or prepare."
+        },
+        {
+          "id": "c",
+          "text": "Creating the same network with the same settings for 40 new schools",
+          "feedback": "Clicking the same thing 40 times takes long and leads to mistakes. An AWS CloudFormation template repeats it exactly."
+        },
+        {
+          "id": "d",
+          "text": "Running the same 30 commands at two in the morning, every night",
+          "feedback": "Nobody should have to click at night. A script with the AWS CLI can run on a schedule."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The console is good for looking and for doing something once. As soon as a task repeats, or a program has to do it, another way is better."
+    },
+    {
+      "id": "q03-worried-dean",
+      "type": "single-choice",
+      "skill": "Task 4.2",
+      "title": "A worried dean",
+      "prompt": "The twelve faculties of a university each have an AWS account and pay their own bills. The university wants to bring all accounts into one organization in AWS Organizations and use consolidated billing. The dean of medicine fears that nobody will know anymore what her faculty spends. What is the correct answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bill shows only one total, so each faculty must keep lists of its own.",
+          "feedback": "The bill is broken down by account. Nobody has to keep a list by hand."
+        },
+        {
+          "id": "b",
+          "text": "Each faculty goes on paying its own bill, and the university gets a copy.",
+          "feedback": "With consolidated billing, the management account pays. The member accounts no longer pay by themselves."
+        },
+        {
+          "id": "c",
+          "text": "The costs stay separate only if the faculties use different Regions.",
+          "feedback": "Costs are listed by account, whatever Region the resources are in."
+        },
+        {
+          "id": "d",
+          "text": "The university gets one bill, and the costs of each account can still be seen.",
+          "feedback": "Correct. The management account pays for all, and the costs remain listed for each account."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "One payment, many accounts, and each cost still in its place: that is consolidated billing. It costs nothing extra, and the use of all accounts counts together for volume discounts."
+    },
+    {
+      "id": "q04-tv-archive",
+      "type": "multi-choice",
+      "skill": "Task 3.6",
+      "title": "Sorting the television archive",
+      "prompt": "A television station sorts its recordings into Amazon S3 storage classes. Which choices fit? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pictures for today's front page of the website: S3 Glacier Flexible Retrieval",
+          "feedback": "These pictures are read all the time. In this class, a file must be restored before it can be opened."
+        },
+        {
+          "id": "b",
+          "text": "Clips for breaking news that must open within a second: S3 Glacier Flexible Retrieval",
+          "feedback": "Getting a file back from this class takes minutes to hours. For a second, it is too slow."
+        },
+        {
+          "id": "c",
+          "text": "Interviews that are rarely opened but then needed at once: S3 Glacier Instant Retrieval",
+          "feedback": "Correct. Storage is cheap, and a file still opens within milliseconds."
+        },
+        {
+          "id": "d",
+          "text": "Music that the editors use in their work every day: S3 Glacier Deep Archive",
+          "feedback": "Each use would mean a wait of many hours. Data in daily use belongs in S3 Standard."
+        },
+        {
+          "id": "e",
+          "text": "Old shows that must be kept for 20 years and may take two days to arrive: S3 Glacier Deep Archive",
+          "feedback": "Correct. This class has the lowest storage price. Getting a file back takes hours, and the station has time for that."
+        }
+      ],
+      "correctOptionIds": [
+        "c",
+        "e"
+      ],
+      "explanation": "Sort the three Glacier classes by waiting time. Instant Retrieval: milliseconds. Flexible Retrieval: minutes to hours. Deep Archive: many hours, at the lowest storage price."
+    },
+    {
+      "id": "q05-six-week-tournament",
+      "type": "single-choice",
+      "skill": "Task 4.3",
+      "title": "Only for the tournament",
+      "prompt": "A sports channel needs a graphics program from an outside vendor on its Amazon EC2 instances, but only for the six weeks of a tournament. It wants to start using it today, pay by the hour and see the charge on its AWS bill. Where should it look for the program?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Marketplace",
+          "feedback": "Correct. Marketplace offers software from many vendors, often with a price per hour, and the charge appears on the AWS bill."
+        },
+        {
+          "id": "b",
+          "text": "AWS License Manager",
+          "feedback": "It keeps track of licenses that a company already has. It does not sell any."
+        },
+        {
+          "id": "c",
+          "text": "AWS Service Catalog",
+          "feedback": "Here, a company offers approved products to its own employees. It is not a shop for software of outside vendors."
+        },
+        {
+          "id": "d",
+          "text": "AWS Professional Services",
+          "feedback": "These are consultants from AWS who work on projects. The channel needs a program, not a project."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Software from somebody else, on the AWS bill, ready in minutes: these clues belong to AWS Marketplace."
+    },
+    {
+      "id": "q06-three-weeks-abroad",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "Three weeks far from home",
+      "prompt": "A sports federation holds its world championship on another continent. For three weeks, visitors there should be able to use its app without long waiting times. In one afternoon, an engineer sets up the app in the AWS Region near the host city. After the final, she deletes it there. Which advantage of the AWS Cloud does this show BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go global in minutes",
+          "feedback": "Correct. The app runs close to its users on another continent after an afternoon of work, without a building or a contract there."
+        },
+        {
+          "id": "b",
+          "text": "Stop spending money running and maintaining data centers",
+          "feedback": "This holds for everybody who gives up a data center. The story says nothing about one. It is about users who are far away."
+        },
+        {
+          "id": "c",
+          "text": "Stop guessing capacity",
+          "feedback": "Nobody was unsure how many servers the app needs. The problem was the distance to the visitors."
+        },
+        {
+          "id": "d",
+          "text": "Benefit from massive economies of scale",
+          "feedback": "This one explains why AWS can ask for low prices. Nobody in the story compares prices. The federation wants to be close to its visitors."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Several advantages play a part in most cloud stories, so look for the one the story turns on. Here it is another continent for three weeks."
+    },
+    {
+      "id": "q07-no-tag-no-start",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "The missing tag",
+      "prompt": "A newspaper group has set up an AWS Config rule: each Amazon EC2 instance needs the tag department. The rule has no automatic repair. An editor now starts an instance without this tag. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The start fails, because AWS Config blocks what breaks a rule.",
+          "feedback": "Config looks at resources and reports. To forbid an action, the company would need permissions, such as a service control policy."
+        },
+        {
+          "id": "b",
+          "text": "The instance runs, and AWS Config adds the missing tag to it.",
+          "feedback": "Config could start a repair only if the company had set one up, and the question says that it has not."
+        },
+        {
+          "id": "c",
+          "text": "AWS Config stops the instance until somebody has added the tag.",
+          "feedback": "The rule judges the instance but does not touch it."
+        },
+        {
+          "id": "d",
+          "text": "The instance runs, and AWS Config reports it as noncompliant.",
+          "feedback": "Correct. A Config rule compares resources with a wish and reports the result. It does not stand in the way when something is created."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Think of an inspector, not of a guard. AWS Config tells you what breaks a rule. Preventing it beforehand is the job of permissions and service control policies."
+    },
+    {
+      "id": "q08-four-suggestions",
+      "type": "single-choice",
+      "skill": "Task 1.2",
+      "title": "Four suggestions",
+      "prompt": "Two architects review the online learning platform of a university. They write down four suggestions, one for each of four pillars of the AWS Well-Architected Framework. Which suggestion belongs to the performance efficiency pillar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Let the lecturers open only the grades of the courses that they teach.",
+          "feedback": "Nobody gets more permissions than the job requires. This is least privilege, which belongs to the security pillar."
+        },
+        {
+          "id": "b",
+          "text": "Switch off the servers of the test environment between two semesters.",
+          "feedback": "The servers work as fast as before, they only run for fewer hours. This is cost optimization."
+        },
+        {
+          "id": "c",
+          "text": "Keep a second copy of the exam database in another Availability Zone.",
+          "feedback": "The copy helps the platform to survive the loss of a zone. That is reliability."
+        },
+        {
+          "id": "d",
+          "text": "Store chat messages in a kind of database that fits the way they are read.",
+          "feedback": "Correct. The pillar asks you to match the technology to the way the data is used, so that each resource does what it is good at."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Performance efficiency is about picking the resources that fit the task and checking that they still do. A useful test: does the change improve how well the work is matched to the technology?"
+    },
+    {
+      "id": "q09-one-region-only",
+      "type": "single-choice",
+      "skill": "Task 3.2",
+      "title": "One country, one Region",
+      "prompt": "The records of a children's charity may be stored only in Switzerland, where AWS has one Region, Europe (Zurich). The records must stay available if a data center fails. How should the charity store them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In the Amazon CloudFront edge locations in Switzerland",
+          "feedback": "Edge locations keep temporary copies for fast delivery. They are not a place for storing records."
+        },
+        {
+          "id": "b",
+          "text": "In several Availability Zones of the Zurich Region",
+          "feedback": "Correct. The zones have their own data centers, so the failure of one does no harm. All of them belong to the Region in Switzerland."
+        },
+        {
+          "id": "c",
+          "text": "In the Zurich Region, with a copy in the Frankfurt Region",
+          "feedback": "A second Region gives even more safety, but Frankfurt is in Germany, and the records may not leave Switzerland."
+        },
+        {
+          "id": "d",
+          "text": "In a single Availability Zone of the Zurich Region",
+          "feedback": "The records would stay in Switzerland, but a failure in this one zone could make them unavailable."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "For a rule about the country, choose the Region. For protection against failures, use several zones in it. The two do not exclude each other, because all zones of a Region are in the same area."
+    },
+    {
+      "id": "q10-who-benefits-most",
+      "type": "single-choice",
+      "skill": "Task 2.4",
+      "title": "Four customers",
+      "prompt": "Which of these customers benefits MOST from AWS Firewall Manager?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A dairy that wants to know which of its instances run outdated software",
+          "feedback": "Looking for known weaknesses in software is the job of Amazon Inspector."
+        },
+        {
+          "id": "b",
+          "text": "A university that wants the same AWS WAF rules in all of its 50 accounts",
+          "feedback": "Correct. Firewall Manager sets up protections once and applies them to all accounts of an organization, also to new ones."
+        },
+        {
+          "id": "c",
+          "text": "A sports club that wants to protect its only website from SQL injection",
+          "feedback": "For one website in one account, AWS WAF alone is enough. There is nothing to manage centrally."
+        },
+        {
+          "id": "d",
+          "text": "A charity that wants basic protection from DDoS attacks at no extra cost",
+          "feedback": "AWS Shield Standard does this automatically and free of charge for every customer."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Firewall Manager does not filter any traffic itself. It manages AWS WAF, Shield Advanced and security groups across many accounts, so it pays off when there are many."
+    },
+    {
+      "id": "q11-nine-projects",
+      "type": "single-choice",
+      "skill": "Task 1.3",
+      "title": "Nine projects at once",
+      "prompt": "A university has started nine cloud projects at the same time. Three of them have to wait for a fourth one, but nobody plans their order. And nobody checks whether the finished projects bring the benefits that were promised. Which perspective of the AWS Cloud Adoption Framework (AWS CAF) helps with this problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Platform",
+          "feedback": "This perspective helps architects and engineers to build the cloud environment. The projects are being built, but nobody steers them."
+        },
+        {
+          "id": "b",
+          "text": "People",
+          "feedback": "This perspective is about skills, culture and leadership. The university does not lack skills, it lacks coordination."
+        },
+        {
+          "id": "c",
+          "text": "Governance",
+          "feedback": "Correct. Coordinating projects that depend on one another and following up on their benefits are part of this perspective, together with risks and cloud spending."
+        },
+        {
+          "id": "d",
+          "text": "Operations",
+          "feedback": "It is about running cloud services well from day to day, for example dealing with incidents. The problem here lies in the planning."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Governance keeps the whole cloud program under control: which project comes when, what it brings, what it costs and what could go wrong."
+    },
+    {
+      "id": "q12-shirts-per-minute",
+      "type": "multi-choice",
+      "skill": "Task 2.2",
+      "title": "Shirts per minute",
+      "prompt": "The online shop of a football club runs on AWS. For which of these tasks can the club use Amazon CloudWatch? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Showing the shirts sold per minute, a number the shop reports, next to the CPU load",
+          "feedback": "Correct. An application can send its own numbers to CloudWatch as custom metrics. A dashboard shows them together with the metrics of AWS services."
+        },
+        {
+          "id": "b",
+          "text": "Showing how a security group was configured four weeks ago",
+          "feedback": "AWS Config keeps the history of how resources were configured."
+        },
+        {
+          "id": "c",
+          "text": "Finding files with credit card numbers in Amazon S3 buckets",
+          "feedback": "CloudWatch does not look into files for sensitive data. Amazon Macie does."
+        },
+        {
+          "id": "d",
+          "text": "Sending a warning when the shop has reported no sale for ten minutes",
+          "feedback": "Correct. An alarm watches a metric and reacts when it crosses a limit, for example by sending a message through Amazon SNS."
+        },
+        {
+          "id": "e",
+          "text": "Finding out which employee deleted a server last night",
+          "feedback": "This is a question about who did what. AWS CloudTrail records such actions."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "d"
+      ],
+      "explanation": "CloudWatch answers \"how is it doing?\" with numbers, charts and alarms, and the numbers may come from your own application as well."
+    },
+    {
+      "id": "q13-twenty-tunnels",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "Twenty tunnels",
+      "prompt": "An energy company has one data center and 20 VPCs in one Region. Today, 20 separate VPN connections lead from the data center to the VPCs. In the future, the data center should reach all of them through a single VPN connection. What should the company do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the VPN connections with Amazon CloudFront",
+          "feedback": "CloudFront brings content to users faster. It does not connect networks."
+        },
+        {
+          "id": "b",
+          "text": "Replace the VPN connections with one internet gateway",
+          "feedback": "An internet gateway connects one VPC with the internet. It is not a private way to a data center."
+        },
+        {
+          "id": "c",
+          "text": "Connect the VPN and all VPCs to AWS Transit Gateway",
+          "feedback": "Correct. Transit Gateway is a hub. The VPN and each VPC are attached to it once, and it passes the traffic on."
+        },
+        {
+          "id": "d",
+          "text": "Connect the VPN to one VPC and peer it with the others",
+          "feedback": "VPC peering joins two VPCs and no more. Traffic from the data center cannot travel through the first VPC into the others."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "One connection in, many networks behind it: that needs a hub, and the hub is called Transit Gateway. Peering looks similar but never passes traffic on to a third network."
+    },
+    {
+      "id": "q14-buying-group",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "The end of the buying group",
+      "prompt": "Five small school districts used to buy their servers together, because the manufacturer gave discounts only for large orders. Today, each district has its own separate AWS account and a small bill, without any commitment. Still, each one pays a low price per hour. What is the main reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS buys for all of its customers together and passes the lower cost on to them.",
+          "feedback": "Correct. AWS is, in a way, a buying group with a huge number of members. This is what economies of scale means."
+        },
+        {
+          "id": "b",
+          "text": "AWS adds up what the five districts use, because they bought together before.",
+          "feedback": "AWS adds up the use of several accounts only when they belong to one organization in AWS Organizations. These five accounts are separate."
+        },
+        {
+          "id": "c",
+          "text": "AWS gives a lower price to customers that report their expected use in advance.",
+          "feedback": "Reporting a plan earns no discount. A lower price for a promise exists, but it is a commitment, and the districts have none."
+        },
+        {
+          "id": "d",
+          "text": "AWS lowers the price for each customer after its first year on AWS.",
+          "feedback": "There is no such discount for loyal customers. A new account pays the same On-Demand price as an old one."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The districts needed the group because the size of an order set the price. At AWS, the size comes from all customers together, so even a small customer gets a low price."
+    },
+    {
+      "id": "q15-made-for",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "Made for which task?",
+      "prompt": "Which task is Amazon Macie designed for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Finding passport numbers in files that are stored in Amazon S3",
+          "feedback": "Correct. Macie looks through S3 buckets for sensitive data, such as names, passport numbers or card numbers."
+        },
+        {
+          "id": "b",
+          "text": "Finding out which user deleted a file from an Amazon S3 bucket",
+          "feedback": "This is about an action, not about the content of files. AWS CloudTrail can record it."
+        },
+        {
+          "id": "c",
+          "text": "Finding sign-ins to an AWS account from unusual places",
+          "feedback": "Suspicious behavior in an account is reported by Amazon GuardDuty."
+        },
+        {
+          "id": "d",
+          "text": "Finding known weaknesses in the software on Amazon EC2 instances",
+          "feedback": "Scanning software for known vulnerabilities is what Amazon Inspector does."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Macie means sensitive data in S3. The other three also find something, but each of them looks in a different place."
+    },
+    {
+      "id": "q16-stolen-beehive",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "A stolen beehive",
+      "prompt": "A company sells sensors for beehives. The sensors send their readings to AWS and receive new settings from there. Each sensor needs an identity of its own, so that a stolen one can be shut out without affecting the others. Which AWS service is designed for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon SNS",
+          "feedback": "SNS passes messages on to subscribers. It does not keep a register of devices."
+        },
+        {
+          "id": "b",
+          "text": "AWS IoT Core",
+          "feedback": "Correct. IoT Core connects devices in both directions and knows each one of them, usually by its own certificate. A single certificate can be made invalid."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Cognito",
+          "feedback": "Cognito handles the identities of people who use an app. The sensors are devices, not people."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Kinesis",
+          "feedback": "Kinesis could take in a stream of readings, but it does not manage devices and sends no settings back to them."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "If the question is about the devices themselves (connect them, know them, control them), the answer is IoT Core. If it is only about the stream of data, think of Kinesis."
+    },
+    {
+      "id": "q17-promise-to-readers",
+      "type": "multi-choice",
+      "skill": "Task 1.2",
+      "title": "A promise to the readers",
+      "prompt": "The publisher of a news website has promised its readers that the website will need less energy. Which of these changes on AWS follow the sustainability pillar of the AWS Well-Architected Framework? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keeping a second copy of the website running in another Region",
+          "feedback": "This protects the website against the loss of a Region, but it needs more resources, not fewer."
+        },
+        {
+          "id": "b",
+          "text": "Making video files smaller, so that less data travels to the phones of the readers",
+          "feedback": "Correct. Less data means less work for networks, storage and devices. The pillar also counts what happens on the side of the users."
+        },
+        {
+          "id": "c",
+          "text": "Requiring multi-factor authentication for everybody who signs in",
+          "feedback": "This makes stolen passwords useless. It is a good security measure with no effect on energy."
+        },
+        {
+          "id": "d",
+          "text": "Buying a Savings Plan for the servers that run day and night",
+          "feedback": "The plan lowers the price of the servers. They run as long as before and need as much energy."
+        },
+        {
+          "id": "e",
+          "text": "Spreading work that is not urgent over the day, so that the peak needs fewer servers",
+          "feedback": "Correct. With a lower peak, fewer servers do the same work, and they are better used."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "e"
+      ],
+      "explanation": "Sustainability asks one thing: does the same result need fewer resources? A lower price alone does not count, because the servers behind it stay the same."
+    },
+    {
+      "id": "q18-one-person",
+      "type": "single-choice",
+      "skill": "Task 4.3",
+      "title": "Somebody who knows us",
+      "prompt": "An online newspaper has AWS Enterprise Support. It wants one person at AWS who knows its systems well, reviews their design from time to time and gives advice before a problem occurs. Who is this person?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its designated Technical Account Manager",
+          "feedback": "Correct. The Technical Account Manager (TAM) is assigned to the newspaper and works with it all year, not only when something is broken."
+        },
+        {
+          "id": "b",
+          "text": "The support engineer for its next case",
+          "feedback": "Support engineers help with one technical problem at a time. The next case may go to somebody else."
+        },
+        {
+          "id": "c",
+          "text": "A member of the AWS Trust and Safety team",
+          "feedback": "This team deals with abuse, such as spam or attacks that come from AWS resources."
+        },
+        {
+          "id": "d",
+          "text": "An experienced user on AWS re:Post",
+          "feedback": "On re:Post, anybody can ask and answer questions in public. Nobody there is responsible for the newspaper."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A support engineer solves a problem you have. A TAM knows you and helps to avoid the next one. A designated TAM comes with AWS Enterprise Support and AWS Unified Operations."
+    },
+    {
+      "id": "q19-one-registered-address",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "One registered address",
+      "prompt": "An energy trader runs servers in a private subnet of its VPC. Every minute, they must request prices from the website of a power exchange. The exchange accepts requests only from one fixed public IP address that the trader has registered. Nobody on the internet may open a connection to the servers. What should the trader add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A public IP address for each of the servers",
+          "feedback": "Each server would then appear with an address of its own, and the servers would no longer be private."
+        },
+        {
+          "id": "b",
+          "text": "A NAT gateway with an Elastic IP address",
+          "feedback": "Correct. All servers reach the internet through the gateway, so the exchange always sees the same address. Connections from outside do not get in."
+        },
+        {
+          "id": "c",
+          "text": "A gateway endpoint for Amazon S3 in the VPC",
+          "feedback": "The endpoint leads to Amazon S3 without the internet. The website of the exchange is on the internet."
+        },
+        {
+          "id": "d",
+          "text": "An Application Load Balancer in the subnet",
+          "feedback": "A load balancer distributes requests that come in. Here, the requests go out."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The servers start the conversation, and nobody else may. This is the case for a NAT gateway, and its fixed address is a useful extra."
+    },
+    {
+      "id": "q20-same-code-new-ground",
+      "type": "single-choice",
+      "skill": "Task 1.3",
+      "title": "Same code, new ground",
+      "prompt": "A publisher moves the ordering system for its books to AWS. The program code stays as it is. Instead of copying its virtual servers one by one, the team packs the system into containers and runs them on AWS Fargate, so that there are no servers left to patch. Which migration strategy is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Repurchase",
+          "feedback": "This means giving up the system for another product, often one that is rented as SaaS. The publisher keeps its own system."
+        },
+        {
+          "id": "b",
+          "text": "Rehost",
+          "feedback": "With a rehost, the servers would be moved as they are. Here the servers disappear, and the code runs on something new."
+        },
+        {
+          "id": "c",
+          "text": "Replatform",
+          "feedback": "Correct. The code stays the same, but the platform under it is exchanged for a managed one. AWS also calls this \"lift, tinker and shift\"."
+        },
+        {
+          "id": "d",
+          "text": "Refactor",
+          "feedback": "A refactor redesigns the application and rewrites its code for the cloud. The publisher does not touch the code."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Two questions lead to the answer. Does the code change? No, so it is not a refactor. Does the ground under it change? Yes, so it is more than a rehost."
+    },
+    {
+      "id": "q21-next-stop-brazil",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "Next stop Brazil",
+      "prompt": "A company in Spain sells tickets for sports events and follows all rules that apply to it there. Next year it will also sell tickets in Brazil and accept card payments for the first time. Which statement about its compliance is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The rules of the country where AWS has its headquarters are enough.",
+          "feedback": "The company follows the laws of the countries it sells in. Where its cloud provider sits does not replace them."
+        },
+        {
+          "id": "b",
+          "text": "Brazil and card payments may bring new rules, which it has to find out.",
+          "feedback": "Correct. Compliance needs differ by country and by industry. The company has to know which rules apply to its business."
+        },
+        {
+          "id": "c",
+          "text": "The certifications of AWS make its shop compliant in every country.",
+          "feedback": "They cover the infrastructure of AWS. How the company builds and runs its own shop is not part of them."
+        },
+        {
+          "id": "d",
+          "text": "The rules it follows in Spain are enough, whichever Region it chooses.",
+          "feedback": "Rules depend on where a company does business, not on what it already does at home."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Two things decide which rules apply: the places a company is active in, and the kind of business it does. Here both change at once."
+    },
+    {
+      "id": "q22-racks-in-the-basement",
+      "type": "multi-choice",
+      "skill": "Task 3.1",
+      "title": "Racks in the basement",
+      "prompt": "A university uses AWS Outposts racks, which stand in the basement of its own data center. Which tasks are the responsibility of the university? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Installing new firmware on the servers of the racks",
+          "feedback": "AWS keeps the hardware and its software up to date, as in a Region."
+        },
+        {
+          "id": "b",
+          "text": "Replacing broken parts in the servers of the racks",
+          "feedback": "The hardware belongs to AWS, and people from AWS repair it."
+        },
+        {
+          "id": "c",
+          "text": "Watching the hardware of the racks for signs of a fault",
+          "feedback": "AWS monitors the racks from a distance and gets in touch when something has to be repaired."
+        },
+        {
+          "id": "d",
+          "text": "Supplying the racks with power and with a network connection",
+          "feedback": "Correct. The racks stand in a building of the university, so it provides what the building provides."
+        },
+        {
+          "id": "e",
+          "text": "Controlling who may enter the room in which the racks stand",
+          "feedback": "Correct. In its own data centers, AWS guards the doors. Here, the door belongs to the university."
+        }
+      ],
+      "correctOptionIds": [
+        "d",
+        "e"
+      ],
+      "explanation": "Outposts is hardware owned and run by AWS in a building that is not. So everything about the hardware is the job of AWS, and everything about the building is yours."
+    },
+    {
+      "id": "q23-three-stopped",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "Three of four are stopped",
+      "prompt": "A publisher runs software on one Amazon EC2 Dedicated Host, using per-core licenses that it owns, and pays the On-Demand price for the host. Four instances run on the host. To save money, the publisher stops three of them for a month. The charge for the host stays the same. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS goes on charging for the software licenses of the three instances.",
+          "feedback": "The publisher uses its own licenses here. They are not part of the charge for the host."
+        },
+        {
+          "id": "b",
+          "text": "The publisher committed to four instances for at least one year.",
+          "feedback": "It pays the On-Demand price, so there is no commitment to any number of instances."
+        },
+        {
+          "id": "c",
+          "text": "On Amazon EC2, a stopped instance costs as much as a running one.",
+          "feedback": "A normal On-Demand instance costs nothing for compute while it is stopped. The Dedicated Host is the special case."
+        },
+        {
+          "id": "d",
+          "text": "The publisher pays for the whole server, however many instances run.",
+          "feedback": "Correct. A Dedicated Host is billed as one physical server. The charge ends only when the publisher gives the host back."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "With a Dedicated Host you rent the machine, not the instances on it. That is why it pays to fill it. Dedicated Instances, in contrast, are billed one by one."
+    },
+    {
+      "id": "q24-twenty-five-accounts",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "Twenty-five ways to set up an account",
+      "prompt": "Over the years, the faculties of a university have opened 25 AWS accounts, and each was set up in its own way. The university wants to bring them and all future accounts under common rules that follow AWS best practices. A dashboard should show which accounts break the rules. Which AWS service achieves this with the LEAST effort?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS IAM Identity Center",
+          "feedback": "It gives people one sign-in for many accounts. How the accounts are set up does not change."
+        },
+        {
+          "id": "b",
+          "text": "AWS Organizations",
+          "feedback": "It groups the accounts and can set limits for them. The ready-made rules, the standard for new accounts and the dashboard would be left for the university to build."
+        },
+        {
+          "id": "c",
+          "text": "AWS Config",
+          "feedback": "It checks resources against rules. The university would still have to choose all the rules and set it up for every account."
+        },
+        {
+          "id": "d",
+          "text": "AWS Control Tower",
+          "feedback": "Correct. It builds a well-governed environment for many accounts, can take in existing ones, applies ready-made controls and shows on a dashboard what does not comply."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Organizations is the building block, and Control Tower is the finished building on top of it. \"Best practices\", \"new accounts\" and \"least effort\" together point to Control Tower."
+    },
+    {
+      "id": "q25-ninety-buckets",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "What is in the ninety buckets?",
+      "prompt": "A research farm has collected data in 90 Amazon S3 buckets over ten years. New analysts do not know which data exists or how the files are built. The farm wants one central directory of all tables and columns. It should be filled automatically, and Amazon Athena should be able to use it. Which AWS service provides this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Macie",
+          "feedback": "Macie also looks into S3 buckets, but it searches for sensitive data. It does not describe tables and columns."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Quick",
+          "feedback": "Quick shows data in charts and dashboards. Before that, somebody has to know which data there is."
+        },
+        {
+          "id": "c",
+          "text": "AWS Glue",
+          "feedback": "Correct. Glue looks through the data, recognizes its structure and enters it in the Glue Data Catalog, which Athena uses."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Kinesis",
+          "feedback": "Kinesis takes in new data as it arrives. The data of the farm is already stored."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "AWS Glue is known for preparing data, but its second job is just as useful: a catalog that says which data you have and what the columns mean."
+    },
+    {
+      "id": "q26-how-experts-use-it",
+      "type": "single-choice",
+      "skill": "Task 2.4",
+      "title": "Reading what the experts write",
+      "prompt": "Last week, AWS released a new feature that protects stored data. An engineer at a university wants to read how people at AWS use it, with examples and recommended settings. Where does AWS regularly publish articles of this kind?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Artifact",
+          "feedback": "Artifact offers compliance reports and agreements. It does not explain how to use a feature."
+        },
+        {
+          "id": "b",
+          "text": "AWS Security Blog",
+          "feedback": "Correct. Its articles introduce new security features, explain them step by step and give recommendations."
+        },
+        {
+          "id": "c",
+          "text": "AWS Health Dashboard",
+          "feedback": "The dashboard informs about service events and planned changes that may affect an account."
+        },
+        {
+          "id": "d",
+          "text": "AWS Trusted Advisor",
+          "feedback": "Trusted Advisor checks what is in your own account and makes suggestions. It has no articles about new features."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "For reading about security, the exam knows a few places. The blog has news and how-to articles, and AWS Artifact has the reports for auditors."
+    },
+    {
+      "id": "q27-one-plan-for-both",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "One plan for everything",
+      "prompt": "After a hacker attack on a competitor, a publisher wants to protect its Amazon RDS databases and Amazon EFS file systems better. One plan should back up all of them every night and place a copy in a second Region and in a separate AWS account. Which AWS service should the publisher use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon S3 Replication",
+          "feedback": "It copies objects from one S3 bucket to another. It does not back up databases or file systems."
+        },
+        {
+          "id": "b",
+          "text": "AWS Storage Gateway",
+          "feedback": "It connects programs in an office with storage in AWS. The databases and file systems of the publisher are already in AWS."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EBS snapshots",
+          "feedback": "Snapshots protect EBS volumes. They would not cover the EFS file systems, and the publisher wants one plan for both."
+        },
+        {
+          "id": "d",
+          "text": "AWS Backup",
+          "feedback": "Correct. A backup plan covers many AWS services at once and can copy the backups to other Regions and other accounts."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "One plan for several services is the sign of AWS Backup. A copy in another account helps if somebody gets control of the first one."
+    },
+    {
+      "id": "q28-all-but-one",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "All permissions but one",
+      "prompt": "Several groups in a company use the same AWS managed policy. The security team now wants these groups to keep all of its permissions except one. What should the team do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Edit the AWS managed policy and remove the permission from it there",
+          "feedback": "Only AWS can change an AWS managed policy. Customers can attach it, but they cannot edit it."
+        },
+        {
+          "id": "b",
+          "text": "Attach the AWS managed policy to the users and not to the groups",
+          "feedback": "The policy contains the same permissions there. It would only be more work to manage."
+        },
+        {
+          "id": "c",
+          "text": "Ask AWS Support to remove the permission from the policy in this account",
+          "feedback": "The same policy is used by customers all over the world. AWS does not adapt it for one account."
+        },
+        {
+          "id": "d",
+          "text": "Replace the policy with a customer managed one that lacks this permission",
+          "feedback": "Correct. A customer managed policy belongs to the company, so the company decides what is in it and can change it at any time."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "AWS managed policies are ready-made and looked after by AWS, but you take them as they are. As soon as you want something different, you need a customer managed policy."
+    },
+    {
+      "id": "q29-four-questions",
+      "type": "single-choice",
+      "skill": "Task 4.2",
+      "title": "Four questions about money",
+      "prompt": "The head of IT of a group of schools has written down four questions. Which one can AWS Cost Explorer answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "What will our planned new learning platform cost on AWS?",
+          "feedback": "Nothing of it is running yet, so there are no costs to look at. The AWS Pricing Calculator makes such an estimate."
+        },
+        {
+          "id": "b",
+          "text": "Which colleague started the big server we found yesterday?",
+          "feedback": "This is a question about an action, not about costs. AWS CloudTrail records who started it."
+        },
+        {
+          "id": "c",
+          "text": "Which of our accounts spent more in May than it did in April?",
+          "feedback": "Correct. Cost Explorer shows past costs in charts and can group them by account, service or month."
+        },
+        {
+          "id": "d",
+          "text": "Can I get an email as soon as this month costs over $500?",
+          "feedback": "Cost Explorer shows costs when somebody opens it. A warning by email comes from AWS Budgets."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Sort the tools by time. Before anything runs: Pricing Calculator. While the month is running: Budgets warns you. Afterward: Cost Explorer shows where the money went."
+    },
+    {
+      "id": "q30-eight-seconds",
+      "type": "single-choice",
+      "skill": "Task 1.2",
+      "title": "Eight seconds",
+      "prompt": "Last year, the results page of a city marathon stayed online even though one Availability Zone failed during the race. But many families had to wait more than eight seconds for each result. This year, the team wants every result to appear within one second. Which pillar of the AWS Well-Architected Framework covers this goal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reliability",
+          "feedback": "This pillar was already served well last year: the page survived the loss of a zone. It says nothing about how fast an answer has to be."
+        },
+        {
+          "id": "b",
+          "text": "Cost optimization",
+          "feedback": "The team has no complaint about the bill. A faster page may even cost a little more."
+        },
+        {
+          "id": "c",
+          "text": "Performance efficiency",
+          "feedback": "Correct. The page works, but it answers too slowly. Choosing resources that meet the demand quickly is what this pillar is about."
+        },
+        {
+          "id": "d",
+          "text": "Operational excellence",
+          "feedback": "Better procedures help the team in its daily work. The families are waiting because of the page, not because of the procedures."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Does it work at all, also after a failure? That is reliability. Does it work fast enough with the right resources? That is performance efficiency."
+    },
+    {
+      "id": "q31-rare-extension",
+      "type": "multi-choice",
+      "skill": "Task 3.4",
+      "title": "An extension nobody supports",
+      "prompt": "A university needs a database extension that no managed AWS service supports. It therefore installs the database on an Amazon EC2 instance. Which tasks does the university now have that Amazon RDS would have done for it? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Installing the updates of the database software",
+          "feedback": "Correct. On EC2, everything above the hypervisor is up to the customer, including the database software."
+        },
+        {
+          "id": "b",
+          "text": "Replacing the physical server when it fails",
+          "feedback": "AWS looks after the hardware, on Amazon EC2 as well as on Amazon RDS."
+        },
+        {
+          "id": "c",
+          "text": "Deciding which users may read which tables",
+          "feedback": "The customer decides this in both cases. RDS never did it."
+        },
+        {
+          "id": "d",
+          "text": "Designing the tables for the research data",
+          "feedback": "How the data is arranged is always up to the customer, also with a managed database."
+        },
+        {
+          "id": "e",
+          "text": "Setting up regular backups of the database",
+          "feedback": "Correct. Amazon RDS makes backups automatically. On EC2, the university has to take care of them."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "e"
+      ],
+      "explanation": "Sort the tasks into three groups: AWS does it in both cases (hardware), you do it in both cases (tables and permissions), and RDS takes it over from you (updates and backups)."
+    },
+    {
+      "id": "q32-reason-for-hsm",
+      "type": "single-choice",
+      "skill": "Task 2.2",
+      "title": "A reason to choose the other one",
+      "prompt": "Which requirement is a reason to choose AWS CloudHSM instead of AWS Key Management Service (AWS KMS)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The password of a database must be replaced automatically each month.",
+          "feedback": "Neither of the two services does this. Rotating passwords is the job of AWS Secrets Manager."
+        },
+        {
+          "id": "b",
+          "text": "The keys must be used to encrypt files in S3 and volumes in EBS.",
+          "feedback": "AWS KMS is built into S3, EBS and many other services, so it does this with far less work."
+        },
+        {
+          "id": "c",
+          "text": "Each use of a key must be recorded so that it can be checked later.",
+          "feedback": "AWS KMS records each use of a key in AWS CloudTrail. This need does not rule it out."
+        },
+        {
+          "id": "d",
+          "text": "The company must manage the users of the hardware that holds its keys.",
+          "feedback": "Correct. With CloudHSM, the customer gets hardware security modules for itself alone and creates the users on them. In KMS, AWS runs the hardware."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Choose AWS KMS unless the question insists on control over the hardware itself: a module for one customer only, with users the customer manages."
+    },
+    {
+      "id": "q33-four-programs",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "Four programs, one big memory",
+      "prompt": "Which of these programs needs a memory optimized Amazon EC2 instance MOST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An analysis of a wind farm that keeps 600 GB of readings ready in memory",
+          "feedback": "Correct. Memory optimized instances offer much more memory for each processor core than the other families, so all the readings fit."
+        },
+        {
+          "id": "b",
+          "text": "A conversion of sports videos that keeps all processors busy for hours",
+          "feedback": "The processors set the pace here, so a compute optimized instance fits better."
+        },
+        {
+          "id": "c",
+          "text": "A website for a local club that has a few hundred visitors on most days",
+          "feedback": "It needs a little of everything. A small general purpose instance is enough."
+        },
+        {
+          "id": "d",
+          "text": "A search program that reads huge files from the local disks all the time",
+          "feedback": "Fast local disks are what matters, and storage optimized instances offer them."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Look for the resource a program needs most. It decides the family: processor means compute optimized, memory means memory optimized, local disks mean storage optimized."
+    },
+    {
+      "id": "q34-donation-night",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "Two wrong orders",
+      "prompt": "Once a year, a charity collects donations on its website during a television show. Two years ago it bought twice as many servers as it needed. Last year it bought too few, and the website broke down. On AWS, servers are now added while donors arrive and removed when the show is over. Which advantage of the AWS Cloud solves the charity's problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Benefit from massive economies of scale",
+          "feedback": "This explains why AWS can offer low prices. A low price does not help when the number of servers is wrong."
+        },
+        {
+          "id": "b",
+          "text": "Go global in minutes",
+          "feedback": "This is about starting in other parts of the world. The donors are where they always were. There are only more or fewer of them than expected."
+        },
+        {
+          "id": "c",
+          "text": "Trade fixed expense for variable expense",
+          "feedback": "The charity will also pay by use now, which is welcome. But what went wrong twice was the number of servers, not the way they were paid for."
+        },
+        {
+          "id": "d",
+          "text": "Stop guessing capacity",
+          "feedback": "Correct. The charity no longer has to know the number of visitors in advance. The number of servers follows the real demand."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Look at what went wrong: too many servers in one year, too few in the next. A wrong guess about capacity is exactly the problem this advantage takes away."
+    },
+    {
+      "id": "q35-typed-into-a-field",
+      "type": "single-choice",
+      "skill": "Task 2.1",
+      "title": "Typed into the search field",
+      "prompt": "Readers of a news website search its archive through an AWS Lambda function that the publisher wrote. An attacker types program code into the search field and gets to see data that the function should never return. The function does not check what people type. Under the AWS shared responsibility model, who has to fix this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS and the publisher together, because patch management is a shared control",
+          "feedback": "Shared means that each side patches its own part. This part, the code, belongs to the publisher alone."
+        },
+        {
+          "id": "b",
+          "text": "The publisher, because it is responsible for the code of its functions",
+          "feedback": "Correct. AWS runs the function, but what the function does is written by the customer. Checking the input is part of that code."
+        },
+        {
+          "id": "c",
+          "text": "AWS, because it keeps the environment that runs the function up to date",
+          "feedback": "AWS does patch the runtime and the operating system. The weakness is not there, but in the code on top of them."
+        },
+        {
+          "id": "d",
+          "text": "AWS, because the publisher has no server on which it could fix anything",
+          "feedback": "No server is needed for this. The publisher changes its code and uploads a new version."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "With Lambda, AWS takes over more layers than with Amazon EC2, but never the last ones: your code, your data and the permissions you give."
+    },
+    {
+      "id": "q36-strongest-reason",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "The strongest reason",
+      "prompt": "A television company compares Amazon ECS and Amazon EKS for running its containers. Which fact is the strongest reason for choosing Amazon EKS?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its teams have never worked with containers before.",
+          "feedback": "For beginners, Amazon ECS is easier to learn, because nobody has to know Kubernetes."
+        },
+        {
+          "id": "b",
+          "text": "It wants to run its containers without managing servers.",
+          "feedback": "Both services can do this together with AWS Fargate, so it does not decide between them."
+        },
+        {
+          "id": "c",
+          "text": "Its teams already work with Kubernetes tools and files.",
+          "feedback": "Correct. EKS runs standard Kubernetes, so the teams can keep their tools, files and knowledge."
+        },
+        {
+          "id": "d",
+          "text": "It needs a private place to store its container images.",
+          "feedback": "This is the job of Amazon ECR, whichever of the two services runs the containers."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "ECS and EKS do the same job. EKS is for those who use Kubernetes or want to. Without that word, ECS is usually the simpler answer."
+    },
+    {
+      "id": "q37-sixty-towns",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "Sixty times by hand",
+      "prompt": "An energy supplier runs the same application for 60 towns. By contract, each town has its own separate environment on AWS. Whenever a setting changes, an engineer changes it 60 times by hand, which takes two days. Which approach saves the MOST working time over the coming years?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move all 60 towns into one large environment that has to be changed only once.",
+          "feedback": "This would save the time, but the contracts require a separate environment for each town."
+        },
+        {
+          "id": "b",
+          "text": "Write down every step of the change and let two engineers take care of 30 towns each.",
+          "feedback": "The change is finished after one day instead of two, but it is still two days of work, every time."
+        },
+        {
+          "id": "c",
+          "text": "Describe the environment in an AWS CloudFormation template and update all copies from it.",
+          "feedback": "Correct. The change is written once, in the template. CloudFormation then makes the same change in each environment."
+        },
+        {
+          "id": "d",
+          "text": "Buy a Savings Plan that covers the instances in the environments of all the towns.",
+          "feedback": "The plan lowers the price of the instances. The engineer still makes each change 60 times."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Work by hand grows with the number of environments. A template is written once, however many environments follow it. This is what the exam means by the benefits of automation."
+    },
+    {
+      "id": "q38-into-production",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "A quick look at production",
+      "prompt": "An engineer at a solar power company is signed in to the company's test account. To look at something in the production account, she switches to an IAM role there. What is true while she uses the role?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She has the permissions of the role, but not her own.",
+          "feedback": "Correct. Switching to a role sets her own permissions aside for a while. They come back when she leaves the role."
+        },
+        {
+          "id": "b",
+          "text": "She has the permissions of the role in addition to her own.",
+          "feedback": "The two sets are not added together. Only one of them is active at a time."
+        },
+        {
+          "id": "c",
+          "text": "She is signed in with the password of the role.",
+          "feedback": "A role has no password. AWS gives her temporary credentials when she takes it on."
+        },
+        {
+          "id": "d",
+          "text": "She has a second IAM user in the production account.",
+          "feedback": "No new user is created. Avoiding a second user in the other account is the reason for using a role."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A role is like a uniform: you put it on for one job and take it off again. While you wear it, you may do what the uniform allows, no more and no less."
+    },
+    {
+      "id": "q39-borrowed-computer",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "On a borrowed computer",
+      "prompt": "A reporter's laptop is stolen on a trip. The next day, she signs in from a borrowed computer and finds her complete Windows desktop again, with all programs, files and settings. Nothing was stored on the stolen laptop. Which AWS service does her employer use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon WorkSpaces",
+          "feedback": "Correct. Her desktop runs in AWS. The laptop was only the screen and the keyboard, so any other computer can take its place."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EFS",
+          "feedback": "EFS stores files for Linux servers. It does not give anybody a Windows desktop."
+        },
+        {
+          "id": "c",
+          "text": "AWS Backup",
+          "feedback": "With backups, her files could be restored on a new computer. She would not find a ready desktop on a borrowed one."
+        },
+        {
+          "id": "d",
+          "text": "Amazon AppStream 2.0",
+          "feedback": "It streams single applications to a browser. The reporter finds a complete desktop of her own."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A whole personal desktop from anywhere is WorkSpaces. A single application in the browser is AppStream 2.0."
+    },
+    {
+      "id": "q40-which-question",
+      "type": "single-choice",
+      "skill": "Task 2.4",
+      "title": "Four questions, four tools",
+      "prompt": "A security team uses several AWS services. For which of its questions should it open Amazon Detective?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Is there any suspicious activity in one of our accounts right now?",
+          "feedback": "Amazon GuardDuty watches for threats all the time and reports them."
+        },
+        {
+          "id": "b",
+          "text": "Which of our accounts fail the checks of a security standard?",
+          "feedback": "AWS Security Hub checks accounts against standards and best practices."
+        },
+        {
+          "id": "c",
+          "text": "Which of our instances run software with known vulnerabilities?",
+          "feedback": "Amazon Inspector scans instances for such software."
+        },
+        {
+          "id": "d",
+          "text": "How did last night's attack begin, and which resources did it reach?",
+          "feedback": "Correct. Detective puts log data in order and shows how events are connected, so that a team can find the cause and the extent of an incident."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "GuardDuty raises the alarm, and Detective investigates what is behind it. The word \"how\" in a question about an incident often points to Detective."
+    },
+    {
+      "id": "q41-same-size-higher-bill",
+      "type": "multi-choice",
+      "skill": "Task 4.1",
+      "title": "Same pictures, higher bill",
+      "prompt": "A photo agency stores the same 40 TB of pictures in Amazon S3 Standard as last month, but its charge for S3 is much higher. Which of these could be the reason? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Most of the pictures are now more than one year old.",
+          "feedback": "The price of storage depends on the size and the storage class, not on the age of a file."
+        },
+        {
+          "id": "b",
+          "text": "Customers downloaded far more pictures over the internet.",
+          "feedback": "Correct. Data that leaves AWS for the internet is charged for each gigabyte."
+        },
+        {
+          "id": "c",
+          "text": "A faulty program sent many millions of requests to the bucket.",
+          "feedback": "Correct. S3 charges for requests as well. Each one costs very little, but millions of them add up."
+        },
+        {
+          "id": "d",
+          "text": "More employees received permission to open the pictures.",
+          "feedback": "Permissions cost nothing. Only what people then do with the pictures can appear on the bill."
+        },
+        {
+          "id": "e",
+          "text": "The agency changed the type of its Amazon EC2 instances.",
+          "feedback": "This changes the charge for EC2. S3 does not care which kind of server reads the pictures."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "c"
+      ],
+      "explanation": "Three things drive an S3 bill: how much you store and in which class, how many requests come in, and how much data goes out. If the first has not changed, look at the other two."
+    },
+    {
+      "id": "q42-old-championship",
+      "type": "single-choice",
+      "skill": "Task 1.3",
+      "title": "Left over from a championship",
+      "prompt": "Before its move to AWS, a sports federation makes a list of its 60 applications. One of them was written for a championship seven years ago. Nobody has opened it since, and the federation has no more use for the application or its data. Which migration strategy fits this application BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Retain",
+          "feedback": "This keeps an application where it is, for example because the move comes too early. The federation would go on paying for something that nobody uses."
+        },
+        {
+          "id": "b",
+          "text": "Repurchase",
+          "feedback": "A new product would replace something that nobody needs anymore."
+        },
+        {
+          "id": "c",
+          "text": "Retire",
+          "feedback": "Correct. An application that nobody needs should be switched off. It costs nothing afterward and makes the move smaller."
+        },
+        {
+          "id": "d",
+          "text": "Rehost",
+          "feedback": "A copy on Amazon EC2 is quickly made, but then a useless application costs money on AWS instead."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Not every application on the list has to move. The first question is whether anybody would miss it."
+    },
+    {
+      "id": "q43-knocking-at-the-door",
+      "type": "single-choice",
+      "skill": "Task 2.1",
+      "title": "Thousands of failed sign-ins",
+      "prompt": "A maker of farm machines runs its database on Amazon RDS. The logs show thousands of failed sign-ins from addresses all over the world. The security group of the database allows connections from any address. What should happen under the AWS shared responsibility model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS blocks the foreign addresses, because it protects the network.",
+          "feedback": "AWS protects its own infrastructure. Which addresses a customer allows is the choice of the customer."
+        },
+        {
+          "id": "b",
+          "text": "The company installs a firewall program on the database server.",
+          "feedback": "With Amazon RDS, the customer has no access to the operating system and cannot install programs there."
+        },
+        {
+          "id": "c",
+          "text": "AWS limits the security group, because RDS is a managed service.",
+          "feedback": "AWS manages the server and the database software. It does not know who should reach the database, so it leaves this setting to the customer."
+        },
+        {
+          "id": "d",
+          "text": "The company limits the security group to its application servers.",
+          "feedback": "Correct. The customer configures its security groups, also in front of a managed database."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "A managed service takes work off your hands, but not the decision about who gets in. Security groups are the job of the customer on EC2 and on RDS alike."
+    },
+    {
+      "id": "q44-one-instance-three-zones",
+      "type": "single-choice",
+      "skill": "Task 3.4",
+      "title": "One instance, three zones",
+      "prompt": "The ticket shop of a sports league was written for MySQL and needs a managed database. Even if only a single database instance is running, the data has to be stored in three Availability Zones. Which option meets these requirements?",
+      "options": [
+        {
+          "id": "a",
+          "text": "MySQL installed on an Amazon EC2 instance",
+          "feedback": "The database would not be managed, and its Amazon EBS volume is in one zone."
+        },
+        {
+          "id": "b",
+          "text": "Amazon DynamoDB with one table",
+          "feedback": "DynamoDB does store its data in three zones, but it is a NoSQL database. A program written for MySQL cannot use it."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Aurora with MySQL compatibility",
+          "feedback": "Correct. Aurora separates the storage from the instances and always keeps copies of the data in three zones, even with one instance."
+        },
+        {
+          "id": "d",
+          "text": "Amazon RDS for MySQL with one instance",
+          "feedback": "It is managed and it is MySQL, but a single instance has its storage in one zone."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Aurora understands MySQL and PostgreSQL, but its storage is its own: six copies in three zones, and it grows by itself."
+    },
+    {
+      "id": "q45-phrase-in-plain-words",
+      "type": "single-choice",
+      "skill": "Task 1.1",
+      "title": "A phrase in plain words",
+      "prompt": "Which statement explains \"benefit from massive economies of scale\", one of the advantages of the AWS Cloud?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Very many customers use AWS, so each of them pays a lower price than it could reach alone.",
+          "feedback": "Correct. AWS adds up the use of all its customers. Its cost for each unit falls, and this shows in the pay-as-you-go prices."
+        },
+        {
+          "id": "b",
+          "text": "A customer can start its application in several parts of the world within minutes.",
+          "feedback": "This is the advantage \"go global in minutes\". It is about places, not about prices."
+        },
+        {
+          "id": "c",
+          "text": "A customer that promises to use AWS for three years pays a lower price for each hour.",
+          "feedback": "This is a commitment discount, as with a Savings Plan. The customer gets it for its own promise, not because AWS is large."
+        },
+        {
+          "id": "d",
+          "text": "A customer can add servers for a busy hour and give them back when the hour is over.",
+          "feedback": "This describes elasticity. It changes how many servers a customer pays for, not why the price of each one is low."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Economies of scale is about the size of AWS, not about the size or the promises of a single customer. A customer with one small server benefits as well."
+    },
+    {
+      "id": "q46-photo-from-tokyo",
+      "type": "single-choice",
+      "skill": "Task 3.2",
+      "title": "A photo opened in Tokyo",
+      "prompt": "A news website runs in the Europe (Frankfurt) Region and uses Amazon CloudFront. A reader in Tokyo opens a photo that nobody in the area has opened before. A minute later, 5,000 other readers in Tokyo open the same photo. Where does it come from for most of them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "From an S3 bucket that CloudFront created in Tokyo",
+          "feedback": "CloudFront creates no buckets. Its copies are in the caches of its edge locations."
+        },
+        {
+          "id": "b",
+          "text": "From a copy at an edge location near Tokyo",
+          "feedback": "Correct. The first reader had to wait for Frankfurt. CloudFront then kept a copy at the edge location and gives it to the others."
+        },
+        {
+          "id": "c",
+          "text": "From a second website in a Tokyo Availability Zone",
+          "feedback": "CloudFront keeps copies of files. It does not start the website a second time in another Region."
+        },
+        {
+          "id": "d",
+          "text": "From the servers in the Frankfurt Region",
+          "feedback": "Only a request for something that is not in the cache goes back to Frankfurt."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "An edge location is a small site close to users. It keeps copies of what was asked for, so the long way to the Region is needed only for the first request."
+    },
+    {
+      "id": "q47-one-commitment",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "One commitment for everything",
+      "prompt": "The load of a media group on AWS is about the same in every hour. It consists of Amazon EC2 instances of three families in two Regions, containers on AWS Fargate and AWS Lambda functions. The group is ready to commit for one year. A single commitment should lower the price of all of this. What should it buy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A Convertible Reserved Instance",
+          "feedback": "It can be exchanged for another one, but it covers only EC2, and its Region is fixed."
+        },
+        {
+          "id": "b",
+          "text": "An On-Demand Capacity Reservation",
+          "feedback": "It keeps room for instances in one Availability Zone. On its own, it does not lower any price."
+        },
+        {
+          "id": "c",
+          "text": "An EC2 Instance Savings Plan",
+          "feedback": "Its discount can be bigger, but it covers one instance family in one Region, and neither Fargate nor Lambda."
+        },
+        {
+          "id": "d",
+          "text": "A Compute Savings Plan",
+          "feedback": "Correct. It applies to EC2 in every family and Region, to Fargate and to Lambda. The group commits to one amount per hour."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "The more a commitment covers, the smaller its discount. If Fargate or Lambda appears next to EC2, only the Compute Savings Plan covers them all."
+    },
+    {
+      "id": "q48-open-the-safe",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "The key to the safe",
+      "prompt": "A charity has one standalone AWS account. The password and the MFA device of its root user are in a safe, and only the chairman has the key. Which of these tasks can an administrator with full permissions do without the chairman?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Activating IAM access to the billing pages for the first time",
+          "feedback": "Until the root user has done this once, the billing pages stay closed to all IAM users, also to administrators."
+        },
+        {
+          "id": "b",
+          "text": "Changing the email address of the root user",
+          "feedback": "The email address belongs to the sign-in of the root user. In a standalone account, nobody else can change it."
+        },
+        {
+          "id": "c",
+          "text": "Giving a second person full administrator permissions",
+          "feedback": "Correct. Creating users and attaching policies is normal IAM work. An administrator may do it, even with the AdministratorAccess policy."
+        },
+        {
+          "id": "d",
+          "text": "Closing the AWS account of the charity for good",
+          "feedback": "An account that stands on its own can be closed only by its root user. Full permissions are not enough for this."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Only a few tasks need the root user, and they are about the account itself: closing it, its sign-in, access to billing, or getting back in when everybody is locked out. All other work belongs to an administrator."
+    },
+    {
+      "id": "q49-sorting-costs",
+      "type": "multi-choice",
+      "skill": "Task 1.1",
+      "title": "Two piles of bills",
+      "prompt": "A cooperative of fruit farmers sorts its IT costs into fixed and variable expenses. Which of these costs are variable expenses? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The On-Demand charge for Amazon EC2 instances that run only while fruit is being delivered",
+          "feedback": "Correct. The cooperative pays while the instances run. A short harvest means a small charge."
+        },
+        {
+          "id": "b",
+          "text": "The yearly maintenance contract for network equipment in the office",
+          "feedback": "The contract costs the same whether much or little data passes through the equipment."
+        },
+        {
+          "id": "c",
+          "text": "The charge for the requests that growers send to an AWS Lambda function",
+          "feedback": "Correct. Lambda charges for requests and for the time the code runs. If nobody sends a request, this cost is zero."
+        },
+        {
+          "id": "d",
+          "text": "The rent for the room where the cooperative's own servers stand",
+          "feedback": "The rent is the same in a busy month and in a quiet one, so it is fixed."
+        },
+        {
+          "id": "e",
+          "text": "The price of a storage system that was bought to last for five years",
+          "feedback": "The money was spent on the first day, however much the system is used later. That is the classic fixed expense."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "Ask one question for each cost: would it fall if hardly anybody used the system this month? If yes, it is variable. \"Trade fixed expense for variable expense\" means moving costs from the first pile to the second."
+    },
+    {
+      "id": "q50-fifteen-folders",
+      "type": "single-choice",
+      "skill": "Task 3.1",
+      "title": "Every morning the same clicks",
+      "prompt": "Every morning, an analyst at a power company downloads the new files from 15 Amazon S3 buckets to her laptop. She does it by hand in the AWS Management Console. She is used to typing commands in a terminal, but she has never learned a programming language. What is the simplest way for her to automate this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A template for AWS CloudFormation",
+          "feedback": "A template describes resources that should exist, such as buckets. It does not copy files to a laptop."
+        },
+        {
+          "id": "b",
+          "text": "A dashboard in Amazon CloudWatch",
+          "feedback": "A dashboard shows numbers about the buckets. The files stay where they are."
+        },
+        {
+          "id": "c",
+          "text": "A program that uses an AWS SDK",
+          "feedback": "This would work too, but she would have to write and maintain a program in a language such as Python or Java."
+        },
+        {
+          "id": "d",
+          "text": "A script that calls the AWS CLI",
+          "feedback": "Correct. With the CLI, copying a whole bucket is a single command. She can put the 15 commands into a script and start it every morning."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "The CLI is for commands in a terminal or a script, and the SDKs are for programs. For somebody who knows commands but no programming language, the CLI is the right one."
+    },
+    {
+      "id": "q51-fifty-thousand-fans",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "Fifty thousand fans",
+      "prompt": "A handball club wants an app for its 50,000 fans. Fans should be able to register with their email address, sign in and choose a new password if they have forgotten the old one. The developers do not want to build or run any of this themselves. Which AWS service should they use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Cognito",
+          "feedback": "Correct. Cognito gives web and mobile apps a directory of users, with registration, sign-in and password reset."
+        },
+        {
+          "id": "b",
+          "text": "AWS Identity and Access Management (IAM)",
+          "feedback": "IAM users are meant for people and programs that work with an AWS account. Fans need an account in the app, not in AWS."
+        },
+        {
+          "id": "c",
+          "text": "AWS Directory Service",
+          "feedback": "It runs Microsoft Active Directory on AWS, which companies use for their staff and computers."
+        },
+        {
+          "id": "d",
+          "text": "AWS IAM Identity Center",
+          "feedback": "It gives the employees of a company one sign-in for their AWS accounts and business applications. The fans are customers, not employees."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Ask who signs in. Customers of an app: Amazon Cognito. Employees who work in AWS accounts: IAM Identity Center."
+    },
+    {
+      "id": "q52-press-one",
+      "type": "single-choice",
+      "skill": "Task 3.7",
+      "title": "No more \"press one\"",
+      "prompt": "The telephone system of an energy supplier asks callers to \"press 1 for bills or 2 for repairs\". In the future, callers should simply say what they need, and the system should ask back if something is unclear. Visitors of the website should be able to have the same conversation in writing. Which AWS service is designed for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Comprehend",
+          "feedback": "It finds the topics and the mood in a text. It does not hold a conversation."
+        },
+        {
+          "id": "b",
+          "text": "Amazon Lex",
+          "feedback": "Correct. Lex builds assistants that understand what a person wants, in speech and in writing, and keep the conversation going."
+        },
+        {
+          "id": "c",
+          "text": "Amazon Transcribe",
+          "feedback": "It would turn the words of the callers into text. It does not understand what they want, and it does not answer."
+        },
+        {
+          "id": "d",
+          "text": "Amazon Polly",
+          "feedback": "It reads a text aloud. Polly could speak the answers, but it could not find out what the caller needs."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "A conversation with questions and answers, spoken or written, means Lex. The other three each do one step: speech to text, text to speech, or reading what a text is about."
+    },
+    {
+      "id": "q53-right-job",
+      "type": "single-choice",
+      "skill": "Task 4.3",
+      "title": "The right people for the job",
+      "prompt": "Which of these jobs is one for AWS Professional Services?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Finding out at two in the morning why a customer's database has stopped",
+          "feedback": "For urgent technical help with something that runs, a customer opens a case with AWS Support."
+        },
+        {
+          "id": "b",
+          "text": "Acting against somebody who sends spam from servers that run on AWS",
+          "feedback": "Reports about abuse go to the AWS Trust and Safety team."
+        },
+        {
+          "id": "c",
+          "text": "Building a data platform together with a customer's team, as a paid project",
+          "feedback": "Correct. Professional Services are consultants from AWS. Customers pay them to plan and carry out projects together."
+        },
+        {
+          "id": "d",
+          "text": "Selling firewall software of another company, with the price on the AWS bill",
+          "feedback": "This is what AWS Marketplace is for."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Match the need with the people. A project: Professional Services or an AWS Partner. A fault: AWS Support. Abuse: Trust and Safety. A product: Marketplace."
+    },
+    {
+      "id": "q54-mostly-empty-disk",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "A disk that is mostly empty",
+      "prompt": "A sports magazine runs its photo program on one Linux server. The photos are on a 2 TB Amazon EBS volume of type gp3, but only 300 GB are in use. Next month, three more Linux servers in other Availability Zones will have to read and change the same files. The magazine also wants to stop paying for empty space. Which storage should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A 300 GB gp3 volume for each server",
+          "feedback": "This makes four separate copies. A change on one server would not reach the others."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EFS",
+          "feedback": "Correct. Linux servers in several zones can use one EFS file system at the same time, and it charges for the data that is stored."
+        },
+        {
+          "id": "c",
+          "text": "An instance store on each server",
+          "feedback": "Each instance store belongs to one server, and its data is lost when the instance stops."
+        },
+        {
+          "id": "d",
+          "text": "Amazon FSx for Windows File Server",
+          "feedback": "It is a shared file system too, but it is made for Windows programs. These servers run Linux."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Two clues lead to EFS: several Linux servers in different zones share the same files, and nobody wants to choose a size."
+    },
+    {
+      "id": "q55-old-password-again",
+      "type": "single-choice",
+      "skill": "Task 2.3",
+      "title": "The old password again",
+      "prompt": "Every 90 days, the employees of a broadcaster have to choose a new password for their IAM users. Many of them take the old one again on the same day. Which feature can prevent this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A service control policy in AWS Organizations",
+          "feedback": "It limits which actions are allowed in an account. It cannot compare a new password with the old one."
+        },
+        {
+          "id": "b",
+          "text": "Multi-factor authentication for the IAM users",
+          "feedback": "This is a strong second protection, and it is worth having. But the old password could still be chosen again."
+        },
+        {
+          "id": "c",
+          "text": "The IAM password policy of the account",
+          "feedback": "Correct. One of its settings prevents the reuse of passwords. IAM then remembers earlier ones and refuses them."
+        },
+        {
+          "id": "d",
+          "text": "Automatic rotation in AWS Secrets Manager",
+          "feedback": "Secrets Manager replaces secrets that programs use, such as database passwords. People choose the passwords of their IAM users themselves."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "The IAM password policy covers length, kinds of characters, expiry and reuse of passwords. It applies to all IAM users in the account."
+    },
+    {
+      "id": "q56-one-day-in-may",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "One day in May",
+      "prompt": "On one day in May, 8,000 students send in their exam files within a few minutes. A small program must check each file seconds after it arrives. During the rest of the year, there are hardly any files. The school board does not want to manage any servers. Which AWS service should run the program?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon Lightsail",
+          "feedback": "It offers small servers at a fixed monthly price. They would run all year and be too few on the day in May."
+        },
+        {
+          "id": "b",
+          "text": "AWS Lambda",
+          "feedback": "Correct. Lambda starts the code for each file, runs many copies at the same time and charges nothing when no files arrive."
+        },
+        {
+          "id": "c",
+          "text": "AWS Batch",
+          "feedback": "Batch works through large numbers of jobs in a queue. The files must be checked within seconds, not when their turn comes."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EC2 Auto Scaling",
+          "feedback": "It would add instances in May, but the school board would still have servers to set up and to patch."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "A small piece of code that runs when something happens, sometimes 8,000 times and sometimes never, without servers: these are the signs of Lambda."
+    },
+    {
+      "id": "q57-treasurers-question",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "No letter from Microsoft",
+      "prompt": "A sports club starts an Amazon RDS for SQL Server database and chooses the license-included option. The treasurer asks when the invoice from Microsoft for the database software will arrive. What is the correct answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It will arrive every month, because AWS charges only for the server and the storage.",
+          "feedback": "This would be a third way of paying that does not exist here. With license included, everything is on the AWS bill."
+        },
+        {
+          "id": "b",
+          "text": "There will be none, because the license is part of what AWS charges for the database.",
+          "feedback": "Correct. With license included, AWS provides the license, and the club pays for it through its AWS bill, as long as the database runs."
+        },
+        {
+          "id": "c",
+          "text": "There will be none, because managed databases on AWS do not need a software license.",
+          "feedback": "SQL Server needs a license on Amazon RDS too. With this option, AWS takes care of it and charges for it."
+        },
+        {
+          "id": "d",
+          "text": "It should have come before the start, because the club has to bring its own license.",
+          "feedback": "Bringing a license you already own is the other option, called bring your own license (BYOL). The club did not choose it."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "License included: the software fee is in the AWS price, and there is no second contract. Bring your own license: you use a license you have already paid for."
+    },
+    {
+      "id": "q58-frost-tonight",
+      "type": "single-choice",
+      "skill": "Task 3.8",
+      "title": "Frost tonight",
+      "prompt": "A weather service warns 3,000 fruit farmers of frost. Some have chosen to be warned by text message, others by email. The service wants to send each warning only once, and all farmers should receive it right away. Which AWS service fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon SNS",
+          "feedback": "Correct. The service publishes the warning once to a topic. SNS passes it on to everybody who has subscribed, by text message or by email."
+        },
+        {
+          "id": "b",
+          "text": "AWS Step Functions",
+          "feedback": "It runs the steps of a process in the right order. It is not made for informing thousands of people."
+        },
+        {
+          "id": "c",
+          "text": "Amazon SES",
+          "feedback": "SES sends emails, also in large numbers, but no text messages."
+        },
+        {
+          "id": "d",
+          "text": "Amazon SQS",
+          "feedback": "In a queue, a message waits until a program picks it up. SQS does not send anything to people."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "One message, many subscribers, different ways to reach them: that is SNS."
+    },
+    {
+      "id": "q59-one-more-service",
+      "type": "multi-choice",
+      "skill": "Task 2.4",
+      "title": "Why turn on one more?",
+      "prompt": "A media company already uses Amazon GuardDuty, Amazon Inspector and Amazon Macie. What does it gain when it turns on AWS Security Hub as well? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Automatic installation of missing updates on its instances",
+          "feedback": "A missing update may show up as a finding. Installing it is a job for AWS Systems Manager."
+        },
+        {
+          "id": "b",
+          "text": "Automatic checks of its accounts against security standards",
+          "feedback": "Correct. Security Hub tests the settings in the accounts against best practices from AWS and other standards, such as CIS."
+        },
+        {
+          "id": "c",
+          "text": "Protection that blocks harmful requests to its websites",
+          "feedback": "Security Hub reports, but it does not stand in front of a website. AWS WAF filters such requests."
+        },
+        {
+          "id": "d",
+          "text": "One place that shows the findings of all three services",
+          "feedback": "Correct. Security Hub collects findings from these services and from partner products and helps to decide what comes first."
+        },
+        {
+          "id": "e",
+          "text": "A record of who made which API call in its accounts",
+          "feedback": "This record comes from AWS CloudTrail."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "The three services each see one part. Security Hub shows the whole picture in one place and adds checks of its own."
+    },
+    {
+      "id": "q60-forgotten-server",
+      "type": "single-choice",
+      "skill": "Task 1.3",
+      "title": "The server nobody remembered",
+      "prompt": "A broadcaster moved its first application to AWS. On the same evening the application stopped working, because it also needed files from an old server that everybody had forgotten. What should the broadcaster do before it moves the next applications?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use AWS Application Discovery Service to see which servers exchange data",
+          "feedback": "Correct. The service collects data about the servers in the data center, including the network connections between them. Applications that belong together can then move together."
+        },
+        {
+          "id": "b",
+          "text": "Use AWS Application Migration Service to copy the servers to AWS faster",
+          "feedback": "This service moves the servers it is told to move. Speed does not reveal a server that nobody thinks of."
+        },
+        {
+          "id": "c",
+          "text": "Use AWS Database Migration Service to copy the databases without downtime",
+          "feedback": "Nothing went wrong with a database. The application was missing files from another server."
+        },
+        {
+          "id": "d",
+          "text": "Use Migration Evaluator to compare the costs before and after the move",
+          "feedback": "This helps to decide whether the move pays off. It would not have warned anybody about the old server."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The problem was not the move but the plan: a dependency was missing. Finding out what you have and what depends on what comes first, and that is the job of AWS Application Discovery Service."
+    },
+    {
+      "id": "q61-empty-form",
+      "type": "single-choice",
+      "skill": "Task 3.4",
+      "title": "The form is empty again",
+      "prompt": "The website of a donation platform runs on several servers behind a load balancer. Each server keeps the half-finished forms of its visitors in its own memory. When the next click leads to a different server, the form is empty again. All servers should share this data and read it from memory. Where should the website keep it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In an instance store",
+          "feedback": "An instance store belongs to one physical server. The other servers could not read what is on it."
+        },
+        {
+          "id": "b",
+          "text": "In Amazon Redshift",
+          "feedback": "Redshift is a data warehouse for analyzing large amounts of data. It is not made for small, very fast lookups at every click."
+        },
+        {
+          "id": "c",
+          "text": "In Amazon ElastiCache",
+          "feedback": "Correct. ElastiCache is a shared store in memory. Each server finds the form there, whichever one the visitor reaches."
+        },
+        {
+          "id": "d",
+          "text": "In Amazon S3 Glacier Instant Retrieval",
+          "feedback": "This storage class is for archives that are hardly ever read. A form that changes with every click does not belong there."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Sessions, shopping carts and other short-lived data that many servers need very quickly are a typical use of ElastiCache, next to answers that are asked for again and again."
+    },
+    {
+      "id": "q62-every-three-months",
+      "type": "single-choice",
+      "skill": "Task 1.2",
+      "title": "Every three months",
+      "prompt": "Every three months, the people who run the customer portal of a power company go through their written procedures. They delete steps that nobody needs anymore, correct what no longer works and turn manual steps into scripts. Which pillar of the AWS Well-Architected Framework does this habit belong to?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Operational excellence",
+          "feedback": "Correct. Doing the daily work well and improving its procedures again and again is the core of this pillar."
+        },
+        {
+          "id": "b",
+          "text": "Reliability",
+          "feedback": "This pillar asks whether the portal keeps working and recovers after a failure. The team improves the way it works, not the way the portal survives a failure."
+        },
+        {
+          "id": "c",
+          "text": "Performance efficiency",
+          "feedback": "This pillar is about using the right resources well, for example a better instance type. The portal does not get faster because of better procedures."
+        },
+        {
+          "id": "d",
+          "text": "Cost optimization",
+          "feedback": "The scripts will save some working hours, but nobody here looks at what the portal costs or at what it could do without."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Procedures, scripts, small improvements in daily work: these words point to operational excellence. The other pillars ask about the workload itself."
+    },
+    {
+      "id": "q63-same-lectures",
+      "type": "single-choice",
+      "skill": "Task 3.5",
+      "title": "The same lectures again and again",
+      "prompt": "A university publishes 3,000 recorded lectures. Students on four continents watch the same files again and again. An engineer suggests AWS Global Accelerator, because it uses the edge locations of AWS. Why is Amazon CloudFront the better choice here?",
+      "options": [
+        {
+          "id": "a",
+          "text": "CloudFront gives the recordings two fixed IP addresses.",
+          "feedback": "Two fixed addresses are the well-known feature of Global Accelerator. They would not make a video start faster."
+        },
+        {
+          "id": "b",
+          "text": "Global Accelerator can work only inside one AWS Region.",
+          "feedback": "It can lead users to the best of several Regions. That is one of its strengths."
+        },
+        {
+          "id": "c",
+          "text": "Global Accelerator does not work with websites.",
+          "feedback": "It passes on TCP and UDP traffic, and websites use TCP. It would work, but each video would still come from the Region."
+        },
+        {
+          "id": "d",
+          "text": "CloudFront keeps copies of the recordings close to the students.",
+          "feedback": "Correct. Once a lecture is in the cache of an edge location, the next student nearby gets it from there. Global Accelerator stores nothing."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Both services use the edge locations. CloudFront keeps copies there, and Global Accelerator only shortens the way. The same files for many viewers means copies."
+    },
+    {
+      "id": "q64-cheaper-on-paper",
+      "type": "single-choice",
+      "skill": "Task 1.4",
+      "title": "Cheaper on paper",
+      "prompt": "A broadcaster owns 50 servers. It needs all of them on four election nights a year. On all other days, five are enough. The finance team takes the full yearly cost, including power, rooms and staff, and divides it by 50 servers and by all hours of the year. The result is lower than the On-Demand price of a similar Amazon EC2 instance. What does this comparison leave out?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS charges for the data that is uploaded during the move.",
+          "feedback": "Data that comes into AWS from the internet is free, so there is nothing to add here."
+        },
+        {
+          "id": "b",
+          "text": "Most of the hours of its own servers are paid for but not used.",
+          "feedback": "Correct. The low figure counts hours in which 45 servers do nothing. On AWS, the broadcaster would not pay for these hours at all."
+        },
+        {
+          "id": "c",
+          "text": "On election nights, Amazon EC2 raises its On-Demand prices.",
+          "feedback": "On-Demand prices do not go up because many customers are busy on the same evening."
+        },
+        {
+          "id": "d",
+          "text": "AWS would bill the broadcaster for 50 servers all year too.",
+          "feedback": "On AWS, it can run five servers on normal days and 50 on election nights, and pay only for those that run."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "A price per hour is only fair if the hours are used. Divide the yearly cost by the hours in which a server really works, and owning capacity for the peak suddenly looks expensive."
+    },
+    {
+      "id": "q65-thirty-instances",
+      "type": "single-choice",
+      "skill": "Task 2.1",
+      "title": "Thirty instances and a weakness",
+      "prompt": "A weakness is found in the virtualization software that separates the Amazon EC2 instances on one physical server from each other. A school district runs 30 EC2 instances. What does the district have to do about this weakness?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the instances to a Dedicated Host and update it there",
+          "feedback": "On a Dedicated Host, nobody else shares the server, but AWS still maintains the virtualization software."
+        },
+        {
+          "id": "b",
+          "text": "Close all inbound ports in the security groups of the instances",
+          "feedback": "Security groups filter network traffic. They do not repair the software that separates the instances from each other."
+        },
+        {
+          "id": "c",
+          "text": "Nothing, because AWS maintains this software on its servers",
+          "feedback": "Correct. This layer, the hypervisor, lies below the instances. AWS is responsible for it and for everything under it."
+        },
+        {
+          "id": "d",
+          "text": "Install an update in the operating system of all 30 instances",
+          "feedback": "The district patches the guest operating systems, but the weakness is one layer below, where the district has no access."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Picture the layers from bottom to top: building, hardware, hypervisor, guest operating system, application, data. On EC2, the line runs above the hypervisor."
+    }
+  ]
+}
