@@ -1,0 +1,44 @@
+<svg viewBox="0 0 960 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four tools that give advice and what each one looks at. AWS Trusted Advisor looks at your whole account: cost, security, limits. AWS Compute Optimizer looks at the size of your resources. The AWS Well-Architected Tool looks at the design of one workload. The AWS Health Dashboard looks at AWS itself: outages and planned maintenance.">
+  <rect x="0" y="0" width="960" height="470" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="438" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">WHAT DOES IT LOOK AT?</text>
+
+  <!-- Trusted Advisor -->
+  <rect x="40" y="84" width="432" height="160" rx="10" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <rect x="62" y="122" width="84" height="84" rx="6" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <path d="M74,142 l5,6 l10,-12" fill="none" stroke="#3a6b8a" stroke-width="2.5" />
+  <path d="M102,142 L134,142" fill="none" stroke="#3a6b8a" stroke-width="3" />
+  <path d="M74,166 l5,6 l10,-12" fill="none" stroke="#3a6b8a" stroke-width="2.5" />
+  <path d="M102,166 L134,166" fill="none" stroke="#3a6b8a" stroke-width="3" />
+  <path d="M74,190 l5,6 l10,-12" fill="none" stroke="#3a6b8a" stroke-width="2.5" />
+  <path d="M102,190 L134,190" fill="none" stroke="#3a6b8a" stroke-width="3" />
+  <text x="170" y="134" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#3a6b8a">Trusted Advisor</text>
+  <text x="170" y="172" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" fill="#26221c">your whole account:</text>
+  <text x="170" y="200" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" fill="#26221c">cost, security, limits</text>
+
+  <!-- Compute Optimizer -->
+  <rect x="488" y="84" width="432" height="160" rx="10" fill="#e3efe9" stroke="#2f7e63" stroke-width="2" />
+  <rect x="510" y="122" width="84" height="84" rx="6" fill="#fdfcfa" stroke="#2f7e63" stroke-width="2" stroke-dasharray="6 5" />
+  <rect x="524" y="160" width="42" height="34" rx="4" fill="#2f7e63" />
+  <text x="618" y="134" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#2f7e63">Compute Optimizer</text>
+  <text x="618" y="172" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" fill="#26221c">the size of</text>
+  <text x="618" y="200" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" fill="#26221c">your resources</text>
+
+  <!-- Well-Architected Tool -->
+  <rect x="40" y="262" width="432" height="160" rx="10" fill="#f6ecdf" stroke="#bf7034" stroke-width="2" />
+  <rect x="88" y="302" width="32" height="22" rx="3" fill="#fdfcfa" stroke="#bf7034" stroke-width="2" />
+  <rect x="62" y="360" width="32" height="24" rx="3" fill="#fdfcfa" stroke="#bf7034" stroke-width="2" />
+  <rect x="114" y="360" width="32" height="24" rx="3" fill="#fdfcfa" stroke="#bf7034" stroke-width="2" />
+  <path d="M104,324 V342 M78,360 V342 H130 V360" fill="none" stroke="#bf7034" stroke-width="2" />
+  <text x="170" y="312" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#bf7034">Well-Architected Tool</text>
+  <text x="170" y="350" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" fill="#26221c">the design of</text>
+  <text x="170" y="378" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" fill="#26221c">one workload</text>
+
+  <!-- Health Dashboard -->
+  <rect x="488" y="262" width="432" height="160" rx="10" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <rect x="510" y="304" width="84" height="76" rx="6" fill="#fdfcfa" stroke="#9c3b27" stroke-width="2" />
+  <path d="M518,346 H536 L546,320 L558,366 L568,346 H586" fill="none" stroke="#9c3b27" stroke-width="2.5" />
+  <text x="618" y="312" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">Health Dashboard</text>
+  <text x="618" y="350" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" fill="#26221c">AWS itself: outages</text>
+  <text x="618" y="378" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" fill="#26221c">and maintenance</text>
+</svg>
