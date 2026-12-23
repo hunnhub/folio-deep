@@ -1,0 +1,37 @@
+<svg viewBox="0 0 960 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The four AWS Support plans drawn as steps, each one resting on the plans below it. Basic Support at the bottom: help with bills and quotas, documentation, community, but no technical cases. Business Support+ adds technical cases at any hour, all Trusted Advisor checks and the AWS Health API, with a first answer within 30 minutes when a business-critical system is down. Enterprise Support adds a Technical Account Manager and design reviews, within 15 minutes. Unified Operations adds AWS watching the workload around the clock and specialist engineers, within 5 minutes.">
+  <rect x="0" y="0" width="960" height="640" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="608" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">FOUR PLANS, STEP BY STEP</text>
+  <text x="40" y="98" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">Every step keeps</text>
+  <text x="40" y="124" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">what is under it.</text>
+  <text x="904" y="84" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="end" fill="#7c7468">critical system down: first answer in</text>
+
+  <!-- Unified Operations -->
+  <rect x="426" y="98" width="498" height="122" rx="6" fill="#cfdde6" stroke="#3a6b8a" stroke-width="2" />
+  <text x="446" y="134" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">Unified Operations</text>
+  <text x="446" y="166" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">AWS watches the workload 24/7</text>
+  <text x="446" y="193" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">engineers who know your system</text>
+  <text x="904" y="170" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="30" text-anchor="end" fill="#9c3b27">5 min</text>
+
+  <!-- Enterprise Support -->
+  <rect x="296" y="226" width="628" height="122" rx="6" fill="#dfe9ef" stroke="#3a6b8a" stroke-width="2" />
+  <text x="316" y="262" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">Enterprise Support</text>
+  <text x="316" y="294" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">a Technical Account Manager</text>
+  <text x="316" y="321" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">design reviews before things break</text>
+  <text x="904" y="298" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="30" text-anchor="end" fill="#9c3b27">15 min</text>
+
+  <!-- Business Support+ -->
+  <rect x="166" y="354" width="758" height="122" rx="6" fill="#eef3f6" stroke="#3a6b8a" stroke-width="2" />
+  <text x="186" y="390" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">Business Support+</text>
+  <text x="186" y="422" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">technical cases at any hour</text>
+  <text x="186" y="449" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">all Trusted Advisor checks, the Health API</text>
+  <text x="904" y="426" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="30" text-anchor="end" fill="#9c3b27">30 min</text>
+
+  <!-- Basic Support -->
+  <rect x="36" y="482" width="888" height="122" rx="6" fill="#fdfcfa" stroke="#7c7468" stroke-width="2" />
+  <text x="56" y="518" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">Basic Support</text>
+  <text x="56" y="550" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">help with bills and quotas, the Health Dashboard</text>
+  <text x="56" y="577" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">documentation, whitepapers, AWS re:Post</text>
+  <text x="904" y="540" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="end" fill="#9c3b27">no technical</text>
+  <text x="904" y="566" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="end" fill="#9c3b27">cases</text>
+</svg>
