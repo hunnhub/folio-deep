@@ -1,0 +1,413 @@
+{
+  "title": "Practice set: support plans and where to get help",
+  "description": "Twelve exam-style questions on the AWS Support plans, the places to read, ask, hire and report, AWS Partners, AWS Marketplace, Trusted Advisor and AWS Health, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statements 4.3 and 3.8 (AWS Support)",
+    "AWS Support, Compare AWS Support plans (aws.amazon.com/premiumsupport/plans) and AWS Support pricing",
+    "AWS Support User Guide, AWS Support Plans; Case management (severity levels and response times); Developer, Business, and Enterprise On-Ramp end of support",
+    "AWS Premium Support FAQs (Business Support+, Enterprise Support, Unified Operations, transition plans)",
+    "AWS Support, AWS Business Support, AWS Developer Support and AWS Enterprise On-Ramp plan pages (the plans that end on January 1, 2027)",
+    "AWS Support User Guide, AWS Trusted Advisor, and the cost optimization check reference",
+    "AWS Health User Guide, What is AWS Health?; Planned lifecycle events for AWS Health; Integrating AWS Health with other systems using the AWS Health API",
+    "Amazon RDS User Guide, Amazon RDS Extended Support charges",
+    "AWS re:Post, About AWS re:Post, and AWS Knowledge Center, How do I report abuse of AWS resources?",
+    "AWS Prescriptive Guidance, AWS Whitepapers and Guides, and AWS Professional Services home pages",
+    "AWS Startups, Meet your AWS account team (solutions architects and technical account managers)",
+    "AWS Partner Network, AWS Partner Training and Certification, Funding for AWS Partners, and AWS Solution Provider Program pages",
+    "AWS Marketplace features page, and AWS Marketplace Buyer Guide, What is AWS Marketplace?"
+  ],
+  "questions": [
+    {
+      "id": "q01-exchange-every-minute",
+      "type": "single-choice",
+      "skill": "Task 4.3",
+      "title": "Every minute of trading",
+      "prompt": "A stock exchange runs its trading platform on AWS. AWS engineers should watch the platform around the clock together with the exchange's own team, and an incident management engineer from AWS should respond within five minutes if the platform fails. Which AWS Support plan includes both without an add-on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Business Support+",
+          "feedback": "Engineers answer at any hour, but only after the exchange opens a case, and the target for a business-critical outage is 30 minutes."
+        },
+        {
+          "id": "b",
+          "text": "AWS Enterprise Support",
+          "feedback": "The target here is 15 minutes. Monitoring by AWS can be added for an extra fee, but the exchange wants a plan that already includes it."
+        },
+        {
+          "id": "c",
+          "text": "Basic Support",
+          "feedback": "The exchange could ask about its bill, but could not even open a technical case when trading stops."
+        },
+        {
+          "id": "d",
+          "text": "AWS Unified Operations",
+          "feedback": "Correct. This plan is made for mission-critical workloads. It includes monitoring around the clock and incident management engineers who respond within five minutes."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "AWS watches the workload and responds within five minutes: AWS Unified Operations, the highest plan."
+    },
+    {
+      "id": "q02-recipe-app-on-basic",
+      "type": "multi-choice",
+      "skill": "Task 4.3",
+      "title": "What two students can ask for",
+      "prompt": "Two students run a small recipe app on AWS. Their account is on Basic Support. What can they do without changing their plan? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Have an AWS engineer find out why their Lambda function keeps failing",
+          "feedback": "This is a technical case, and Basic Support does not include technical cases."
+        },
+        {
+          "id": "b",
+          "text": "Ask AWS about a charge on their bill that they do not understand",
+          "feedback": "Correct. Questions about the account and the bill are answered for every customer, at any hour."
+        },
+        {
+          "id": "c",
+          "text": "Run all cost optimization checks in AWS Trusted Advisor",
+          "feedback": "On Basic Support, Trusted Advisor shows the service limit checks and some for security and fault tolerance. The cost checks start at Business Support+."
+        },
+        {
+          "id": "d",
+          "text": "Prepare the day of their launch with a Technical Account Manager",
+          "feedback": "A designated Technical Account Manager comes with Enterprise Support and Unified Operations."
+        },
+        {
+          "id": "e",
+          "text": "Request a higher service quota for their account",
+          "feedback": "Correct. Quota increases are open to every customer, because even a small account can reach a limit."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "e"
+      ],
+      "explanation": "Basic Support covers account and billing questions and quota increases. Technical cases start at Business Support+."
+    },
+    {
+      "id": "q03-locked-cost-checks",
+      "type": "single-choice",
+      "skill": "Task 4.3",
+      "title": "The locked checks",
+      "prompt": "The finance team of a furniture retailer opens AWS Trusted Advisor to find idle databases and load balancers. The cost optimization checks are locked, because the account is on Basic Support. What should the company do to use these checks at the LOWEST cost?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Subscribe to AWS Business Support+",
+          "feedback": "Correct. This is the first plan with the full set of Trusted Advisor checks, including those for cost optimization."
+        },
+        {
+          "id": "b",
+          "text": "Subscribe to AWS Enterprise Support",
+          "feedback": "It unlocks the same checks, but its minimum fee is far higher, and the retailer asked for nothing else that this plan adds."
+        },
+        {
+          "id": "c",
+          "text": "Request the checks in Service Quotas",
+          "feedback": "Service Quotas raises limits, such as the number of servers in a Region. The Trusted Advisor checks depend on the support plan."
+        },
+        {
+          "id": "d",
+          "text": "Call the AWS Trusted Advisor API from a script",
+          "feedback": "The API is no way around the plan. It needs a paid support plan as well."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "The full set of Trusted Advisor checks starts at AWS Business Support+."
+    },
+    {
+      "id": "q04-restart-announced",
+      "type": "single-choice",
+      "skill": "Task 4.3",
+      "title": "Told too late",
+      "prompt": "A small publisher on Basic Support was surprised when AWS restarted one of its servers for maintenance. From now on, its administrator wants to look up which upcoming changes at AWS affect the publisher's own resources, at no additional cost. Where can he see this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Health API",
+          "feedback": "It delivers this information to programs, and it needs Business Support+ or a higher plan. The publisher would have to pay for an upgrade."
+        },
+        {
+          "id": "b",
+          "text": "AWS Trusted Advisor",
+          "feedback": "Trusted Advisor compares the publisher's setup with good practice. The calendar of AWS's own maintenance is not part of its job."
+        },
+        {
+          "id": "c",
+          "text": "AWS Health Dashboard",
+          "feedback": "Correct. After signing in, the administrator sees the open issues and scheduled changes that affect his account. Every customer can use it at no charge."
+        },
+        {
+          "id": "d",
+          "text": "AWS Compute Optimizer",
+          "feedback": "It would tell him whether the servers have the right size, not when AWS will restart them."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Events at AWS that affect your account, on every plan: the AWS Health Dashboard."
+    },
+    {
+      "id": "q05-oracle-to-aurora-plan",
+      "type": "single-choice",
+      "skill": "Task 4.3",
+      "title": "Before the big database move",
+      "prompt": "The architects of a bank are planning to move a large Oracle database to Amazon Aurora. They want to study how AWS experts carry out this kind of project, with recommended approaches, architectures and steps. Where should they look FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Knowledge Center",
+          "feedback": "Its articles each solve one common problem, such as an error message. A whole database migration is bigger than that."
+        },
+        {
+          "id": "b",
+          "text": "AWS Prescriptive Guidance",
+          "feedback": "Correct. It contains guides and patterns by AWS experts for complete undertakings, and migrations are one of its main subjects."
+        },
+        {
+          "id": "c",
+          "text": "AWS re:Post",
+          "feedback": "The community answers single questions. The bank wants a complete approach that AWS experts have already worked out."
+        },
+        {
+          "id": "d",
+          "text": "AWS Trusted Advisor",
+          "feedback": "Trusted Advisor checks what already runs in an AWS account. The bank's database is not there yet."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Guides and patterns for a whole project: AWS Prescriptive Guidance."
+    },
+    {
+      "id": "q06-odd-behavior",
+      "type": "single-choice",
+      "skill": "Task 4.3",
+      "title": "Has anyone seen this?",
+      "prompt": "A hobby developer on Basic Support notices something odd when she combines two AWS services. The documentation does not mention it, and there is no AWS article about it. She wants to describe it to other people who use AWS and hear about their experience. Where should she go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Support Center",
+          "feedback": "On Basic Support she cannot open a technical case there. She also wants to hear from other users, not from a support engineer."
+        },
+        {
+          "id": "b",
+          "text": "AWS blogs",
+          "feedback": "On the blogs, AWS publishes news and examples. They are for reading, not for asking a question of your own."
+        },
+        {
+          "id": "c",
+          "text": "AWS Professional Services",
+          "feedback": "Nobody hires consultants to compare notes about a hobby project."
+        },
+        {
+          "id": "d",
+          "text": "AWS re:Post",
+          "feedback": "Correct. It is the community site for questions about AWS, where other users and AWS experts reply at no cost."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Asking other AWS users: AWS re:Post."
+    },
+    {
+      "id": "q07-every-parameter",
+      "type": "single-choice",
+      "skill": "Task 4.3",
+      "title": "Every parameter",
+      "prompt": "A developer is writing a program that creates Amazon S3 buckets. He needs the full list of parameters that the API call accepts and the exact meaning of each. Which AWS resource should he use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS whitepapers",
+          "feedback": "A whitepaper explains a wide subject, such as security on AWS. It does not list the parameters of one API call."
+        },
+        {
+          "id": "b",
+          "text": "AWS documentation",
+          "feedback": "Correct. The documentation of each service includes an API reference with every parameter and its meaning."
+        },
+        {
+          "id": "c",
+          "text": "AWS blogs",
+          "feedback": "A blog post may show one example with a few of the parameters, but not the complete and current list."
+        },
+        {
+          "id": "d",
+          "text": "AWS Prescriptive Guidance",
+          "feedback": "It describes how to approach projects such as a migration. This is a question about a single API call."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Exact details of a service, a setting or an API call are in the AWS documentation."
+    },
+    {
+      "id": "q08-sketch-on-paper",
+      "type": "single-choice",
+      "skill": "Task 4.3",
+      "title": "A sketch on paper",
+      "prompt": "A young company has drawn the architecture of its first application on AWS. Nothing has been built yet, and the company has Basic Support. It would like somebody at AWS to look at the drawing and suggest improvements, without paying for a plan or a project. Who is the BEST fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A Technical Account Manager",
+          "feedback": "A Technical Account Manager could do this, but comes only with Enterprise Support or Unified Operations."
+        },
+        {
+          "id": "b",
+          "text": "A consultant from AWS Professional Services",
+          "feedback": "Professional Services is hired for paid projects. The company wants advice, and at no charge."
+        },
+        {
+          "id": "c",
+          "text": "An AWS solutions architect",
+          "feedback": "Correct. Solutions architects advise customers on designs, ideally before anything is built, at no extra charge."
+        },
+        {
+          "id": "d",
+          "text": "An AWS support engineer",
+          "feedback": "Support engineers work on technical cases, which Basic Support does not include. There is also nothing broken here."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Advice on a design before you build: AWS solutions architects."
+    },
+    {
+      "id": "q09-patient-portal",
+      "type": "single-choice",
+      "skill": "Task 4.3",
+      "title": "Joining the new to the old",
+      "prompt": "A hospital has no developers of its own. It is looking for an outside company that designs a new patient portal on AWS, builds it and connects it to the old systems in the hospital's data center. Which type of AWS Partner does this kind of work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A system integrator",
+          "feedback": "Correct. System integrators sell the work of their people: they design and build systems and connect them to what is already there."
+        },
+        {
+          "id": "b",
+          "text": "An independent software vendor",
+          "feedback": "It sells finished software. The hospital wants people who build something for it and join it to its own systems."
+        },
+        {
+          "id": "c",
+          "text": "A data provider in AWS Marketplace",
+          "feedback": "It sells sets of data, such as weather records. It does not build portals."
+        },
+        {
+          "id": "d",
+          "text": "An AWS Direct Connect Partner",
+          "feedback": "It could supply the network line between the data center and AWS. The portal would still have to be designed and built."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "A company that designs, builds and connects systems for customers is a system integrator."
+    },
+    {
+      "id": "q10-why-join",
+      "type": "multi-choice",
+      "skill": "Task 4.3",
+      "title": "Why become a partner?",
+      "prompt": "A small consulting company is thinking about joining the AWS Partner Network. Which benefits can it expect as an AWS Partner? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Free use of all AWS services for its own business",
+          "feedback": "Partners can receive credits and funding for certain purposes. They still pay for the AWS services they use."
+        },
+        {
+          "id": "b",
+          "text": "Training and certification resources made for partners",
+          "feedback": "Correct. AWS offers courses and exam preparation only for partners, so that their staff can prove their skills."
+        },
+        {
+          "id": "c",
+          "text": "Access to the AWS accounts of its customers",
+          "feedback": "Only the customer decides who gets into its account. Being a partner changes nothing about that."
+        },
+        {
+          "id": "d",
+          "text": "Discounts that grow with the AWS business it brings",
+          "feedback": "Correct. The exam guide calls them partner volume discounts."
+        },
+        {
+          "id": "e",
+          "text": "AWS taking over the security of everything it builds for customers",
+          "feedback": "The shared responsibility model applies to partners too. Whoever builds something in the cloud has to configure it securely."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "AWS Partners get training and certification, partner events and volume discounts."
+    },
+    {
+      "id": "q11-approved-vendors",
+      "type": "single-choice",
+      "skill": "Task 4.3",
+      "title": "Only what purchasing approved",
+      "prompt": "Employees of a large insurer can subscribe to software from thousands of outside vendors through their AWS accounts. The purchasing department wants them to be able to choose only from products that it has checked and approved. What should the company set up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS License Manager",
+          "feedback": "It counts and tracks licenses that the company already has. It does not decide which vendor products employees may buy."
+        },
+        {
+          "id": "b",
+          "text": "A budget with alerts in AWS Budgets",
+          "feedback": "An alert would report that much money is being spent. It comes after the purchase and says nothing about approved products."
+        },
+        {
+          "id": "c",
+          "text": "A private marketplace in AWS Marketplace",
+          "feedback": "Correct. It shows employees a catalog of products approved by the company, and they can subscribe only to those."
+        },
+        {
+          "id": "d",
+          "text": "Cost allocation tags for each department",
+          "feedback": "Tags show which department spent the money. Employees could still buy whatever they like."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Limiting purchases to approved vendor products is the governance feature of AWS Marketplace: a private marketplace."
+    },
+    {
+      "id": "q12-fake-login-page",
+      "type": "single-choice",
+      "skill": "Task 4.3",
+      "title": "The fake login page",
+      "prompt": "A savings bank finds a copy of its login page that tries to steal passwords. The page runs on an Amazon EC2 instance in somebody else's AWS account. The bank has AWS Enterprise Support. Where should it report the page?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To the AWS Trust and Safety team",
+          "feedback": "Correct. This team handles reports about AWS resources that are used for abuse, such as phishing pages. The support plan of the reporter does not matter."
+        },
+        {
+          "id": "b",
+          "text": "In AWS Support Center, as a business-critical case",
+          "feedback": "The fast answer sounds tempting, but AWS Support does not handle abuse reports. Its cases are about the bank's own resources."
+        },
+        {
+          "id": "c",
+          "text": "On AWS re:Post, with a description of the page",
+          "feedback": "The community cannot take down a page that runs in another customer's account."
+        },
+        {
+          "id": "d",
+          "text": "To the Shield Response Team of AWS Shield Advanced",
+          "feedback": "That team helps customers whose applications are under a DDoS attack. A fake page is phishing, and it runs in another account."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Abuse of AWS resources by somebody else is reported to the AWS Trust and Safety team, whatever plan you have."
+    }
+  ]
+}
