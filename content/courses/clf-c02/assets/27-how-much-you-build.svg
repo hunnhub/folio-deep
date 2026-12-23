@@ -1,0 +1,34 @@
+<svg viewBox="0 0 960 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three steps from least to most work. The lowest step is to use a finished service, such as Amazon Rekognition, Amazon Polly or Amazon Lex, with no ML knowledge. The middle step is to build on a ready foundation model with Amazon Bedrock. The highest step is to train your own model with Amazon SageMaker AI, which needs data scientists and your own data.">
+  <defs>
+    <marker id="f27h-arrow-26221c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="470" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="438" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">HOW MUCH DO YOU BUILD YOURSELF?</text>
+
+  <!-- finished services -->
+  <rect x="40" y="240" width="280" height="170" rx="6" fill="#e3efe9" stroke="#2f7e63" stroke-width="2" />
+  <text x="180" y="282" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#2f7e63">finished services</text>
+  <text x="180" y="318" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">Rekognition, Polly,</text>
+  <text x="180" y="344" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">Lex and the others</text>
+
+  <!-- Amazon Bedrock -->
+  <rect x="340" y="180" width="280" height="230" rx="6" fill="#efebe2" stroke="#7c7468" stroke-width="2" />
+  <text x="480" y="222" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#26221c">Amazon Bedrock</text>
+  <text x="480" y="258" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">build on large models</text>
+  <text x="480" y="284" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">that are ready to use</text>
+
+  <!-- SageMaker AI -->
+  <rect x="640" y="110" width="280" height="300" rx="6" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <text x="780" y="152" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#9c3b27">SageMaker AI</text>
+  <text x="780" y="188" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">train your own model</text>
+  <text x="780" y="214" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">on your own data</text>
+  <text x="180" y="390" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#7c7468">no ML knowledge</text>
+  <text x="480" y="390" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#7c7468">developers</text>
+  <text x="780" y="390" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#7c7468">data scientists</text>
+  <path d="M40,434 L914,434" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f27h-arrow-26221c)" />
+  <text x="40" y="220" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">less work</text>
+  <text x="920" y="94" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="end" fill="#7c7468">more work</text>
+</svg>
