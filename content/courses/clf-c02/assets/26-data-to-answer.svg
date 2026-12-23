@@ -1,0 +1,56 @@
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The road from raw data to an answer in five steps. Collect: Amazon Kinesis catches streaming data. Store: Amazon S3 holds it as a data lake. Prepare: AWS Glue cleans and combines it. Ask: Amazon Athena, Amazon Redshift, Amazon EMR and Amazon OpenSearch Service answer different kinds of questions. Show: Amazon Quick turns the answers into dashboards.">
+  <defs>
+    <marker id="f26d-arrow-26221c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="560" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="528" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">FROM RAW DATA TO AN ANSWER</text>
+
+  <!-- Top row -->
+  <text x="40" y="104" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">1  collect</text>
+  <rect x="40" y="118" width="256" height="92" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="168" y="158" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" text-anchor="middle" fill="#3a6b8a">Kinesis</text>
+  <text x="168" y="188" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">while it streams</text>
+  <text x="352" y="104" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">2  store</text>
+  <rect x="352" y="118" width="256" height="92" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="480" y="158" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" text-anchor="middle" fill="#3a6b8a">Amazon S3</text>
+  <text x="480" y="188" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">the data lake</text>
+  <text x="664" y="104" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">3  prepare</text>
+  <rect x="664" y="118" width="256" height="92" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="792" y="158" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" text-anchor="middle" fill="#3a6b8a">Glue</text>
+  <text x="792" y="188" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">clean, combine</text>
+  <path d="M296,164 L346,164" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f26d-arrow-26221c)" />
+  <path d="M608,164 L658,164" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f26d-arrow-26221c)" />
+
+  <!-- Ask -->
+  <path d="M792,210 V244 H700" fill="none" stroke="#26221c" stroke-width="2" />
+  <text x="40" y="262" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">4  ask</text>
+  <path d="M700,244 H480 V270" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f26d-arrow-26221c)" />
+  <rect x="32" y="276" width="896" height="128" rx="10" fill="#fdfcfa" stroke="#9c3b27" stroke-width="2" />
+  <rect x="48" y="296" width="204" height="88" rx="8" fill="#f3e3dd" />
+  <text x="150" y="334" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#9c3b27">Athena</text>
+  <text x="150" y="362" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">SQL on S3 files</text>
+  <rect x="268" y="296" width="204" height="88" rx="8" fill="#f3e3dd" />
+  <text x="370" y="334" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#9c3b27">Redshift</text>
+  <text x="370" y="362" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">data warehouse</text>
+  <rect x="488" y="296" width="204" height="88" rx="8" fill="#f3e3dd" />
+  <text x="590" y="334" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#9c3b27">EMR</text>
+  <text x="590" y="362" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">Spark, Hadoop</text>
+  <rect x="708" y="296" width="204" height="88" rx="8" fill="#f3e3dd" />
+  <text x="810" y="334" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#9c3b27">OpenSearch</text>
+  <text x="810" y="362" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">search and logs</text>
+
+  <!-- Show -->
+  <path d="M480,404 L480,440" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f26d-arrow-26221c)" />
+  <text x="40" y="488" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">5  show</text>
+  <rect x="300" y="446" width="360" height="76" rx="8" fill="#e3efe9" stroke="#2f7e63" stroke-width="2" />
+  <text x="400" y="480" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" text-anchor="middle" fill="#2f7e63">Quick</text>
+  <text x="400" y="506" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">dashboards</text>
+  <rect x="520" y="490" width="16" height="18" rx="2" fill="#2f7e63" />
+  <rect x="544" y="478" width="16" height="30" rx="2" fill="#2f7e63" />
+  <rect x="568" y="484" width="16" height="24" rx="2" fill="#2f7e63" />
+  <rect x="592" y="466" width="16" height="42" rx="2" fill="#2f7e63" />
+  <rect x="616" y="456" width="16" height="52" rx="2" fill="#2f7e63" />
+</svg>
