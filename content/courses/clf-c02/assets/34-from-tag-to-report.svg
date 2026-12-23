@@ -1,0 +1,47 @@
+<svg viewBox="0 0 960 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How a tag becomes a line in a cost report. Step one: put the tag on the resources. An EC2 server carries project = kids, a second server and an S3 bucket carry project = app, and a database has no tag. Step two: activate the key project in the billing console. Step three: Cost Explorer shows the cost of kids, of app, and of everything without a tag.">
+  <defs>
+    <marker id="f34g-arrow-26221c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="470" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="438" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">FROM A TAG TO A REPORT</text>
+  <text x="40" y="108" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#3a6b8a">1. tag the resources</text>
+  <text x="424" y="108" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#9c3b27">2. activate the key</text>
+  <text x="704" y="108" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" fill="#3a6b8a">3. read costs</text>
+  <rect x="40" y="132" width="132" height="56" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="1.8" />
+  <text x="106" y="166" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">EC2 server</text>
+  <path d="M172,160 L192,140 H372 V180 H192 Z" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="280" y="166" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">project = kids</text>
+  <circle cx="194" cy="160" r="4" fill="#3a6b8a" />
+  <rect x="40" y="206" width="132" height="56" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="1.8" />
+  <text x="106" y="240" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">EC2 server</text>
+  <path d="M172,234 L192,214 H372 V254 H192 Z" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="280" y="240" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">project = app</text>
+  <circle cx="194" cy="234" r="4" fill="#3a6b8a" />
+  <rect x="40" y="280" width="132" height="56" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="1.8" />
+  <text x="106" y="314" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">S3 bucket</text>
+  <path d="M172,308 L192,288 H372 V328 H192 Z" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="280" y="314" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">project = app</text>
+  <circle cx="194" cy="308" r="4" fill="#3a6b8a" />
+  <rect x="40" y="354" width="132" height="56" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="1.8" />
+  <text x="106" y="388" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">database</text>
+  <text x="192" y="388" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#bf7034">no tag</text>
+  <path d="M386,258 L418,258" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f34g-arrow-26221c)" />
+  <rect x="424" y="176" width="220" height="164" rx="8" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <text x="534" y="212" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">Billing console</text>
+  <rect x="478" y="236" width="112" height="40" rx="20" fill="#fdfcfa" stroke="#9c3b27" stroke-width="2" />
+  <circle cx="570" cy="256" r="14" fill="#9c3b27" />
+  <text x="498" y="263" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">on</text>
+  <text x="534" y="314" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">key: project</text>
+  <path d="M656,258 L690,258" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f34g-arrow-26221c)" />
+  <text x="712" y="160" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#3a6b8a">kids</text>
+  <rect x="701" y="170" width="120" height="34" rx="3" fill="#cfdde6" stroke="#3a6b8a" stroke-width="2" />
+  <text x="712" y="250" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#3a6b8a">app</text>
+  <rect x="701" y="260" width="200" height="34" rx="3" fill="#cfdde6" stroke="#3a6b8a" stroke-width="2" />
+  <text x="712" y="340" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#bf7034">no tag</text>
+  <rect x="701" y="350" width="84" height="34" rx="3" fill="#efdcc6" stroke="#bf7034" stroke-width="2" />
+  <path d="M700,140 L700,392" fill="none" stroke="#26221c" stroke-width="2" />
+  <text x="704" y="430" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">Cost Explorer</text>
+</svg>
