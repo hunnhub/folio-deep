@@ -1,0 +1,70 @@
+<svg viewBox="0 0 960 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="What you would say out loud, and where to take it. To read: what does this setting do, AWS documentation; explain this whole subject to me, AWS whitepapers; how is a project like ours done, AWS Prescriptive Guidance; surely everybody gets this error, AWS Knowledge Center. To ask: has anybody else tried this, AWS re:Post; ours is broken, please look at it, AWS Support Center; is this a good design, AWS solutions architects. To hire: please build it with us, AWS Professional Services or an AWS Partner. To report: a server on AWS is attacking us, AWS Trust and Safety team.">
+  <defs>
+    <marker id="f35w-arrow-26221c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="640" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="608" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">SAY IT OUT LOUD FIRST</text>
+
+  <!-- READ -->
+  <text x="40" y="112" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">READ</text>
+  <rect x="140" y="84" width="384" height="42" rx="8" fill="#fdfcfa" stroke="#d8d0c0" stroke-width="1.5" />
+  <text x="160" y="111.0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">“What does this setting do?”</text>
+  <rect x="596" y="84" width="328" height="42" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="616" y="111" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">AWS documentation</text>
+  <path d="M524,105.0 L590,105.0" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f35w-arrow-26221c)" />
+  <rect x="140" y="133" width="384" height="42" rx="8" fill="#fdfcfa" stroke="#d8d0c0" stroke-width="1.5" />
+  <text x="160" y="160.0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">“Explain this whole subject to me.”</text>
+  <rect x="596" y="133" width="328" height="42" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="616" y="160" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">AWS whitepapers</text>
+  <path d="M524,154.0 L590,154.0" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f35w-arrow-26221c)" />
+  <rect x="140" y="182" width="384" height="42" rx="8" fill="#fdfcfa" stroke="#d8d0c0" stroke-width="1.5" />
+  <text x="160" y="209.0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">“How is a project like ours done?”</text>
+  <rect x="596" y="182" width="328" height="42" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="616" y="209" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">AWS Prescriptive Guidance</text>
+  <path d="M524,203.0 L590,203.0" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f35w-arrow-26221c)" />
+  <rect x="140" y="231" width="384" height="42" rx="8" fill="#fdfcfa" stroke="#d8d0c0" stroke-width="1.5" />
+  <text x="160" y="258.0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">“Everybody must get this error.”</text>
+  <rect x="596" y="231" width="328" height="42" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="616" y="258" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">AWS Knowledge Center</text>
+  <path d="M524,252.0 L590,252.0" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f35w-arrow-26221c)" />
+
+  <!-- ASK -->
+  <text x="40" y="321" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#2f7e63">ASK</text>
+  <rect x="140" y="293" width="384" height="42" rx="8" fill="#fdfcfa" stroke="#d8d0c0" stroke-width="1.5" />
+  <text x="160" y="320.0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">“Has anybody else tried this?”</text>
+  <rect x="596" y="293" width="328" height="42" rx="8" fill="#e3efe9" stroke="#2f7e63" stroke-width="2" />
+  <text x="616" y="320" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#2f7e63">AWS re:Post</text>
+  <path d="M524,314.0 L590,314.0" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f35w-arrow-26221c)" />
+  <rect x="140" y="342" width="384" height="42" rx="8" fill="#fdfcfa" stroke="#d8d0c0" stroke-width="1.5" />
+  <text x="160" y="369.0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">“Ours is broken. Please look at it.”</text>
+  <rect x="596" y="342" width="328" height="42" rx="8" fill="#e3efe9" stroke="#2f7e63" stroke-width="2" />
+  <text x="616" y="369" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#2f7e63">AWS Support Center</text>
+  <path d="M524,363.0 L590,363.0" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f35w-arrow-26221c)" />
+  <rect x="140" y="391" width="384" height="42" rx="8" fill="#fdfcfa" stroke="#d8d0c0" stroke-width="1.5" />
+  <text x="160" y="418.0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">“Is this a good design?”</text>
+  <rect x="596" y="391" width="328" height="42" rx="8" fill="#e3efe9" stroke="#2f7e63" stroke-width="2" />
+  <text x="616" y="418" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#2f7e63">AWS solutions architects</text>
+  <path d="M524,412.0 L590,412.0" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f35w-arrow-26221c)" />
+
+  <!-- HIRE -->
+  <text x="40" y="481" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#bf7034">HIRE</text>
+  <rect x="140" y="453" width="384" height="91" rx="8" fill="#fdfcfa" stroke="#d8d0c0" stroke-width="1.5" />
+  <text x="160" y="504.5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">“Please build it with us.”</text>
+  <rect x="596" y="453" width="328" height="42" rx="8" fill="#f6ebdd" stroke="#bf7034" stroke-width="2" />
+  <text x="616" y="480" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#bf7034">AWS Professional Services</text>
+  <path d="M524,498.5 L590,474.0" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f35w-arrow-26221c)" />
+  <rect x="596" y="502" width="328" height="42" rx="8" fill="#f6ebdd" stroke="#bf7034" stroke-width="2" />
+  <text x="616" y="529" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#bf7034">an AWS Partner</text>
+  <path d="M524,498.5 L590,523.0" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f35w-arrow-26221c)" />
+
+  <!-- REPORT -->
+  <text x="40" y="592" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">REPORT</text>
+  <rect x="140" y="564" width="384" height="42" rx="8" fill="#fdfcfa" stroke="#d8d0c0" stroke-width="1.5" />
+  <text x="160" y="591.0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">“A server on AWS is attacking us.”</text>
+  <rect x="596" y="564" width="328" height="42" rx="8" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <text x="616" y="591" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">AWS Trust and Safety team</text>
+  <path d="M524,585.0 L590,585.0" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f35w-arrow-26221c)" />
+</svg>
