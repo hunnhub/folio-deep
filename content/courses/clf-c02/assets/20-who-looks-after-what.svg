@@ -1,0 +1,68 @@
+<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four ways to run code, compared by who looks after each layer. On Amazon EC2 you look after the code, the runtime, the operating system and the servers. With containers on EC2 you still look after the servers. With containers on AWS Fargate, AWS looks after the operating system and the servers and you look after the container. With AWS Lambda you look after only your code.">
+  <defs>
+    <marker id="f20w-arrow-7c7468" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7c7468" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="540" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="508" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">WHO LOOKS AFTER WHAT</text>
+  <rect x="560" y="40" width="20" height="20" rx="3" fill="#f3e3dd" stroke="#9c3b27" stroke-width="1.5" />
+  <text x="590" y="57" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">you</text>
+  <rect x="690" y="40" width="20" height="20" rx="3" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" />
+  <text x="720" y="57" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#3a6b8a">AWS</text>
+  <text x="280" y="112" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#26221c">EC2</text>
+  <rect x="196" y="158" width="168" height="50" rx="6" fill="#f3e3dd" stroke="#9c3b27" stroke-width="1.5" />
+  <text x="280" y="189" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">you</text>
+  <rect x="196" y="220" width="168" height="50" rx="6" fill="#f3e3dd" stroke="#9c3b27" stroke-width="1.5" />
+  <text x="280" y="251" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">you</text>
+  <rect x="196" y="282" width="168" height="50" rx="6" fill="#f3e3dd" stroke="#9c3b27" stroke-width="1.5" />
+  <text x="280" y="313" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">you</text>
+  <rect x="196" y="344" width="168" height="50" rx="6" fill="#f3e3dd" stroke="#9c3b27" stroke-width="1.5" />
+  <text x="280" y="375" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">you</text>
+  <rect x="196" y="406" width="168" height="50" rx="6" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" />
+  <text x="280" y="437" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">AWS</text>
+  <text x="464" y="112" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#26221c">Containers</text>
+  <text x="464" y="138" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#7c7468">on EC2</text>
+  <rect x="380" y="158" width="168" height="50" rx="6" fill="#f3e3dd" stroke="#9c3b27" stroke-width="1.5" />
+  <text x="464" y="189" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">you</text>
+  <rect x="380" y="220" width="168" height="50" rx="6" fill="#f3e3dd" stroke="#9c3b27" stroke-width="1.5" />
+  <text x="464" y="251" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">you</text>
+  <rect x="380" y="282" width="168" height="50" rx="6" fill="#f3e3dd" stroke="#9c3b27" stroke-width="1.5" />
+  <text x="464" y="313" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">you</text>
+  <rect x="380" y="344" width="168" height="50" rx="6" fill="#f3e3dd" stroke="#9c3b27" stroke-width="1.5" />
+  <text x="464" y="375" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">you</text>
+  <rect x="380" y="406" width="168" height="50" rx="6" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" />
+  <text x="464" y="437" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">AWS</text>
+  <text x="648" y="112" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#26221c">Containers</text>
+  <text x="648" y="138" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#7c7468">on Fargate</text>
+  <rect x="564" y="158" width="168" height="50" rx="6" fill="#f3e3dd" stroke="#9c3b27" stroke-width="1.5" />
+  <text x="648" y="189" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">you</text>
+  <rect x="564" y="220" width="168" height="50" rx="6" fill="#f3e3dd" stroke="#9c3b27" stroke-width="1.5" />
+  <text x="648" y="251" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">you</text>
+  <rect x="564" y="282" width="168" height="50" rx="6" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" />
+  <text x="648" y="313" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">AWS</text>
+  <rect x="564" y="344" width="168" height="50" rx="6" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" />
+  <text x="648" y="375" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">AWS</text>
+  <rect x="564" y="406" width="168" height="50" rx="6" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" />
+  <text x="648" y="437" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">AWS</text>
+  <text x="832" y="112" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#26221c">Lambda</text>
+  <rect x="748" y="158" width="168" height="50" rx="6" fill="#f3e3dd" stroke="#9c3b27" stroke-width="1.5" />
+  <text x="832" y="189" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">you</text>
+  <rect x="748" y="220" width="168" height="50" rx="6" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" />
+  <text x="832" y="251" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">AWS</text>
+  <rect x="748" y="282" width="168" height="50" rx="6" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" />
+  <text x="832" y="313" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">AWS</text>
+  <rect x="748" y="344" width="168" height="50" rx="6" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" />
+  <text x="832" y="375" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">AWS</text>
+  <rect x="748" y="406" width="168" height="50" rx="6" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" />
+  <text x="832" y="437" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">AWS</text>
+  <text x="40" y="189" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">your code</text>
+  <text x="40" y="251" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">runtime</text>
+  <text x="40" y="313" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">OS patches</text>
+  <text x="40" y="375" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">servers</text>
+  <text x="40" y="437" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">hardware</text>
+  <path d="M196,490 L914,490" fill="none" stroke="#7c7468" stroke-width="2" marker-end="url(#f20w-arrow-7c7468)" />
+  <text x="196" y="515" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">more control</text>
+  <text x="914" y="515" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="end" fill="#7c7468">less to look after</text>
+</svg>
