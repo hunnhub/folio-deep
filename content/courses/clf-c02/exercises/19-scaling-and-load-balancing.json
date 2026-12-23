@@ -1,0 +1,406 @@
+{
+  "title": "Practice set: Auto Scaling and load balancers",
+  "description": "Twelve exam-style questions on Auto Scaling groups, scaling policies and the three kinds of load balancer, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statement 3.3 (auto scaling provides elasticity; the purposes of load balancers)",
+    "Amazon EC2 Auto Scaling User Guide, What is Amazon EC2 Auto Scaling?, Auto Scaling groups, and Choose your scaling method",
+    "Amazon EC2 Auto Scaling User Guide, target tracking, scheduled and predictive scaling policies",
+    "Amazon EC2 Auto Scaling FAQs and pricing (no additional fees; EC2 Auto Scaling compared with AWS Auto Scaling)",
+    "Elastic Load Balancing User Guide, What is Elastic Load Balancing? and How Elastic Load Balancing works",
+    "User Guides for Application Load Balancers, Network Load Balancers and Gateway Load Balancers, introductions"
+  ],
+  "questions": [
+    {
+      "id": "q01-single-instance-self-heal",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "One server that must come back",
+      "prompt": "A company runs a small internal tool on one Amazon EC2 instance. The tool never needs more than one instance, but when the instance fails, someone has to notice and start a new one by hand. How can the company make the replacement automatic?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Attach a larger Amazon EBS volume to the instance",
+          "feedback": "A bigger disk stores more data. It does not notice a failed instance or start another one."
+        },
+        {
+          "id": "b",
+          "text": "Create an AMI of the instance once a month",
+          "feedback": "An AMI makes a rebuild quicker, but a person still has to notice the failure and launch it."
+        },
+        {
+          "id": "c",
+          "text": "Put the instance in an Auto Scaling group with minimum, maximum and desired capacity all set to 1",
+          "feedback": "Correct. The group works to keep one healthy instance running, so it terminates a failed one and launches a replacement without anyone acting."
+        },
+        {
+          "id": "d",
+          "text": "Change the instance to a compute optimized instance type",
+          "feedback": "A different instance type can fail in the same way, and nobody would be there to replace it."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "An Auto Scaling group keeps its desired number of healthy instances even if it never scales. That makes a group of one a self-healing server."
+    },
+    {
+      "id": "q02-cap-the-bill",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "A limit on growth",
+      "prompt": "A startup uses an EC2 Auto Scaling group. The finance lead is worried that a sudden flood of traffic could launch hundreds of instances and cause a very large bill. Which setting of the group limits this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The maximum size",
+          "feedback": "Correct. The group never runs more instances than its maximum, whatever the scaling policies ask for."
+        },
+        {
+          "id": "b",
+          "text": "The minimum size",
+          "feedback": "The minimum is the lower limit. It protects availability, not the budget."
+        },
+        {
+          "id": "c",
+          "text": "The desired capacity",
+          "feedback": "The desired capacity is the number the group aims for right now, and scaling policies raise it as load grows. It is not a limit."
+        },
+        {
+          "id": "d",
+          "text": "The launch template",
+          "feedback": "The template describes each instance, such as its AMI and instance type. It does not say how many there may be."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Minimum is the floor, maximum is the ceiling, and desired capacity moves between them."
+    },
+    {
+      "id": "q03-keep-cpu-steady",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "Hold a metric steady",
+      "prompt": "Traffic to a news website rises and falls without a pattern. The company wants its Auto Scaling group to keep average CPU utilization close to 50% at all times, with as little configuration as possible. Which scaling method fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Scheduled scaling",
+          "feedback": "A schedule needs known times. The scenario says there is no pattern."
+        },
+        {
+          "id": "b",
+          "text": "Manual scaling",
+          "feedback": "Someone would have to watch the CPU and change the capacity all day."
+        },
+        {
+          "id": "c",
+          "text": "Predictive scaling",
+          "feedback": "A forecast needs a pattern that repeats, and this traffic has none."
+        },
+        {
+          "id": "d",
+          "text": "Target tracking scaling",
+          "feedback": "Correct. You give the metric and the value to hold, and the group adds or removes instances to stay near it, like a thermostat."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "A metric to hold at a value is target tracking. It is the usual choice for demand that cannot be predicted."
+    },
+    {
+      "id": "q04-daily-pattern-slow-start",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "Ahead of the morning rush",
+      "prompt": "An online school has the same traffic curve every weekday, although the exact times shift slowly through the year. Its application takes 15 minutes to start on a new instance. The company wants capacity added ahead of the rise without maintaining a timetable itself. Which scaling method should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Target tracking scaling only",
+          "feedback": "It reacts once the load has risen, and each new instance would then need another 15 minutes."
+        },
+        {
+          "id": "b",
+          "text": "Predictive scaling",
+          "feedback": "Correct. It learns daily and weekly patterns from past traffic and launches instances ahead of the forecast, which suits applications that start slowly."
+        },
+        {
+          "id": "c",
+          "text": "Scheduled scaling",
+          "feedback": "It could add capacity early, but someone would have to keep adjusting the times as they shift, which the company wants to avoid."
+        },
+        {
+          "id": "d",
+          "text": "Manual scaling",
+          "feedback": "A person would have to change the capacity every morning."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "A repeating pattern plus slow starts points to predictive scaling. Fixed, known times point to scheduled scaling."
+    },
+    {
+      "id": "q05-sick-target",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "A server stops answering",
+      "prompt": "One of six Amazon EC2 instances behind an Application Load Balancer stops responding to health checks. What does the load balancer do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It restarts the instance",
+          "feedback": "A load balancer has no control over the instance itself. It only decides where requests go."
+        },
+        {
+          "id": "b",
+          "text": "It launches a new instance to replace it",
+          "feedback": "Launching replacements is the job of an Auto Scaling group, not of a load balancer."
+        },
+        {
+          "id": "c",
+          "text": "It sends requests only to the five healthy instances until the sixth recovers",
+          "feedback": "Correct. The load balancer routes traffic to healthy targets only, and starts using a target again once it passes its health checks."
+        },
+        {
+          "id": "d",
+          "text": "It stops accepting requests until all six instances are healthy",
+          "feedback": "That would turn one failure into a full outage, the opposite of what a load balancer is for."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "A load balancer routes around a failed target. Auto Scaling replaces it."
+    },
+    {
+      "id": "q06-udp-game-static-ip",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "UDP and a fixed address",
+      "prompt": "A gaming company needs a load balancer for millions of UDP packets per second with very low latency. Its partners allow traffic only to fixed IP addresses. Which load balancer should the company choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Network Load Balancer",
+          "feedback": "Correct. It handles TCP and UDP at very high rates with low latency and provides a static IP address in each Availability Zone."
+        },
+        {
+          "id": "b",
+          "text": "Application Load Balancer",
+          "feedback": "It works with HTTP, HTTPS and gRPC requests. It does not balance UDP traffic for a game."
+        },
+        {
+          "id": "c",
+          "text": "Gateway Load Balancer",
+          "feedback": "It sends traffic through virtual appliances such as firewalls. It is not meant for spreading game traffic across game servers."
+        },
+        {
+          "id": "d",
+          "text": "Classic Load Balancer",
+          "feedback": "This is the previous generation, and it does not support UDP."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "UDP, extreme performance or a static IP address: Network Load Balancer."
+    },
+    {
+      "id": "q07-inspect-with-vendor-appliances",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "Every packet through the firewall",
+      "prompt": "A bank must pass all traffic entering its network through a group of firewall appliances from a third-party vendor, and the group has to scale with traffic. Which service is designed for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Application Load Balancer",
+          "feedback": "It reads web requests and routes them to application servers. It does not put appliances in the path of all network traffic."
+        },
+        {
+          "id": "b",
+          "text": "Gateway Load Balancer",
+          "feedback": "Correct. It is made to deploy, scale and manage third-party virtual appliances such as firewalls and intrusion detection systems, and it passes them every IP packet."
+        },
+        {
+          "id": "c",
+          "text": "AWS WAF",
+          "feedback": "WAF filters web requests with rules you set in AWS. It does not run or scale another vendor's appliances."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EC2 Auto Scaling alone",
+          "feedback": "It could add appliance instances, but it would not direct any traffic through them."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Third-party firewalls or other virtual appliances that see all traffic: Gateway Load Balancer."
+    },
+    {
+      "id": "q08-host-name-routing",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "Two sites, one load balancer",
+      "prompt": "A company hosts blog.example.com and shop.example.com on two separate groups of Amazon EC2 instances. It wants one load balancer that sends each HTTPS request to the right group by its host name. Which should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gateway Load Balancer",
+          "feedback": "It hands network packets to security appliances and does not look at the host name in a web request."
+        },
+        {
+          "id": "b",
+          "text": "Network Load Balancer",
+          "feedback": "It decides by address and port. Both sites use the same port, so it has no host name rule to separate them."
+        },
+        {
+          "id": "c",
+          "text": "AWS Auto Scaling",
+          "feedback": "It sets how many resources run. It does not route requests."
+        },
+        {
+          "id": "d",
+          "text": "Application Load Balancer",
+          "feedback": "Correct. Its rules can route HTTP and HTTPS requests by their content, including the host name and the path."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Routing on the content of a web request, such as host name or path, needs the Application Load Balancer."
+    },
+    {
+      "id": "q09-several-services-one-plan",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "Scaling more than servers",
+      "prompt": "An application uses Amazon EC2 Auto Scaling groups, Amazon DynamoDB tables and Amazon ECS tasks. The company wants to set up scaling for all of them from one place. Which AWS service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Auto Scaling",
+          "feedback": "Correct. It manages scaling for several kinds of resources together, including EC2 Auto Scaling groups, DynamoDB capacity and ECS tasks."
+        },
+        {
+          "id": "b",
+          "text": "Elastic Load Balancing",
+          "feedback": "It shares incoming traffic among targets. It does not set the capacity of tables or tasks."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EC2 Auto Scaling",
+          "feedback": "This one manages EC2 instances only, so tables and tasks would need separate settings."
+        },
+        {
+          "id": "d",
+          "text": "Amazon CloudWatch",
+          "feedback": "CloudWatch supplies the metrics that scaling uses, but it does not manage scaling plans for these services."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "EC2 Auto Scaling is for EC2 instances. AWS Auto Scaling covers several services from one place."
+    },
+    {
+      "id": "q10-what-does-it-cost",
+      "type": "single-choice",
+      "skill": "Task 3.3",
+      "title": "The price of the feature",
+      "prompt": "A manager asks what Amazon EC2 Auto Scaling will add to the monthly AWS bill. Which answer is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A fixed monthly fee for each Auto Scaling group",
+          "feedback": "There is no fee for a group, however many you create."
+        },
+        {
+          "id": "b",
+          "text": "A fee each time an instance is launched or terminated",
+          "feedback": "Scaling actions themselves are not charged."
+        },
+        {
+          "id": "c",
+          "text": "A percentage of the cost of the instances it manages",
+          "feedback": "AWS does not add a percentage. The instances cost what they would cost without the group."
+        },
+        {
+          "id": "d",
+          "text": "No additional fee, only the cost of the resources used, such as the instances and CloudWatch",
+          "feedback": "Correct. EC2 Auto Scaling has no fees of its own; you pay for the EC2 instances and the monitoring it uses."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "EC2 Auto Scaling is free to use. You pay for what it runs."
+    },
+    {
+      "id": "q11-load-balancer-purposes",
+      "type": "multi-choice",
+      "skill": "Task 3.3",
+      "title": "What the front door does",
+      "prompt": "Which of the following are purposes of Elastic Load Balancing? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Changing instances to a larger instance type when they are busy",
+          "feedback": "No load balancer does this, and neither does Auto Scaling. Changing the type is vertical scaling."
+        },
+        {
+          "id": "b",
+          "text": "Distributing incoming traffic across targets in several Availability Zones",
+          "feedback": "Correct. Spreading requests over several targets and zones is its main purpose."
+        },
+        {
+          "id": "c",
+          "text": "Storing copies of web pages close to users around the world",
+          "feedback": "That is a content delivery network, Amazon CloudFront."
+        },
+        {
+          "id": "d",
+          "text": "Giving clients a single point of contact while servers behind it come and go",
+          "feedback": "Correct. Clients use the load balancer's address and never need to know which servers exist."
+        },
+        {
+          "id": "e",
+          "text": "Recording every API call made in the account",
+          "feedback": "That is AWS CloudTrail."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "A load balancer is one address in front of many targets: it spreads the traffic and hides the changes behind it."
+    },
+    {
+      "id": "q12-scaling-benefits",
+      "type": "multi-choice",
+      "skill": "Task 3.3",
+      "title": "What the group brings",
+      "prompt": "A company moves a web application from a fixed set of ten Amazon EC2 instances to an Auto Scaling group across three Availability Zones. Which benefits should it expect? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Failed instances are replaced automatically.",
+          "feedback": "Correct. The group checks the health of its instances and launches replacements to keep its desired capacity."
+        },
+        {
+          "id": "b",
+          "text": "The operating systems of the instances are patched by AWS.",
+          "feedback": "On EC2 the customer still patches the guest operating system, with or without a group."
+        },
+        {
+          "id": "c",
+          "text": "Single instances grow larger when demand rises.",
+          "feedback": "The group changes the number of instances, not their size."
+        },
+        {
+          "id": "d",
+          "text": "Users are guaranteed never to notice a delay.",
+          "feedback": "Scaling that reacts to load takes some minutes. AWS makes no such promise."
+        },
+        {
+          "id": "e",
+          "text": "Fewer instances run, and are paid for, when demand is low.",
+          "feedback": "Correct. The group scales in during quiet hours, so the company stops paying for capacity it does not need."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "e"
+      ],
+      "explanation": "Auto Scaling brings elasticity (capacity follows demand, so cost does too) and self-healing (failed instances are replaced)."
+    }
+  ]
+}
