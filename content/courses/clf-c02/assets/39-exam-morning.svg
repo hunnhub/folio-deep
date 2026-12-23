@@ -1,0 +1,45 @@
+<svg viewBox="0 0 960 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The exam morning in two rows, for an exam at 7:45. At a test center: breakfast from 5:45, a last look at your notes from 6:15, on the way from 6:45, arrive and sign in between 7:15 and 7:30, exam from 7:45 to 9:15. Online at home: breakfast from 5:45, last look from 6:15, clear the desk and test the computer from 6:45, check in from 7:15, exam from 7:45 to 9:15. Online, it is too late to start after 8:00.">
+  <rect x="0" y="0" width="960" height="520" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="488" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">AN EXAM AT 7:45</text>
+  <text x="56" y="112" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">5:45</text>
+  <path d="M56,122 L56,136" fill="none" stroke="#26221c" stroke-width="2" />
+  <text x="176" y="112" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">6:15</text>
+  <path d="M176,122 L176,136" fill="none" stroke="#26221c" stroke-width="2" />
+  <text x="296" y="112" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">6:45</text>
+  <path d="M296,122 L296,136" fill="none" stroke="#26221c" stroke-width="2" />
+  <text x="432" y="112" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">7:15</text>
+  <path d="M432,122 L432,136" fill="none" stroke="#26221c" stroke-width="2" />
+  <text x="568" y="112" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">7:45</text>
+  <path d="M568,122 L568,430" fill="none" stroke="#9c3b27" stroke-width="2" />
+  <text x="904" y="112" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="end" fill="#26221c">9:15</text>
+  <path d="M904,122 L904,136" fill="none" stroke="#26221c" stroke-width="2" />
+  <text x="56" y="168" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">at a test center</text>
+  <rect x="59" y="180" width="114" height="76" rx="6" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="116.0" y="225" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">breakfast</text>
+  <rect x="179" y="180" width="114" height="76" rx="6" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="236.0" y="225" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">last look</text>
+  <rect x="299" y="180" width="130" height="76" rx="6" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="364.0" y="225" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">on the way</text>
+  <rect x="435" y="180" width="130" height="76" rx="6" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="500.0" y="214" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">arrive and</text>
+  <text x="500.0" y="238" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">sign in</text>
+  <rect x="571" y="180" width="330" height="76" rx="6" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <text x="736.0" y="225" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">exam, 90 minutes</text>
+  <text x="56" y="304" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">online, at home</text>
+  <rect x="59" y="316" width="114" height="76" rx="6" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="116.0" y="361" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">breakfast</text>
+  <rect x="179" y="316" width="114" height="76" rx="6" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="236.0" y="361" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">last look</text>
+  <rect x="299" y="316" width="130" height="76" rx="6" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="364.0" y="350" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">clear desk,</text>
+  <text x="364.0" y="374" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">test system</text>
+  <rect x="435" y="316" width="130" height="76" rx="6" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="500.0" y="350" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">check in</text>
+  <text x="500.0" y="374" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">online</text>
+  <rect x="571" y="316" width="330" height="76" rx="6" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <text x="736.0" y="361" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">exam, 90 minutes</text>
+  <path d="M624.0,398 L624.0,424" fill="none" stroke="#9c3b27" stroke-width="2" />
+  <text x="624.0" y="450" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#9c3b27">too late to start after 8:00</text>
+  <text x="56" y="486" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">Everything up to 7:15 is an example. The times from 7:15 on come from AWS.</text>
+</svg>
