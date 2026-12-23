@@ -1,0 +1,51 @@
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An S3 bucket named wedding-photos in one AWS Region. It holds objects. One object is opened up to show its three parts: the key 2026/miller/0412.jpg, which is its full name, the data, which is the picture itself, and the metadata, such as its type and date. Below, S3 keeps the object in at least three Availability Zones.">
+  <defs>
+    <marker id="f21b-arrow-9c3b27" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9c3b27" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="560" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="528" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">WHAT IS IN A BUCKET</text>
+
+  <!-- Region and bucket -->
+  <rect x="40" y="84" width="880" height="436" rx="12" fill="none" stroke="#b9b1a2" stroke-width="1.5" stroke-dasharray="8 6" />
+  <text x="60" y="112" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">one AWS Region</text>
+  <rect x="64" y="130" width="300" height="216" rx="10" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2.5" />
+  <text x="84" y="162" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">bucket</text>
+  <text x="84" y="188" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#3a6b8a">wedding-photos</text>
+  <rect x="84" y="208" width="54" height="50" rx="5" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" />
+  <rect x="150" y="208" width="54" height="50" rx="5" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" />
+  <rect x="216" y="208" width="54" height="50" rx="5" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" />
+  <rect x="282" y="208" width="54" height="50" rx="5" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" />
+  <rect x="84" y="270" width="54" height="50" rx="5" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" />
+  <rect x="150" y="270" width="54" height="50" rx="5" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" />
+  <rect x="216" y="270" width="54" height="50" rx="5" fill="#e6eef3" stroke="#3a6b8a" stroke-width="1.5" />
+  <rect x="282" y="270" width="54" height="50" rx="5" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+
+  <!-- One object opened -->
+  <rect x="440" y="130" width="456" height="216" rx="10" fill="#fdfcfa" stroke="#9c3b27" stroke-width="2.5" />
+  <text x="460" y="162" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">one object</text>
+  <rect x="460" y="178" width="416" height="44" rx="6" fill="#f7f5ef" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="476" y="206" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">key</text>
+  <text x="596" y="206" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">2026/miller/0412.jpg</text>
+  <rect x="460" y="232" width="416" height="44" rx="6" fill="#f7f5ef" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="476" y="260" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">data</text>
+  <text x="596" y="260" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">the picture itself</text>
+  <rect x="460" y="286" width="416" height="44" rx="6" fill="#f7f5ef" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="476" y="314" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">metadata</text>
+  <text x="596" y="314" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#26221c">type, date, ...</text>
+  <path d="M336,295 C390,295 390,238 434,238" fill="none" stroke="#9c3b27" stroke-width="2" marker-end="url(#f21b-arrow-9c3b27)" />
+
+  <!-- Zones -->
+  <text x="64" y="392" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">kept in at least three Availability Zones</text>
+  <rect x="64" y="408" width="264" height="84" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="1.5" />
+  <text x="82" y="456" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">Zone A</text>
+  <rect x="254" y="426" width="54" height="48" rx="5" fill="#f3e3dd" stroke="#9c3b27" stroke-width="1.5" />
+  <rect x="348" y="408" width="264" height="84" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="1.5" />
+  <text x="366" y="456" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">Zone B</text>
+  <rect x="538" y="426" width="54" height="48" rx="5" fill="#f3e3dd" stroke="#9c3b27" stroke-width="1.5" />
+  <rect x="632" y="408" width="264" height="84" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="1.5" />
+  <text x="650" y="456" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#7c7468">Zone C</text>
+  <rect x="822" y="426" width="54" height="48" rx="5" fill="#f3e3dd" stroke="#9c3b27" stroke-width="1.5" />
+</svg>
