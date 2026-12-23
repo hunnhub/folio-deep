@@ -74,6 +74,11 @@ export type Course = {
   cover?: string;
   lessons: LessonMeta[];
   sections: CourseSection[];
+  /**
+   * Sections meta.json names that have no lessons yet, in meta.json order:
+   * the parts of a guide that are planned but not written.
+   */
+  plannedSections: string[];
   lessonCount: number;
   totalReadingTime: number;
 };
@@ -299,6 +304,10 @@ function buildCourseUncached(slug: string): Course {
     name,
     lessons: grouped.get(name) ?? [],
   }));
+  const plannedSections = meta.sectionsOrder.filter(
+    (name, index, names) =>
+      !grouped.has(name) && names.indexOf(name) === index
+  );
 
   return {
     slug,
@@ -308,6 +317,7 @@ function buildCourseUncached(slug: string): Course {
     cover: meta.cover,
     lessons,
     sections,
+    plannedSections,
     lessonCount: lessons.length,
     totalReadingTime: lessons.reduce((sum, l) => sum + l.readingTime, 0),
   };
