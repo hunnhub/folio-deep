@@ -1,0 +1,65 @@
+<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two ways to add a second database in Amazon RDS. On the left, Multi-AZ: the application uses the primary database in zone A, every change is copied at once to a standby in zone B, and if the primary fails, RDS switches to the standby automatically. On the right, a read replica: writes go to the primary, changes are copied shortly afterwards to a replica, and reports and other reads use the replica.">
+  <defs>
+    <marker id="f23m-arrow-26221c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+    <marker id="f23m-arrow-2f7e63" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f7e63" />
+    </marker>
+    <marker id="f23m-arrow-9c3b27" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9c3b27" />
+    </marker>
+    <marker id="f23m-arrow-bf7034" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#bf7034" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="540" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="508" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <path d="M480,44 L480,496" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="48" y="66" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="24" letter-spacing="2" fill="#26221c">MULTI-AZ</text>
+  <text x="48" y="94" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">in case of a failure</text>
+  <text x="512" y="66" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="24" letter-spacing="2" fill="#26221c">READ REPLICA</text>
+  <text x="512" y="94" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">when too many people read</text>
+
+  <!-- Multi-AZ -->
+  <rect x="48" y="124" width="150" height="50" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="123" y="155" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">app</text>
+  <rect x="42" y="232" width="166" height="168" rx="8" fill="none" stroke="#b9b1a2" stroke-width="1.5" stroke-dasharray="6 4" />
+  <rect x="286" y="232" width="166" height="168" rx="8" fill="none" stroke="#b9b1a2" stroke-width="1.5" stroke-dasharray="6 4" />
+  <text x="125" y="424" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#7c7468">Zone A</text>
+  <text x="369" y="424" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#7c7468">Zone B</text>
+  <path d="M50,276 v78 a75,14 0 0 0 150,0 v-78" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <ellipse cx="125" cy="276" rx="75" ry="14" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="125" y="318" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">primary</text>
+  <text x="125" y="344" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">in use</text>
+  <path d="M294,276 v78 a75,14 0 0 0 150,0 v-78" fill="#f7efe2" stroke="#bf7034" stroke-width="2" />
+  <ellipse cx="369" cy="276" rx="75" ry="14" fill="#f7efe2" stroke="#bf7034" stroke-width="2" />
+  <text x="369" y="318" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#bf7034">standby</text>
+  <text x="369" y="344" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">waits</text>
+  <path d="M123,174 L123,252" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f23m-arrow-26221c)" />
+  <path d="M202,316 L288,316" fill="none" stroke="#bf7034" stroke-width="2" marker-end="url(#f23m-arrow-bf7034)" />
+  <text x="247" y="302" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#bf7034">at once</text>
+  <path d="M198,149 C300,149 369,180 369,252" fill="none" stroke="#9c3b27" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#f23m-arrow-9c3b27)" />
+  <text x="296" y="150" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">if A fails</text>
+  <text x="48" y="476" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">RDS switches over by itself</text>
+
+  <!-- Read replica -->
+  <rect x="520" y="124" width="150" height="50" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="595" y="155" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">app</text>
+  <rect x="764" y="124" width="150" height="50" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="839" y="155" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">reports</text>
+  <path d="M520,276 v78 a75,14 0 0 0 150,0 v-78" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <ellipse cx="595" cy="276" rx="75" ry="14" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <text x="595" y="318" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#3a6b8a">primary</text>
+  <text x="595" y="344" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">writes</text>
+  <path d="M764,276 v78 a75,14 0 0 0 150,0 v-78" fill="#e3efe9" stroke="#2f7e63" stroke-width="2" />
+  <ellipse cx="839" cy="276" rx="75" ry="14" fill="#e3efe9" stroke="#2f7e63" stroke-width="2" />
+  <text x="839" y="318" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#2f7e63">replica</text>
+  <text x="839" y="344" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">reads only</text>
+  <path d="M595,174 L595,252" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f23m-arrow-26221c)" />
+  <path d="M839,174 L839,252" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f23m-arrow-26221c)" />
+  <path d="M672,316 L758,316" fill="none" stroke="#2f7e63" stroke-width="2" marker-end="url(#f23m-arrow-2f7e63)" />
+  <text x="716" y="302" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#2f7e63">shortly</text>
+  <text x="716" y="344" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#2f7e63">after</text>
+  <text x="512" y="476" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">The primary has less to do</text>
+</svg>
