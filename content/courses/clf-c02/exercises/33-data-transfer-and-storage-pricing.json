@@ -1,0 +1,411 @@
+{
+  "title": "Practice set: data transfer and storage pricing",
+  "description": "Twelve exam-style questions on free and charged data transfers and on what Amazon S3, Amazon EBS and Amazon EFS bill for, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statement 4.1 (incoming and outgoing data transfer costs, pricing options for storage options and tiers)",
+    "Amazon EC2 On-Demand pricing, sections Data Transfer and Data Transfer within the same AWS Region: https://aws.amazon.com/ec2/pricing/on-demand/",
+    "AWS Data Exports user guide, Understanding data transfer charges: https://docs.aws.amazon.com/cur/latest/userguide/cur-data-transfers-charges.html",
+    "AWS Architecture Blog, Overview of Data Transfer Costs for Common Architectures: https://aws.amazon.com/blogs/architecture/overview-of-data-transfer-costs-for-common-architectures/",
+    "Amazon S3 pricing (data transfer exceptions, retrieval fees, minimum storage durations): https://aws.amazon.com/s3/pricing/",
+    "Amazon CloudFront pay-as-you-go pricing (free origin fetches, free first TB): https://aws.amazon.com/cloudfront/pricing/pay-as-you-go/",
+    "Amazon VPC pricing (NAT gateway) and Gateway endpoints: https://aws.amazon.com/vpc/pricing/ and https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html",
+    "Amazon EBS pricing, How Amazon EBS snapshots work, and Preserve data when an instance is terminated: https://aws.amazon.com/ebs/pricing/, https://docs.aws.amazon.com/ebs/latest/userguide/how_snapshots_work.html and https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/preserving-volumes-on-termination.html",
+    "Amazon EFS pricing: https://aws.amazon.com/efs/pricing/",
+    "How AWS Pricing Works, Key principles (compute, storage and outbound data transfer): https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/key-principles.html",
+    "All prices are examples for US East (N. Virginia), read on 22 December 2026"
+  ],
+  "questions": [
+    {
+      "id": "q01-satellite-upload",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "200 TB on the way up",
+      "prompt": "A weather institute plans to send 200 TB of measurements from its own building over the internet to Amazon S3. The finance team wants to know how much AWS will charge for the data transfer itself. What is the correct answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The standard price per gigabyte for data transfer over the internet",
+          "feedback": "That price applies when data leaves AWS for the internet. The institute is sending data in the other direction."
+        },
+        {
+          "id": "b",
+          "text": "Nothing, although the stored data and the requests will be billed",
+          "feedback": "Correct. Data transfer in from the internet is free in any amount. The institute pays for keeping the 200 TB in S3 and for the upload requests."
+        },
+        {
+          "id": "c",
+          "text": "Nothing for the first 100 GB, and then a price per gigabyte",
+          "feedback": "The free 100 GB a month belong to data going out to the internet. Data coming in needs no allowance, because all of it is free."
+        },
+        {
+          "id": "d",
+          "text": "The price for data transfer between AWS Regions",
+          "feedback": "No second Region is involved. The data comes from the institute's own building over the internet."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Data transfer in from the internet is free. Storage and requests are separate items on the bill."
+    },
+    {
+      "id": "q02-monthly-copy-overseas",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "A copy far away",
+      "prompt": "For disaster recovery, a bank copies 10 TB of new files each month from an Amazon S3 bucket in one AWS Region to a bucket in another Region. Both buckets are in the same AWS account. Which data transfer charge should the bank expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A charge for data leaving the source Region",
+          "feedback": "Correct. Transfer between Regions is billed per gigabyte on the sending side. Arriving in the second Region adds no transfer charge."
+        },
+        {
+          "id": "b",
+          "text": "A charge for data entering the destination Region",
+          "feedback": "AWS counts the incoming data but doesn't charge for it. The transfer is paid for where it starts."
+        },
+        {
+          "id": "c",
+          "text": "No charge, because both buckets belong to the same account",
+          "feedback": "The account makes no difference. What counts is that the data crosses from one Region to another."
+        },
+        {
+          "id": "d",
+          "text": "No charge, because the data stays inside AWS",
+          "feedback": "Staying inside AWS is not enough. The copy leaves its Region, and that transfer has a price per gigabyte."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Between Regions, the sending Region charges and the receiving Region does not."
+    },
+    {
+      "id": "q03-repeatable-simulation",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "Two chatty servers",
+      "prompt": "Two Amazon EC2 instances exchange several terabytes during a nightly simulation. If the simulation fails, it is simply run again the next day, so high availability is not needed. Which placement has the LOWEST data transfer cost?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In different Availability Zones of one Region, using private IP addresses",
+          "feedback": "Traffic between instances in two zones is charged in both directions, also over private addresses. With several terabytes a night this adds up."
+        },
+        {
+          "id": "b",
+          "text": "In the same Availability Zone, using public IP addresses",
+          "feedback": "The zone is right and the addresses are not. AWS charges for traffic over public IP addresses in both directions, even within one zone."
+        },
+        {
+          "id": "c",
+          "text": "In the same Availability Zone, using private IP addresses",
+          "feedback": "Correct. This is the one placement of the four in which traffic between the two instances is free."
+        },
+        {
+          "id": "d",
+          "text": "In two different Regions, using private IP addresses",
+          "feedback": "Every gigabyte would leave a Region, which is charged, and the long way would slow the simulation down."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "Traffic between instances is free only inside one Availability Zone and over private IP addresses."
+    },
+    {
+      "id": "q04-tempting-shortcut",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "A tempting shortcut",
+      "prompt": "A hospital runs its appointment system on Amazon EC2 instances in two Availability Zones, because it must keep working if one zone fails. An engineer sees a small charge for data transfer between the zones and suggests ways to avoid it. What should the hospital do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move all instances into one Availability Zone, where the traffic between them is free",
+          "feedback": "The charge would disappear, and so would the protection. If that zone fails, the appointment system fails with it."
+        },
+        {
+          "id": "b",
+          "text": "Move half of the instances to a second Region, because traffic between Regions is free",
+          "feedback": "Traffic between Regions is charged as well, so this would not avoid the cost."
+        },
+        {
+          "id": "c",
+          "text": "Give all instances public IP addresses, so that the traffic between zones is not counted",
+          "feedback": "Traffic over public IP addresses is charged in both directions too, and the instances would be exposed to the internet without need."
+        },
+        {
+          "id": "d",
+          "text": "Keep both Availability Zones and accept the charge",
+          "feedback": "Correct. Surviving the failure of a zone is the requirement, and a small charge for the traffic between the zones is part of its price."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "A cheaper design is only better if it still meets the requirement. High availability needs more than one zone."
+    },
+    {
+      "id": "q05-installer-downloads",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "A popular download",
+      "prompt": "A software company lets customers in North America and Europe download large installers straight from an Amazon S3 bucket in the United States. Data transfer out to the internet has become its biggest cost, and customers in Europe complain about slow downloads. Which change addresses BOTH problems?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the installers to S3 Glacier Instant Retrieval",
+          "feedback": "The storage price would fall, but every download would add a retrieval fee, the charge for data going out would stay, and customers in Europe would wait as long as before."
+        },
+        {
+          "id": "b",
+          "text": "Replicate the bucket to a Region in Europe and send European customers there",
+          "feedback": "Their downloads would become faster, but the company would still pay for data going out in both Regions. It would also pay for copying the files and for storing them twice."
+        },
+        {
+          "id": "c",
+          "text": "Deliver the installers through Amazon CloudFront",
+          "feedback": "Correct. Data from S3 to CloudFront is free, CloudFront sends it out to these customers at a lower price per gigabyte, and copies wait at edge locations close to them."
+        },
+        {
+          "id": "d",
+          "text": "Move the bucket to a Region in Europe",
+          "feedback": "Customers in Europe would be closer to the files, and those in North America would then have the long way. All the data would still go out to the internet at the price of a Region."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "S3 to CloudFront is free, and CloudFront serves copies near the users. That is the usual answer to high costs for data going out."
+    },
+    {
+      "id": "q06-charges-after-goodbye",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "Everything was terminated",
+      "prompt": "At the end of a project, a team terminated all of its Amazon EC2 instances. The next monthly bill has no charge for running instances, but it still lists gp3 volume storage. What is the MOST likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS bills a terminated instance at a reduced rate for one more month.",
+          "feedback": "Charges for an instance end when it is terminated. And this line on the bill is about volumes, not about instances."
+        },
+        {
+          "id": "b",
+          "text": "Some Amazon EBS volumes were not deleted together with their instances.",
+          "feedback": "Correct. A volume can be set to stay when its instance is terminated, which is common for extra data disks. It is billed until somebody deletes it."
+        },
+        {
+          "id": "c",
+          "text": "An Amazon EBS volume is always billed for a full year once it is created.",
+          "feedback": "There is no such minimum. A volume is billed for the time from its creation to its deletion, even if that is a few hours."
+        },
+        {
+          "id": "d",
+          "text": "The instance store volumes of the instances are still being charged.",
+          "feedback": "An instance store is part of the instance price and ends with the instance. It never appears as gp3 storage."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "EBS volumes can outlive their instances. Look for unattached volumes and delete the ones you don't need."
+    },
+    {
+      "id": "q07-nine-month-break",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "Nine months until the next course",
+      "prompt": "A training company stopped 20 Amazon EC2 instances after a course. The next course is in nine months. Each instance has a 500 GB gp3 Amazon EBS volume with 40 GB of data that must be kept. Which action lowers the storage cost the MOST until then?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave everything as it is, because stopped instances cost nothing",
+          "feedback": "Stopping ended only the charge for the instances. Twenty volumes of 500 GB are still billed at their full size."
+        },
+        {
+          "id": "b",
+          "text": "Detach the volumes from the stopped instances",
+          "feedback": "A volume that is attached to nothing is billed exactly like an attached one."
+        },
+        {
+          "id": "c",
+          "text": "Change the stopped instances to a smaller instance type",
+          "feedback": "The instance type sets the price of a running instance. These are stopped and cost nothing, and their volumes stay at 500 GB each."
+        },
+        {
+          "id": "d",
+          "text": "Take a snapshot of each volume, and then delete the volumes",
+          "feedback": "Correct. A snapshot is billed for the data it holds, about 40 GB for each volume, and new volumes can be created from the snapshots before the next course."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "A provisioned volume is billed at full size, used or not. A snapshot keeps the data and is billed only for what it contains."
+    },
+    {
+      "id": "q08-from-disk-to-shared-folder",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "The same files, another bill",
+      "prompt": "A design studio keeps 300 GB of files on a 2 TB gp3 Amazon EBS volume. It moves the files to an Amazon EFS file system in the Standard storage class so that several Linux servers can share them. How does the basis of the storage charge change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "From the 2 TB that were provisioned to the 300 GB that are stored",
+          "feedback": "Correct. EBS charges for the size of the volume, and EFS charges for the files in it. The studio no longer pays for empty space, although each gigabyte has a higher price."
+        },
+        {
+          "id": "b",
+          "text": "From the 300 GB that are stored to the 2 TB that were provisioned",
+          "feedback": "This is the wrong way round. The volume was the part with a fixed size. An EFS file system has none."
+        },
+        {
+          "id": "c",
+          "text": "It does not change, because both services charge for the stored files",
+          "feedback": "EFS does, but the gp3 volume was billed for all of its 2 TB, although 1.7 TB of it was empty."
+        },
+        {
+          "id": "d",
+          "text": "From a price per gigabyte to a price for each connected server",
+          "feedback": "EFS storage is billed by the gigabyte too. The number of servers that open the files has no price of its own."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "EBS: provisioned size. EFS and S3: stored amount."
+    },
+    {
+      "id": "q09-nightly-training-images",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "Cheaper storage, bigger bill",
+      "prompt": "To save money, a team moved 10 TB of images from S3 Standard to S3 Glacier Instant Retrieval. A program on Amazon EC2 in the same Region reads all of the images every night. The total S3 cost went up instead of down. What is the reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S3 Glacier Instant Retrieval has a higher storage price than S3 Standard.",
+          "feedback": "It is the other way round. The storage did become cheaper, and that is why the team chose this class."
+        },
+        {
+          "id": "b",
+          "text": "Amazon S3 charges for data transfer to EC2 instances in the same Region.",
+          "feedback": "This transfer is free for every storage class, so it can't explain the increase."
+        },
+        {
+          "id": "c",
+          "text": "Each gigabyte that is read from this storage class costs a retrieval fee.",
+          "feedback": "Correct. Reading 10 TB every night means paying the fee for about 300 TB a month, far more than the team saves on storage."
+        },
+        {
+          "id": "d",
+          "text": "The images have to be restored and stored a second time before each reading.",
+          "feedback": "That describes the archive classes with a waiting time. Glacier Instant Retrieval returns objects in milliseconds without a restore."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "The colder the class, the more it costs to read. Data that is read every day belongs in S3 Standard."
+    },
+    {
+      "id": "q10-first-rough-estimate",
+      "type": "single-choice",
+      "skill": "Task 4.1",
+      "title": "A rough estimate before lunch",
+      "prompt": "A manager wants a first rough estimate for a new web application on AWS and has time to look at only three things. Which three usually have the greatest effect on an AWS bill?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Compute, inbound data transfer and the number of IAM users",
+          "feedback": "Compute is right. But data coming in from the internet is free, and so is IAM, however many users there are."
+        },
+        {
+          "id": "b",
+          "text": "Compute, storage and outbound data transfer",
+          "feedback": "Correct. AWS names these three as the fundamental drivers of cost: what runs, what is kept and what leaves."
+        },
+        {
+          "id": "c",
+          "text": "Storage, the number of VPCs and the number of security groups",
+          "feedback": "Storage is right. VPCs and security groups have no charge of their own."
+        },
+        {
+          "id": "d",
+          "text": "Outbound data transfer, the number of AWS accounts and the number of Availability Zones",
+          "feedback": "Outbound data is right. An account costs nothing by itself, and neither does an Availability Zone. Only what runs in them and moves between them is billed."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "The three fundamental cost drivers on AWS are compute, storage and outbound data transfer."
+    },
+    {
+      "id": "q11-free-arrows",
+      "type": "multi-choice",
+      "skill": "Task 4.1",
+      "title": "Which way is free?",
+      "prompt": "An architect marks every data flow in a drawing as free or charged. Which of these transfers have no data transfer charge? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "From an Amazon S3 bucket to an Amazon CloudFront edge location that serves its files",
+          "feedback": "Correct. When an AWS service is the origin, the way to CloudFront is free. The charge comes when CloudFront sends the files to the viewers."
+        },
+        {
+          "id": "b",
+          "text": "From an Amazon EC2 instance to an Amazon RDS database in another Availability Zone",
+          "feedback": "The data crosses from one zone to another, and AWS charges for this in both directions."
+        },
+        {
+          "id": "c",
+          "text": "From an Amazon S3 bucket to visitors' browsers",
+          "feedback": "This is data going out to the internet, the most expensive of the five. Only the first 100 GB in a month are free."
+        },
+        {
+          "id": "d",
+          "text": "From an Amazon EC2 instance to an Amazon S3 bucket in the same Region",
+          "feedback": "Correct. Between EC2 and S3 in one Region there is no transfer charge, in either direction."
+        },
+        {
+          "id": "e",
+          "text": "From an Amazon EC2 instance to another instance in a different Region",
+          "feedback": "The Region that sends the data charges for each gigabyte that leaves it."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "d"
+      ],
+      "explanation": "EC2 and S3 in one Region, and S3 to CloudFront: free. Across zones, across Regions and out to the internet: charged."
+    },
+    {
+      "id": "q12-storage-spring-cleaning",
+      "type": "multi-choice",
+      "skill": "Task 4.1",
+      "title": "Spring cleaning",
+      "prompt": "A company wants to lower its monthly storage bill and has made a list of ideas. Which of them will reduce the storage charges? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete half of the files on a 4 TB gp3 Amazon EBS volume and keep the volume",
+          "feedback": "The volume is billed for the 4 TB that were provisioned. Empty space costs the same as full space."
+        },
+        {
+          "id": "b",
+          "text": "Delete gp3 Amazon EBS volumes that are no longer attached to any instance",
+          "feedback": "Correct. Unattached volumes are billed at their full size. Deleting them ends the charge."
+        },
+        {
+          "id": "c",
+          "text": "Stop the Amazon EC2 instances that use the largest gp3 volumes",
+          "feedback": "Stopping lowers the charge for compute. The volumes stay, and so does the charge for them."
+        },
+        {
+          "id": "d",
+          "text": "Turn on S3 Versioning for buckets whose files are replaced every day",
+          "feedback": "Versioning keeps every old version in full, and each one is billed. The storage charge would grow."
+        },
+        {
+          "id": "e",
+          "text": "Move ten-year-old records that nobody opens from S3 Standard to S3 Glacier Deep Archive",
+          "feedback": "Correct. Data that is kept for years and hardly ever read is what the lowest storage price in S3 is made for."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "e"
+      ],
+      "explanation": "EBS charges end when a volume is deleted, not when it is emptied or its instance is stopped. S3 charges fall with less data or a colder class that suits the way the data is used."
+    }
+  ]
+}
