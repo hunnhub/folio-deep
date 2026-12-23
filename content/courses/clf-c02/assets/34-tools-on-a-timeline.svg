@@ -1,0 +1,76 @@
+<svg viewBox="0 0 960 628" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three moments and the tool for each. Before anything runs, the AWS Pricing Calculator turns a plan into an estimate. While the month runs, AWS Budgets compares the growing cost with a limit and sends a message before the limit is passed. Looking back, AWS Cost Explorer shows why the cost went up, the Cost and Usage Report shows every line, and the Bills page shows what has to be paid.">
+  <defs>
+    <marker id="f34t-arrow-26221c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+    <marker id="f34t-arrow-9c3b27" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9c3b27" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="628" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="596" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+  <text x="40" y="58" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="2" fill="#26221c">ONE TOOL FOR EACH MOMENT</text>
+  <path d="M329,84 L329,592" fill="none" stroke="#e0d9cb" stroke-width="1.5" />
+  <path d="M631,84 L631,592" fill="none" stroke="#e0d9cb" stroke-width="1.5" />
+  <text x="178" y="108" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#3a6b8a">before it runs</text>
+  <text x="480" y="108" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#9c3b27">while it runs</text>
+  <text x="782" y="108" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#3a6b8a">looking back</text>
+
+  <!-- estimate -->
+  <rect x="78" y="206" width="38" height="94" rx="3" fill="none" stroke="#3a6b8a" stroke-width="2" stroke-dasharray="6 5" />
+  <rect x="132" y="206" width="38" height="94" rx="3" fill="none" stroke="#3a6b8a" stroke-width="2" stroke-dasharray="6 5" />
+  <rect x="186" y="206" width="38" height="94" rx="3" fill="none" stroke="#3a6b8a" stroke-width="2" stroke-dasharray="6 5" />
+  <rect x="240" y="206" width="38" height="94" rx="3" fill="none" stroke="#3a6b8a" stroke-width="2" stroke-dasharray="6 5" />
+  <text x="178" y="190" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#7c7468">an estimate</text>
+
+  <!-- growing month and limit -->
+  <rect x="361" y="274" width="28" height="26" rx="3" fill="#cfdde6" stroke="#3a6b8a" stroke-width="2" />
+  <rect x="403" y="248" width="28" height="52" rx="3" fill="#cfdde6" stroke="#3a6b8a" stroke-width="2" />
+  <rect x="445" y="222" width="28" height="78" rx="3" fill="#cfdde6" stroke="#3a6b8a" stroke-width="2" />
+  <rect x="487" y="196" width="28" height="104" rx="3" fill="#cfdde6" stroke="#3a6b8a" stroke-width="2" />
+  <rect x="529" y="170" width="28" height="130" rx="3" fill="none" stroke="#3a6b8a" stroke-width="2" stroke-dasharray="6 5" />
+  <rect x="571" y="144" width="28" height="156" rx="3" fill="none" stroke="#3a6b8a" stroke-width="2" stroke-dasharray="6 5" />
+  <path d="M346,180 L616,180" fill="none" stroke="#9c3b27" stroke-width="2.5" stroke-dasharray="9 6" />
+  <text x="348" y="170" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" fill="#9c3b27">limit</text>
+  <rect x="481" y="130" width="40" height="28" rx="3" fill="#fdfcfa" stroke="#9c3b27" stroke-width="2" />
+  <path d="M481,132 L501,146 L521,132" fill="none" stroke="#9c3b27" stroke-width="1.5" />
+  <path d="M501,194 L501,164" fill="none" stroke="#9c3b27" stroke-width="2" marker-end="url(#f34t-arrow-9c3b27)" />
+
+  <!-- days of the past month -->
+  <rect x="655" y="250" width="22" height="50" rx="3" fill="#cfdde6" stroke="#3a6b8a" stroke-width="2" />
+  <rect x="688" y="250" width="22" height="50" rx="3" fill="#cfdde6" stroke="#3a6b8a" stroke-width="2" />
+  <rect x="721" y="250" width="22" height="50" rx="3" fill="#cfdde6" stroke="#3a6b8a" stroke-width="2" />
+  <rect x="754" y="250" width="22" height="50" rx="3" fill="#cfdde6" stroke="#3a6b8a" stroke-width="2" />
+  <rect x="754" y="184" width="22" height="66" rx="3" fill="#efdcc6" stroke="#bf7034" stroke-width="2" />
+  <rect x="787" y="250" width="22" height="50" rx="3" fill="#cfdde6" stroke="#3a6b8a" stroke-width="2" />
+  <rect x="787" y="184" width="22" height="66" rx="3" fill="#efdcc6" stroke="#bf7034" stroke-width="2" />
+  <rect x="820" y="250" width="22" height="50" rx="3" fill="#cfdde6" stroke="#3a6b8a" stroke-width="2" />
+  <rect x="820" y="184" width="22" height="66" rx="3" fill="#efdcc6" stroke="#bf7034" stroke-width="2" />
+  <rect x="853" y="250" width="22" height="50" rx="3" fill="#cfdde6" stroke="#3a6b8a" stroke-width="2" />
+  <rect x="853" y="184" width="22" height="66" rx="3" fill="#efdcc6" stroke="#bf7034" stroke-width="2" />
+  <rect x="886" y="250" width="22" height="50" rx="3" fill="#cfdde6" stroke="#3a6b8a" stroke-width="2" />
+  <rect x="886" y="184" width="22" height="66" rx="3" fill="#efdcc6" stroke="#bf7034" stroke-width="2" />
+  <text x="838" y="168" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#bf7034">since 4 March</text>
+  <path d="M40,300 L918,300" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f34t-arrow-26221c)" />
+
+  <!-- tools -->
+  <rect x="40" y="328" width="276" height="264" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="178" y="372" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#3a6b8a">Pricing Calculator</text>
+  <text x="178" y="408" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">What will it cost?</text>
+  <text x="178" y="480" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#7c7468">You type in a plan.</text>
+  <text x="178" y="508" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#7c7468">You need no AWS account.</text>
+  <rect x="342" y="328" width="276" height="264" rx="8" fill="#fdfcfa" stroke="#9c3b27" stroke-width="2" />
+  <text x="480" y="372" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" text-anchor="middle" fill="#9c3b27">Budgets</text>
+  <text x="480" y="408" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">Warn me before the limit.</text>
+  <text x="480" y="480" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#7c7468">It writes to you, and can</text>
+  <text x="480" y="508" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#7c7468">act if you tell it to.</text>
+  <rect x="644" y="328" width="276" height="80" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="782" y="361" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" text-anchor="middle" fill="#3a6b8a">Cost Explorer</text>
+  <text x="782" y="389" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">Why did it go up?</text>
+  <rect x="644" y="420" width="276" height="80" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="782" y="453" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" text-anchor="middle" fill="#3a6b8a">Cost and Usage Report</text>
+  <text x="782" y="481" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">Show me every line.</text>
+  <rect x="644" y="512" width="276" height="80" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="782" y="545" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="19" text-anchor="middle" fill="#3a6b8a">Bills page</text>
+  <text x="782" y="573" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">What do we have to pay?</text>
+</svg>
