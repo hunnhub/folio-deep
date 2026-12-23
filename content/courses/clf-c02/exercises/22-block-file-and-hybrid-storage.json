@@ -1,0 +1,406 @@
+{
+  "title": "Practice set: block, file and hybrid storage",
+  "description": "Twelve exam-style questions on Amazon EBS, instance store, Amazon EFS, Amazon FSx, AWS Storage Gateway and AWS Backup, run like the real exam. Every option is explained in the report.",
+  "level": "CLF-C02",
+  "estimatedMinutes": 17,
+  "timeLimitMinutes": 17,
+  "passingScorePercent": 80,
+  "sourceBasis": [
+    "AWS Certified Cloud Practitioner (CLF-C02) exam guide v1.3, task statement 3.6 (block storage, file services, cached file systems, use cases for AWS Backup)",
+    "Amazon EBS User Guide, What is Amazon EBS?, Amazon EBS volumes, and Amazon EBS snapshots",
+    "Amazon EC2 User Guide, Data persistence for Amazon EC2 instance store volumes",
+    "Amazon EFS User Guide, What is Amazon Elastic File System?, and the Amazon FSx user guides for Windows File Server and Lustre",
+    "AWS Storage Gateway user guides (S3 File Gateway, Volume Gateway, Tape Gateway) and FAQs",
+    "AWS Backup Developer Guide, What is AWS Backup?, and AWS Elastic Disaster Recovery User Guide, What is Elastic Disaster Recovery?"
+  ],
+  "questions": [
+    {
+      "id": "q01-disk-for-a-database",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "A disk that stays",
+      "prompt": "A company installs its own database on an Amazon EC2 instance. The database constantly changes small pieces of data, and the data must still be there after the instance is stopped and started. Which storage should the company use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An instance store volume",
+          "feedback": "It is block storage and very fast, but its data is lost when the instance stops."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EBS",
+          "feedback": "Correct. EBS gives the instance a persistent disk that can be changed in small pieces and keeps its data when the instance stops."
+        },
+        {
+          "id": "c",
+          "text": "Amazon S3",
+          "feedback": "S3 stores whole objects. A database cannot change a few bytes inside one."
+        },
+        {
+          "id": "d",
+          "text": "A Tape Gateway",
+          "feedback": "A Tape Gateway stands in for a tape library in backup programs. It is not a disk for a database."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "A database on EC2 needs block storage that survives a stop, and that is Amazon EBS."
+    },
+    {
+      "id": "q02-lost-after-stop",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "Where did the data go?",
+      "prompt": "A developer stopped an Amazon EC2 instance on Friday and started it again on Monday. The files saved on one of its disks were gone, while files on another disk were still there. What is the MOST likely explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS deletes files that are not used for two days.",
+          "feedback": "AWS does not delete customer files on EC2 disks because they were not used."
+        },
+        {
+          "id": "b",
+          "text": "The first disk was an Amazon EBS volume in another Region.",
+          "feedback": "An EBS volume cannot be attached to an instance in another Region at all."
+        },
+        {
+          "id": "c",
+          "text": "The security group blocked access to the first disk.",
+          "feedback": "A security group filters network traffic. It does not remove files from a disk."
+        },
+        {
+          "id": "d",
+          "text": "The first disk was an instance store volume, and the second was an Amazon EBS volume.",
+          "feedback": "Correct. An instance store loses its data when the instance stops. An EBS volume keeps it."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Stopping an instance wipes its instance store. EBS volumes keep their data."
+    },
+    {
+      "id": "q03-what-snapshots-are",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "A copy of a disk",
+      "prompt": "A company wants a point-in-time backup of an Amazon EBS volume, stored so that a new volume can be created from it in any Availability Zone of the Region. What should it create?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An EBS snapshot",
+          "feedback": "Correct. A snapshot is a point-in-time backup of a volume, kept for the whole Region. New volumes can be created from it in any zone."
+        },
+        {
+          "id": "b",
+          "text": "A second security group",
+          "feedback": "Security groups are firewall rules. They do not hold any data."
+        },
+        {
+          "id": "c",
+          "text": "An S3 Lifecycle policy",
+          "feedback": "Lifecycle policies move or delete objects in S3. They do not back up volumes."
+        },
+        {
+          "id": "d",
+          "text": "A larger EBS volume",
+          "feedback": "More space on the same volume is not a backup, and the volume stays in its zone."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "EBS snapshots back up volumes and are the way to move their data between zones or Regions."
+    },
+    {
+      "id": "q04-content-shared-by-linux",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "One folder for the whole fleet",
+      "prompt": "A company runs an Auto Scaling group of Linux instances across several Availability Zones. Every instance, including those started later, must see the same folder of customer uploads. Which service should the company use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One Amazon EBS volume for each instance",
+          "feedback": "Each instance would have its own disk, and an upload saved on one would be missing on the others."
+        },
+        {
+          "id": "b",
+          "text": "Instance store",
+          "feedback": "These are temporary disks inside single servers. Nothing would be shared, and data would be lost when the group scales in."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EFS",
+          "feedback": "Correct. EFS is a shared Linux file system. New instances open the same folder as soon as they start."
+        },
+        {
+          "id": "d",
+          "text": "Amazon FSx for Windows File Server",
+          "feedback": "It is a shared file system for Windows, and these instances run Linux."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "A folder shared by many Linux instances across zones is Amazon EFS."
+    },
+    {
+      "id": "q05-windows-department-share",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "The Windows shared drive",
+      "prompt": "A company is moving its Windows file server to AWS. The users need the same shared drives as before, using the SMB protocol and permissions from Microsoft Active Directory. Which service should the company choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EFS",
+          "feedback": "EFS is a shared file system for Linux and uses the NFS protocol."
+        },
+        {
+          "id": "b",
+          "text": "Amazon FSx for Windows File Server",
+          "feedback": "Correct. It is a managed Windows file server with SMB and Active Directory support, so shared drives work as before."
+        },
+        {
+          "id": "c",
+          "text": "Amazon FSx for Lustre",
+          "feedback": "Lustre is made for high performance computing, not for departments' shared drives."
+        },
+        {
+          "id": "d",
+          "text": "Amazon S3",
+          "feedback": "S3 is object storage and does not offer Windows shared drives by itself."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "Windows, SMB and Active Directory together point to Amazon FSx for Windows File Server."
+    },
+    {
+      "id": "q06-fast-file-system-for-hpc",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "Feeding thousands of processors",
+      "prompt": "A research center trains large machine learning models on hundreds of Linux instances. They need a shared file system built for very high speed. Which service is designed for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Storage Gateway",
+          "feedback": "It connects programs in a company's own building with AWS storage. The instances already run in AWS."
+        },
+        {
+          "id": "b",
+          "text": "Amazon FSx for Windows File Server",
+          "feedback": "It serves Windows applications and shared drives, not high performance computing on Linux."
+        },
+        {
+          "id": "c",
+          "text": "AWS Backup",
+          "feedback": "AWS Backup manages copies of data. It is not a file system."
+        },
+        {
+          "id": "d",
+          "text": "Amazon FSx for Lustre",
+          "feedback": "Correct. Lustre is a high-performance file system for workloads such as machine learning, video processing and scientific computing."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "High performance computing plus a shared file system: Amazon FSx for Lustre."
+    },
+    {
+      "id": "q07-tape-cupboard",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "No more tapes",
+      "prompt": "A company has backed up to physical tapes for 20 years. It wants to stop buying and storing tapes, but it does not want to replace its backup software, which can only write to tape. Which solution fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Storage Gateway with a Tape Gateway",
+          "feedback": "Correct. The backup software sees a tape library, but the tapes are virtual and are stored in Amazon S3 and the S3 Glacier classes."
+        },
+        {
+          "id": "b",
+          "text": "Amazon S3 Glacier Deep Archive, used directly",
+          "feedback": "The storage is right for archives, but software that only writes to tape cannot use it without something in between."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EBS snapshots",
+          "feedback": "Snapshots back up EBS volumes in AWS. They do not replace tapes in a company's own data center."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EFS",
+          "feedback": "EFS is a shared file system. The backup software expects a tape library."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Tape Gateway looks like a tape library to the software and stores the tapes in AWS."
+    },
+    {
+      "id": "q08-cached-files-on-site",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "Local speed, cloud space",
+      "prompt": "A branch office wants its old file server to stop filling up. The staff must keep opening shared files with NFS or SMB from the office network, recently used files must open quickly, and all files should be stored as objects in Amazon S3. Which service provides this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Direct Connect",
+          "feedback": "This is a private network line to AWS. It offers no file share and no cache."
+        },
+        {
+          "id": "b",
+          "text": "Amazon EBS",
+          "feedback": "EBS volumes attach to EC2 instances, not to computers in an office."
+        },
+        {
+          "id": "c",
+          "text": "AWS Storage Gateway",
+          "feedback": "Correct. An S3 File Gateway offers NFS and SMB shares in the office, keeps recent files in a local cache and stores all of them as objects in S3."
+        },
+        {
+          "id": "d",
+          "text": "AWS Elastic Disaster Recovery",
+          "feedback": "It keeps copies of servers ready for a disaster. It is not a file share for daily work."
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": "A file share on premises with a local cache and S3 behind it is AWS Storage Gateway."
+    },
+    {
+      "id": "q09-central-backup-rules",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "One policy for all backups",
+      "prompt": "A company must prove that all its Amazon RDS databases, Amazon DynamoDB tables and Amazon EFS file systems are backed up daily and that each copy is kept for one year. It wants to define this once. Which service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Config",
+          "feedback": "AWS Config records how resources are set up. It can report a missing backup but does not make one."
+        },
+        {
+          "id": "b",
+          "text": "AWS Backup",
+          "feedback": "Correct. A backup plan sets the schedule and how long copies are kept, and it applies to resources in many AWS services."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EBS snapshots",
+          "feedback": "Snapshots cover EBS volumes only, and none of the three services in the scenario is an EBS volume."
+        },
+        {
+          "id": "d",
+          "text": "AWS CloudTrail",
+          "feedback": "CloudTrail records API calls. It does not back up data."
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": "AWS Backup centralizes backup schedules and retention across services."
+    },
+    {
+      "id": "q10-site-goes-down",
+      "type": "single-choice",
+      "skill": "Task 3.6",
+      "title": "Servers ready to start",
+      "prompt": "A company runs critical servers in its own data center. If the data center fails, it wants to start up-to-date copies of the complete servers in AWS within minutes, without paying for a full second site all year. Which service should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AWS Backup",
+          "feedback": "It restores data from scheduled copies. It does not keep complete servers from a data center continuously up to date and ready to start."
+        },
+        {
+          "id": "b",
+          "text": "AWS Storage Gateway",
+          "feedback": "It gives programs in the data center access to AWS storage. It does not start servers in AWS."
+        },
+        {
+          "id": "c",
+          "text": "Amazon EFS",
+          "feedback": "EFS is a shared file system and does not copy servers."
+        },
+        {
+          "id": "d",
+          "text": "AWS Elastic Disaster Recovery",
+          "feedback": "Correct. It continuously copies servers into a low-cost staging area in AWS and starts them there within minutes when needed."
+        }
+      ],
+      "correctOptionId": "d",
+      "explanation": "Continuous copies of whole servers, started only in a disaster: AWS Elastic Disaster Recovery."
+    },
+    {
+      "id": "q11-ebs-facts",
+      "type": "multi-choice",
+      "skill": "Task 3.6",
+      "title": "True for EBS",
+      "prompt": "Which statements about Amazon EBS are correct? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "A volume keeps its data when the instance it is attached to is stopped.",
+          "feedback": "Correct. A volume is separate from the instance, so its data stays."
+        },
+        {
+          "id": "b",
+          "text": "A volume can be opened as a shared folder by computers in an office.",
+          "feedback": "That describes a file service or a File Gateway. EBS volumes attach to EC2 instances."
+        },
+        {
+          "id": "c",
+          "text": "A volume can be backed up with snapshots.",
+          "feedback": "Correct. Snapshots are point-in-time backups, and each new one saves only what has changed."
+        },
+        {
+          "id": "d",
+          "text": "A volume can be attached to an instance in any AWS Region.",
+          "feedback": "The volume and the instance must be in the same Availability Zone."
+        },
+        {
+          "id": "e",
+          "text": "A volume stores objects that are found by their keys.",
+          "feedback": "Objects and keys belong to Amazon S3. EBS is block storage."
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "EBS: a persistent disk, attached in its own Availability Zone and backed up with snapshots."
+    },
+    {
+      "id": "q12-file-services",
+      "type": "multi-choice",
+      "skill": "Task 3.6",
+      "title": "Pick the file services",
+      "prompt": "A company needs managed file systems that many servers can open at the same time. Which AWS services provide this? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Amazon EC2 instance store",
+          "feedback": "This is a temporary disk for one instance."
+        },
+        {
+          "id": "b",
+          "text": "Amazon FSx",
+          "feedback": "Correct. FSx runs shared file systems such as Windows File Server and Lustre."
+        },
+        {
+          "id": "c",
+          "text": "Amazon S3 Glacier",
+          "feedback": "These are S3 storage classes for archives, not file systems."
+        },
+        {
+          "id": "d",
+          "text": "Amazon EFS",
+          "feedback": "Correct. EFS is a shared file system for many Linux servers at once."
+        },
+        {
+          "id": "e",
+          "text": "Amazon RDS",
+          "feedback": "RDS runs relational databases. Programs send it queries, not files."
+        }
+      ],
+      "correctOptionIds": [
+        "b",
+        "d"
+      ],
+      "explanation": "The two AWS file services in the exam guide are Amazon EFS and Amazon FSx."
+    }
+  ]
+}
