@@ -1,0 +1,67 @@
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One audit, two halves. On the left, AWS's half, security of the cloud: data centers and who may enter, servers, disks and network, the host operating system and virtualization, and the software of managed services. Its proof is AWS's SOC, ISO and PCI reports, downloaded from AWS Artifact. On the right, your half, security in the cloud: your data and who can read it, IAM users, roles and permissions, security group and bucket rules, and your encryption choices. Its proof is your own evidence, such as policies, logs and access reviews. Both halves lead to the auditor, who needs both.">
+  <defs>
+    <marker id="f16a-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="0" y="0" width="960" height="560" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="528" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- Title -->
+  <text x="40" y="56" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" letter-spacing="3" fill="#26221c">ONE AUDIT, TWO HALVES</text>
+
+  <!-- Column headers -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="22" fill="#26221c">
+    <text x="40" y="102">AWS's half</text>
+    <text x="500" y="102">Your half</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">
+    <text x="40" y="128">security of the cloud</text>
+    <text x="500" y="128">security in the cloud</text>
+  </g>
+
+  <!-- What each half covers -->
+  <rect x="40" y="146" width="420" height="140" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <rect x="500" y="146" width="420" height="140" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">
+    <text x="60" y="180">data centers and who may enter</text>
+    <text x="60" y="210">servers, disks and network</text>
+    <text x="60" y="240">host OS and virtualization</text>
+    <text x="60" y="270">software of managed services</text>
+    <text x="520" y="180">your data and who can read it</text>
+    <text x="520" y="210">IAM users, roles, permissions</text>
+    <text x="520" y="240">security group and bucket rules</text>
+    <text x="520" y="270">your encryption choices</text>
+  </g>
+
+  <!-- Down to the proof -->
+  <g stroke="#26221c" stroke-width="2" marker-end="url(#f16a-arrow)">
+    <line x1="250" y1="288" x2="250" y2="328" />
+    <line x1="710" y1="288" x2="710" y2="328" />
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">
+    <text x="264" y="314">proved by</text>
+    <text x="724" y="314">proved by</text>
+  </g>
+
+  <!-- The proof -->
+  <rect x="40" y="334" width="420" height="84" rx="8" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <text x="60" y="368" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">SOC, ISO and PCI reports</text>
+  <text x="60" y="398" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#3a6b8a">downloaded from AWS Artifact</text>
+
+  <rect x="500" y="334" width="420" height="84" rx="8" fill="#f4e3dc" stroke="#9c3b27" stroke-width="2" />
+  <text x="520" y="368" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">your own evidence</text>
+  <text x="520" y="398" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#26221c">policies, logs, access reviews</text>
+
+  <!-- Both halves reach the auditor -->
+  <g stroke="#26221c" stroke-width="2" fill="none" marker-end="url(#f16a-arrow)">
+    <path d="M250,420 L250,440 L352,440 L352,456" />
+    <path d="M710,420 L710,440 L608,440 L608,456" />
+  </g>
+
+  <rect x="320" y="460" width="320" height="72" rx="10" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="480" y="490" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#26221c">The auditor</text>
+  <text x="480" y="518" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#7c7468">needs both halves</text>
+</svg>
