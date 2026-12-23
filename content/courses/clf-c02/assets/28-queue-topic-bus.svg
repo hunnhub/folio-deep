@@ -1,0 +1,87 @@
+<svg viewBox="0 0 960 656" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three ways to pass a message. Amazon SQS is a queue: orders wait in line and one of the packers takes each order when ready. Amazon SNS is a topic: one message is pushed to an email address, a phone and a Lambda function at the same time. Amazon EventBridge is a bus with rules: events from AWS services, other companies&#x27; apps and your own app arrive, and each rule sends matching events to its own target.">
+  <defs>
+    <marker id="f28q-arrow-26221c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#26221c" />
+    </marker>
+    <marker id="f28q-arrow-2f7e63" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f7e63" />
+    </marker>
+    <marker id="f28q-arrow-9c3b27" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9c3b27" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="656" fill="#f7f5ef" />
+  <rect x="16" y="16" width="928" height="624" fill="none" stroke="#e4dfd4" stroke-width="1.5" />
+
+  <!-- SQS -->
+  <text x="40" y="60" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#3a6b8a">SQS: a queue</text>
+  <text x="866" y="60" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="end" fill="#7c7468">each message waits for one free worker</text>
+  <rect x="40" y="92" width="130" height="76" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="105" y="136" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">shop</text>
+  <path d="M170,130 L252,130" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f28q-arrow-26221c)" />
+  <rect x="258" y="88" width="360" height="84" rx="8" fill="#e6eef3" stroke="#3a6b8a" stroke-width="2" />
+  <rect x="276" y="116" width="40" height="28" rx="3" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <path d="M276,118 L296,132 L316,118" fill="none" stroke="#3a6b8a" stroke-width="1.5" />
+  <rect x="331" y="116" width="40" height="28" rx="3" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <path d="M331,118 L351,132 L371,118" fill="none" stroke="#3a6b8a" stroke-width="1.5" />
+  <rect x="386" y="116" width="40" height="28" rx="3" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <path d="M386,118 L406,132 L426,118" fill="none" stroke="#3a6b8a" stroke-width="1.5" />
+  <rect x="441" y="116" width="40" height="28" rx="3" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <path d="M441,118 L461,132 L481,118" fill="none" stroke="#3a6b8a" stroke-width="1.5" />
+  <rect x="496" y="116" width="40" height="28" rx="3" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <path d="M496,118 L516,132 L536,118" fill="none" stroke="#3a6b8a" stroke-width="1.5" />
+  <rect x="551" y="116" width="40" height="28" rx="3" fill="#fdfcfa" stroke="#3a6b8a" stroke-width="2" />
+  <path d="M551,118 L571,132 L591,118" fill="none" stroke="#3a6b8a" stroke-width="1.5" />
+  <path d="M700,130 L624,130" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f28q-arrow-26221c)" />
+  <rect x="706" y="92" width="214" height="76" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="813" y="125" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">packers</text>
+  <text x="813" y="151" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#7c7468">take the next one</text>
+  <path d="M40,202 L920,202" fill="none" stroke="#e0d9cb" stroke-width="1.5" />
+
+  <!-- SNS -->
+  <text x="40" y="242" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#9c3b27">SNS: a topic</text>
+  <text x="920" y="242" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="end" fill="#7c7468">one message goes to every subscriber at once</text>
+  <rect x="40" y="302" width="130" height="60" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="2" />
+  <text x="105" y="338" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#26221c">shop</text>
+  <path d="M170,332 L252,332" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f28q-arrow-26221c)" />
+  <rect x="258" y="296" width="180" height="72" rx="8" fill="#f3e3dd" stroke="#9c3b27" stroke-width="2" />
+  <text x="328" y="339" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#9c3b27">topic</text>
+  <rect x="382" y="318" width="40" height="28" rx="3" fill="#fdfcfa" stroke="#9c3b27" stroke-width="2" />
+  <path d="M382,320 L402,334 L422,320" fill="none" stroke="#9c3b27" stroke-width="1.5" />
+  <path d="M438,332 C560,332 560,284 690,284" fill="none" stroke="#9c3b27" stroke-width="2" marker-end="url(#f28q-arrow-9c3b27)" />
+  <rect x="696" y="264" width="224" height="40" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="1.5" />
+  <text x="808" y="291" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">email</text>
+  <path d="M438,332 C560,332 560,334 690,334" fill="none" stroke="#9c3b27" stroke-width="2" marker-end="url(#f28q-arrow-9c3b27)" />
+  <rect x="696" y="314" width="224" height="40" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="1.5" />
+  <text x="808" y="341" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">text message</text>
+  <path d="M438,332 C560,332 560,384 690,384" fill="none" stroke="#9c3b27" stroke-width="2" marker-end="url(#f28q-arrow-9c3b27)" />
+  <rect x="696" y="364" width="224" height="40" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="1.5" />
+  <text x="808" y="391" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">Lambda function</text>
+  <path d="M40,424 L920,424" fill="none" stroke="#e0d9cb" stroke-width="1.5" />
+
+  <!-- EventBridge -->
+  <text x="40" y="464" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#2f7e63">EventBridge: a bus with rules</text>
+  <text x="920" y="464" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="end" fill="#7c7468">each event goes where a rule sends it</text>
+  <rect x="40" y="486" width="180" height="36" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="1.5" />
+  <text x="130" y="511" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">AWS services</text>
+  <path d="M220,504 C280,504 270,550 332,550" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f28q-arrow-26221c)" />
+  <rect x="40" y="532" width="180" height="36" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="1.5" />
+  <text x="130" y="557" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">other apps</text>
+  <path d="M220,550 C280,550 270,550 332,550" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f28q-arrow-26221c)" />
+  <rect x="40" y="578" width="180" height="36" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="1.5" />
+  <text x="130" y="603" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">your app</text>
+  <path d="M220,596 C280,596 270,550 332,550" fill="none" stroke="#26221c" stroke-width="2" marker-end="url(#f28q-arrow-26221c)" />
+  <rect x="338" y="486" width="240" height="128" rx="8" fill="#e3efe9" stroke="#2f7e63" stroke-width="2" />
+  <text x="458" y="522" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#2f7e63">rule 1</text>
+  <text x="458" y="558" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#2f7e63">rule 2</text>
+  <text x="458" y="594" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="18" text-anchor="middle" fill="#2f7e63">rule 3</text>
+  <path d="M578,516 L690,504" fill="none" stroke="#2f7e63" stroke-width="2" marker-end="url(#f28q-arrow-2f7e63)" />
+  <rect x="696" y="486" width="224" height="36" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="1.5" />
+  <text x="808" y="511" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">Step Functions</text>
+  <path d="M578,552 L690,550" fill="none" stroke="#2f7e63" stroke-width="2" marker-end="url(#f28q-arrow-2f7e63)" />
+  <rect x="696" y="532" width="224" height="36" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="1.5" />
+  <text x="808" y="557" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">SNS topic</text>
+  <path d="M578,588 L690,596" fill="none" stroke="#2f7e63" stroke-width="2" marker-end="url(#f28q-arrow-2f7e63)" />
+  <rect x="696" y="578" width="224" height="36" rx="8" fill="#fdfcfa" stroke="#26221c" stroke-width="1.5" />
+  <text x="808" y="603" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle" fill="#26221c">Lambda function</text>
+</svg>
